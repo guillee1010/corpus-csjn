@@ -14,8 +14,6 @@ El corpus está disponible como dataset académico de acceso libre:
 
 Licencia: CC-BY 4.0.
 
-> **Nota de versión.** La versión publicada en Dataverse es un *snapshot* anterior (parser v18.15, previo al refactor M26 del eje admisión/mérito). Este repositorio está en el parser **v43.3**, con la capa de recursos (disposición, mérito, admisibilidad, vía), los derivers de materia, partes y normas, las correcciones de firma y voto de H223-H226 y la validación externa contra la base de sumarios de la Corte (H224). La republicación del dataset en Dataverse está pendiente. Hasta entonces, para reproducibilidad exacta contra el DOI usar el snapshot publicado; para el estado vigente, este repositorio.
-
 ## Qué es
 
 Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publicación oficial de la Secretaría de Jurisprudencia) y produce un dataset estructurado con metadatos por fallo, organizado en ejes analíticos separados:
