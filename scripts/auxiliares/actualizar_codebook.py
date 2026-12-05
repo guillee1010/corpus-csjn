@@ -11,13 +11,19 @@ Recalcula, desde output/parser/*.csv, las cifras que el CODEBOOK publica en form
 No toca texto: definiciones, límites conocidos (§11), cifras de validación (§9) ni prosa con números. Lo que
 no sabe recalcular lo deja como está; la revisión del texto es del operador.
 
+Dónde se mide cada cifra en línea (3), desde v0.2: en el archivo de la sección del diccionario donde está
+documentada la variable ("## N. Variable Dictionary — `archivo`" o "### `archivo`"). Si
+`_meta/documentacion/variables.csv` declara que esa columna es una copia denormalizada (origen distinto del
+archivo), se mide en el archivo de origen, nunca en la copia. Hasta v0.1 se medía en el primer archivo, por
+orden alfabético, que tuviera una columna con ese nombre.
+
 Uso, desde la raíz del repo:
   python scripts/auxiliares/actualizar_codebook.py --check     # informa diferencias, exit 1 si hay (no escribe)
   python scripts/auxiliares/actualizar_codebook.py             # escribe y lista cada línea cambiada
   python scripts/auxiliares/actualizar_codebook.py --subir     # además sube la versión menor del CODEBOOK (3.1 -> 3.2)
 Va en el cierre de todo ciclo que cambie outputs canónicos, DESPUÉS del regolden.
 """
-__version__ = "0.1"  # H227: generaliza actualizar_codebook_v44.py (diagnóstico H227) con --check y --subir
+__version__ = "0.2"  # H231: las cifras en línea se miden en el archivo de la sección (o en el de origen si la columna es copia, según _meta/documentacion/variables.csv); actualizar() informa qué números cubre (cubiertas). // 0.1 H227: generaliza actualizar_codebook_v44.py (diagnóstico H227) con --check y --subir
 import argparse, collections, csv, re, sys
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -32,6 +38,8 @@ RE_FILA_NULO = re.compile(r"(\|\s*\*?\((?:null|empty)\)\*?\s*\|\s*)([\d,]+)(\s*\
 RE_EN_LINEA = re.compile(r"`([^`]+)`(\s*\(?)(\d(?:[\d,]{0,5}\d)?)")
 RE_VERSION_PARSER = re.compile(r"""^__version__\s*=\s*["']([^"']+)["']""", re.M)
 COLUMNA_DE_SECCION = {"materia": "materia_capa"}   # la tabla de §8 de materia cuenta materia_capa
+RE_DICC_ARCHIVO = re.compile(r"^#{2,3} (?:\d+\. Variable Dictionary — )?`(csjn_casos[\w]*\.csv)`")
+VARIABLES = RAIZ / "_meta" / "documentacion" / "variables.csv"
 
 
 def fmt(n):
@@ -54,8 +62,23 @@ def conteo(tablas, col, archivo=None):
     return None
 
 
-def actualizar(lineas, tablas, version_parser):
+def cargar_origenes(path=VARIABLES):
+    """{(archivo, variable): archivo de origen} desde la tabla de variables; {} si la tabla no existe."""
+    if not Path(path).exists():
+        return {}
+    with Path(path).open(encoding="utf-8", newline="") as f:
+        return {(r["archivo"], r["variable"]): r["origen"] for r in csv.DictReader(f)}
+
+
+def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None):
+    """Recalcula las cifras tabulares. origenes: {(archivo, variable): archivo de origen}.
+    cubiertas: lista opcional donde se anota (índice de línea, inicio, fin) de cada número que se verifica."""
     cambios = []
+    origenes = origenes or {}
+
+    def cubre(i, m, grupo):
+        if cubiertas is not None:
+            cubiertas.append((i, m.start(grupo), m.end(grupo)))
 
     def poner(i, nueva):
         if lineas[i] != nueva:
@@ -67,6 +90,7 @@ def actualizar(lineas, tablas, version_parser):
     for i, l in enumerate(lineas):
         m = RE_FILA_ARCHIVO.match(l)
         if m and m.group(2) in tablas:
+            cubre(i, m, 3); cubre(i, m, 5)
             h, filas = tablas[m.group(2)]
             poner(i, m.group(1) + fmt(len(filas)) + m.group(4) + str(len(h)) + m.group(6))
     # (2) tablas de §8
@@ -86,19 +110,34 @@ def actualizar(lineas, tablas, version_parser):
             continue
         m = RE_FILA_VALOR.match(l)
         if m and (m.group(2) in c or re.fullmatch(r"[a-z_]+", m.group(2))):
+            cubre(i, m, 3)
             poner(i, m.group(1) + fmt(c.get(m.group(2), 0)) + m.group(4))
             continue
         m = RE_FILA_NULO.match(l)
         if m:
+            cubre(i, m, 2)
             poner(i, m.group(1) + fmt(c.get("", 0)) + m.group(3))
     # (3) cifras en línea del diccionario
+    seccion = None   # archivo de la sección del diccionario en curso
     for i in range(0, inicio_8):
+        ms = RE_DICC_ARCHIVO.match(lineas[i])
+        if ms:
+            seccion = ms.group(1)
+            continue
+        if lineas[i].startswith("## "):
+            seccion = None
         m = re.match(r"\|\s*`(\w+)`\s*\|", lineas[i])
         if not m:
             continue
-        c = conteo(tablas, m.group(1))
+        col = m.group(1)
+        # origen declarado (copia) > archivo de la sección > primer archivo con la columna (comportamiento v0.1)
+        archivo = origenes.get((seccion, col)) or (seccion if seccion in tablas and col in tablas[seccion][0] else None)
+        c = conteo(tablas, col, archivo)
         if c is None:
             continue
+        for mm in RE_EN_LINEA.finditer(lineas[i]):
+            if mm.group(1) in c:
+                cubre(i, mm, 3)
         poner(i, RE_EN_LINEA.sub(lambda mm: f"`{mm.group(1)}`{mm.group(2)}{fmt(c[mm.group(1)])}"
                                  if mm.group(1) in c else mm.group(0), lineas[i]))
     # (4) versión del parser
@@ -132,7 +171,7 @@ def main():
     texto = cb.read_text(encoding="utf-8")
     lineas = texto.split("\n")
     version_parser = RE_VERSION_PARSER.search(Path(a.parser).read_text(encoding="utf-8")).group(1)
-    cambios = actualizar(lineas, cargar(Path(a.outputs)), version_parser)
+    cambios = actualizar(lineas, cargar(Path(a.outputs)), version_parser, cargar_origenes())
 
     print(f"actualizar_codebook v{__version__} · parser v{version_parser} · {len(cambios)} línea(s) con cifras distintas")
     for n, viejo, nuevo in cambios:

@@ -1,0 +1,144 @@
+id,documento,ancla,tipo,fuente,selector,numero,columnas,universo,hasta,conocidas,nota
+R01,README.md,**Universo procesable:** ,distintos,csjn_casos.csv:tomo,,,,,,,
+R02,README.md,**Casos:** ,universo,casos,,1,,,,,
+R03,README.md,**Casos:** ,universo,fallos,,2,,,,,
+R04,README.md,**Casos:** ,conteo,tipo_entrada,sumario_con_link,3,,,,,
+R05,README.md,**Casos:** ,conteo,tipo_entrada,sumario_editorial,4,,,,,
+R06,README.md,**Votos individuales:** ,universo,votos,,,,,,,
+R07,README.md,**Zonas de texto:** ,universo,zonas,,,,,,,
+R08,README.md,**Zonas editoriales:** ,universo,editorial,,,,,,,
+R09,README.md,**Normas citadas:** ,universo,normas,,,,,,,
+R10,README.md,| Posición de cada juez | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,acuerdo,kappa",,,,
+R11,README.md,| Mérito (fondo / no fondo) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa",,,,
+R12,README.md,| Disposición | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa",,,,
+R13,README.md,| Queja | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
+R14,README.md,| Vía del recurso | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
+R15,README.md,en las dos fuentes; ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"conjuntos_distintos,fallos",, fallos tienen,,
+R16,README.md,300 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, y ,,
+R17,README.md,300 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", este último",,
+R18,README.md,`is_merit_decision = 1`: ,conteo,is_merit_decision,1,1,,,,,
+R19,README.md,`is_merit_decision = 1`: ,porcentaje,is_merit_decision,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R20,README.md,· `= 0`: ,conteo,is_merit_decision,0,1,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios como 0)
+R21,README.md,· `= 0`: ,porcentaje,is_merit_decision,0,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R22,README.md,`es_revision_fondo = si`: ,conteo,es_revision_fondo,si,,,,,,
+R23,README.md,`is_originaria = 1`: ,conteo,is_originaria,1,1,,,,,
+R24,README.md,`is_originaria = 1`: ,porcentaje,is_originaria,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R25,README.md,Distribución sobre los ,universo,casos,,,,,,,
+R26,README.md,`no_fondo` ,distribucion,disposicion,,,,casos,,,el texto nombra la base: “sobre los 5.894 casos”
+R27,README.md,`admisibilidad`: ,distribucion,admisibilidad,,,,,,sin_marcador;*%,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra; sin_marcador cuenta los 162 sumarios
+R28,README.md,`INADMISIBLE_SIN_CAUSAL_EXPLICITA` ,distribucion,causa_inadmisibilidad,,,,,,,
+R29,README.md,admisibilidad = inadmite` (,conteo,admisibilidad,inadmite,1,,,,,
+R30,README.md,admisibilidad = inadmite` (,porcentaje,admisibilidad,inadmite,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R31,README.md,admisibilidad = inadmite` (,universo,casos,,3,,,,,
+R32,README.md,`via_recurso`: ,distribucion,via_recurso,,,,,,(vacio);*%,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra; el vacío cuenta los 162 sumarios
+R33,README.md,`es_queja = 1`: ,conteo,es_queja,1,1,,,,,
+R34,README.md,`es_queja = 1`: ,porcentaje,es_queja,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R35,README.md,`queja_resultado` (sobre las quejas): ,distribucion,queja_resultado,parcial,,,,,,
+R36,README.md,`civil_comercial` ,distribucion,materia,,,,, · vacío,,
+R37,README.md,`penal_cambiario` ,conteo,materia,(vacio),2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios)
+R38,README.md,`penal_cambiario` ,porcentaje,materia,(vacio),3,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R39,README.md,`sin_clasificar` ,conteo,materia_capa,sin_clasificar,1,,,,,
+R40,README.md,`sin_clasificar` ,conteo,materia_capa,no_aplica,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (los 162 son los sumarios)
+R41,README.md,Rol del recurrente (10 valores): ,distribucion,recurrente_rol,,,,, · sin rol,,
+R42,README.md,· sin rol ,conteo,recurrente_rol,(vacio),,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios)
+R43,README.md,(`csjn_casos_epilogo.csv`): ,conteo,epilogo_status,ok,1,,,,,
+R44,README.md,(`csjn_casos_epilogo.csv`): ,universo,fallos,,2,,,,,
+R45,README.md,(`csjn_casos_epilogo.csv`): ,porcentaje,epilogo_status,ok,3,,,,,
+R46,README.md,· `competencia` ,distribucion,outcome,linea,,,,,,
+R47,README.md,`unanime` ,distribucion,voting_pattern,,,,,,,
+R48,README.md,`posicion` (votos): ,distribucion,posicion,,,,,,,
+R49,README.md,← dataset de casos (,universo,casos,,,,,,,
+R50,README.md,← votos individuales (,universo,votos,,,,,,,
+R51,README.md,← zonas de texto por caso (,universo,zonas,,,,,,,
+R52,README.md,← zonas editoriales por tomo (,universo,editorial,,,,,,,
+R53,README.md,csjn_casos_normas.csv      ← normas citadas (,universo,normas,,,,,,,
+C01,CODEBOOK.md,| Cases (total entries) | ,universo,casos,,,,,,,
+C02,CODEBOOK.md,| Full rulings (*fallos*) | ,universo,fallos,,,,,,,
+C03,CODEBOOK.md,(`sumario_con_link`) | ,conteo,tipo_entrada,sumario_con_link,,,,,,
+C04,CODEBOOK.md,(`sumario_editorial`) | ,conteo,tipo_entrada,sumario_editorial,,,,,,
+C05,CODEBOOK.md,| Individual votes | ,universo,votos,,,,,,,
+C06,CODEBOOK.md,| Text zones | ,universo,zonas,,,,,,,
+C07,CODEBOOK.md,| Volumes (tomos) covered | ,distintos,csjn_casos.csv:tomo,,,,,,,
+C08,CODEBOOK.md,| Source files | ,distintos,csjn_casos.csv:source_file,,,,,,,
+C09,CODEBOOK.md,| Distinct judge names in `csjn_casos_votos.csv` | ,distintos,juez,,,,,,,
+C10,CODEBOOK.md,"operative clause, separate votes), ",distintos,csjn_casos_normas.csv:caso_id_canonico,,,,,,,
+C11,CODEBOOK.md,(162 null; ,conteo,tribunal_origen,SIN_TRIBUNAL_ORIGEN,,,,,,
+C12,CODEBOOK.md,Art. 117 of the Constitution). ,conteo,is_originaria,1,,,,,,
+C13,CODEBOOK.md,after a denied extraordinary appeal). ,conteo,es_queja,1,,,,,,
+C14,CODEBOOK.md,"(concurring with separate reasoning) votes. Counts vote headers, not judges (sum over the file: ",suma,n_votos_svoto,,,,,,,
+C15,CODEBOOK.md,"Number of dissenting votes. Counts vote headers, not judges (sum over the file: ",suma,n_disidencias,,,,,,,
+C16,CODEBOOK.md,judges in dissent: ,conteo,posicion,en disidencia|en disidencia parcial,,,,,,
+C17,CODEBOOK.md,(`n_titulares == 5`). ,conteo,is_full_bench,1,,,,,,
+C18,CODEBOOK.md,(as opposed to procedural dismissals). ,conteo,is_merit_decision,1,,,,,,
+C19,CODEBOOK.md,· null ,conteo,via_recurso,(vacio),,,casos,,,"conteo sobre el archivo completo, como las tablas de §8"
+C20,CODEBOOK.md,Exactly **,conteo,admisibilidad,inadmite,1,,,,,
+C21,CODEBOOK.md,Exactly **,conteo,causa_inadmisibilidad,(no_vacio),2,,,,,
+C22,CODEBOOK.md,truncated to its first ,no_verificable,,,1,,,,,parámetro del pipeline (límite de caracteres de texto_voto)
+C23,CODEBOOK.md,truncated to its first ,no_verificable,,,2,,,,,requiere medir el largo de texto_voto
+C24,CODEBOOK.md,truncated to its first ,universo,votos_con_texto,,3,,,,,
+C25,CODEBOOK.md,it equals `wc_votos` in ,no_verificable,,,1,,,,,"control M71 (suma de wc_voto por voto distinto = wc_votos), sin implementar en el candado"
+C26,CODEBOOK.md,it equals `wc_votos` in ,no_verificable,,,2,,,,,"control M71, sin implementar en el candado"
+C27,CODEBOOK.md,judges without a separate vote (,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
+C28,CODEBOOK.md,within a ruling**: ,universo,votos_con_texto,,1,,,,,
+C29,CODEBOOK.md,within a ruling**: ,universo,votos_distintos,,2,,,,,
+C30,CODEBOOK.md,within a ruling**: ,no_verificable,,,3,,,,,requiere contar firmantes por voto
+C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"conteo sobre el archivo completo, como las tablas de §8"
+C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
+C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
+C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,*,M78 (c): §8 conserva el κ anterior de reenvia (0.408); §9 y el archivo de resultados dicen 0.458
+C35,CODEBOOK.md,Counts as of parser v45.0 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
+C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
+C37,CODEBOOK.md,every row with a separate-vote text (,universo,votos_distintos,,2,,,,,
+C38,CODEBOOK.md,null for the remaining ,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
+C39,CODEBOOK.md,only one signer per vote was classified (,no_verificable,,,1,,,,,cifra histórica (hasta parser v44.1)
+C40,CODEBOOK.md,`materia` values (when classified): ,distribucion,materia,,,,,; null,,
+C41,CODEBOOK.md,; null (,conteo,materia,(vacio),,,casos,,,"conteo sobre el archivo completo, como las tablas de §8"
+C42,CODEBOOK.md,9. Reliability >> | `es_revision_fondo` | ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=es_revision_fondo,,"n,acuerdo,kappa,ic95_lo,ic95_hi",,,,
+C43,CODEBOOK.md,9. Reliability >> | `via_recurso` | ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=via_recurso,,"n,acuerdo,kappa,ic95_lo,ic95_hi",,,,
+C44,CODEBOOK.md,9. Reliability >> | `disposicion` | ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=disposicion,,"n,acuerdo,kappa,ic95_lo,ic95_hi",,,,
+C45,CODEBOOK.md,9. Reliability >> | `parte_ganadora` | ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,"n,acuerdo,kappa,ic95_lo,ic95_hi",,,,
+C46,CODEBOOK.md,9. Reliability >> | `reenvia` | ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"n,acuerdo,kappa,ic95_lo,ic95_hi",,,,
+C47,CODEBOOK.md,The previous published values (,no_verificable,,,,,,) predate,,valores publicados antes de H224 (históricos)
+C48,CODEBOOK.md,access signals (≈,no_verificable,,,1,,,,,consistencia del reetiquetado; sin archivo de resultados en el repo
+C49,CODEBOOK.md,remains capped below ,no_verificable,,,1,,,,,no es una cifra del dataset (techo teórico de κ)
+C50,CODEBOOK.md,9.1 External validation >> | `posicion` (justice × ruling) | vote blocks | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,_,_,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C51,CODEBOOK.md,9.1 External validation >> | `es_queja` | `tipo_recurso` = queja | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C52,CODEBOOK.md,9.1 External validation >> | `disposicion` | `sentido` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C53,CODEBOOK.md,9.1 External validation >> | `es_revision_fondo` (merit / non-merit) | `sentido` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C54,CODEBOOK.md,9.1 External validation >> | `via_recurso` | `tipo_recurso` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C55,CODEBOOK.md,is not counted as a disagreement. ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"conjuntos_distintos,fallos",, rulings have different,,
+C56,CODEBOOK.md,(`sin_firma`: ,conteo,voting_pattern,sin_firma,1,,,,,
+C57,CODEBOOK.md,(`sin_firma`: ,porcentaje,voting_pattern,sin_firma,2,,,,,
+C58,CODEBOOK.md,not ISO. ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “311 entries”
+C59,CODEBOOK.md,not ISO. ,porcentaje,date,(vacio),2,,casos,,,el texto nombra la base: “311 entries”
+C60,CODEBOOK.md,**Non-normalized lower courts.** ,conteo,tribunal_origen_status,sin_marcador,,,,,,
+C61,CODEBOOK.md,uses a provisional schema; ,conteo,tipo_voto_sep,indeterminado,1,,votos_distintos,,,el texto nombra la base: “distinct separate votes”
+C62,CODEBOOK.md,uses a provisional schema; ,universo,votos_distintos,,2,,,,,
+C63,CODEBOOK.md,uses a provisional schema; ,porcentaje,tipo_voto_sep,indeterminado,3,,votos_distintos,,,el texto nombra la base: “distinct separate votes”
+C64,CODEBOOK.md,uses a provisional schema; ,conteo,tipo_voto_sep,indeterminado,4,,,,,
+C65,CODEBOOK.md,uses a provisional schema; ,universo,votos_con_texto,,5,,,,,
+C66,CODEBOOK.md,uses a provisional schema; ,porcentaje,tipo_voto_sep,indeterminado,6,,,,,
+C67,CODEBOOK.md,who keeps the right `posicion` but no text; ,conteo,posicion,según su voto|en disidencia|en disidencia parcial,2,,,,,
+D01,_meta/dataverse/README.md,| `csjn_casos.csv` | ,filas,csjn_casos.csv,,,,,,,
+D02,_meta/dataverse/README.md,| `csjn_casos_recursos.csv` | ,filas,csjn_casos_recursos.csv,,,,,,,
+D03,_meta/dataverse/README.md,| `csjn_casos_votos.csv` | ,filas,csjn_casos_votos.csv,,,,,,,
+D04,_meta/dataverse/README.md,| `csjn_casos_materia.csv` | ,filas,csjn_casos_materia.csv,,,,,,,
+D05,_meta/dataverse/README.md,| `csjn_casos_partes.csv` | ,filas,csjn_casos_partes.csv,,,,,,,
+D06,_meta/dataverse/README.md,| `csjn_casos_normas.csv` | ,filas,csjn_casos_normas.csv,,,,,,,
+D07,_meta/dataverse/README.md,| `csjn_casos_textos.csv` | ,filas,csjn_casos_textos.csv,,,,,,,
+D08,_meta/dataverse/README.md,| `csjn_casos_zonas.csv` | ,filas,csjn_casos_zonas.csv,,,,,,,
+D09,_meta/dataverse/README.md,| `csjn_casos_epilogo.csv` | ,filas,csjn_casos_epilogo.csv,,,,,,,
+D10,_meta/dataverse/README.md,| `csjn_casos_editorial.csv` | ,filas,csjn_casos_editorial.csv,,,,,,,
+D11,_meta/dataverse/README.md,Of the ,universo,casos,,1,,,,,
+D12,_meta/dataverse/README.md,Of the ,universo,fallos,,2,,,,,
+D13,_meta/dataverse/README.md,Of the ,conteo,tipo_entrada,sumario_con_link|sumario_editorial,3,,,,,
+D14,_meta/dataverse/README.md,| Position of each justice | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,acuerdo,kappa",,,,
+D15,_meta/dataverse/README.md,| Merit review (yes / no) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa",,,,
+D16,_meta/dataverse/README.md,| Disposition | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa",,,,
+D17,_meta/dataverse/README.md,| *Queja* (yes / no) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
+D18,_meta/dataverse/README.md,| Appeal type | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
+D19,_meta/dataverse/README.md,justices present in both sources; ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"conjuntos_distintos,fallos",, rulings have different,,
+D20,_meta/dataverse/README.md,300 rulings applies (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, and ,,
+D21,_meta/dataverse/README.md,300 rulings applies (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", the latter",,
+D22,_meta/dataverse/README.md,`materia` is incomplete (,porcentaje,materia,(vacio),,,casos,,,el texto nombra la base: “of entries”
+X01,CODEBOOK.md,,excepcion_tipo,csjn_casos.csv:dictamen_presente,,,,,,*,"M78 (b): el CODEBOOK declara boolean; el CSV trae True, False y 0 (el 0, en los 162 sumarios)"

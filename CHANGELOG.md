@@ -2,6 +2,16 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H231 (2026-12-05)
+
+- `scripts/tests/check_documentacion.py` v0.2, nuevo (solo lectura): candado que compara README, CODEBOOK, MAPA y el README de Dataverse con los CSV canónicos. Siete chequeos: tablas y cifras en línea del CODEBOOK (vía `actualizar_codebook.py`), variables declaradas, documentadas y con su tipo, versiones de scripts, copias denormalizadas, cifras declaradas, cobertura de cifras sin declarar y valores fuera de universo. Sobre v45.0: 305 cifras declaradas, 286 coinciden, 19 discrepancias conocidas más una de tipo (M78), 0 cifras sin declarar.
+- `_meta/documentacion/`, nuevo: `variables.csv` (114 columnas con archivo de origen y universo), `cifras_documentadas.csv` (143 filas; dice dónde está cada cifra, no la guarda) y `versiones_historicas.csv` (21 menciones de versiones viejas que son históricas a propósito).
+- `correr_pipeline.py` 1.1→1.2 (MINOR): (1) el candado corre después del manifest; en `--regolden` un fallo frena la corrida con el golden y el sello ya hechos, en la corrida normal solo informa; (2) el corpus-drift pasa de abort a alerta, al inicio y al final de la corrida; `--ignorar-corpus-drift` queda sin efecto.
+- `scripts/auxiliares/actualizar_codebook.py` 0.1→0.2: las cifras en línea del diccionario se miden en el archivo de la sección donde está documentada la variable, o en el de origen si la columna es una copia; antes, en el primer archivo por orden alfabético que tuviera la columna. Sobre v45.0 el resultado no cambia (`--check` CLEAN).
+- `README.md` y `MAPA.md`: versión del orquestador (1.2) y descripción del corpus-drift como alerta y del candado. Sin cambios en las cifras: las discrepancias quedan registradas en M78.
+- `DEUDA_TECNICA.md`: M78 nuevo.
+- Sin cambios en parser, derivers, outputs canónicos, golden ni manifest. Sin regolden.
+
 ## H229 (2026-11-23)
 
 - `parser.py` v44.1→45.0 (MAJOR, cambia el schema de `csjn_casos_votos.csv`): B193, votos firmados por varios jueces, opción C por decisión del operador. `detectar_votos_disidencias` registra un marcador por cada juez nombrado en el header lógico del voto (`_header_logico`, `jueces_en_voto_header`); `extraer_textos_votos` da el mismo texto a todos los firmantes; columna nueva `voto_firmantes` al final (jueces del header en el orden impreso, " | "; vacía sin `texto_voto`).

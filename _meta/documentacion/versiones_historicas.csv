@@ -1,0 +1,22 @@
+documento,script,version,ancla,nota
+README.md,parser,43.3,Cifras sobre parser v43.3,versión con la que se calculó la validación contra sjconsulta
+README.md,correr_pipeline,1.0,v1.0 en H179,historia del orquestador
+CODEBOOK.md,parser,22.0,as of the M26 refactor (parser v22.0),refactor M26
+CODEBOOK.md,parser,22.0,M26 refactor (parser v22.0;,refactor M26
+CODEBOOK.md,parser,42.0,"since parser v42.0, H218",desde cuándo existe case_name_cuerpo_fuente
+CODEBOOK.md,parser,43.3,"since parser v43.3 (H226, B180 (b)), a judge",desde cuándo el encabezado completa la firma
+CODEBOOK.md,parser,43.1,"Since parser v43.1 (H225, B178)",variante “por su voto”
+CODEBOOK.md,parser,43.0,"Since parser v43.0 (H225, B177)",regla de disidencia parcial
+CODEBOOK.md,parser,43.3,"Since parser v43.3 (H226, B180 (b)), when the signature",desde cuándo el encabezado completa la firma
+CODEBOOK.md,parser,44.0,"28,044 rows at parser v44.0",cifra histórica
+CODEBOOK.md,parser,44.1,Up to parser v44.1 only one signer,hasta cuándo se clasificaba un solo firmante
+CODEBOOK.md,parser,43.3,Figures as of parser v43.3 (H224),versión con la que se calculó la validación contra sjconsulta
+CODEBOOK.md,parser,43.3,computed at parser v43.3,versión con la que se calculó la validación contra sjconsulta
+CODEBOOK.md,parser,44.0,v44.0 adds 29 rulings,fallos agregados después de la validación
+CODEBOOK.md,parser,44.1,Since parser v44.1 (H228),desde cuándo la tabla lee esas firmas
+CODEBOOK.md,parser,45.0,"Since parser v45.0 (H229, B193)",desde cuándo el voto conjunto lleva el texto en cada firmante
+CODEBOOK.md,parser,45.0,"New in parser v45.0 (H229, B193)",columna voto_firmantes
+CODEBOOK.md,parser,45.0,fixed in parser v45.0,B193
+CODEBOOK.md,extraer_normas,1.2,since extraer_normas v1.2,desde cuándo el voto conjunto se cuenta una vez
+_meta/dataverse/README.md,parser,43.3,Figures computed at parser v43.3,versión con la que se calculó la validación contra sjconsulta
+_meta/dataverse/README.md,parser,18.15,Version 3.0 was produced with parser v18.15,versión 3.0 del dataset
