@@ -20947,3 +20947,44 @@ El operador aprobó la recomendación para las seis candidatas que H233-02 habí
 `generar_tablero_deuda.py` 0.1 → 0.2: modo `fundir ORIGEN DESTINO --sesion HNNN --motivo "..."` y, al final del tablero, la tabla de códigos y nombres viejos que están dentro de otra deuda (19). `deuda/README.md` explica la fusión.
 
 Estado después de esta adenda: 154 deudas abiertas en `deuda/` (107 abiertas, 22 parciales, 13 diseñadas, 11 diferidas y 1 en validación), 48 con "sin verificar desde", 44 que tocan la tesis y 8 que bloquean republicar (7 de ellas sin tocar la tesis). `DEUDA_CERRADA.md` con 127 entradas y 127 líneas de índice. `--check` en [CLEAN]. Ocho commits más en `main` (generador 0.2, uno por cada una de las seis deudas y esta adenda), más el de H233-08.
+
+## H234 — Intentos descartados históricos, pasada U4 (2026-12-05)
+
+**Objetivo:** cargar en `deuda/` los intentos descartados, revertidos o con rollback que estaban en prosa en la BITACORA, el CHANGELOG y la deuda. Sesión documental, sin tocar el pipeline.
+
+### H234-01 — U4.1: búsqueda reproducible
+
+`scripts/auxiliares/buscar_intentos_descartados.py` 0.1, de solo lectura. Busca seis términos (descartado, revertido, rollback, muerto, fallido, no rinde) más ocho parecidos en BITACORA, CHANGELOG, DEUDA_CERRADA y `deuda/CODIGO.md`, y escribe `_meta/deuda/busqueda_intentos_h234.csv` con 332 filas sin repetidos, 319 con términos del núcleo. Salta el índice de DEUDA_CERRADA, las secciones de intentos y el encabezado de datos de cada archivo de `deuda/`. Un bloque idéntico a uno anterior del mismo documento se cuenta una vez.
+
+Líneas del núcleo contra H230 (crudo y sin tramos repetidos). BITACORA 269 y 175 (H230, 253). CHANGELOG 28 y 18 (26). Deuda 126 y 126 (125). H230 no dejó su patrón y la cifra no se reproduce exacta. Una regex simple sin lógica de bloques da 270 y 28.
+
+### H234-02 — U4.2: intentos con código
+
+Se leyeron las 332 filas. Salieron 73 intentos propuestos (32 de deuda abierta, 40 de cerrada y uno de B059, que no tiene entrada) y 91 filas de ruido. La tabla está en `_meta/deuda/intentos_u42_tabla.csv` y la clasificación fila por fila en `intentos_u42_clasificacion.csv`. El operador decidió cargar los tres criterios (intento, diseño descartado, hipótesis refutada) y dejar afuera las cuatro dudosas, que son M27 (causales candidatas del gap), B055 (pipeline paralelo), M46 (fallback heurístico) y B129 (diseño A de H145).
+
+### H234-03 — U4.3: intentos sin código
+
+21 casos en `_meta/deuda/intentos_u43_sin_codigo.csv`. Destinos decididos por el operador. La reversa de H038 (B059) y la de H039 van a B124. Las variantes de dispositivo de H039 van a B149. H040 va a B060, H051 a B024, H080 a B098, H083 a M64, H095 a B104, H114 a M80, H164 a M29, H208 a M58 y H231 a M78. La herramienta paralela de H019 quedó afuera. Siete casos sin deuda (detector de amputación de H017, calibración de H018, sesiones XVI a XXI, H021, PoC v14a de H077, firma zonificada de H053, v17 beta v2) no se cargaron. Tres casos de decisión de alcance o retractaciones (`is_originaria` de H088, F009 y F-AUDITOR-02, H010) tampoco.
+
+### H234-04 — U4.4: carga
+
+`scripts/auxiliares/cargar_intentos_descartados.py` 0.1 lee `_meta/deuda/intentos_aprobados_h234.csv` y escribe las filas en su lugar. Por defecto solo muestra el plan, y con `--aplicar` escribe. No duplica filas al correrlo de nuevo. Cargó 79 filas, 39 en la sección "Intentos descartados" de 21 archivos de deuda abierta y 40 en `deuda/INTENTOS_DE_CERRADAS.md`. El índice generado tiene 82 intentos. `generar_tablero_deuda.py --check` en [CLEAN] y allowlist y append-only en [CLEAN]. No se cambió el estado de ninguna deuda.
+
+### H234-05 — Anotado y no tocado
+
+- El tramo repetido de la BITACORA es mayor que el de H233-06. Los bloques de la copia grande son todos idénticos a uno anterior, unas 8.150 líneas y no solo las 4.137 seguidas. Además H030, H053, H095, H119 y H121 están pegadas dos veces en el resto del archivo. En total 9 tramos y 8.578 líneas.
+- El CHANGELOG también tiene 5 tramos repetidos (676 líneas), por ejemplo el bloque de H058. Tiene además una línea de cerco de código suelta dentro de la entrada H148, que hace que un lector que respete cercos pierda todos los encabezados siguientes.
+- En la BITACORA las sesiones H032 a H042 no tienen encabezado propio y cuelgan de H031 (auditoría de B052). La sesión se infiere del "Pendiente" de cada bloque. El código del contenedor tampoco es confiable en esa zona (B052) ni en H208 a H233 (B136), así que cada asignación se verificó leyendo el bloque.
+- B059 y B081 no tienen entrada propia. El texto de B081 vive en B045 y el de B059 se cita en la entrada de B124.
+- La búsqueda por palabras es una cota inferior. Hay intentos fallidos que no usan esos términos, como la PoC de B074 en H049 o la PoC v2 de B082 en H070.
+- En B045 la mención al "intento previo revertido" de H022 es demasiado vaga para armar una fila.
+
+### H234 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0, sin cambios; golden y manifest sin tocar. No se corrió el pipeline.
+- **Documentación:** 154 deudas abiertas en `deuda/` con 82 intentos descartados en el índice; `generar_tablero_deuda.py --check` en [CLEAN]. `DEUDA_TECNICA.md` no cambió.
+- **Pendiente del operador:** decidir si se quiere un lugar para los intentos sin deuda (hoy el generador no lo permite); numerar las decisiones "sin número" de H233.
+
+**Scripts creados:** `scripts/auxiliares/buscar_intentos_descartados.py` 0.1 y `scripts/auxiliares/cargar_intentos_descartados.py` 0.1; `_meta/deuda/busqueda_intentos_h234.csv`, `intentos_u42_tabla.csv`, `intentos_u42_clasificacion.csv`, `intentos_u43_sin_codigo.csv` e `intentos_aprobados_h234.csv`. Scratch de la sesión en `scripts/diagnostico/H234/` (gitignoreado).
+
+**Commits:** 3 en `main` (los dos scripts con las tablas de la pasada; la carga de los intentos en `deuda/` con el índice; esta entrada).
