@@ -6,6 +6,188 @@ Archivo de la deuda cerrada del proyecto corpus-csjn. Las entradas de este archi
 La regla fue que no quede nada abierto en el cuerpo de la entrada, y que si el residuo se escindió a otro código, la entrada original está cerrada. El criterio aplicado a cada entrada está en `_meta/deuda/inventario_deuda.csv`. La mudanza la hizo `scripts/auxiliares/archivar_deuda_cerrada.py`, que también demuestra con su modo `verificar` que no se perdió ningún byte.
 <!-- H232:agregado:fin -->
 
+<!-- H233:agregado:inicio -->
+**Cambios de H233.** El índice de este archivo estaba hasta H232 en `DEUDA_TECNICA.md` y ahora está acá abajo. Su texto dice "este archivo" porque se escribió allá. Tres entradas cambiaron de código porque compartían número con otra. Son B201 (antes B077), B202 (antes B078) y B203 (antes B079), y la tabla completa está en `deuda/README.md`. Al final de las entradas se agregaron, sin cambios, las 25 que el triage de H233 dio por cerradas o descartadas. Al final del archivo están las secciones que `DEUDA_TECNICA.md` tenía escritas a mano hasta H232. La deuda abierta vive desde H233 en `deuda/`, un archivo por código.
+<!-- H233:agregado:fin -->
+
+<!-- H232:indice:inicio -->
+## Índice de deuda cerrada
+
+Las entradas cerradas de este archivo se mudaron sin cambios a `DEUDA_CERRADA.md` en la sesión H232. Esta lista tiene una línea por entrada mudada, con el título tal como figura allá y la sesión de cierre. Buscando el código en este archivo se ve que la entrada existe, que está cerrada y dónde leerla. Cuando un bug se cierra, su entrada se muda y se agrega su línea acá.
+
+**Entradas mudadas (96)**
+
+- B001 — Bug `pg_fin + 1` del cruzador · cierre 2026-05-09 · DEUDA_CERRADA.md
+- B002 — `fallo_cruza_archivos` calibración (efecto colateral §3.6.a) · cierre 2026-05-09 · DEUDA_CERRADA.md
+- B003 — Hojas complementarias tomos 331-334 (Fase 1) · cierre 2026-05-09 · DEUDA_CERRADA.md
+- B004 — Último fallo del tomo arrastra aparato editorial · cierre 2/5/2026 · DEUDA_CERRADA.md
+- B005 — `RE_APERTURA` estricto doble espacio (parcial) · cierre 2026-05-09 · DEUDA_CERRADA.md
+- B007 — `ok_sin_marcador_apertura` reclasificado (descriptivo) · descarte: reclasificado como fenómeno editorial, no es bug del pipeline · DEUDA_CERRADA.md
+- B008 — Fix 1: V1 como fuente primaria de `case_name_cuerpo` · cierre commit 2adda06 · DEUDA_CERRADA.md
+- B013 — Bug XII: cascada del dispositivo por falso positivo · cierre H035 y H038 · DEUDA_CERRADA.md
+- B029 — `collect_firma_lines` con `max_lines=40` (resuelto por B055) · cierre H062 · DEUDA_CERRADA.md
+- B030 — `detectar_fin_real` excluye solo primeras 5 líneas (= B018) · cierre H062 · DEUDA_CERRADA.md
+- B039 — Tomos antiguos sin `marcador_apertura_siguiente` (descriptivo) · cierre H062 · DEUDA_CERRADA.md
+- B046 — Casos desaparecidos por bloque vacío en cruzador (no manifestado) · cierre H062 · DEUDA_CERRADA.md
+- B060 — Pista 2 de `detectar_fin_real` matchea firmas como sumarios · cierre H040 · DEUDA_CERRADA.md
+- B100 — `FUERA_DE_TERMINO` falso positivo en reposiciones contra resolución de la Corte — CERRADO H093 · cierre H093 · DEUDA_CERRADA.md
+- B101 — `FALTA_SENTENCIA_DEFINITIVA` falso positivo en outcome `otro` (match en dictamen/antecedente, no holding) — CERRADO H094 · cierre H094 · DEUDA_CERRADA.md
+- B102 — `extraer_caso.py` ancla en el volumen equivocado en tomos con volúmenes solapados — CERRADO H094 · cierre H094 · DEUDA_CERRADA.md
+- B103 — `DEPOSITO_PREVIO` falso positivo en revocatorias contra una resolución previa de la Corte — CERRADO H096 · cierre H096 · DEUDA_CERRADA.md
+- B107 — Cascada de `outcome` mal-clasifica negación y «excepción de incompetencia» — CERRADO H103 · cierre H103 · DEUDA_CERRADA.md
+- B108 — `competencia` (incompetencia originaria) cae a `outcome=otro` — CERRADO H104 · cierre H104 · DEUDA_CERRADA.md
+- B109 — Sobre-trigger `inadmisible_280` / `inadmisible_acordada_4` en outcome de quejas desestimadas — CERRADO H106 · cierre H106 · DEUDA_CERRADA.md
+- B112 — `outcome=originaria` era category error (tipo de proceso, no disposición) — CERRADO H104 · cierre H104 · DEUDA_CERRADA.md
+- B113 — `Declarar abstracta` (infinitivo) cae a `otro` en vez de `abstracto` — CERRADO H105 · cierre H105 · DEUDA_CERRADA.md
+- B114 — `tribunal_origen` fragmentado por OCR (corte de línea / running-head) y no normalizado — CERRADO H111 · cierre H111 · DEUDA_CERRADA.md
+- B115 — Merge de fallos por hueco en índice de partes (familia B009) — CERRADO H109 · cierre H109 · DEUDA_CERRADA.md
+- B116 — `pagina_no_en_mapa`: páginas-apertura-de-sección sin header en el mapa (familia B009, lado cuerpo) — CERRADO H110 · cierre H110 · DEUDA_CERRADA.md
+- B117 — Zona `epilogo` absorbe la cola del considerando (cuerpo) a mitad del bloque — CERRADO H184 · cierre H184 · DEUDA_CERRADA.md
+- B118 — `por_ello`/dispositivo truncado por running-head de página (pierde la disposición de fondo) — CERRADO H126 · cierre H126 · DEUDA_CERRADA.md
+- B119 — `is_merit` sobre-incluye NO-fondo (capa disposición) — CERRADO H121 · cierre H121 · DEUDA_CERRADA.md
+- B010 — `RE_CONSIDERANDO` restrictivo + `.match()` con anclaje `^...$` — CERRADO H064 · cierre H064 · DEUDA_CERRADA.md
+- B136 — `is_merit` excluye originaria DE FONDO (premisa SCDB falsa) — golden/eje partyWinning afectados — CERRADO H169 · cierre H169 · DEUDA_CERRADA.md
+- B138 — `RE_RECHAZA_REC` sobre-dispara en la denegatoria de acceso pura → `es_revision_fondo=si` espurio — CERRADO H175 · cierre H175 · DEUDA_CERRADA.md
+- B141 — Falso terminador de oración en el chunk de `_barrer`: inicial anonimizada / numeral romano a fin de línea truncaba el dispositivo — CERRADO H174 · cierre H174 · DEUDA_CERRADA.md
+- B143 — FP latente del gate: «nulidad de todo lo actuado» (nulidad DE ACTUACIONES) cuenta como fondo vía el alt window-free de DISP — CERRADO H177 · EXTENDIDO v1.18 H181 · cierre H177 · DEUDA_CERRADA.md
+- B019 — `detectar_fin_real` off-by-one en firmas multilínea — CERRADO H223 · cierre H223 · DEUDA_CERRADA.md
+- B032 — `RE_VOTO_HDR` requiere "Señor[es]" / "Vicepresidente" / etc. — CERRADO H063 · cierre H063 · DEUDA_CERRADA.md
+- M01 — Re-recorrer parser y actualizar PIPELINE.md — CERRADO H062 · cierre H062 · DEUDA_CERRADA.md
+- M05 — Verificación caso-a-caso de identidad de los 32 oks de XXI-v — CERRADO H062 · cierre H062 · DEUDA_CERRADA.md
+- M09 — Detección sin constraint de zona (deuda arquitectónica) — APLICADO H064 · cierre H064 · DEUDA_CERRADA.md
+- M16 — Refacción del explorador Streamlit para auditoría a ojo — CERRADO H186 · cierre H186 · DEUDA_CERRADA.md
+- B063 — Conjueces faltantes en JUECES_CONOCIDOS ✓ CERRADO · cierre H043 · DEUDA_CERRADA.md
+- B064 — LUIS CÉSAR OTERO no matchea pese a estar en JUECES_CONOCIDOS ✓ CERRADO · cierre H043 · DEUDA_CERRADA.md
+- B066 — RE_VOTO_HDR/RE_DISID_HDR: "juez/jueza" requiere filtro posicional — INVALIDADO · cierre H044 · DEUDA_CERRADA.md
+- B067 — Tier 3: dispositivo retry sin techo ✓ CERRADO · cierre H044 · DEUDA_CERRADA.md
+- B068 — Moliné O'Connor en JUECES_CONOCIDOS — CANCELADO · cierre H045 · DEUDA_CERRADA.md
+- B201 (antes B077, H066 a H068) — Quiebres de línea con guión rompen detección de outcomes — APLICADO H066 · cierre H066 · DEUDA_CERRADA.md
+- B202 (antes B078, H066 a H068) — RE_ACORDADA_4 no captura "art. N de la acordada 4/2007" — APLICADO H066 · cierre H066 · DEUDA_CERRADA.md
+- B203 (antes B079, H066 a H068) — MERIT_OUTCOMES incompleto en classify_outcome — CERRADO H067 · cierre H067 · DEUDA_CERRADA.md
+- B083 — considerando_text incluye residuo_caso_anterior — CERRADO H071 · cierre H071 · DEUDA_CERRADA.md
+- B084 — Tier 4 dispositivo "así se resuelve" — CERRADO H071 · cierre H071 · DEUDA_CERRADA.md
+- B085 — 7 "Por ello" genuinos no detectados por Tier 1/2/3 — CERRADO H072 · cierre H072 · DEUDA_CERRADA.md
+- B087 — 4 unanime que deberían ser segun_su_voto (wcM≤4) — CERRADO H072 · cierre H072 · DEUDA_CERRADA.md
+- B088 — 330_p2849 linea_fin_real desbordada al índice editorial (110k wc) — CERRADO H072 · cierre H072 · DEUDA_CERRADA.md
+- B091 — classify_outcome no detecta "revoca" en textos con "tribunal resuelve" — CERRADO H073 · cierre H073 · DEUDA_CERRADA.md
+- B093 — Pista 1 falsa carátula por token genérico en citas del cuerpo — CERRADO H073 · cierre H073 · DEUDA_CERRADA.md
+- B094 — Pista 1 forward matchea firma de juez como carátula del siguiente — CERRADO H074 · cierre H074 · DEUDA_CERRADA.md
+- M11 — Versionar scripts canónicos con __version__ — CERRADO H076 · cierre H076 · DEUDA_CERRADA.md
+- M12 — Harness de regresión del parser (red para refactor) — APLICADO H084 · cierre H084 · DEUDA_CERRADA.md
+- M13 — Descomposición de procesar_archivo (función monstruo) — CERRADO H091 · cierre H091 · DEUDA_CERRADA.md
+- M14 — Manifiesto de procedencia del pipeline (trazabilidad) — IMPLEMENTADO H087 · cierre H087 · DEUDA_CERRADA.md
+- B122 — Zonificador: dispositivo cortado/ausente, carátula faltante, contaminación entre fallos — CERRADO H126 (dispositivo truncado) · cierre H126 · DEUDA_CERRADA.md
+- B145 — `RE_MARK_REC` de derivar_partes sin tolerancia «y fundado»: gramática v1 gemela de la reemplazada en extraer_epilogos — CERRADO H187 · cierre H187 · DEUDA_CERRADA.md
+- M21 — Recuperación del `por_ello` truncado: skip en `_barrer` (F1) + masking del banner (F2) + skip de RE_PAGE_HEADER (F3) — CERRADA H181 (F1 H126 · F2 H138, cerrada H232 · F3 H181) · cierre H181 · DEUDA_CERRADA.md
+- B124 — `por_ello` mislocalizado: `_barrer` ancla el PRIMER "Por ello", no el del dispositivo — CERRADO H130 · cierre H130 · DEUDA_CERRADA.md
+- B127 — Dispositivo bifásico (admisibilidad + fondo) — CERRADO H139 (premisa refutada: `search` es global) · cierre H139 · DEUDA_CERRADA.md
+- B128 — `extraer_caso.py` stale post-H113: lee `considerando_text`/`por_ello_text` de `csjn_casos.csv`, que ya no los tiene — CERRADO H135 · cierre H135 · DEUDA_CERRADA.md
+- M25 — `parte_ganadora`: detector real del texto en vez de derivarla de la disposición — DESCARTADO H158 (lockeado) · cierre H158 · DEUDA_CERRADA.md
+- B129 — Falso inoficioso: `result\w+ inoficioso` (dictamen PGN) clasifica revocación como `abstracto` — CERRADO H145 · cierre H145 · DEUDA_CERRADA.md
+- B131 — `nulidad del auto de concesión` puede clasificarse como fondo — CERRADO H143 · cierre H143 · DEUDA_CERRADA.md
+- B133 — `clasificador_admision` sub-marca la cuestión abstracta (mootness) como NO inadmite — CERRADO H148 · cierre H148 · DEUDA_CERRADA.md
+- B135 — `is_originaria` SUBDETECTA: señal de demanda originaria disponible pero no usada en el gate — CERRADO COMPLETO H181 ((a)+(b) H172 · (c) H181) · cierre H181 · DEUDA_CERRADA.md
+- M39 — Eje de mérito bicapa divergente: `is_merit` ⟺ `es_revision_fondo` (234 mismatches, taxonomía M1-M5 cerrada) — CERRADA H178 (paso 3 ejecutado; divergencia 0; D1 retirado) · cierre H178 · DEUDA_CERRADA.md
+- M42 — Orquestador del pipeline: script único que corra la cadena completa en orden — CERRADO H179 · cierre H179 · DEUDA_CERRADA.md
+- M43 — Paquete de re-validación pre-Dataverse: re-κ ciego n300 + κ de es_de_fondo — CERRADA POR REEMPLAZO H224 · cierre H224 · DEUDA_CERRADA.md
+- B148 — Detector de firma sobre-extiende: cuerpo/dictamen/cabeza denso en nombres etiquetado como `firma` — CERRADO H193 · cierre H193 · DEUDA_CERRADA.md
+- B149 — Detector de dispositivo se pierde «Que por lo expuesto… se hace lugar/resuelve» — CERRADO H194 (fix A, parser v30.0) · cierre H194 · DEUDA_CERRADA.md
+- B151 — Ancla del índice de nombres degradada por OCR: entradas pegadas → fallos fantasma + polución de `nombres_indice` — CERRADO H189 · cierre H189 · DEUDA_CERRADA.md
+- M46 — Suplemento editorial del catálogo: fe de erratas curada para fallos que el índice oficial omite — IMPLEMENTADO H189 · cierre H189 · DEUDA_CERRADA.md
+- B153 — Conjueces no reconocidos en la firma: paneles subcontados — CERRADO H191 · cierre H191 · DEUDA_CERRADA.md
+- B154 — Conjueces/variantes residuales destapados por el ciclo H191 (Müller, Leal-«M.», candidatos del top de desconocidos) — CERRADO H192 · cierre H192 · DEUDA_CERRADA.md
+- B159 — Zona `dictamen` sin cierre engulle el fallo entero — CERRADO H196 (clase B; clase A escindida → B161) · cierre H196 · DEUDA_CERRADA.md
+- M49 — Legibilidad de las capas de materia: rename semántico de `materia_capa` — APLICADO H210 · cierre H210 · DEUDA_CERRADA.md
+- B162 — Variantes T1 FP-narrativas ({en_consecuencia, atento_a}) sobre-extienden `dispositivo` — CERRADO H197 · cierre H197 · DEUDA_CERRADA.md
+- B172 — `find_case_name` (fallback de `case_name_cuerpo`) sin guards de forma: devuelve citas y fragmentos del dictamen — CERRADO H218 · cierre H218 · DEUDA_CERRADA.md
+- B177 — `parse_firma` descarta el "parcial" del calificador: la disidencia parcial se publica como "en disidencia" — CERRADO H225 · cierre H225 · DEUDA_CERRADA.md
+- B178 — Calificador "por su voto" publicado sin normalizar: dos etiquetas para la misma posición en `posiciones` — CERRADO H225 · cierre H225 · DEUDA_CERRADA.md
+- B180 — Calificador fuera de la línea de firma — CERRADO H226 · cierre H226 · DEUDA_CERRADA.md
+- B181 — Calificador deforme que `RE_CALIFICADOR_FIRMA` no lee, y el juez con calificador se publica como mayoría — CERRADO H223 · cierre H223 · DEUDA_CERRADA.md
+- B182 — Apellido de juez truncado por OCR en la firma, y el juez desaparece del panel — CERRADO H228 · cierre H228 · DEUDA_CERRADA.md
+- B184 — `detectar_juez_en_voto_header` no deshifena el header de dos líneas — CERRADO H226 · cierre H226 · DEUDA_CERRADA.md
+- B185 — Calificador "(SU VOTO)" sin "según" ni "por" en la firma, invisible para `RE_CALIFICADOR_FIRMA` — CERRADO H228 · cierre H228 · DEUDA_CERRADA.md
+- B187 — Firmas con conjueces en orden apellido-nombre (tomo 348) que ningún patrón de `jueces_csjn.csv` lee — CERRADO H228 · cierre H228 · DEUDA_CERRADA.md
+- B191 — Fallo impreso completo clasificado como `sumario_con_link` por una nota al pie ajena — CERRADO H227 · cierre H227 · DEUDA_CERRADA.md
+- B193 — Header de voto conjunto: el marcador guarda un solo juez y los co-firmantes quedan sin `texto_voto` — CERRADO H229 · cierre H229 · DEUDA_CERRADA.md
+- B194 — Apellido compuesto impreso con raya ("García—Mansilla") que el patrón de la tabla no lee — CERRADO H228 · cierre H228 · DEUDA_CERRADA.md
+- B195 — Calificador atribuido al juez anterior cuando entre ambos hay un firmante no reconocido — CERRADO H228 · cierre H228 · DEUDA_CERRADA.md
+- M52 — Performance del parser: prefiltro para JUECES_CONOCIDOS (~55% del runtime en juego) — CERRADO H198 · cierre H198 · DEUDA_CERRADA.md
+
+**Resúmenes de sesión del encabezado y Constancia H184, mudados (37)**
+
+Los resúmenes de sesión que estaban encadenados en el encabezado, y la Constancia H184 (encabezado histórico), están en `DEUDA_CERRADA.md`, sección propia, en el orden en que estaban.
+
+- H228 · resumen de sesión del encabezado (2026-11-22) · DEUDA_CERRADA.md
+- H224 · resumen de sesión del encabezado (2026-11-22) · DEUDA_CERRADA.md
+- H226 · resumen de sesión del encabezado (2026-11-22) · DEUDA_CERRADA.md
+- H225 · resumen de sesión del encabezado (2026-11-22) · DEUDA_CERRADA.md
+- H223 · resumen de sesión del encabezado (2026-11-21) · DEUDA_CERRADA.md
+- H222 · resumen de sesión del encabezado (2026-11-21) · DEUDA_CERRADA.md
+- H221 · resumen de sesión del encabezado (2026-11-21) · DEUDA_CERRADA.md
+- H220 · resumen de sesión del encabezado (2026-07-29) · DEUDA_CERRADA.md
+- H219 · resumen de sesión del encabezado (2026-07-27) · DEUDA_CERRADA.md
+- H218 · resumen de sesión del encabezado (2026-07-26) · DEUDA_CERRADA.md
+- H217 · resumen de sesión del encabezado (2026-07-26) · DEUDA_CERRADA.md
+- H216 · resumen de sesión del encabezado (2026-07-26) · DEUDA_CERRADA.md
+- H214 · resumen de sesión del encabezado (2026-07-25) · DEUDA_CERRADA.md
+- H212 · resumen de sesión del encabezado (2026-07-15) · DEUDA_CERRADA.md
+- H211 · resumen de sesión del encabezado (2026-07-15) · DEUDA_CERRADA.md
+- H210 · resumen de sesión del encabezado (2026-07-15) · DEUDA_CERRADA.md
+- H207 · resumen de sesión del encabezado (2026-07-14) · DEUDA_CERRADA.md
+- H206 · resumen de sesión del encabezado (2026-07-14) · DEUDA_CERRADA.md
+- H205 · resumen de sesión del encabezado (2026-07-14) · DEUDA_CERRADA.md
+- H204 · resumen de sesión del encabezado (2026-07-13) · DEUDA_CERRADA.md
+- H203 · resumen de sesión del encabezado (2026-07-13) · DEUDA_CERRADA.md
+- H202 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H201 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H200 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H199 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H198 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H197 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H196 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H193 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H192 · resumen de sesión del encabezado (2026-07-12) · DEUDA_CERRADA.md
+- H191 · resumen de sesión del encabezado (2026-07-11) · DEUDA_CERRADA.md
+- H190 · resumen de sesión del encabezado (2026-07-11) · DEUDA_CERRADA.md
+- H189 · resumen de sesión del encabezado (2026-07-11) · DEUDA_CERRADA.md
+- H188 · resumen de sesión del encabezado (2026-07-11) · DEUDA_CERRADA.md
+- H187 · resumen de sesión del encabezado (2026-07-11) · DEUDA_CERRADA.md
+- H186 · resumen de sesión del encabezado (2026-07-06) · DEUDA_CERRADA.md
+- H184 · Constancia del encabezado histórico · DEUDA_CERRADA.md
+<!-- H232:indice:fin -->
+<!-- deuda:cierres-desde-H233:inicio -->
+**Entradas cerradas desde H233**
+
+Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tablero_deuda.py cerrar`, una por cierre.
+
+- B009 — `pagina_no_en_mapa` tomos 331-334 (Fase 2 de §3.6.e) · cierre H233 (población vacía) · DEUDA_CERRADA.md
+- B011 — Bug catalográfico `344_p344` (caso aislado) · cierre H233 (no se reproduce) · DEUDA_CERRADA.md
+- B014 — `find_case_name` retrocede y captura citas del dictamen previo (fallback Fix 1) · cierre H218 (duplicada de B172) · DEUDA_CERRADA.md
+- B033 — `cargar_localizados` no filtra `ultimo_del_tomo_sin_fin` · cierre H233 (población vacía) · DEUDA_CERRADA.md
+- B037 — `dictamen_presente == '0'` (string) en `sumario_con_link` · descarte H088 (no es bug) · DEUDA_CERRADA.md
+- M04 — Convención: snapshots cubren todo archivo modificable · cierre H012 (convención adoptada) · DEUDA_CERRADA.md
+- M15 — Validar un patch del parser es A/B sobre texto idéntico, no contra la columna de producción · cierre H093 (regla vigente, no es deuda) · DEUDA_CERRADA.md
+- B054 — Epílogo post-firma no tipificado (catch_all) · cierre H184 (lado parser) · DEUDA_CERRADA.md
+- B055 — Firma multilinea truncada (nombre partido por salto de línea) · cierre H042 · DEUDA_CERRADA.md
+- B065 — Validación cruzada firma↔votos (calificador sin bloque) · cierre H226 (lo implementa M68) · DEUDA_CERRADA.md
+- B069 — detectar_fin_real Pista 1 trunca por tokens comunes · cierre H046 · DEUDA_CERRADA.md
+- A001 — Firma depende de dispositivo (hallazgo arquitectónico) · cierre H047 · DEUDA_CERRADA.md
+- B070 — Pista 1 forward matchea en texto corriente del caso actual · cierre H048 · DEUDA_CERRADA.md
+- B071 — Pista 1 no matchea carátulas ALL CAPS sin tildes · cierre H048 · DEUDA_CERRADA.md
+- B072 — Conjueces faltantes en JUECES_CONOCIDOS · cierre H049 · DEUDA_CERRADA.md
+- B073 — Interacción detectar_fin_real ↔ refinar_inicio_por_titulo · cierre H049 (sin fix) · DEUDA_CERRADA.md
+- B074 — Guarda posicional en búsqueda de firma (superposición de bloques) · cierre H050 · DEUDA_CERRADA.md
+- B075 — Hornos "Roberto Enrique" (conjuez no reconocido) · cierre H228 · DEUDA_CERRADA.md
+- B076 — Firma espuria en sumarios: Pasada 1 no sectoriza heurísticas · cierre H057 · DEUDA_CERRADA.md
+- B077 — Fronteras de caso absorben acordadas/discursos/índice · cierre H058 y H059 · DEUDA_CERRADA.md
+- B079 — Arquitectura editorial: subtipos de índice y parser separado · cierre H061 · DEUDA_CERRADA.md
+- B080 — RE_280_ABREVIADO (CPCCN, C.P.C.C.N.) — POC REVERTIDO H067 · descarte H067 (PoC revertido) · DEUDA_CERRADA.md
+- B082 — classify_outcome corre sobre bloque completo incluyendo disidencias — FIX PARCIAL H070 · cierre H070 (residuo en M10) · DEUDA_CERRADA.md
+- B086 — Fórmulas dispositivas alternativas — FIX PARCIAL H072 · cierre H072 (residuo en B090) · DEUDA_CERRADA.md
+- M22 — `reenvía` desde el dispositivo (validable contra el gold) · cierre sin dato de sesión (residuo en B130) · DEUDA_CERRADA.md
+<!-- deuda:cierres-desde-H233:fin -->
+
 ### B001 — Bug `pg_fin + 1` del cruzador
 
 **Componente:** cruzador.
@@ -573,7 +755,7 @@ Impacto: ±1 juez en 3 casos vs. 2 falsos positivos. No justifica.
 **Referencias:** H045.
 
 ---
-### B077 — Quiebres de línea con guión rompen detección de outcomes — APLICADO H066
+### B201 (antes B077, H066 a H068) — Quiebres de línea con guión rompen detección de outcomes — APLICADO H066
 
 **Componente:** parser (classify_outcome).
 **Origen / fuente del diagnóstico:** H066, análisis de 334_p256 ("mal con- cedido"
@@ -604,7 +786,7 @@ el re-run re-extrae texto desde .md fuente (más preciso que el CSV viejo).
 (merit guard), sin_firma (indirectamente via outcomes).
 
 
-### B078 — RE_ACORDADA_4 no captura "art. N de la acordada 4/2007" — APLICADO H066
+### B202 (antes B078, H066 a H068) — RE_ACORDADA_4 no captura "art. N de la acordada 4/2007" — APLICADO H066
 
 **Componente:** parser (classify_outcome, regex ac4).
 **Origen / fuente del diagnóstico:** H066, auditoría de 40 ac4.
@@ -636,7 +818,7 @@ texto completo). Los 6 fantasmas del CSV viejo desaparecieron (guard
 **Referencias cruzadas:** H066, H067. Subsume el fix de regex parcial de H065.
 
 
-### B079 — MERIT_OUTCOMES incompleto en classify_outcome — CERRADO H067
+### B203 (antes B079, H066 a H068) — MERIT_OUTCOMES incompleto en classify_outcome — CERRADO H067
 
 **Componente:** parser (classify_outcome).
 **Origen / fuente del diagnóstico:** H067, auditoría post re-run B077+B078.
@@ -1526,11 +1708,652 @@ Cuatro de los diez (329_p928, 334_p35, 331_p866, 343_p1800) publican `voting_pat
 **Regresión propia viva:** `poc_m52_literales.py` (scripts/diagnostico/H198/) `--esperar-version 32.1` → E1 versión / E2 tabla 87→74 literales / E3 equivalencia corpus completo / E4 timing.
 **Referencias cruzadas:** M46 (tabla-dato fuente del prefiltro), B154/H192 (tabla 74→87), B148/B153 (historia del predicado), M40. H196 (perfil madre), H198.
 
+### B009 — `pagina_no_en_mapa` tomos 331-334 (Fase 2 de §3.6.e)
+
+**Componente:** cruzador (localizador).
+**Origen / fuente del diagnóstico:** XXI-d del forense. BITACORA H001, H002.
+Causa raíz confirmada en H029 (Fase E).
+**Causa raíz:** los 43 casos tienen `status: pagina_no_en_mapa` y campos
+`archivo` y `linea_inicio` vacíos en `fallos_localizados.csv`. El localizador
+los detecta en el índice editorial del tomo pero no puede anclarlos en el
+cuerpo del `.md` porque el marcador numérico de página no aparece como línea
+standalone. Dos sub-causas verificadas:
+
+- **Sub-causa 1 — hoja complementaria consume la página de inicio de
+  sección mensual:** la página N es una hoja complementaria editorial
+  (separador de mes: "MARZO", "ABRIL", etc.). En el `.md` esa página
+  se renderiza como texto de la hoja complementaria + encabezado de mes
+  sin el número N como línea sola. El caso que el índice editorial ubica
+  en página N arranca en página N+1 con su título limpio. Verificado con
+  `331_p379` (Marzo=379, cuerpo arranca en 380) y `331_p439` (Abril=439).
+
+- **Sub-causa 2 — inicio de volumen sin marcador previo:** el primer caso
+  del volumen arranca antes del primer marcador de página. El índice
+  editorial lo ubica en página 7 (`331_p7`) pero el cuerpo del `.md`
+  no tiene línea `7` standalone antes del título del caso.
+
+**Análisis de saltos en `mapa_paginas.csv` (H029):** script sobre el mapa
+detectó 86 saltos de página (diferencia > 1 entre consecutivos) en todo
+el corpus (tomos 329-348). El patrón es universal, no exclusivo de 331-334.
+Los 43 faltantes coinciden con saltos de esos tomos. Salto negativo aislado
+en `LibroVol338.2.md` (de=1591 a=338, salto=-1253): causa probable OCR
+defectuoso en una página, no sistemático.
+
+**Diagnóstico / evidencia:** 43 casos. Distribución: tomo 331: 11,
+tomo 332: 11, tomo 333: 11, tomo 334: 10. Casos paradigmáticos verificados:
+`331_p7` (Boston Cía. de Seguros c/ Federal Express) — título limpio en
+línea 57 del `.md`, antes de sumarios, dictamen y cuerpo. `331_p379`
+(Villarreal c/ Fernández) — hoja complementaria "MARZO" consume página 379,
+cuerpo arranca en 380.
+
+**Magnitud:** 43/5.862 = 0,73%. Pérdida aceptable, no requiere fix urgente.
+
+**Hallazgo estructural (H029):** el título del caso que aparece antes de los
+sumarios es una señal más robusta que "Vistos los autos" para anclar el
+inicio de cada fallo. `detectar_caratula` del auditor ya implementa esta
+lógica con guardias y detectó correctamente estos títulos en las pruebas.
+Portar esa lógica al parser (Fase F) resolvería también estos 43 casos.
+Requiere muestras representativas de tomos viejos antes de implementar
+(variaciones conocidas: `V.`, mayúsculas, sin separador `c/`/`s/`/`|`).
+
+**Estado de verificación:** `confirmado_cuantificado` (43 casos
+identificados, causa raíz verificada empíricamente en H029).
+**Estado del fix:** **parcialmente resuelto (Fase F, H030).** `cargar_localizados`
+(parser.py) ahora infiere archivo y linea_inicio estimados para los 43 casos
+`pagina_no_en_mapa` usando vecinos del mismo tomo (docstring: "v18 Fase F: los
+fallos con status='pagina_no_en_mapa' ya no se descartan automáticamente"). Los 43
+casos se procesan con localización estimada. El diferencial catálogo-parser
+(5862 vs 5819 = 43) ya no existe: el pipeline produce 5862 casos.
+Residual: la localización estimada puede no ser exacta. La causa raíz
+(marcador de página ausente del .md) sigue sin resolver a nivel de Etapa 1.
+**Referencias cruzadas:** PIPELINE §3.6.c. XXI-d. BITACORA H001, H002,
+H029, H030. ID histórico: era **Bug A** del documento del 2/5.
+
+### B011 — Bug catalográfico `344_p344` (caso aislado)
+
+**Componente:** catálogo.
+**Origen / fuente del diagnóstico:** XXI-j del forense.
+**Causa raíz:** dos entradas distintas del catálogo (`344_p1` con
+`inicio_pag=51`, `344_p344` con `inicio_pag=53`) apuntan al mismo arranque
+del corpus (caso ARAUJO).
+**Diagnóstico / evidencia:** caso aislado. Verificable directamente en
+`catalogo.csv` con filtro `tomo=344` y `caso in ('p1', 'p344')`.
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Validador propuesto:** script de 5 líneas: `df_cat[df_cat['tomo']==344
+& df_cat['caso'].isin(['p1','p344'])]` y verificar `inicio_pag`. Plan.
+**Estado del fix:** no diseñado. Probablemente requiere mirar
+`construir_catalogo.py` para entender por qué dos entradas distintas
+matchean el mismo arranque.
+**Referencias cruzadas:** XXI-j. Sin §X.Y en PIPELINE. Sin ID histórico.
+
+### B014 — `find_case_name` retrocede y captura citas del dictamen previo (fallback Fix 1)
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** XXI-a del forense. Sesión VIII
+(2/5/2026), 6 casos auditados manualmente.
+**Causa raíz:** `find_case_name` (parser.py línea 344,
+`max_back=15, max_back_fallback=60`) retrocede desde `apertura_idx`. Cuando
+el dictamen previo contiene citas doctrinales con `c/`, las captura como
+carátula. También captura cierre del fallo anterior cuando hay página
+compartida.
+**Diagnóstico / evidencia:** 33% del corpus cae al fallback de Fix 1 (B008
+cubre el 67% restante con V1). Casos testigos: 329_p9, 329_p117, 329_p147,
+329_p171, 329_p184, 329_p218.
+**Estado de verificación:** `confirmado_cuantificado` (33% del corpus =
+~1.920 casos).
+**Validador propuesto:** comparar `case_name_cuerpo` vs
+`case_name_cuerpo_legacy` (columna shadow del Fix 1) en los casos donde V1
+no acertó. Cuantificar cuántos del 33% tienen captura espuria de
+dictamen previo. Plan.
+**Estado del fix:** diseñado en sesión VIII: validar contra `primer_token`
+del índice antes de aceptar candidato. Pase 1 con primer_token, pase 2
+fallback al comportamiento actual. Backward compatible. No aplicado.
+**Referencias cruzadas:** XXI-a (segunda mitad). PIPELINE §4.4.i menciona
+Fix 1 pero no el fallback residual. Sin ID histórico.
+
+### B033 — `cargar_localizados` no filtra `ultimo_del_tomo_sin_fin`
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** XXI-o del forense.
+**Causa raíz:** `parser.py` línea 1735. Los casos con status
+`ultimo_del_tomo_sin_fin` entran al loop con `linea_fin` vacía y el
+bloque se extiende hasta el final del archivo, arrastrando todo el
+aparato editorial e inflando word counts.
+**Diagnóstico / evidencia:** XXI-o identifica el mecanismo leyendo código.
+PIPELINE §4.6.g cubre el caso análogo con `fallo_cruza_archivos` (20 casos
+post-fix con outlier máximo `wc_mayoria=105.559`). Probable que B033 sea
+una variante del mismo síndrome.
+**Estado de verificación:** `hipotesis_no_verificada` para el mecanismo
+específico de `ultimo_del_tomo_sin_fin`. La magnitud y los casos
+específicos no están listados.
+**Validador propuesto:** identificar casos con
+`status_localizacion=ultimo_del_tomo_sin_fin` en CSV y verificar
+`word_count`. Comparar contra distribución del corpus. Plan.
+**Estado del fix:** no diseñado. Salida natural análoga a la mitigación
+de §4.6.g: filtrar este status antes de procesar.
+**Nota H062:** en producción normal, `--corpus` siempre se pasa al cruzador,
+por lo que `ultimo_del_tomo_sin_fin` nunca se asigna (se usa
+`ok_cortado_en_indice` o `ultimo_del_tomo` con linea_fin válido). El riesgo
+real es ~0. Degradado a nota/cosmético.
+**Referencias cruzadas:** XXI-o. PIPELINE §4.6.g (dominio relacionado).
+Sin ID histórico.
+
+### B037 — `dictamen_presente == '0'` (string) en `sumario_con_link`
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** PIPELINE §4.6.e.
+**Estado:** ya documentado en PIPELINE. Inconsistencia de tipos en output.
+**Diagnóstico / evidencia:** ver PIPELINE §4.6.e. 164 filas con
+`dictamen_presente == '0'` (string) en lugar de booleano. Coincide
+exactamente con `tipo_entrada == 'sumario_con_link'`.
+**Estado de verificación:** `confirmado_cuantificado`.
+**Validador propuesto:** ya identificado.
+**Estado del fix:** no se aplica — reclasificado no-bug (H088).
+**Nota H088 (reexaminado sobre el corpus actual):** `dictamen_presente=='0'`
+son 193 filas = TODOS los sumarios (160 `sumario_con_link` + 33
+`sumario_editorial`), no solo con_link como decía el diagnóstico viejo; y
+NUNCA aparece en un fallo (los 5669 fallos tienen booleano limpio
+`True`/`False`). El `'0'` es un centinela de "no aplica" para entradas que no
+son fallos, perfectamente segregado por `tipo_entrada`. Forzarlo a `False`
+perdería información (confundiría "no es un fallo" con "fallo sin dictamen").
+NO es bug: a lo sumo incomodidad de tipos en una columna que el análisis
+filtra por `tipo_entrada=='fallo'` igual. Fix NO recomendado.
+**Referencias cruzadas:** PIPELINE §4.6.e. Sin equivalente. Sin ID
+histórico.
+
+### M04 — Convención: snapshots cubren todo archivo modificable
+
+**Lección de la sesión 2026-05-02 (BITACORA H012).** El snapshot inicial
+solo cubrió archivos de raíz, no de `paginas/`. Cuando se aplicó el fix
+Bug D al script de `paginas/`, el original quedó sobrescrito sin backup
+explícito.
+
+**Convención adoptada:** antes de modificar archivo X, copiar X al
+snapshot del día sin asumir que el snapshot inicial cubre todo.
+
+### M15 — Validar un patch del parser es A/B sobre texto idéntico, no contra la columna de producción
+
+**Origen:** H093 (fix B100). Recalcular una función del parser sobre `csjn_casos.csv` NO reproduce producción para los casos cuyo match cae pasado el truncado a 2000 chars de `considerando_text`: la propia detección (p.ej. FUERA) falla sobre texto truncado aunque en producción (texto completo) acierte. Consecuencias observadas: (a) los conteos de cola sobre el CSV son PISO, no producción (H092 reportó 58, producción emitía 72 — los 14 delta); (b) leer un caso truncado puede **dar vuelta el veredicto** a ojo (341_p2027 parecía FP, es TP completo).
+**Regla:** para medir el efecto de un patch del parser, correr A/B `old↔new` de la función sobre EL MISMO texto: el artefacto de truncado se cancela y queda solo el delta del patch. Nunca comparar patched-vs-columna-de-producción (mezcla el patch con el desfase truncado↔completo). La verificación de regresión cero final es el harness sobre texto completo (`check_regresion.py`), no el recálculo sobre el CSV. Para validar a ojo hits truncados, usar `scripts/diagnostico/extraer_caso.py` (texto completo desde el `.md`), nunca el snippet del CSV.
+**Estado:** regla activa.
+**Referencias cruzadas:** H092, H093. B100.
+
+### B054 — Epílogo post-firma no tipificado (catch_all)
+
+**Componente:** parser / auditor.
+**Origen:** sesión H030, observación durante auditoría postfix.
+**Causa raíz:** el bloque post-firma de cada fallo contiene información
+analíticamente valiosa (representación letrada de cada parte, tribunal
+de origen, tribunales intervinientes) que hoy cae en `catch_all` porque
+ni el parser ni el auditor lo tipifican como span propio.
+**Diagnóstico / evidencia:** casos Buttice (329_p5368) y Andreani
+(329_p1301) auditados en H030 — el catch_all final tiene estructura
+consistente y delimitable.
+**Señal de inicio:** primera línea post-firma que matchea
+`Recurso .* interpuesto por` | `Traslado contestado por` |
+`Nombre de la actora` | `Nombre del actor`.
+**Señal de fin:** carátula del caso siguiente o fin de bloque.
+**Impacto:** tribunal de origen hoy se extrae desde el cuerpo del fallo
+(menos confiable); desde el epílogo sería más preciso. Representación
+letrada no se extrae en absoluto — datos para análisis de litigantes
+frecuentes.
+**Estado de verificación:** confirmado_caso_testigo.
+**Validador propuesto:** M06 (verificar persistencia editorial de la
+gramática del epílogo sobre corpus completo) antes de implementar.
+**Estado del fix:** no diseñado.
+**Referencias:** H030, M06.
+
+---
+
+### B055 — Firma multilinea truncada (nombre partido por salto de línea)
+**Componente:** parser.
+**Origen:** sesión H032, auditoría de muestra de 80 casos. Revisado H033, H034, H042.
+**Causa raíz:** `collect_firma_lines` tenía dos problemas: (1) `max_lines=40`
+se agotaba antes de llegar a la firma cuando el dispositivo era largo;
+(2) no tenía guarda de continuación post-started, recolectando texto
+editorial post-firma (secretarios, carátulas, abogados) como parte de
+la firma. Resultado: Tipo 1 (firma contaminada, 189 casos) y Tipo 2
+(firma truncada mid-nombre, 48 casos), total 237 en CSV post-H041.
+**Fix aplicado (H042, commit `e258f66`):**
+- Eliminar `max_lines=40`, usar `len(bloque)` como techo.
+- Guarda de continuación: `_RE_FIRMA_COMPLETA` (regex de apellidos
+  conocidos + calificador opcional + punto) sobre texto acumulado.
+  Cuando el texto acumulado termina en apellido conocido + punto,
+  la firma podría estar completa → guarda estricta (`es_continuacion_firma`).
+  Si no termina en apellido conocido (mid-nombre, abreviatura tipo "M."),
+  seguir recolectando con solo breaks estructurales.
+- Tolerancia a 1 línea vacía intercalada con lookahead.
+**Resultado:** 1262 mejoras (1087 firma limpia, 159 firma con punto, 16
+más jueces), 0 regresiones reales (31 falsas: prod inflado por abogados
+con apellido de juez, headers de disidencia comidos, carátulas). Desconocidos:
+"Ricardo Luis" 196→7, "Juan Carlos" 64→0, "CARMEN M." 52→6.
+**Estado del fix:** **cerrado** (commiteado H042).
+**Residuos conocidos:** 7+4 "Ricardo Luis"/"RICARDO LUIS" y 6 "CARMEN M."
+aún truncados (línea anterior no termina en apellido reconocido por
+`_RE_FIRMA_COMPLETA`). 45 "Estado Nacional" y 21 "Fisco Nacional" como
+desconocidos indican firma_raw con texto post-firma residual.
+**Referencias:** H032, H033, H034, H042, B013.
+---
+### B065 — Validación cruzada firma↔votos (calificador sin bloque)
+**Componente:** parser (validación).
+**Origen:** sesión H042, observación durante auditoría.
+**Causa raíz:** cuando `firma_raw` contiene "(en disidencia)" o
+"(según su voto)", debería existir un bloque correspondiente
+"DISIDENCIA DE..." o "Voto del..." en el caso. Si no existe, la
+firma puede haber sido capturada del lugar equivocado (ej: firma
+de disidencia tomada como firma de mayoría).
+**Impacto:** no cuantificado. Señal de diagnóstico, no bug funcional.
+**Fix propuesto:** agregar validación post-parseo que cruce calificadores
+en firma con votos detectados. Loguear warnings.
+**Estado del fix:** no diseñado.
+**Validación parcial H054:** cruce de `n_jueces` (csjn_casos.csv) vs
+`count(*)` por caso (csjn_casos_votos.csv): 0 discrepancias sobre
+5668 fallos. La dimensión n_jueces↔n_votos está validada. La dimensión
+calificador↔bloque_voto sigue pendiente.
+**Referencias:** H042, H054.
+
+(ya incluido en la primera parte de H032 — no agregar nueva entrada)
+
+---
+### B069 — detectar_fin_real Pista 1 trunca por tokens comunes
+
+**Componente:** parser (`detectar_fin_real`, Pista 1).
+**Origen:** H045, diagnóstico de sin_firma vía visor explorador + PoC.
+**Casos testigo:** 346_p1180 (token "Fisco", cortó 411 líneas),
+346_p1257 (token "Fundación", cortó 399 líneas), 346_p1419 (token
+"Banco", cortó 92 líneas).
+**Síntoma:** `status_fin=fin_dentro_bloque` + `pista_fin=caratula_
+siguiente`. Bloques largos truncados centenares de líneas antes de
+firma y dispositivo.
+**Causa raíz:** Pista 1 busca `primer_token_siguiente` (primer token
+de ≥5 chars de la carátula del caso siguiente) **hacia atrás** desde
+`linea_fin_catalogo`. Palabras comunes en derecho ("Fisco", "Banco",
+"Fundación", "Estado", "Provincia") matchean en citas, cuerpo
+argumentativo y dictámenes → corte falso.
+**Impacto cuantificado (PoC v2 H045):** 201 de 422 sin_firma (47.6%)
+tienen motivo `sin_firma_post_fallo` — la firma no está en el bloque
+porque Pista 1 lo truncó antes. **Causa raíz principal de sin_firma.**
+**Fix propuesto:** Reforzar Pista 1. Opciones:
+  (a) Exigir más de un token coincidente.
+  (b) Largo mínimo mayor para el token.
+  (c) Validar que el match esté en zona de sumario (headers ALL CAPS
+      cortos, no texto corriente).
+  (d) Combinar con firma como contra-señal: si hay firma detectada
+      DESPUÉS del punto de corte candidato, el corte es falso.
+**Prioridad:** ALTA — mayor impacto potencial que cualquier otro fix.
+**Estado:** **CERRADO H046.** Eliminada búsqueda atrás de Pista 1 en
+`detectar_fin_real()`. 277 mejoras, 4 regresiones aceptadas (330_p747,
+330_p4071, 331_p548, 348_p1519). sin_firma 406→148. Cobertura firma
+92.9%→97.4%. Votos 25603→26959.
+**Referencias:** H045, H046. PoC: `scripts/auditoria/B069/poc_b069_v3.py`.
+
+---
+### A001 — Firma depende de dispositivo (hallazgo arquitectónico)
+
+**Componente:** parser (`procesar_archivo`, flujo principal).
+**Origen:** H045, análisis del flujo + PoC firma independiente.
+**Síntoma:** Si `por_ello_idx is None`, `collect_firma_lines()` nunca
+se ejecuta → `firma_raw = ""` → `sin_firma`, aunque la firma exista
+en el bloque.
+**Causa raíz:** Flujo lineal `apertura → considerando → dispositivo
+→ firma` sin fallback inverso. Falla en un eslabón → cascada.
+Dependencia circular: el parser YA usa `linea_es_firma_de_juez()`
+como validación de candidatos de dispositivo (línea ~1776), pero
+después solo busca firma a partir de `por_ello_idx`.
+**Impacto cuantificado (PoC v2 H045):** 43 de 422 sin_firma (10.2%)
+son recuperables buscando firma inversamente con guardas
+(post-zona-fallo, span≥20, excluyendo sumarios).
+**PoC:** `scripts/auditoria/poc_firma_independiente_v2.py`.
+42 unánime + 1 según_su_voto. Tasa cero de falsos positivos con
+guardas v2 (zona de fallo obligatoria + span mínimo).
+**Fix aplicado (H047):** Fallback post-dispositivo en `procesar_archivo`:
+si `firma_parsed["voting_pattern"] == "sin_firma"`, ejecuta
+`buscar_firma_inversa()` desde fin de bloque hacia atrás. Guardas:
+zona de fallo obligatoria (primera apertura/fecha/considerando),
+span mínimo 20 líneas, filtro zona post-firma, retroceso máximo 80.
+A001b: `_encontrar_zona_fallo` cambiada de ÚLTIMA a PRIMERA apertura
+para evitar envenenamiento por marcadores del caso siguiente.
+**Estado:** **CERRADO H047.** 34+1 mejoras, 0 regresiones.
+sin_firma 148→114→113. Votos 26959→27103.
+331_p548 (regresión B069) recuperada por A001.
+**Referencias:** H045, H047. PoC: `scripts/auditoria/A001/poc_a001_v1.py`.
+
+---
+### B070 — Pista 1 forward matchea en texto corriente del caso actual
+
+**Componente:** parser (`detectar_fin_real`, Pista 1 forward).
+**Origen:** H048, inspección de 57 sin_firma_post_fallo.
+**Casos testigo:** 329_p551 (token "Nación" matchea en dispositivo),
+329_p1554 (token "Nación" matchea en "Código Procesal Civil y Comercial
+de la Nación."), 329_p2829 (token "ANSeS" matchea en "ANSeS dedujo
+recurso ordinario de apelación").
+**Síntoma:** `status_fin=fin_extendido_pag_compartida` +
+`pista_fin=caratula_siguiente`. Bloque truncado antes de la firma
+porque Pista 1 forward encuentra el token del caso siguiente en el
+texto corriente del caso actual.
+**Causa raíz:** Pista 1 forward busca `primer_token_siguiente` desde
+`lfc+1` hacia adelante. Tokens comunes en derecho ("Nación", "Provincia",
+"Estado", "ANSeS", "Banco") matchean en dispositivos, considerandos y
+citas de jurisprudencia del caso actual → corte antes de la firma.
+Variante forward del mismo problema que B069 (que era backward).
+**Impacto cuantificado:** 43 de 57 sin_firma_post_fallo (75.4%) tienen
+la firma dentro de 20 líneas post-corte.
+**Fix aplicado (H048):** `_es_texto_corriente()` valida que el match
+de Pista 1 forward NO sea texto corriente. Condiciones (OR):
+  (a) Línea empieza con minúscula (excepto "c/" y "s/").
+  (b) Línea anterior significativa termina con word-split genuino
+      (letra + guión, no puntuación + guión).
+Si es texto corriente, skip y seguir buscando el próximo match.
+6 versiones de PoC (v1 contra-señal firma → v6 texto corriente + tildes).
+**Estado:** **CERRADO H048.** 37 mejoras, 0 regresiones.
+sin_firma 113→76. Votos 27103→27303.
+**Referencias:** H048. PoC: `scripts/auditoria/H048/poc_b070_v6.py`.
+
+---
+### B071 — Pista 1 no matchea carátulas ALL CAPS sin tildes
+
+**Componente:** parser (`detectar_fin_real`, Pista 1).
+**Origen:** H048, investigación de regresiones de B070 v4/v5.
+**Causa raíz:** `primer_token_siguiente` proviene del catálogo con
+tildes modernas ("Administración", "Martínez", "González") pero las
+carátulas en el .md son ALL CAPS sin tildes ("ADMINISTRACION",
+"MARTINEZ", "GONZALEZ"). El regex con `re.I` es case-insensitive
+pero NO tilde-insensitive → no matchea.
+**Impacto:** 19.4% de los tokens (1126/5819) tienen tilde. Antes de
+B070 funcionaban por accidente (el token matcheaba en texto corriente
+donde sí hay tildes). Con B070 los matches falsos se rechazan y la
+carátula real nunca matchea.
+**Fix aplicado (H048):** `_strip_accents()` normaliza tildes (á→a,
+é→e, etc.) en el token y en cada línea antes del regex.
+**Estado:** **CERRADO H048** (incluido en fix B070).
+**Referencias:** H048. Integrado en `poc_b070_v6.py`.
+
+---
+### B072 — Conjueces faltantes en JUECES_CONOCIDOS
+
+**Componente:** parser (JUECES_CONOCIDOS).
+**Origen:** H048, inspección de sin_firma_post_fallo y auditoría v6.
+**Fix aplicado (H049):** 15 conjueces agregados a JUECES_CONOCIDOS y
+`_RE_FIRMA_COMPLETA`:
+  - García Lema, Rabbi-Baldi Cabanillas, Méndez, Montesi, Cossio,
+    Pérez Petit, Romano, Petra Fernández (del listado original H048).
+  - Chausovsky, Schiffrin, Aguilar, Pérez Tognola, Corcuera,
+    Andalaf Casiello, Fernández Gómez (descubiertos en H049).
+  - 5 del listado original no aparecen en firma_raw del corpus:
+    Bertuzzi, Botana, Rivera, Torres, Caballero (no agregados).
+**Resultado:** 21 mejoras, 1 regresión aceptada (346_p610 — firma del
+caso anterior capturada por superposición de bloques, caso ya deficiente
+en baseline). sin_firma 76→74. Votos 27303→27325.
+**Validación:** PoC `poc_b072_diff.py` contra corpus completo.
+**Estado:** **CERRADO H049** (commit `bfad045`).
+
+---
+### B073 — Interacción detectar_fin_real ↔ refinar_inicio_por_titulo
+
+**Componente:** parser (flujo procesar_archivo).
+**Origen:** H048, auditoría de mejoras B070 v6.
+**Investigación H049:** análisis de los 451 lfr_cambio de B070 v6.
+  - 0 casos con lfr_new < linea_inicio.
+  - 0 casos que perdieron firma o cambiaron voting_pattern.
+  - 398 acortaron lfr (corrección B070), 53 extendieron.
+  - Mediana delta: -2 líneas, media: -5.5.
+  - Los 18 casos con span < 10 son bloques cortos legítimos.
+  La inconsistencia lfr < li_refinado es interna al parser (el
+  linea_inicio refinado no se exporta al CSV). No afecta el output.
+**Estado:** **CERRADO H049** sin fix (verificado, sin problemas).
+
+---
+### B074 — Guarda posicional en búsqueda de firma (superposición de bloques)
+
+**Componente:** parser (`detectar_fin_real`, fallback firma_actual).
+**Origen:** H049, análisis de regresión 346_p610 de B072 y clasificación
+de los 74 sin_firma.
+**Problema:** cuando el bloque catálogo incluye residuo del caso anterior
+(firma, tribunal de origen), `linea_es_firma_de_juez` detecta esa firma
+como `firma_actual` del caso corriente, cortando el bloque prematuramente.
+**Fix aplicado (H050, commit `47f2059`):** pre-computar la posición del
+token del título (`primer_token_de_caratula`) en las primeras 15 líneas
+del bloque. Pasar esa posición como `li` a `detectar_fin_real`, de modo
+que `buscar_atras` no alcance la firma del caso anterior.
+Si el título no se encuentra en 15 líneas → li original → baseline idéntico.
+**Iteraciones H050:** 5 versiones de PoC (v1-v5).
+  - v1/v2 H049 (RE_APERTURA guard): bug de implementación desactivaba
+    buscar_atras siempre. 13 mejoras, 7 regresiones (causa: bug de flujo).
+  - v3 (RE_APERTURA guard, rango limitado li+40): 10 mejoras, 6 regresiones
+    (causa: apertura del caso siguiente dentro del bloque grande).
+  - v4 (reordenar refinar_inicio antes de detectar_fin_real): 13 mejoras,
+    15 regresiones (causa: false matches del título en sumarios/citas).
+  - v5 (pre-cómputo título 15 líneas como lower-bound): 5 mejoras,
+    2 "regresiones" (ambas correcciones), 0 regresiones reales. Aplicado.
+**Resultado:** sf 74→69, votos 27325→27335. 5 mejoras + 2 correcciones
+(343_p1388: firma del caso anterior 5→3 jueces correctos; 347_p1378:
+sumario_con_link correctamente reclasificado). 3 MEJORA_JUECES.
+**Estado:** **CERRADO H050** (commit `47f2059`).
+
+---
+### B075 — Hornos "Roberto Enrique" (conjuez no reconocido)
+
+**Componente:** parser (JUECES_CONOCIDOS, _RE_FIRMA_COMPLETA).
+**Origen:** H049 hallazgo lateral, documentado H050.
+**Problema:** "Roberto Enrique Hornos" en 347_p1673 no matchea el regex
+existente (`gustavo\s+m\.?\s*hornos`). Es un conjuez distinto de
+Gustavo M. Hornos. Agravado por guión pegado en OCR: `(según su voto)—`
+sin espacio fusiona el chunk con Rabbi-Baldi en parse_firma.
+**Impacto:** 1 caso, n_jueces 4→5.
+**Fix propuesto:** agregar regex `roberto\s+enrique\s+hornos` a
+JUECES_CONOCIDOS y `roberto` a _RE_FIRMA_COMPLETA.
+**Estado:** Abierto. Prioridad baja.
+
+---
+
+### B076 — Firma espuria en sumarios: Pasada 1 no sectoriza heurísticas
+
+**Componente:** parser.py / `zonificar_bloque()`.
+**Origen:** H056, inspección visual de `329_p94` en explorador v4.1.
+**Causa raíz:** Pasada 1 detecta anclas (`firma_linea`,
+`epilogo_marker`, `sumario_header`) de forma global sobre todo el
+bloque. Las heurísticas de firma (`linea_es_firma_de_juez`) matchean
+dentro de sumarios editoriales: líneas como
+`(Voto del Dr. Juan Carlos Maqueda).` o `Carlos S. Fayt.` al cierre
+de un párrafo de sumario disparan `firma_linea`. Esto fragmenta la
+zona sumario en decenas de segmentos intercalados con firma espuria.
+**Diagnóstico / evidencia:** `329_p94` tiene 17 segmentos de sumario
+y 12 segmentos de firma en la zona pre-apertura. Las firmas son
+líneas de atribución de votos dentro de los sumarios, no firmas
+reales del fallo. Probablemente afecta a cientos de casos (todo fallo
+con sumarios de votos disidentes o según-su-voto).
+**Impacto:** fragmentación de la zona sumario, inflado del conteo
+de segmentos firma, potencial distorsión de métricas basadas en firma.
+No afecta `sin_firma` ni `word_count` porque las firmas espurias
+están en zona pre-apertura. Contamina el análisis de zonas.
+**Fix propuesto:** sectorizar Pasada 1. Primero detectar límites de
+sumario (anclas `sumario_header` son confiables: ALL CAPS con `:` o
+`.`). Después correr `firma_linea` y `epilogo_marker` SOLO fuera de
+regiones de sumario detectadas. Alternativa: post-pass que re-absorba
+firmas dentro de sumarios.
+**Severidad:** media-alta. Afecta calidad de zonificación de muchos
+casos pero no rompe métricas analíticas principales.
+**Estado:** **CERRADO H057.** Flag `_en_sumario` en Pasada 1. -256887 wc firma, +226902 wc sumario. 520 casos, 142615 segmentos (-5166). sin_firma 35→34.
+**Referencias:** H056.
+
+## B077 — Fronteras de caso absorben acordadas/discursos/índice
+
+**Severidad:** media. **Detectado:** H057. **Cerrado:** H058+H059.
+
+Casos ubicados al final de la sección de fallos de un tomo absorbían
+las secciones posteriores (acordadas de la Corte, discursos, índice
+alfabético por materias, índice por nombres de partes).
+`detectar_fin_real` no cortaba antes de estas secciones editoriales.
+
+**Fix aplicado (H058):**
+- Nueva Pista `editorial_siguiente` en `detectar_fin_real`: busca
+  marcadores editoriales (regex `RE_EDITORIAL_ANY`) desde
+  `linea_inicio` hacia adelante. Si encuentra uno, corta en `k - 1`.
+- `RE_EDITORIAL_ANY` excluye `ACORDADAS\s*$` standalone (FP en
+  sumarios temáticos, caso testigo 339_p933). Solo matchea formas
+  no ambiguas: `A C O R D A D A S` (espaciado),
+  `ACORDADAS Y RESOLUCIONES`, `INDICE POR LOS NOMBRES`,
+  `INDICE GENERAL`, `INDICE ALFABETICO POR MATERIAS`, etc.
+- Nuevo output canónico: `csjn_casos_editorial.csv`. Función
+  `extraer_secciones_editoriales()`, independiente del parser.
+- Zonas editoriales en `zonificar_bloque` (Bloque 3) revertidas
+  por regresión (ver B078).
+
+**Fix adicional (H059):**
+- Clasificación `acordada` eliminada en `_tipo_zona_editorial()`:
+  los 67 hits eran todos FP — subsecciones del índice que listaban
+  acordadas bajo headers "ACORDADAS", "A C O R D A D A S". Ahora
+  `RE_EDITORIAL_ACORDADA.match()` devuelve `"indice"`. Las secciones
+  se fusionan con los índices adyacentes.
+- Editorial: 182→53 secciones (49 indice, 4 discurso, 0 acordada).
+
+**Impacto acumulado:** −645 segmentos, +1 voto. 0 regresiones.
+
+**Estado:** cerrado.
+
+## B079 — Arquitectura editorial: subtipos de índice y parser separado
+
+**Severidad:** cosmética→media (escalabilidad). **Detectado:** H058.
+**Ampliado:** H059. **PoC validada:** H060.
+
+El CSV editorial clasifica todos los índices como zona genérica
+`indice`. Falta distinguir subtipos:
+- `indice_partes` (INDICE POR LOS NOMBRES DE LAS PARTES)
+- `indice_materias` (INDICE ALFABETICO POR MATERIAS)
+- `indice_legislacion` (INDICE DE LEGISLACION)
+- `indice_general` (INDICE GENERAL / tabla de contenidos)
+- `acordadas` (ACORDADAS DE LA CSJN / A C O R D A D A S Y R E S O L U C I O N E S)
+- `discurso` (DISCURSOS)
+
+**Problema arquitectural (H059):** los regex de clasificación
+editorial (`ACORDADAS`, `INDICE`, `POR MATERIAS`) matchean texto
+dentro de fallos. La detección de corte (Capa 1, `detectar_fin_real`)
+no genera FP porque busca en rango acotado, pero la clasificación
+(Capa 2, `_tipo_zona_editorial`) es frágil — demostrado por los
+67 FP de `acordada` corregidos en H059. Agregar regex nuevos para
+subtipos o para parsear estructura interna amplifica el riesgo.
+
+**Propuesta:** `parser_editorial.py` como módulo separado. La
+separación de dominio (caso vs. editorial) antes de parsear
+elimina la necesidad de guards anti-FP. Permite parsear la
+estructura interna de los índices (case_name, descriptores
+temáticos, legislación citada), acordadas (número, fecha, texto),
+y discursos. Escalable para el doctorado (tomos nuevos).
+
+**PoC H060 — Resultados:**
+- 135 secciones detectadas (de 53 genéricas): 45 indice_partes,
+  18 indice_materias, 20 indice_legislacion, 46 indice_general,
+  5 acordadas, 1 discurso. 0 desconocido.
+- Detección por títulos-mojón (primera aparición de cada título
+  conocido) + openers para subtipo inicial del bloque.
+- Opener espaciado por OCR: `A C O R D A D A S  Y  R E S O L U C I O N E S`
+  resuelve 2 secciones que eran `desconocido`.
+- Truncado de INDICE GENERAL: última línea con `\.{4,}\s*$`
+  (puntos trailing = entry TOC) + su página de inicio = fin del TOC.
+  Sin puntos (Era 2, TOC degradado) → no trunca.
+  Descarta boilerplate post-TOC y acumulativo de 330.4 (12.078 líneas).
+- 329.4 conserva entry legítima de 6 puntos (Jurado de Enjuiciamiento).
+- Anomalía 330.4 documentada: único archivo con índice acumulativo
+  post-TOC. Se descarta por consistencia con procesamiento per-archivo.
+- HOJA COMPLEMENTARIA descartada como marcador (aparece en cuerpo).
+
+**Pendiente (H061):** Integrar en `parser_editorial.py`, migrar
+desde `parser.py`, actualizar CSV con columna subtipo, commit.
+
+**Resolución H061:**
+- `parser_editorial.py` creado con `clasificar_editorial()` (254 líneas).
+- parser.py refactorizado: eliminados `extraer_secciones_editoriales`,
+  `_tipo_zona_editorial`, `RE_EDITORIAL_ACORDADA/DISCURSO/INDICE`,
+  `lineas_editorial` (dead code). Retenidos `RE_EDITORIAL_ANY` +
+  `_es_marcador_editorial` (Pista 4).
+- Parseo de entries del índice de partes explorado y descartado —
+  redundante con `construir_catalogo.py` (`parsear_indice_nombres`),
+  que es más robusto (NBSP, separador "y", mid-line, extensión de
+  inicio). Fuente canónica: `output/catalogo/catalogo.csv`.
+- Crosscheck catálogo vs parser: 0 MISS, 450 EXTRA (casos en parser
+  no listados en índice — legítimos). Pipeline reproducible (diff 0).
+- LibroVol330.2.md: no tiene indice_partes en clasificador (45/46).
+  `construir_catalogo.py` la cubre con `extender_inicio_indice_nombres`.
+
+**Estado:** cerrado (H061).
+
+### B080 — RE_280_ABREVIADO (CPCCN, C.P.C.C.N.) — POC REVERTIDO H067
+
+**Componente:** parser (classify_outcome, regex 280).
+**Origen / fuente del diagnóstico:** H067, análisis del corpus de 280
+(corpus_inadmisible_280.md, 291 casos). Inventario de formas de cita:
+535 "del Código Procesal Civil y Comercial", 219 "CPCCN", 222 "C.P.C.C.N.",
+21 "del CPCCN", 24 "del C.P.C.C.N.", ~3 "del CPCC".
+**Causa raíz:** RE_280_LIBRE exige "del Código Procesal Civil y Comercial".
+Si un caso solo usa la forma abreviada (CPCCN, C.P.C.C.N.), no matchea.
+**Diagnóstico / evidencia:** POC sobre CSV: 1 FN recuperado (344_p3095,
+desestima→280, usa "art. 280 del CPCCN"). Re-run parser: 280 291→292 (+1).
+0 FP. La forma abreviada casi siempre coexiste con la forma larga.
+**Decisión (H067):** revertido. 1 caso no justifica regex extra (REE).
+**Estado del fix:** revertido.
+**Referencias cruzadas:** H067.
+
+
+### B082 — classify_outcome corre sobre bloque completo incluyendo disidencias — FIX PARCIAL H070
+
+**Componente:** parser (extraer_considerando / classify_outcome).
+**Origen / fuente del diagnóstico:** H069, efecto colateral del fix
+bidireccional B045.
+**Causa raíz (corregida H070):** `extraer_considerando` no excluía
+líneas de votos individuales (>= inicio_votos_indiv). El texto de
+disidencias, votos según su voto, y sumarios editoriales filtraba al
+considerando_text. En 19 casos, la detección de art. 280 en texto de
+disidencia contaminaba el outcome (inadmisible_280 incorrecto).
+Diagnóstico H069 parcialmente incorrecto: los 3 sospechosos originales
+(344_p220, 347_p818, 348_p659) son unánimes sin disidencias — outcomes
+"otro" legítimos, no B082.
+**Fix aplicado (H070):** excluir del considerando todas las líneas
+>= inicio_votos_indiv (fix posicional). 3 líneas de código.
+Validación: 19 outcomes corregidos (todos inadmisible_280 → outcome
+correcto del dispositivo: 10 desestima, 8 otro, 1 mal_concedido),
+66 wc_considerando limpiados (Δ promedio -1155 palabras), 0 regresiones,
+0 cambios voting_pattern, 3 is_originaria corregidos.
+**Residual:** `por_ello_text` sigue extrayéndose del bloque completo.
+En 64 casos, por_ello_idx >= inicio_votos_indiv (el dispositivo de
+la mayoría está después de headers de votos). El fix v3 limpia el
+considerando pero no aborda este camino — requiere que el zonificador
+distinga zonas de mayoría vs votos individuales (ver M10).
+**Referencias cruzadas:** H069. H070. B045. M10.
+
+
+### B086 — Fórmulas dispositivas alternativas — FIX PARCIAL H072
+
+**Componente:** parser (detección de dispositivo).
+**Fix aplicado (H072):** "el Tribunal resuelve" agregado a Tier 4 regex
+junto a "así se resuelve". 4 casos rescatados: 330_p1971→otro,
+331_p2363→otro, 334_p362→otro, 339_p676→abstracto. sin_dispositivo 40→35.
+**"Hágase saber" descartado (H072):** revisión manual confirmó que "Hágase
+saber y archívese" es providencia de mero trámite, no dispositivo. El
+dispositivo real está embebido en el considerando (caducidad de instancia,
+competencia).
+**Residual (4 sin_dispositivo):** 330_p1172 (competencia, "deberá entender"),
+330_p2794 (caducidad), 343_p473 (competencia), 344_p776 (competencia).
+Dispositivo embebido sin fórmula estándar. → ver B090 (Tier 5).
+**classify_outcome:** 331_p2363 y 334_p362 dan "otro" en vez de "revoca". → ver B091.
+**Referencias cruzadas:** H071, H072. B084, B090, B091.
+
+
+### M22 — `reenvía` desde el dispositivo (validable contra el gold)
+
+**Componente:** parser / capa de disposición (campo `reenvía`).
+**Origen / fuente del diagnóstico:** H126 (observación al cierre: el skip recupera la cláusula de reenvío que antes el banner truncaba).
+**Motivación:** la fórmula de reenvío («vuelvan los autos al tribunal de origen para que se dicte nuevo fallo/pronunciamiento») es de baja dificultad de detección desde el dispositivo, y ahora cae DENTRO del `por_ello_text` extendido (antes quedaba pasada el banner — testigo `329_p142`, recuperado en H126: «…agravios. Vuelvan los autos al tribunal de origen a fin de que, por»). Se espera ganancia de recall del detector de `reenvía` post-skip (baseline blind 0,773).
+**Validador propuesto:** detector ancla sobre `por_ello_text`; medir recall vs la columna `reenvía` del gold (held-out = validación legítima, NO tuneo). Re-medir el 0,773 blind post-H126.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** M21/H126 (habilitador), capa disposición/`derivar_recursos`. Sin ID histórico.
+
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
 
 Los resúmenes de sesión que estaban encadenados en el encabezado de `DEUDA_TECNICA.md` y la Constancia H184 (encabezado histórico) se mudaron acá en H232, sin cambios y en el orden en que estaban, del más nuevo al más viejo. Cada uno tiene su línea en el índice de `DEUDA_TECNICA.md`.
 <!-- H232:agregado:fin -->
+
+**Última actualización:** 2026-12-05 (H231 — candado de documentación `scripts/tests/check_documentacion.py` v0.2 (solo lectura) con tres tablas en `_meta/documentacion/` (variables con archivo de origen y universo, cifras declaradas, versiones históricas); `correr_pipeline.py` 1.1 → 1.2 (el candado corre después del manifest y frena en `--regolden`; el corpus-drift pasa de abort a alerta); `actualizar_codebook.py` 0.1 → 0.2. Parser, derivers y outputs canónicos sin cambios, sin regolden. M78 nuevo: 20 discrepancias conocidas (18 cifras del README medidas sobre entradas, tipo de `dictamen_presente`, κ de `reenvia` en CODEBOOK §8) y 25 variables con valor en los sumarios. Pendiente del operador: las decisiones de M78. // H229 — **Votos firmados por varios jueces: B193 CERRADO, opción C por decisión del operador. Pipeline TOCADO: `parser.py` v44.1 → v45.0 (MAJOR, columna nueva `voto_firmantes` en `csjn_casos_votos.csv`), `extraer_normas.py` v1.1 → v1.2, `validar_m68.py` v0.1 → v0.2 (candado por juez); regolden y re-sello del manifest HECHOS por el operador en disco local (los 6 sha esperados reproducidos, golden == producción, manifest 65 artefactos [CLEAN], M68 por fallo 11 PASS, M68 por juez 36 PASS, M55 5).** Superficie con grabadora sobre una corrida real de v44.1: 2885 headers de voto o disidencia, 792 con dos o más jueces de la tabla en 762 fallos, 957 co-firmantes sin marcador (las cifras de H227 sobre v43.3 se sostienen). 82 headers leídos en el tomo (muestra estratificada con semilla 229, 54, más todos los que no cerraban contra la firma al pie): ninguno nombra a un juez que no firma el voto. Flip-set sellado contra v44.1: 950 filas de votos en 761 fallos ganan `texto_voto`, `wc_voto`, `tipo_voto_sep` y `fragmenta_ratio`; 2 celdas de `posiciones` (330_p4399, 344_p2441); 0 celdas fuera del set; textos, zonas, editorial, epílogo, partes, materia y recursos idénticos; normas 1 celda (329_p5157). Posiciones propias sin texto 1004 → 57. M68 por fallo 11 = 11, M55 5 = 5; M68 por juez nace con línea de base 36 filas en 25 fallos. Decisión del operador sobre M67: «en disidencia parcial» queda como categoría propia y M67 se informa de las dos maneras (20 fallos dependen de la regla). Nuevos: B198 (contradicciones del tomo entre header y firma, con 330_p4399 nuevo) y M71 (control suma de votos distintos = `wc_votos`). **Próxima sesión, en este orden:** leer los 16 fallos de «parcial» contra «no parcial» (24 filas del candado por juez) y decidir si el header pisa a la firma; B188 (9 co-firmantes de headers conjuntos que la tabla no lee, más los 12 individuales); P4, B196; P5, B186; M70 antes de republicar en Dataverse.)
 
 **Anterior:** 2026-11-22 (H228 — **Firmantes que la tabla de jueces no leía: B194, B195, B187, B182 y B185 CERRADOS. Pipeline TOCADO: `_meta/jueces/jueces_csjn.csv` 92 → 110 filas (11 commits de dato) y `parser.py` v44.0 → v44.1 (MINOR, dos guardas con flip-set vacío); regolden y re-sello del manifest HECHOS por el operador en disco local (los 6 sha esperados reproducidos, manifest 65 artefactos [CLEAN], M68 13 → 11 PASS, M55 5, censo de sjconsulta con 1 fallo de conjueces faltantes sobre 18).** Superficie única sobre el `firma_raw` publicado (5724 fallos con firma, `parse_firma` reproduce `jueces` y `jueces_desconocidos` en los 5724): 125 piezas no reconocidas en 88 fallos, 94 ruido de epílogo; segundo barrido de firmas impresas fuera del panel publicado, +3 fallos. Adjudicación leída en el tomo (36 filas) y contrastada con sjconsulta (31 fallos, 26 con jueces nombrados, 0 contradicciones) y con dos sentencias originales (348_p708, 346_p319). Censo inverso desde sjconsulta (40 conjueces nombrados; faltantes en 18 fallos): 17 ya adjudicados, 0 casos nuevos de la familia. Decisiones del operador: entran los 18 conjueces sin fila; las formas descubiertas se toman como variantes de nombre, incluidas las erratas del tomo y "Rosatti Horacio" (única aparición, documentada); "Jorge Morán" (339_p323) queda afuera por identidad sin confirmar; la tabla va antes que el código. FLIP-SET SELLADO 29 fallos, 0 fuera del set, 343_p1457 idéntico. M68 13 → 11 y M55 9 → 5, sin altas.)
 
@@ -1607,4 +2430,610 @@ Los resúmenes de sesión que estaban encadenados en el encabezado de `DEUDA_TEC
 
 **Constancia H184 (encabezado histórico):** B117 F2 EJECUTADA Y CERRADA (parser 25.0→26.0→26.1, MAJOR; golden re-congelado, manifest [CLEAN] 64) — el detalle completo vive en la constancia H184 de la entrada B117: `RE_EPILOGO_MARKER` nueva = escalera v2 consolidada, SOLO en el sitio del marker (`RE_DATOS_PARTES` INTACTA para A001) · regresión del fix EXACTA (markers vivos 9882+1, 34/34 testigos, cae 0) · **hallazgo del dump: clase «Queja/Causa» FUERA del universo F1** — la regex vieja no anclaba `Queja` y exigía `Causa:` pegado → 104 markers nuevos, adjudicados por lectura **104/104 espurios**: 103 narrativa «causa …(Fallos: …» matada en **26.1** (rama `(?i:^Causa\s*:)` anclada verbatim vieja, 0 pérdidas del universo F1 por construcción; 87/87 líneas únicas mueren, 21 controles sin diff) + 1 FP ACEPTADO documentado (340_p437 «Queja contra el Gobierno…» = cita de queja OIT caso 2240/informe 332, leída en .md; sub-clase M44 «contra pre-verbo») · ciclo --consciente x2 (26.0 y 26.1): **casos/textos/votos/editorial byte-idénticos → 0 flips de decisión/outcome/mérito, M43 no contaminada · materia/recursos hash-idénticos al pre-fix → 0 ripple** · único CSV del parser que cambia: zonas (−992 segmentos) · **corrección de constancia: el «920 (86+834)» de F1 era marker-level; efecto real zona-level = 728 casos (68+1 caída entera + 655 parcial), conciliado EXACTO en disco (conciliar_f1_h184: 920 − 19 todos_caen-sin-zona-por-guarda-dictamen − 173 mixtos-con-markers-redundantes = 728, anomalías 0)** · 470.005 wc de cuerpo recuperados / 655.469 wc de epílogo espurio descartado; Mazzeo 330_p3248 epi 19.962→56 · corrección de constancia 2: casos.csv NO tiene columnas wc_cuerpo/wc_epilogo/wc_residuo (viven en zonas.csv; el contrato del PROMPT sobre-predijo) · **residuo B089/B096 INDEPENDIENTE de B117 demostrado** (selección wc_residuo>300 recomputada = 793: 0 bajan de 300, 0 bajan algo) · epilogo ok 4402→4377 (via_firma 98→100) / partes recurrente_ok 3848 (67,5%; mérito 2652/2965 = 89,4%). Scripts: dump_diff_h184.py + conciliar_f1_h184.py + pocs postfix (scripts/diagnostico/H184/). Candado blind N/A (clasificador e insumos n300 intactos; casos/textos byte-idénticos). PENDIENTE H185: **M43** (re-κ ciego del eje unificado 2965, pre-Dataverse v2) · **residuo B089-B096** (adjudicar corrida gemela H182, con independencia de B117 probada) · RE_PIE_START ensanche con la gramática v2 (unidad downstream opcional, fuente única) · M44 (+sub-clase «contra pre-verbo», testigo 340_p437) · audit B137 · B144 · B126 · Hotesur real.)
 
+
+<!-- H233:agregado:inicio -->
+## Secciones históricas de DEUDA_TECNICA.md (hasta H232)
+
+Lo que sigue es el texto que `DEUDA_TECNICA.md` tenía fuera de las entradas cuando se migró en H233. Está sin cambios y en el orden en que estaba. Incluye el título y la convención vieja, el estado del corpus (con cifras de H079), el tablero que se escribía a mano (sin las filas que pasaron a un archivo de `deuda/`), los títulos de sección, el mapeo de IDs históricos y el resumen ejecutivo. Es historia. El tablero vigente es `DEUDA_TECNICA.md`, que se genera.
+<!-- H233:agregado:fin -->
+
+# Deuda Técnica
+
+Lista canónica de bugs del pipeline corpus-csjn y de la herramienta auditora
+(`scripts/auditoria/auditar_fallo.py`). Una entrada por bug. Las entradas con
+referencia §X.Y apuntan a `archivo/docs/PIPELINE_v1.md` (deprecado H062) para
+contexto histórico del diagnóstico original; el estado vivo de cada bug está
+en este archivo.
+
+*Histórico de sesiones (H157 y anteriores, hasta H097): ver BITACORA.md. Esta línea registra solo la última sesión — reemplazar, no encadenar.*
+
+> El detalle cronológico por sesión vive en `BITACORA.md` / `CHANGELOG.md`; este encabezado registra solo la sesión vigente. El estado ABIERTO de un vistazo está en el **Tablero de estado** (abajo). El cuerpo conserva las cerradas como referencia (se reabren: B045, familia B009, is_originaria/B010, etc.).
+
+## Convención
+
+**IDs:** los bugs activos y cerrados se numeran `B001..B0NN` correlativos,
+agrupados por componente. La letra `H` no se usa para bugs porque se reserva
+a las hipótesis de la tesis (H1-H5).
+
+**Campos por entrada de bug activo:**
+
+- **Componente:** catálogo / cruzador / parser / auditor.
+- **Origen / fuente del diagnóstico:** dónde se identificó (XXI-letra del
+  forense, F-N de BITACORA, sesión X, etc.).
+- **Causa raíz:** mecanismo del bug en el código, cuando se conoce.
+- **Diagnóstico / evidencia:** caso testigo, cuantificación, líneas exactas.
+- **Estado de verificación:** uno de cuatro niveles —
+  - `confirmado_cuantificado`: con números contra el CSV o el corpus.
+  - `confirmado_caso_testigo`: con un `.md` auditado, sin cuantificación.
+  - `hipotesis_no_verificada`: identificado leyendo código, sin medir.
+  - `sospecha_cardinal`: número estimado pero sin verificar el mecanismo.
+- **Validador propuesto:** script o método de verificación. Si requiere
+  trabajo significativo, se anota como plan, no se codea aún.
+- **Estado del fix:** no diseñado / diseñado / aplicado / aplicado y validado.
+- **Referencias cruzadas:** §X.Y de PIPELINE.md cuando existe, equivalencias
+  con otras letras (XXI-N, F-N), etc.
+
+**Mapeo histórico de IDs viejos (A, B, C, D, Bug 1) al final del archivo.**
+
+---
+
+## Estado del corpus
+
+- **Catálogo:** 6117 entradas (v15 + tomo 335).
+- **Universo procesable:** 19 tomos (329-334, 337-349).
+- **Output parser productivo:** 5894 casos en `output/parser/csjn_casos.csv`.
+  Desglose por tipo_entrada: 5732 `fallo` + 34 `sumario_editorial` +
+  128 `sumario_con_link`.
+- **Cobertura sobre catálogo:** 6117 / 6117 = **100%** (todos en CSV).
+  Catálogo validado contra corpus: 0 fallos no catalogados (H051).
+  Cobertura de firma sobre fallos: 5798/5876 = **98.7%**.
+- **Sin firma:** 78 casos (post-H079). 62 nuevos del tomo 335 por
+  formato OCR fragmentado de encabezados de voto. Residual pre-335: 16.
+  Trayectoria sin_firma: 813→...→16→78.
+- **Votos:** 27774 filas (post-H079).
+- **Arquitectura:** `zonificar_bloque()` integrado en parser.py (H051-H052,
+  Refacción C). Retorna `(list[str], list[tuple])` con zonas por línea y
+  anclas. `extraer_segmentos()` genera CSV zona-centered (H053).
+  Uso actual: clasificación sumario_editorial + lineas_dictamen +
+  CSV zona-centered canónico. Uso futuro: firma zonificada (descartado
+  por ROI insuficiente, ver diagnóstico H053-B).
+- **Zonas:** 146145 segmentos en `output/parser/csjn_casos_zonas.csv` (post-H079).
+  Schema: caso_id_canonico, tomo, zona, segmento, linea_ini, linea_fin,
+  n_lineas, wc.
+- **Editorial:** 160 secciones en `output/parser/csjn_casos_editorial.csv`.
+- **Jueces conocidos:** 56 entradas en JUECES_CONOCIDOS (28 titulares/previos +
+  13 conjueces B063 + 15 conjueces B072).
+- **Fixes aplicados:**
+  - Sprint 2026-05-09: §3.6.a `pg_fin+1`, §3.6.e Fase 1, §4.6.j
+    `RE_APERTURA` doble espacio, Fix 1 (V1 → `case_name_cuerpo`).
+  - H035: búsqueda anclada de dispositivo (B013, 302 prematuros).
+  - H036: backstop dictamen con RE_APERTURA (31 casos).
+  - H038: forward con validación de firma (B059, 279 casos).
+  - H039: 5 variantes dispositivo nuevas (22 casos).
+  - H040: guardas exclusión Pista 2 en detectar_fin_real (32 casos).
+  - H041: Tier 2 mid-line dispositivo search (11 casos).
+  - H042: fix B055 firma truncada/contaminada (1262 mejoras calidad).
+  - H043: B063 conjueces + fix cosmético desconocidos (40 mejoras, +55 votos).
+  - H044: B067 Tier 3 dispositivo retry sin techo (17 mejoras, sin_firma 422→406).
+  - H045: visor explorador + PoC firma independiente v2 (diagnóstico, sin fix aplicado).
+  - H046: B069 cerrado — eliminada búsqueda atrás Pista 1 (277 mejoras, sin_firma 406→148).
+  - H047: A001 cerrado — fallback firma inversa (34 mejoras, sin_firma 148→114).
+    A001b — _encontrar_zona_fallo primera apertura (1 mejora, sin_firma 114→113).
+  - H048: B070+B071 cerrados — Pista 1 forward: validación texto corriente +
+    normalización tildes (37 mejoras, sin_firma 113→76, votos 27103→27303).
+  - H049: B072 cerrado — 15 conjueces en JUECES_CONOCIDOS + _RE_FIRMA_COMPLETA
+    (21 mejoras, 1 regresión aceptada 346_p610, sin_firma 76→74, votos 27303→27325).
+    B073 cerrado sin fix (451 lfr_cambio verificados, 0 problemas).
+  - H050: B074 cerrado — guard posicional título en detectar_fin_real
+    (5 mejoras + 2 correcciones, sin_firma 74→69, votos 27325→27335).
+    B075 anotado (Hornos "Roberto Enrique", 1 caso, no fixeado).
+  - H051: Refacción C Paso 1+2 — zonificador integrado en parser.py
+    (3 pasadas: headers, anclas, propagación). 31 sumarios editoriales
+    reclasificados, sin_firma 69→38, 0 regresiones. Catálogo validado
+    contra corpus (5855 aperturas, 0 huérfanos genuinos).
+  - H052: Refacción C Paso 3 — dictamen zonificado. zonificar_bloque()
+    retorna (list, anclas). Guarda dictamen: solo apertura/fecha cierran
+    zona dictamen (~486 falsos dispositivo suprimidos). lineas_dictamen
+    derivado de zonas, eliminado loop en_dictamen (fix bug continue que
+    inflaba wc_dictamen en 3254 casos). Anclas RE_VISTOS + RE_REMISION:
+    3 sumarios editoriales nuevos. sin_firma 38→35, 0 regresiones.
+  - H053: CSV zona-centered canónico — `extraer_segmentos()` integrada
+    en parser.py, `csjn_casos_zonas.csv` como tercer output (149512
+    segmentos). Guarda defensiva fecha/dictamen en Caso (b) (0 impacto).
+    Diagnóstico firma zonificada: 15 discrepantes (10 sin_dispositivo
+    irrecuperables, 3 falsos positivos zonificador, 2 complejos).
+    Piso irrecuperable ~17 confirmado. sin_firma sin cambio (35).
+  - H054: B065 parcialmente validado (n_jueces↔n_votos: 0 discrepancias).
+    B061 desvinculado de B066. Diagnóstico, sin fix aplicado.
+  - H055: zona `residuo_caso_anterior` (Pasada 3 en zonificador).
+    word_count/wc_mayoria excluyen residuo (−1,055,756 wc, 8.6% del corpus).
+    5152 fallos afectados. Fix Causa→Causa\s*: en RE_DATOS_PARTES (−612K wc
+    de falsos epilogos). Segmentos 149512→147952. 0 regresiones.
+  - H056: explorador v4.1. Pasada 3b revert residuo FP (37 per curiam).
+    L2 Ministerio en RE_DATOS_PARTES (−171 epilogos falsos). B076: flag
+    `_en_sumario` suprime firma espuria en sumarios. sin_firma 35→34.
+    Segmentos 147952→142615.
+  - H057: documentación (BITACORA, CHANGELOG, DEUDA_TECNICA).
+  - H058: B077 cerrado — nueva pista `editorial_siguiente` en
+    `detectar_fin_real`. 4to CSV canónico `csjn_casos_editorial.csv`
+    (182 secciones). −645 segmentos (142615→141970), +1 voto (27335→27336).
+  - H059: fix editorial — `acordada` eliminada como tipo en
+    `_tipo_zona_editorial` (67 FP remapeados a `"indice"`).
+    Editorial 182→53 (49 indice, 4 discurso). Auditoría sin_dispositivo:
+    56/57 legítimos, 1 recuperable (`331_p1013`, mid-line). 0 regresiones.
+
+---
+
+## Tablero de estado (radar activo)
+
+Vista compacta de lo ABIERTO / en radar. La entrada completa de cada ítem abierto está más abajo
+por su ID. Lo cerrado está en `DEUDA_CERRADA.md`, con su línea en el Índice de deuda cerrada de este
+archivo, y se busca por el código.
+
+**Parser (abierto):**
+
+| ID | Qué | Estado |
+|----|-----|--------|
+| B104 | running-heads mid-considerando rompen regex cross-token | abierto |
+| B105 | `por_ello` capturado de considerando/feria/oficio en vez del dispositivo | abierto |
+| B106 | `case_name_cuerpo` vacío teniendo «Vistos los autos:» presente | abierto; H230, v45.0: 895 filas con `case_name_cuerpo_fuente` vacío (922 en H219), o 2.056 con `case_name_cuerpo` vacío contando las 1.161 de fuente `fallback` |
+| B110 | `es_queja` capa-fuente (carátula hecha; tail débil + considerando abiertos) | parcial (H107) |
+| B111 | `tipo_cuestion_federal` sobre-usa `mixto` / pierde `arbitrariedad` | abierto; diagnosticado H134 (señal distribuida 3 zonas; seed dos-zonas recall 84% / prec ~80%; codebook art.14; campo pide weak-supervision) |
+| B119 | `is_merit` sobre-incluye NO-fondo (capa disposición) | CERRADO H121: gate 0,907→0,953; FP 19→5; capa disposición pre-cascada (competencia/cautelar/nulidad_concesion/inoficioso) + #1 originaria + #2 des-hifenado. **κ in-sample recomputado limpio H140: 0,813 (pre-B119) vs 0,933 (post)** |
+| B136 | `is_merit` excluye originaria DE FONDO (premisa SCDB falsa: SCDB la INCLUYE) | **CERRADO H169** — la premisa H165 (guard #1, 1 palanca) era FALSA: el eje vive en 2 capas (parser `is_merit` + deriver `es_revision_fondo`) y la originaria usa verbos hacer_lugar/rechazar, no confirma/revoca. Fix = detector `es_de_fondo` en `clasificador_disposicion.py` v1.10, importado por parser (v23.0) + usado por `es_revision_fondo` (v0.6) → ejes consistentes. **133 de-fondo** (89 grant + 44 reject); `is_merit` 2870→3003, `es_revision_fondo` 2816→2949; 0 no-orig tocadas; `[CLEAN]`; commit `10f2c5c`. Cascade tipo_voto → 13 votos (→ **B137**). Pendiente: κ ciego → Dataverse |
+| B137 | `clasificar_tipo_voto` marca D-por-fallback (`is_merit AND wc>=2500`) cuando los matchers A/B/C/E fallan el fraseo | **NUEVO H169** — confirmado_caso_testigo: error SILENCIOSO corpus-wide (2870 apelados + 133 orig). B136 lo destapó en 13 votos de fondo-originarias (`indeterminado→D`). 2 dudosos: 333_p1088 Argibay («coincide con los resultandos de la disidencia»), 343_p1944 Rosenkrantz («al que cabe remitir»). Audit REPROGRAMADO (H170 se dedicó a la auditoría REE/D1 → M39; el universo del audit ahora depende del fix de M39 porque `is_merit` define la superficie del fallback). **H178: audit DESBLOQUEADO — paso 3 cerrado, universo del fallback definido (is_merit unificado = 2935); dato de referencia: los flips D-por-fallback del paso 3 fueron 6 reales sobre cota 15+2** |
+| B117 | zona `epilogo` absorbe la cola del considerando (testigo 329_p595) | **CERRADO H184** (parser 26.1, `RE_EPILOGO_MARKER`). H230: en 329_p595 el epílogo ocupa las líneas 874 a 884, después de dispositivo y firma, y ya no absorbe el cuerpo |
+| B118 | `por_ello`/dispositivo truncado por running-head de página (pierde el verbo de fondo) | CERRADO H126: subsumido por el skip de `_barrer` (M21 Fase 1, parser v19.0) |
+| B124 | `_barrer` ancla el PRIMER "Por ello" (argumental) en vez del dispositivo de fondo | CERRADO H130: regla P (`RE_PERF v2`, primer performativo-con-firma), parser v20.0; +121 recup / 0 regresiones a otro / `scan_concurrencia` 0 |
+| B126 | extractor de firma dropea nombres partidos por salto de línea del OCR (testigo 332_p663 Salas) | abierto — **testigo SANADO colateralmente H181** (M21 F3 movió el pick de 332_p663 al performativo real → panel 4→6, +2 votos; revierte la exposición de H130); el frente corpus-wide (scan de firmas partidas) sigue pendiente |
+| B129 | falso inoficioso: `result\w+ inoficioso` (dictamen PGN) marca revocación como `abstracto`/`is_merit=0` (testigo 334_p1272) | **CERRADO H145** — lookahead `(?![^.]{0,40}(?:dictamin\|procurador))` en el guard `RE_DISP_INOFICIOSO` de `es_revision_fondo` (clasificador_disposicion v1.08); absorbido por el rewiring M26; corpus 24 asides conservados / 22 mootness fuera; gate 0,946 |
+| B131 | `nulidad del auto de concesión` puede clasificarse como fondo (OBJ de `clasificador_disposicion` incluye `auto`) | **CERRADO H143** (commit `a890d92`): pre-cascada `RE_NULIDAD_CONCESION` (VERBATIM del parser L470, B119) en `clasificador_disposicion` v1.06→v1.07; 31 casos → `nulidad_concesion`, 30 salen de fondo (2892→2862); gold n300: 4/4 tocados `es_revision_fondo=no` → 0 regresión; κ-gate del de-interleave latente +0,019 (0,887→0,906). `parte_ganadora` de los 30: `recurrente_gana`→`no_aplica` (correcto). Detector reusado, no reinventado |
+| B133 | `clasificador_admision` sub-marcaba la mootness: de 148 `abstracto` solo 5 eran `inadmite`; los ~96 puros (disp=no_fondo) caían a `sin_marcador`/`admite` | **CERRADO H148** — `outcome=="abstracto" ∧ disposicion∉fondo → inadmite` (clasificador_admision v0.1→v0.2), insertado tras la originaria (originaria-mootness quedan `no_aplica`); aditivo verificado en disco: 87 `sin_marcador→inadmite`, todos abstracto, 0 colaterales; `inadmite` 1020→1107. Acoplado al re-cableo de causa (mismo pass del deriver). Habilita CUESTION_ABSTRACTA vía detector textual sobre el gate corregido |
+| B134 | originarias con `outcome=desestima` leak a `inadmite`: el gate REX (paso 2) precede a `is_originaria→no_aplica` (paso 4) en clasificador_admision | **NUEVO H149** — confirmado_cuantificado (14 en inadmite (H230, v45.0; H149 midió 13), 11 en cajón SIN_CAUSAL (H149, sin re-medir); queja vacío, es_queja=0, outcome=desestima → entran por gate REX). Doctrinal: originaria (art.117) sin gate de admisibilidad → debe ser `no_aplica`. Fix: validar is_originaria (9 limpios + 2 contradictorios via=REX: 331_p1432/348_p439), luego reordenar precedencia; NO flipear a ciegas. Conecta M27 + cajón SIN_CAUSAL |
+| B144 | cascada de outcome matchea DENTRO de un apercibimiento («bajo apercibimiento de declarar la caducidad» → outcome=caducidad; lo dispuesto es un diferimiento) | **NUEVO H181** — confirmado_caso_testigo (330_p1525, destapado por M21 F3); eje legacy, NO toca mérito (gate=no correcto, verificado); guard de apercibimiento pendiente |
+| B138 | `RE_RECHAZA_REC` sobre-dispara en denegatoria de acceso pura (queja/recurso de hecho) → `es_revision_fondo=si` + `recurrente_pierde` espurios | **CERRADO H175** — guard lista-POSITIVA en `es_revision_fondo` (v1.12): 11 FP corregidos (9 quejas + hecho + reposición); ordinarios y REX quedan si; 4 FP residuales documentados; Minaglia 330_p3801 = fondo real (→B142) |
+| B139 | FN de `disposicion()`: verbo de fondo con objeto MATERIAL («confirmar el reajuste») + «rechaza la demanda» en sede recursiva (art. 16 in fine ley 48) | **RE-ESTRATIFICADO Y DIFERIDO H176** — 59 brutos re-corridos post-B141/B138/B140b; 17 lecturas adjudicadas; FN reales del gate = 10 (5 mecanismos), documentados-sin-guard (heterogeneidad probada por lectura; guard tocaría `disposicion()` lockeada). Superficie es_de_fondo (1927) CERRADA vía v1.14 (+«impugnación», gemelo 2478). Sub-causa (b) diferida con diseño (señal art.16 textual ∧ ¬originaria; 8 lecturas pendientes). **(b) CERRADO H181** — guard v1.17 sentencia-sustitutiva (S1 art16∧ley48 ∨ S2 concesión∧rechaza-demanda), 8 lecturas adjudicadas → flip-set corpus-wide 6=6TP/0 extras/0 pérdidas; is_merit +6 (2941→2947). **B139 COMPLETO** (a: 10 FN documentados-sin-guard · b: cerrado) |
+| B140 | FP del gate: revoca-FORMAL en abstracto (doctrina «sin perjuicio de revocar…no importa abrir juicio») + nulidad-de-concesión fuera de la ventana del guard B131 | **(b) CERRADO H175** — ensanche `RE_NULIDAD_CONCESION` (v1.13): 10 flips de verbo nulidad→nulidad_concesion, ripple adjudicado (parte, gate, admisibilidad). **(a) resuelto-sin-guard**: cardinalidad 1 (ADC), documentado como FP conocido |
+| B177 | `parse_firma` descarta "parcial": la disidencia parcial se publica como "en disidencia" | **CERRADO H225** — parser v43.0 (MAJOR), valor nuevo "en disidencia parcial", superficie en disco 237 posiciones / 152 fallos, flip-set sellado, 0 en `voting_pattern`, 0 fuera del set. Histórico: **NUEVO H221** — confirmado_cuantificado vía sjconsulta (12 posiciones en 11 fallos, 2017+2019); decisión de schema antes del fix. **H222 (FABLE-01)**: el fix exige además cambiar `has_disid` (L1406); consumidores leídos |
+| B178 | "por su voto" sin normalizar: dos etiquetas para la misma posición en `posiciones` | **CERRADO H225** — parser v43.1, "por su voto" → "según su voto", 8 posiciones / 5 fallos, flip-set sellado, 0 en `voting_pattern`. Histórico: **NUEVO H221** — 5 líneas en csjn_casos.csv; fix trivial, con ciclo. **H222**: 5 fallos, 8 posiciones, listados |
+| B019 | off-by-one de firma multilínea (el último juez partido de línea se pierde) | **CERRADO H223** — parser v42.2, superficie en disco 40 (= sandbox), flip-set sellado 40, 0 fuera del set; `n_jueces` +1 en 38 |
+| B179 | posición expresada DENTRO del voto común (remisión a votos o disidencias propias, "por mayoría") invisible para la firma | **MEDIDO H224** — superficie v0.6 53 fallos; adjudicados 56 posiciones / 38 fallos, todas publicadas "mayoria"; 16 fallos con disidencia en el resultado oculta (piso). Fix no diseñado; decisión de codificación pendiente del operador |
+| B180 | calificador fuera de la línea de firma (partido a la línea siguiente u omitido en la firma impresa con header de disidencia) | **CERRADO H226** — (a) absorbida por B181 (H223); (b) parser v43.3, cuatro guardas medidas, flip-set sellado 11 jueces / 10 casos, 0 fuera del set |
+| B181 | calificador deforme que `RE_CALIFICADOR_FIRMA` no lee (guion de corte, guion blando, "mi voto", puntuación interna) | **CERRADO H223** — parser v42.3, superficie en disco 12 (no 10), flip-set sellado 12, 0 fuera del set, `voting_pattern` corregido en 5 |
+| B182 | apellido de juez truncado por OCR en la firma ("Lorenzett.") | **CERRADO H228** — variante de dato `lorenzett(?:i|\.)`, 1 fallo (343_p1762), 0 fuera del set; sjconsulta confirma la firma |
+| B183 | fragmento de calificador a inicio de línea ("disidencia) — CARMEN M. ARGIBAY.") rechazado como firma | **NUEVO H222** — 492 líneas en corpus; daño latente para M57 |
+| B184 | `detectar_juez_en_voto_header` no deshifena el header de dos líneas | **CERRADO H226** — parser v43.2, superficie corpus-wide 2 (344_p1444, 342_p2344), flip-set sellado 2, 0 fuera del set |
+| B185 | calificador "(SU VOTO)" sin "según" ni "por" en la firma, invisible para `RE_CALIFICADOR_FIRMA` | **CERRADO H228** — parser v44.1, `RE_CALIFICADOR_FIRMA` lee "(su voto)" a secas; 8 ventanas, 2 formas, flip-set vacío (ya curados por B180 (b)) |
+| B186 | documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | **NUEVO H226** — 6 casos leídos; 2 con panel publicado INCORRECTO (330_p224, 329_p3568); frenado para B180 (b) por la guarda 4 |
+| B187 | firmas con conjueces en orden apellido-nombre (tomo 348) que ningún patrón de `jueces_csjn.csv` lee | **CERRADO H228** — dato, forma apellido-nombre para 6 conjueces y "Rosatti Horacio" (única aparición); 5 fallos más 348_p708 (panel 1 → 4) |
+| B188 | `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla | **NUEVO H226** — 15 headers sin juez en 13 casos (5 variantes de titulares + 8 conjueces + FP B170); invisibles para B180 (b) |
+| B190 | la zona `sumario` de `zonas.csv` no marca los sumarios impresos antes de la sentencia | **NUEVO H224** — testigo 344_p174; afecta a todo consumidor que quiera los sumarios del tomo |
+| B189 | firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | **NUEVO H226** — 347_p520; la firma real (3 jueces, 1 según su voto) no se publica |
+| B191 | fallo impreso completo clasificado `sumario_con_link` por una nota al pie ajena | **CERRADO H227** — parser v44.0 (MAJOR, PR #5), flip-set 29 (fallos 5703→5732), 0 fuera del set; corrida local con sha iguales al clon |
+| B192 | fallos impresos que el catálogo no indexa, absorbidos por otra entrada | **NUEVO H227** — 6 leídos (346_p542, 347_p1763, 345_p204 ×3, dentro de 345_p386 ×1); ciclo de catálogo |
+| B193 | header de voto conjunto: el marcador guarda un solo juez | **CERRADO H229** (parser v45.0, columna `voto_firmantes`, opción C del operador). Antes, **NUEVO H227** con 792 headers y 956 co-firmantes sin `texto_voto` en 761 fallos. H230: `voto_firmantes` está en las 3.808 filas con texto |
+| B194 | apellido compuesto con raya ("García—Mansilla") que la tabla no lee | **CERRADO H228** — dato, el patrón admite raya; flip-set 4, García Mansilla entra al panel y gana `texto_voto` en 2 |
+| B195 | calificador atribuido al juez anterior a un firmante no reconocido | **CERRADO H228** — los 3 se curan por dato (el firmante intercalado pasa a leerse); guarda en `parse_firma` v44.1 con flip-set vacío para el próximo firmante fuera de la tabla |
+| B196 | voto o disidencia fuera del bloque, detrás de la firma | **NUEVO H227** — 7 fallos / 8 headers leídos; generaliza el residual de B019 |
+| B197 | continuación de firma como zona `sumario` de una línea | **NUEVO H227** — 14 segmentos (efecto lateral de B019) |
+| B199 | `detectar_paginas.py` sin catálogo pierde 44 encabezados y sale con código 0 | **NUEVO H230** — 46.936 filas en lugar de 46.980, sin aviso |
+| B200 | 330_p563: el dispositivo de seis líneas justas se persiste cortado en «II.» (presupuesto del chunk de `_barrer`, sin banner) | **NUEVO H232** — salió de M21 y B141; un solo testigo, cardinalidad no medida |
+| M72 | el validador de posiciones contra SJ compara 16 fallos contra dos sentencias de la misma página y no empareja apellidos con guion | **NUEVO H230** — del validador, no del pipeline; decisión D6 |
+| M73 | las tres etapas iniciales no corren desde la raíz y no se documenta versión de Python ni librerías | **NUEVO H230** — decisión D7 |
+| M74 | `extraer_caso.py` citado como herramienta de verificación en tres documentos y git lo ignora | **NUEVO H230** — decisión D8 |
+| M75 | los cuatro `test_*.py` de `scripts/tests` no cargan | **NUEVO H230** — decisión D20; relacionada con M24 |
+| M76 | SJ registra siete fallos con página distinta de la del corpus y el cruce los pierde | **NUEVO H230** — 329:3922, 331:1479, 333:1771, 333:2262, 334:769, 334:1064 y 342:1632 |
+| M77 | el tablero no es completo y B077, B078 y B079 nombran dos bugs cada uno | **NUEVO H230** — 142 entradas sin marca fuera del tablero; decisión D21 |
+| M79 | `archivar_deuda_cerrada.py` sin modo incremental: cerrar una entrada suelta se hace a mano y sin candado | **NUEVO H232** — el candado de la mudanza de H232 solo cubre esa mudanza |
+| M70 | el manifest sella el corpus con fin de línea de Windows y el repo lo guarda con fin de línea Unix | **NUEVO H228** — `gate_manifiesto.py --verify` [CLEAN] en el disco del operador y [FAIL] en un clon; sin diseñar |
+| M69 | κ de posiciones contra SJ sobre la intersección de jueces | **NUEVO H227** — 212 de 2480 fallos con conjuntos distintos; constancia en CODEBOOK 3.1 |
+| M68 | validador permanente header de voto/disidencia × `posiciones` | **CON SCRIPT H226** — `validar_m68.py` v0.1, candado con `--baseline`; pool 26 → 20 (v43.1) → 13 (v43.3) → 11 (H228, salen 339_p323 y 348_p728), todos adjudicados a clases documentadas; modo `--por-juez` desde H229 (v0.2), 36 filas en 25 fallos |
+
+**Catálogo / cruzador (abierto):**
+
+| ID | Qué | Estado |
+|----|-----|--------|
+| B009 | `pagina_no_en_mapa` 331-334 (Fase 2) | en validación |
+| B011 | bug catalográfico `344_p344` (caso aislado) | abierto |
+| B045 | frontera catalográfica mal puesta entre casos consecutivos | abierto |
+| B012 | localización con `linea_fin` extendido sobre el próximo caso | abierto |
+
+**Frentes / features / infra:**
+
+| ID | Qué | Estado |
+|----|-----|--------|
+| csjn_casos_textos | separar texto pesado (desbloquea materia capa 2) | pendiente, PRIORITARIO |
+| M20 | refactor `outcome`→disposición+parte (molde SCDB, unidad parte×recurso) | **VALIDADO H120** (n=300 completo): disposición 0,857 (confirma tesis), reenvía 0,773 (cruce valida codebook: deja_sin_efecto reenvía 71% vs revoca 44%), parte_ganadora 0,788, **certiorari criollo queja 95% vs concedido 68%**. Falta: `derivar_recursos.py` + re-golden + merge. **NUEVO campo:** vía ordinario/extraordinario (interactúa con dictamen). **H165:** el golden se armó sobre el universo que EXCLUYE originaria-de-fondo (guard #1 de B119, premisa SCDB falsa → **B136**); ampliar `is_merit` a las 167 originarias-de-fondo (153 con Estado) obliga a re-codificar partyWinning para ellas + re-κ |
+| M19 | kappa / doble codificación + sección reliability del CODEBOOK | titular n=300 hecho; **κ(parser↔gold) cerrado H139** (5 vars, IC bootstrap, `kappa_confiabilidad.py` v1.0); **gate limpio H140 (0,813 [0,741–0,873] held-out de facto, vs 0,933 in-sample)**; doble-codificación + sección CODEBOOK + muestra fresca gate (M20-b) pendientes |
+| M25 | `parte_ganadora`: detector real del texto (hoy derivada de disposición, techo 0,889) | **DESCARTADO H158 (lockeado)** — historial previo, vigente hasta H157: diseñado H140; banco 15 casos (8 parcial + 7 inversiones de rol). **Gold listo H151** (`parcial`→binario SCDB, bycatch blanqueado, `planilla_M20_57GOLD_parte_limpia.xlsx`, 134 fondo / 110 gana / 24 pierde); κ recomputado **H151: 0,784** [.632–.908] (n=134, acuerdo 0,933, sustancial; sube de 0,653 por el colapso de parcial; techo = 7 inversiones de rol). **Output binarizado H153** (`clasificador_disposicion` v1.09, `modifica→gana`, `parcial` fuera del OUTPUT, `recursos.csv` {2335/537/3018}, κ 0,784 sin cambio). **DESBLOQUEADO H156** — M29 ya deriva `recurrente_rol` (el insumo que pedía la entrada de M25); el detector de las 7 inversiones de rol puede construirse. MATIZ: rol poblado solo en ~1276/3749 (penal 466 / demandada 369 / actora 343 / etc; sin_rol 2473) → refina partyWinning donde hay rol, medir cuántas inversiones caen en cobertura antes de prometer el salto de κ. Detector de texto pendiente. **H157:** validado gate A (eyeball) + fix de rol masculino (v0.6) → **rol procesal usable sobre mérito 32,1%→38,0% (+169)**; las 7 inversiones del gold tienen partes nombradas (no caen en los defectos del eyeball) → el detector puede construirse ya. Insumo: `csjn_casos_partes.csv` v0.6 + `recursos.csv` (parte_ganadora) + gold `planilla_M20_57GOLD_parte_limpia.xlsx`. **H158 — DESCARTADO y LOCKEADO:** probadas las dos rutas determinísticas (cruce rol; marcador de disposición), ambas over-firean; la señal de inversión es de mérito, no patrón → detector inviable. Sin cambios canónicos. No reabrir sin evidencia nueva. |
+| M26 | refactor admisión/mérito: de-interleave de `outcome` en dos canales canónicos (`admision` + `disposicion` multiclass + eje coarse fondo/procedimiento/originaria) | **DISEÑADO H141 + Fase 1 A/B CERRADA H142** (175/153 reproducido en disco; doctrina admisión/mérito LOCKED; canal admisión = `queja_resultado`+`procedente`/`admisible`; perillas grant_remand/originaria con sensibilidad +16/+22/+32); Fase 2 = cirugía parser [próxima]; reabre κ + republica Dataverse; handoff `PROMPT_H143_cirugia_parser.md`. **Paso 3 (H147) scopeado:** `outcome`→legacy congelada; gate swap; detectores caducidad 13/13 + desistimiento 10/10; abstracto=admisibilidad (no relocaliza); causa al deriver. **Paso 3 (H148) IMPLEMENTADO + CERRADO:** `clasificador_causa.py` NUEVO (gate=inadmite); parser v22.0 sin columna causa; B133 cerrado; detectores caducidad 13/13 + desistimiento 10/10 + abstracta (guard disposicion∉fondo); A/B 134 deltas; invariante causa⟺inadmite (1107); manifest 64. **Pendiente paso 4:** re-golden full + recomputar todos los κ + camelCase + republicar Dataverse. **Paso 4 (H149) PARCIAL:** κ v22.0 recomputado (in-sample, sellado); `admisibilidad`=SÍNTESIS (sin κ independiente, confiabilidad compositiva); κ-causa diferido; **camelCase DESCARTADO**; cadena sin cambios (manifest 64). Sigue → M27 (PROMPT_H150) |
+| M27 | vocabulario canónico de `causa_inadmisibilidad` sobre el tratado de la Secretaría de Jurisprudencia (`documento__37_.md`) | **ABIERTO H147** — mapeo verificado (8 causas ✓; 5 gaps: interposición incorrecta / tribunal superior de la causa / relación directa / CF oportuna / salto de instancia); ~95/429 del cajón SIN_CAUSAL recuperables; valida polisemia caducidad (§2.6.1/§2.6.2); un detector por causal con disciplina holding-vs-antecedente, commit separado. **Próximo H150 (idea Guillermo):** parsear el tratado como 2do corpus → `causal → [casos_id] → fraseo` = gold EXTERNO case-level (supervisión a distancia, las citas de la Secretaría son las etiquetas); handoff PROMPT_H150 |
+| M35 | `csjn_editorial_indice_partes.csv` = output **FÓSIL** (productor muerto H061; manifest L115 mal atribuido a `parser_editorial`) — demover | **APLICADO H167 (①②③ de 4)** — ① fuera del set canónico: `generar_manifiesto.py` v1.7→v1.8, `OUTPUTS` 10→9, `--verify [CLEAN] 64`, `check_regresion [CLEAN]` 5890; ② preservado **trackeado** en `archivo/fosiles/` (insumo B115/M32); ③ redundancia **reproducida en disco** (crosscheck EXTRA-vs-`catalogo` v.H167): 478/478 EXTRA + **358/358 SOSPECHOSOS** en catalogo con `nombres_indice`, 0 fuera. Productor-muerto confirmado (grep: único writer `H061/crosscheck`). **④ PENDIENTE H168:** de-publicar de Dataverse (doi:10.7910/DVN/TJTVKW) + subir manifest v1.8 — a mano, irreversible; publicado quedó atrás (10 outputs). Registro: el commit no fue `git mv` (fósil untracked, ya relocado de antes 23/5); `scripts/auditoria/` gitignored → crosscheck one-shot, no commiteado |
+| M36 | harness de regresión cubre solo los 5 CSV del parser; los derivers **SIN golden** | **NUEVO H166** — confirmado. **Actualizado H167:** tras M35 son **4** derivers sin red (partes/materia/recursos/epilogo); el `indice` fósil salió del set canónico. Extender golden a los 4 derivers o englobar en M24 |
+| M29 | capa de partes (petitioner/respondent): recurrente/recurrido + rol del epílogo editorial | **capa 1 (epílogo) CERRADA H154** — `extraer_epilogos.py` v0.2 + `derivar_partes.py` v0.2. **PASO 4 (carátula) CERRADO H156** — `derivar_partes.py` v0.5: fallback desde `case_name_cuerpo` cuando falla el epílogo, aditivo puro, 0 regresión (diff 169 filas). **recurrente_ok 3641→3749** (+108 nombre vía carátula) + `caratula_rol_sin_nombre` 61; **cobertura mérito 88,4%→90,5%** (91,8% nombre-o-rol). Manifest [CLEAN] 65. Hallazgo: DOS ejes — Eje B recurrente/recurrido (=petitioner) ≠ Eje A actor/demandado. **Pendiente: validar 91,8% (eyeball) + capa-cuerpo tail (~235 mérito, carátula plana, ver B-tail) + frente 3 arrastre de zona (~103)**. Desbloquea M25 (rol disponible). **H157:** eyeball (gate A, 30 casos) → **parte 96,7% correcto** + 91,8% conteo confirmado real; **fix de rol masculino v0.6** (rol +242, 191 nombres limpiados, 0 regresión). `recurrente_ok 3749→3745`, `caratula_rol_sin_nombre 61→65`. Tail (~235) y frente parse_parte (ticket consolidado) siguen pendientes. **H160 — Capa 2 (parseo) CERRADA + capa CARÁTULA nueva (`derivar_partes` v0.7→v0.11):** frente `parse_parte` CERRADO (ver fila propia: MP `mp_fiscal`/`mp_defensa`, representado, penal, `por_derecho_propio`, fix `Dr.`). **Capa carátula — recuperación de NOMBRE del `rol_sin_nombre`:** `rol_causa` (el token actora/demandada del marcador "deducido por la actora EN LA CAUSA X c/ Y" elige el lado de la causa: actora→X izq, demandada→Y der; sigue Eje B, la causa solo provee el nombre del lado ya señalado) **recupera 66 nombres** (41 actora + 25 demandada, **0 swaps** validados contra el lado de `c/`) + name-match letrado↔carátula normal "X c/ Y" (≥2 tokens apellido+nombre → `por_derecho_propio`, p.ej. Szelagowski/Gil Domínguez, 2) + fallback `solo_letrado`→`derivar_de_caratula` (PASO 4 también cuando el epílogo solo nombra al letrado, preservando el recurrido del traslado). **`NAME_RECOVERED` 43→106, `solo_letrado` 47→9** (los 9 residuales = letrado de parte no nombrada ni en epílogo ni en carátula, sentinel correcto). Capa 0 deshifenización soft-hyphen (3079 epílogos afectados, 420 nombres limpios). Validado vs 10 fallos enteros extraídos (Szelagowski/Gil Domínguez→pdp, Torre/Benegas/Laitán→actora con nombre, Zubiri/Castellucci, 329_p1541→Torres/penal). **H161 — recupero del pie perdido (`extraer_epilogos` v0.3 + `derivar_partes` v0.13, filas propias):** fallback `sin_zona` + fix colisión terminador-Norma → **cobertura mérito `recurrente_ok` 91,9%→92,8% (2637→2664, +27)**; overall 3806→3845. Distribución de fuente (3836 con nombre): epílogo 3690 (`recurso` 2618 + `+traslado` 1072 + `nombre_recurrente` 8) · carátula 125 · carátula_vía_letrado 13. **H162 — handler de INVERSIÓN (`derivar_partes` v0.14, ver fila parse_parte L184):** 146 recurrente + 4 recurrido + 2 correcciones; `recurrente_ok` 3845; sha `f2894294…`. **H163 — cruce NOMBRE-desde-índice (`derivar_partes` v0.15):** `_partes_desde_indice`+`_refinar_nombre_desde_caratula` cruzan `case_name_indice` "X c/ Y" anclado a `c/` para los rol-conocido-sin-nombre → **42 nombres** (eyeball 42/42); `recurrente_ok` 3845→3846 (calidad, no conteo); sha `8b5eb721…` v0.15, `[CLEAN] 65`. **Capa de adjudicación manual v0.16 CONSTRUIDA y REVERTIDA** (override pisa el regex y tapa los fallos; no escala a 60k). **Gold congelado fuera del pipeline:** `partes_gold_nombre.csv` (72: 42 `caratula_c/`/regex-OK + 27 `pipe_editorial` + 3 `cuerpo_caption`/regex-NO); cobertura regex-vs-gold **42/72**. **Pendiente H164:** ¿`csjn_editorial_indice_partes.csv` conserva el `c/` que el índice colapsado perdió? → cruce vs gold (27 `pipe`) + caption del cuerpo (3) → medir, no parchear. |
+| B135 | `is_originaria` SUBDETECTA (señal de demanda originaria disponible pero no usada en el gate) | **(a)+(b) CERRADO H172** — cableado a parser v23.1 (mask RE_RUNNING_HEAD antes de _unhyphenate + 5ª señal «competencia originaria» pelada con 4 guards por-match local/apelada/precedente/provincial W=120). Flip-set 43 (PoC poc_b135_flips v0.1→v0.3, anclas A1-A6 [OK]) = 39 TP + 4 FP-F5 aceptados 0,07% (349_p163/347_p2146/347_p2286/334_p1842). is_originaria 546→589; ripple is_merit 3003→3006 (+6/−3, B136). Divergencia M39 234→219, M1-parser=0. Ensanche art.117 RECHAZADO (0TP/1FP). M1 15→14 (337_p901=Duarte FP-CIDH). **(c) señal compuesta PENDIENTE** (case_name+corroboración+ausencia recurso; precisión case_name-solo ≈11% H156). Paso 1 de M39 EJECUTADO. **H178 (paso 3): 3 originarias no capturadas (329_p3403, 344_p3476, 348_p473) quedaron is_merit=0 como costo documentado — (c) las recupera de punto único vía la rama originaria del gate, lo que le sube el ROI**. **(c) CERRADO H181** — señal 6 compuesta (case_name ensanchado-invertida ∧ pelada-con-guards sobre ventana Resulta, parser v24.1); flip-set 6=6TP/0FP; orig 589→595, merit +5 vía gate (+1 Equística vía v1.16). Corrección H178: los «3 autorreparables» eran 2+1 espurio (348_p473 = fila fantasma → B045). **B135 COMPLETO** |
+| M32 | clasificador de TIPO SCDB (petitioner/respondent): mapear el NOMBRE del recurrente (M29) a la taxonomía categórica de Spaeth (~200-300 clases: Estado federal / provincial / empresa / particular / imputado / agencia) | **NUEVO H156** — capa nueva, NO fix. M29 da nombre + rol procesal; el TIPO no está en el texto (es conocimiento del mundo) → requiere clasificación inteligente, NO regex. Complicaciones: misma entidad mil grafías (AFIP/DGI), ambigüedad real, cola larga (empresas/personas). Opciones: (1) diccionario+reglas (determinístico, auditable, techo bajo); (2) LLM (cubre cola larga, ROMPE determinismo REE/Dataverse); (3) **híbrido rec.** (80% determinístico + residuo a modelo con revisión, salidas congeladas + κ). Llena el gap "petitioner/respondent prospectivo" del CODEBOOK §10. Va DESPUÉS de M25. Antes: verificar la lista exacta de códigos del codebook de Spaeth para fijar el crosswalk. **NOTA H157 (vínculo con `materia` v3.2):** M32 y `materia` son el MISMO tipo de problema (clasificación semántica, no extracción de patrón → híbrido determinístico+clasificador, gold nuevo, validación REE con discusión del no-determinismo) — conviene encararlos con el mismo molde arquitectónico. **Decisión de taxonomía PENDIENTE (M32):** ¿adoptar la taxonomía de Spaeth tal cual (crosswalk 1:1, comparabilidad directa con SCDB) o una adaptada al sistema argentino (Estado nacional/provincial/municipal / ente autárquico / empresa / particular / imputado…; más fiel, rompe comparabilidad)? Misma tensión comparable-vs-fiel que el camelCase descartado. No resolver hasta llegar a M32. **NOTA H159 (flag adyacente `parte_anonimizada`):** en casos de menores la parte va anonimizada a iniciales punteadas ("E. G. P. B.", "M. V. C.", "K. A. M."). Detectable por patrón (nombre = puras iniciales punteadas) → flag derivado barato: un anonimizado es SIEMPRE `particular` para M32 (no entidad-tipo) y NUNCA hay que intentar entity-linking entre casos. Además marca la clase familia/menores. Aditivo, capa de partes. |
+| terminador over-capture (Traslados plural / línea siguiente) | `RE_MARK_REC`/`RE_MARK_TRA` no frenan ante "Traslado**s**" plural ni cierran el traslado → se comen la línea siguiente | **NUEVO H157.** `RE_MARK_REC` termina en `\bTraslado\b` (singular) → ante "Traslados contestados" (plural) no frena y over-captura la cola del traslado (`340_p1775` Milagro Sala: el rol se leyó de la cola, penal→querellante en v0.6, ninguno limpio). También `348_p1334`: `RE_MARK_TRA` se comió la línea "Recurso de queja interpuesto por el Fisco…" siguiente. Fix: terminador `\bTraslados?\b` + cierre del traslado en la línea. Toca el recurrido/over-capture, no el recurrente con nombre. Bajo volumen, pero ensucia rol cuando dispara. **→ TARGET v0.8 (H159):** terminador `\bTraslados?\b` + cierre del traslado en línea. Medido en disco (H159): de 47 over-capture en `RE_MARK_TRA` + 64 con "Traslados" en el clause de `RE_MARK_REC`, la **corrupción REAL son ~3** (`348_p1334`, `330_p298`, `345_p549`); el resto es cosmético — `parse_parte` recupera el nombre al recortar en el primer marcador de rol. Los "corruptos" restantes de `RE_MARK_REC` (~8) son **multi-recurrente** ("; y por X"), no terminador → fila de arriba (decisión pendiente). **CERRADO H161 (`derivar_partes` v0.13) — 2º defecto del terminador (colisión nombre-vs-footer):** los terminadores del lookahead (`\bTraslados?\b|\bTribunal\b|\bProfesional|\bNorma\b`) estaban SIN anclar → matcheaban dentro del clause del recurrente cuando una parte se llamaba "Norma X" (nombre de pila) o contenía "Tribunal"/"Profesional" ("Superior **Tribunal** de Justicia", "Consejo **Profesional** de…"), truncando a vacío/parcial. Fix: anclar a inicio de línea (`^Traslados?\b|^Tribunal(?:es)?\b|^Profesional|^Normas?\b`) — el footer editorial SIEMPRE arranca línea; bonus: `^Tribunal(?:es)?` agarra el plural "Tribunales que intervinieron". **+6 nombres recuperados** (`329_p4524`/`332_p2146`/`333_p68`/`334_p223`/`346_p193` ya rotos en baseline + `346_p811` destapado por el fallback de B) **+14 correcciones** (de-trunca / de-basura `.Tribunal` / abogado→parte: `329_p2614` Coriolano→Lourtau, `331_p2449` Gavernet→Lima/penal). Validado: diff v0.12→v0.13 = 6 GANA, **0 PIERDE**, 14 CAMBIA (todas mejoras), 0 regresión sobre los 3806. NOTA: `recurrente_ok` no sube (los Norma ya contaban como ok con captura vacía) → mejora de CALIDAD, no de conteo. |
+| `RE_MARK_REC` — marcador `por:` (dos puntos) | el ancla del marcador exige `…por\s+` → el formato viejo "interpuesto **por:** X" (sin espacio antes de `:`) no matchea | **NUEVO H161 — confirmado_caso_testigo.** `337_p948` ("Fisco Nacional (AFIP-DGI)") tiene el pie recuperado por el fallback de B pero `parse_parte` cae a `sin_marcador_recurso` porque `RE_MARK_REC` pide `por\s+` y "por:" no calza. Toca la gramática compartida (`RE_MARK_REC`, los 3845). **Estado del fix:** no diseñado (candidato: `por[:\s]\s*`). Dimensionar corpus-wide antes (¿cuántos "interpuesto por:" hay?). Bump propio de `derivar_partes`. Bajo ROI individual; +1 confirmado, magnitud real sin medir. |
+| M39 | eje de mérito BICAPA divergente: `is_merit` ⟺ `es_revision_fondo` — **234→219 mismatches** tras paso 1 (H172) | **NUEVO H170 (entrada madre de D1); PASO 1 EJECUTADO H172.** Desglose original: M1 15 (→B135) · M2A 98 (gate ok) · M2B 18 (MIXTO: →B139 + outcome) · M2C 13 (4 originarias + B139b) · M3 44 (gate ok) · M4 24 asides B129 + 3 (→B140 ×2 + variante) · M5 19 (→B138). ORDEN LOCKEADO: **B135 (✓ H172)** → guards del gate (B138/B139/B140) → extender B136 corpus-wide. Post-B135: divergencia 219, M1 convergió (14 salieron; el «1» residual es ruido de la regex amplia del diagnóstico sin guards, no del parser). **PASO 2 SUSTANCIALMENTE EJECUTADO H175** (B138 ✓ v1.12 · B140b ✓ v1.13 · B140a documentado-sin-guard): divergencia 219→208→**216** (los 9 de B140b EXPUESTOS = residuo lado parser, se absorben en paso 3). Próximo: B139 (re-estratificar post-B141), luego paso 3. **H176: B139 re-estratificado/adjudicado/diferido + v1.14 (impugnación): is_merit 3010 · gate=si 2950 · divergencia 216 sin cambio (flip bicapa simétrico). ~7 aciertos-del-gate nuevos adjudicados = insumo directo del paso 3. **H178: PASO 3 EJECUTADO Y CERRADO — is_merit derivado del gate (parser v24.0, fuente única); divergencia 0 POR CONSTRUCCIÓN; D1 RETIRADO (límite: coincide-en-error → B142/M43). M39 CERRADA**|
+| M40 | backlog auditoría REE H170: D2 (INOFICIOSO divergido) · D3 (_FONDO 4 copias, 1 divergente) · D4 (280/ac4 duplicada, dedup antes de post-B010) · D5 (normalización asimétrica — RE-JERARQUIZADO: condición previa de M39 paso 1) · D6 (doble gramática pie sin test de contrato) · R2 (=audit B137) · R3 (writers upstream sin lineterminator → CRLF) · R4 (columnas sin REQUIRED en derivar_recursos) · R5 (merge sin assert) · E1 (changelogs inline ~9k) · E2 (fuente CRLF) | **NUEVO H170** — confirmado_caso_testigo (líneas citadas en BITACORA H170). Triage por ROI pendiente; D5 sube por M39/B135(b) |
+| M66 | sjconsulta como segundo codificador externo (votos, secretaría, sentido, citas posteriores) | **NUEVO H221** — votos 2006-2026: 10171/10281 posiciones (98,9%), κ 0,960 [0,950; 0,969] reproducible (`kappa_sjconsulta.py`); 2016-2026 censo (cobertura completa salvo 05/2023), 2006-2015 codificación parcial de SJ; secretaría solo desde ~2015 |
+| M67 | `mayoria` = voto que encabeza aunque tenga una sola firma: derivar el tamaño del bloque encabezante | **NUEVO H221** — medido: 295/5732 fallos con voto de cabeza sin mayoría absoluta (H230, v45.0; H221 daba 298/5703); entre los no unánimes, 303/2194 = 13,8% sin mayoría absoluta; sensible al tamaño del tribunal |
+
+**Integración de materia capa 1 (pendiente):**
+
+| Ítem | Qué | Estado |
+|------|-----|--------|
+| CODEBOOK | documentar `materia` / `materia_capa` / `materia_fuente` (tributario = capa 2) | pendiente |
+
+
+**Cola larga sin triar:** las secciones `Deuda ACTIVA — Parser/Auditor` (B014–B099, M0x, VIS, A0x) tienen entradas viejas SIN marcador de estado — dormidas/superadas en su mayoría. Requieren un pase de triage de LECTURA para confirmar estado; NO están en este tablero hasta triarlas (escalón 2 del reordenamiento de DEUDA).
+
+
+
+## Deuda CERRADA
+
+Bugs resueltos en commit con validación. Quedan documentados acá para
+trazabilidad histórica; el diagnóstico técnico vive en PIPELINE.md.
+
+## Deuda EN VALIDACIÓN
+
+---
+
+## Deuda ACTIVA — Catálogo (Etapa 2)
+
+---
+
+## Deuda ACTIVA — Cruzador (Etapa 3)
+
+---
+
+## Deuda ACTIVA — Parser (Etapa 4)
+
+---
+
+## Deuda ACTIVA — Auditor (`auditar_fallo.py`)
+
+Bugs de la herramienta de diagnóstico. No afectan el corpus producido,
+pero afectan la calidad de las auditorías que se usan para diagnosticar
+bugs del pipeline.
+
+---
+
+## Deuda METODOLÓGICA
+
+Pendientes que no son bugs concretos sino mejoras de proceso o
+arquitectura. No usan ID `B0NN`.
+
+---
+
+## Mapeo histórico
+
+Trazabilidad de IDs viejos del documento del 2026-05-02 a los IDs
+canónicos actuales B0NN.
+
+| ID histórico | ID actual | Estado |
+|---|---|---|
+| **Bug A** (`pagina_no_en_mapa`, 43 casos) | **B009** | En validación (cuantificado, sin fix) |
+| **Bug B** (`fallo_cruza_archivos`, 20/27 casos) | **B002** | Cerrado 2026-05-09 (disuelto como efecto colateral de B001) |
+| **Bug C** (`pagina_fin_no_en_mapa`, 39 casos) | **B003** | Cerrado 2026-05-09 (Fase 1 de §3.6.e). Fase 2 = B009 |
+| **Bug D** (`ultimo_del_tomo`, 19 casos) | **B004** | Cerrado 2/5/2026 |
+| **Bug 1** (Y.P.F. Tomo 349 truncamiento de índice) | (no entra) | Decisión XXI: editorial CSJN, no resoluble en código. Se espera publicación definitiva del Tomo 349. Anotado en CHANGELOG / nota de tesis |
+
+**IDs históricos del forense XXI mapeados a B0NN:**
+
+| Letra XXI | ID actual | Notas |
+|---|---|---|
+| XXI-a | B008 (cerrado) + B014 (residuo del fallback) | Fix 1 aplicado; el 33% que cae al fallback sigue como B014 |
+| XXI-b | B002 (cerrado) | El "fix extendido" mencionado en XXI-b sigue como mitigación temporal en B038 |
+| XXI-c | B013 | Bug XII, 234 casos |
+| XXI-d | B009 | En validación |
+| XXI-e | B001 (cerrado) | `pg_fin+1` |
+| XXI-f | B025 | 414 falsos unánime, sospecha cardinal |
+| XXI-g variante 1 | B005 (cerrado) | Doble espacio |
+| XXI-g variante 2 | B015 | Pegado |
+| XXI-g variante 3 | B016 | Partido en 2 líneas |
+| XXI-h | B026 | V. mayúsculas tomos 329-330 |
+| XXI-i | B027 | Autos y Vistos |
+| XXI-j | B011 | `344_p344` |
+| XXI-k | B006 (cerrado conceptual) + B028 (fix de higiene pendiente) | Aritmética `apertura_idx + len(bloque)` |
+| XXI-l | B029 (cerrado H062) | `collect_firma_lines max_lines=40`, resuelto por B055 |
+| XXI-m | B030 (cerrado H062, = B018) | Redundante con B018, búsqueda atrás eliminada B069 |
+| XXI-n | B031 | `linea_es_header_sumario` mayúsculas |
+| XXI-ñ | B032 (= F001) | `RE_VOTO_HDR` |
+| XXI-o | B033 | `ultimo_del_tomo_sin_fin` |
+| XXI-p | B034 | `RE_FECHA_LINEA` paréntesis/guiones |
+| XXI-q | (descartado) | XXI mismo: no es bug, código muerto |
+| XXI-r | (no entra) | Decisión "no fixear" sesión V |
+| XXI-s | (no entra) | `jueces_desconocidos` vacío, intencional |
+| XXI-t | B003 parcial | Hojas complementarias Fase 1 ✅, Fase 2 = B009 |
+| XXI-u | (no entra) | Cubierto implícito por §2.5.e PIPELINE |
+| XXI-v | M05 (cerrado H062) | No-resoluble, sin impacto operativo |
+
+**IDs F-numerados de BITACORA mapeados a B0NN:**
+
+| F-N | ID actual | Notas |
+|---|---|---|
+| F001 | B032 (= XXI-ñ) | `RE_VOTO_HDR` |
+| F002 | B020 | `detectar_fin_real` extiende |
+| F003 | B021 | `detectar_fin_real` corta corto |
+| F004 | B022 | Arrastre del fallo previo |
+| F005 | B023 | Fin del dictamen pisa FALLO |
+| F006 | B024 | Sumarios editoriales |
+| F007 | B040 | Spans del fallo previo (auditor) |
+| F008 | B041 | Off-by-one auditor vs `.md` |
+| F009 | (descartado) | Retractado en BITACORA línea 648 |
+| F010 | B019 | Off-by-one firmas multilínea |
+| F011 | B012 | Catálogo localización extendido |
+| F012 | B017 | Firma partida → catch_all |
+| F013 | B018 (= XXI-m) | Pista 1 falso positivo en dictamen |
+| F-AUDITOR-01 | B042 | Colisión timestamp |
+| F-AUDITOR-02 | (descartado) | Retractado en BITACORA línea 913 |
+
+---
+
+## Resumen ejecutivo
+
+*Actualizado H080 (2026-05-28).*
+
+**Estado de main (H080):** main revertido al baseline limpio pre-tomos 335/336
+(`056c31e`): corpus ~5862, sin_firma 16, parser v18.05, detectar_paginas con
+exclusión 335/336. Los tomos 335 y 336 quedan PARQUEADOS hasta conseguir los
+tomos papel (B098/B099). La ruta de catálogo 336 (validada) queda como archivo
+y en branch `tomos-335-336`, sin mergear. Los conteos del snapshot H079 cont.
+abajo (corpus 6117, sin_firma 78) describen el estado parqueado, no main.
+
+*Snapshot H079 cont. (referencia histórica, parqueado):*
+
+- **Bugs cerrados:** ~39 (B001-B008, B013, B029, B030, B032, B039, B046,
+  B055, B060, B063-B064, B066-B074, B076-B077, B079, A001,
+  B077-nuevo, B078, B079-nuevo, B083, B084, B085, B087, B088).
+  B086 fix parcial.
+- **Bugs en validación:** 1 (B009 parcialmente resuelto por Fase F).
+  B010 cerrado (H064).
+- **Bugs activos del pipeline (catálogo + cruzador + parser):** ~30.
+  Catálogo: B011, B045.
+  Cruzador: B012.
+  Parser: B014-B022, B023-B028, B031, B033-B038, B043-B044, B048,
+  B053-B054, B082 (residual), B086 (residual), B089-B091, B098, B099.
+  De ellos:
+  - B098 (335 firma fragmentada): 62 sin_firma nuevos por OCR.
+  - B099 (336 catálogo): construir_catalogo no detecta índice editorial.
+  - B025 (falsos unánime): re-medido H068. 414→72 (14-20 falsos reales).
+  - B018, B024: sustancialmente mitigados por fixes colaterales (H046-H055).
+  - B028 (cosmético), B033 (cosmético), B036 (cosmético), B037 (cosmético).
+  - ~5 hipotesis_no_verificada: B015, B026, B027, B031, B034.
+  - B089 (residuo pre-carátula): 96% de bloques, prioridad pre-publicación.
+  - B090 (Tier 5): diseñado, PoC pendiente.
+  - B091 (classify_outcome revoca): 2 casos testigo.
+- **Detectores (H079 cont., parser v18.05):**
+  - outcome "otro": 712 (era 757, 4 minor outcomes: desierto 13,
+    inadmisible 25, improcedente 21, caducidad 11).
+  - deja_sin_efecto: 92. procedente: 780.
+  - es_queja: 2055/5876 (35.0%). queja_resultado 98.2% cobertura.
+  - tipo_cuestion_federal: 2949/5876 detectados (50.2%).
+    cuestion_federal 1354, arbitrariedad 904, mixto 691, sin_dato 2927.
+  - sin_dispositivo: 33. sin_firma: 78 (62 de tomo 335). ancla_catalogo: ~35.
+
+**Próximo trabajo priorizado (orden sugerido, H080 — línea limpia, 335/336 parqueados):**
+
+*335/336 quedan fuera de esta lista: parqueados pendiente tomos papel (B098/B099).*
+
+*H084: hay red de regresión del parser (M12). Todo refactor del parser se gatea a que `scripts/tests/check_regresion.py` dé [CLEAN]. La refacción REE (frente A) es ahora trabajo seguro: candidatos M03 (unidad por línea), M07 (dedup parser↔auditor), M08, classify_outcome como gate+action (ítem 6), colapso de la cascada de tiers 1→4 en procesar_archivo (757 líneas).*
+
+*H085: R1 aplicado — cascada extraída a `resolver_dispositivo()` (M13). procesar_archivo 757→543. Sucesor inmediato sugerido: colapso de los 5 tiers a barrido parametrizado (M13; ya NO es refactor puro). El manifiesto de trazabilidad de versión es M14, diferido a H086.*
+
+*H086: R5 aplicado — cascada de dispositivo colapsada a `_barrer()` + 4 detectores `_cand_*` + 5 llamadas (M13; reescritura de lógica, no extracción pura). resolver_dispositivo 223→63; archivo 3650→3603; patrones a nivel de módulo. check_regresion [CLEAN], parser v18.07. M13 sigue EN PROGRESO (resta es_originaria + detector de sumarios). Candidatos inmediatos: M14 (manifiesto sidecar, diseñado), R2 (classify_outcome como gate+action, ojo con la lógica 280/ac4 duplicada), o frente D/B (cambio de comportamiento sobre código ya limpio).*
+
+*H087: M14 implementado — manifiesto sidecar de procedencia del pipeline (`scripts/pipeline/generar_manifiesto.py` v1.0 → `output/parser/_manifest.json`). Tres capas: git commit+dirty (A, fija todo el código), versiones de los 5 scripts vía ast (B), sha256+filas+bytes de 3 intermedios + 5 outputs (C, DAG de datos). Standalone, no-hook (cubre el 5º CSV, re-corrible, no engrosa el parser); allow-list explícita; `--verify` como 2ª red de integridad. NO toca el parser → golden [CLEAN] por construcción, sin bump (parser sigue v18.07). M13 sigue EN PROGRESO (es_originaria + detector de sumarios). Candidatos inmediatos sin cambios: M13 cont. (habilita frente D), R2, frente D/B. Pendiente nuevo: digest del corpus crudo (LibroVol*.md).*
+
+*H088: M14 ext — corpus crudo sellado en el manifiesto; cierra el último eslabón de trazabilidad de la cadena (el "Pendiente nuevo: digest del corpus crudo" de H087 queda CERRADO). Capa `corpus` DERIVADA de `source_file` (no glob, no lista a mano): 46 `.md`, sha256+n_bytes por archivo + `digest` rolled-up; fail-loud si una fuente declarada falta en disco; los parqueados 335/336 se excluyen solos y entran al desparquear sin tocar código ni conteos. `entrada_artefacto()` generalizada a raíz del repo. `generar_manifiesto.py` v1.0→1.1, schema 2→3. check_regresion [CLEAN] 4/4, --verify [CLEAN] 54, commit f8233ff. Frente datos relevado sin aplicar: B037 reclasificado no-bug (ver entrada); `is_originaria` descartada por marginal a la tesis (~1%, no toca H1–H5); `inadmisible_280` no apto para recalibración simple (ver ítem 3). M13 sigue EN PROGRESO. Candidatos inmediatos: M13 cont. (detector de sumarios), R2, frente B (materia).*
+
+*H089: M13 cont. — detector de sumarios extraído de `procesar_archivo` a `clasificar_tipo_entrada(bloque, zonas_linea)` (refactor de extracción casi puro; única costura el reorden de `zonificar_bloque`, hoisteada arriba del detector). procesar_archivo −23 líneas. Equivalencia old↔new sobre 2009 bloques (0 discrepancias) → check_regresion [CLEAN] 4/4. parser v18.07→18.08. M13: detector HECHO; resta el bucle de votos/disidencias y el refinamiento de `status_localizacion`. Candidatos inmediatos: R2 (ítem 6), frente B/280 (cambio de comportamiento).*
+
+*H090: R2 aplicado — dedup de la lógica 280/ac4 unificada en `classify_outcome` como sede única (ítem 6, mitad "dedup"). El inline `sin_dispositivo` de procesar_archivo colapsó a una línea. Refactor con red: equivalencia old↔new por triplicado (0/0/0) → check_regresion [CLEAN] 4/4 0-delta; parser v18.08→18.09, commit d0ced2b, manifiesto regenerado a 18.09. Diagnóstico de la frontera del 280 parcial relevado y cuantificado (70 casos, 28 'parcial' explícito; `art.280` polisémico) → alimenta el Frente 280 (ítem 3). M13 sigue EN PROGRESO (resta el bucle de votos/disidencias + `status_localizacion`). Candidatos inmediatos: M13 cont. (bucle de votos/status), Frente 280 (taxonomía del parcial, ítem 3), Frente B (materia, ítem 1).*
+
+*H091: M13 CERRADO — extraídas las dos últimas piezas inline de `procesar_archivo`: el bucle de votos/disidencias → `detectar_votos_disidencias(bloque, lineas_excluir)` (movimiento puro, se descartó el `pass` muerto de H085) y el refinamiento de status → `refinar_status_localizacion(status_loc, apertura_rel, ancla_inicio)` (colapsa el `if/else` muerto, dos ramas con el mismo sufijo). `procesar_archivo` 513→458 líneas, ahora orquestador puro. Refactor con red sin re-golden: poc_votos (13×4 + 80k fuzz = 0), poc_status (105 exhaustivas = 0), check_regresion [CLEAN] 4/4 0-delta, manifiesto a 18.10 (sha256 sin cambios), --verify [CLEAN] 54. parser v18.09→18.10. **Con esto termina el desmonte de la función monstruo.** Candidatos inmediatos (ya sin refactor de extracción pendiente): Frente 280 (taxonomía del parcial, ítem 3, el más teed up), Frente B (materia, ítem 1), scoping por zonas (frente H089), B090 (Tier 5).*
+
+*H092: Frente 280 / gate de admisibilidad — campo nuevo `causa_inadmisibilidad` (mitad de fondo del ítem 6, HECHA). Aditivo, vocabulario controlado de la Corte; 5 nativas (derivadas del outcome) + 4 de cola validadas (sent. definitiva 34, fuera de término 10, fundamentación autónoma 10, depósito previo 4) + residual bipartido (remite_dictamen 139, sin_causal 441); `otro` queda "" salvo causal explícita; no-gate 4633. Rename `MERIT_OUTCOMES`→`OUTCOMES_NO_FALLBACK_280` en classify_outcome (cosmético). PoC `scripts/diagnostico/H092/sub_gate.py` + check_columna. Re-golden consciente de casos (votos/zonas/editorial [OK]); parser v18.11; commit ee0a62d; --verify [CLEAN] 54. Pendiente: validar cola contra `.md` reales, candidatas de cola (salto de instancia, denegación REX, etc.) sin emitir, `causa_inadmisibilidad_parcial` (ítem 3) y reclasificación de is_merit, ambas diferidas. Candidatos inmediatos: validación de cola contra `.md` (recall), columna parcial-280, Frente B (materia, ítem 1).*
+
+*H093: validación de la cola de `causa_inadmisibilidad` arrancada por FUERA_DE_TERMINO contra `.md` reales. Corrección importante: producción emitía 12 FUERA (no los 10 del piso del PoC de H092); el PoC lee `considerando_text` truncado a 2000 y no veía 2 hits cuyo `extempor` cae pasado el corte — son los «14 delta» de la cola que H092 reportó como «validadas» pero nunca eyeballeó. FUERA cerrado: 10 TP / 2 FP; los 2 FP (B100, 329_p5138/5316) son reposiciones contra resolución de la Corte. Fix `RE_CAUSA_FUERA_TERMINO_EXCL_DISP` anclado al por_ello, parser v18.12, 2 casos→SIN_CAUSAL, re-golden consciente, commit 7bcac83. Herramienta canónica nueva `scripts/diagnostico/extraer_caso.py`. Lecciones nuevas: M15 (A/B sobre texto idéntico; el truncado da vuelta veredictos), M16 (refacción del explorador). Pendiente inmediato: validar el resto de la cola (SENTENCIA_DEFINITIVA 44, FUNDAMENTACION 12, DEPOSITO 4 — los delta nunca eyeballeados; solo spot-check 348_p494 TP) con `extraer_caso.py`; posible causal RESOLUCION_NO_RECURRIBLE para las 26 reposiciones-desestimadas (hoy en SIN_CAUSAL); revisar la reposición hoy en DEPOSITO_PREVIO (posible mislabel); candidatas de cola (salto de instancia, etc.) aún sin emitir; columna parcial-280 (ítem 3); Frente B (materia, ítem 1).*
+
+*H094: cierre de la cola «delta» de `causa_inadmisibilidad`. Triage de los 60 hits de cola: 12 delta (match pasado el truncado a 2000 del CSV) + 48 VISIBLE. Los 12 delta validados a mano contra `.md` reales = 11 TP / 1 FP. Bug de la herramienta de diagnóstico corregido en el camino (B102): `extraer_caso.py` <v2.0 leía el volumen equivocado en tomos partidos en volúmenes solapados (338.1/338.2) → fingió un «label fantasma» en 338_p830 (TP); fix v2.0 ancla por `source_file` + rango de líneas. Único FP (B101): 334_p419 (outcome `otro`, match en dictamen/antecedente, holding = nulidad); fix = las 4 causales de cola gateadas a `OUTCOMES_GATE_GENERICO`; A/B = 1 fila exacta, re-golden, [CLEAN], parser v18.13 (SENTENCIA_DEFINITIVA 44→43). M17 nueva (revalidar cola previa sobre tomos partidos, contaminable por el bug de la herramienta). Pendiente inmediato: los 48 hits VISIBLE de la cola sin triar; causal RESOLUCION_NO_RECURRIBLE para las 26 reposiciones-desestimadas (hoy en SIN_CAUSAL); revisar la reposición en DEPOSITO_PREVIO; candidatas de cola sin emitir; columna parcial-280 (ítem 3); Frente B (materia, ítem 1).*
+
+*H095: causal nueva `RESOLUCION_NO_RECURRIBLE` emitida (irrecurribilidad de las decisiones propias de la Corte, Fallos 316:1706). Validados los 44 hits VISIBLE de la cola pendientes de H094 (SENTENCIA_DEFINITIVA 32/32 TP, FUNDAMENTACION 9/9 TP, DEPOSITO 1 TP + 2 FP → B103). Diseño: el ancla del dispositivo (por_ello, 29 candidatos) mal-etiquetaba ~80% (lo confirmó leer 16 `.md`); la causal se ancla en el FUNDAMENTO del considerando, chequeada ÚLTIMA en el bloque gate-genérico (por construcción no le roba a SD/FUND/DEPOSITO/FUERA) + guard de hace-lugar (excluye 344_p1904). Decisiones taxonómicas: recusación NO es gatekeeping (incidente → residual); depósito-mérito ya vive en DEPOSITO_PREVIO (lo residual es revocatoria-sobre-intimación → B103); competencia es eje materia (Frente B; `outcome=competencia` 603 ya la captura), no inadmisibilidad. PoC `scripts/diagnostico/H095/poc_resolucion_no_recurrible.py`; A/B = 12 SIN_CAUSAL→RNR; check_regresion [FAIL] solo esas 12 celdas, votos/zonas/editorial [OK]; re-golden consciente; parser v18.13→18.14 (RNR 0→12, SIN_CAUSAL 425→413, gate total sin cambio 1036). B103 ABIERTO (2 FP DEPOSITO), B104 NUEVO (running-heads OCR mid-palabra, miss de 329_p5316), M17 saneado para FUERA, M18 NUEVO (capa LLM para holding/obiter, futuro). Candidatos inmediatos: B103 (guard DEPOSITO), Frente B (materia/competencia, ítem 1), columna parcial-280 (ítem 3), candidatas de cola sin emitir.*
+
+*H096: B103 CERRADO — guard EXCL en el bloque DEPOSITO de `clasificar_causa_inadmisibilidad`. Los 2 FP (330_p1025, 343_p166) son revocatorias/planteos contra una resolución ANTERIOR de la Corte: la frase del depósito describe el antecedente atacado, no un gate sobre el recurso presente. `RE_CAUSA_DEPOSITO_EXCL` anclado al considerando («la resolución de fs. X que desestimó … no haberse … el depósito»), sumado como `and not RE_CAUSA_DEPOSITO_EXCL.search(co)` a la condición DEPOSITO (mismo discriminador holding-vs-antecedente que B100/B101; de nivel considerando porque 343_p166 dice «planteo», no «revocatoria»). PoC `scripts/diagnostico/H096/poc_b103_guard_deposito.py`: A/B OLD↔NEW sobre texto idéntico = 2 flips exactos, universo de cambios ⊆ DEPOSITO del golden (el guard solo saca); capa anti-M15 reconstruye el bloque completo del `.md` y exige EXCL solo en los 2 FP (348_p805, TP truncado a 2000 en el CSV, da EXCL_full=False). Hallazgo metodológico: correr la función sobre el `considerando_text` del CSV no reproduce el golden para causales con ancla pasada el corte (329_p440 REMITE_DICTAMEN) → el A/B es OLD↔NEW sobre el mismo texto, el delta de conteos se deriva del golden. check_regresion [FAIL] solo esas 2 celdas (git diff: 2 filas, resto byte-idéntico), votos/zonas/editorial [OK]; re-golden consciente (csjn_casos sha256 8d6360599442); parser v18.14→18.15 (DEPOSITO_PREVIO 4→2, INADMISIBLE_SIN_CAUSAL_EXPLICITA 413→415, gate total sin cambio 1036). Pendiente: B104 (running-heads OCR mid-palabra), Frente B (materia/competencia, ítem 1), columna parcial-280 (ítem 3), candidatas de cola sin emitir.*
+
+*H097: publicación del dataset v2.0 a Harvard Dataverse (en review). Subidos los 5 CSV del golden v18.15 + `CODEBOOK.md` v1.1 + `README.md` publicable + `_manifest.json` + scripts de pipeline y de mapa; limpieza del upload anterior (test/auditoría + los `.tab` del ingest tabular). NO toca pipeline ni outputs (parser v18.15, golden sin cambios). M19 NUEVO: estudio de validación contra ground truth para cuantificar el error de medición del dataset — diseñado, es el trabajo de H098 a pedido del usuario. **Próxima sesión (H098):** (1) M19 — muestra aleatoria n≈300–400, codificación manual con `extraer_caso.py`, exactitud + precisión/recall por columna con IC, doble codificación para inter-coder reliability; (2) RETOMAR los frentes abiertos de la lista de abajo: Frente B/materia (ítem 1), B090 Tier 5 (ítem 2), parcial-280 (ítem 3), sin_firma residual (ítem 4), B104 running-heads OCR. Pendientes de la publicación Dataverse (no de pipeline): confirmar si los CSV ingestaron — el `.tab` archivable no matchea el sha256 del manifiesto, la verificación va contra el «original format»; si ingestaron, aclararlo en el README publicable o bloquear el ingest; release note pública 1.x→2.0 y versión previamente publicada sin confirmar (pestaña Versions no leída).*
+
+*H098: M19 — parte de campo EJECUTADA. Codificación ciega del Marco A (292 fallos) en los 7 campos `cod_*` contra el bloque de cada caso; cruce 1-a-1 con los bundles, sin huecos. Productos: 8 `cod_marco_A_lote_NN.csv` + planilla mergeada + `HALLAZGOS_validacion_Marco_A_v18_15.md`. `caratula_ok=0` 48/292 (16,4%), fecha vacía 11/292; AMBIGUO outcome 9 / causa 31 / fecha 11. Hallazgos → B105 (`por_ello`=considerando/feria/oficio en 9 casos), B106 (`case_name_cuerpo` vacío con «Vistos los autos» presente: Autolatina, Swiss Medical), B107 (cascada de outcome mal-buckea negación y excepción de incompetencia). NO toca pipeline ni outputs (parser v18.15). **Pendiente del estudio (próxima sesión):** correr `analizar_validacion.py` vs `csjn_casos.csv` para el TITULAR (exactitud global + IC de Wilson + precisión/recall por valor); doble codificación / inter-coder reliability; sección «Reliability / known limitations» del CODEBOOK; recalibrar bajo M12 si dispara correcciones. Frentes de pipeline siguen abiertos (ver lista): Frente B/materia (ítem 1), B090 Tier 5 (ítem 2), parcial-280 (ítem 3), sin_firma residual (ítem 4), B104 running-heads OCR.*
+
+*H102: M19 — TITULAR CERRADO sobre n=300. Integrados los 8 suplementarios recodificados a CIEGO en H101 (supera la codificación no-ciega de H100; el titular vigente pasa de n=292 a n=300). Cruce 8/8 limpio, regla `ok_` reproduce los 292 con 0 discrepancias; deltas vs n=292 no significativos; el n=300 confirma B108–B111. Producto `planilla_consolidada_MARCO_A_v18_15_n300.csv`. NO toca pipeline ni outputs (parser v18.15). **Pendiente del estudio:** doble codificación / inter-coder reliability (kappa); sección «Reliability / known limitations» del CODEBOOK con el titular n=300; los 2 fixes de tooling de validación (`analizar_validacion.py` encoding 1/0, `muestrear_validacion.py` filtro `tipo_entrada=='fallo'`); recalibración bajo M12 si se aplican B105–B111. Frentes de pipeline abiertos sin cambios: Frente B/materia (ítem 1), B090 Tier 5 (ítem 2), parcial-280 (ítem 3), sin_firma residual (ítem 4), B104 running-heads OCR.*
+
+*H108: capa-fuente `es_queja` IMPLEMENTADA (parser v18.22→18.23; +225 quejas detectadas por carátula —`RE_CARAT_QUEJA` ancla fuerte + guard de cita—; es_queja 2056→2281, queja_resultado sin_clasificar 38→263; precisión de flip 98,7% leyendo 7 fallos; golden re-sellado e7e59ca; 3 FP residuales —332_p1960/343_p1987/331_p856— downstream de B115). **Hallazgo grande: B115 NUEVO** — merge/caso-perdido por hueco en índice de partes (familia B009): ~70 fallos fundidos en la entrada indexada anterior (Arriola, Acosta perdidos como caso propio); root cause aguas arriba (catálogo/índice), parser inocente; set-diff catalogo vs casos 0/0; detector `apertura≥2` (103 → 71 merge real + 32 acumulación); fix no diseñado. CODEBOOK v1.3 local (no publicado), ya stale en es_queja. **Próximo: arco B115** (conseguir `csjn_editorial_indice_partes.csv` o el `.md` del índice, resolver el fork índice-parseo vs body-scan, dimensionar fino, diseñar fix; al cerrarlo caen los 3 FP de es_queja). Dataverse desactualizado (v18.15 publicado vs v18.23 actual). M19 sin cerrar (inter-coder kappa). Frentes abiertos sin cambios: Frente B/materia (ítem 1), B090 Tier 5 (ítem 2), parcial-280 (ítem 3), B104 running-heads OCR.*
+
+*H109: **B115 CERRADO** — `construir_catalogo` v1.0→1.01 (recorte del inicio del bloque de índice de partes en 331-334; `RE_SUBSECCION_NOMBRES` + Validación 1 acepta header de subsección + filtro anti-polución). A/B sobre LibroVol332.3: 481→515 entradas, 1963 capturado, 0 pérdidas. Catálogo +283 ids (28 B115 [331:12/332:8/333:2/334:6] + 255 tomo 335); `csjn_casos` 5862→5890; swallow Massuh/Arriola roto. QA 28: 27 ok + 1 (Astiz 334_p1063) `sin_mapa`→B116. **B116 logueado** (lado cuerpo). Golden NO re-sellado (deuda → saldada en H110).*
+
+*H110: **B116 CERRADO** — `detectar_paginas` v1.0→v1.01. Causa raíz (leída en `LibroVol334.3.md`): las páginas de apertura de sección suprimen el running-head superior; el cuerpo arranca con banner de mes/Acordadas. Fix: `interpolar_secciones` emite headers sintéticos guiados por catálogo + anclados al banner + región file-local; CSVs `mapa_paginas_inferidas.csv`/`_sin_banner.csv`; schema del mapa intacto. Validación: 44 inferidas [11×4], sin_banner=0; `pagina_no_en_mapa` 299→255 (44 a 0; 335 intacto 255); Astiz `ok`/`improcedente`; perímetro confinado a 331-334 (0 nuevos/0 desaparecidos/84 modificados=21/tomo, 0 fuera, 15 tomos byte-idénticos; bleed-through de vecinos corregido como bonus; editorial +1 en 331 = afloramiento de B115). Re-golden + **baseline re-sellado** (salda la deuda de H109) → check_regresion [CLEAN] 4/4. NO toca 343_p1987 (mis-scope del prompt: tomo 343 sin `pagina_no_en_mapa`; su FP de `es_queja` tiene otra causa, pendiente aparte) ni 335-336 (excluidos hasta fuente confiable). Frentes abiertos: Frente B/materia (ítem 1), B114 (tribunal_origen fragmentado), parcial-280 (ítem 3), B104 (running-heads OCR), 343_p1987 (FP es_queja, causa distinta), M19 inter-coder kappa, Dataverse desactualizado (v18.15 publicado vs actual), CODEBOOK v1.3 sin publicar.*
+
+**Prioridad H212 — READ-ONLY, CERRADA SIN CONCLUSIÓN (parser v38.0 / `derivar_materia` v4.1 / manifest [CLEAN] 65 INTACTOS). La validación del operador de los baselines H208 NO se produjo: sigue PENDIENTE (tercera sesión que la difiere).** Hechos: baselines **recuperados** (estaban en `Downloads`, no en H208/) — muestra sha `590c5a7d11c4`, spot-check 35/35; reconstrucción desde transcript idéntica al byte. Instrumento `dump_gate_kw.py` v0.1 (7/7 rc=0 → `gate_kw_lectura.txt`, insumo listo para cuando la validación se haga). Mediciones: pool kw = **134 `kw(1)` / 4 `kw(2)`**; 77 altas = 44 norma + 29 kw+norma + 4 kw(2); los 22 kw adjudicados son todos `kw(1)`; `kw(1)` 16/22 con los veredictos sellados (penal 7/7 · cc 3/4 · tributario 0/2 · lesa 0/1; pool: penal 96 de 134); 64/134 con señal de contienda en el head (heurística). Decisiones del operador: `aduanero` **dual** (penal en lo delictivo / contencioso en el resto) con **duda declarada sobre si un regex puede dividirlo**; `penal_tributario` es penal Y tributario; `materia` clasifica el pleito y **NO es proxy de la secretaría** (indeducible del corpus; fuente = fieldwork en producción; sec. 6 = salud + laboral + DDHH); **temas y firmas dan información valiosa sin la secretaría**. **CANDIDATA: taxonomía del Anuario de Estadísticas de la CSJN** (temas que no calcan las secretarías). Candidatas para la próxima: **taxonomía del Anuario (decide el marco del frente materia)** · **validación del operador (PENDIENTE — insumo en `gate_kw_lectura.txt`)** · H213 relabel terminal · vocab_faltante (testigos 23.660/23.661/26.682→salud) · M59 paso 2 (ámbito caratula, ≤265) · M61 (DJA) · M62 · M51 · `materia_fuente` legible (residuo de M49; decisión pendiente) · B170 · B168 · B171 · B166 (b1)-B · M60 · infra git-lfs · **M43 ÚLTIMA**.
+
+**Prioridad H211 — M58 APLICADO COMPLETO: parser v38.0 (dictamen_text, 3.434 casos) + extraer_normas v1.1 (ámbito dictamen, 6.206 pares) + derivar_materia v4.1 (tier lectura_dictamen, 77 altas, muestra 24/25 TP) — manifest [CLEAN] 65; cobertura materia 78,5%.** Incidentes de método documentados en BITACORA (3 violaciones de orden; commits b9ceb64 amendado y 15e415f con corrección de constancia) → M62. Candidatas para la próxima: **validación del operador de los baselines H208 (sigue PENDIENTE — decide si el pool kw ~138 se recupera)** · M59 paso 2 (ámbito caratula, flip-set ≤265) · **vocab_faltante (candidatas selladas con testigo: 23.660/23.661/26.682→salud, 26.396; al poblarlas, las altas 340_p1921/344_p3469 re-deciden — constancia en M58)** · M61 (DJA prior + priorizar_normas) · M62 · M51 (tercera evidencia) · B170 · B168 · B171 · B166 (b1)-B · M60 (espera madurez) · infra git-lfs (textos.csv 62 MB) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H210 — CIERRE RETROACTIVO H209 SELLADO EN DISCO (verificación completa: versiones · sha 89eb50fe · baselines 4 ámbitos · atadura v0.2↔v1.0 5973/1393/2643 · gap 265 replicado desde la definición del código · gate [CLEAN] 65; backlog git H207–H209 commiteado y pusheado — los «Commits: 2» de H208 nunca se habían ejecutado, corrección de constancia; parser v37.0 detectado FUERA del primer add y commiteado retroactivo antes del push) + M49 APLICADO (`derivar_materia` v4.0 MAJOR, candado cross-tab 1:1 PASÓ, sha materia 607793de…, manifest [CLEAN] 65 — detalle en la entrada M49).** Yapa no canónica: explorador v8.1→v8.2 (ID como LinkColumn `?caso=ID`, click abre solo ese caso; ticks intactos). Candidatas para la próxima: **M58 (dictamen_text + tier — PROMPT_H211 armado; MAJOR de schema de textos.csv, ciclo blind completo, EXIGE subir parser.py)** · M59 paso 2 (ámbito caratula, flip-set ≤265) · vocab_faltante (4 CSV de _meta/vocab_materia) · **M51 (unidad chica; segunda evidencia H210 del costo del flag)** · B170 · B168 · B171 · M60 (espera madurez) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H209 — M59 PASO 1 CERRADO (`extraer_normas` v1.0 canónico, 4 ámbitos → `csjn_casos_normas.csv` · `derivar_materia` v3.3 byte-idéntico, candado sha 89eb50fef37b PASÓ · `correr_pipeline` v1.1 · `generar_manifiesto` v1.9 · MAPA · manifest [CLEAN] 65, 10 CSV) + DECISIÓN TAXONÓMICA RESUELTA (dos ejes: terminal + `materia_subyacente`/JYC) + M49 RATIFICADO (rename `materia_capa`, esquema sellado en la entrada).** Parser v37.0 INTACTO; materia cobertura 77,0% / sin_ancla 1104 SIN CAMBIO (refactor puro). Ámbitos dispositivo/voto medidos por primera vez (161/78/145 · 1562/580/825), inertes. Sesión sin cierre en el momento (browser); documentación reconstruida el mismo día. Candidatas para la próxima: **M49 = unidad H210, ADJUDICADA (derivar_materia v3.3→v4.0 MAJOR, candado cross-tab 1:1, ciclo completo + explorador + grep análisis + tabla equivalencias CODEBOOK)** · M59 paso 2 (ámbito caratula, flip-set ≤265) · M58 (dictamen_text + tier — taxonomía resuelta, falta validación spot-check) · vocab_faltante (4 CSV de _meta/vocab_materia) · B170/B168 (cola técnica) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H208 — FRENTE MATERIA read-only triple (parser v37.0 y manifest [CLEAN] 64 INTACTOS): veredicto H115 corregido — pool sin_ancla DESCOMPUESTO (41% vocab_faltante · 22% competencia · 19% procesal_propio · 18% remisión) · canal dictamen con rinde 215/748 y ≈80% precisión (norma 13/13 TP, los 4 FP todos kw → diseño tiered) · extraer_normas v0.2 (1393 normas distintas / 2643 casos / gap carátula 265).** Instrumentos en H208/: `diagnostico_sin_ancla.py` v0.1 (E0 0/5894) · `diagnostico_dictamen.py` v0.2 (E1 0/3060; v0.1 frenó por contador no-verbatim, lección H207) · `extraer_normas.py` v0.2 (E2 0/5894) + baselines de adjudicación (`sin_ancla_muestra_adjudicada.csv`, `dictamen_spotcheck_adjudicado.csv` — **validación del operador PENDIENTE**). Candidatas para la próxima: **M59 paso 1 — promoción de extraer_normas a etapa canónica + refactor byte-idéntico de derivar_materia (la más REEL: candado sha 89eb50fef37b)** · **decisión taxonómica del operador** (bloquea ~40% del pool, redefine denominador — puede ir primero, es conversación no código) · **M58** (dictamen_text + tier, rinde medido) · M59 paso 2 (ámbito carátula, flip-set ≤265) · vocab_faltante (esperan los 4 CSV de _meta/vocab_materia — los VERIFICAR de triggers GCBA/ministerios/Estado-Provincial) · B170/B168 (cola técnica H207) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H207 — B166 (b1) sub-clase A CERRADA: fix peek de wrap en las perf-variantes del resolutor (parser v37.0, MAJOR), flip-set 4 = 4 TP, ciclo completo [CLEAN] 64.** Superficie → adjudicación (2779 por extracto) → fix → ciclo, todo en una sesión: casos/textos SOLO {4} · outcome solo 2779 (sin_dispositivo→desestima, recuperación) · zonas/editorial byte-idénticos · blind byte-idéntica · gate M55 pool 29 sin movimiento · recursos re-derivado (433006ff0f68…). Residual H194 cerrado. Regresiones vivas: `poc_b166_b1a_peek --esperar-version 37.0 --post-fix --out propio` (flip-set VACÍO · E0''=={4}) + radar `poc_b166_b_superficie --esperar-version 37.0 --out propio` (pool == 10 · t1 5646 · t2 13 · t3 10 · t3b 1 · t4 12 · none 21; desvío = FRENAR) + `check_m55_quorum --out propio` diffeado (pool 29) + las de H200-H205 **con pin ajustado a 37.0**. Candidatas para la próxima: **B170 superficie** (ivi-FP por cita wrapeada, barata, read-only — el FP daña recall de T1 hoy; el testigo 728 quedó adjudicado) · **B168 fix propio / opción C** (prerequisito cuantificado 1.243/807: adjudicar muestra de los 807 es el primer paso) · **FRENTE MATERIA** (insumo tesis; sin_ancla sigue en 1.104 — medido en la corrida H207 — → el diagnóstico arranca directo en muestreo estratificado) · B167 · M51 (unidad chica) · B166 (b1)-B queda enumerada (vocabulario no escala) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H206 — Sesión READ-ONLY triple (v36.0 sin cambio, canónicos intactos): B169 ADJUDICADA (clase pick = 3, costo sostenido, fix diferido; pool latente no-pick 1.243/807 cuantificado como prerequisito C/M57) · B166 (b) SELLADA (pool expuesto 13 = solo t3-post-techo; 4140 → (b2)/B161; 13/13 por extracto en sub-clases A/B/C; daño de decisión 4/5894) · B168 pool 13 reconfirmado · M57 registrada · B170 nueva (ivi-FP por cita wrapeada).** Instrumentos en H206/: `superficie_b169.py` v0.2 (E0t/E0c/E2 = 0) · `poc_b166_b_superficie.py` v0.1 (E0/Etier = 0/5703; re-corrible como radar del resolutor: pool ≠ 13 o distribución de tiers distinta = señal). Regresiones vivas H200-H205 sin cambio (nada tocado). Candidatas para la próxima: **B166 (b1) sub-clase A — peek de wrap en las perf-variantes del resolutor** (3 testigos coincidentes en valor → flips de texto sin flips de decisión esperados; superficie del peek ANTES, puede re-pickear) · B168 fix propio / opción C (breaks por fin de zona firma — con el prerequisito B169/B170 ya cuantificado) · B170 superficie (ivi-FP, barata) · B167 · M51 (unidad chica) · FRENTE MATERIA (insumo tesis, diagnóstico sin_ancla) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H205 — B166 (c) CERRADO: fix real panel-por-evidencia-de-zonas (parser v36.0, MAJOR), ciclo completo [CLEAN] 64.** Flip-set SELLADO 34 (31 TP + 3 costos → B169 nueva) · adjudicación keyed-by-caso [OK] · 4140 adjudicado por extracto (firma publicada = sentencia embebida en nota al pie, panel propio recuperado) · corrección de constancia a B168 (cura 2/14, el resto era dedup del contador H204) · gate M55 45→29 (alta única 339_p270 adjudicada) · sin_firma 12→8 · votos 27.916 (+66 exactos). Regresiones vivas: réplica `--esperar-version 36.0 --post-fix --out propio` (E0 0/5894 · flip-set VACÍO) + `check_m55_quorum --out propio` diffeado contra baseline (alta ≠ 270 = FRENAR) + las de H200-H203 **con pin ajustado a 36.0**. Candidatas para la próxima: **B166 (b) techo de votos en T3/T3b/T4** (el outcome de la clase sigue expuesto; testigo vigente 4140 nota-al-pie; el residuo quedó dimensionado por (c)) · **B169 superficie** (dimensionar la clase FP-prosa antes de discriminador) · B168 fix propio (pool 12+2063) · B167 · M51 (unidad chica, fatiga del flag reconfirmada H205) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H204 — Unidad B166 (c) ADJUDICADA (read-only, v35.0 sin cambio): gemelos C2 leídos (575 = residual-wrap en_virtud_perf con caso real; 441 = mecánica nueva firma-colectiva-post-voto, pick correcto) + regla panel-por-evidencia-de-zonas validada corpus-wide (5643/5687 = 99,2%) + flip-set candidato ≈41 dimensionado + destape B168 (voto tragado, pub_nj con duplicados, 14 casos).** Instrumentos en H204/: `poc_b166_c_regla` v0.2 (regla c′ post-apertura + panel vía collect desde zona_ini; baseline `poc_b166_c_regla_v02_out.csv`) · `query_firma_raw_clase_a` (clase A 14/14 adjudicada). Regresiones vivas: las de H200-H203 sin cambio (nada tocado). **Candidata ÚNICA para H205: fix real B166 (c)** — cablear el consumidor en el camino del panel (L4124-4144) + PoC-réplica A/B (patrón poc_b166_variante: parser importado, candado E0 0/5894, flip-set SELLADO vs el candidato ≈41; extras = FRENAR o adjudicar) + ciclo completo (consciente/blind/regolden/gate M55 — pool 45 debería bajar fuerte). Después: B166 (b) con el residuo que (c) deje · B167 · B168 · lote C2 restante ya casi absorbido por (c).
+
+**Prioridad H203 — B166 fix parcial VOCABULARIO cerrado (parser v35.0, MAJOR): variante T1 `en_orden_expuesto`, flip-set {344_p1102} exacto, candado de decisión completo (hace_lugar · mixed · nj 5 · full bench).** Mecánica real adjudicada con código+extracto (headers-wrap y último-performativo MUERTAS): fórmula de cierre invisible al catálogo + T3 sin techo de votos + panel forward-only. Blind byte-idéntica · manifest [CLEAN] 64 (sha casos 457cdc863dbb…) · gate M55 pool 45. Regresiones vivas: `poc_b166_variante --esperar-version 35.0 --post-fix --out propio` (E0 0/5894 · flip-set VACÍO) + `check_m55_quorum --casos ... --out propio` diffeado contra baseline 48 (bajas {1847, 3070, 1102}, fila nueva = FRENAR) + las de H200-H202. Candidatas para la próxima: **lote C2 del pool M55 (16 casos nj=1∧hay-votos, gemelos 344_p441/344_p575 al frente — 441 SIN huella de zonas = mecánica a adjudicar por extracto, puede no ser la de 1102)** · B166 (b) techo-de-votos en T3/T3b/T4 (diseño no trivial: T3 existe justamente para buscar más allá del techo — flip-set propio obligatorio) · B166 (c) panel-por-evidencia-de-zonas (la firma_linea temprana del zonificador sin consumidor) · B167 (wrap-FP «por ello» minúscula, pool 76, discriminador candidato case-sensitivity con advertencia B159) · M51 (unidad chica) · D1b + B165 en tándem · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H202 — Tándem M55 + B154-bis CERRADOS (ciclo de dato, tabla 87→91, parser v34.0 sin cambio de código): instrumento de quórum con baseline sellado + gate estrenado (pool 48→46, bajas exactas {1847, 3070}, 0 altas).** Flip-set {1847 nj1→5 mixed · 2752 nj0→4 · 3070 nj1→5} + 3 FP zona-label letrado-Rivera(h) con constancia (daño canónico cero → pool B148/B155); votos 27.846 (+12) · zonas 137.988 (+9, contabilidad completa) · 0 flips decisión · blind byte-idéntica · manifest [CLEAN] 64 (sha casos 265883cb5cd0…). Regresiones vivas: `poc_b154bis_conjueces --esperar-version 34.0 --out propio` (E1 0/0/0 · E0 0 · flip-set VACÍO) + `check_m55_quorum --out propio` diffeado contra `output/validacion/m55_pool_baseline.csv` (fila nueva = FRENAR) + las de H200/H201. **DESTAPE: B166 (nuevo, grave)** — 1102 outcome=el dispositivo de la DISIDENCIA (corrección al candado H201; panel real 5/mixed/hace_lugar-revoca). Candidatas para la próxima: **B166 (mecánica a adjudicar: votos/zonas de 1102 → dimensionar clase; pariente residual multivoto H194)** · pool M55 restante 46 como tablero (338_p1060/B019 · 330_p3801/B149 · 348_p473 re-mirar constancia fantasma H181) · D1b + B165 en tándem (diseños sellados) · **M51 (corpus-drift como dato — operador fatigado del flag, unidad chica)** · D3 · B161 · M54 · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H201 — B147/D2 CERRADO (parser v34.0, MAJOR): guard-con-fallback en Pista 1 de detectar_fin_real; B018 comp. 2 cerrado en AMBOS lados.** Rechazo duro MUERTO con dato (v0.1, 6 extractos); fallback sellado (v0.2, E0 5894/5894 + E1 0); flip-set 50, 50/50 TP-o-mejora; decisión 21/22 TP + 1 regresión de metadata aceptada (1847 → B154-bis; 1442 recupera un FALLO entero: sumario_editorial→fallo, is_merit 0→1); votos 27.834 (+16) · zonas 137.979 (+74) · blind byte-idéntico · manifest [CLEAN] 64. Regresiones vivas: `poc_b147_d2_v02 --esperar-version 34.0 --out propio` (flip-set VACÍO) + `poc_b147_d1_v03` (ajustar pin a 34.0 si se corre; su E0 no consume linea_fin_real) + `poc_m52_literales`. Candidatas para la próxima (ruta del tramo sellada en PROMPT_H201): **D1b + B165 en tándem (H202, chicas, diseños candidatos sellados — D1b ahora también sana el residual 1259 de D2)** · D3 (re-medir contra layout v34.0, dato nuevo «Autos») · B161 (+1928, variante sentencia) · B155 · **B154-bis (conjueces saga art. 110, 5 nombres sellados + 54 causas gemelas — ciclo de dato chico, rinde potencial alto)** · M54 · **M55 (invariante quórum — instrumento barato, calza con B154-bis: la misma unidad mide el pool y limpia los 2 testigos)** · B163/B164 · M53(a) · frente nuevo Pista-3 (catalogo-previos 2731/570/1784, solapes +4/+11) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H200 — B147/D1 CERRADO (parser v33.0, MAJOR): guards de forma en los tiers exact/prefix de refinar_inicio_por_titulo; B018 comp.2-cabeza cerrado con él.** Flip-set 93 sellado (E0/E0'' 5894/5894, v0.2→v0.3), perímetro completo 0-fuera-de-set, 2 flips de decisión TP, 2 regresiones de metadata → B165; blind 1 caso ⊆ set; manifest [CLEAN] 64; zonas 137.905 (−74). Regresiones vivas: `poc_b147_d1_v03 --esperar-version 33.0` (E0'' mismatch = 93 exactos esperado; diffear contra `_baseline.csv`) + `poc_m52_literales` (5.4x). Candidatas para la próxima: **D2 (vista FIN, Pista 1 — repara previos truncados y limpia el costo-bleed de las caídas a catalogo)** · D1b (V-wrap, 6 casos, flip-set propio) · D3 (tokens B018-1, dato confirmado por el flip-set) · B165/D4 (juez-parte, diseño candidato fullname-del-caso exime guard firma) · B161 (notas al pie — sumó 330_p224 y 345_p715 como constancias) · B160 · dimensionar B163+B164 · M53(a) · M54 (auditoría vigencia, pool 9) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H219 — frente C, clase Z CERRADA (parser v42.1, [CLEAN] 7/7 + regolden + blind); B173 gap huérfano adjudicado.** Candidatas para la próxima: **validación del operador H208 (SÉPTIMA sesión diferida — mayor desbloqueador de materia)** · frente C restante (B 15 · F1 10 · S 6 · E 1 = 32) · B174 (pool latente L4193, 6 — superficie propia primero) · título-de-cabeza/Eje A (2578 sin medir) · B175/B176 (superficies baratas) · borrado de `case_name_cuerpo_legacy` (recién ahora que el frente C tiene la Z cerrada, sigue esperando el resto del frente) · M43 ÚLTIMA.
+
+**Prioridad H199 — Sub-frente D de B147/M45 ADJUDICADO (diagnóstico, pipeline intocado): B018 resucitada; fix partido en D1-D5.** Mecanismo leído sobre 7 `.md`: falso-match-temprano del token en `refinar_inicio_por_titulo` (tier base sin guards) + el mismo token truncando el FIN del previo vía Pista 1; correcciones de constancia (329_p3444 = Melchiori, NO Mendoza; el Mendoza real = 330_p1158; 329_p4815 = interleave). Instrumento `poc_b147_d_cabeza` v0.1 E0 5894/5894, flip-set 105, muestra seed-199 adjudicada (guards de D1 dictados por los FP: firma-versales, carátula mixta, rubro-no-carátula). Micro-items H198 saldados (manifest re-sellado 32.1 sha idénticos · `_tmp/` purgado · commits constatados). Candidatas para la próxima: **D1 (fix cabeza, PoC v0.2 con guards → flip-set sellado → ciclo)** · D2 (vista FIN Pista 1) · D3 (exclusión de tokens B018-1, ciclo de dato) · B161 (notas al pie, diseño-primero) · B160 (GATE de lectura) · dimensionar B163+B164 · M53(a) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H198 — M52 CERRADO (parser v32.1, MINOR): prefiltro de literales obligatorios para JUECES_CONOCIDOS; refactor byte-idéntico (triple vía) y etapa parser ~2x (208→107,8 s).** Unión de alternación única muerta con dato (1.0x en negativos); equivalencia sellada en disco (E3: 0 mismatches / 2,2M líneas); regresión propia viva `poc_m52_literales`. Micro-items saldados: H195 unificado en H196/, bak v27.1 rescatado a archivo\, cierre H197 constatado. Candidatas para la próxima: **frontera B147/M45 sub-frente D** (30 FRONTERA_FPA + Mendoza 329_p3444 prioritaria; constancia 329_p4815) · **B161** (notas al pie, 6 casos, diseño-primero) · **B160** (GATE de lectura) · **dimensionar B163 + B164** (dos PoC read-only) · **M53(a)** (RUIDO_FIRMA-vs-dato, Gate 2 pendiente) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H197 — B162 CERRADO (parser v32.0): perf-gate zonificador-solo para {en_consecuencia, atento_a} + red A1; resolutor intacto (0 flips de decisión, verificado con perímetro completo).** Flip-set 423 casos E0 5703/5703; zonas 137.979 (−99); 17 casos wc descontaminados; regresión post-fix VACÍA; sello [CLEAN] 64. Candidatas para la próxima: **M52** (perf REEL, contrato byte-idéntico — abrir H198 con esto rinde en todas las sesiones siguientes) · **frontera B147/M45 sub-frente D** (30 FRONTERA_FPA + Mendoza 329_p3444 prioritaria; constancia nueva 329_p4815 pick en b0) · **B161** (notas al pie, 6 casos, diseño-primero) · **B160** (GATE de lectura) · **B164** (dimensionar, nuevo) · **B163** (dimensionar) · micro-items: decisión H195 housekeeping + `dir archivo\` · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H196 — B159 clase B CERRADO (parser v31.0): RE_DICT_HDR forma-título laxa; el «dictamen sin cierre» era un FP narrativo del detector.** Calibración 3804 matches / 0 pérdidas; flip-set 7/7 en contrato, 0 outcome, radio fin_real VACÍO medido; sello [CLEAN] 64; regresión propia viva (`poc_b159_flipset --esperar-version 31.0` → vacío). Candidatas para la próxima: **B162** (`en_consecuencia` perf-gate, playbook validado 2×, GATE de superficie primero — puede mover outcome vía el resolutor) · **frontera B147/M45 sub-frente D** (30 FRONTERA_FPA + **Mendoza 329_p3444 prioritaria por perfil**) · **B160** (GATE de lectura) · **B161** (notas al pie, 6 casos, diseño-primero) · **M52** (perf, contrato byte-idéntico) · micro-items: leer p1952 L923 (constancia B162) · B163 dimensionar · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H194 — B149 CERRADO (parser v30.0): el zonificador hereda la evidencia del resolutor + B067 resucitada perf-gated; residuo B148 adjudicado COMPLETO.** Flip-set A1 25/25 TP + A2 16+1 TP (testigo original 348_p443 recuperado, is_merit 2967→2968); diff alineado 41/41 dentro del contrato; sello [CLEAN] 64; baselines pre/post conservados. Candidatas para la próxima: **B159** (7 dictamen-sin-cierre: extraer y leer el no-cierre) · **frontera B147/M45 sub-frente D** (30 FRONTERA_FPA + **Mendoza 329_p3444 prioritaria por perfil** + 329_p2179) · **B160** (4 sub-clases del detector con GATE de lectura + colector, cruza con B155) · adjudicar los 46 post-dispositivo de la vista 2 · multivoto ~13 residual · M50 (evidencia masiva H193) · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H193 — B148 CERRADO (parser v29.0): guards del detector de firma, flip-set sellado 3799/1303, ciclo 100% TP, sello [CLEAN] 64.** Espec iterada en disco (v0.1→v0.3: los controles atraparon 521+71+5 firmas reales que el diseño H192 habría matado — clase FRENO v27.0 evitada ANTES del parser). Bonus: 2 fronteras reparadas de rebote; corrección: firma_raw 346_p965 = colector, no detector (→ B149). Residuo del pool 217/398→101/125. Candidata natural para la próxima: **leer los 8 casos no adjudicados del residuo (329_p4140, 339_p270, 339_p323, 348_p1751, 329_p4446, 331_p2363, 331_p364 + re-clasificar el D 87)** — esa evidencia diseña la unidad (protocolo: sin plan B pre-armado) · B149 con la evidencia nueva 346_p965 · encolados M50 (evidencia masiva nueva) / M51 · CODEBOOK/Dataverse espera M43 · **M43 ÚLTIMA**.
+
+**Prioridad H192 — B154 CERRADO (ciclo de dato, tabla 74→87) + diagnóstico B148 COMPLETO con fix A diseñado.** Flip-set 24/+45/0 pérdidas, contrato 1 TP (344_p1557 voting_pattern); ripple +10 zonas = 2 TP + 5 FP-B148 con constancia. Diagnóstico B148: dos causas raíz exactas en código (RE_HEADER_VOTO_DISIDENCIA sin tolerancia a guión/paréntesis; linea_es_header_sumario deja _en_sumario inerte), pool 217/398, adjudicación 34 casos = 15 sumario-atribución + 9 cuerpo-denso + 5 no-B148, firma_raw desacoplado 5/6 (excepción 346_p965). Candidata única para la próxima: **implementar B148 fix A (PROMPT_H193 armado: PoC flip-set a nivel línea → fix v29.0 → ciclo MAJOR con blind a re-verificar)** · después el residuo del pool decide · encolados M50/M51 nuevos · **M43 ÚLTIMA**.
+
+**Prioridad H191 — B153 CERRADO (parser v28.0): set de jueces externalizado a dato + columna jueces_desconocidos viva.** Flip-set 35/+48/0 pérdidas; contrato verificado (0 flips decisión; 2 voting_pattern TP); ripple de frontera recuperó firmas enteras (1303/1305/2830/3221/3235). Candidatos para la próxima: **B154** (Müller + Leal-«M.» + adjudicar Aranguren/Irurzun del top de desconocidos — ahora es UNA FILA de CSV + mini-ciclo) · auditoría derivers M48 como fuente de unidades de materia (sin_ancla 1102 = la bolsa más grande) · CODEBOOK/Dataverse N=5894 · B148 (insumo _clase_linea_frontera listo) · B152 · **M43 ÚLTIMA**.
+
+**Prioridad H190 — B147-1A CERRADO (parser v27.1): retroceso de frontera fina, cardinalidad 1A corregida 51→1866.** Mecanismo re-adjudicado sobre 8 testigos `.md` (el modelo H188 era doble-erróneo: en Pista 1 la carátula NO se absorbe — cuelga el material pre-carátula del siguiente —; en Pistas 3/4 se absorbe carátula+sumario ENTERO por miss de token). Fix `retroceder_frontera` (etapas A/B, guards firma-versales/header-voto/nombre-propio/continuación-de-wrap, todo reuso de detectores existentes) sobre los fines de Pistas 1/3/4; editorial/firma_actual/fallback intactos. FRENO intermedio v27.0 adjudicado (fragmento de firma wrapeada «LORENZETTI.» fuera de `JUECES_CONOCIDOS` → votos −42; guard v27.1 lo cierra y repara 329_p4506 de rebote). Ciclo sellado + regresión propia del PoC = 0 recortes. Candidatos para la próxima: **CODEBOOK + Dataverse a N=5894** (sigue pendiente de H189, ahora con zonas/wc nuevos) · B148 (firma sobre-extendida — la maquinaria `_clase_linea_frontera` de H190 es insumo directo) · B149 · leer gap Hotesur 348:18047-18076 (M46) · B152 · B153 (con la evidencia nueva de 329_p4506) · frente 1C con los 3 candidatos flageados · residuo B089-B096 · M44 · B146 · **M43 (re-κ) ÚLTIMA**.
+
+**Prioridad H189 — arco fantasmas CERRADO (B147-fase-2 + B151 + M46): los 4 ausentes recuperados, N=5894.** Adjudicación completa de los 46 candidatos (43 FP), causa raíz del ancla degradada leída y fixeada en `construir_catalogo` (v1.04), suplemento editorial operativo para omisiones del índice oficial. Colaterales reparados: Tedesco/Parques/Décima descontaminados (F002 cerrado), Bergés 2218 (1→6), Chabán 2221 (quimera resuelta). Candidatos para la próxima: **actualización CODEBOOK + Dataverse a N=5894** (los dos ciclos sellados tocan el dataset publicado) · leer el gap Hotesur 348:18047-18076 → si confirma, fila nueva del suplemento (M46) · B152 (Figueiredo, decisión de schema sub-página) · B153 (conjueces — relevante para el eje de votos) · fixes de frontera fina B147-1A / B148 / B149 (de a uno, cada uno MAJOR con su ciclo) · residuo B089-B096 · M44 · B146 · **M43 (re-κ) ÚLTIMA**.
+
+**Prioridad H169 — B136 CERRADO (`is_merit` de la originaria de fondo).** El eje de mérito SCDB ya incluye las originarias que resuelven el fondo: detector `es_de_fondo` en `clasificador_disposicion.py` v1.10, reusado por `parser.py` v23.0 (`is_merit`) y `es_revision_fondo` v0.6 (deriver) → ejes consistentes. 133 de-fondo; `is_merit` 2870→3003, `es_revision_fondo` 2816→2949; `[CLEAN]`; `--verify [CLEAN] 64`; commit `10f2c5c`. **Teed up, en orden:** (a) **κ ciego nuevo de `es_de_fondo`** sobre muestra de originarias — pre-requisito para republicar Dataverse; (b) **M35-④ + Dataverse** (doi:10.7910/DVN/TJTVKW): de-publicar el fósil `csjn_editorial_indice_partes.csv` + subir manifest, desbloqueado por B136 pero esperando el κ; (c) **B137 / H170** — audit de `clasificar_tipo_voto` (error silencioso D-por-fallback corpus-wide; `auditar_tipo_voto_D.py`); (d) **2ª pasada de-fondo apelados** (~80 «hacer lugar a la demanda» hoy en `no_revision_demanda` + ruteo de negación «no hacer lugar»→reject); (e) lecturas doctrinales: par impugnación tributaria originaria (330_p2478/330_p1927), 3 intimaciones estructurales (330_p111/343_p1704/345_p1498) + 331_p1622 (por_ello roto); (f) FPs de `is_originaria` (330_p520/331_p2119/341_p536/343_p38/344_p2543/345_p61); (g) auditoría deshif global (regex del parser que no pasan por `_unhyphenate`/`norm`). 335-336 siguen excluidos.
+
+**Prioridad H154 — M29 capa 1 (partes desde el epílogo) CERRADA.** El Eje B (recurrente/recurrido = petitioner SCDB) ya se deriva del epílogo editorial: `extraer_epilogos.py` v0.2 + `derivar_partes.py` v0.2 (NUEVOS, capa-deriver, parser intacto) → `csjn_casos_epilogo.csv` (5697 1:1) + `csjn_casos_partes.csv` (recurrente_ok **3633 = 63,8% fallos / 84% epílogos**, con rol). Manifest a 10 canónicos (v1.7), re-sello esperado [CLEAN] 65. **Teed up para H155, en orden:** (a) **frente 2 — formato viejo** (~365 epílogos `Nombre del actor:`/`Parte demandada:` que listan partes sin marcar el recurrente → 2ª gramática, la de mayor ganancia; primero verificar si traen marca de recurso más abajo que el flexible no agarra, o si solo listan partes); (b) **frente 3 — arrastre de zona** (~103, tocaría parser/re-golden, evaluar ROI, cf. B117); (c) **¿`epilogo`/`partes` en el CODEBOOK y refresh de Dataverse?** (decisión separada); (d) **B130/reenvia** (coding manual, pausado); (e) **M25 detector de texto** de las 7 inversiones de rol (ahora con el rol procesal disponible). El gold de M25 NO se tocó en M29 (decisión: no acumular incertidumbres). 335-336 siguen excluidos.
+
+**Prioridad H152 — documentación de repo + higiene + leftover H148/H149 CERRADOS.** 6 READMEs por directorio colocados; κ promovido a `scripts/validacion/` (demo en disco idéntica, parte 0,784); `.gitignore` reescrito (intermedios conservados, forense/`docs` fuera del tracking). **Leftover H148/H149 SALDADO:** `clasificador_causa.py` v0.4→v0.5 (M27 `INTERPOSICION_INCORRECTA` §1.2.2 reordenado al final de la cola = solo drena SIN_CAUSAL + H151 recall-gap `remite-dictamen(disp)`), `recursos.csv` re-derivado, `_manifest.json` re-sellado `--verify [CLEAN] 63` (reorden empíricamente nulo, `INTERPOSICION` en 2). **Teed up para H153, en orden:** (a) **reescritura del CODEBOOK** (sigue v1.3/`outcome` legacy → ejes M26 como variables + crosswalk SCDB contra nombres en español + tabla κ desintercalada reemplazando accuracy M19 + bump de versión); (b) **refresh de Dataverse** (publicado pre-M26, `doi:10.7910/DVN/TJTVKW`); (c) **B130/reenvia** (codear 42 del universo de reversión leyendo `scripts/validacion/reenvia_42.md` → recomputar → reportable sobre ~113); (d) `auditar_fallo.py` carve-out (tool vs `validacion/`). 335-336 siguen excluidos.
+
+**Prioridad H111 — B114 CERRADO (`tribunal_origen` normalizado).** El pre-requisito del Frente B/materia está saldado: `find_tribunal_origen` v12 recupera el nombre completo del tribunal (1129 celdas), el corte de línea del OCR ya no fragmenta el campo, y el lookup tribunal→fuero es viable (colapso a fuero demostrado en el PoC). De paso se saneó el harness: la escritura de CSV es LF determinística (`lineterminator="\n"`), el contrato de regresión vuelve a ser estable. **Próximo natural: Frente B/materia capa 1** — lookup tribunal→fuero→materia sobre la columna ya limpia; cerrar el vocabulario controlado de materias (validar contra Anuario H083) ANTES de extraer; medir cobertura; después capas 2 (provinciales/normas, el bolsón otro/provincial≈1348) y 3 (originaria). Otros candidatos sin cambio: parcial-280 (ítem 3); B104 (running-heads OCR mid-palabra); 343_p1987 (FP `es_queja`, causa propia); M19 inter-coder kappa + sección Reliability del CODEBOOK; sync CODEBOOK v1.3 + Dataverse (v18.15 publicado → v18.24 actual). 335-336 excluidos hasta fuente confiable.
+
+**Prioridad H110 — arco B115/B116 CERRADO (familia B009 saldada en 331-334).** Tanto el lado-índice (B115, `construir_catalogo`) como el lado-cuerpo (B116, `detectar_paginas`) están cerrados; los 331-334 quedan localizados limpio y el baseline re-sellado. Candidatos para la próxima: Frente B/materia (ítem 1) con su pre-requisito B114 (tribunal_origen fragmentado por OCR); parcial-280 (ítem 3); B104 (running-heads OCR mid-palabra); diagnóstico de 343_p1987 (FP de `es_queja` con causa propia, no era B116); cierre de M19 (inter-coder kappa + sección Reliability del CODEBOOK); actualización del Dataverse (v18.15 publicado → actual) y publicación del CODEBOOK v1.3. 335-336 siguen excluidos hasta tener fuente confiable/legible.
+
+1. **Variable `materia` (inferida desde tribunal_origen).** Normalizar
+   tribunal_origen (limpiar OCR, unificar variantes provinciales), mapear a
+   materia por keywords. ~1454 sin_marcador. Habilita análisis temático.
+2. **B090 — Tier 5 dispositivo embebido.** 33 sin_dispositivo con firma. PoC pendiente.
+3. **Recalibrar `is_originaria` (art.117) / `inadmisible_280` (art.280) / art.4.**
+   Regexes dependían de considerando_text con editorial pre-B010; recalibrar
+   contra texto limpio. Toca variables centrales de las hipótesis.
+   **(H088, relevado):** `is_originaria` descartada por marginal a la tesis
+   (166 `outcome=originaria`, ~1%; 58 con `is_originaria=0` quedan como testigos
+   si alguna vez se retoma, pero no toca H1–H5). `inadmisible_280` SÍ toca H1
+   (gestión del docket) pero la recalibración no es trivial: la mención de
+   art.280 en el texto está contaminada (montos tipo `$ 277.280`, fojas, citas
+   de Fallos t.280) y, sobre todo, hay casos de **280 parcial** —el 280 voltea
+   algunas pretensiones y el caso sigue resolviéndose al fondo (`330_p2146`,
+   `340_p1280`)—. Antes de recalibrar regex hay que decidir taxonómicamente si
+   un 280 parcial cuenta como `inadmisible_280`. Es sesión de diseño, no patch.
+   **(H090, frontera cuantificada):** los casos con `art.280` en el considerando
+   pero outcome merit son **70** — 28 con 'parcial' explícito en el dispositivo
+   ("se hace lugar parcialmente a la queja y al REF": concede parte + 280 al
+   resto, el mixto genuino) + 42 sin 'parcial'. Dentro de los 42, `art.280` es
+   **polisémico**: varios refieren al 2º/último párrafo (memorial/traslado), no
+   al rechazo discrecional del 1er párrafo → mencionar 280 ≠ rechazo por 280; la
+   detección por mención cruda sobrecontaría. El short-circuit de merit del
+   dispositivo mantiene a los 70 bien como merit (no contamina el outcome).
+   Decisión de fondo: el 280 opera a nivel **agravio**, no caso, y la columna
+   `outcome` (case-level) no puede representar gatekeeping parcial. Extractor de
+   la frontera: `scripts/diagnostico/H090/extraer_por_outcome.py` (filtro
+   `--considerando-regex` + `--exclude-outcome`).
+   **(H092):** el campo `causa_inadmisibilidad` (gate, nivel caso) ya está
+   implementado (ver ítem 6). Los 70 de la frontera quedan con `causa=""`
+   porque llegaron al fondo (el short-circuit de merit los mantiene como merit).
+   Lo que queda pendiente del 280 parcial es una columna
+   `causa_inadmisibilidad_parcial` que anote el 280 a nivel agravio sin tocar el
+   `outcome` ni la columna terminal — DIFERIDA.
+4. **sin_firma residual (16 casos pre-335)** — auditar residuo.
+5. **Análisis para hipótesis:** H2 red de citas, secretaría letrada, expansión H3, dashboard.
+6. **Diseño taxonómico: outcome como par gate+action.** **(H090, mitad HECHA):**
+   R2 cerró la parte "dedup" — la lógica 280/ac4 estaba duplicada entre
+   `classify_outcome` (dispositivo no-merit) y un bloque inline de
+   `procesar_archivo` (`sin_dispositivo`); ahora `classify_outcome` es la sede
+   única (maneja `por_ello_text` vacío con base `sin_dispositivo`). check_regresion
+   [CLEAN] 0-delta, parser v18.09. Pendiente la mitad de fondo: modelar el outcome
+   como par gate+action explícito (separar admisibilidad de mérito), que conecta
+   con el ítem 3 (el 280 a nivel agravio).
+   **(H092, mitad de fondo HECHA):** campo nuevo `causa_inadmisibilidad` (nivel
+   caso, ADITIVO, no relabel del outcome de mérito). Vocabulario controlado de la
+   Corte; la causal se ata al recurso decidido. Emite 5 nativas (derivadas del
+   `outcome`) + 4 de cola validadas a mano (sent. definitiva, fuera de término,
+   fundamentación autónoma, depósito previo) + residual bipartido
+   (`INADMISIBLE_REMITE_DICTAMEN` / `INADMISIBLE_SIN_CAUSAL_EXPLICITA`). `otro`
+   queda `""` salvo causal explícita. Invariante `causa != "" ⇔ gatekeeping`
+   (0 fugas de mérito/otro). Hecho también: rename `MERIT_OUTCOMES`→
+   `OUTCOMES_NO_FALLBACK_280` en `classify_outcome` (cosmético). PoC en
+   `scripts/diagnostico/H092/sub_gate.py`. parser v18.11, commit ee0a62d,
+   re-golden consciente de casos. **Pendiente del ítem:** validar la cola contra
+   `.md` reales (eyeball + recall); habilitar las candidatas de cola
+   (`SALTO_DE_INSTANCIA`, `FALTA_DENEGACION_REX`, `FALTA_RELACION_DIRECTA`,
+   `FALTA_INTRODUCCION_OPORTUNA_CF`, `TRIBUNAL_SUPERIOR_CAUSA`) tras validación;
+   reclasificación de `is_merit` (rechaza/competencia/originaria → merit) como
+   cambio de comportamiento aparte.
+
+*Pendientes del módulo `estadisticas/` (H083, frente analítico, fuera del pipeline):*
+- **Taxonomía oficial de inadmisibilidad de la Corte (vocabulario controlado para el
+  campo gate, ítems 3 y 6).** Archivo:
+  `estadisticas/output_tableau/resueltos_2025/Recursos_según_cumplimiento_de_requisitos__causa_inad.csv`
+  (hermanas: `__causa_inad_3.csv` con porcentajes; `__tipo_des_causas.csv` con el split
+  admisible/inadmisible por tipo de recurso). NO son solo 280 + ac4: son ~22 causales.
+  Conteos de la fila `%all%` (docket completo 2025, NO joineable caso a caso con nuestro
+  corpus publicado — sirven como **vocabulario** y como **techo de validación** por
+  causal cuando parseemos nuestro 2025: perforar el techo = bug):
+
+  | causal (lengua de la Corte) | n 2025 |
+  |---|---|
+  | ART. 280 CPCCN | 12.546 |
+  | ACORDADA 4/2007 | 4.549 |
+  | FALTA DE SENTENCIA DEFINITIVA | 1.193 |
+  | FALTA DE FUNDAMENTACIÓN | 590 |
+  | DEPÓSITO PREVIO | 467 |
+  | CUESTIÓN ABSTRACTA | 411 |
+  | DESISTIMIENTO | 385 |
+  | FUERA DE TÉRMINO | 287 |
+  | FALTA DENEGACIÓN DEL REC. EXTRAORDINARIO | 144 |
+  | CADUCIDAD DE LA INSTANCIA | 92 |
+  | SALTO DE INSTANCIA | 29 |
+  | AUTO DE CONCESIÓN (art. 257) | 25 |
+  | FALTA DE FIRMA | 23 |
+  | OTRAS CAUSALES | 21 |
+  | PROCEDIMIENTO | 18 |
+  | TRASLADO (art. 257) | 17 |
+  | SIN FÓRMULA | 12 |
+  | N/C | 9 |
+  | TRIBUNAL SUPERIOR DE LA CAUSA | 9 |
+  | MAL PRESENTADO | 9 |
+  | PRESENTACIONES VARIAS | 5 |
+  | FALTA DE INTRODUCCIÓN OPORTUNA DE LA CUESTIÓN FEDERAL | 2 |
+  | FALTA DE RELACIÓN DIRECTA | 1 |
+
+  Total inadmisibles 20.823 / 24.545 resueltos (84,8% del docket); 280+ac4 = 82% de los
+  inadmisibles, cola larga el resto. Hoy el parser resuelve limpio 5 (280, ac4, abstracto,
+  desistimiento, caducidad); la cola (falta de sentencia definitiva, falta de fundamentación,
+  depósito previo, fuera de término, falta de denegación del REX…) cae a `desestima` genérico
+  (541 casos) o `inadmisible`/`otro` → blanco de sub-clasificación del campo gate. Salvedad:
+  verificar desfase tomo/año-calendario antes de usar el techo como cota dura.
+- **Correr el extractor de los 4 tableros completo.** `export_tableau_playwright.py` quedó
+  armado para ingresos/resueltos × 2024/2025 pero solo se corrió resueltos 2025. Un comando.
+- **Procesar el tab voto × materia** (`Hoja 66 (2)`, ya bajado en resueltos 2025): confirma
+  por materia el hallazgo del 280 de Lorenzetti.
+- **Etiquetar por secretaría las capturas del cruce voto×juez.** El capturador pasivo bajó
+  16 capturas filtradas pero el `filtersJson` de la respuesta no expone qué secretaría estaba
+  seleccionada (los `tuples` vienen con `s:false`); falta cruzar por totales o por orden de
+  clic para asignar nombre a cada captura. Tarea acotada, no cerrada en H083.
+- **Limitación estructural del motor de filtros por API:** lanzar `categorical-filter` desde
+  Python da 410 (sesión consumida); solo funciona el clic real en la UI capturado pasivamente.
+  El capturador pasivo (`capturador_pasivo.py`) fue el camino que funcionó; el motor automático
+  (`motor_voto_x_secretaria.py`) quedó descartado. Ambos scripts se borraron en limpieza H083.
+
+*Al desparquear 335/336: incorporar ruta 336 (construir_catalogo v1.01, validada)
++ re-escaneo de páginas de cierre del papel para firmas/fechas (worklist listo).*
+
+
+---
 
