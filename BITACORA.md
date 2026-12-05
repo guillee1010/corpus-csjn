@@ -20936,3 +20936,14 @@ Después de la entrada se sumaron dos commits. Uno hace que `generar_tablero_deu
 ### H233-08 — Adenda: corrida en el disco del operador y decisiones numeradas
 
 El operador hizo `git pull` (de `87d31ac` a `e5bea1f`, sin cambios locales) y corrió en su disco los dos controles: candado de la migración 9 de 9 (`verificar --origen-git 95667fa --nuevo-git 49f7b38`) y `generar_tablero_deuda.py --check` en [CLEAN] con 160 deudas abiertas. Informó que guardó el texto nuevo de los skills `apertura-sesion-corpus` y `cierre-sesion-corpus`. Las cinco decisiones que el triage dejó "sin número" pasaron a `deuda/DECISIONES.md` como D23 (B036), D24 (M23), D25 (M34), D26 (M38) y D27 (B152), con sus opciones y sin tomar ninguna; el campo `decision_pendiente` de esas cinco deudas cita el número. Control agregado para dos candidatas a cierre, sin cambiarles el estado: B038, ninguna de las 27 filas `fallo_cruza_archivos` supera el percentil 99 de `word_count` de los fallos (15.280) y las 27 tienen firma; B125, 345_p400 y 345_p1170 son sumarios con link (el bloque termina en la nota "Sentencia del … Ver en https://sj.csjn.gov.ar/homeSJ/") y 345_p204 es de B192.
+
+### H233-09 — Adenda: las seis candidatas a cierre, por decisión del operador
+
+El operador aprobó la recomendación para las seis candidatas que H233-02 había dejado abiertas, cada una en su propia operación, con su candado y su commit.
+
+- Cerradas con `generar_tablero_deuda.py cerrar`, candado 5 de 5 en cada una: B016 (su único testigo, 343_p646, tiene la apertura detectada), B038 (27 filas `fallo_cruza_archivos`, ninguna sobre el percentil 99 de `word_count`, la mayor de 11.731 palabras), B125 (los 3 casos que quedaban son `sumario_con_link`; 345_p400 y 345_p1170 leídos en el tomo, 345_p204 es de B192) y M06 (la verificación la cubre `extraer_epilogos.py` sobre todo el corpus; el resto es B047).
+- Fundidas con el modo nuevo `fundir`, candado 5 de 5 en cada una: B017 en B126 (nombres de jueces partidos por salto de línea) y B092 en B163 (dictamen sin título que no se zonifica como dictamen). El texto y el encabezado de la fundida quedan al final del archivo de destino, que suma el alias, las variables y las sesiones; su estado y su magnitud no cambian.
+
+`generar_tablero_deuda.py` 0.1 → 0.2: modo `fundir ORIGEN DESTINO --sesion HNNN --motivo "..."` y, al final del tablero, la tabla de códigos y nombres viejos que están dentro de otra deuda (19). `deuda/README.md` explica la fusión.
+
+Estado después de esta adenda: 154 deudas abiertas en `deuda/` (107 abiertas, 22 parciales, 13 diseñadas, 11 diferidas y 1 en validación), 48 con "sin verificar desde", 44 que tocan la tesis y 8 que bloquean republicar (7 de ellas sin tocar la tesis). `DEUDA_CERRADA.md` con 127 entradas y 127 líneas de índice. `--check` en [CLEAN]. Ocho commits más en `main` (generador 0.2, uno por cada una de las seis deudas y esta adenda), más el de H233-08.
