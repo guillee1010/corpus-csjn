@@ -80,4 +80,4 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 - `DEUDA_CERRADA.md` tiene las entradas cerradas, con su índice al comienzo, los resúmenes de sesión que llevaba el encabezado de la DEUDA y, al final, las secciones que `DEUDA_TECNICA.md` tenía escritas a mano hasta H232 (estado del corpus, tablero viejo, mapeo de IDs históricos y resumen ejecutivo).
 - `_meta/deuda/triage_h233.csv` tiene la tabla con que se decidió el destino y el estado de cada entrada en H233, con la evidencia de cada fila.
-- `scripts/auxiliares/migrar_deuda_a_archivos.py verificar --origen-git 95667fa --nuevo-git COMMIT_DE_LA_MIGRACION` vuelve a probar que la migración no perdió un byte.
+- `scripts/auxiliares/migrar_deuda_a_archivos.py verificar --origen-git 95667fa --nuevo-git 49f7b38` vuelve a probar que la migración no perdió un byte.

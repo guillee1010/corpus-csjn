@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 162 archivos en `deuda/` (115 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 160 archivos en `deuda/` (113 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 53 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -94,7 +94,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 - `DEUDA_CERRADA.md` tiene las entradas cerradas, con su índice al comienzo, los resúmenes de sesión que llevaba el encabezado de la DEUDA y, al final, las secciones que `DEUDA_TECNICA.md` tenía escritas a mano hasta H232 (estado del corpus, tablero viejo, mapeo de IDs históricos y resumen ejecutivo).
 - `_meta/deuda/triage_h233.csv` tiene la tabla con que se decidió el destino y el estado de cada entrada en H233, con la evidencia de cada fila.
-- `scripts/auxiliares/migrar_deuda_a_archivos.py verificar --origen-git 95667fa --nuevo-git COMMIT_DE_LA_MIGRACION` vuelve a probar que la migración no perdió un byte.
+- `scripts/auxiliares/migrar_deuda_a_archivos.py verificar --origen-git 95667fa --nuevo-git 49f7b38` vuelve a probar que la migración no perdió un byte.
 
 ## Tablero
 
@@ -161,7 +161,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
-### El resto, por componente (109)
+### El resto, por componente (107)
 
 #### parser (53)
 
@@ -297,7 +297,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [VIS003](deuda/VIS003.md) | Soporte de rango en --pagina de auditar_fallo | abierta, sin verificar desde H032 |  | sin medir |  |  |
 | [VIS004](deuda/VIS004.md) | Headers de página embebidos en contenido de spans (visor) | abierta, sin verificar desde H032 |  | sin medir |  |  |
 
-#### documentacion (7)
+#### documentacion (5)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -305,9 +305,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M37](deuda/M37.md) | BITACORA atrasada respecto del código (H164–H165 sin documentar) | abierta |  | sin bloque de sesión en la BITÁCORA: H164, H165, H168 y H175 a H198 (H232) |  |  |
 | [M41](deuda/M41.md) | Deriva del schema de directorios: salidas de diagnóstico fuera del árbol canónico | parcial |  | sin medir |  |  |
 | [M63](deuda/M63.md) | `git status` como GATE del cierre (el árbol sucio sobrevivió a dos cierres) | diseñada, sin verificar desde H215 |  | sin medir |  |  |
-| [M77](deuda/M77.md) | El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno | abierta |  | 142 entradas fuera del tablero y 3 códigos duplicados (H230) |  |  |
 | [M78](deuda/M78.md) | Discrepancias conocidas entre la documentación y los datos (candado `check_documentacion.py`) | abierta |  | 20 discrepancias conocidas y 25 variables con valor en los sumarios (v45.0, H231) | D22 |  |
-| [M79](deuda/M79.md) | `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano | abierta |  | sin medir |  |  |
 
 #### metodologia (3)
 

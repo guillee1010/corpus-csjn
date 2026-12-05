@@ -32,6 +32,15 @@ CANDADO DE CONSERVACIÓN (lo que demuestra)
   5. El índice tiene una línea por entrada mudada, cada una resuelve a exactamente un título
      de DEUDA_CERRADA.md, y buscar el código en el archivo vivo cae en el índice.
 
+ESTADO DESDE H233
+  Este script queda como registro de la mudanza de H232. Desde H233 DEUDA_TECNICA.md es un tablero generado y
+  la deuda abierta vive en deuda/CODIGO.md, así que los modos inventario y mudanza ya no tienen sobre qué
+  correr. Una deuda se cierra con generar_tablero_deuda.py cerrar. El candado de H232 se sigue pudiendo probar
+  con verificar --origen-git 09a29c7 --nuevo-git 09549f4. El commit 09a29c7 no está en main: quedó en la rama
+  h232-archivar-deuda-cerrada (PR #9, fusionado con squash), así que en un clon nuevo hay que traer esa rama
+  antes (git fetch origin h232-archivar-deuda-cerrada). migrar_deuda_a_archivos.py reusa de acá el lector de
+  entradas y las utilidades de bytes.
+
 DECISIONES DE H232 (operador)
   Se muda lo que no deja nada abierto en el cuerpo. Si el residuo se escindió a otro código, la
   original está cerrada. Los casos concretos están en DECISIONES, con el motivo de cada uno.
@@ -48,7 +57,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.2"  # H232: inventario, mudanza y candado de conservación del paso 1 (DEUDA cerrada). // 0.2 H232: verificar acepta --nuevo-git REF para leer DEUDA_TECNICA.md y DEUDA_CERRADA.md desde un commit; sin eso, cualquier edición posterior al merge hace fallar el candado de la mudanza aunque la mudanza esté bien (el candado describe ese par de archivos, no el árbol de hoy). // 0.1 inventario, mudanza y candado.
+__version__ = "0.3"  # H233: solo documentación (nota "ESTADO DESDE H233" en el encabezado); sin cambios de código. // H232: inventario, mudanza y candado de conservación del paso 1 (DEUDA cerrada). // 0.2 H232: verificar acepta --nuevo-git REF para leer DEUDA_TECNICA.md y DEUDA_CERRADA.md desde un commit; sin eso, cualquier edición posterior al merge hace fallar el candado de la mudanza aunque la mudanza esté bien (el candado describe ese par de archivos, no el árbol de hoy). // 0.1 inventario, mudanza y candado.
 
 ARCHIVO_VIVO = "DEUDA_TECNICA.md"
 ARCHIVO_CERRADAS = "DEUDA_CERRADA.md"

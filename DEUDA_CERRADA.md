@@ -186,6 +186,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B082 — classify_outcome corre sobre bloque completo incluyendo disidencias — FIX PARCIAL H070 · cierre H070 (residuo en M10) · DEUDA_CERRADA.md
 - B086 — Fórmulas dispositivas alternativas — FIX PARCIAL H072 · cierre H072 (residuo en B090) · DEUDA_CERRADA.md
 - M22 — `reenvía` desde el dispositivo (validable contra el gold) · cierre sin dato de sesión (residuo en B130) · DEUDA_CERRADA.md
+- M77 — El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2346,6 +2348,84 @@ Dispositivo embebido sin fórmula estándar. → ver B090 (Tier 5).
 **Validador propuesto:** detector ancla sobre `por_ello_text`; medir recall vs la columna `reenvía` del gold (held-out = validación legítima, NO tuneo). Re-medir el 0,773 blind post-H126.
 **Estado del fix:** no diseñado.
 **Referencias cruzadas:** M21/H126 (habilitador), capa disposición/`derivar_recursos`. Sin ID histórico.
+
+### M77 — El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: El tablero se genera desde los archivos de deuda/ y el control --check falla si no coincide, así que no puede quedar incompleto. B077, B078 y B079 quedaron con un solo significado: el trío de H066 pasó a B201, B202 y B203. La parte de la decisión D21 que toca a la DEUDA la tomó el operador en H233 (un archivo por deuda abierta).
+
+Encabezado del archivo `deuda/M77.md` al cierre:
+
+- codigo: M77
+- titulo: "El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno"
+- estado: abierta
+- componente: documentacion
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "142 entradas fuera del tablero y 3 códigos duplicados"
+- magnitud_parser:
+- magnitud_sesion: H230
+- sesiones: [H230]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Es lo que resuelve esta sesión: tablero generado y completo, y B077, B078 y B079 desdoblados. Se migra como archivo y se cierra con el modo cerrar al terminar U3.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M77 — El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno
+
+**Componente:** `DEUDA_TECNICA.md` (tablero, B077, B078, B079).
+**Origen / fuente del diagnóstico:** H230 (`e10`, `e11` y `e12` de la evidencia).
+**Diagnóstico / evidencia:** el tablero tiene 63 IDs y el cuerpo tiene 265. Hay 142 entradas sin marca de cierre en el título que no figuran en el tablero. B077, B078 y B079 aparecen cada uno dos veces (líneas 3901 y 4025, 3936 y 4056, 3959 y 4088) y nombran dos bugs distintos.
+**Estado de verificación:** `confirmado_cuantificado` (H230).
+**Estado del fix:** no diseñado. Hay decisión pendiente, D21 (arquitectura de la BITACORA y la DEUDA).
+**Referencias cruzadas:** B077, B078, B079. H230.
+
+### M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: generar_tablero_deuda.py trae el modo cerrar, que muda una deuda a DEUDA_CERRADA.md, agrega su línea al índice y corre un candado. Este cierre y el de M77 son su primer uso.
+
+Encabezado del archivo `deuda/M79.md` al cierre:
+
+- codigo: M79
+- titulo: "`archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano"
+- estado: abierta
+- componente: documentacion
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H232]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** El generador de esta sesión trae el modo para cerrar una deuda con candado. Se migra como archivo y se cierra con ese modo al terminar U3.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano
+
+**Componente:** documentación (`scripts/auxiliares/archivar_deuda_cerrada.py`, `DEUDA_TECNICA.md`, `DEUDA_CERRADA.md`).
+**Origen / fuente del diagnóstico:** H232, al proponer el texto del skill `cierre-sesion-corpus`. El script 0.1 se hizo para la mudanza de H232: lee un inventario que describe un archivo concreto (por sha256 de cada ítem) y se niega a correr si el archivo cambió. El candado prueba esa mudanza y no sirve para una entrada que se cierre después.
+**Diagnóstico / evidencia:** desde H232 el cierre de un bug exige mudar la entrada entera a `DEUDA_CERRADA.md` y agregar su línea al Índice de deuda cerrada. El skill de cierre solo puede decir "comprobar con `git diff`", que no demuestra que no se perdió texto ni que el índice lleva a la entrada.
+**Estado de verificación:** `confirmado_caso_testigo` (lectura del script 0.1 y del texto del skill en H232).
+**Diseño propuesto:** un modo `cerrar CODIGO[@LINEA] --sesion HNNN` que (1) mude la entrada identificada por código y línea (B077 y B078 están duplicados) con el mismo criterio de cadena de bytes, (2) agregue su línea al índice y la entrada al final de las entradas de `DEUDA_CERRADA.md`, y (3) corra el candado sobre el par antes y después (mismo sha256 de la entrada, multiconjunto de líneas conservado salvo la línea del índice, el índice resuelve a un único título). Debería tomar el estado anterior del archivo desde git y no desde un inventario. Para el resumen del encabezado que se reemplaza (convención "reemplazar, no encadenar"), un modo equivalente que lo agregue al comienzo de la sección de resúmenes de `DEUDA_CERRADA.md` con su línea en el índice.
+**Validador propuesto:** las pruebas por alteración que se hicieron en H232 (un byte, una línea del archivo vivo, una línea del índice) sobre una copia, y una corrida real sobre el próximo cierre.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** skill `cierre-sesion-corpus` (texto de H232), B200 (se abrió en el mismo ciclo). H232.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
