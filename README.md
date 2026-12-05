@@ -110,7 +110,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 corpus-csjn/
 ├── README.md                          ← este archivo
 ├── DEUDA_TECNICA.md                   ← deuda técnica y bugs activos
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H230)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H231)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones

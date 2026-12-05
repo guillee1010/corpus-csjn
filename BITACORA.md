@@ -20781,3 +20781,37 @@ BITACORA 1,46 MB (53% en las primeras cien sesiones). DEUDA 1,03 MB: 36 resúmen
 **Scripts creados:** `e01` a `e14` (solo lectura, entregados en `H230_evidencia.zip`; si se guardan, `scripts/diagnostico/H230/`).
 
 **Commits:** ninguno.
+
+## H231 — Candado de documentación: cifras de README, CODEBOOK, MAPA y README de Dataverse contra los CSV (2026-12-05)
+
+**Objetivo:** un candado que falle cuando una cifra documentada no coincide con los datos y que corra en cada ciclo desde el orquestador. Pipeline: solo el orquestador (`correr_pipeline.py` 1.1 → 1.2). Parser, derivers, outputs canónicos, golden y manifest sin cambios. Rama `h231-candado-documentacion`, PR #8.
+
+### H231-01 — Primera versión, descartada
+
+`check_documentacion.py` v0.1 (no llegó a main) declaraba el denominador de cada porcentaje fila por fila y lo tomaba del propio README. Resultado: seis porcentajes medidos sobre las 5.894 entradas quedaron como correctos y los dos de `voting_pattern`, medidos sobre fallos, como discrepancia. Tampoco cubría versiones en MAPA y CODEBOOK ni porcentajes con punto decimal, y contaba decimales como miles. Guardaba además la cifra escrita, lo que obligaba a corregir la tabla en cada cambio de datos.
+
+### H231-02 — Diseño v0.2
+
+Tres tablas en `_meta/documentacion/`. `variables.csv`, 114 columnas con archivo de origen y universo; regla: identificación y metadatos sobre entradas, variables analíticas sobre fallos (CODEBOOK §11.13), `queja_resultado` sobre quejas, votos sobre filas de votos. `cifras_documentadas.csv`, 143 filas que dicen dónde está cada cifra y no la guardan. `versiones_historicas.csv`, 21 menciones. Un porcentaje se calcula sobre el universo de su variable, salvo que el texto nombre otra base (11 filas, informadas aparte). Siete chequeos: CODEBOOK tabular vía `actualizar_codebook.py` 0.2, variables y tipos, versiones en cuatro documentos, copias denormalizadas, cifras declaradas, cobertura y valores fuera de universo.
+
+### H231-03 — Resultado sobre v45.0
+
+305 cifras declaradas, 286 coinciden, 0 sin declarar, 14 declaradas como no verificables. 20 discrepancias conocidas (M78), sin corregir en este ciclo: 18 cifras del README sobre entradas sin nombrar la base (12 porcentajes y 6 conteos que incluyen los 162 sumarios), tipo de `dictamen_presente` (boolean con `0` en los sumarios) y κ de `reenvia` en CODEBOOK §8 (0.408; §9 y `kappa_resultados_parte.csv`, 0.458). 25 variables analíticas con valor en los 162 sumarios. Descripción de `admisibilidad = no_aplica` en CODEBOOK §8 que no coincide con los datos (los sumarios tienen `sin_marcador`).
+
+### H231-04 — Orquestador
+
+El candado corre después del manifest. En `--regolden` un fallo frena con el golden y el sello ya hechos; en la corrida normal informa. Decisión del operador: el corpus-drift pasa de abort a alerta, al inicio y al final, sin lista de exclusiones en un archivo; `--ignorar-corpus-drift` queda sin efecto (nota en D9).
+
+### H231-05 — Verificación
+
+20 pruebas por alteración en copia, todas detectadas. Cadena completa en copia Linux sin bandera de drift: alerta con los 4 `.md` de 335 y 336, `check_regresion` [CLEAN], golden == producción, candado CLEAN con 20 avisos, exit 0; `--verify` del manifest falla ahí por M70. Camino `--regolden` con make-golden simulado: exit 0 con documentación al día, exit 1 tras el sello con una cifra alterada. Corrida completa del operador en Windows, sobre la rama y sin bandera de drift: alerta al inicio y al final, `check_regresion` [CLEAN], golden == producción (casos fc9b06a3ed05, textos 00f42ea1dba9, votos f88f9eaddc25, zonas c3d7d6d7e055, editorial 30a6da652e3a), manifest [CLEAN] 65 artefactos sin re-sello, candado CLEAN con 20 avisos. Candado repetido por el operador sobre `main` después de la fusión: CLEAN con 20 avisos. `--regolden` real sin ejecutar (el ciclo no cambió outputs).
+
+### H231 — Estado final
+
+- **Corpus:** 5894 casos (5732 fallos + 128 sumario_con_link + 34 sumario_editorial). **Votos:** 28.080. **Zonas:** 138.597.
+- **Pipeline:** parser v45.0, sin cambios. `correr_pipeline.py` 1.2, `actualizar_codebook.py` 0.2, `check_documentacion.py` 0.2. Golden y manifest sin tocar.
+- **Decisiones del operador pendientes:** D22 (base de las cifras del README, campos con valor en los sumarios, tres correcciones del CODEBOOK) y revisión de `variables.csv`.
+
+**Scripts creados:** `scripts/tests/check_documentacion.py`; tablas `_meta/documentacion/{variables,cifras_documentadas,versiones_historicas}.csv`.
+
+**Commits:** 3 en la rama (candado v0.1; versión del orquestador en el README; candado v0.2 con el corpus-drift como alerta), fusionados con squash en `main` (#8), y 1 de documentación (esta entrada y el rango de sesiones del README).
