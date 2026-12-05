@@ -105,7 +105,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B017](deuda/B017.md) | Firma multilínea partida por header de página intra-bloque cae a catch_all | abierta, sin verificar desde registro (05/2026) | `voting_pattern`, `n_jueces` | sin medir |  |  |
 | [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | sin medir |  |  |
 | [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
-| [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | sin número |  |
+| [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
 | [B092](deuda/B092.md) | Dictamen embebido sin header: zonificador no detecta, infla dispositivo | abierta, sin verificar desde H072 | `dictamen_presente`, `wc_dictamen` | sin medir |  |  |
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
 | [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta, sin verificar desde H100 | `por_ello_text`, `outcome` | sin medir |  |  |
@@ -228,12 +228,12 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B134](deuda/B134.md) | `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada | abierta | `admisibilidad` | 14 originarias clasificadas inadmite (v45.0, H230) |  |  |
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
-| [M23](deuda/M23.md) | Vía recursiva: ¿feature de dispositivo o fin analítico? + per saltum diferido | abierta | `via_recurso` | sin medir | sin número |  |
+| [M23](deuda/M23.md) | Vía recursiva: ¿feature de dispositivo o fin analítico? + per saltum diferido | abierta | `via_recurso` | sin medir | D24 |  |
 | [M27](deuda/M27.md) | Vocabulario canónico de `causa_inadmisibilidad` sobre la taxonomía de la Secretaría de Jurisprudencia | abierta, sin verificar desde H147 | `causa_inadmisibilidad` | sin medir |  |  |
 | [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 1.223 filas sin_zona y 585 sin_marcador_recurso en partes_fuente (v45.0, H233) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |
 | [M33](deuda/M33.md) | Derivación de rol por carátula (epílogo con nombre, sin rol) | diseñada | `recurrente_rol` | 2.190 recurrentes con nombre y sin rol (v45.0, H233) |  |  |
-| [M34](deuda/M34.md) | Re-clasificar rol-only → `rol_sin_nombre` (corregir inflación de `recurrente_ok`) | diseñada | `recurrente` | unos 80 casos (H162) | sin número |  |
+| [M34](deuda/M34.md) | Re-clasificar rol-only → `rol_sin_nombre` (corregir inflación de `recurrente_ok`) | diseñada | `recurrente` | unos 80 casos (H162) | D25 |  |
 | [M59](deuda/M59.md) | `extraer_normas` como etapa canónica: sidecar caso × norma × ámbito (el hecho separado de su interpretación) | parcial |  | sin medir |  |  |
 | [M60](deuda/M60.md) | `csjn_analisis`: reescritura contra el schema vigente, post-madurez del pipeline | diferida |  | sin medir |  |  |
 | [M61](deuda/M61.md) | Digesto Jurídico Argentino (ley 26.939) como PRIOR externo del índice de normas + `priorizar_normas.py` | abierta |  | sin medir |  |  |
@@ -244,7 +244,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 |---|---|---|---|---|---|---|
 | [B045](deuda/B045.md) | Frontera catalográfica mal puesta entre casos consecutivos | abierta |  | 5.152 de 5.668 fallos con arrastre etiquetado como residuo (H055) |  |  |
 | [B099](deuda/B099.md) | Tomo 336: construir_catalogo no detecta índice editorial | diferida |  | sin medir | D9 |  |
-| [B152](deuda/B152.md) | Colisión de página: dos fallos que arrancan en la misma página colapsan en una fila (Figueiredo c/ Malagoli) | abierta |  | 1 par de fallos (Figueiredo c/ Malagoli) (H189) | sin número |  |
+| [B152](deuda/B152.md) | Colisión de página: dos fallos que arrancan en la misma página colapsan en una fila (Figueiredo c/ Malagoli) | abierta |  | 1 par de fallos (Figueiredo c/ Malagoli) (H189) | D27 |  |
 | [B192](deuda/B192.md) | Fallos impresos que el catálogo no indexa, absorbidos por el bloque de otra entrada | abierta |  | 6 fallos leídos (H227) |  |  |
 
 #### cruzador (2)
@@ -269,7 +269,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M24](deuda/M24.md) | `check_regresion` general: runner que englobe el harness del parser + el resto de checks deterministas | diferida |  | sin medir |  |  |
 | [M30](deuda/M30.md) | Centralizar resolución de paths + orquestador de re-corrida downstream | abierta, sin verificar desde H153 |  | sin medir |  |  |
 | [M36](deuda/M36.md) | Frontera del harness de regresión: los derivers no tienen golden | diseñada |  | sin medir | D19 |  |
-| [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | sin número |  |
+| [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | abierta |  | sin medir |  |  |
 | [M75](deuda/M75.md) | Los cuatro `test_*.py` de `scripts/tests` no cargan | abierta |  | sin medir | D20 |  |
 
