@@ -80,7 +80,7 @@ import sys
 import time
 from pathlib import Path
 
-__version__ = "1.1"  # H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
+__version__ = "1.2"  # H231: candado de cifras documentadas (check_documentacion.py): bloquea en --regolden tras el sello si hay FAIL; en corrida normal solo informa. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
 
 # El orquestador imprime → sujeto a la misma clase charmap que el parser
 # (H174): degradar a '?' antes que morir por un print, en cualquier entorno.
@@ -184,6 +184,7 @@ CMD_CHECK       = [PY, str(CHECK_REGRESION)]
 CMD_MAKE_GOLDEN = [PY, str(CHECK_REGRESION), "--make-golden"]
 CMD_SELLO       = [PY, str(GENERAR_MANIFIESTO)]
 CMD_VERIFY      = [PY, str(GENERAR_MANIFIESTO), "--verify"]
+CMD_DOC         = [PY, str(TESTS / "check_documentacion.py")]   # H231: candado de cifras documentadas (solo lectura)
 
 # ── Versiones: los módulos cuyo __version__ describe el estado de la cadena.
 #    check_regresion.py no declara __version__ (verificado H179) → "—". ──────
@@ -380,14 +381,16 @@ def plan(args):
     if args.regolden:
         secuencia = [("check_regresion --make-golden", CMD_MAKE_GOLDEN),
                      ("assert golden==producción", None),
-                     ("manifest (verify → sello condicional)", CMD_VERIFY)]
+                     ("manifest (verify → sello condicional)", CMD_VERIFY),
+                     ("check_documentacion (bloquea si FAIL)", CMD_DOC)]
     else:
         if not args.solo_derivers:
             secuencia.append((ETAPA_PARSER[0], ETAPA_PARSER[1]))
         secuencia += [(n, c) for n, c, _ in ETAPAS_DERIVERS]
         secuencia += [("check_regresion (gate)", CMD_CHECK),
                       ("assert golden==producción", None),
-                      ("manifest (verify → sello condicional)", CMD_VERIFY)]
+                      ("manifest (verify → sello condicional)", CMD_VERIFY),
+                      ("check_documentacion (informe; no bloquea)", CMD_DOC)]
     print("\n[PLAN] secuencia exacta (nada se ejecuta):")
     for i, (n, c) in enumerate(secuencia, 1):
         print(f"\n  {i}. {n}")
@@ -442,6 +445,11 @@ def main() -> int:
             abort(f"--make-golden no refrescó: {', '.join(frios)}", 1)
         assert_golden_eq_prod()          # el candado anti-H178-2
         gate_manifest()
+        if correr(CMD_DOC, "check_documentacion (candado de cifras documentadas)") == 1:
+            # El sello ya quedó hecho: la documentación no está sellada, así que no lo invalida.
+            abort("check_documentacion FALLA: hay cifras de README/CODEBOOK que no coinciden con los datos. "
+                  "El golden y el sello YA quedaron hechos. Corregí la documentación y volvé a correr: "
+                  "python scripts/tests/check_documentacion.py", 1)
         print("\n[FIN] ciclo re-golden completo: golden congelado, "
               "invariante (c) sostenido, manifest verificado.")
         return 0
@@ -470,6 +478,9 @@ def main() -> int:
 
     assert_golden_eq_prod()
     gate_manifest()
+    if correr(CMD_DOC, "check_documentacion (informe; no bloquea)") == 1:
+        print("[AVISO] check_documentacion: hay cifras de README/CODEBOOK que no coinciden con los datos. "
+              "La corrida no se detiene; corregí la documentación antes del próximo --regolden.")
     print("\n[FIN] cadena completa: etapas OK, gate [CLEAN], invariante (c) "
           "sostenido, manifest verificado.")
     return 0

@@ -2,6 +2,16 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H231 (2026-12-05)
+
+- Candado de cifras documentadas, nuevo: `scripts/tests/check_documentacion.py` v0.1 (solo lectura). Compara README y CODEBOOK con los CSV canónicos en seis chequeos: tablas y cifras en línea del CODEBOOK (reutiliza `actualizar_codebook.py` v0.1 en memoria, sin copiar su lógica), tipos declarados contra valores, cadena de versiones del README contra `__version__`, copias denormalizadas contra `csjn_casos.csv`, cifras declaradas en prosa y cifras sin declarar (solo informa).
+- Tabla de cifras declaradas nueva: `_meta/documentacion/cifras_documentadas.csv` (30 cifras del README, cada una con su ancla, universo y denominador; 28 vigentes y 2 en estado conocida, D28 y D30; más 1 excepción de tipo, X01, en estado conocida).
+- `correr_pipeline.py` 1.1→1.2 (MINOR): el candado corre después del sello en `--regolden` (bloquea solo ante un FAIL; el sello ya quedó hecho porque la documentación no está sellada por el manifest) y al final de la corrida normal (solo informa).
+- `DEUDA_TECNICA.md`: M78 nuevo con dos discrepancias conocidas (base de porcentajes de `voting_pattern` en el README y tipo de `dictamen_presente` en el CODEBOOK).
+- Pendiente de corrección por el operador: la línea «Versiones de la cadena» del README dice `correr_pipeline 1.1`; el script dice 1.2. El candado la marca como FAIL hasta que se corrija (un cambio de una línea, que no se hizo en este ciclo).
+- Sin cambios en parser, derivers, outputs canónicos ni golden. Sin regolden en este ciclo.
+- Constancia de prueba: el candado detecta una cifra alterada (`2.981`→`2.982`), una versión alterada y una fila alterada de copia denormalizada, en copia de trabajo.
+
 ## H229 (2026-11-23)
 
 - `parser.py` v44.1→45.0 (MAJOR, cambia el schema de `csjn_casos_votos.csv`): B193, votos firmados por varios jueces, opción C por decisión del operador. `detectar_votos_disidencias` registra un marcador por cada juez nombrado en el header lógico del voto (`_header_logico`, `jueces_en_voto_header`); `extraer_textos_votos` da el mismo texto a todos los firmantes; columna nueva `voto_firmantes` al final (jueces del header en el orden impreso, " | "; vacía sin `texto_voto`).

@@ -1,0 +1,32 @@
+id,documento,ancla,cifra,tipo,archivo,filtro,denominador,estado,nota
+D01,README.md,**Casos:**,5.894,conteo,csjn_casos.csv,,,vigente,total de casos
+D02,README.md,**Casos:**,5.732,conteo,csjn_casos.csv,tipo_entrada=fallo,,vigente,fallos
+D03,README.md,**Casos:**,128,conteo,csjn_casos.csv,tipo_entrada=sumario_con_link,,vigente,sumarios con link a fallo
+D04,README.md,**Casos:**,34,conteo,csjn_casos.csv,tipo_entrada=sumario_editorial,,vigente,sumarios editoriales
+D05,README.md,**Votos individuales:**,28.080,conteo,csjn_casos_votos.csv,,,vigente,filas de votos
+D06,README.md,**Zonas de texto:**,138.597,conteo,csjn_casos_zonas.csv,,,vigente,filas de zonas
+D07,README.md,**Zonas editoriales:**,152,conteo,csjn_casos_editorial.csv,,,vigente,filas editoriales
+D08,README.md,**Normas citadas:**,13.959,conteo,csjn_casos_normas.csv,,,vigente,filas de normas
+D09,README.md,`is_merit_decision = 1`,2.981,conteo,csjn_casos.csv,is_merit_decision=1,,vigente,fondo
+D10,README.md,`is_merit_decision = 1`,"50,6 %",porcentaje,csjn_casos.csv,is_merit_decision=1,casos,vigente,base casos
+D11,README.md,`is_originaria = 1`,598,conteo,csjn_casos.csv,is_originaria=1,,vigente,originarias
+D12,README.md,`is_originaria = 1`,"10,1 %",porcentaje,csjn_casos.csv,is_originaria=1,casos,vigente,base casos
+D13,README.md,"`admite` 2900 (49,2 %)",2900,conteo,csjn_casos_recursos.csv,admisibilidad=admite,,vigente,admisibilidad
+D14,README.md,"`admite` 2900 (49,2 %)","49,2 %",porcentaje,csjn_casos_recursos.csv,admisibilidad=admite,casos,vigente,base casos
+D15,README.md,"`inadmite` 1127 (19,1 %)",1127,conteo,csjn_casos_recursos.csv,admisibilidad=inadmite,,vigente,admisibilidad
+D16,README.md,"`inadmite` 1127 (19,1 %)","19,1 %",porcentaje,csjn_casos_recursos.csv,admisibilidad=inadmite,casos,vigente,base casos
+D17,README.md,"`sin_marcador` 1295 (22,0 %)",1295,conteo,csjn_casos_recursos.csv,admisibilidad=sin_marcador,,vigente,admisibilidad
+D18,README.md,"`sin_marcador` 1295 (22,0 %)","22,0 %",porcentaje,csjn_casos_recursos.csv,admisibilidad=sin_marcador,casos,vigente,base casos
+D19,README.md,`no_fondo` 1821,1821,conteo,csjn_casos_recursos.csv,disposicion=no_fondo,,vigente,disposicion
+D20,README.md,`revoca` 914,914,conteo,csjn_casos_recursos.csv,disposicion=revoca,,vigente,disposicion
+D21,README.md,"`recurso_extraordinario` 3399 (57,7 %)",3399,conteo,csjn_casos_recursos.csv,via_recurso=recurso_extraordinario,,vigente,via
+D22,README.md,"`recurso_extraordinario` 3399 (57,7 %)","57,7 %",porcentaje,csjn_casos_recursos.csv,via_recurso=recurso_extraordinario,casos,vigente,base casos
+D23,README.md,`es_queja = 1`,2.313,conteo,csjn_casos.csv,es_queja=1,,vigente,quejas
+D24,README.md,`es_queja = 1`,"39,2 %",porcentaje,csjn_casos.csv,es_queja=1,casos,vigente,base casos
+D25,README.md,`ok` 4.445 / 5.732 fallos,4.445,conteo,csjn_casos_epilogo.csv,epilogo_status=ok,,vigente,epílogo ok
+D26,README.md,`ok` 4.445 / 5.732 fallos,"77,5 %",porcentaje,csjn_casos_epilogo.csv,epilogo_status=ok,fallos,vigente,base fallos
+D27,README.md,"`unanime` 3529 (61,6 %)",3529,conteo,csjn_casos.csv,voting_pattern=unanime,,vigente,unanime
+D28,README.md,"`unanime` 3529 (61,6 %)","61,6 %",porcentaje,csjn_casos.csv,voting_pattern=unanime,casos,conocida,"El README imprime esta cifra sobre los 5.732 fallos. Sobre los 5.894 casos daria 59,9 %. Las demas filas de la seccion usan casos. Base unica por decidir. Ver M78 en DEUDA_TECNICA.md"
+D29,README.md,"`disidencia` 1124 (19,6 %)",1124,conteo,csjn_casos.csv,voting_pattern=disidencia,,vigente,disidencia
+D30,README.md,"`disidencia` 1124 (19,6 %)","19,6 %",porcentaje,csjn_casos.csv,voting_pattern=disidencia,casos,conocida,Misma causa que D28. Ver M78 en DEUDA_TECNICA.md
+X01,CODEBOOK.md,`dictamen_presente`,,excepcion_tipo,,columna=dictamen_presente,,conocida,"CODEBOOK declara boolean; el CSV trae True, False y 0 (0 en editoriales). Ver M78 en DEUDA_TECNICA.md"
