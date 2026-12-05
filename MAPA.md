@@ -8,7 +8,7 @@ script ni adivinar el orden.
 y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
-de normas citadas, insumo de `derivar_materia` v3.3.
+de normas citadas, insumo de `derivar_materia` v4.1.
 
 ---
 
@@ -34,8 +34,7 @@ extraer_normas.py    [casos, textos, votos]        → csjn_casos_normas.csv   (
 derivar_materia.py   [casos, textos, normas]       → csjn_casos_materia.csv
 derivar_recursos.py  [casos, textos] + clasif.(lib) → csjn_casos_recursos.csv
 
-⚠ parser_editorial.py  [catalogo]                  → csjn_editorial_indice_partes.csv
-                       (librería sin __main__; ver nota abajo)
+⚠ parser_editorial.py  [catalogo]                  → (sin salida propia; librería, ver nota abajo)
 
 generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, no produce datos)
 ```
@@ -102,7 +101,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `extraer_normas.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv` (+ `_norm` importado de `derivar_materia`) | `csjn_casos_normas.csv` | etapa (M59, H209) |
 | `derivar_materia.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_normas.csv` | `csjn_casos_materia.csv` | etapa |
 | `derivar_recursos.py` | `csjn_casos.csv`, `csjn_casos_textos.csv` + clasificadores | `csjn_casos_recursos.csv` | etapa |
-| `parser_editorial.py` | `catalogo.csv` | `csjn_editorial_indice_partes.csv` | ⚠ librería |
+| `parser_editorial.py` | `catalogo.csv` | — (librería; el CSV `csjn_editorial_indice_partes.csv` fue eliminado, M35) | librería del parser |
 | `generar_manifiesto.py` | toda la cadena | `_manifest.json` | sello |
 
 Nota M59: `extraer_normas` importa `derivar_materia` **como librería** (solo
@@ -120,18 +119,9 @@ importa los cuatro (`disposicion`, `via_recurso`, `admisibilidad`,
 `causa_inadmisibilidad`), trayéndose su `__version__`. La etapa con I/O es
 `derivar_recursos`; los clasificadores son su lógica.
 
-### ⚠ parser_editorial.py — pendiente de confirmar
+### parser_editorial.py — librería del parser (CSV eliminado, M35)
 
-Verificado: **no tiene `__main__`** (no aparece en el grep de `if __name__`), lo
-importa `parser.py` (`from parser_editorial import ...`), y su comentario declara
-que consume `catalogo.csv`. Se le atribuye `csjn_editorial_indice_partes.csv`.
-
-**Lo que NO está confirmado:** el disparador exacto de escritura de ese CSV. En la
-corrida de `check_regresion.py` (que ejecuta `parser.py`) se generaron los 5 CSV
-del parser pero **no** `csjn_editorial_indice_partes.csv`. O sea: o se escribe por
-una invocación aparte que no vi, o bajo una condición distinta. Antes de tratarlo
-como etapa con orden propio, confirmar quién y cuándo escribe ese archivo
-(`Select-String parser_editorial.py -Pattern 'def |open\(|to_csv|DictWriter|indice_partes'`).
+Verificado: **no tiene `__main__`**, lo importa `parser.py` (`from parser_editorial import clasificar_editorial`, línea 28) y su comentario declara que consume `catalogo.csv`. El CSV histórico `csjn_editorial_indice_partes.csv` fue eliminado del pipeline (M35): ninguna corrida de la cadena lo produce y no figura entre los CSV canónicos del parser. La salida editorial vigente del parser es `csjn_casos_editorial.csv`.
 
 ---
 

@@ -4,7 +4,7 @@
 
 Pipeline de extracción y análisis de fallos de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, tomos 329–349 (período 2006–2026).
 
-Producto base de la tesis de Maestría en Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
+Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
 
 ## Dataset publicado
 
@@ -30,7 +30,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 ## Estado actual
 
 - **Versión del parser:** v45.0
-- **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336 por OCR no legible)
+- **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.732 fallos + 128 sumarios con link a fallo + 34 sumarios editoriales)
 - **Votos individuales:** 28.080
 - **Zonas de texto:** 138.597
@@ -100,9 +100,9 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Voting pattern y posiciones
 
-`unanime` 3529 (59,9 %) · `disidencia` 1125 (19,1 %) · `segun_su_voto` 765 (13,0 %) · `mixed` 305 (5,2 %) · `sin_firma` 8 (+ 162 sumarios).
+`unanime` 3529 (61,6 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 764 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 8 (+ 162 sumarios).
 
-`posicion` (votos): `mayoria` 24.194 · `según su voto` 1.582 · `en disidencia` 2.031 · `en disidencia parcial` 237. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.222 · `según su voto` 1.588 · `en disidencia` 2.032 · `en disidencia parcial` 238. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -110,7 +110,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 corpus-csjn/
 ├── README.md                          ← este archivo
 ├── DEUDA_TECNICA.md                   ← deuda técnica y bugs activos
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H226)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H230)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
@@ -123,7 +123,7 @@ corpus-csjn/
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
 │   │   ├── cruzar_catalogo_y_mapa.py  ← localizador (etapa de localización)
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.4)
-│   │   ├── extraer_normas.py          ← normas citadas (v1.1)
+│   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v4.1)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.6)
@@ -152,11 +152,11 @@ corpus-csjn/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
-│   │   ├── csjn_casos_votos.csv       ← votos individuales (27.938)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.062)
+│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.080)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.597)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.911, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.959, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
 │   │   └── csjn_casos_recursos.csv    ← disposición/admisibilidad/causa/vía (deriver)
@@ -194,7 +194,7 @@ El orquestador **`correr_pipeline.py`** (v1.1; v1.0 en H179) corre la cadena can
 
 ## Decisiones metodológicas relevantes
 
-- **Tomos 335 y 336 excluidos** por imposibilidad de OCR (firmas hológrafas en lugar de texto). Decisión de soporte material, no limitación del pipeline. El gate de corpus-drift del orquestador los detecta y aborta salvo `--ignorar-corpus-drift` (exclusión deliberada).
+- **Tomos 335 y 336 excluidos** porque sus firmas de votos son imagen (hológrafas): el texto salió del OCR, pero Tesseract corrompe las firmas y no se pueden extraer los votos. Vía de solución: re-escanear las páginas de cierre de los 62 fallos afectados (worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). No es una limitación del pipeline. El gate de corpus-drift del orquestador los detecta y aborta salvo `--ignorar-corpus-drift` (exclusión deliberada).
 - **Etapas standalone + orquestador acotado**: cada script se puede invocar manualmente (trazabilidad por etapa); `correr_pipeline.py` cablea la cadena parser→derivers→sello sin tocar upstream.
 - **Validación incremental**: snapshots antes de cada cambio, diff post-cambio, spot-check sobre casos recuperados. Un fix por vez. Golden + `check_regresion` + `_manifest.json` sellan el estado.
 - **Versionado por `__version__`**: cada script canónico tiene versión interna. Minor sube en .01 por fix; major sube solo con cambio de arquitectura. Git versiona los archivos de datos (sin sufijos de versión en nombres de archivo).

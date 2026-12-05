@@ -67,7 +67,7 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 ## Reproducing the dataset
 
 1. Download the whole dataset keeping its folder structure.
-2. With Python 3, run the scripts of `scripts/pipeline/` from the root folder in the order given in `dataverse/MAPA.md` (page map, catalog, localization, parser, epilogues and statutes, derivers, manifest). Each stage is a standalone script with default paths.
+2. With Python 3, run the scripts of `scripts/pipeline/` from the root folder in the order given in `dataverse/MAPA.md` (catalog, page map, localization, parser, epilogues and statutes, derivers, manifest). Each stage is a standalone script with default paths.
 3. Compare the outputs with `output/parser/_manifest.json`.
 
 The orchestrator `correr_pipeline.py` runs the same chain with version checks and a regression check against a frozen golden copy, which live in the GitHub repository (`scripts/tests/`). For a fully checked run, clone the repository instead.
@@ -81,7 +81,7 @@ The full list is in CODEBOOK §11. The main ones are:
 - Volumes 335–336 are not included.
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
 - `is_full_bench` means five titular justices signed; it equals a full bench only in volumes 339–344 (CODEBOOK §3).
-- The text of a separate vote signed jointly by several justices is attached to one of them only (CODEBOOK §6).
+- A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
 - `materia` is incomplete (32.3% of entries unclassified) and its taxonomy is not final.
 - The appeal type is missing for part of the rulings (see Validation).
