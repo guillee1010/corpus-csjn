@@ -20928,3 +20928,7 @@ M77 (tablero incompleto y códigos duplicados) y M79 (cierre sin modo incrementa
 **Scripts creados:** `scripts/auxiliares/migrar_deuda_a_archivos.py` 0.1, `scripts/auxiliares/generar_tablero_deuda.py` 0.1; `_meta/deuda/triage_h233.csv`. **Modificados:** `scripts/tests/check_allowlist_paths.py` 1.5, `scripts/auxiliares/archivar_deuda_cerrada.py` 0.3.
 
 **Commits:** 4 en `main` (tabla de triage como propuesta; migración con scripts, convención y allowlist; cierre de M77 y M79, D21 y README; esta entrada con el prompt de U4).
+
+### H233-07 — Adenda: dos commits más
+
+Después de la entrada se sumaron dos commits. Uno hace que `generar_tablero_deuda.py` y `migrar_deuda_a_archivos.py` reconfiguren la salida a UTF-8 al arrancar, como el resto de los scripts del proyecto, para la consola de Windows; sin cambio de comportamiento ni de versión (0.1, creados en esta sesión), con `--check` en [CLEAN] y el candado de la migración en 9 de 9 después del cambio. El otro es esta adenda. Son 6 commits de H233 en `main`.
