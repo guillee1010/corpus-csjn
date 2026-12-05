@@ -189,6 +189,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M77 — El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B016 — `RE_APERTURA` variante "partido en dos líneas" — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual) — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2479,6 +2480,51 @@ cuantificado en otros tomos.
 basado en header de página.
 **Referencias cruzadas:** PIPELINE §4.6.j (mencionado como "caso 18" pero
 no abierto como bug propio). XXI-g variante 3. Sin ID histórico.
+
+### B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual) — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: En v45.0 hay 27 filas fallo_cruza_archivos, todas fallos con firma. Ninguna supera el percentil 99 de word_count de los fallos (15.280) y la mayor tiene 11.731 palabras, contra las 105.559 del registro. Los bloques gigantes que describía la entrada ya no existen. Decisión del operador, H233.
+
+Encabezado del archivo `deuda/B038.md` al cierre:
+
+- codigo: B038
+- titulo: "`fallo_cruza_archivos` produce bloques gigantescos (residual)"
+- estado: abierta
+- componente: cruzador
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: []
+- decision_pendiente:
+- sin_verificar_desde: "registro (05/2026)"
+- alias: []
+
+> **Triage H233.** Documentado en el PIPELINE viejo; dependía de la etapa 3. **Control sobre el código o los datos (v45.0).** 27 filas fallo_cruza_archivos en v45.0, con word_count máximo 11.731 (el registro hablaba de 105.559). **Candidata a cierre.** Los bloques gigantes ya no aparecen.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual)
+
+**Componente:** parser (efecto), cruzador (origen).
+**Origen / fuente del diagnóstico:** PIPELINE §4.6.g. Re-evaluado
+2026-05-09 (20 casos post-fix B001).
+**Estado:** ya documentado en PIPELINE. Prioridad media. Mitigación
+temporal: filtrar `status_localizacion in ('fallo_cruza_archivos',
+'fallo_cruza_archivos_sin_marcador')` antes del análisis estadístico
+(20/5.819 = 0,3% de cobertura).
+**Estado de verificación:** `confirmado_cuantificado`.
+**Validador propuesto:** ya identificado.
+**Estado del fix:** dependiente de Etapa 3 (corregir asignación de
+`linea_fin` para cruza_archivos). No aplicado.
+**Referencias cruzadas:** PIPELINE §4.6.g. Sin equivalente en XXI ni en
+BITACORA con ese nombre. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
