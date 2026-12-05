@@ -71,6 +71,7 @@ Los intentos descartados de una deuda que ya está cerrada no tienen archivo. Va
 - Deuda nueva. Se toma el código libre siguiente de su serie, se crea `deuda/CODIGO.md` con el encabezado completo y las secciones `## Intentos descartados` y `## Entrada`, y se corre el generador.
 - Cambio de estado, de magnitud o de cualquier dato. Se edita el encabezado, se anota en `## Entrada` lo que haga falta con la sesión como procedencia, y se corre el generador.
 - Cierre o descarte. `python scripts/auxiliares/generar_tablero_deuda.py cerrar CODIGO --sesion HNNN --motivo "..."` (con `--descarte` si se descarta). Muda el archivo a `DEUDA_CERRADA.md`, agrega su línea al índice, borra el archivo y corre un candado que demuestra que no se perdió nada.
+- Fusión. Cuando una deuda resulta ser parte de otra, `python scripts/auxiliares/generar_tablero_deuda.py fundir ORIGEN DESTINO --sesion HNNN --motivo "..."`. Pasa el texto de la primera al final del archivo de la segunda, la suma a sus `alias` y borra el archivo, con un candado. El tablero lista al final los códigos y nombres que están dentro de otra deuda.
 - Antes de commitear. `python scripts/auxiliares/generar_tablero_deuda.py --check` tiene que dar [CLEAN]. Falla si un encabezado no cumple esta convención o si el tablero commiteado no coincide con el que sale de los archivos.
 
 ### Códigos que cambiaron en H233
@@ -314,3 +315,27 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M03](deuda/M03.md) | Refactor v18 — unidad operativa por línea | diferida |  | sin medir |  |  |
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
+
+### Códigos y nombres que ahora están dentro de otra deuda (17)
+
+Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
+
+| Código o nombre viejo | Está en |
+|---|---|
+| B006 | [B028](deuda/B028.md) |
+| B062 | [B189](deuda/B189.md) |
+| B157 | [B186](deuda/B186.md) |
+| M28 | [HM-01](deuda/HM-01.md) |
+| calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |
+| capa dictamen | [M81](deuda/M81.md) |
+| Capa-fuente es_queja | [B110](deuda/B110.md) |
+| csjn_analisis_v4 | [M60](deuda/M60.md) |
+| extractor epílogo — sin_zona en cierre por firma | [M29](deuda/M29.md) |
+| Frente B | [M80](deuda/M80.md) |
+| Frente B — materia | [M80](deuda/M80.md) |
+| M35-④ | [M35](deuda/M35.md) |
+| multi-recurrente — cola sin resolver | [M29](deuda/M29.md) |
+| multi-recurrente — rol single-valued | [M29](deuda/M29.md) |
+| parse_parte — frente consolidado | [M29](deuda/M29.md) |
+| post-B010 | [M82](deuda/M82.md) |
+| Referencia: taxonomía oficial CSJN (Anuario Estadístico 2025) | [M64](deuda/M64.md) |

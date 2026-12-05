@@ -57,6 +57,7 @@ Los intentos descartados de una deuda que ya está cerrada no tienen archivo. Va
 - Deuda nueva. Se toma el código libre siguiente de su serie, se crea `deuda/CODIGO.md` con el encabezado completo y las secciones `## Intentos descartados` y `## Entrada`, y se corre el generador.
 - Cambio de estado, de magnitud o de cualquier dato. Se edita el encabezado, se anota en `## Entrada` lo que haga falta con la sesión como procedencia, y se corre el generador.
 - Cierre o descarte. `python scripts/auxiliares/generar_tablero_deuda.py cerrar CODIGO --sesion HNNN --motivo "..."` (con `--descarte` si se descarta). Muda el archivo a `DEUDA_CERRADA.md`, agrega su línea al índice, borra el archivo y corre un candado que demuestra que no se perdió nada.
+- Fusión. Cuando una deuda resulta ser parte de otra, `python scripts/auxiliares/generar_tablero_deuda.py fundir ORIGEN DESTINO --sesion HNNN --motivo "..."`. Pasa el texto de la primera al final del archivo de la segunda, la suma a sus `alias` y borra el archivo, con un candado. El tablero lista al final los códigos y nombres que están dentro de otra deuda.
 - Antes de commitear. `python scripts/auxiliares/generar_tablero_deuda.py --check` tiene que dar [CLEAN]. Falla si un encabezado no cumple esta convención o si el tablero commiteado no coincide con el que sale de los archivos.
 
 ## Códigos que cambiaron en H233

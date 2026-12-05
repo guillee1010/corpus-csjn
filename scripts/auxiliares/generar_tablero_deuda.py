@@ -19,6 +19,10 @@ MODOS
                      Muda deuda/CODIGO.md a DEUDA_CERRADA.md (al final de las entradas), agrega su línea al
                      índice, borra el archivo, corre el candado de esa mudanza y regenera el tablero.
                      Si el candado falla no escribe nada.
+  fundir ORIGEN DESTINO --sesion HNNN --motivo "..."
+                     Pasa el contenido de deuda/ORIGEN.md al final de deuda/DESTINO.md, suma ORIGEN a los alias
+                     del destino (y sus variables y sesiones), borra el archivo de origen, corre el candado de
+                     esa fusión y regenera el tablero. El estado y la magnitud del destino no cambian.
 
 LO QUE VALIDA
   El encabezado de cada archivo tiene todos los campos y ninguno de más; el código coincide con el nombre
@@ -43,7 +47,7 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "0.1"  # H233: tablero generado desde los encabezados de deuda/, índice de intentos descartados, --check y modo cerrar con candado (cierra M77 y M79).
+__version__ = "0.2"  # H233: modo fundir (una deuda abierta pasa a ser parte de otra, con candado) y tabla de códigos y nombres fundidos en el tablero. // 0.1 H233: tablero generado desde los encabezados de deuda/, índice de intentos descartados, --check y modo cerrar con candado (cierra M77 y M79).
 
 RAIZ = Path(__file__).resolve().parents[2]
 DIR_DEUDA = "deuda"
@@ -385,6 +389,13 @@ def generar_tablero(deudas, convencion):
         g = [d for d in resto if d["enc"]["componente"] == c]
         if g:
             out += ["#### %s (%d)" % (c, len(g)), ""] + CAB_TABLERO + [fila_tablero(d) for d in g] + [""]
+    alias = [(a, d) for d in deudas for a in d["enc"]["alias"]]
+    alias.sort(key=lambda x: (0, clave_codigo(x[0]), "") if RE_ARCHIVO.match(x[0] + ".md") else (1, ("", 0, ""), x[0].lower()))
+    if alias:
+        out += ["### Códigos y nombres que ahora están dentro de otra deuda (%d)" % len(alias), "",
+                "Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.", "",
+                "| Código o nombre viejo | Está en |", "|---|---|"]
+        out += ["| %s | [%s](%s) |" % (celda(a), d["enc"]["codigo"], d["ruta"]) for a, d in alias] + [""]
     return "\n".join(out).rstrip("\n") + "\n"
 
 
@@ -506,6 +517,80 @@ def cerrar(raiz, codigo, sesion, motivo, descarte, salida=print):
 
 
 # --------------------------------------------------------------------------------------
+# Modo fundir
+# --------------------------------------------------------------------------------------
+def fundir(raiz, origen, destino, sesion, motivo, salida=print):
+    raiz = Path(raiz)
+    r_o, r_d = raiz / DIR_DEUDA / (origen + ".md"), raiz / DIR_DEUDA / (destino + ".md")
+    if origen == destino or not r_o.exists() or not r_d.exists():
+        salida("Hacen falta dos deudas abiertas distintas: %s/%s.md y %s/%s.md." % (DIR_DEUDA, origen, DIR_DEUDA, destino))
+        return False
+    if not re.match(r"^H\d{3}$", sesion):
+        salida("La sesión va como HNNN.")
+        return False
+    enc_o, resto_o, int_o = leer_archivo_deuda(r_o.read_text(encoding="utf-8"), r_o.name)
+    enc_d, resto_d, _ = leer_archivo_deuda(r_d.read_text(encoding="utf-8"), r_d.name)
+    if int_o:
+        salida("%s tiene intentos descartados. Pasarlos antes a la tabla de %s, a mano, y volver a correr." % (origen, destino))
+        return False
+
+    def unir(a, b):
+        return a + [x for x in b if x not in a]
+
+    enc_n = dict(enc_d)
+    enc_n["alias"] = unir(enc_d["alias"], [origen] + enc_o["alias"])
+    enc_n["variables"] = unir(enc_d["variables"], enc_o["variables"])
+    enc_n["sesiones"] = sorted(set(enc_d["sesiones"]) | set(enc_o["sesiones"]) | {sesion})
+    for k in ("toca_tesis", "bloquea_republicar"):
+        if enc_o[k] == "si":
+            enc_n[k] = "si"
+    while resto_o and not resto_o[0].strip():
+        resto_o = resto_o[1:]
+    while resto_o and not resto_o[-1].strip():
+        resto_o = resto_o[:-1]
+    en_cerco, cuerpo = False, []
+    for l in resto_o:
+        if RE_FENCE.match(l):
+            en_cerco = not en_cerco
+        m = None if en_cerco else RE_HEAD.match(l)
+        cuerpo.append(("#" * min(6, len(m.group(1)) + 1) + " " + m.group(2)) if m else l)
+    cab = ["## Fundida en %s: %s" % (sesion, origen), "",
+           "%s se fundió en esta deuda en %s con `generar_tablero_deuda.py fundir`. Motivo: %s" % (origen, sesion, motivo.strip()), "",
+           "Encabezado del archivo `%s/%s.md` al fundirse:" % (DIR_DEUDA, origen), ""]
+    cab += ["- %s" % l for l in formatear_encabezado(enc_o)[1:-1]] + [""]
+    viejo = list(resto_d)
+    while viejo and not viejo[-1].strip():
+        viejo = viejo[:-1]
+    nuevo = "\n".join(formatear_encabezado(enc_n) + viejo + [""] + cab + cuerpo + [""])
+
+    ok = []
+
+    def chk(nombre, cond):
+        ok.append(bool(cond))
+        salida("  [%s] %s" % ("OK" if cond else "FALLA", nombre))
+
+    salida("Candado de la fusión de %s en %s (%s):" % (origen, destino, sesion))
+    enc_r, resto_r, _ = leer_archivo_deuda(nuevo, r_d.name)
+    i = resto_r.index(cab[0])
+    chk("el texto de %s está en %s, línea por línea (solo cambia el nivel de los títulos)" % (origen, destino),
+        [_sin_nivel(l) for l in resto_r[i + len(cab):i + len(cab) + len(cuerpo)]] == [_sin_nivel(l) for l in resto_o])
+    chk("el encabezado de %s quedó copiado con sus %d campos" % (origen, len(CAMPOS)),
+        [l[2:] for l in resto_r[i + 6:i + 6 + len(CAMPOS)]] == formatear_encabezado(enc_o)[1:-1])
+    chk("el texto que %s ya tenía no cambió" % destino, resto_r[:i - 1] == viejo)
+    fijos = [k for k in CAMPOS if k not in ("alias", "variables", "sesiones", "toca_tesis", "bloquea_republicar")]
+    chk("el estado, la magnitud y los demás datos de %s no cambiaron" % destino, all(enc_r[k] == enc_d[k] for k in fijos))
+    chk("%s quedó entre los alias de %s, con sus variables y sesiones" % (origen, destino),
+        origen in enc_r["alias"] and set(enc_o["variables"]) <= set(enc_r["variables"]) and set(enc_o["sesiones"]) <= set(enc_r["sesiones"]))
+    if not all(ok):
+        salida("Candado: FALLA. No se escribió nada.")
+        return False
+    r_d.write_bytes(nuevo.encode("utf-8"))
+    r_o.unlink()
+    salida("Candado: PASA (%d de %d). %s/%s.md pasó a ser parte de %s/%s.md." % (sum(ok), len(ok), DIR_DEUDA, origen, DIR_DEUDA, destino))
+    return True
+
+
+# --------------------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------------------
 def escribir(raiz, archivos):
@@ -526,7 +611,21 @@ def main(argv=None):
     c.add_argument("--sesion", required=True)
     c.add_argument("--motivo", required=True)
     c.add_argument("--descarte", action="store_true", help="la deuda se descarta (no era bug, o se decidió no hacerla)")
+    f = sub.add_parser("fundir", help="pasa una deuda abierta a ser parte de otra, con candado")
+    f.add_argument("origen")
+    f.add_argument("destino")
+    f.add_argument("--sesion", required=True)
+    f.add_argument("--motivo", required=True)
     a = ap.parse_args(argv)
+
+    if a.modo == "fundir":
+        _, errores, _ = generar(a.raiz)
+        if errores:
+            print("Antes de fundir hay que arreglar esto:")
+            print("\n".join("  - " + e for e in errores))
+            return 1
+        if not fundir(a.raiz, a.origen, a.destino, a.sesion, a.motivo):
+            return 1
 
     if a.modo == "cerrar":
         _, errores, _ = generar(a.raiz)
