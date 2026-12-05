@@ -34,7 +34,7 @@ Exit 0 = OK   |   Exit 1 = path fuera de la estructura permitida
 import subprocess
 import sys
 
-__version__ = "1.2"  # H173: M41 (2ª iteracion) — el gate delegaba TODA la vista del arbol en git, pero la politica del repo (publico) es que git NO vea el scratch de diagnostico: .gitignore 42 `scripts/diagnostico/*` (intencional, solo README trackeado) y 50/53 `/diagnostico/`. La v1.1 (untracked via --exclude-standard) quedaba ciega a lo IGNORADO → el PoC de la deriva no fallaba. v1.2 agrega _fs_toplevel(): escaneo de PRIMER NIVEL del filesystem desde la raiz real del repo (git rev-parse --show-toplevel) — dirs de raiz fuera de TOP_DIRS_OK y archivos de raiz fuera de ROOT_FILES_OK fallan SIN importar su estado en git, marcados (en disco). No camina el arbol completo (los ignorados profundos —__pycache__, extraidos en scripts/diagnostico/HXX/— son legitimos por politica). // 1.1 (H173): + untracked no-ignorados en ambos modos. // 1.0 (H166): gate original, allowlist desde el arbol real.
+__version__ = "1.3"  # H231: TOP_DIRS_OK suma ".tmp.drivedownload" ([SYNC] de Google Drive, misma clase que .tmp.driveupload; la recrea el sync, no se borra). // 1.2 H173: M41 (2ª iteracion) — el gate delegaba TODA la vista del arbol en git, pero la politica del repo (publico) es que git NO vea el scratch de diagnostico: .gitignore 42 `scripts/diagnostico/*` (intencional, solo README trackeado) y 50/53 `/diagnostico/`. La v1.1 (untracked via --exclude-standard) quedaba ciega a lo IGNORADO → el PoC de la deriva no fallaba. v1.2 agrega _fs_toplevel(): escaneo de PRIMER NIVEL del filesystem desde la raiz real del repo (git rev-parse --show-toplevel) — dirs de raiz fuera de TOP_DIRS_OK y archivos de raiz fuera de ROOT_FILES_OK fallan SIN importar su estado en git, marcados (en disco). No camina el arbol completo (los ignorados profundos —__pycache__, extraidos en scripts/diagnostico/HXX/— son legitimos por politica). // 1.1 (H173): + untracked no-ignorados en ambos modos. // 1.0 (H166): gate original, allowlist desde el arbol real.
 
 # --- Archivos permitidos en la RAIZ (single-component). Del arbol real. -------
 ROOT_FILES_OK = {
@@ -54,6 +54,7 @@ ROOT_FILES_OK = {
 # --- Top-level dirs permitidos. Del arbol real. -------------------------------
 TOP_DIRS_OK = {
     ".tmp.driveupload",  # [SYNC] transitoria de Google Drive for Desktop; aparece/desaparece con el sync (triage M41/H173)
+    ".tmp.drivedownload",  # [SYNC] transitoria de Google Drive for Desktop; la recrea el sync (H231)
     "335 y 336",   # [CRUFT?] OCR/legacy de tomos 335-336 — candidato a archivo/ o limpieza
     "_meta",
     "archivo",

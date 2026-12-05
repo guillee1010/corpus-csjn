@@ -15,6 +15,7 @@ desktop.ini
 
 # OneDrive / temporales
 .tmp.driveupload/
+.tmp.drivedownload/
 tmp_*/
 output/_tmp_*/
 *.tmp
@@ -41,6 +42,7 @@ scripts/auditoria/*
 !scripts/auditoria/auditar_fallo.py
 scripts/diagnostico/*
 !scripts/diagnostico/README.md
+!scripts/diagnostico/extraer_caso.py
 archivo/*
 !archivo/README.md
 
