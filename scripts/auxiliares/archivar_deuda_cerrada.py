@@ -19,7 +19,8 @@ MODOS
                DEUDA_CERRADA.md y la nueva DEUDA_TECNICA.md (en --salida) y corre el candado.
                Se niega a correr si queda alguna fila PENDIENTE.
   verificar    Candado de conservación. Compara el DEUDA_TECNICA.md original (--origen RUTA o
-               --origen-git REF) contra los dos archivos vigentes. Sale con código 1 si algo falla.
+               --origen-git REF) contra los dos archivos nuevos, que se leen del disco o, con
+               --nuevo-git REF, de un commit. Sale con código 1 si algo falla.
 
 CANDADO DE CONSERVACIÓN (lo que demuestra)
   1. El original coincide con el inventario (sha256 de cada ítem que se muda).
@@ -47,7 +48,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.1"  # H232: inventario, mudanza y candado de conservación del paso 1 (DEUDA cerrada).
+__version__ = "0.2"  # H232: inventario, mudanza y candado de conservación del paso 1 (DEUDA cerrada). // 0.2 H232: verificar acepta --nuevo-git REF para leer DEUDA_TECNICA.md y DEUDA_CERRADA.md desde un commit; sin eso, cualquier edición posterior al merge hace fallar el candado de la mudanza aunque la mudanza esté bien (el candado describe ese par de archivos, no el árbol de hoy). // 0.1 inventario, mudanza y candado.
 
 ARCHIVO_VIVO = "DEUDA_TECNICA.md"
 ARCHIVO_CERRADAS = "DEUDA_CERRADA.md"
@@ -664,13 +665,24 @@ def modo_mudanza(args, raiz):
     sys.exit(0 if ok else 1)
 
 
+def leer_de_git(raiz, ref, nombre):
+    r = subprocess.run(["git", "show", "%s:%s" % (ref, nombre)], cwd=str(raiz), capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit("git show %s:%s falló: %s" % (ref, nombre, r.stderr.decode("utf-8", "replace")))
+    return r.stdout
+
+
 def modo_verificar(args, raiz):
     if not (args.origen or args.origen_git):
         raise SystemExit("Indicá el DEUDA_TECNICA.md original con --origen RUTA o --origen-git REF.")
     origen = leer_origen(args, raiz)
-    base = Path(args.salida or raiz)
-    vivo = (base / ARCHIVO_VIVO).read_bytes()
-    cerr = (base / ARCHIVO_CERRADAS).read_bytes()
+    if args.nuevo_git:
+        vivo = leer_de_git(raiz, args.nuevo_git, ARCHIVO_VIVO)
+        cerr = leer_de_git(raiz, args.nuevo_git, ARCHIVO_CERRADAS)
+    else:
+        base = Path(args.salida or raiz)
+        vivo = (base / ARCHIVO_VIVO).read_bytes()
+        cerr = (base / ARCHIVO_CERRADAS).read_bytes()
     filas = leer_csv(args.csv or raiz / CSV_DEFECTO)
     ok = verificar(origen, vivo, cerr, filas)
     sys.exit(0 if ok else 1)
@@ -687,6 +699,7 @@ def main():
     ap.add_argument("--salida", help="carpeta donde mudanza escribe, o donde verificar lee los dos archivos nuevos")
     ap.add_argument("--origen", help="verificar: ruta del DEUDA_TECNICA.md original")
     ap.add_argument("--origen-git", help="verificar: referencia de git del DEUDA_TECNICA.md original (p. ej. un hash)")
+    ap.add_argument("--nuevo-git", help="verificar: referencia de git desde la que leer DEUDA_TECNICA.md y DEUDA_CERRADA.md nuevos (p. ej. el commit del merge); si falta se leen del disco")
     ap.add_argument("--version", action="version", version="archivar_deuda_cerrada %s" % __version__)
     args = ap.parse_args()
     {"inventario": modo_inventario, "mudanza": modo_mudanza, "verificar": modo_verificar}[args.modo](args, raiz)

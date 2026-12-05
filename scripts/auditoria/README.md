@@ -5,7 +5,7 @@
 Auditorías puntuales por bug y sesión: verificaciones de extracción, chequeos de
 límites, comparaciones contra el texto fuente hechas para cerrar un bug o validar una
 sesión. Se conserva como rastro de auditoría; **no se mantiene**. La fuente viva del
-porqué es `BITACORA.md` / `DEUDA_TECNICA.md`.
+porqué es `BITACORA.md` / `DEUDA_TECNICA.md` / `DEUDA_CERRADA.md`.
 
 ## Organización
 
