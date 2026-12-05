@@ -20740,3 +20740,44 @@ Tropiezo: las instrucciones de cierre daban `--regolden` sin `--ignorar-corpus-d
 
 **Commits:** dos del operador en `main` (outputs v45.0 · golden y manifest v45.0) y uno de documentación (este bloque, DEUDA, CHANGELOG, README).
 
+## H230 — Auditoría de solo lectura: replicabilidad, documentación contra datos, deuda que toca la tesis, sjconsulta, código y arquitectura de la documentación (2026-12-05)
+
+**Objetivo:** auditoría externa de solo lectura sobre `main` en `03d70fa`, parser v45.0. Pipeline INTOCADO: 0 scripts de la cadena, 0 `__version__`, 0 outputs canónicos, manifest sin re-sello. Sin entrada en CHANGELOG. Informe `Auditoria H230 corpus-csjn.docx` y evidencia `H230_evidencia.zip`, fuera del repo.
+
+### H230-01 — Replicabilidad desde clon limpio
+
+Clon en Linux, Python 3.13.18, pandas 3.0.5. Cadena completa (`construir_catalogo` → `detectar_paginas` → `cruzar_catalogo_y_mapa` → `correr_pipeline.py --ignorar-corpus-drift`) en 2 min 14 s. Los 10 CSV canónicos con sha256 igual antes y después; `check_regresion` [CLEAN]; golden == producción. Las tres etapas upstream escriben con CRLF también en Linux (contenido igual al del repo normalizando el fin de línea). `detectar_paginas.py` sin catálogo da 46.936 filas en lugar de 46.980 (faltan los 44 encabezados inferidos de B116), exit 0 y sin aviso; `MAPA.md` lo marca opcional y CODEBOOK §12 y el README de Dataverse listan el mapa antes que el catálogo.
+
+### H230-02 — Manifest (M70 ampliado)
+
+`generar_manifiesto.py --verify` en el clon limpio: exit 1, 50 discrepancias (46 `.md`, digest del corpus, `catalogo.csv`, `secciones_indices.csv`, `fallos_localizados.csv`). Prueba por archivo: esos 49 coinciden con el manifest solo con CRLF; `mapa_paginas.csv`, los 10 outputs y los 5 vocabularios coinciden con LF. El manifest registra `439adba` con `dirty=true`; los últimos 8 manifests del historial tienen `dirty=true` (se sella antes de commitear). En un clon, `correr_pipeline.py` ve fallar el `--verify`, re-sella y termina [CLEAN] 65 con exit 0: el sello publicado se pisa y los 5 CSV de los derivers no se comparan contra nada.
+
+### H230-03 — Documentación contra datos
+
+README: `voting_pattern` (1125/765/305, real 1124/764/307), `posicion` (suma 28.044, real 28.080), árbol (H226, 27.938, 138.062, 13.911, `extraer_normas` v1.1). CODEBOOK: `juez` 44 (real 100), `suspendida` 15 (real 16), `fragmenta_ratio` y `punto_divergencia` descriptas como float (son categorías de texto), `jueces_desconocidos` como conteo (es lista), `tribunal_origen` sin mención del centinela `SIN_TRIBUNAL_ORIGEN` (1.818 filas), tipos A–E sin definir, §12 con parser v44.1 y con el mapa antes que el catálogo, §11.7 contradice al README sobre 335–336. El resto de las tablas de valores coincide. README de Dataverse: instrucciones de reproducción que no corren como están (las tres etapas upstream fallan desde la raíz sin argumentos) y límite de votos conjuntos anterior a B193. `03d70fa` borró la nota de versión sobre el snapshot v18.15. `extraer_caso.py` no está trackeado. Lista de publicación: 95 archivos, sin cache de sjconsulta ni datos de funcionarios.
+
+### H230-04 — Deuda que toca la tesis (medido sobre v45.0)
+
+Candados: M55 5 = 5, M68 por fallo 11 = 11, M68 por juez 36 = 36, M71 2.176 de 2.190 (los mismos 14). M67 re-medido: unánimes 3.530, cabeza con mayoría absoluta 1.891, sin mayoría absoluta 295 (201 de mérito), sin cabeza 8; 303/2.194 = 13,8%; el CSV commiteado es de v43.3 (301). B137 con réplica exacta del clasificador (3.808/3.808): D por fallback 63 filas / 56 votos / 50 fallos; 89 indeterminados con wc ≥ 1500. B171 nivel voto: 92 filas / 61 votos candidatos a tipo A (publicados 211 / 161); 31 enmascarados por guion. `tipo_voto_sep` indeterminado 1.862 filas / 1.371 votos; `fragmenta_ratio` False en todos ellos. `texto_voto` truncado en 1.338 de 3.808 filas (42% de las palabras de `wc_voto`). Nivel mayoría, remisión al dictamen: superficie 1.136 fallos; contra el gold n300 (136) precisión 0,81 y exhaustividad 0,54. Materia contra el gold n300 (141): emite 119, acuerdo 0,849, κ 0,815 [0,731; 0,886]; `lectura_tribunal_refinada` 2 de 6. M50: zona firma 1,85% de `word_count`, mediana 7,3% en fallos de menos de 300 palabras. M65: 7 líneas de divergencia en el corpus. Paneles ajenos verificados en el CSV: 330_p224, 329_p3568, 329_p3148, 339_p270. Estado contra datos: tablero desactualizado en B193 y B117; B131, B133 y M68 cerrados sin marca en el título; B134 14 (decía 13); B125 3 (decía 15); 142 entradas sin cierre fuera del tablero; B077, B078 y B079 duplicados.
+
+### H230-05 — sjconsulta
+
+Sin cache en el clon, no se re-corrió. v43.3 → v45.0: 29 sumario_con_link → fallo (107 posiciones), 28 fallos con panel distinto (35 jueces entran, 0 salen), 5 posiciones cambian de valor, 2 `voting_pattern`. Leído en `kappa_sjconsulta.py`: `conjuntos_distintos` cuenta también entradas del corpus sin posiciones, que no están entre los 2.480; no excluye varios fallos de SJ en la misma página (CODEBOOK §9.1 dice que sí). Cobertura por año: 2006–2011 202 de 2.933 fallos; 2016 39%; 2017–2021 más fallos en κ que en el corpus (sin explicar). Meses sin cache: 06/2015 y 05/2023. Comandos de re-corrida en el informe.
+
+### H230-06 — Código
+
+Los 4 `test_*.py` no cargan desde `scripts/tests` (`test_clasificador.py` importa `csjnv11`); desde `scripts/pipeline`, 9 fallan. Derivers sin golden (M36) más re-sello automático. Cuatro des-guionados distintos y `clasificar_tipo_voto` sin des-guionar. Regex homónimas y distintas entre `parser.py` y `clasificador_causa.py` (5) y `RE_DISP_INOFICIOSO`. `procesar_archivo` 599 líneas. Línea `__version__` de `parser.py` 83.628 caracteres. Sin uso: `RE_TIPO_B_280_ABREV`, `detectar_paginas_en_md`.
+
+### H230-07 — Arquitectura de la documentación
+
+BITACORA 1,46 MB (53% en las primeras cien sesiones). DEUDA 1,03 MB: 36 resúmenes encadenados en el encabezado (115 KB), cerradas 32%. Intentos fallidos en 253 + 125 + 26 líneas, sin índice ni marca uniforme. Cinco opciones en el informe; sin decisión.
+
+### H230 — Estado final
+
+- **Corpus:** 5894 casos (5732 fallos + 128 sumario_con_link + 34 sumario_editorial). **Votos:** 28.080. **Zonas:** 138.597.
+- **Pipeline:** parser v45.0, sin cambios. Golden y manifest sin tocar.
+- **Decisiones del operador pendientes:** 20, listadas en el informe.
+
+**Scripts creados:** `e01` a `e14` (solo lectura, entregados en `H230_evidencia.zip`; si se guardan, `scripts/diagnostico/H230/`).
+
+**Commits:** ninguno.
