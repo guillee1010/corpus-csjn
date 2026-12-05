@@ -11,15 +11,17 @@ no reconstruidas). Mata la clase de errores de H174/H178: invocación de
 memoria, secuencia que sigue tras un fallo, golden congelado sin refrescar
 producción, manifest fuera de orden.
 
-Alcance v1.1 (H179 + M59/H209): parser → extraer_epilogos → derivar_partes →
-extraer_normas → derivar_materia → derivar_recursos → check_regresion →
-manifest. Las etapas UPSTREAM (construir_catalogo / detectar_paginas /
-cruzar_catalogo_y_mapa) quedan FUERA del ejecutable v1 (sus CLIs no se
-leyeron; zonas ⚠ en MAPA.md): se corren a mano según MAPA.md §orden 1-3, en
-sesión propia. El pre-flight detecta corpus-drift (.md en corpus/ ausentes
-del universo source_file de csjn_casos.csv — misma derivación que
-fuentes_corpus() de generar_manifiesto) y ABORTA: la cadena v1 nunca corre
-"limpia" sobre un catálogo que no vio esos archivos.
+Alcance v1.2 (H179 + M59/H209 + H231): parser → extraer_epilogos →
+derivar_partes → extraer_normas → derivar_materia → derivar_recursos →
+check_regresion → manifest → check_documentacion. Las etapas UPSTREAM
+(construir_catalogo / detectar_paginas / cruzar_catalogo_y_mapa) quedan FUERA
+del ejecutable v1 (sus CLIs no se leyeron; zonas ⚠ en MAPA.md): se corren a
+mano según MAPA.md §orden 1-3, en sesión propia. El pre-flight detecta
+corpus-drift (.md en corpus/ ausentes del universo source_file de
+csjn_casos.csv — misma derivación que fuentes_corpus() de generar_manifiesto)
+y lo informa con una ALERTA, al inicio y al final de la corrida. Desde v1.2
+(H231, decisión del operador) el drift NO frena la cadena: los .md que faltan
+quedan a la vista en cada corrida y la cadena corre sobre el catálogo vigente.
 
 Invariantes cableados (lecciones H178):
   (a) FAIL-FAST total: returncode != 0 en cualquier etapa → abort inmediato
@@ -53,8 +55,13 @@ Modos:
                     --verify.
   --esperar         pin de versiones "parser=24.0,clasificador_disposicion=1.15"
                     → mismatch aborta (hojas de ruta sin placeholders).
-  --ignorar-corpus-drift  permite correr con .md no incorporados (caso
-                    legítimo: tomo aún no procesado a propósito).
+  --ignorar-corpus-drift  sin efecto desde v1.2 (el drift ya no frena); se
+                    acepta para no romper comandos anteriores.
+
+Candado de documentación (H231): scripts/tests/check_documentacion.py corre
+después del manifest. En --regolden un FALLO aborta (exit 1) con el golden y
+el sello ya hechos (la documentación no está sellada); en la corrida normal
+solo se informa.
 
 Contrato con las herramientas existentes (Gate 3 — invoca, no duplica):
 check_regresion.py corre el parser a TEMP y adjudica vs golden (exit 0/1/2);
@@ -80,7 +87,7 @@ import sys
 import time
 from pathlib import Path
 
-__version__ = "1.2"  # H231: candado de cifras documentadas (check_documentacion.py): bloquea en --regolden tras el sello si hay FAIL; en corrida normal solo informa. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
+__version__ = "1.2"  # H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
 
 # El orquestador imprime → sujeto a la misma clase charmap que el parser
 # (H174): degradar a '?' antes que morir por un print, en cualquier entorno.
@@ -228,9 +235,33 @@ def abort(msg: str, code: int = 2):
 
 # ── Pre-flight ───────────────────────────────────────────────────────────────
 
+DRIFT: list[str] = []          # .md de corpus/ fuera del dataset vigente (lo llena el pre-flight)
+DRIFT_SIN_BASE = False         # True si no hay csjn_casos.csv contra el cual medir el drift
+
+
+def alerta_drift():
+    """ALERTA de corpus-drift. No frena: deja a la vista qué .md no están en el dataset."""
+    if not DRIFT and not DRIFT_SIN_BASE:
+        return
+    print("\n" + "!" * 78)
+    if DRIFT_SIN_BASE:
+        print("[ALERTA corpus-drift] no hay csjn_casos.csv previo: no se puede saber si falta algún .md.")
+    else:
+        print(f"[ALERTA corpus-drift] {len(DRIFT)} .md de corpus/ NO están en el dataset vigente:")
+        for n in DRIFT[:20]:
+            print(f"   {n}")
+        if len(DRIFT) > 20:
+            print(f"   ... (+{len(DRIFT) - 20})")
+        print("   La cadena NO los procesa: para incorporarlos hay que correr upstream a mano")
+        print("   (catálogo, páginas y cruce; MAPA.md §orden 1-3). La corrida sigue.")
+    print("!" * 78)
+
+
 def preflight(args) -> dict[str, str | None]:
     """Verifica paths, lee versiones, aplica pins y detecta corpus-drift.
-    Devuelve la tabla de versiones. Aborta (exit 2) ante cualquier desvío."""
+    Devuelve la tabla de versiones. Aborta (exit 2) ante cualquier desvío,
+    salvo el corpus-drift, que solo alerta (v1.2)."""
+    global DRIFT_SIN_BASE
     print(f"correr_pipeline v{__version__} — repo: {REPO_ROOT}")
 
     # (d) existencia de TODO lo que la corrida toca, antes de invocar nada.
@@ -278,11 +309,7 @@ def preflight(args) -> dict[str, str | None]:
     # casos.csv vigente (misma derivación que fuentes_corpus() del manifiesto).
     en_disco = {p.name for p in CORPUS.glob("*.md")}
     if not CASOS.exists():
-        if not args.ignorar_corpus_drift:
-            abort("no hay csjn_casos.csv previo: drift de corpus no "
-                  "verificable. Si es intencional, --ignorar-corpus-drift.")
-        print("[pre-flight] WARN: sin casos.csv previo, drift no verificable "
-              "(--ignorar-corpus-drift activo).")
+        DRIFT_SIN_BASE = True
     else:
         sellados: set[str] = set()
         with CASOS.open(encoding="utf-8", newline="") as f:
@@ -290,19 +317,8 @@ def preflight(args) -> dict[str, str | None]:
                 sf = (fila.get("source_file") or "").strip()
                 if sf:
                     sellados.add(sf)
-        drift = sorted(en_disco - sellados)
-        if drift:
-            print(f"\n[CORPUS-DRIFT] {len(drift)} .md en corpus/ fuera del "
-                  f"universo source_file vigente:")
-            for n in drift[:20]:
-                print(f"   {n}")
-            if len(drift) > 20:
-                print(f"   ... (+{len(drift) - 20})")
-            if not args.ignorar_corpus_drift:
-                abort("la cadena v1 NO regenera catálogo/mapa/cruce. Correr "
-                      "upstream a mano (MAPA.md §orden 1-3) en sesión propia, "
-                      "o --ignorar-corpus-drift si la exclusión es deliberada.")
-            print("   (--ignorar-corpus-drift activo: se continúa.)")
+        DRIFT[:] = sorted(en_disco - sellados)
+    alerta_drift()
     return versiones
 
 
@@ -382,7 +398,7 @@ def plan(args):
         secuencia = [("check_regresion --make-golden", CMD_MAKE_GOLDEN),
                      ("assert golden==producción", None),
                      ("manifest (verify → sello condicional)", CMD_VERIFY),
-                     ("check_documentacion (bloquea si FAIL)", CMD_DOC)]
+                     ("check_documentacion (frena si hay FALLOS)", CMD_DOC)]
     else:
         if not args.solo_derivers:
             secuencia.append((ETAPA_PARSER[0], ETAPA_PARSER[1]))
@@ -420,7 +436,7 @@ def main() -> int:
     ap.add_argument("--esperar", metavar="PINS",
                     help='pin de versiones, ej. "parser=24.0,clasificador_disposicion=1.15"')
     ap.add_argument("--ignorar-corpus-drift", action="store_true",
-                    help="continuar aunque haya .md fuera del universo sellado")
+                    help="sin efecto desde v1.2: el corpus-drift alerta y no frena")
     args = ap.parse_args()
 
     if args.regolden and (args.solo_derivers or args.consciente):
@@ -431,6 +447,7 @@ def main() -> int:
 
     if args.plan:
         plan(args)
+        alerta_drift()
         return 0
 
     if args.regolden:
@@ -445,13 +462,15 @@ def main() -> int:
             abort(f"--make-golden no refrescó: {', '.join(frios)}", 1)
         assert_golden_eq_prod()          # el candado anti-H178-2
         gate_manifest()
-        if correr(CMD_DOC, "check_documentacion (candado de cifras documentadas)") == 1:
+        alerta_drift()
+        if correr(CMD_DOC, "check_documentacion (candado de cifras documentadas)") != 0:
             # El sello ya quedó hecho: la documentación no está sellada, así que no lo invalida.
-            abort("check_documentacion FALLA: hay cifras de README/CODEBOOK que no coinciden con los datos. "
-                  "El golden y el sello YA quedaron hechos. Corregí la documentación y volvé a correr: "
+            abort("check_documentacion FALLA: la documentación no coincide con los datos (detalle arriba). "
+                  "El golden y el sello YA quedaron hechos y son válidos. Corregir README/CODEBOOK/MAPA o "
+                  "las tablas de _meta/documentacion/ y volver a correr: "
                   "python scripts/tests/check_documentacion.py", 1)
         print("\n[FIN] ciclo re-golden completo: golden congelado, "
-              "invariante (c) sostenido, manifest verificado.")
+              "invariante (c) sostenido, manifest verificado, documentación verificada.")
         return 0
 
     # ── corrida normal / --solo-derivers ──
@@ -473,14 +492,16 @@ def main() -> int:
         print("\n[CONSCIENTE] check [FAIL] tolerado como esperado. El diff quedó "
               "impreso arriba. FRENO acá: golden y manifest NO tocados.")
         print("  Siguiente paso tras adjudicar el diff:  correr_pipeline.py --regolden")
+        alerta_drift()
         return 3
     print("[gate] check_regresion [CLEAN].")
 
     assert_golden_eq_prod()
     gate_manifest()
-    if correr(CMD_DOC, "check_documentacion (informe; no bloquea)") == 1:
-        print("[AVISO] check_documentacion: hay cifras de README/CODEBOOK que no coinciden con los datos. "
-              "La corrida no se detiene; corregí la documentación antes del próximo --regolden.")
+    if correr(CMD_DOC, "check_documentacion (informe; no bloquea)") != 0:
+        print("[AVISO] check_documentacion: la documentación no coincide con los datos (detalle arriba). "
+              "La corrida no se detiene; corregirla antes del próximo --regolden, que sí frena.")
+    alerta_drift()
     print("\n[FIN] cadena completa: etapas OK, gate [CLEAN], invariante (c) "
           "sostenido, manifest verificado.")
     return 0

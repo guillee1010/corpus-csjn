@@ -116,7 +116,7 @@ corpus-csjn/
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
-│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.1)
+│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.2)
 │   │   ├── parser.py                  ← parser principal (v45.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
@@ -190,11 +190,11 @@ corpus/*.md
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.1; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, gate de corpus-drift y assert de golden. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos.
+El orquestador **`correr_pipeline.py`** (v1.2; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos.
 
 ## Decisiones metodológicas relevantes
 
-- **Tomos 335 y 336 excluidos** porque sus firmas de votos son imagen (hológrafas): el texto salió del OCR, pero Tesseract corrompe las firmas y no se pueden extraer los votos. Vía de solución: re-escanear las páginas de cierre de los 62 fallos afectados (worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). No es una limitación del pipeline. El gate de corpus-drift del orquestador los detecta y aborta salvo `--ignorar-corpus-drift` (exclusión deliberada).
+- **Tomos 335 y 336 excluidos** porque sus firmas de votos son imagen (hológrafas): el texto salió del OCR, pero Tesseract corrompe las firmas y no se pueden extraer los votos. Vía de solución: re-escanear las páginas de cierre de los 62 fallos afectados (worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). No es una limitación del pipeline. El orquestador detecta que esos `.md` no están en el dataset y lo avisa en cada corrida con una alerta de corpus-drift, sin frenar.
 - **Etapas standalone + orquestador acotado**: cada script se puede invocar manualmente (trazabilidad por etapa); `correr_pipeline.py` cablea la cadena parser→derivers→sello sin tocar upstream.
 - **Validación incremental**: snapshots antes de cada cambio, diff post-cambio, spot-check sobre casos recuperados. Un fix por vez. Golden + `check_regresion` + `_manifest.json` sellan el estado.
 - **Versionado por `__version__`**: cada script canónico tiene versión interna. Minor sube en .01 por fix; major sube solo con cambio de arquitectura. Git versiona los archivos de datos (sin sufijos de versión en nombres de archivo).
