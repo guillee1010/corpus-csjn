@@ -20858,3 +20858,73 @@ Los 36 resúmenes `Anterior:` del encabezado de `DEUDA_TECNICA.md` (H228 a H186)
 ### H232-06 — Adenda: referencias de la documentación y modo incremental
 
 Después del merge del PR #9 (`09549f4`) y de la corrida del candado en el disco del operador (11 de 11 sobre `main`), segunda rama `h232-docs-referencias-deuda-cerrada`, PR aparte. README: árbol con `DEUDA_CERRADA.md`, frase final de deuda y rango de la BITACORA a H001–H232. CODEBOOK: pie con `DEUDA_CERRADA.md`. Tres README de scripts (`auditoria`, `pipeline`, `diagnostico`): suman `DEUDA_CERRADA.md` a la fuente viva. Entrada nueva M79 (modo incremental de `archivar_deuda_cerrada.py`). El script pasa a 0.2 con `--nuevo-git REF` en `verificar`, porque el candado describe el par de archivos de la mudanza y falla ante cualquier edición posterior de `DEUDA_TECNICA.md` (esta misma rama agrega M79 y una fila de tablero) aunque la mudanza esté bien. Para volver a probarla después de cualquier cambio, `verificar --origen-git 09a29c7 --nuevo-git 09549f4` (11 de 11 también en esta rama). Sin tocar `scripts/pipeline/` (los comentarios de `derivar_partes.py`, `clasificador_disposicion.py` y `parser.py` que apuntan a la deuda mudada siguen como están), sin cambios en outputs ni en el manifest.
+
+## H233 — DEUDA, paso 2: un archivo por deuda abierta y tablero generado (2026-12-05)
+
+**Objetivo:** que el estado de cada deuda esté en un solo lugar y que el tablero sea completo. Cada deuda abierta pasa a `deuda/CODIGO.md` con un encabezado de datos, y `DEUDA_TECNICA.md` pasa a ser un tablero que arma un script. Documental: pipeline INTOCADO (0 scripts de la cadena, 0 `__version__` de pipeline, outputs, golden y manifest sin cambios), sin entrada de CHANGELOG. Commits directo a `main`, sin rama (regla del operador para esta sesión). Punta de `main` al abrir: `87d31ac`.
+
+### H233-01 — U0: diseño aprobado por el operador
+
+Medición previa con el lector de H232 (`archivar_deuda_cerrada.py`): 191 entradas vivas, 47 en el tablero y 144 fuera (132 sin marca en el título, 11 con marca de parcial, diferido o revertido, y B168). El tablero tenía 72 códigos, 25 ya cerrados, y 16 filas sin código. De los 666.631 B del archivo, 152.344 no eran entradas.
+
+Decisiones (todas del operador, sobre propuesta): (1) carpeta `deuda/` en la raíz, un archivo por código, sin título en el nombre. (2) Encabezado de 14 campos: código, título sin palabras de estado, estado, componente, variables (controladas contra `_meta/documentacion/variables.csv`), toca_tesis, bloquea_republicar, magnitud con parser y sesión, sesiones, decisión pendiente, sin_verificar_desde y alias. Estado con cinco valores (abierta, diseñada, parcial, en_validacion, diferida); cerrada y descartada no existen en la carpeta. (3) Sección fija "Intentos descartados" en cada archivo, con el relato citado por documento y sesión; los de deudas cerradas van a `deuda/INTENTOS_DE_CERRADAS.md`. (4) `DEUDA_TECNICA.md` queda, generada entera, con la convención y el tablero; las decisiones D1 a D22 pasan a `deuda/DECISIONES.md`; el estado del corpus, el tablero viejo, el mapeo histórico, el resumen ejecutivo y el último resumen de sesión pasan sin cambios a `DEUDA_CERRADA.md`; el resumen de sesión deja de escribirse en la DEUDA; el índice de intentos descartados sale en un segundo archivo generado. (5) Las cerradas se quedan en `DEUDA_CERRADA.md` y el índice de cerradas pasa a ese archivo. (6) B077, B078 y B079: conserva el número el trío que se registró primero, el editorial de H057 a H061 (los cuatro comentarios de `parser.py` que dicen B077 hablan de ese, y el único abierto de los seis es el B078 editorial); el trío de H066 y H067, ya archivado, pasa a B201, B202 y B203. Además: las entradas y filas sin código reciben código nuevo o se funden en la deuda que las cubre; los scripts van a `scripts/auxiliares/` y la tabla de triage a `_meta/deuda/`; el generador suma un modo para cerrar una deuda con candado.
+
+### H233-02 — U1: triage de las 191 entradas y de lo que el tablero tenía sin código
+
+Tabla `_meta/deuda/triage_h233.csv`, 209 filas (191 entradas, 16 filas y 2 párrafos del tablero), con destino, estado, evidencia y, donde fue barato, un control sobre el código o los CSV de la v45.0 (74 filas con control). Aprobada por el operador sin cambios. Constancia: la tabla se commiteó como propuesta antes de la aprobación, porque el entorno de la sesión no deja archivos sin commitear; después de la aprobación solo cambió la redacción de las notas de 49 filas (tercera persona, sin abreviaturas) y el destino mecánico de M77 y M79, que se migraron como archivo para cerrarlas con el modo nuevo.
+
+Resultado. De las 191 entradas, 160 a archivo propio (158 más M77 y M79), 23 cerradas, 2 descartadas y 6 fundidas en otra. De la cola de 144 fuera del tablero: 115 abiertas, 21 cerradas, 2 descartadas y 6 fundidas. Del tablero sin código: 2 deudas nuevas, 11 textos fundidos y 5 que no se migran.
+
+Cierres y descartes (25), por tipo de evidencia:
+- El cuerpo ya las daba por cerradas (11): B055 (H042), B069 (H046), A001 (H047), B070 y B071 (H048), B072 y B073 (H049), B074 (H050), B076 (H057), B077 editorial (H058 y H059) y B079 editorial (H061).
+- Descartes (2): B037 (no es bug, H088) y B080 (PoC revertido, H067).
+- Residuo a cargo de otro código (4), con el criterio de H232: B054 (lado parser hecho, el lado auditor es B047), B082 (residuo en M10), B086 (residuo en B090) y M22 (la columna `reenvia` existe, la calidad la sigue B130).
+- Duplicadas o superadas (3): B014 (es B172, cerrado H218; control: 1.161 de 1.161 filas con fuente `fallback` tienen `case_name_cuerpo` vacío), B065 (lo implementa M68) y B075 (fila "Hornos R.E." de `jueces_csjn.csv` desde H228; 347_p1673 con 5 jueces).
+- Reglas, no deudas (2): M04 y M15.
+- Control sobre los datos (3): B033 (0 filas con status `ultimo_del_tomo_sin_fin`), B009 (0 filas `pagina_no_en_mapa` en los tomos 331 a 334; las 255 que hay son del tomo 335) y B011 (344_p1 arranca en la línea 52 y 344_p344 en la 13.503).
+
+Fusiones de entradas (6): B006 en B028, la "Capa-fuente `es_queja`" sin código en B110, la referencia del Anuario 2025 en M64, B062 en B189 (mismo testigo, 347_p520, que sigue con 1 juez), M28 en HM-01 y B157 en B186 (330_p224). Códigos nuevos: M80 (el "Frente B — materia"), M81 (la "capa dictamen" de la decisión D11) y M82 ("post-B010"; 2 de los 3 candidatos de H174 siguen con `is_originaria` 0). Filas del tablero fundidas: cinco de `parse_parte` y multi-recurrente en M29, y las de M33, M34, M35 (el paso 4, Dataverse), M60 y M80. No se migran por estar hechas: `csjn_casos_textos` (H113), el terminador de `Traslados` (`derivar_partes.py` 0.18 L81 y L84), el marcador `por:` (B145, H187) y la documentación de materia en el CODEBOOK.
+
+Lo que queda abierto (160 después de cerrar M77 y M79): 113 abiertas, 22 parciales, 13 diseñadas, 11 diferidas y 1 en validación (M58). 53 llevan "sin verificar desde". 46 tocan la tesis y 8 bloquean republicar (reglas en `deuda/README.md` y en la planilla; son propuesta del asistente, aprobada). Seis quedaron abiertas como candidatas a cierre, con evidencia que no alcanza: B016, B017, B038, B092, B125 y M06. Cinco tienen una decisión del operador pendiente que no está en la lista D1 a D22 ("sin número"): B036, M23, M34, M38 y B152.
+
+Controles de H233 que dejan cifra nueva sobre v45.0: B036, 3.802 de 3.808 votos con texto empiezan con su encabezado; B123, 350 filas con `outcome` otro; B090, 21 filas `sin_dispositivo` y 3 de los 4 testigos siguen así; M33, 2.190 recurrentes con nombre y sin rol; M29, 1.223 `sin_zona` y 585 `sin_marcador_recurso`; M80, 1.076 filas `sin_ancla`; M47, 0 filas de la tabla de jueces con período; M55, 5 fallos con menos de 3 jueces (329_p2063, 331_p1468, 339_p270, 345_p599 y 347_p520); B026, 791 de 1.815 fallos de los tomos 329 y 330 con `case_name_cuerpo` vacío; B034, 149 fallos sin fecha; B035, 23; B038, 27 filas `fallo_cruza_archivos` con `word_count` máximo 11.731.
+
+### H233-03 — U2: migración y candado de conservación
+
+`scripts/auxiliares/migrar_deuda_a_archivos.py` 0.1 (modos migrar y verificar; reusa el lector de entradas de `archivar_deuda_cerrada.py`). El original se parte en 208 piezas que cubren sus 4.925 líneas: 191 entradas, 14 textos del tablero, el índice de cerradas, la sección de decisiones, el párrafo de última actualización y el resto (secciones históricas). Cada archivo de `deuda/` lleva el encabezado, una nota del triage, la sección de intentos descartados y la entrada sin cambios, con su título viejo incluido; si el título o un campo del cuerpo dicen otra cosa sobre el estado, vale el encabezado.
+
+Candado, 9 de 9, reproducible con `python scripts/auxiliares/migrar_deuda_a_archivos.py verificar --origen-git 95667fa --nuevo-git 49f7b38` (los dos commits están en `main`): la tabla describe el original (línea y sha256 de las 191 entradas); las piezas cubren todas las líneas sin repetir (666.631 B); cada pieza está una vez, byte a byte, en su destino (166 entradas en `deuda/` y 25 en `DEUDA_CERRADA.md`); `deuda/DECISIONES.md` sin el bloque agregado es la sección original; `DEUDA_CERRADA.md` nueva, sin lo agregado y sin las piezas recibidas, es byte a byte la anterior (432.546 B); 6 líneas con cambio declarado (3 títulos y 3 líneas del índice, por la renumeración); los 162 encabezados coinciden con el triage; cada entrada cerrada tiene su línea en el índice (121 títulos, 121 líneas). Se probó que el candado falla ante ocho alteraciones: un byte en un cuerpo, una línea menos, un archivo que falta, un byte en una entrada vieja de `DEUDA_CERRADA.md`, una línea del índice que falta, una decisión borrada, un estado cambiado en un encabezado y una línea histórica borrada.
+
+Tamaños: `DEUDA_TECNICA.md` 666.631 B → 38.588 B (generada); `DEUDA_CERRADA.md` 432.546 B → 607.398 B; `deuda/` 600.835 B en 164 archivos.
+
+### H233-04 — U3: generador, control y modo cerrar
+
+`scripts/auxiliares/generar_tablero_deuda.py` 0.1. Lee los encabezados y escribe `DEUDA_TECNICA.md` (convención copiada de `deuda/README.md` y tablero en tres grupos: tocan la tesis, bloquean republicar, y el resto por componente) y `deuda/INTENTOS_DESCARTADOS.md`. Valida campos, vocabularios, variables, decisiones, que ningún código esté a la vez en `deuda/` y en `DEUDA_CERRADA.md`, y que el índice de cerradas resuelva. `--check` no escribe y sale con 1 ante un error o ante una diferencia con lo commiteado (probado con un estado inválido, una variable inexistente, una decisión inexistente y un tablero desactualizado). El modo `cerrar CODIGO --sesion HNNN --motivo "..."` muda el archivo a `DEUDA_CERRADA.md`, agrega la línea del índice, borra el archivo y corre un candado de cinco comprobaciones; si falla no escribe.
+
+M77 (tablero incompleto y códigos duplicados) y M79 (cierre sin modo incremental) se cerraron con ese modo, candado 5 de 5 en cada una. El índice de intentos descartados tiene 3, cargados como muestra desde el cuerpo de las entradas (B078, B080 y B086).
+
+### H233-05 — U5: protocolo y referencias
+
+`check_allowlist_paths.py` 1.4 → 1.5 (suma `deuda` a `TOP_DIRS_OK`). `deuda/README.md` (convención, con la tabla de códigos renumerados). `deuda/DECISIONES.md`: D21 anotada como tomada para la DEUDA (H232 y H233); sigue abierta la parte de la BITACORA. `README.md`: árbol con `deuda/`, `DEUDA_TECNICA.md` como tablero generado y rango de la BITACORA a H233; `check_documentacion.py` sigue en CLEAN con los 20 avisos de M78. `archivar_deuda_cerrada.py` 0.2 → 0.3, solo una nota en el encabezado: desde H233 queda como registro de la mudanza de H232. Texto nuevo propuesto para los skills `apertura-sesion-corpus` (Gate 2: leer el tablero y el archivo de la deuda que se toca) y `cierre-sesion-corpus` (Paso 3: editar el archivo de la deuda, correr el generador y pegar el [CLEAN] de `--check`); los guarda el operador.
+
+### H233-06 — Anotado y no tocado
+
+- U4 (pasada histórica de intentos descartados) no se hizo. Prompt en `_meta/prompts_continuacion/PROMPT_post-H233_DEUDA_U4_intentos_descartados.md`.
+- La BITACORA tiene un tramo repetido: el bloque que empieza en la línea 8157 repite al del comienzo (4.137 líneas seguidas idénticas, 57 sesiones con el título dos veces). Infla el conteo de 253 líneas de H230.
+- El candado de H232 depende del commit `09a29c7`, que no está en `main` sino en la rama `h232-archivar-deuda-cerrada` (PR #9, fusionado con squash). Con la rama traída da 11 de 11; desde los commits de `main` no se puede reproducir.
+- M58: su cuerpo dice diseñado y el resumen de H211 la da por aplicada completa (`csjn_casos_textos.csv` tiene `dictamen_text`); quedó en validación.
+- M26 y M27: el tablero viejo estaba detenido en H142 y H147 y los clasificadores existen (`clasificador_admision.py`, `clasificador_disposicion.py`, `clasificador_causa.py`); quedaron con "sin verificar desde".
+- El componente 1 de B018 figura en tres archivos (B018, B043 y el D3 del plan de B147).
+- Los README de `scripts/` y el pie del CODEBOOK nombran `DEUDA_TECNICA.md` y `DEUDA_CERRADA.md` sin `deuda/`; siguen siendo ciertos y no se tocaron. Las referencias por número de línea de H232-05 siguen igual.
+- Las cinco decisiones "sin número" no se sumaron a `deuda/DECISIONES.md`; numerarlas es del operador.
+- La cifra de H230 de 142 entradas fuera del tablero da 144 con el lector de H232, la misma que su inventario.
+
+### H233 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0, sin cambios; golden y manifest sin tocar.
+- **Documentación:** 160 deudas abiertas en `deuda/` (113 abiertas, 22 parciales, 13 diseñadas, 11 diferidas, 1 en validación); `DEUDA_CERRADA.md` con 123 entradas y su índice; `DEUDA_TECNICA.md` generada; `generar_tablero_deuda.py --check` en [CLEAN]. `git status` limpio antes de escribir este bloque.
+- **Pendiente del operador:** `git pull` y correr en su disco el candado de la migración y `--check`; guardar el texto de los dos skills; decidir las seis candidatas a cierre y numerar las cinco decisiones; U4.
+
+**Scripts creados:** `scripts/auxiliares/migrar_deuda_a_archivos.py` 0.1, `scripts/auxiliares/generar_tablero_deuda.py` 0.1; `_meta/deuda/triage_h233.csv`. **Modificados:** `scripts/tests/check_allowlist_paths.py` 1.5, `scripts/auxiliares/archivar_deuda_cerrada.py` 0.3.
+
+**Commits:** 4 en `main` (tabla de triage como propuesta; migración con scripts, convención y allowlist; cierre de M77 y M79, D21 y README; esta entrada con el prompt de U4).
