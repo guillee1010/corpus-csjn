@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 155 archivos en `deuda/` (108 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
-- Sin verificar: 49 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 154 archivos en `deuda/` (107 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -99,14 +99,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (45)
+### Tocan la tesis (44)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | sin medir |  |  |
 | [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
-| [B092](deuda/B092.md) | Dictamen embebido sin header: zonificador no detecta, infla dispositivo | abierta, sin verificar desde H072 | `dictamen_presente`, `wc_dictamen` | sin medir |  |  |
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
 | [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta, sin verificar desde H100 | `por_ello_text`, `outcome` | sin medir |  |  |
 | [B120](deuda/B120.md) | Merit-recall: precedencia/scope de la cascada pierde fondo en dispositivos mixtos | diseñada, sin verificar desde H123 | `is_merit_decision`, `outcome` | 3 de 3 testigos del n300; banco de 166 casos (H122) |  |  |
@@ -117,7 +116,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B142](deuda/B142.md) | Sesgo de mérito/outcome en dispositivos MIXTOS: la señal accesoria le gana al verbo dominante en AMBAS capas | abierta | `outcome`, `is_merit_decision`, `es_revision_fondo` | sin medir |  |  |
 | [B156](deuda/B156.md) | `is_full_bench` no es period-aware (semántica `==5` sobre bancos de 7/9) | abierta | `is_full_bench` | coincide con tribunal completo solo en los tomos 339 a 344; en 329 a 337 marca 886 fallos de 5 firmas sobre 7 (v43.3, H227) |  |  |
 | [B161](deuda/B161.md) | Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) | abierta | `dictamen_presente`, `wc_dictamen` | 6 casos por marcador, 1 leído entero (H196) |  |  |
-| [B163](deuda/B163.md) | 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) | abierta | `dictamen_presente` | 1 caso leído (334_p109); clase sin dimensionar (H196) |  |  |
+| [B163](deuda/B163.md) | 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) | abierta | `dictamen_presente`, `wc_dictamen` | 1 caso leído (334_p109); clase sin dimensionar (H196) |  |  |
 | [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome` | (b1)-B: 7 casos, 4 con daño (v37.0, H207) |  |  |
 | [B168](deuda/B168.md) | Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS | parcial | `n_jueces`, `posiciones` | 1 caso residual (329_p5741) (v41.0, H217) |  |  |
 | [B169](deuda/B169.md) | Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) | abierta | `n_jueces` | 3 casos con panel equivocado aceptados como costo; el resto sin medir (v36.0, H206) |  |  |
@@ -311,7 +310,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (18)
+### Códigos y nombres que ahora están dentro de otra deuda (19)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -320,6 +319,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | B006 | [B028](deuda/B028.md) |
 | B017 | [B126](deuda/B126.md) |
 | B062 | [B189](deuda/B189.md) |
+| B092 | [B163](deuda/B163.md) |
 | B157 | [B186](deuda/B186.md) |
 | M28 | [HM-01](deuda/HM-01.md) |
 | calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |
