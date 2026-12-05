@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 156 archivos en `deuda/` (109 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
-- Sin verificar: 50 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 155 archivos en `deuda/` (108 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Sin verificar: 49 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -99,11 +99,10 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (46)
+### Tocan la tesis (45)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B017](deuda/B017.md) | Firma multilínea partida por header de página intra-bloque cae a catch_all | abierta, sin verificar desde registro (05/2026) | `voting_pattern`, `n_jueces` | sin medir |  |  |
 | [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | sin medir |  |  |
 | [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
@@ -111,7 +110,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
 | [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta, sin verificar desde H100 | `por_ello_text`, `outcome` | sin medir |  |  |
 | [B120](deuda/B120.md) | Merit-recall: precedencia/scope de la cascada pierde fondo en dispositivos mixtos | diseñada, sin verificar desde H123 | `is_merit_decision`, `outcome` | 3 de 3 testigos del n300; banco de 166 casos (H122) |  |  |
-| [B126](deuda/B126.md) | Extractor de firma: nombres partidos por salto de línea se dropean según la posición del `por_ello` | abierta | `posiciones`, `n_jueces` | sin medir |  |  |
+| [B126](deuda/B126.md) | Extractor de firma: nombres partidos por salto de línea se dropean según la posición del `por_ello` | abierta | `posiciones`, `n_jueces`, `voting_pattern` | sin medir |  |  |
 | [B137](deuda/B137.md) | `clasificar_tipo_voto` marca D-por-fallback cuando los matchers A/B/C/E fallan el fraseo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | D asignado por descarte en 63 filas, 56 votos y 50 fallos; 89 votos sin clasificar de 1.500 palabras o más (v45.0, H230) | D12 |  |
 | [B139](deuda/B139.md) | FN de `disposicion()`: verbo de fondo con objeto MATERIAL, y «rechaza la demanda» en sede recursiva (art. 16 in fine ley 48) | diferida | `disposicion`, `es_revision_fondo` | 10 falsos negativos reales del gate, en 5 mecanismos, documentados sin guard (H176) |  |  |
 | [B140](deuda/B140.md) | FP del gate: revoca-FORMAL en abstracto (sin juicio de mérito) y nulidad-de-concesión fuera de la ventana del guard | diferida | `es_revision_fondo` | 1 caso (ADC) como falso positivo conocido (H175) |  |  |
@@ -312,13 +311,14 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (17)
+### Códigos y nombres que ahora están dentro de otra deuda (18)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
 | Código o nombre viejo | Está en |
 |---|---|
 | B006 | [B028](deuda/B028.md) |
+| B017 | [B126](deuda/B126.md) |
 | B062 | [B189](deuda/B189.md) |
 | B157 | [B186](deuda/B186.md) |
 | M28 | [HM-01](deuda/HM-01.md) |
