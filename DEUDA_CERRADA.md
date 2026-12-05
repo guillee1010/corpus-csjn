@@ -188,6 +188,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M22 — `reenvía` desde el dispositivo (validable contra el gold) · cierre sin dato de sesión (residuo en B130) · DEUDA_CERRADA.md
 - M77 — El tablero de la DEUDA no es completo y tres códigos nombran dos bugs distintos cada uno — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- B016 — `RE_APERTURA` variante "partido en dos líneas" — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2426,6 +2427,58 @@ Ninguno registrado.
 **Validador propuesto:** las pruebas por alteración que se hicieron en H232 (un byte, una línea del archivo vivo, una línea del índice) sobre una copia, y una corrida real sobre el próximo cierre.
 **Estado del fix:** no diseñado.
 **Referencias cruzadas:** skill `cierre-sesion-corpus` (texto de H232), B200 (se abrió en el mismo ciclo). H232.
+
+### B016 — `RE_APERTURA` variante "partido en dos líneas" — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: El único caso confirmado, 343_p646, se publica en v45.0 con la apertura detectada (apertura_tipo fallo), 5 jueces y status ok. La variante nunca se cuantificó en otros tomos. Decisión del operador, H233.
+
+Encabezado del archivo `deuda/B016.md` al cierre:
+
+- codigo: B016
+- titulo: "`RE_APERTURA` variante \"partido en dos líneas\""
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: []
+- decision_pendiente:
+- sin_verificar_desde: "registro (05/2026)"
+- alias: []
+
+> **Triage H233.** Un solo caso confirmado (343_p646); nunca cuantificado en otros tomos. **Control sobre el código o los datos (v45.0).** 343_p646 hoy tiene apertura detectada (apertura_tipo fallo), 5 jueces y status ok. **Candidata a cierre.** El único testigo está curado.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B016 — `RE_APERTURA` variante "partido en dos líneas"
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** XXI-g del forense (variante 3 de 3),
+mencionada por el usuario en sesión XXI. Caso testigo es el "caso 18" de
+B005: `343_p646`.
+**Causa raíz:** carátula del fallo en mayúsculas, tema en mayúsculas,
+sumario editorial, header tipográfico de página, **luego** marcador
+`FALLO DE LA CORTE SUPREMA` con doble espacio (línea 24641 de
+`LibroVol343-1.md`). La cascada `detectar_fin_real` cortó el bloque en
+línea 24618 (tomando el header de página como pista de fin) antes de
+llegar al marcador.
+**Diagnóstico / evidencia:** 1 caso confirmado (`343_p646`). No
+cuantificado en otros tomos.
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Validador propuesto:** revisar tomos modernos buscando estructura
+"carátula → tema → sumario → header pág → marcador". Plan.
+**Estado del fix:** no diseñado. Posible dirección: extender la cascada
+`detectar_fin_real` para mirar más adelante antes de aceptar un corte
+basado en header de página.
+**Referencias cruzadas:** PIPELINE §4.6.j (mencionado como "caso 18" pero
+no abierto como bug propio). XXI-g variante 3. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

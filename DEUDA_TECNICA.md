@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 160 archivos en `deuda/` (113 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
-- Sin verificar: 53 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 159 archivos en `deuda/` (112 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Sin verificar: 52 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -162,14 +162,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
-### El resto, por componente (107)
+### El resto, por componente (106)
 
-#### parser (53)
+#### parser (52)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B015](deuda/B015.md) | `RE_APERTURA` variante "pegado en línea continua con cuerpo" | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
-| [B016](deuda/B016.md) | `RE_APERTURA` variante "partido en dos líneas" | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 | [B018](deuda/B018.md) | Pista 1 `detectar_fin_real` con falso positivo en el bloque | parcial |  | sin medir |  |  |
 | [B020](deuda/B020.md) | `detectar_fin_real` extiende al fallo siguiente | abierta, sin verificar desde H014 |  | sin medir |  |  |
 | [B021](deuda/B021.md) | `detectar_fin_real` corta corto en último del tomo | abierta, sin verificar desde H030 |  | sin medir |  |  |
