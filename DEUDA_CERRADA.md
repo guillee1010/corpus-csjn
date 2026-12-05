@@ -190,6 +190,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B016 — `RE_APERTURA` variante "partido en dos líneas" — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual) — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2525,6 +2526,45 @@ temporal: filtrar `status_localizacion in ('fallo_cruza_archivos',
 `linea_fin` para cruza_archivos). No aplicado.
 **Referencias cruzadas:** PIPELINE §4.6.g. Sin equivalente en XXI ni en
 BITACORA con ese nombre. Sin ID histórico.
+
+### B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: De los 15 casos quedaban 3 con por_ello_text vacío (H230) y los tres son sumario_con_link. 345_p400 y 345_p1170 se leyeron en el tomo en H233: el bloque termina en la nota con el link a sj.csjn.gov.ar, así que el campo vacío es lo correcto. 345_p204 es de B192 (fallos impresos que el catálogo no indexa). Decisión del operador, H233.
+
+Encabezado del archivo `deuda/B125.md` al cierre:
+
+- codigo: B125
+- titulo: "t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo"
+- estado: abierta
+- componente: parser
+- variables: [por_ello_text]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "3 de los 15 casos siguen con por_ello_text vacío, hoy clasificados sumario_con_link"
+- magnitud_parser: v45.0
+- magnitud_sesion: H230
+- sesiones: [H113, H128, H230]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Causa nunca verificada; H230 re-midió. **Candidata a cierre.** Los 3 que quedan ya no son fallos.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo
+
+**Componente:** sidecar `csjn_casos_textos.csv` (poblado de `por_ello_text`) — o `linea_inicio`/`linea_fin_real` de `csjn_casos.csv` para t345 (causa no determinada).
+**Origen / fuente del diagnóstico:** H128 (gate G1 de `variantes_dispositivo.py`: 37 mismatch reconstrucción-vs-CSV, de los cuales **15 son de t345** con CSV vacío y reconstrucción no-vacía).
+**Diagnóstico / evidencia:** `confirmado_cuantificado` — 15 casos de t345 (345_p157, p187, p204, p244, p251, p338, p384, p386, p400, p605, p716, p849, p1170, p1233, p1309) donde `por_ello_text` en el CSV está VACÍO pero la reconstrucción del diagnóstico (mismas funciones del parser, mismas líneas del `.md`) extrae un dispositivo real ("Por ello, se suspende el trámite…", "Por ello, se hace lugar a la queja…", etc.). `hipotesis_no_verificada` para la causa: no determinado si es (a) poblado del sidecar que perdió esos casos, (b) `li`/`lfr` del CSV mal apuntados para t345, o (c) el bloque real en producción difiere. NO afirmar causa sin diagnóstico.
+**Estado de verificación:** `confirmado_cuantificado` (la discrepancia en H128; H230, v45.0: de los 15 siguen vacíos 3, 345_p204, 345_p400 y 345_p1170, hoy `sumario_con_link` y no fallos), `hipotesis_no_verificada` (la causa).
+**Validador propuesto:** comparar para los 15 el `li`/`lfr` del CSV vs el rango real en el `.md`; correr el parser aislado sobre esos bloques y ver si `por_ello_text` sale vacío en producción. Si el parser los extrae pero el CSV no los tiene → bug de escritura del sidecar.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** B124 (mismo frente dispositivo, lo destapa el gate), H113 (creación del sidecar `csjn_casos_textos`), H128. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

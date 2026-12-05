@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 158 archivos en `deuda/` (111 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 157 archivos en `deuda/` (110 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 51 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -162,9 +162,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
-### El resto, por componente (105)
+### El resto, por componente (104)
 
-#### parser (52)
+#### parser (51)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -196,7 +196,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B110](deuda/B110.md) | `es_queja` sub-detectado (falsos negativos) | parcial | `es_queja` | quedan la cola de ancla débil (unos 11 casos) y la capa considerando, sin medir (v18.23, H108) |  |  |
 | [B111](deuda/B111.md) | `tipo_cuestion_federal` sobre-usa `mixto` y pierde `arbitrariedad` | abierta | `tipo_cuestion_federal` | semilla de dos zonas con exhaustividad 84% y precisión cercana a 80% (H134) |  |  |
 | [B123](deuda/B123.md) | `outcome=otro` residual (~483 post-skip): cola sin clasificar que merece escrutinio | abierta, sin verificar desde H132 | `outcome` | 350 filas con outcome otro (v45.0, H233) |  |  |
-| [B125](deuda/B125.md) | t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo | abierta | `por_ello_text` | 3 de los 15 casos siguen con por_ello_text vacío, hoy clasificados sumario_con_link (v45.0, H230) |  |  |
 | [B132](deuda/B132.md) | `_SYN_Q` no cubre "recurso de queja" → admisión de queja perdida en `queja_resultado` | abierta, sin verificar desde H146 | `queja_resultado` | sin medir |  |  |
 | [B144](deuda/B144.md) | Cascada de outcome matchea dentro de un APERCIBIMIENTO (caducidad anunciada ≠ caducidad dispuesta) | abierta | `outcome` | 1 testigo (330_p1525) (H181) |  |  |
 | [B147](deuda/B147.md) | Bleed de frontera de caso: la cola de un fallo absorbe carátula/fallo del siguiente (o pierde uno sin fila) | parcial |  | quedan D3, D4 y D5 del plan de H199 (H201) |  |  |
