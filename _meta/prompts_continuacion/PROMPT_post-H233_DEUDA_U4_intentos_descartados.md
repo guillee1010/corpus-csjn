@@ -12,12 +12,13 @@ H233 dejó cada deuda abierta en `deuda/CODIGO.md`, con una sección fija "Inten
 
 H230 contó 125 líneas de la DEUDA, 253 de la BITÁCORA y 26 del CHANGELOG que hablan de algo descartado, revertido o con rollback, y solo 69, 54 y 7 de esas líneas llevan un código al lado.
 
-Cuatro cosas que H233 verificó y que cambian cómo se hace la pasada.
+Cinco cosas que H233 verificó y que cambian cómo se hace la pasada.
 
 - La DEUDA ya no es un archivo. Sus líneas están repartidas entre la sección "Entrada" de los archivos de `deuda/` y `DEUDA_CERRADA.md`. La búsqueda va sobre esos dos lugares, más la BITÁCORA y el CHANGELOG.
 - La BITÁCORA tiene un tramo repetido. El bloque que empieza en la línea 8157 repite al del comienzo (4.137 líneas seguidas idénticas, 57 sesiones con el título dos veces). Cada relato se cuenta y se cita una sola vez. Es probable que el 253 de H230 esté inflado por eso.
 - La BITÁCORA no tiene bloque para varias sesiones, entre ellas H175 a H198. Para esas, el relato está en los resúmenes de sesión de `DEUDA_CERRADA.md`.
 - B077, B078 y B079 nombraban dos bugs cada uno. La tabla para resolver una cita vieja está en `deuda/README.md`.
+- Algunas deudas se fundieron en otra (B006 en B028 y B017 en B126, por ejemplo). El tablero las lista al final, en "Códigos y nombres que ahora están dentro de otra deuda". Si una línea cita un código fundido, el intento va al archivo de la deuda de destino.
 
 ## Reglas
 
