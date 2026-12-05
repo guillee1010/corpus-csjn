@@ -191,6 +191,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B016 — `RE_APERTURA` variante "partido en dos líneas" — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual) — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- M06 — Verificación de la gramática del epílogo sobre el corpus completo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2565,6 +2566,70 @@ Ninguno registrado.
 **Validador propuesto:** comparar para los 15 el `li`/`lfr` del CSV vs el rango real en el `.md`; correr el parser aislado sobre esos bloques y ver si `por_ello_text` sale vacío en producción. Si el parser los extrae pero el CSV no los tiene → bug de escritura del sidecar.
 **Estado del fix:** no diseñado.
 **Referencias cruzadas:** B124 (mismo frente dispositivo, lo destapa el gate), H113 (creación del sidecar `csjn_casos_textos`), H128. Sin ID histórico.
+
+### M06 — Verificación de la gramática del epílogo sobre el corpus completo — CERRADO H233
+
+Cerrada en H233 con `generar_tablero_deuda.py cerrar`. Motivo: Pedía verificar la gramática del epílogo en todo el corpus antes de darle epílogo al auditor. Desde H154 extraer_epilogos.py corre sobre todo el corpus (29.500 filas en csjn_casos_epilogo.csv en v45.0). Lo que falta es que el auditor tenga el tipo epílogo, y eso es B047. Decisión del operador, H233.
+
+Encabezado del archivo `deuda/M06.md` al cierre:
+
+- codigo: M06
+- titulo: "Verificación de la gramática del epílogo sobre el corpus completo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H025, H026]
+- decision_pendiente:
+- sin_verificar_desde: H062
+- alias: []
+
+> **Triage H233.** Pedía verificar la gramática del epílogo en todo el corpus antes de darle epílogo al auditor (B047). **Control sobre el código o los datos (v45.0).** Desde H154 extraer_epilogos corre sobre todo el corpus (29.500 filas en csjn_casos_epilogo.csv). **Candidata a cierre.** La verificación corpus-wide la cubre el extractor de epílogos.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M06 — Verificación de la gramática del epílogo sobre el corpus completo
+
+**Origen:** H026 (corrida `--random 80` + síntesis de gramática del
+epílogo).
+**Pendiente:** la gramática del epílogo identificada en
+`docs/GRAMATICA_DEL_FALLO.md` (sección "El epílogo: producción
+faltante") está validada empíricamente sobre 80 casos. Antes de
+implementar el detector de epílogo en el auditor (B047), verificar la
+persistencia editorial sobre el corpus completo:
+
+1. **Frecuencia de cada marcador por tomo.** Contar apariciones de los
+   9 marcadores explícitos del epílogo en cada tomo (329-349).
+   Identificar si hay marcadores nuevos en tomos no muestreados o
+   marcadores que dejan de aparecer.
+2. **Convivencia de convenciones editoriales.** "Nombre del
+   actor/demandado:" vs "Recurso ... interpuesto por" vs "Parte
+   actora:": ¿hay tomos donde una convención reemplaza a otra, o
+   coexisten todas? Si hay drift, identificar el punto de transición.
+3. **Casos sin epílogo.** ¿Cuántos casos del corpus efectivamente no
+   tienen epílogo? Distinguir entre (a) casos cortos
+   (`sumario_con_link`, casos de cuestiones de competencia con
+   resolución de una línea) y (b) casos largos donde el epílogo
+   debería estar y no está. Los segundos son candidatos a bug del
+   parser.
+
+**Método:** scripts diagnósticos en
+`archivo/exploratorios/diagnostico/B047_epilogo/` (crear directorio
+en H026 continuación). Salida: CSV con conteo por marcador por tomo,
+más reporte cualitativo de hallazgos. **Ejecutar antes de implementar
+el detector** para no descubrir variantes después del fix.
+
+**Disciplina:** validar formato real de los CSVs con `csv.DictReader`
+y nombres de columna; nunca con `Select-String` posicional. Esta es
+la corrección de método del cierre honesto de H025.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

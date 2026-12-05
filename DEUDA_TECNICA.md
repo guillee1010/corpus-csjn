@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 157 archivos en `deuda/` (110 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
-- Sin verificar: 51 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 156 archivos en `deuda/` (109 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Sin verificar: 50 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -162,7 +162,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
-### El resto, por componente (104)
+### El resto, por componente (103)
 
 #### parser (51)
 
@@ -271,7 +271,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | abierta |  | sin medir |  |  |
 | [M75](deuda/M75.md) | Los cuatro `test_*.py` de `scripts/tests` no cargan | abierta |  | sin medir | D20 |  |
 
-#### herramientas (19)
+#### herramientas (18)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -286,7 +286,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B056](deuda/B056.md) | Apertura de mayoría no detectada cuando hay residuo antes de "FALLO DE LA CORTE SUPREMA" | abierta, sin verificar desde H032 |  | sin medir |  |  |
 | [B057](deuda/B057.md) | Dictamen consume "FALLO DE LA CORTE SUPREMA" y cuerpo de mayoría cae en catch_all | abierta, sin verificar desde H032 |  | sin medir |  |  |
 | [B058](deuda/B058.md) | Pérdida de símbolo de grado (°) en numeración de considerandos | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [M06](deuda/M06.md) | Verificación de la gramática del epílogo sobre el corpus completo | abierta, sin verificar desde H062 |  | sin medir |  |  |
 | [M07](deuda/M07.md) | Reimplementación de heurísticas que la docstring del auditor prohíbe | abierta |  | sin medir |  |  |
 | [M08](deuda/M08.md) | `_ordenar_y_validar` no implementa la validación que su nombre y docstring prometen | abierta |  | sin medir |  |  |
 | [M45](deuda/M45.md) | Explorador v8: adjudicar poblaciones de gramática de zonas | parcial |  | sin medir |  |  |
