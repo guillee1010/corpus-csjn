@@ -215,6 +215,7 @@ archivo, y se busca por el código.
 | M75 | los cuatro `test_*.py` de `scripts/tests` no cargan | **NUEVO H230** — decisión D20; relacionada con M24 |
 | M76 | SJ registra siete fallos con página distinta de la del corpus y el cruce los pierde | **NUEVO H230** — 329:3922, 331:1479, 333:1771, 333:2262, 334:769, 334:1064 y 342:1632 |
 | M77 | el tablero no es completo y B077, B078 y B079 nombran dos bugs cada uno | **NUEVO H230** — 142 entradas sin marca fuera del tablero; decisión D21 |
+| M79 | `archivar_deuda_cerrada.py` sin modo incremental: cerrar una entrada suelta se hace a mano y sin candado | **NUEVO H232** — el candado de la mudanza de H232 solo cubre esa mudanza |
 | M70 | el manifest sella el corpus con fin de línea de Windows y el repo lo guarda con fin de línea Unix | **NUEVO H228** — `gate_manifiesto.py --verify` [CLEAN] en el disco del operador y [FAIL] en un clon; sin diseñar |
 | M69 | κ de posiciones contra SJ sobre la intersección de jueces | **NUEVO H227** — 212 de 2480 fallos con conjuntos distintos; constancia en CODEBOOK 3.1 |
 | M68 | validador permanente header de voto/disidencia × `posiciones` | **CON SCRIPT H226** — `validar_m68.py` v0.1, candado con `--baseline`; pool 26 → 20 (v43.1) → 13 (v43.3) → 11 (H228, salen 339_p323 y 348_p728), todos adjudicados a clases documentadas; modo `--por-juez` desde H229 (v0.2), 36 filas en 25 fallos |
@@ -4911,3 +4912,14 @@ Sin leer, 329_p500, 329_p2063 (B173), 329_p3568, 330_p224, 330_p452, 330_p472, 3
 **Validador propuesto:** PoC en disco que cuente el presupuesto por contenido o lo suba para este caso. Corpus-wide, buscar `por_ello_text` que terminen en numeral romano para saber si es un caso o una clase. Si cambia algo, re-golden consciente.
 **Estado del fix:** no diseñado.
 **Referencias cruzadas:** M21 (Nota H174 y Cierre H181), B141 (residuales). B188 nombra el mismo caso por otro problema (el header de un voto sin juez de la tabla) y no tiene relación con este. H174, H181, H232.
+
+### M79 — `archivar_deuda_cerrada.py` no tiene modo incremental: al cerrar una entrada suelta, el movimiento y su candado se hacen a mano
+
+**Componente:** documentación (`scripts/auxiliares/archivar_deuda_cerrada.py`, `DEUDA_TECNICA.md`, `DEUDA_CERRADA.md`).
+**Origen / fuente del diagnóstico:** H232, al proponer el texto del skill `cierre-sesion-corpus`. El script 0.1 se hizo para la mudanza de H232: lee un inventario que describe un archivo concreto (por sha256 de cada ítem) y se niega a correr si el archivo cambió. El candado prueba esa mudanza y no sirve para una entrada que se cierre después.
+**Diagnóstico / evidencia:** desde H232 el cierre de un bug exige mudar la entrada entera a `DEUDA_CERRADA.md` y agregar su línea al Índice de deuda cerrada. El skill de cierre solo puede decir "comprobar con `git diff`", que no demuestra que no se perdió texto ni que el índice lleva a la entrada.
+**Estado de verificación:** `confirmado_caso_testigo` (lectura del script 0.1 y del texto del skill en H232).
+**Diseño propuesto:** un modo `cerrar CODIGO[@LINEA] --sesion HNNN` que (1) mude la entrada identificada por código y línea (B077 y B078 están duplicados) con el mismo criterio de cadena de bytes, (2) agregue su línea al índice y la entrada al final de las entradas de `DEUDA_CERRADA.md`, y (3) corra el candado sobre el par antes y después (mismo sha256 de la entrada, multiconjunto de líneas conservado salvo la línea del índice, el índice resuelve a un único título). Debería tomar el estado anterior del archivo desde git y no desde un inventario. Para el resumen del encabezado que se reemplaza (convención "reemplazar, no encadenar"), un modo equivalente que lo agregue al comienzo de la sección de resúmenes de `DEUDA_CERRADA.md` con su línea en el índice.
+**Validador propuesto:** las pruebas por alteración que se hicieron en H232 (un byte, una línea del archivo vivo, una línea del índice) sobre una copia, y una corrida real sobre el próximo cierre.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** skill `cierre-sesion-corpus` (texto de H232), B200 (se abrió en el mismo ciclo). H232.

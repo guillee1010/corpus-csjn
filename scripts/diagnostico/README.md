@@ -5,7 +5,7 @@
 Acá vive el trabajo de diagnóstico puntual de cada bug y sesión: snapshots, PoCs,
 scripts de un solo uso, exploraciones. Se conserva como rastro de auditoría del
 desarrollo, **no se mantiene** y **no se garantiza que corra** contra el estado actual.
-Para el porqué de cada cambio, la fuente viva es `BITACORA.md` / `DEUDA_TECNICA.md`.
+Para el porqué de cada cambio, la fuente viva es `BITACORA.md` / `DEUDA_TECNICA.md` / `DEUDA_CERRADA.md`.
 
 ## Organización
 

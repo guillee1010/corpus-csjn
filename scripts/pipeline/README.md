@@ -43,4 +43,4 @@ leer el script para el detalle.)*
 
 ---
 *Altitud: interfaz (rol + IO + versión + comando). La lógica interna de cada script no se
-reproduce acá por diseño; vive en el código y en `BITACORA.md` / `DEUDA_TECNICA.md`.*
+reproduce acá por diseño; vive en el código y en `BITACORA.md` / `DEUDA_TECNICA.md` / `DEUDA_CERRADA.md`.*

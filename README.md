@@ -109,8 +109,9 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 ```
 corpus-csjn/
 ├── README.md                          ← este archivo
-├── DEUDA_TECNICA.md                   ← deuda técnica y bugs activos
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H231)
+├── DEUDA_TECNICA.md                   ← deuda técnica y bugs activos (tablero, convención e índice de lo cerrado)
+├── DEUDA_CERRADA.md                   ← deuda técnica cerrada (entradas mudadas desde DEUDA_TECNICA.md en H232)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H232)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
@@ -208,4 +209,4 @@ El dataset producido alimenta los capítulos 3 y 4 de la tesis (análisis cuanti
 - **H4**: permanencia efectiva de secretarías letradas → memoria institucional acumulada en la burocracia.
 - **H5**: autonomía relativa de la burocracia letrada respecto del cuerpo ministerial.
 
-Para deuda técnica del pipeline, ver `DEUDA_TECNICA.md`. Para historial de sesiones y hallazgos, ver `BITACORA.md`. Para la arquitectura del DAG y el orden de ejecución, ver `MAPA.md`.
+Para deuda técnica abierta del pipeline, ver `DEUDA_TECNICA.md`; las entradas cerradas están en `DEUDA_CERRADA.md`, con su línea en el índice de `DEUDA_TECNICA.md`. Para historial de sesiones y hallazgos, ver `BITACORA.md`. Para la arquitectura del DAG y el orden de ejecución, ver `MAPA.md`.
