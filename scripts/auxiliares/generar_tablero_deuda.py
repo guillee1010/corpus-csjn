@@ -514,6 +514,9 @@ def escribir(raiz, archivos):
 
 
 def main(argv=None):
+    for _s in (sys.stdout, sys.stderr):   # consola de Windows: que un carácter fuera de la página de códigos no corte la salida
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Tablero de la deuda abierta e índice de intentos descartados (corpus-csjn).")
     ap.add_argument("--raiz", default=str(RAIZ), help="raíz del repo (por defecto, la de este script)")
     ap.add_argument("--check", action="store_true", help="no escribe; sale con 1 si hay errores o lo generado difiere de lo que está en disco")

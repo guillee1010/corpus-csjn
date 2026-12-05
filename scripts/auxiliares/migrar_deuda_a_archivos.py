@@ -485,6 +485,9 @@ def verificar(O, C0, triage, leer, salida=print):
 # CLI
 # --------------------------------------------------------------------------------------
 def main(argv=None):
+    for _s in (sys.stdout, sys.stderr):   # consola de Windows: que un carácter fuera de la página de códigos no corte la salida
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Migración de la deuda abierta a un archivo por deuda (corpus-csjn, H233).")
     ap.add_argument("modo", choices=["migrar", "verificar"])
     ap.add_argument("--raiz", default=str(RAIZ))
