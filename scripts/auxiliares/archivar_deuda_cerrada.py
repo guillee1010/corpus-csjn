@@ -84,16 +84,16 @@ DECISIONES = {
     ("B140", 3): ("SE_QUEDA", "el título dice (b) cerrado y (a) resuelto sin guard; operador H232: se queda"),
     ("B168", 3): ("SE_QUEDA", "CERRADOS H217 con residual 329_p5741; operador H232: se queda"),
     ("B159", 3): ("MUEVE", "residuo escindido a B161 (clase A); criterio del operador H232: la original está cerrada"),
-    ("M21", 3): ("PENDIENTE", "el operador decide tras ver qué queda abierto en el cuerpo (informe H232)"),
-    ("B149", 3): ("PENDIENTE", "el operador decide tras ver qué queda abierto en el cuerpo (informe H232)"),
+    ("M21", 3): ("MUEVE", "operador H232: la Fase 2 se cerró con la medición de H232 (0 banners en por_ello_text, control 4.067 en considerando_text) y 330_p563 pasó a B200"),
+    ("B149", 3): ("MUEVE", "operador H232: residuos con dueño (B159 se muda, B160 abierta, multivoto en B166 y B162 con línea agregada al cuerpo)"),
     # Viejos de la sección 'Deuda CERRADA' sin marca en el título: se muda solo lo que confirma el cierre
     ("B001", 3): ("MUEVE", _V + "Fix aplicado 2026-05-09, medido (5.695/5.695 pares)"),
     ("B002", 3): ("MUEVE", _V + "disuelto como efecto colateral de B001; cierre 2026-05-09"),
-    ("B003", 3): ("MUEVE", _V + "Fix aplicado (Fase 1); la Fase 2 es B009, que tiene entrada propia"),
+    ("B003", 3): ("MUEVE", _V + "Fix aplicado (Fase 1); la Fase 2 se escindió a B009. Operador H232: el estado de B009 no importa, el residuo tiene dueño"),
     ("B004", 3): ("MUEVE", _V + "Fix aplicado 2/5/2026, 19 casos cubiertos"),
-    ("B005", 3): ("MUEVE", _V + "Fix aplicado; el caso 18 (343_p646) y las otras variantes se escindieron a B015 y B016, que tienen entrada propia. El título dice (parcial)"),
+    ("B005", 3): ("MUEVE", _V + "Fix aplicado; el caso 18 (343_p646) y las otras variantes se escindieron a B015 y B016, que tienen entrada propia. Operador H232: el estado de B015 y B016 no importa. El título dice (parcial)"),
     ("B006", 3): ("SE_QUEDA", _V + "no confirma cierre: el bug aritmético sobrevive en el código, solo se re-evaluó como prioridad baja"),
-    ("B007", 3): ("MUEVE", _V + "no era bug, reclasificado como fenómeno editorial; sin residuo. No usa la palabra cierre"),
+    ("B007", 3): ("MUEVE", _V + "no era bug, reclasificado como fenómeno editorial; sin residuo. Operador H232: es un descarte y el índice lo dice así"),
     ("B008", 3): ("MUEVE", _V + "Fix aplicado (commit 2adda06); el 33% restante se escindió a B172, hoy CERRADO H218"),
     ("B013", 3): ("MUEVE", _V + "Fix aplicado en dos fases (H035, H038), 0 regresiones"),
     ("B029", 3): ("MUEVE", _V + "Cerrado H062; resuelto por B055"),
@@ -110,7 +110,7 @@ SESION_MANUAL = {
     ("B003", 3): "2026-05-09",
     ("B004", 3): "2/5/2026",
     ("B005", 3): "2026-05-09",
-    ("B007", 3): "",
+    ("B007", 3): "descarte: reclasificado como fenómeno editorial, no es bug del pipeline",
     ("B008", 3): "commit 2adda06",
     ("B013", 3): "H035 y H038",
     ("B029", 3): "H062",
@@ -321,6 +321,8 @@ def bloque(tag, cuerpo):
 
 def linea_indice(f):
     ses = f["sesion_cierre"] or SIN_SESION
+    if ses.startswith("descarte:"):
+        return "- %s · %s · %s" % (f["titulo"], ses, ARCHIVO_CERRADAS)
     return "- %s · cierre %s · %s" % (f["titulo"], ses, ARCHIVO_CERRADAS)
 
 
@@ -522,7 +524,7 @@ def verificar(origen, vivo, cerr, filas, salida=print):
         ("sin resolver: %s" % "; ".join(sin_resolver[:3])) if sin_resolver else "")
     texto_vivo = "".join(txt(l) + "\n" for l in Lv)
     sin_codigo = [f["codigo"] for f in entradas
-                  if not re.search(r"(?m)^- %s\b.* · cierre .* · %s$" % (re.escape(f["codigo"]), re.escape(ARCHIVO_CERRADAS)), texto_vivo)]
+                  if not re.search(r"(?m)^- %s\b.* · (?:cierre|descarte:) .* · %s$" % (re.escape(f["codigo"]), re.escape(ARCHIVO_CERRADAS)), texto_vivo)]
     chk("5c. buscar el código de cada entrada mudada en %s cae en su línea del índice" % ARCHIVO_VIVO, not sin_codigo,
         ("sin línea: %s" % ", ".join(sin_codigo[:5])) if sin_codigo else "")
     cods_res = sorted(f["codigo"] for f in resumenes)
@@ -563,6 +565,9 @@ def extraer_indice(Lv):
         elif " · cierre " in cuerpo:
             titulo, ses = cuerpo.rsplit(" · cierre ", 1)
             entradas.append((titulo, ses))
+        elif " · descarte: " in cuerpo:
+            titulo, ses = cuerpo.rsplit(" · descarte: ", 1)
+            entradas.append((titulo, "descarte: " + ses))
     return {"entradas": entradas, "resumenes": resumenes}
 
 
