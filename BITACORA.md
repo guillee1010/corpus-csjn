@@ -20815,3 +20815,42 @@ El candado corre después del manifest. En `--regolden` un fallo frena con el go
 **Scripts creados:** `scripts/tests/check_documentacion.py`; tablas `_meta/documentacion/{variables,cifras_documentadas,versiones_historicas}.csv`.
 
 **Commits:** 3 en la rama (candado v0.1; versión del orquestador en el README; candado v0.2 con el corpus-drift como alerta), fusionados con squash en `main` (#8), y 1 de documentación (esta entrada y el rango de sesiones del README).
+
+## H232 — DEUDA, paso 1: la deuda cerrada pasa a DEUDA_CERRADA.md (2026-12-05)
+
+**Objetivo:** sacar de `DEUDA_TECNICA.md` lo cerrado sin perder un byte y sin que nada deje de encontrarse por código. Documental: pipeline INTOCADO (0 scripts de la cadena, 0 `__version__`, outputs, golden y manifest sin cambios), sin entrada de CHANGELOG. Rama `h232-archivar-deuda-cerrada`, PR #9, sin mergear.
+
+### H232-01 — Criterio y decisiones del operador
+
+Una entrada está cerrada cuando no queda nada abierto en su cuerpo; si el residuo se escindió a otro código, la original está cerrada. Se mudaron 96 entradas: 73 con CERRADO en el título (70 de cierre total, más B159 cuyo residuo es B161, más M21 y B149 tras actualizar su cuerpo); 10 cerradas con otra palabra (M09, B066, B068, B077 y B078 de nivel 3, M12, M14, M25, M46, M49); 13 viejas sin marca de cierre en el título cuyo cuerpo confirma el cierre (B001, B002, B003, B004, B005, B007, B008, B013, B029, B030, B039, B046, B060). B010 se mudó por su título aunque estaba en la sección EN VALIDACIÓN. B007 figura en el índice como descarte (reclasificado como fenómeno editorial, no es bug del pipeline). B003 y B005 se mudaron con el residuo escindido (B009, B015 y B016), sin mirar el estado de esos tres. Se quedaron B139, B140 y B168 (CERRADO con salvedad en el título) y B006 (el bug aritmético sobrevive en el código). B077, B078 y B079 están duplicados: se mudaron los de nivel 3 (líneas 4060, 4091 y 4123 del original) y los de nivel 2 (líneas 3936, 3971 y 3994) quedaron. Cada entrada se identifica por código y línea en `_meta/deuda/inventario_deuda.csv`, con la decisión y el motivo de cada fila.
+
+### H232-02 — Ediciones en la deuda viva antes de mudar
+
+(a) Tablero, fila de M25: decía diseñado H140 y es DESCARTADO H158. (b) Entrada nueva B200 para 330_p563 (dispositivo de seis líneas justas, sin banner, persistido cortado en «II.»), con M21 y B141 como origen; la mención de 330_p563 como residual está en B141, no en B140. (c) Cuerpo de M21: la Fase 2 queda cerrada con la medición de H232 sobre `csjn_casos_textos.csv` (5.894 filas, 5.711 con `por_ello_text`, 0 con banner según `RE_RUNNING_HEAD`; control 4.067 en `considerando_text`, con el comando) y sin el rótulo PARCIAL; el título dejó de decir parcial-documentada. (d) B149: línea que dice que los ~13 casos MEDIO-multivoto los siguen B166 y B162. (e) M25: la segunda línea de estado "no diseñado" se corrigió a DESCARTADO H158. (f) Frase del tablero "más abajo por su ID" reescrita: lo cerrado está en `DEUDA_CERRADA.md` con su línea en el índice; la oración vecina que decía que el cuerpo incluía las cerradas se reescribió en el mismo gesto porque contradecía la mudanza.
+
+### H232-03 — Mudanza y candado de conservación
+
+`scripts/auxiliares/archivar_deuda_cerrada.py` 0.1, modos inventario, mudanza y verificar. `DEUDA_TECNICA.md` pasó de 1.078.598 B a 664.279 B (más un Índice de deuda cerrada de unos 16,5 KB, con una línea por entrada mudada y una por cada resumen); `DEUDA_CERRADA.md` pesa 432.546 B (96 entradas, 36 resúmenes y la Constancia H184). Candado contra el commit previo a la mudanza: 11 de 11 comprobaciones. Mismo sha256 por cada uno de los 133 ítems mudados; el archivo vivo es igual al original menos lo mudado, descontando solo el bloque del índice; multiconjunto de líneas conservado (6.362 = 4.766 + 1.596); bytes conservados (1.078.598 = 647.306 + 431.292); cada línea del índice resuelve a exactamente un título de `DEUDA_CERRADA.md`. Se probó que el candado falla si se altera un byte, se pierde una línea o falta una línea del índice. Comprobación independiente: ninguna línea que salió del archivo vivo falta en el de cerradas. `check_allowlist_paths.py` 1.3 → 1.4 (suma `DEUDA_CERRADA.md` a `ROOT_FILES_OK`).
+
+### H232-04 — Dónde quedaron los resúmenes del encabezado, y el hueco de la BITACORA
+
+Los 36 resúmenes `Anterior:` del encabezado de `DEUDA_TECNICA.md` (H228 a H186) y la Constancia H184 (encabezado histórico) están en `DEUDA_CERRADA.md`, bajo la sección "Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184", sin cambios y en el orden en que estaban. Cada uno tiene su línea en el Índice de deuda cerrada. Constancia: la BITACORA no tiene bloques `## H…` de H175 a H198 (24 sesiones). De los 36 resúmenes, 25 tienen bloque en la BITACORA y 11 no (H198, H197, H196, H193, H192, H191, H190, H189, H188, H187 y H186); para esos, hoy, el resumen mudado a `DEUDA_CERRADA.md` es el único registro de la sesión. H194 y H195 no tienen ni bloque ni resumen en el encabezado. H175 a H185 no tienen bloque y sus resúmenes no están en el encabezado.
+
+### H232-05 — Anotado y no tocado
+
+- La sección "Deuda CERRADA" del tablero tenía 37 entradas y 9 de ellas no están cerradas, por eso se quedaron en el archivo vivo: B006, B104, B105, B106, B110, B111, B120 y dos títulos sin código ("Capa-fuente `es_queja` — tail débil y capa considerando DIFERIDOS (H108)", "Frente B — `materia`…"). Decisión del operador: sin tocar.
+- B010 estaba en la sección "Deuda EN VALIDACIÓN" con CERRADO H064 en el título.
+- El hueco de la BITACORA de H175 a H198 (H232-04).
+- Referencias que apuntan a entradas mudadas y quedan sin corregir: dos punteros por número de línea en código del pipeline (`derivar_partes.py` "DEUDA L184/L179", `clasificador_disposicion.py` "DEUDA L4656"), un comentario de `parser.py` y otro de `scripts/diagnostico/H182/poc_b117_disparador.py` que mandan a B117 en DEUDA_TECNICA, tres prompts de continuación históricos (`PROMPT_H222.md`, `PROMPT_H225_B177_B178_vocabulario_posicion.md`, `PROMPT_FABLE_auditoria_firma.md`) que mandan a entradas `### B019`, `### B177`, `### B178`, `### B180` de DEUDA_TECNICA, y el árbol y la línea final del README, el pie del CODEBOOK y tres README de scripts que nombran solo `DEUDA_TECNICA.md`. En la BITACORA hay 22 líneas con DEUDA_TECNICA que citan un código mudado, y en el CHANGELOG 7; son historia y no se tocan. Buscar el código en `DEUDA_TECNICA.md` cae en la línea del índice.
+- Texto nuevo propuesto para los skills `apertura-sesion-corpus` (Gate 2: buscar también en `DEUDA_CERRADA.md`) y `cierre-sesion-corpus` (al cerrar un bug se muda la entrada y se agrega su línea al índice; el resumen del encabezado reemplazado va al comienzo de la sección de resúmenes de `DEUDA_CERRADA.md`).
+- Cifras de H230 (280 entradas y 332 KB) que no se reproducen tal cual: hoy el archivo tenía 285 entradas (282 de nivel 3 y 3 de nivel 2) antes de B200.
+
+### H232 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0, sin cambios; golden y manifest sin tocar.
+- **Documentación:** `DEUDA_TECNICA.md` 664.279 B, `DEUDA_CERRADA.md` 432.546 B, 286 entradas inventariadas (285 originales + B200), 96 mudadas.
+- **Pendiente del operador:** correr el candado en su disco después del merge y decidir sobre las referencias listadas en H232-05 y el texto de los skills.
+
+**Scripts creados:** `scripts/auxiliares/archivar_deuda_cerrada.py`; `_meta/deuda/inventario_deuda.csv`. **Modificado:** `scripts/tests/check_allowlist_paths.py` 1.4.
+
+**Commits:** 6 en la rama (fila de M25 del tablero; script, inventario y allowlist; ediciones de la deuda viva; ajuste del script con M21, B149 y B007; mudanza; esta entrada).
