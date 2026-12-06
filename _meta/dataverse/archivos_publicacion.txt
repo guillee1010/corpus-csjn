@@ -1,12 +1,13 @@
 # Archivos que se publican en Dataverse (H224). Uno por línea, ruta en el dataset.
 # La lista es cerrada: preparar_bundle_dataverse.py borra en la copia de CI todo lo que no esté acá y frena si falta algo o si
 # el corpus, los insumos y los vocabularios no coinciden con lo que declara output/parser/_manifest.json.
-# dataverse/README.md sale de _meta/dataverse/README.md; dataverse/CODEBOOK.md y dataverse/MAPA.md son copias de la raíz.
+# dataverse/README.md sale de _meta/dataverse/README.md; dataverse/CODEBOOK.md, dataverse/MAPA.md y dataverse/requirements.txt son copias de la raíz.
 # Fuera a propósito: corpus/LibroVol335.*.md y LibroVol336.*.md (tomos excluidos del pipeline, OCR ilegible).
 # --- documentación
 dataverse/README.md
 dataverse/CODEBOOK.md
 dataverse/MAPA.md
+dataverse/requirements.txt
 # --- dataset (outputs canónicos + sello)
 output/parser/csjn_casos.csv
 output/parser/csjn_casos_editorial.csv
