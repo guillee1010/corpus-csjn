@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
   "manifest_generator_version": "1.9",
-  "generated_at": "2026-12-06T01:30:10.916929+00:00",
+  "generated_at": "2026-12-06T01:32:52.883900+00:00",
   "git": {
-    "commit": "ce547444518c0b715eca16b4880666c0647cc334",
+    "commit": "4f9e9682ea34f8fa11d15cc6cf24549ef49ca1e8",
     "dirty": true
   },
   "pipeline_scripts": {
-    "detectar_paginas.py": "1.01",
+    "detectar_paginas.py": "1.02",
     "construir_catalogo.py": "1.04",
     "cruzar_catalogo_y_mapa.py": "1.0",
     "parser.py": "45.0",
@@ -298,7 +298,7 @@
     "mapa_paginas.csv": {
       "path": "output/mapa/mapa_paginas.csv",
       "generated_by": "detectar_paginas.py",
-      "generator_version": "1.01",
+      "generator_version": "1.02",
       "sha256": "a35a277c2eee8a7952babb28bb42ea82c97eb9be8f7ee047ef4f4396cd294d20",
       "n_rows": 46980,
       "n_bytes": 1470130
