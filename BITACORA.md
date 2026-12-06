@@ -21245,3 +21245,13 @@ El operador corrió en su disco, con `main` en `7d1ba63`, los comandos de solo l
 - Sobre `mapa_paginas.csv` con fin de línea Unix (H237-09), lo que se ve es compatible con que los archivos que llegan por `git pull` quedan con fin de línea Unix y los que genera el operador, con el de Windows. No se comprobó archivo por archivo.
 
 Alcance de la conversión, decidido con este dato: `corpus`, `output/catalogo`, `output/localizacion` y `output/mapa`. Lo demás queda como está, porque no se sella y el repo ya lo guarda con fin de línea Unix. `normalizar_fin_de_linea.py` suma un aviso cuando un archivo no se puede reescribir (en Windows, si otro programa lo tiene abierto) y lo deja como estaba.
+
+### H237-11 — Ensayo de los pasos del operador sobre una simulación de su disco
+
+Simulación armada con lo que se vio en H237-10: clon de `main` en `7d1ba63`, `core.autocrlf` en `true`, los 46 `.md` sellados y otros 16 archivos pasados a fin de línea de Windows, el índice de git refrescado para que `git status` no los muestre (como en el disco del operador) y una carpeta sin versionar. En ese estado `--verify` da [CLEAN] 65 contra el sello publicado.
+
+- Primer ensayo. Después de convertir, `git status` mostraba los 53 archivos como modificados, aunque su contenido era el del repo. Git recuerda el tamaño de cada archivo y, si cambió, lo da por modificado sin comparar el contenido. `normalizar_fin_de_linea.py` ahora hace `git add` de cada archivo convertido, que no agrega ningún cambio y actualiza ese tamaño.
+- Segundo ensayo, completo. `git pull`; lectura (53 archivos con el mismo contenido que el repo, 0 con contenido distinto); conversión (53 de 53, `git status` con 0 modificados y nada en espera de commit); las tres etapas iniciales (`git status` sin cambios); sello con código 0; `--verify` [CLEAN] 65; commit del manifest solo.
+- Sobre ese commit, ensayo de las pruebas 1 y 2. Clon limpio: [CLEAN] 65, 65 de 65 huellas y 65 de 65 tamaños. Paquete de Dataverse armado con `preparar_bundle_dataverse.py` y reducido a los 97 archivos de la lista, sin regenerar nada: el generador corre adentro, [CLEAN] 65, 65 de 65 huellas y tamaños.
+
+Es un ensayo en Linux. Las pruebas 1 y 2 valen cuando se corran contra el sello del operador. El PR quedó con 7 commits (se sumaron H237-10 con el aviso de archivo abierto, y el refresco de git con esta entrada).
