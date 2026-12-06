@@ -20988,3 +20988,20 @@ Se leyeron las 332 filas. Salieron 73 intentos propuestos (32 de deuda abierta, 
 **Scripts creados:** `scripts/auxiliares/buscar_intentos_descartados.py` 0.1 y `scripts/auxiliares/cargar_intentos_descartados.py` 0.1; `_meta/deuda/busqueda_intentos_h234.csv`, `intentos_u42_tabla.csv`, `intentos_u42_clasificacion.csv`, `intentos_u43_sin_codigo.csv` e `intentos_aprobados_h234.csv`. Scratch de la sesión en `scripts/diagnostico/H234/` (gitignoreado).
 
 **Commits:** 3 en `main` (los dos scripts con las tablas de la pasada; la carga de los intentos en `deuda/` con el índice; esta entrada).
+
+### H234-06 — Adenda: revisión de la pasada
+
+Después del push el operador pidió revisar lo hecho, por la duda de que la lectura de U4.2 y U4.3 haya corrido con un modelo más liviano que el que pide `00_LEEME orden y decisiones.md` para las sesiones de leer y decidir.
+
+Corrección a H234-02. No se leyeron las 332 filas. Diez filas con términos ampliados estaban marcadas "no revisado a fondo" en `intentos_u42_clasificacion.csv`, y las 104 clasificadas como ruido llevaban todas el mismo motivo genérico.
+
+Qué se revisó. Las 10 filas sin revisar y las 104 de ruido, leídas completas contra la fuente. Las 79 filas cargadas, cada una contra el texto que cita (las cifras y los identificadores de las 79 están en la fuente).
+
+Resultado.
+- Cuatro intentos más, cargados. B186 (H227, el validador propuesto en su entrada da 787 fallos y se refinó a 31). M15 (H106, subir el límite de truncado de `considerando_text`). B153 (H191, patrón posicional para conjueces, descartado sin evaluar). M49 (H209, el nombre `lectura_tribunal_dictamen`).
+- Dos sesiones corregidas. En M64 la vía de la secretaría de radicación se descartó en H213 y no en H212. En M19 los scans de keyword se cuentan en la BITACORA en H099 y no en H098 (la entrada de M19 fecha la codificación en H098).
+- Un destino cambiado. El primer ancla de la causal RESOLUCION_NO_RECURRIBLE (H095) pasó de B104 a M18, cuyo campo Origen es esa causal.
+- Cinco dudosas sin cargar. El atajo del crosswalk por identificador viejo (H214, sin deuda donde anotarlo), la lectura de `an_fecha_entrada` en M66, el gate duro de M55 (descartado solo hasta limpiar la población), la Fase 2 de M21 (sin efecto, pero quedó en el código) y un PoC con rutas hardcodeadas de H150.
+- El resto de las filas de ruido y las otras 76 cargadas quedaron como estaban.
+
+El índice tiene 86 intentos. `intentos_aprobados_h234.csv` tiene 83 filas (las cuatro nuevas llevan como origen la fila de la búsqueda, F312, F89, F228 y F232). En la clasificación no queda ninguna fila sin revisar y hay una clase nueva, `dudosa`. `generar_tablero_deuda.py --check`, allowlist y append-only en [CLEAN]. Sin cambio de estado de ninguna deuda. Un commit más, con las correcciones y esta adenda.
