@@ -12,6 +12,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - Tests nuevos: `test_fin_de_linea_etapas_iniciales.py` (23 comprobaciones; corre las tres etapas sobre el corpus y compara contra los archivos versionados) y `test_candado_fin_de_linea.py` (9 comprobaciones; una marca de Windows en cada una de las cuatro secciones del manifest).
 - `README.md`, `_meta/dataverse/README.md`, `MAPA.md`, `scripts/pipeline/README.md` y `CODEBOOK.md` 4.1→4.2 (§12, dos apartados nuevos sobre el fin de línea de los archivos sellados y sobre lo que el manifest dice del código, decisión D3 opción a). `_meta/documentacion/versiones_historicas.csv`, tres filas.
 - Sin cambios en parser, derivers, los diez CSV, los archivos intermedios, golden ni manifest. Sin regolden. El manifest sigue siendo el de H236 (generador 1.9, con 49 huellas calculadas con fin de línea de Windows) hasta que el operador convierta su disco y vuelva a sellar; M70 sigue abierta hasta entonces.
+- Manifest vuelto a sellar por el operador con `generar_manifiesto.py` 1.10, después de convertir su disco con `normalizar_fin_de_linea.py` (53 archivos, mismo contenido). Cambian las 49 huellas y los 49 tamaños que estaban calculados con fin de línea de Windows, y las versiones declaradas de las tres etapas iniciales; los diez CSV tienen las mismas huellas. `--verify` da [CLEAN] 65 en el disco del operador, en un clon limpio de Linux y en el paquete de Dataverse. M70 cerrada. `README.md` y `_meta/dataverse/README.md` suman el paso 12, la verificación completa.
 
 ## H236 (2026-12-05)
 

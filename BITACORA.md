@@ -21255,3 +21255,30 @@ Simulación armada con lo que se vio en H237-10: clon de `main` en `7d1ba63`, `c
 - Sobre ese commit, ensayo de las pruebas 1 y 2. Clon limpio: [CLEAN] 65, 65 de 65 huellas y 65 de 65 tamaños. Paquete de Dataverse armado con `preparar_bundle_dataverse.py` y reducido a los 97 archivos de la lista, sin regenerar nada: el generador corre adentro, [CLEAN] 65, 65 de 65 huellas y tamaños.
 
 Es un ensayo en Linux. Las pruebas 1 y 2 valen cuando se corran contra el sello del operador. El PR quedó con 7 commits (se sumaron H237-10 con el aviso de archivo abierto, y el refresco de git con esta entrada).
+
+### H237-12 — Adenda: la conversión y el sello del operador, y las pruebas de aceptación 1 y 2
+
+Después del merge del PR 14 (`978b069`), el operador corrió sus pasos en su disco (Windows, Git 2.54.0, Python 3.14.4) y pegó la salida de cada uno.
+
+- `normalizar_fin_de_linea.py` sobre `corpus`, `output/catalogo`, `output/localizacion` y `output/mapa`, primero en lectura: 53 archivos con fin de línea de Windows, los 53 con el mismo contenido que el repo y 0 con contenido distinto. Las huellas sin CR que imprimió coinciden con las del clon de Linux (por ejemplo `catalogo.csv` `707d10112dad`, `fallos_localizados.csv` `f54acb622bde`, `LibroVol329.1.md` `403d34538103`).
+- Con `--convertir`: 53 de 53, cada archivo con la misma huella antes y después e igual al repo; 53 de 53 sin cambios en `git status`; 0 archivos con fin de línea de Windows en ese alcance.
+- Las tres etapas iniciales corridas en ese disco: código 0 las tres, y `git status` mostró solo las dos carpetas sin versionar. Es la primera prueba en Windows de que las etapas 1.05, 1.03 y 1.1 escriben con fin de línea Unix y de que los logs salen iguales a los del repo.
+- Sello con `generar_manifiesto.py` 1.10: el candado no saltó. Huella conjunta del corpus `6444b2a71f73` y de los vocabularios `a8f74668f07c`; `mapa_paginas.csv` `a35a277c2eee`, `catalogo.csv` `707d10112dad`, `secciones_indices.csv` `9c5e84d9797b`, `fallos_localizados.csv` `f54acb622bde`. Son las mismas que se midieron en el clon de Linux. `--verify` [CLEAN] 65 en su disco. Commit `ea36287`, que cambia solo `_manifest.json`, pusheado a `main`.
+- El sello guarda `git.commit` `978b069` (el merge, que es el código que corrió) y `git.dirty` verdadero, por las dos carpetas sin versionar.
+
+Pruebas de aceptación contra ese sello, en clones del asistente (Linux):
+
+- Prueba 1. Clon limpio de `main` en `ea36287`: `--verify` [CLEAN] 65, código 0; 65 de 65 huellas y 65 de 65 tamaños iguales a los del manifest; ningún archivo con CR. Al abrir la sesión, en el mismo clon coincidían 16 de 65.
+- Prueba 2. Paquete armado con `preparar_bundle_dataverse.py` en una copia descartable y reducido a los 97 archivos de la lista de publicación, sin git y sin regenerar nada: el generador corre adentro, `--verify` [CLEAN] 65, 65 de 65 huellas y tamaños.
+- Prueba 3, repetida sobre el `main` final. Clon limpio, pasos 2 a 10 del README: nueve etapas con código 0, los diez CSV iguales al sello, `git status` con 0 archivos modificados, `--verify` [CLEAN] 65. El orquestador en ese clon: “[CLEAN] sin cambios → no se re-sella”, código 0, manifest intacto.
+- Prueba 4, corrida antes del sello (H237-07): 4 de 4.
+- Medido de paso, para el README de Dataverse: regenerando todo desde el paquete (pasos 2 a 10), `--verify` informa tres archivos, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv`, y coinciden 62 de 65. Es D9 (el paquete no trae los `.md` del tomo 335), no fin de línea.
+
+### H237-13 — Cierre de M70 y texto final de los README
+
+- M70 cerrada con `generar_tablero_deuda.py cerrar` (candado 5 de 5). Quedan 150 deudas abiertas.
+- `README.md`: paso 12 nuevo en “Cómo reproducir el dataset”, la verificación completa con `--verify`, y las dos aclaraciones reescritas. `_meta/dataverse/README.md`: “Step 12. Full verification”, con la aclaración de los tres archivos que difieren al regenerar desde el paquete. Renglón del manifiesto en “Estado actual” del README.
+- `_meta/documentacion/versiones_historicas.csv`: quitadas las dos filas de `generar_manifiesto.py` v1.9, que ya no se mencionan.
+- Anotado y no abierto: `deuda/M36.md` todavía nombra el re-sello automático del orquestador como agravante, y desde `correr_pipeline.py` 1.3 ese re-sello no existe.
+
+**Estado final de H237, tras el sello.** Manifest: formato 4, generador 1.10, 65 archivos, [CLEAN] 65 en el disco del operador, en un clon limpio de Linux y en el paquete de Dataverse. Los diez CSV, sin cambios (mismos sha256 del Estado final de arriba). Candados: `check_documentacion` CLEAN con 20 avisos, `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, tablero CLEAN. Pendientes que no son de esta sesión: D3 opción b (hash de cada script en el manifest), D9 (`catalogo.csv` y el tomo 335) y la actualización del skill de cierre.

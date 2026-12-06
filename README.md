@@ -36,7 +36,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Zonas de texto:** 138.597
 - **Zonas editoriales:** 152
 - **Normas citadas:** 13.959
-- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (regolden H229, parser v45.0, corrida local del operador)
+- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H237 del operador sobre el dataset de parser v45.0; verifica igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
 Versiones de la cadena: parser `45.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.10` · correr_pipeline `1.3`.
 
@@ -272,10 +272,18 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir diez renglones y los diez tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-Dos aclaraciones sobre lo que esta comprobación no cubre.
+**Paso 12. Verificación completa.** Compara contra el sello los 65 archivos que guarda. Son los 46 `.md` del corpus, los cinco vocabularios, los cuatro archivos intermedios de los pasos 2 a 4 y los diez CSV.
 
-- Desde H237 las etapas de los pasos 2 a 4 escriben sus archivos con fin de línea Unix en cualquier sistema, igual que el parser. Regenerados, `catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv` y `fallos_localizados.csv` salen byte a byte iguales a los del repositorio, y después de la corrida `git status` no muestra archivos modificados. El sello que está publicado es anterior a ese cambio (lo hizo `generar_manifiesto.py` v1.9, como dice su campo `manifest_generator_version`). Para los 46 `.md` del corpus y para `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` guarda huellas calculadas sobre una copia con fin de línea de Windows, que no coinciden con las de un clon aunque el contenido sea el mismo. Por eso `generar_manifiesto.py --verify` todavía informa diferencias en esos 49 archivos (M70 en `DEUDA_TECNICA.md`). Hasta el próximo sello, la comprobación del paso 11 se hace solo sobre los diez CSV, que salen idénticos en cualquier sistema.
-- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, la verificación del sello y el candado de documentación. Desde la v1.3 no sella en la corrida normal. En un clon, mientras el sello publicado sea el anterior a H237, termina con código 4 y la lista de esos 49 archivos, sin tocar el manifest. Para reproducir el dataset se usan los comandos de arriba.
+```
+python scripts/pipeline/generar_manifiesto.py --verify
+```
+
+Tiene que imprimir `[CLEAN] 65 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+
+Dos aclaraciones.
+
+- Si un archivo quedó en el disco con fin de línea de Windows (por ejemplo, porque lo reescribió otra herramienta), `--verify` lo informa como distinto y avisa que trae fin de línea de Windows. `scripts/auxiliares/normalizar_fin_de_linea.py` lo deja igual al del repositorio. Sin `--convertir` solo lee.
+- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, la verificación del sello y el candado de documentación. En un clon termina en `[CLEAN]` y no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, sin tocar el manifest.
 
 ## Decisiones metodológicas relevantes
 
