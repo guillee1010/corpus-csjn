@@ -21055,3 +21055,7 @@ CODEBOOK §9 y §9.1, README y README de Dataverse con las cifras sobre la v45.0
 **Scripts cambiados:** `scripts/validacion/cruce_sjconsulta.py` 0.5, `kappa_sjconsulta.py` 0.2 y `kappa_sjconsulta_posiciones.py` 0.2. Scratch de la sesión en `scripts/diagnostico/H235/` (gitignoreado): `e15`, `e16` y `e17` de H230 y la copia de prueba de los scripts.
 
 **Commits:** 3 en el PR #11 (los scripts con las dos reglas; la documentación con la cobertura como proporción; las tablas regeneradas por el operador) y su merge en `main`, más 1 de cierre en el PR #12 (M72 a la deuda cerrada, tablero y esta entrada).
+
+### H235-08 — Adenda: M69 deja de bloquear la republicación
+
+Decisión del operador al cierre. Con los cuatro renglones publicados en CODEBOOK §9.1 y en los dos README, M69 pasa a `bloquea_republicar: no`. Lo que queda abierto, la adjudicación de los 10 fallos de panel distinto, no cambia ninguna cifra publicada. Tablero regenerado.
