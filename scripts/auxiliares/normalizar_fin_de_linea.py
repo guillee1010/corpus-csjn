@@ -42,8 +42,15 @@ Por defecto, todo el repositorio. Con rutas como argumento, solo esas rutas
     python scripts/auxiliares/normalizar_fin_de_linea.py --convertir
 
 No toca archivos sin versionar, ni binarios, ni los que el repositorio guarda
-con fin de línea de Windows a propósito (`*.ps1`). No hace commits ni cambia el
-índice de git.
+con fin de línea de Windows a propósito (`*.ps1`). No hace commits y no deja
+nada en espera de commit.
+
+Después de convertir, le avisa a git que vuelva a mirar esos archivos
+(`git add` de cada archivo convertido). Hace falta porque git recuerda el
+tamaño que tenía cada archivo y, si el tamaño cambió, `git status` lo muestra
+como modificado sin comparar el contenido. Como el contenido ya es el del
+repositorio, ese `git add` no agrega ningún cambio: solo actualiza el tamaño
+anotado, y `git status` deja de mostrarlos.
 
 Exit codes: 0 nada que hacer, o todo convertido y comprobado · 1 quedó algún
 archivo sin convertir o una comprobación falló · 2 no se pudo consultar git.
@@ -117,6 +124,18 @@ def medir(ruta: str, id_repo: str) -> dict:
         "mismo_contenido": id_git(unix) == id_repo,
         "igual_al_repo": id_git(crudo) == id_repo,
     }
+
+
+def refrescar_git(rutas: list[str]) -> list[str]:
+    """Hace que git vuelva a mirar archivos cuyo contenido ya es el del
+    repositorio. Devuelve los que `git status` sigue mostrando con cambios."""
+    for i in range(0, len(rutas), 50):
+        _git("add", "--", *rutas[i:i + 50])
+    pendientes = []
+    for i in range(0, len(rutas), 50):
+        salida = _git("status", "--porcelain", "-z", "--", *rutas[i:i + 50]).decode("utf-8")
+        pendientes += [reg[3:] for reg in salida.split("\0") if reg]
+    return pendientes
 
 
 def convertir(ruta: str) -> None:
@@ -214,6 +233,14 @@ def main() -> int:
         print(f"  {m['ruta']}  ·  {d['crlf']} líneas con CR LF  ·  "
               f"sha256 {d['sha_disco'][:12]}  ·  "
               f"{'contenido igual que antes e igual al repo' if ok else 'FALLA LA COMPROBACIÓN'}")
+
+    convertidos_ok = [m["ruta"] for m in seguros if m["ruta"] not in fallas]
+    con_cambios = refrescar_git(convertidos_ok) if convertidos_ok else []
+    print(f"\ngit: {len(convertidos_ok) - len(con_cambios)} de {len(convertidos_ok)} archivos convertidos "
+          "figuran sin cambios en `git status` (su contenido es el del repositorio).")
+    if con_cambios:
+        print("[ERROR] git sigue viendo cambios en: " + ", ".join(con_cambios))
+        fallas += con_cambios
 
     quedan = candidatos(args.rutas)
     print(f"\nRESUMEN: {len(seguros) - len(fallas)} de {len(seguros)} convertidos con el contenido "
