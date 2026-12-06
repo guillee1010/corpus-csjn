@@ -196,6 +196,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B199 — `detectar_paginas.py` sin el catálogo pierde 44 encabezados de página y sale con código 0 — CERRADO H236 · cierre H236 · DEUDA_CERRADA.md
 - M73 — Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta — CERRADO H236 · cierre H236 · DEUDA_CERRADA.md
 - M70 — El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix — CERRADO H237 · cierre H237 · DEUDA_CERRADA.md
+- M36 — Frontera del harness de regresión: los derivers no tienen golden — CERRADO H238 · cierre H238 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2792,6 +2793,46 @@ Ninguno registrado.
 **Validador propuesto:** correr `--verify` en un clon limpio de Linux como parte del cierre. H237: es la prueba de aceptación 1 (clon limpio del `main` final, [CLEAN] 65 contra el sello hecho en el disco del operador y 65 tamaños iguales), y cierra esta deuda.
 **Estado del fix:** aplicado en H237 (decisión D1, opción b con candado). Las tres etapas iniciales escriben con fin de línea Unix (`construir_catalogo.py` 1.05, `detectar_paginas.py` 1.03, `cruzar_catalogo_y_mapa.py` 1.1), `generar_manifiesto.py` 1.10 se niega a sellar un archivo con fin de línea de Windows, `correr_pipeline.py` 1.3 no sella en la corrida normal (D2) y `scripts/auxiliares/normalizar_fin_de_linea.py` convierte el disco. El operador convirtió su disco (53 archivos, cada uno con la misma huella antes y después e igual al repo), corrió ahí las tres etapas iniciales con `git status` sin cambios, y volvió a sellar; el sello está en `main` (`ea36287`). Validación H237 contra ese sello: clon limpio de Linux, `--verify` [CLEAN] 65 y 65 de 65 tamaños iguales (antes coincidían 16 de 65); paquete de Dataverse sin regenerar nada, [CLEAN] 65; clon limpio con los pasos 2 a 10 del README, `git status` con 0 archivos modificados y el orquestador en [CLEAN] con código 0, sin volver a sellar; candado probado con una marca de Windows en cada una de las cuatro secciones del manifest.
 **Referencias cruzadas:** R3 y E2 de la auditoría REE H170 (CRLF en writers upstream), M42. H228.
+
+### M36 — Frontera del harness de regresión: los derivers no tienen golden — CERRADO H238
+
+Cerrada en H238 con `generar_tablero_deuda.py cerrar`. Motivo: el golden de check_regresion.py 2.0 cubre los diez CSV (D19, opción a); el operador generó el golden de los cinco derivers con --regolden y el control da [CLEAN] en los diez en su disco y en un clon limpio de Linux
+
+Encabezado del archivo `deuda/M36.md` al cierre:
+
+- codigo: M36
+- titulo: "Frontera del harness de regresión: los derivers no tienen golden"
+- estado: en_validacion
+- componente: orquestador
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "5 de los 10 CSV canónicos sin golden (los cinco de los derivers, 3,5 MB)"
+- magnitud_parser: v45.0
+- magnitud_sesion: H238
+- sesiones: [H166, H230, H238]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Según el tablero viejo, los derivers no tienen golden; H230 lo confirma.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M36 — Frontera del harness de regresión: los derivers no tienen golden
+
+**Componente:** `scripts/tests/check_regresion.py` (harness de regresión del parser).
+**Origen / fuente del diagnóstico:** H166 (instalación de los gates de cierre; lectura del golden existente).
+**Causa raíz:** el golden de `check_regresion.py` cubre SOLO los **5 CSV que emite `parser.py`** (`csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial`). Los **5 outputs de los derivers corren SIN red**: `csjn_casos_epilogo`, `csjn_casos_partes` (M29/M32), `csjn_casos_normas` (M59), `csjn_casos_materia` y `csjn_casos_recursos` (H238, lista vuelta a medir sobre `db28bd5`, parser v45.0; la lista de H166 traía `csjn_editorial_indice_partes`, dado de baja en M35, y no traía normas, que es posterior). Un cambio en cualquier deriver no lo agarra ninguna regresión congelada — la disciplina de byte-identidad que protege al parser no existe para la capa de derivación.
+**Diagnóstico / evidencia:** verificado leyendo el script en H166 — `--make-golden` y la comparación operan sobre los 5 del parser; ningún deriver está en el set. (Cada bump de `derivar_partes` se validó a mano corriendo el script real end-to-end — verificación ad-hoc por sesión, no harness.)
+**Estado de verificación:** `confirmado_cuantificado` (cobertura 5/10 outputs). H238, sobre `db28bd5`: el sello de H237 ya frenaba un cambio de deriver con código 4, porque el manifest guarda la huella de los diez CSV y la corrida normal dejó de sellar; lo que faltaba era el diff celda por celda (el código 4 nombra el archivo, no las celdas) y el caso de un ciclo que cambia a la vez el parser y un deriver, en el que `--consciente` mostraba solo el diff del parser y `--regolden` sellaba los diez.
+**Validador propuesto:** extender el golden a los outputs de derivers (requiere fijar la invocación canónica de cada deriver + sus inputs, ya mapeada en `MAPA.md`). Decisión D19, tomada en H238: opción a, un solo golden de diez CSV en `check_regresion.py`, sin runner aparte (M24 sigue diferida).
+**Estado del fix:** aplicado y validado en H238 (`check_regresion.py` 2.0 y `correr_pipeline.py` 1.4; golden de diez CSV en `main`). El control corre el parser y los cinco derivers en una carpeta temporal, con los comandos que toma de `correr_pipeline.etapas_cadena()`, y compara los diez CSV contra el golden; el invariante golden == producción y `--regolden` alcanzan a los diez; un CSV que falta en el golden es una falla (antes se salteaba). Medido en un clon de Linux: los derivers a una carpeta temporal tardan 16,7 s y salen 10 de 10 iguales a los publicados. Demostrado en una copia de trabajo (BITACORA H238-04): una etiqueta cambiada en `derivar_materia.py` y un renglón cambiado en `_meta/vocab_materia/vocab_keywords.csv` frenan la cadena con el diff de `csjn_casos_materia.csv` a la vista (código 1, y 3 con `--consciente`); revertidos, la cadena vuelve a [CLEAN] en los diez. Validación (BITACORA H238-07): el operador corrió `--regolden` en su disco (Windows, Python 3.14) después del merge; los cinco CSV de los derivers quedaron en el golden con los sha256 vigentes (epílogo `a52eaa608fe5`, partes `8e06125a0710`, normas `f432251cdc37`, materia `6bffc214c8f6`, recursos `80a2dff6fa1d`), golden == producción 10 de 10, manifest `[CLEAN] 65` sin volver a sellar; la corrida normal siguiente dio `[CLEAN]` en los diez con código 0, en ese disco y en un clon limpio de Linux sobre el `main` con el golden commiteado. Las pruebas de falla (etiqueta, vocabulario y columna nueva) se corrieron solo en Linux. Histórico H230: sin aplicar, agravado por el re-sello automático de `correr_pipeline.py`, que H237 quitó (v1.3).
+**Referencias cruzadas:** **M24** (runner general — superconjunto natural), M14 (manifiesto: sella los 10 outputs por hash pero NO compara contenido), `MAPA.md`. H166. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

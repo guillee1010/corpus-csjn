@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (101 abiertas, 12 diseñadas, 24 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 149 archivos en `deuda/` (101 abiertas, 12 diseñadas, 24 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -156,7 +156,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M51](deuda/M51.md) | Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) | abierta |  | sin medir | D9 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
-### El resto, por componente (103)
+### El resto, por componente (102)
 
 #### parser (51)
 
@@ -254,13 +254,12 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M17](deuda/M17.md) | Revalidar validaciones de cola previas sobre tomos con volúmenes solapados | parcial, sin verificar desde H095 |  | sin medir |  |  |
 | [M76](deuda/M76.md) | SJ registra siete fallos con una página distinta de la del corpus y el cruce los pierde | abierta |  | 7 fallos (H230) |  |  |
 
-#### orquestador (6)
+#### orquestador (5)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [M24](deuda/M24.md) | `check_regresion` general: runner que englobe el harness del parser + el resto de checks deterministas | diferida |  | sin medir |  |  |
 | [M30](deuda/M30.md) | Centralizar resolución de paths + orquestador de re-corrida downstream | abierta, sin verificar desde H153 |  | sin medir |  |  |
-| [M36](deuda/M36.md) | Frontera del harness de regresión: los derivers no tienen golden | en_validacion |  | 5 de los 10 CSV canónicos sin golden (los cinco de los derivers, 3,5 MB) (v45.0, H238) |  |  |
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | parcial |  | sin medir |  |  |
 | [M75](deuda/M75.md) | Los cuatro `test_*.py` de `scripts/tests` no cargan | abierta |  | sin medir | D20 |  |

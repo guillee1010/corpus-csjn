@@ -21364,3 +21364,19 @@ La salida de las cinco corridas y de la vuelta se entregó al operador (`H238_U3
 **Scripts cambiados:** `scripts/pipeline/correr_pipeline.py` 1.4, `scripts/tests/check_regresion.py` 2.0. Nuevo: `scripts/tests/test_check_regresion_columnas.py`. Scratch de la sesión, fuera del repo: el script de medición, los parches, el guion de la demostración y los registros de las corridas.
 
 **Commits:** 2 en el PR (el control y el orquestador con su test; la documentación, la deuda y esta entrada).
+
+### H238-07 — El regolden del operador y el cierre de M36
+
+PR 16 fusionado en `main` en un solo commit. Después del merge el operador corrió en su disco (Windows, Python 3.14, `main` con el merge):
+
+- `correr_pipeline.py --regolden`. Golden congelado con los diez CSV; los cinco de los derivers con los sha256 esperados (epílogo `a52eaa608fe5`, partes `8e06125a0710`, normas `f432251cdc37`, materia `6bffc214c8f6`, recursos `80a2dff6fa1d`). Golden == producción 10 de 10. Manifest `[CLEAN] 65`, sin volver a sellar. `check_documentacion` CLEAN con 20 avisos. `[FIN] ciclo re-golden completo`.
+- `correr_pipeline.py`, corrida normal. Control `[CLEAN]` en los diez, golden == producción 10 de 10, manifest `[CLEAN] 65`, código 0. Tiempos en ese disco: parser 104,0 s y los cinco derivers 24,4 s.
+- `git status`: los cinco CSV nuevos de `scripts/tests/golden/` y las dos carpetas sin versionar que ya estaban (H237-10). Commit y push del golden.
+
+Es la primera corrida de `check_regresion.py` 2.0 y de `correr_pipeline.py` 1.4 en Windows. Cubre generar el golden y comparar sin diferencias. Las pruebas de falla de H238-04 se corrieron solo en Linux.
+
+En un clon limpio de Linux sobre el `main` con el golden commiteado: los cinco CSV nuevos del golden tienen fin de línea Unix y los mismos sha256 que los de `output/parser/`; la corrida normal completa da `[CLEAN]` en los diez, manifest `[CLEAN] 65`, código 0, y `git status` no muestra archivos modificados. El golden pesa 89 MB.
+
+M36 cerrada con `generar_tablero_deuda.py cerrar`. Constancia: los pasos se le dieron al operador con la indicación de frenar si `git status` mostraba cualquier otro archivo, sin avisarle de las dos carpetas sin versionar ya conocidas; frenó antes del commit y siguió cuando se le aclaró.
+
+**Estado final de H238, tras el regolden.** Golden: diez CSV, iguales a producción. Manifest: el de H237 (generador 1.10), `[CLEAN] 65` en el disco del operador y en un clon limpio de Linux. Los diez CSV, sin cambios (mismos sha256 del Estado final de arriba). Candados: `check_documentacion` CLEAN con 20 avisos, `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, tablero CLEAN. Deuda: 149 abiertas; M62 sigue parcial, con los puntos (b) y (c) sin diseñar. Pendiente que no es del repo: guardar los cambios propuestos a los skills de cierre y de apertura.
