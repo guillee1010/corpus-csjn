@@ -83,8 +83,8 @@ Archivos con anomalias (21):
   - LibroVol348-1.md
 ======================================================================
 
-CSV escrito: output\mapa\mapa_paginas.csv  (46980 filas)
-Resumen escrito: output\mapa\mapa_paginas_resumen.csv  (46 filas)
-Filtradas escritas: output\mapa\mapa_paginas_filtradas.csv  (39 filas)
-Inferidas escritas: output\mapa\mapa_paginas_inferidas.csv  (44 filas)
-Sin-banner escritas: output\mapa\mapa_paginas_sin_banner.csv  (0 filas)
+CSV escrito: output/mapa/mapa_paginas.csv  (46980 filas)
+Resumen escrito: output/mapa/mapa_paginas_resumen.csv  (46 filas)
+Filtradas escritas: output/mapa/mapa_paginas_filtradas.csv  (39 filas)
+Inferidas escritas: output/mapa/mapa_paginas_inferidas.csv  (44 filas)
+Sin-banner escritas: output/mapa/mapa_paginas_sin_banner.csv  (0 filas)

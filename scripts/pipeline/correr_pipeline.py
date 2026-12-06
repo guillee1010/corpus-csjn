@@ -11,7 +11,7 @@ no reconstruidas). Mata la clase de errores de H174/H178: invocación de
 memoria, secuencia que sigue tras un fallo, golden congelado sin refrescar
 producción, manifest fuera de orden.
 
-Alcance v1.2 (H179 + M59/H209 + H231): parser → extraer_epilogos →
+Alcance v1.3 (H179 + M59/H209 + H231 + H237): parser → extraer_epilogos →
 derivar_partes → extraer_normas → derivar_materia → derivar_recursos →
 check_regresion → manifest → check_documentacion. Las etapas UPSTREAM
 (construir_catalogo / detectar_paginas / cruzar_catalogo_y_mapa) quedan FUERA
@@ -40,9 +40,12 @@ Modos:
                     verificados, tabla de versiones) SIN ejecutar nada.
   (default)         reproducción/verificación: cadena completa a producción;
                     check_regresion debe dar [CLEAN] o aborta ANTES del
-                    manifest; assert (c); manifest --verify (re-sella solo
-                    si --verify falla: la decisión sello-vs-verify deja de
-                    ser de memoria).
+                    manifest; assert (c); manifest --verify. Desde v1.3
+                    (H237, decisión D2 del operador) esta corrida NUNCA
+                    sella: si el disco no coincide con el sello, muestra
+                    las diferencias y FRENA (exit 4) con el manifest
+                    intacto. Sellar es un acto deliberado: --regolden, o
+                    generar_manifiesto.py a mano.
   --solo-derivers   saltea el parser (epilogos → partes → normas → materia →
                     recursos → gate → manifest).
   --consciente      post-fix deliberado: tolera [FAIL] del check, imprime
@@ -52,7 +55,7 @@ Modos:
                     (c) (si producción quedó stale vs el golden recién
                     congelado, los hashes difieren → aborta: el incidente
                     H178-2 es imposible por construcción) + re-sello +
-                    --verify.
+                    --verify. Es el único modo que sella.
   --esperar         pin de versiones "parser=24.0,clasificador_disposicion=1.15"
                     → mismatch aborta (hojas de ruta sin placeholders).
   --ignorar-corpus-drift  sin efecto desde v1.2 (el drift ya no frena); se
@@ -65,15 +68,17 @@ solo se informa.
 
 Contrato con las herramientas existentes (Gate 3 — invoca, no duplica):
 check_regresion.py corre el parser a TEMP y adjudica vs golden (exit 0/1/2);
-generar_manifiesto.py sella (sin flag) y verifica (--verify). El orquestador
-solo ordena, frena y verifica.
+generar_manifiesto.py sella (sin flag) y verifica (--verify); desde su v1.10
+se niega a sellar (exit 3) si un archivo trae fin de línea de Windows. El
+orquestador solo ordena, frena y verifica.
 
 Infra de salida: PYTHONUTF8=1 en el env de cada subprocess (mata la clase
 charmap de H174 para TODA la cadena sin tocar los hijos) + errors="replace"
 en el stdout propio (patrón parser v23.2).
 
 Exit codes: 0 OK · 1 etapa/gate falló · 2 abort de pre-flight ·
-3 frenado para adjudicación (--consciente con [FAIL] esperado).
+3 frenado para adjudicación (--consciente con [FAIL] esperado) ·
+4 el disco no coincide con el sello y la corrida no sella (v1.3).
 """
 from __future__ import annotations
 
@@ -87,7 +92,7 @@ import sys
 import time
 from pathlib import Path
 
-__version__ = "1.2"  # H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
+__version__ = "1.3"  # H237 (M70, D2 opción b): la corrida normal y --solo-derivers ya NO sellan. Si manifest --verify falla, se muestran las diferencias y la corrida frena con exit 4 y el manifest intacto (antes volvía a sellar y terminaba en 0, con lo que un clon pisaba el sello publicado). --regolden sigue sellando; si el candado de fin de línea de generar_manifiesto 1.10 impide el sello, aborta y lo dice. // 1.2 H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
 
 # El orquestador imprime → sujeto a la misma clase charmap que el parser
 # (H174): degradar a '?' antes que morir por un print, en cualquier entorno.
@@ -373,16 +378,36 @@ def assert_golden_eq_prod():
     print("   [CLEAN] invariante golden==producción sostenido.")
 
 
-def gate_manifest():
-    """Sello condicional: --verify primero (read-only); si falla, re-sella y
-    re-verifica. La decisión sello-vs-verify deja de ser de memoria."""
+def gate_manifest(sellar: bool):
+    """--verify primero (read-only). Si coincide, no hay nada que hacer.
+    Si no coincide: con sellar=True (solo --regolden) re-sella y re-verifica;
+    con sellar=False (corrida normal y --solo-derivers, v1.3) NO sella y frena
+    con exit 4, porque esa corrida es de reproducción y un sello solo se hace
+    a propósito (H237, D2 opción b)."""
     rc = correr(CMD_VERIFY, "manifest --verify")
     if rc == 0:
         print("[manifest] [CLEAN] sin cambios → no se re-sella.")
         return
-    print("[manifest] verify falló (esperado si la corrida cambió canónicos) "
-          "→ re-sellando…")
-    if correr(CMD_SELLO, "manifest sello") != 0:
+    if not sellar:
+        alerta_drift()
+        abort("el disco NO coincide con el sello (diferencias arriba) y esta "
+              "corrida NO sella. El manifest quedó intacto.\n"
+              "   · Si estás reproduciendo el dataset: la corrida no reprodujo "
+              "lo sellado; las líneas de arriba dicen qué archivo difiere.\n"
+              "   · Si el cambio es tuyo y deliberado (un deriver, las etapas "
+              "iniciales, un vocabulario): revisá las diferencias y sellá con\n"
+              "       python scripts/pipeline/generar_manifiesto.py\n"
+              "     y después  python scripts/pipeline/generar_manifiesto.py --verify", 4)
+    print("[manifest] verify falló (esperado: --regolden congela un cambio "
+          "adjudicado) → re-sellando…")
+    rc_sello = correr(CMD_SELLO, "manifest sello")
+    if rc_sello == 3:
+        abort("generar_manifiesto NO selló: candado de fin de línea (los "
+              "archivos están nombrados arriba). El golden ya quedó congelado; "
+              "el manifest NO se tocó. Corregir el fin de línea con "
+              "scripts/auxiliares/normalizar_fin_de_linea.py y sellar con: "
+              "python scripts/pipeline/generar_manifiesto.py", 1)
+    if rc_sello != 0:
         abort("generar_manifiesto (sello) falló.", 1)
     if correr(CMD_VERIFY, "manifest --verify (post-sello)") != 0:
         abort("manifest --verify falló INMEDIATAMENTE después del sello: "
@@ -397,7 +422,7 @@ def plan(args):
     if args.regolden:
         secuencia = [("check_regresion --make-golden", CMD_MAKE_GOLDEN),
                      ("assert golden==producción", None),
-                     ("manifest (verify → sello condicional)", CMD_VERIFY),
+                     ("manifest (verify → sella si difiere)", CMD_VERIFY),
                      ("check_documentacion (frena si hay FALLOS)", CMD_DOC)]
     else:
         if not args.solo_derivers:
@@ -405,7 +430,7 @@ def plan(args):
         secuencia += [(n, c) for n, c, _ in ETAPAS_DERIVERS]
         secuencia += [("check_regresion (gate)", CMD_CHECK),
                       ("assert golden==producción", None),
-                      ("manifest (verify → sello condicional)", CMD_VERIFY),
+                      ("manifest --verify (no sella; si difiere, frena con exit 4)", CMD_VERIFY),
                       ("check_documentacion (informe; no bloquea)", CMD_DOC)]
     print("\n[PLAN] secuencia exacta (nada se ejecuta):")
     for i, (n, c) in enumerate(secuencia, 1):
@@ -461,7 +486,7 @@ def main() -> int:
         if frios:
             abort(f"--make-golden no refrescó: {', '.join(frios)}", 1)
         assert_golden_eq_prod()          # el candado anti-H178-2
-        gate_manifest()
+        gate_manifest(sellar=True)
         alerta_drift()
         if correr(CMD_DOC, "check_documentacion (candado de cifras documentadas)") != 0:
             # El sello ya quedó hecho: la documentación no está sellada, así que no lo invalida.
@@ -497,7 +522,7 @@ def main() -> int:
     print("[gate] check_regresion [CLEAN].")
 
     assert_golden_eq_prod()
-    gate_manifest()
+    gate_manifest(sellar=False)      # v1.3: la corrida normal no sella (exit 4 si difiere)
     if correr(CMD_DOC, "check_documentacion (informe; no bloquea)") != 0:
         print("[AVISO] check_documentacion: la documentación no coincide con los datos (detalle arriba). "
               "La corrida no se detiene; corregirla antes del próximo --regolden, que sí frena.")

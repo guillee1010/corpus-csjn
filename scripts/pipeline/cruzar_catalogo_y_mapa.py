@@ -37,7 +37,7 @@ Status posibles:
   fallo_cruza_archivos        — fallo cuyo cuerpo abarca dos archivos físicos
 """
 
-__version__ = "1.0"  # H076
+__version__ = "1.1"  # H237 (M70): los tres CSV y el log se escriben con fin de línea Unix en cualquier sistema, y el log guarda las rutas relativas a la raíz del repo y con '/' (antes, como se pasaban por argumento, con la barra del sistema). Los CSV regenerados salen byte a byte iguales a los del repo; en el log cambian 6 líneas (la barra de las rutas). // 1.0 H076
 
 
 import csv
@@ -306,6 +306,21 @@ def resumir(resultados):
 # Procesamiento principal
 # ---------------------------------------------------------------------------
 
+# H237 (M70): raíz del repo, para escribir en el log rutas que no dependan del disco.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _ruta_para_log(ruta):
+    """Ruta tal como va al log: relativa a la raíz del repo y con '/', para que
+    el log salga igual desde cualquier disco y cualquier carpeta de trabajo.
+    Si la ruta queda fuera del repo, va como se pasó, con '/'."""
+    p = Path(ruta)
+    try:
+        return p.resolve().relative_to(_REPO_ROOT).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
 def procesar(ruta_catalogo, ruta_mapa, carpeta_corpus, salida_csv, ruta_secciones_indices=None):
     salida_csv_path = Path(salida_csv)
     log_path = salida_csv_path.with_name(salida_csv_path.stem + '_log.txt')
@@ -315,10 +330,10 @@ def procesar(ruta_catalogo, ruta_mapa, carpeta_corpus, salida_csv, ruta_seccione
         print(s)
         log_lines.append(s)
 
-    emit(f"Catálogo: {ruta_catalogo}")
-    emit(f"Mapa:     {ruta_mapa}")
-    emit(f"Corpus:   {carpeta_corpus or '(no provisto)'}")
-    emit(f"Secciones índices: {ruta_secciones_indices or '(no provisto)'}")
+    emit(f"Catálogo: {_ruta_para_log(ruta_catalogo)}")
+    emit(f"Mapa:     {_ruta_para_log(ruta_mapa)}")
+    emit(f"Corpus:   {_ruta_para_log(carpeta_corpus) if carpeta_corpus else '(no provisto)'}")
+    emit(f"Secciones índices: {_ruta_para_log(ruta_secciones_indices) if ruta_secciones_indices else '(no provisto)'}")
     emit()
 
     catalogo = cargar_catalogo(ruta_catalogo)
@@ -375,10 +390,10 @@ def procesar(ruta_catalogo, ruta_mapa, carpeta_corpus, salida_csv, ruta_seccione
                 'linea_inicio', 'linea_fin',
                 'nombres_indice', 'n_nombres', 'status']
     with open(salida_csv_path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=columnas)
+        writer = csv.DictWriter(f, fieldnames=columnas, lineterminator="\n")
         writer.writeheader()
         writer.writerows(resultados)
-    emit(f"\nCSV principal: {salida_csv_path}  ({len(resultados)} filas)")
+    emit(f"\nCSV principal: {_ruta_para_log(salida_csv_path)}  ({len(resultados)} filas)")
 
     # CSV de resumen por tomo
     resumen_path = salida_csv_path.with_name(salida_csv_path.stem + '_resumen.csv')
@@ -386,7 +401,8 @@ def procesar(ruta_catalogo, ruta_mapa, carpeta_corpus, salida_csv, ruta_seccione
         writer = csv.DictWriter(f, fieldnames=[
             'tomo', 'total', 'ok', 'ok_cortado_en_indice', 'pagina_no_en_mapa',
             'ultimo_del_tomo', 'ultimo_del_tomo_sin_fin',
-            'pagina_fin_no_en_mapa', 'fallo_cruza_archivos'])
+            'pagina_fin_no_en_mapa', 'fallo_cruza_archivos'],
+            lineterminator="\n")
         writer.writeheader()
         for tomo in sorted(por_tomo):
             c = por_tomo[tomo]
@@ -401,19 +417,19 @@ def procesar(ruta_catalogo, ruta_mapa, carpeta_corpus, salida_csv, ruta_seccione
                 'pagina_fin_no_en_mapa': c.get('pagina_fin_no_en_mapa', 0),
                 'fallo_cruza_archivos': c.get('fallo_cruza_archivos', 0),
             })
-    emit(f"Resumen por tomo: {resumen_path}  ({len(por_tomo)} filas)")
+    emit(f"Resumen por tomo: {_ruta_para_log(resumen_path)}  ({len(por_tomo)} filas)")
 
     # CSV de huérfanos: solo los que no tienen status='ok' ni 'ok_cortado_en_indice'
     huerfanos_path = salida_csv_path.with_name(salida_csv_path.stem + '_huerfanos.csv')
     huerfanos = [r for r in resultados if r['status'] not in ('ok', 'ok_cortado_en_indice')]
     with open(huerfanos_path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=columnas)
+        writer = csv.DictWriter(f, fieldnames=columnas, lineterminator="\n")
         writer.writeheader()
         writer.writerows(huerfanos)
-    emit(f"Huérfanos (status != ok): {huerfanos_path}  ({len(huerfanos)} filas)")
+    emit(f"Huérfanos (status != ok): {_ruta_para_log(huerfanos_path)}  ({len(huerfanos)} filas)")
 
     # Log a archivo
-    with open(log_path, 'w', encoding='utf-8') as f:
+    with open(log_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(log_lines))
     print(f"Log: {log_path}")
 

@@ -36,7 +36,7 @@ Asume que construir_catalogo.py está en la misma carpeta que este script
 (usa su función extraer_tomo_de_filename).
 """
 
-__version__ = "1.02"  # H236: el catalogo es obligatorio; sin catalogo (ruta inexistente o sin filas) sale con error y no escribe nada. Con catalogo la salida es byte a byte la de 1.01. // 1.01 H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
+__version__ = "1.03"  # H237 (M70): los cinco CSV y el log se escriben con fin de línea Unix en cualquier sistema, y el log guarda las rutas relativas a la raíz del repo y con '/' (antes, como se pasaban por argumento, con la barra del sistema). Los CSV regenerados salen byte a byte iguales a los del repo; en el log cambian 5 líneas (la barra de las rutas). // 1.02 H236: el catalogo es obligatorio; sin catalogo (ruta inexistente o sin filas) sale con error y no escribe nada. Con catalogo la salida es byte a byte la de 1.01. // 1.01 H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
 
 
 import csv
@@ -514,6 +514,21 @@ def _exigir_catalogo(ruta_catalogo):
     sys.exit(1)
 
 
+# H237 (M70): raíz del repo, para escribir en el log rutas que no dependan del disco.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _ruta_para_log(ruta):
+    """Ruta tal como va al log: relativa a la raíz del repo y con '/', para que
+    el log salga igual desde cualquier disco y cualquier carpeta de trabajo.
+    Si la ruta queda fuera del repo, va como se pasó, con '/'."""
+    p = Path(ruta)
+    try:
+        return p.resolve().relative_to(_REPO_ROOT).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
 def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
     # v1.02: antes de tocar el disco. Sin catalogo no se escribe nada.
     rangos_catalogo, paginas_catalogo = _exigir_catalogo(ruta_catalogo)
@@ -530,7 +545,7 @@ def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
         print(s)
         log_lines.append(s)
 
-    emit(f"Carpeta corpus: {carpeta_corpus}")
+    emit(f"Carpeta corpus: {_ruta_para_log(carpeta_corpus)}")
     emit(f"Archivos a procesar: {len(archivos)}")
     if descartados:
         emit(f"Archivos descartados ({len(descartados)}):")
@@ -648,10 +663,11 @@ def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
     # Escribir mapa principal
     with open(salida_csv_path, 'w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(
-            f, fieldnames=['tomo', 'archivo', 'linea_header', 'pagina'])
+            f, fieldnames=['tomo', 'archivo', 'linea_header', 'pagina'],
+            lineterminator="\n")
         writer.writeheader()
         writer.writerows(filas_csv)
-    emit(f"\nCSV escrito: {salida_csv_path}  ({len(filas_csv)} filas)")
+    emit(f"\nCSV escrito: {_ruta_para_log(salida_csv_path)}  ({len(filas_csv)} filas)")
 
     # Escribir resumen por archivo
     resumen_path = salida_csv_path.with_name(salida_csv_path.stem + '_resumen.csv')
@@ -661,7 +677,7 @@ def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
             'monotonia_pct', 'dup_filtrados', 'outliers_filtrados',
             'n_gaps_grandes', 'n_paginas_duplicadas_postfiltro',
             'n_pares_fuera_de_orden', 'anomalias',
-        ])
+        ], lineterminator="\n")
         writer.writeheader()
         for d, (ruta, tomo) in zip(diagnosticos, archivos):
             # n_dup y n_out por archivo: hay que mirar filas_filtradas
@@ -683,37 +699,39 @@ def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
                 'n_pares_fuera_de_orden': len(d.get('fuera_de_orden', [])),
                 'anomalias': ' | '.join(d['anomalias']) if d['anomalias'] else '',
             })
-    emit(f"Resumen escrito: {resumen_path}  ({len(diagnosticos)} filas)")
+    emit(f"Resumen escrito: {_ruta_para_log(resumen_path)}  ({len(diagnosticos)} filas)")
 
     # Escribir filtradas
     filtradas_path = salida_csv_path.with_name(salida_csv_path.stem + '_filtradas.csv')
     with open(filtradas_path, 'w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=[
-            'tomo', 'archivo', 'linea_header', 'pagina', 'motivo'])
+            'tomo', 'archivo', 'linea_header', 'pagina', 'motivo'],
+            lineterminator="\n")
         writer.writeheader()
         writer.writerows(filas_filtradas)
-    emit(f"Filtradas escritas: {filtradas_path}  ({len(filas_filtradas)} filas)")
+    emit(f"Filtradas escritas: {_ruta_para_log(filtradas_path)}  ({len(filas_filtradas)} filas)")
 
     # B116: escribir inferidas (headers sinteticos) para trazabilidad
     inferidas_path = salida_csv_path.with_name(salida_csv_path.stem + '_inferidas.csv')
     with open(inferidas_path, 'w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=[
-            'tomo', 'archivo', 'linea_header', 'pagina'])
+            'tomo', 'archivo', 'linea_header', 'pagina'], lineterminator="\n")
         writer.writeheader()
         writer.writerows(filas_inferidas)
-    emit(f"Inferidas escritas: {inferidas_path}  ({len(filas_inferidas)} filas)")
+    emit(f"Inferidas escritas: {_ruta_para_log(inferidas_path)}  ({len(filas_inferidas)} filas)")
 
     # B116: paginas de catalogo en region resoluble pero sin banner (cobertura)
     sin_banner_path = salida_csv_path.with_name(salida_csv_path.stem + '_sin_banner.csv')
     with open(sin_banner_path, 'w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=[
-            'tomo', 'archivo', 'pagina', 'region_lo', 'region_hi'])
+            'tomo', 'archivo', 'pagina', 'region_lo', 'region_hi'],
+            lineterminator="\n")
         writer.writeheader()
         writer.writerows(filas_sin_banner)
-    emit(f"Sin-banner escritas: {sin_banner_path}  ({len(filas_sin_banner)} filas)")
+    emit(f"Sin-banner escritas: {_ruta_para_log(sin_banner_path)}  ({len(filas_sin_banner)} filas)")
 
     # Escribir log
-    with open(log_path, 'w', encoding='utf-8') as f:
+    with open(log_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(log_lines))
     print(f"Log escrito: {log_path}")
 

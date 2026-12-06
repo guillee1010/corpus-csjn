@@ -39,9 +39,22 @@ Escribe `output/parser/_manifest.json` con la procedencia COMPLETA de la cadena:
 No toca ningún CSV -> golden intacto -> check_regresion [CLEAN] por construcción.
 
 Modos:
-  (sin flag)  genera / sobreescribe el manifiesto.
+  (sin flag)  genera / sobreescribe el manifiesto. Antes de sellar corre el candado
+              de fin de línea (H237, M70): si alguno de los archivos que se sellan
+              trae fin de línea de Windows (CRLF), NO sella, nombra cada archivo y
+              sale con código 3. El candado solo lee: no convierte nada.
   --verify    re-hashea corpus+vocabularios+inputs+outputs y los compara contra el
               manifiesto; sale con código != 0 si algo no coincide (red de integridad).
+              Si un archivo que no coincide trae fin de línea de Windows, lo dice.
+
+Por qué el candado: el sello es el sha256 de los bytes de cada archivo, y el
+repositorio (`.gitattributes`) y Dataverse los guardan con fin de línea Unix. Un
+archivo sellado con fin de línea de Windows tiene otro sha256 que el mismo archivo
+en un clon, y el sello no cierra fuera del disco donde se hizo. Con el candado,
+el sello solo se puede hacer sobre archivos que son iguales en cualquier disco.
+
+Exit codes: 0 OK · 1 --verify con discrepancias · 2 --verify sin manifiesto ·
+3 candado de fin de línea (no se selló).
 
 Uso:
     python scripts/pipeline/generar_manifiesto.py
@@ -58,7 +71,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.9"  # H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
+__version__ = "1.10"  # H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
 
 # csjn_casos.csv tiene campos de texto grandes (considerando_text). Subimos el
 # límite de campo de csv a un valor amplio pero seguro en Windows (sys.maxsize
@@ -146,6 +159,66 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def contar_crlf(path: Path) -> int:
+    """Cantidad de fines de línea de Windows (la secuencia CR LF) en el archivo.
+    Lee en binario y por bloques; cuenta también el par que queda partido entre
+    dos bloques."""
+    n, cr_pendiente = 0, False
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            if cr_pendiente and chunk[:1] == b"\n":
+                n += 1
+            n += chunk.count(b"\r\n")
+            cr_pendiente = chunk.endswith(b"\r")
+    return n
+
+
+def archivos_que_se_sellan() -> list[tuple[str, Path]]:
+    """(sección del manifiesto, ruta) de cada archivo que entra al sello, en el
+    orden del manifiesto. Misma derivación que construir_manifiesto()."""
+    return ([("corpus", CORPUS_DIR / n) for n in fuentes_corpus()]
+            + [("vocabularios", VOCAB_DIR / n) for n in VOCABULARIOS]
+            + [("inputs", OUTPUT_DIR / p) for p, _ in INPUTS]
+            + [("outputs", OUTPUT_DIR / p) for p, _ in OUTPUTS])
+
+
+def candado_fin_de_linea() -> list[tuple[str, str, int]]:
+    """H237 (M70). Devuelve (sección, ruta relativa, cantidad de CRLF) de cada
+    archivo que se sella y trae fin de línea de Windows. Lista vacía = se puede
+    sellar. Solo lee. Un archivo que falta no es asunto del candado: lo informa
+    entrada_artefacto() al sellar."""
+    hallados = []
+    for seccion, path in archivos_que_se_sellan():
+        if not path.exists():
+            continue
+        n = contar_crlf(path)
+        if n:
+            hallados.append((seccion, path.relative_to(REPO_ROOT).as_posix(), n))
+    return hallados
+
+
+def sellar() -> int:
+    """Candado y, si pasa, sello. Con el candado en falta no se escribe nada."""
+    hallados = candado_fin_de_linea()
+    if hallados:
+        print(f"[CANDADO] NO se sella: {len(hallados)} archivo(s) de los que se sellan "
+              f"traen fin de línea de Windows (CRLF).")
+        for seccion, ruta, n in hallados:
+            print(f"  - [{seccion}] {ruta}  ({n} fines de línea de Windows)")
+        print("  El sello guarda el sha256 de los bytes de cada archivo, y el repositorio y\n"
+              "  Dataverse los guardan con fin de línea Unix: sellado así, no cerraría en\n"
+              "  ningún otro disco. El manifiesto NO se tocó. Este candado no convierte nada.\n"
+              "  Cómo se arregla (deja cada archivo igual al del repositorio y muestra la\n"
+              "  comprobación de antes y de después):\n"
+              "      python scripts/auxiliares/normalizar_fin_de_linea.py            (solo lee)\n"
+              "      python scripts/auxiliares/normalizar_fin_de_linea.py --convertir\n"
+              "  Un archivo generado (intermedio o CSV) también se corrige volviendo a correr\n"
+              "  su etapa, que escribe con fin de línea Unix. Detalle en CODEBOOK §12.")
+        return 3
+    escribir(construir_manifiesto())
+    return 0
 
 
 def contar_filas_csv(path: Path) -> int:
@@ -289,6 +362,12 @@ def escribir(m: dict) -> None:
                   f"{info['sha256'][:12]}…  v{info['generator_version']}")
 
 
+def _nota_crlf(path: Path) -> str:
+    """Aclaración para una discrepancia de --verify: dice si el archivo del disco
+    trae fin de línea de Windows (la causa más común de un sha256 distinto)."""
+    return " — el archivo del disco trae fin de línea de Windows (CRLF)" if contar_crlf(path) else ""
+
+
 def _verificar_seccion_digest(seccion: dict, etiqueta: str) -> list[str]:
     """Verifica una sección autorada (corpus / vocabularios): sha256 por archivo
     (localiza CUÁL cambió) + huella única (detecta "cambió algo")."""
@@ -304,7 +383,8 @@ def _verificar_seccion_digest(seccion: dict, etiqueta: str) -> list[str]:
         if h != info["sha256"]:
             problemas.append(
                 f"{nombre}: sha256 no coincide "
-                f"(manifiesto {info['sha256'][:12]}… / disco {h[:12]}…)")
+                f"(manifiesto {info['sha256'][:12]}… / disco {h[:12]}…)"
+                + _nota_crlf(path))
     if files and len(disco) == len(files):
         recalc = digest_conjunto(disco)
         if recalc != seccion.get("digest"):
@@ -338,7 +418,8 @@ def verificar() -> int:
             if h != info["sha256"]:
                 problemas.append(
                     f"{nombre}: sha256 no coincide "
-                    f"(manifiesto {info['sha256'][:12]}… / disco {h[:12]}…)")
+                    f"(manifiesto {info['sha256'][:12]}… / disco {h[:12]}…)"
+                    + _nota_crlf(path))
 
     if problemas:
         print("[INTEGRIDAD] discrepancias:")
@@ -354,7 +435,7 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true",
                     help="comparar artefactos contra el manifiesto existente (read-only)")
     args = ap.parse_args()
-    return verificar() if args.verify else (escribir(construir_manifiesto()) or 0)
+    return verificar() if args.verify else sellar()
 
 
 if __name__ == "__main__":

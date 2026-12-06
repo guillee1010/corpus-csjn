@@ -21144,3 +21144,114 @@ En ningún paso hizo falta mirar el código.
 ### H236-08 — Adenda: un sello hecho antes del merge
 
 El operador corrió los pasos del re-sello antes de que el PR estuviera en `main` (el asistente se los había dado en el mismo mensaje en que pedía la autorización del merge). Quedó en `main` un commit con el mensaje “H236: re-sello del manifest (detectar_paginas 1.02)” que cambió dos renglones de `_manifest.json`, `generated_at` y `git.commit`. Ninguna huella cambió, y ese sello sigue declarando `detectar_paginas.py` 1.01 porque la 1.02 todavía no estaba en el disco del operador. El mensaje de ese commit no describe lo que selló. No se revierte. El sello que declara la 1.02 es el que el operador hace después del merge de este PR.
+
+## H237 — Que el sello cierre en cualquier disco (2026-12-05)
+
+**Objetivo:** que `generar_manifiesto.py --verify` dé [CLEAN] en el disco del operador, en un clon limpio de Linux y en el paquete de Dataverse, con el sha256 común de cada archivo y sin reglas especiales (M70).
+
+Al abrir: `main` en `7d1ba63` (re-sello de H236), el mismo commit sobre el que midió H236. Parser v45.0, `detectar_paginas.py` 1.02, `construir_catalogo.py` 1.04, `cruzar_catalogo_y_mapa.py` 1.0, `generar_manifiesto.py` 1.9, `correr_pipeline.py` 1.2. D1 tomada por el operador el 5/12/2026, al cierre de H236 (opción b con candado). Sesión en el clon del asistente (Linux, Python 3.13.18, pandas 3.0.5), rama `h237-sello-fin-de-linea-unix`. Nada se corrió en el disco del operador.
+
+### H237-01 — U0, decisiones del operador
+
+1. D2, qué hace el orquestador si la verificación falla. Opción b, aplicada a la corrida normal, que deja de sellar.
+2. D3, qué dice el manifest sobre el código. Opción a en esta sesión (texto en el CODEBOOK). La b queda para una sesión propia.
+3. Los dos logs versionados. Opción c, dejan de guardar rutas que dependan del disco. El operador aceptó la excepción a la regla de no tocar los intermedios del repo.
+4. Alcance del candado. Opción a, solo los 65 archivos que se sellan.
+
+### H237-02 — U1, el estado vuelto a medir
+
+- Clon limpio: coinciden 16 de 65 huellas y 16 de 65 tamaños. `--verify` sale con código 1 y 50 diferencias (los 46 `.md`, `catalogo.csv`, `secciones_indices.csv`, `fallos_localizados.csv` y la huella conjunta del corpus). Ninguno de los 65 archivos tiene un byte CR.
+- Simulación del disco del operador (esos 49 archivos pasados a fin de línea de Windows): 65 de 65 huellas y 65 de 65 tamaños, `--verify` [CLEAN] 65, y `git status` muestra los 49 como modificados. Es una simulación, el disco del operador no se vio.
+- Las tres etapas iniciales en un clon con los comandos del README: coinciden 18 de 65. Los ocho CSV versionados salen iguales a los del repo salvo el fin de línea. Los dos logs cambian en 11 líneas (6 y 5), solo en la barra de las rutas.
+- El orquestador en ese clon: ve fallar la verificación, vuelve a sellar y termina con código 0 en 160 s. El manifest publicado queda pisado. Los diez CSV, 10 de 10 iguales al sello publicado.
+
+### H237-03 — U2, las tres etapas iniciales con fin de línea Unix
+
+`construir_catalogo.py` 1.04 → 1.05, `detectar_paginas.py` 1.02 → 1.03, `cruzar_catalogo_y_mapa.py` 1.0 → 1.1. Los diez escritores de CSV (2, 5 y 3) fijan `lineterminator="\n"` y los dos logs se abren con `newline="\n"`. Los logs escriben las rutas con `_ruta_para_log()`, relativa a la raíz del repo y con `/`; fuera del repo, la ruta como se pasó.
+
+- Regenerados en un clon con los comandos del README, los ocho CSV versionados tienen el mismo sha256 que los del repo y cero bytes CR. `git status` muestra solo los dos logs.
+- Los dos logs nuevos se versionaron. Salen idénticos corriendo desde la raíz, desde `scripts/pipeline` con rutas `../../` y con rutas absolutas.
+- Test nuevo `scripts/tests/test_fin_de_linea_etapas_iniciales.py`: 23 comprobaciones que pasan. Contra los scripts de `main` fallan 20.
+- Los tests viejos de las tres etapas dan lo mismo en `main` y en la rama (con `PYTHONPATH=scripts/pipeline`): `test_detectar_paginas.py` 31 pasan, `test_construir_catalogo.py` 2 fallan de 19, `test_cruzar_catalogo_y_mapa.py` 7 fallan de 8. No se tocaron.
+
+### H237-04 — U3, el candado
+
+`generar_manifiesto.py` 1.9 → 1.10. Antes de sellar, `candado_fin_de_linea()` cuenta las secuencias CR LF en los 65 archivos. Si hay alguna, no sella, nombra cada archivo con su sección y sale con código 3. Solo lee. La marca que se busca es CR LF y no cualquier CR, porque es la que git convierte y la que hace distinta la huella entre discos. `--verify` agrega un aviso en cada discrepancia cuyo archivo trae CR LF. Formato del manifest sin cambios (4). Test nuevo `scripts/tests/test_candado_fin_de_linea.py`, 9 comprobaciones que pasan.
+
+### H237-05 — U4, el orquestador
+
+`correr_pipeline.py` 1.2 → 1.3. `gate_manifest(sellar)`: la corrida normal y `--solo-derivers` verifican y no sellan; si la verificación falla, abortan con código 4 y el manifest intacto. `--regolden` sigue sellando y aborta si el candado impide el sello. Corrido en clones descartables de la rama:
+
+- corrida normal con el sello publicado: código 4, manifest intacto;
+- `--regolden` con `vocab_objeto.csv` pasado a fin de línea de Windows: el candado lo nombra, la corrida aborta, manifest intacto;
+- `--regolden` con todo en fin de línea Unix: sella y verifica [CLEAN] 65 (65 de 65 huellas y tamaños contra el propio clon);
+- corrida normal sobre ese sello: [CLEAN], no vuelve a sellar, código 0.
+
+### H237-06 — U5, la herramienta de conversión
+
+`scripts/auxiliares/normalizar_fin_de_linea.py` v0.1, nuevo. Toma de `git ls-files --eol` los archivos versionados que en el disco tienen fin de línea de Windows y que `.gitattributes` declara con fin de línea Unix. Sin `--convertir` solo lee e informa, para cada uno, si su contenido sin los CR es el del repositorio (identificador de git calculado sobre el contenido contra el del índice). Con `--convertir` reescribe solo esos y vuelve a medir. No usa tuberías de la consola, a diferencia del candidato de H236 (`git ls-files -z | git checkout-index`).
+
+Probado en la simulación (53 archivos pasados a fin de línea de Windows, más un vocabulario con una edición sin commitear): 53 de 53 convertidos, con el mismo sha256 que un clon limpio y cero marcas de Windows; el archivo editado quedó sin tocar y listado, con código de salida 1; segunda pasada sin nada que hacer, código 0; `git status` sin cambios. No está probado en Windows.
+
+### H237-07 — Pruebas de aceptación 3 y 4 (las que no dependen del sello del operador)
+
+- Prueba 4, el candado. En un clon de la rama, una marca de Windows en un archivo de cada sección (`corpus/LibroVol340_2.md`, `_meta/vocab_materia/vocab_partes.csv`, `output/mapa/mapa_paginas.csv`, `output/parser/csjn_casos_votos.csv`). En los cuatro casos el generador no sella, sale con código 3, nombra el archivo y deja el manifest y el archivo como estaban. Sin marcas, sella con código 0 y `--verify` da [CLEAN] 65.
+- Prueba 3, sobre la rama y con el sello publicado. Clon limpio, pasos 2 a 10 del README: las nueve etapas con código 0, los diez CSV iguales al sello, `git status` con 0 archivos modificados. El orquestador en ese clon no vuelve a sellar; termina con código 4 porque el sello publicado todavía es el anterior. Con un sello hecho con fin de línea Unix termina en [CLEAN] con código 0 (H237-05). Se repite sobre el `main` final.
+- Las pruebas 1 y 2 dependen del sello del operador y quedan para después.
+
+### H237-08 — Documentación y deuda
+
+- `README.md`, `_meta/dataverse/README.md`, `MAPA.md` y `scripts/pipeline/README.md`: versiones nuevas, el orquestador que no sella y el fin de línea de las etapas iniciales. Los dos README dicen que el sello publicado es anterior al cambio y que `--verify` todavía informa 49 diferencias en un clon. Ninguno dice que el sello cierra en cualquier disco.
+- `CODEBOOK.md` 4.1 → 4.2: §12 suma “Line endings of the sealed files” y “What the manifest says about the code” (D3, opción a).
+- `deuda/DECISIONES.md`: D1, D2 y D3 tomadas. `deuda/M70.md`: fix implementado, pendiente del sello del operador; sigue abierta y sin decisión pendiente. Tablero regenerado.
+- `_meta/documentacion/versiones_historicas.csv`: tres filas (la mención de `detectar_paginas.py` v1.02 en `MAPA.md` y las dos de `generar_manifiesto.py` v1.9, que se quitan cuando el operador vuelva a sellar).
+
+### H237-09 — Anotado y no abierto
+
+- En un clon limpio el sello guarda `git.dirty` falso. El `dirty` siempre verdadero de los sellos anteriores viene del disco donde se sellan, no del generador. La causa en el disco del operador no se vio.
+- H236 reconstruyó que `mapa_paginas.csv` está con fin de línea Unix en el disco del operador, aunque `detectar_paginas.py` lo escribía con el de Windows hasta 1.02. No se sabe por qué.
+- `--verify` no compara tamaños. Con la huella igual el tamaño es igual, así que no se agregó.
+- `check_version_bump.py` compara cada commit contra el anterior. Un segundo commit del mismo PR que toca un script ya subido de versión queda marcado; con el merge en un solo commit no pasa.
+- Los 9 tests viejos que fallan en `main` son 7 de `test_cruzar_catalogo_y_mapa.py` y 2 de `test_construir_catalogo.py`, no 9 del primero.
+- La tabla de `scripts/pipeline/README.md` sigue con versiones viejas en otros renglones (parser 24.0, entre otros). Solo se corrigieron los tres de las etapas iniciales.
+- Cuando la corrida normal aborta con código 4, la alerta de corpus-drift que sale antes termina con “La corrida sigue”.
+- El encabezado de `deuda/DECISIONES.md` dice que ninguna decisión está tomada.
+- El skill de cierre describe la corrida normal como la que vuelve a sellar. Desde `correr_pipeline.py` 1.3 no lo hace, y el sello de un cambio de deriver se hace con `generar_manifiesto.py`.
+- Nada de esta sesión se probó en Windows.
+
+### H237 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0 sin cambios; `construir_catalogo.py` 1.05, `detectar_paginas.py` 1.03, `cruzar_catalogo_y_mapa.py` 1.1, `generar_manifiesto.py` 1.10, `correr_pipeline.py` 1.3. Los diez CSV canónicos, los archivos intermedios (salvo 11 líneas de los dos logs), el golden y el manifest, sin tocar. Sin regolden.
+- **sha256 de los diez CSV (prefijos), iguales en `main` y en el clon después de regenerarlos:** casos `fc9b06a3ed05`, editorial `30a6da652e3a`, epilogo `a52eaa608fe5`, materia `6bffc214c8f6`, normas `f432251cdc37`, partes `8e06125a0710`, recursos `80a2dff6fa1d`, textos `00f42ea1dba9`, votos `f88f9eaddc25`, zonas `c3d7d6d7e055`.
+- **Manifest:** el de H236 (generador 1.9), con 49 huellas calculadas con fin de línea de Windows. En un clon coinciden 16 de 65.
+- **Candados:** `check_documentacion` CLEAN con 20 avisos (los mismos 20 de antes), `actualizar_codebook.py --check` CLEAN, `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, tablero de deuda CLEAN.
+- **Deuda:** 151 abiertas. M70 sigue abierta.
+- **Pendiente del operador, después del merge:** convertir su disco con `normalizar_fin_de_linea.py`, comprobar, sellar, verificar, commit y push. Después, las pruebas de aceptación 1 y 2, el texto final de los dos README y el cierre de M70.
+
+**Scripts cambiados:** `scripts/pipeline/construir_catalogo.py` 1.05, `detectar_paginas.py` 1.03, `cruzar_catalogo_y_mapa.py` 1.1, `generar_manifiesto.py` 1.10, `correr_pipeline.py` 1.3. Nuevos: `scripts/auxiliares/normalizar_fin_de_linea.py` 0.1, `scripts/tests/test_fin_de_linea_etapas_iniciales.py`, `scripts/tests/test_candado_fin_de_linea.py`. Scratch de la sesión, fuera del repo: los scripts de medición y de simulación y los registros de las pruebas.
+
+**Commits:** 5 en el PR (las tres etapas iniciales con su test y los dos logs; el candado y el orquestador con su test; la herramienta de conversión; la documentación con las decisiones y M70; el cierre con esta entrada).
+
+### H237-10 — El disco del operador, visto
+
+El operador corrió en su disco, con `main` en `7d1ba63`, los comandos de solo lectura que le pasó el asistente (`git status`, `git ls-files --eol` y versiones). Es la primera vez que se ve ese disco; hasta acá era una reconstrucción.
+
+- `git status` no muestra ningún archivo versionado como modificado. Hay dos carpetas sin versionar, `_meta/prompts y decisiones/` y `_meta/prompts_continuacion/Prompts post H230/`.
+- `core.autocrlf` es `true`. Git 2.54.0 para Windows y Python 3.14.4 (la cadena se había probado con 3.13.18).
+- 217 archivos versionados tienen fin de línea de Windows en el disco. De los 65 que se sellan son 49, los mismos que reconstruyó H236: 46 `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv`. `mapa_paginas.csv`, los vocabularios y los diez CSV están con fin de línea Unix.
+- Los otros 168 no se sellan: 145 en `estadisticas/`, 11 en `archivo/`, `catalogo_volumenes.csv`, `mapa_paginas_filtradas.csv`, `fallos_localizados_huerfanos.csv`, `fallos_localizados_resumen.csv`, `fallos_localizados_log.txt`, dos tablas de `output/validacion/`, tres scripts (`cruzar_catalogo_y_mapa.py`, `parser_editorial.py` y `generar_catalogo_volumenes.py`), `auditar_sincro.ps1`, que el repo guarda así a propósito, y `_manifest.json`.
+- `_manifest.json` no tiene regla en `.gitattributes`. El generador lo escribe con el fin de línea del sistema y llega al repo con fin de línea Unix porque `core.autocrlf` del operador lo convierte. No se sella a sí mismo. Anotado, no abierto.
+- De acá sale la causa del `dirty` siempre verdadero (H237-09): el generador usa `git status --porcelain`, que también lista las carpetas sin versionar.
+- Sobre `mapa_paginas.csv` con fin de línea Unix (H237-09), lo que se ve es compatible con que los archivos que llegan por `git pull` quedan con fin de línea Unix y los que genera el operador, con el de Windows. No se comprobó archivo por archivo.
+
+Alcance de la conversión, decidido con este dato: `corpus`, `output/catalogo`, `output/localizacion` y `output/mapa`. Lo demás queda como está, porque no se sella y el repo ya lo guarda con fin de línea Unix. `normalizar_fin_de_linea.py` suma un aviso cuando un archivo no se puede reescribir (en Windows, si otro programa lo tiene abierto) y lo deja como estaba.
+
+### H237-11 — Ensayo de los pasos del operador sobre una simulación de su disco
+
+Simulación armada con lo que se vio en H237-10: clon de `main` en `7d1ba63`, `core.autocrlf` en `true`, los 46 `.md` sellados y otros 16 archivos pasados a fin de línea de Windows, el índice de git refrescado para que `git status` no los muestre (como en el disco del operador) y una carpeta sin versionar. En ese estado `--verify` da [CLEAN] 65 contra el sello publicado.
+
+- Primer ensayo. Después de convertir, `git status` mostraba los 53 archivos como modificados, aunque su contenido era el del repo. Git recuerda el tamaño de cada archivo y, si cambió, lo da por modificado sin comparar el contenido. `normalizar_fin_de_linea.py` ahora hace `git add` de cada archivo convertido, que no agrega ningún cambio y actualiza ese tamaño.
+- Segundo ensayo, completo. `git pull`; lectura (53 archivos con el mismo contenido que el repo, 0 con contenido distinto); conversión (53 de 53, `git status` con 0 modificados y nada en espera de commit); las tres etapas iniciales (`git status` sin cambios); sello con código 0; `--verify` [CLEAN] 65; commit del manifest solo.
+- Sobre ese commit, ensayo de las pruebas 1 y 2. Clon limpio: [CLEAN] 65, 65 de 65 huellas y 65 de 65 tamaños. Paquete de Dataverse armado con `preparar_bundle_dataverse.py` y reducido a los 97 archivos de la lista, sin regenerar nada: el generador corre adentro, [CLEAN] 65, 65 de 65 huellas y tamaños.
+
+Es un ensayo en Linux. Las pruebas 1 y 2 valen cuando se corran contra el sello del operador. El PR quedó con 7 commits (se sumaron H237-10 con el aviso de archivo abierto, y el refresco de git con esta entrada).

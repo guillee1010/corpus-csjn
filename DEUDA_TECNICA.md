@@ -154,7 +154,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 |---|---|---|---|---|---|---|
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M51](deuda/M51.md) | Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) | abierta |  | sin medir | D9 | sí |
-| [M70](deuda/M70.md) | El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix | abierta |  | sin medir | D1 | sí |
+| [M70](deuda/M70.md) | El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix | abierta |  | sin medir |  | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
 ### El resto, por componente (103)
