@@ -168,8 +168,8 @@ def main():
     for per in ("2006-2014", "2015-2021", "2022-2026", "sin_fecha_o_anterior", "total"):
         t = sum(cob[per].values())
         filas_cob.append({"periodo": per, "fallos_corpus": t, **{m: cob[per][m] for m in MOTIVOS},
-                          "pct_comparados": round(100 * cob[per]["comparado"] / t, 1) if t else ""})
-        print(f"  {per:21s} {t:5d} · " + " · ".join(f"{m} {cob[per][m]}" for m in MOTIVOS) + f" · {filas_cob[-1]['pct_comparados']}%")
+                          "prop_comparados": round(cob[per]["comparado"] / t, 4) if t else ""})
+        print(f"  {per:21s} {t:5d} · " + " · ".join(f"{m} {cob[per][m]}" for m in MOTIVOS) + (f" · {100 * cob[per]['comparado'] / t:.1f}%" if t else ""))
 
     OUT.mkdir(parents=True, exist_ok=True)
     def esc(nombre, rows, meta=None):

@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 154 archivos en `deuda/` (107 abiertas, 13 diseñadas, 22 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 154 archivos en `deuda/` (106 abiertas, 13 diseñadas, 23 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -140,10 +140,10 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M58](deuda/M58.md) | Canal DICTAMEN para materia: exportar `dictamen_text` (4ª columna de textos.csv) + tier dictamen en `derivar_materia` | en_validacion | `materia`, `dictamen_text` | sin medir |  |  |
 | [M64](deuda/M64.md) | Mapeo Anuario→`materia` como CAPA DE REPORTE (`anuario_mapeo.csv` nunca formalizado) | abierta | `materia` | sin medir |  |  |
 | [M65](deuda/M65.md) | Unificación RE_CALIFICADOR / RE_CALIFICADOR_FIRMA (radio por medir) | abierta | `posiciones` | radio sin medir (H216) |  |  |
-| [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,960 [0,950; 0,969] en posiciones 2006-2026 (H221) |  |  |
+| [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,989 [0,984; 0,994] en 10.348 posiciones de 2.491 fallos (v45.0, H235) |  |  |
 | [M67](deuda/M67.md) | `mayoria` = voto que ENCABEZA aunque tenga una sola firma: derivar el tamaño del bloque encabezante | abierta | `posiciones`, `voting_pattern` | 295 de 5.732 fallos con voto de cabeza sin mayoría absoluta (v45.0, H230) | D15 |  |
 | [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 36 filas en 25 fallos en el candado por juez (v45.0, H230) |  |  |
-| [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | abierta |  | 212 de 2.480 fallos con conjuntos de jueces distintos (H227) | D5 | sí |
+| [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  | sí |
 | [M71](deuda/M71.md) | Control de palabras: la suma de `wc_voto` de los votos distintos de un fallo tiene que dar `wc_votos` | abierta | `wc_voto`, `wc_votos` | cierra en 2.176 de 2.190 fallos con votos separados; no cierran 14 (v45.0, H230) |  |  |
 | [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 1.076 de 5.894 filas con materia_fuente sin_ancla (v45.0, H233) | D17 |  |
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | abierta | `dictamen_presente`, `dictamen_text` | gold ciego construido; deriver sin diseñar (H119) | D11 |  |
@@ -156,7 +156,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M51](deuda/M51.md) | Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) | abierta |  | sin medir | D9 | sí |
 | [M70](deuda/M70.md) | El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix | abierta |  | sin medir | D1 | sí |
-| [M72](deuda/M72.md) | El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion | abierta |  | 16 fallos (H230) | D6 | sí |
+| [M72](deuda/M72.md) | El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion | abierta |  | 16 fallos (H230) |  | sí |
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
