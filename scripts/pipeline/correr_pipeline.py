@@ -404,8 +404,9 @@ def gate_manifest(sellar: bool):
     if rc_sello == 3:
         abort("generar_manifiesto NO selló: candado de fin de línea (los "
               "archivos están nombrados arriba). El golden ya quedó congelado; "
-              "el manifest NO se tocó. Corregir el fin de línea (CODEBOOK §12) "
-              "y sellar con: python scripts/pipeline/generar_manifiesto.py", 1)
+              "el manifest NO se tocó. Corregir el fin de línea con "
+              "scripts/auxiliares/normalizar_fin_de_linea.py y sellar con: "
+              "python scripts/pipeline/generar_manifiesto.py", 1)
     if rc_sello != 0:
         abort("generar_manifiesto (sello) falló.", 1)
     if correr(CMD_VERIFY, "manifest --verify (post-sello)") != 0:

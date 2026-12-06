@@ -210,7 +210,12 @@ def sellar() -> int:
         print("  El sello guarda el sha256 de los bytes de cada archivo, y el repositorio y\n"
               "  Dataverse los guardan con fin de línea Unix: sellado así, no cerraría en\n"
               "  ningún otro disco. El manifiesto NO se tocó. Este candado no convierte nada.\n"
-              "  Cómo se arregla: CODEBOOK §12, «Fin de línea de los archivos sellados».")
+              "  Cómo se arregla (deja cada archivo igual al del repositorio y muestra la\n"
+              "  comprobación de antes y de después):\n"
+              "      python scripts/auxiliares/normalizar_fin_de_linea.py            (solo lee)\n"
+              "      python scripts/auxiliares/normalizar_fin_de_linea.py --convertir\n"
+              "  Un archivo generado (intermedio o CSV) también se corrige volviendo a correr\n"
+              "  su etapa, que escribe con fin de línea Unix. Detalle en CODEBOOK §12.")
         return 3
     escribir(construir_manifiesto())
     return 0

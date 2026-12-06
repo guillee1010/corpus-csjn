@@ -643,9 +643,23 @@ The dataset is produced by a staged Python pipeline (`scripts/pipeline/`; depend
 4. **`parser.py`** (v45.0) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions, and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
 5. **`extraer_epilogos.py`** and **`extraer_normas.py`** — Epilogue text and cited statutes (`csjn_casos_epilogo.csv`, `csjn_casos_normas.csv`).
 6. **Derivers** — `derivar_recursos.py` plus the M26 classifiers (`clasificador_disposicion.py`, `clasificador_via.py`, `clasificador_admision.py`, `clasificador_causa.py`) produce `csjn_casos_recursos.csv`; `derivar_partes.py` produces `csjn_casos_partes.csv`; `derivar_materia.py` (with the vocabularies in `_meta/vocab_materia/`) produces `csjn_casos_materia.csv`.
-7. **`generar_manifiesto.py`** — Seals the outputs, inputs, corpus and vocabularies in `_manifest.json`.
+7. **`generar_manifiesto.py`** — Seals the outputs, inputs, corpus and vocabularies in `_manifest.json`. It does not seal if one of those files has Windows line endings (see “Line endings of the sealed files” below).
 
-The steps run in this order; step 2 depends on step 1 and step 3 on both. The exact command of each stage, with its arguments, is in the repository's `README.md` (“Cómo reproducir el dataset”) and in the README of the Dataverse package (“Reproducing the dataset”). `correr_pipeline.py` runs steps 4–7 in order with version checks, a regression check against a frozen golden copy and the manifest verification; it needs `scripts/tests/`, which is in the GitHub repository only. Steps 1–3 are run by hand when volumes are added. Reliability validation lives in `scripts/validacion/` (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_confiabilidad.py`).
+The steps run in this order; step 2 depends on step 1 and step 3 on both. The exact command of each stage, with its arguments, is in the repository's `README.md` (“Cómo reproducir el dataset”) and in the README of the Dataverse package (“Reproducing the dataset”). `correr_pipeline.py` runs steps 4–7 in order with version checks, a regression check against a frozen golden copy and the manifest verification; its default run never seals and stops with an error if the files on disk do not match the manifest. It needs `scripts/tests/`, which is in the GitHub repository only. Steps 1–3 are run by hand when volumes are added. Reliability validation lives in `scripts/validacion/` (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_confiabilidad.py`).
+
+### Line endings of the sealed files
+
+`_manifest.json` stores, for each sealed file, the plain SHA-256 of its bytes. The repository (`.gitattributes`) and the Dataverse package keep every text file with Unix line endings (LF), so a hash is the same on every disk only if the file had Unix line endings on the disk where the seal was made. Since H237 three things enforce it:
+
+- every stage writes its files with Unix line endings on every operating system. The parser and the derivers already did; the first three stages do since `construir_catalogo.py` v1.05, `detectar_paginas.py` v1.03 and `cruzar_catalogo_y_mapa.py` v1.1;
+- `generar_manifiesto.py` (v1.10) checks the 65 files before sealing. If any of them contains a Windows line ending (CR LF) it does not seal, names the file and exits with code 3. It only reads and converts nothing;
+- `scripts/auxiliares/normalizar_fin_de_linea.py` (GitHub repository only) lists the versioned files that have Windows line endings on a disk and, with `--convertir`, rewrites those whose content is otherwise identical to the repository's, printing a check of each file before and after.
+
+A manifest sealed by a `generar_manifiesto.py` earlier than v1.10 (the field `manifest_generator_version` tells) was sealed before this rule. The one distributed with parser v45.0 up to H236 stores, for the 46 `corpus/*.md` files and for `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, hashes computed on a copy with Windows line endings. Those 49 hashes do not match the distributed files, although the content is the same (M70).
+
+### What the manifest says about the code
+
+`git.commit` is the commit that was checked out when the seal was made, that is, the code that produced the data. The manifest is committed afterwards, so the commit that carries a given manifest is a later one, normally its child. `git.dirty` is `true` when the working tree had uncommitted changes at that moment. It is `true` whenever the seal follows a run that changed the outputs, because they are committed together with the seal, so `dirty` alone does not tell whether a script was modified. The `__version__` of each script of the chain, recorded in `pipeline_scripts` and in the `generator_version` of each generated file, is the cross-check. The manifest does not store a hash of the scripts.
 
 ### Versioning
 
@@ -682,4 +696,4 @@ Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.js
 
 ---
 
-*Codebook version: 4.1 — corpus-csjn parser v45.0 (H236). Version 4.1: no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*
+*Codebook version: 4.2 — corpus-csjn parser v45.0 (H237). Version 4.2: no change in the data; §12 adds how line endings are kept out of the seal and what the manifest records about the code. Version 4.1 (H236): no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*

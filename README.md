@@ -38,7 +38,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 13.959
 - **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (regolden H229, parser v45.0, corrida local del operador)
 
-Versiones de la cadena: parser `45.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.9` · correr_pipeline `1.2`.
+Versiones de la cadena: parser `45.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.10` · correr_pipeline `1.3`.
 
 ### Validación
 
@@ -120,7 +120,7 @@ corpus-csjn/
 ├── requirements.txt                   ← dependencias de Python (pandas para la cadena; numpy y openpyxl para la validación)
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
-│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.2)
+│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.3)
 │   │   ├── parser.py                  ← parser principal (v45.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
@@ -135,7 +135,7 @@ corpus-csjn/
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.1, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.9)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.10)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
@@ -143,6 +143,8 @@ corpus-csjn/
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
 │   │   └── validar_m68.py · superficie_b177.py · superficie_b179.py
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías)
+│   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
+│   │   └── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden
 │   │   └── test_*.py · gate_manifiesto.py · check_*.py
@@ -194,7 +196,7 @@ corpus/*.md
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.2; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las nueve etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
+El orquestador **`correr_pipeline.py`** (v1.3; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las nueve etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
 
 ## Cómo reproducir el dataset
 
@@ -272,8 +274,8 @@ Tiene que imprimir diez renglones y los diez tienen que empezar con `IGUAL`. Si 
 
 Dos aclaraciones sobre lo que esta comprobación no cubre.
 
-- Los archivos intermedios de los pasos 2 a 4 (`catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv` y `fallos_localizados.csv`) se escriben con fin de línea de Windows en cualquier sistema, y el repositorio los guarda con fin de línea Unix. Su contenido es el mismo, pero su sha256 no coincide con el de un clon. En un clon, `git status` los muestra como modificados después de la corrida y `git diff` no muestra cambios en su contenido (sí en los dos archivos de log, que guardan las rutas usadas). Lo mismo pasa con las huellas de los `.md` del corpus que guarda el sello, que se calcularon en Windows. Por eso `generar_manifiesto.py --verify` informa diferencias fuera de Windows aunque los archivos sean los correctos (M70 en `DEUDA_TECNICA.md`). La comprobación del paso 11 se hace solo sobre los diez CSV, que salen idénticos en los dos sistemas.
-- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, el sello y el candado de documentación. Fuera de Windows vuelve a sellar el manifest por la diferencia de fin de línea, así que para reproducir el dataset se usan los comandos de arriba.
+- Desde H237 las etapas de los pasos 2 a 4 escriben sus archivos con fin de línea Unix en cualquier sistema, igual que el parser. Regenerados, `catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv` y `fallos_localizados.csv` salen byte a byte iguales a los del repositorio, y después de la corrida `git status` no muestra archivos modificados. El sello que está publicado es anterior a ese cambio (lo hizo `generar_manifiesto.py` v1.9, como dice su campo `manifest_generator_version`). Para los 46 `.md` del corpus y para `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` guarda huellas calculadas sobre una copia con fin de línea de Windows, que no coinciden con las de un clon aunque el contenido sea el mismo. Por eso `generar_manifiesto.py --verify` todavía informa diferencias en esos 49 archivos (M70 en `DEUDA_TECNICA.md`). Hasta el próximo sello, la comprobación del paso 11 se hace solo sobre los diez CSV, que salen idénticos en cualquier sistema.
+- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, la verificación del sello y el candado de documentación. Desde la v1.3 no sella en la corrida normal. En un clon, mientras el sello publicado sea el anterior a H237, termina con código 4 y la lista de esos 49 archivos, sin tocar el manifest. Para reproducir el dataset se usan los comandos de arriba.
 
 ## Decisiones metodológicas relevantes
 

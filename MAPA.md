@@ -65,12 +65,12 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.2 desde H231), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.3 desde H237), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
-python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate → manifest
+python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate → verificación del manifest (no sella)
 python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → materia → recursos)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
 python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden + assert + re-sello
@@ -78,7 +78,9 @@ python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: c
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · assert **golden == producción**
-(sha256, los 5 CSV del parser) en toda corrida · manifest verify → sello condicional ·
+(sha256, los 5 CSV del parser) en toda corrida · verificación del manifest en toda corrida
+(desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
+con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre
 último: compara README, CODEBOOK y MAPA con los datos; en `--regolden` un fallo frena
 la corrida con el golden y el sello ya hechos, en la corrida normal solo informa.
@@ -86,6 +88,12 @@ la corrida con el golden y el sello ya hechos, en la corrida normal solo informa
 **Corpus-drift** (H231): si hay `.md` en `corpus/` fuera del universo `source_file`,
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
+
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.10) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 65 trae fin de línea de
+Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
+en cualquier sistema. Para dejar un disco igual al repositorio está
+`scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
 
 **Upstream (orden 1–3: catálogo, páginas, cruce) queda FUERA del orquestador v1:**
 se corre a mano, en ese orden. Los comandos exactos de las nueve etapas, con sus
