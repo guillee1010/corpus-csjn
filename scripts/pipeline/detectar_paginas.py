@@ -16,21 +16,27 @@ Heurística:
   - Las apariciones del número del tomo en medio del cuerpo del texto, sin
     número plausible cerca, no se cuentan.
 
-Uso (PowerShell o cualquier shell):
+Uso (PowerShell o cualquier shell), desde la raíz del repo:
+    python scripts/pipeline/detectar_paginas.py corpus output/mapa/mapa_paginas.csv output/catalogo/catalogo.csv
+
+Forma general:
     python detectar_paginas.py <carpeta_corpus> [<salida_csv>] [<ruta_catalogo>]
 
-Ejemplo:
-    python detectar_paginas.py "G:\\Mi unidad\\corpus_csjn" "G:\\Mi unidad\\mapa_paginas.csv"
-
 Si no se pasa salida_csv, escribe mapa_paginas.csv en el directorio actual.
-Si no se pasa ruta_catalogo, intenta catalogo_v14.csv en el directorio actual
-(la validación cruzada es opcional: si el catálogo no está, se omite).
+Si no se pasa ruta_catalogo, busca ../../output/catalogo/catalogo.csv desde el
+directorio actual (sirve solo si se lo llama parado en scripts/pipeline/).
+
+EL CATÁLOGO ES OBLIGATORIO (v1.02, H236). Esta etapa corre DESPUÉS de
+construir_catalogo.py. Sin catálogo no hay interpolación B116 y el mapa sale
+con 44 headers menos (46.936 filas en lugar de 46.980 sobre el corpus de
+v45.0) sin que nada lo delate, así que el script sale con error y no escribe
+nada si el catálogo no existe o no trae filas.
 
 Asume que construir_catalogo.py está en la misma carpeta que este script
 (usa su función extraer_tomo_de_filename).
 """
 
-__version__ = "1.01"  # H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
+__version__ = "1.02"  # H236: el catalogo es obligatorio; sin catalogo (ruta inexistente o sin filas) sale con error y no escribe nada. Con catalogo la salida es byte a byte la de 1.01. // 1.01 H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
 
 
 import csv
@@ -479,7 +485,39 @@ def descubrir_archivos(carpeta):
     return archivos, descartados
 
 
+def _exigir_catalogo(ruta_catalogo):
+    """
+    v1.02 (H236): el catalogo es obligatorio. Devuelve (rangos, paginas) o sale
+    con error (codigo 1) ANTES de escribir nada si la ruta no existe o no trae
+    filas. Hasta 1.01 la corrida seguia sin interpolacion B116, terminaba con
+    codigo 0 y el mapa salia con 44 headers menos.
+    """
+    rangos = cargar_rangos_catalogo(ruta_catalogo) if ruta_catalogo else {}
+    paginas = cargar_paginas_catalogo(ruta_catalogo) if ruta_catalogo else {}
+    if rangos and paginas:
+        return rangos, paginas
+    if not ruta_catalogo or not Path(ruta_catalogo).exists():
+        motivo = f"no existe: {ruta_catalogo}"
+    else:
+        motivo = f"existe pero no trae filas: {ruta_catalogo}"
+    sys.stderr.write(
+        "ERROR: detectar_paginas.py necesita el catalogo y " + motivo + "\n"
+        "  Esta etapa corre DESPUES de construir_catalogo.py. Sin catalogo el mapa\n"
+        "  sale con menos headers (no hay interpolacion B116) y no se nota.\n"
+        "  Desde la raiz del repo:\n"
+        "    python scripts/pipeline/construir_catalogo.py --input-dir corpus "
+        "--output-catalogo output/catalogo/catalogo.csv "
+        "--output-secciones output/catalogo/secciones_indices.csv\n"
+        "    python scripts/pipeline/detectar_paginas.py corpus "
+        "output/mapa/mapa_paginas.csv output/catalogo/catalogo.csv\n"
+        "  No se escribio ningun archivo.\n")
+    sys.exit(1)
+
+
 def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
+    # v1.02: antes de tocar el disco. Sin catalogo no se escribe nada.
+    rangos_catalogo, paginas_catalogo = _exigir_catalogo(ruta_catalogo)
+
     archivos, descartados = descubrir_archivos(carpeta_corpus)
 
     # Preparar archivo de log paralelo a la consola
@@ -500,13 +538,8 @@ def procesar_corpus(carpeta_corpus, salida_csv, ruta_catalogo=None):
             emit(f"  {nombre}: {motivo}")
     emit()
 
-    rangos_catalogo = cargar_rangos_catalogo(ruta_catalogo) if ruta_catalogo else {}
-    paginas_catalogo = cargar_paginas_catalogo(ruta_catalogo) if ruta_catalogo else {}
-    if rangos_catalogo:
-        emit(f"Catalogo cargado: rangos para {len(rangos_catalogo)} tomos, "
-             f"paginas-inicio para {len(paginas_catalogo)} tomos")
-    else:
-        emit("(catalogo no disponible: sin validacion cruzada ni interpolacion B116)")
+    emit(f"Catalogo cargado: rangos para {len(rangos_catalogo)} tomos, "
+         f"paginas-inicio para {len(paginas_catalogo)} tomos")
     emit()
 
     filas_csv = []
