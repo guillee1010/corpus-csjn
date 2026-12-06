@@ -192,6 +192,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B038 — `fallo_cruza_archivos` produce bloques gigantescos (residual) — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - M06 — Verificación de la gramática del epílogo sobre el corpus completo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
+- M72 — El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion — CERRADO H235 · cierre H235 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2630,6 +2631,45 @@ el detector** para no descubrir variantes después del fix.
 **Disciplina:** validar formato real de los CSVs con `csv.DictReader`
 y nombres de columna; nunca con `Select-String` posicional. Esta es
 la corrección de método del cierre honesto de H025.
+
+### M72 — El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion — CERRADO H235
+
+Cerrada en H235 con `generar_tablero_deuda.py cerrar`. Motivo: las dos reglas del cruce (decisión D6 a) implementadas en cruce_sjconsulta.py v0.5, kappa_sjconsulta.py v0.2 y kappa_sjconsulta_posiciones.py v0.2 (PR #11); medido en el disco del operador sobre la v45.0, salen los 16 fallos con dos sentencias de SJ en la página y García Mansilla coincide en sus 4 posiciones.
+
+Encabezado del archivo `deuda/M72.md` al cierre:
+
+- codigo: M72
+- titulo: "El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion"
+- estado: abierta
+- componente: validacion
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "si"
+- magnitud: "16 fallos"
+- magnitud_parser:
+- magnitud_sesion: H230
+- sesiones: [H230, H235]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H230).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M72 — El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion
+
+**Componente:** validación (`scripts/validacion/kappa_sjconsulta.py`). Es del validador, no del pipeline.
+**Origen / fuente del diagnóstico:** H230 (re-corrida de la validación contra sjconsulta sobre la v45.0, sobre el disco del operador).
+**Diagnóstico / evidencia:** con la v45.0, `kappa_sjconsulta.py` compara 16 fallos contra dos sentencias distintas de SJ que comparten página, y no reconoce a García Mansilla porque SJ lo escribe con guion. CODEBOOK §9.1 dice que los casos de más de una sentencia por página se excluyen, y el script no lo hace.
+**Estado de verificación:** `confirmado_cuantificado` (H230, sobre el disco del operador).
+**Estado del fix:** aplicado en H235 (abajo). Hasta H235 no estaba diseñado y esperaba la decisión D6 (dos reglas del cruce).
+**H235 (decisión del operador D6 a en las dos reglas):** implementado en la rama `h235-sjconsulta-reglas-cruce` (PR #11). `cruce_sjconsulta.py` v0.5 suma `norm_juez` (guion, raya y semirraya como espacio, solo para nombres de jueces; `norm` no cambia) y `colisiones_pagina` (la definición de `unir_sjconsulta.py`); `kappa_sjconsulta.py` v0.2 y `kappa_sjconsulta_posiciones.py` v0.2 dejan afuera las páginas con más de un fallo de SJ. Medido en el disco del operador: salen 16 fallos (21 entradas del corpus), García Mansilla se compara en 348_p83, 348_p113, 348_p179 y 348_p189 y coincide en las 4; desaparecen los 2 desacuerdos y las 3 diferencias de panel fabricadas. Disposición, vía y queja no cambian (no importan el cruce). PR #11 mergeado en `main` (H235), con las tablas regeneradas por el operador en su disco y `check_documentacion.py` en CLEAN.
+**Referencias cruzadas:** M69, M66, B194. H230.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

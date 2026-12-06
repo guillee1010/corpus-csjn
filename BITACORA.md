@@ -21005,3 +21005,57 @@ Resultado.
 - El resto de las filas de ruido y las otras 76 cargadas quedaron como estaban.
 
 El índice tiene 86 intentos. `intentos_aprobados_h234.csv` tiene 83 filas (las cuatro nuevas llevan como origen la fila de la búsqueda, F312, F89, F228 y F232). En la clasificación no queda ninguna fila sin revisar y hay una clase nueva, `dudosa`. `generar_tablero_deuda.py --check`, allowlist y append-only en [CLEAN]. Sin cambio de estado de ninguna deuda. Un commit más, con las correcciones y esta adenda.
+
+## H235 — sjconsulta, las dos reglas del cruce de posiciones y las tablas sobre la v45.0 (2026-12-05)
+
+**Objetivo:** corregir las dos fallas del validador de posiciones contra sjconsulta que encontró H230 (M72), reportar el κ de posiciones en cuatro renglones (M69) y regenerar las tablas de `output/validacion/` sobre el parser v45.0. Sesión de validación, sin tocar el pipeline.
+
+### H235-01 — U0, decisiones del operador
+
+D6 a en las dos reglas (afuera las páginas con más de un fallo de SJ; apellidos sin guion al normalizar). D5 a (cuatro renglones: cobertura por período, acuerdo de panel, κ sobre los jueces presentes y κ estricto). D10 b (separar la captura de funcionarios de `cruce_sjconsulta.py` en un script que no se publique), sin implementar en esta sesión. La columna `corpus_v433` del archivo de cambios pasa a `corpus_vigente`, con la versión del parser en el renglón de comentario.
+
+### H235-02 — U1, línea de base
+
+`e15` de H230 (modo `pos_vig`) corrido en el disco del operador con los scripts de `main`, sin escribir en el repo ni en el cache. Reproduce lo esperado: 2.523 fallos, 10.456 posiciones, acuerdo 99,67%, κ 0,9873 [0,9817; 0,9924], 172 conjuntos distintos (152 entradas del corpus sin posiciones y 20 filas con panel distinto) y 63 excluidos por conjueces. `e16` confirma los 16 fallos con dos sentencias de SJ en la página y los dos meses que faltan en el cache (06/2015 y 05/2023). `e17` reproduce la tabla de sensibilidad de H230.
+
+### H235-03 — U2, las dos reglas
+
+`cruce_sjconsulta.py` 0.4 → 0.5: `norm_juez` (guion, raya, semirraya y signo menos como espacio, antes de `norm`, solo para nombres de jueces) y `colisiones_pagina` (fallos de SJ por tomo y página, la definición de `unir_sjconsulta.py`). `norm` no cambia, así que tipos de voto, marca de conjueces y categorías del corpus siguen igual. `kappa_sjconsulta.py` 0.1 → 0.2: deja afuera las páginas con más de un fallo de SJ (después de conjueces), separa `conjuntos_distintos` en `sin_posiciones_corpus` y `panel_distinto`, suma `panel_igual`, el κ estricto y `misma_pagina_excluidos`, y escribe `kappa_sjconsulta_cobertura.csv` (proporción de comparados por período del año del corpus). `kappa_sjconsulta_posiciones.py` 0.1 → 0.2: las mismas reglas en los dos brazos, leyendo `fallos_sj_misma_pagina` de `casos_sjconsulta.csv`.
+
+Qué más se mueve. Nada fuera de posiciones. `kappa_disposicion_via_sj.py` y `unir_sjconsulta.py` no importan el cruce (verificado en el código), y `e15` en modo `disp` da disposición n 3.138 κ 0,9146, mérito n 2.996 κ 0,9166, vía n 2.559 κ 0,6076 y queja n 2.559 κ 0,8667, las cifras de H230.
+
+Medido primero en una carpeta aparte del disco del operador y después en la regeneración. Con las dos reglas, 2.491 fallos con jueces en común, 10.348 posiciones, acuerdo 99,70%, κ 0,9888 [0,9835; 0,9935]; estricto 10.362 posiciones, 99,57%, κ 0,9837 [0,9775; 0,9898]; 31 desacuerdos y 45 en modo estricto. Panel igual en 2.482 de 2.492 fallos y distinto en 10. Sin posiciones 143. Conjueces 63 entradas (59 fallos) y misma página 21 entradas (16 fallos). El brazo B de `kappa_sjconsulta_posiciones.py` da el mismo total que `kappa_sjconsulta.py`; el brazo A da 2.478 fallos y κ 0,9598.
+
+Diferencia con lo esperado en el prompt. El κ cuenta 2.491 fallos y no 2.492 porque en 347_p520 (B189) el corpus y SJ no comparten ningún juez; ese fallo cuenta en el panel. La cobertura de 2022-2026 queda en 698 de 776 (89,9%) y no en 712 (91,8%), porque la cifra del prompt era anterior a sacar los 14 fallos del período con dos sentencias de SJ en la página. 2006-2014 227 de 3.064 (7,4%) y 2015-2021 1.481 de 1.729 (85,7%) no cambian.
+
+### H235-04 — U3, tablas regeneradas
+
+En el disco del operador, en la rama del PR. Resguardo previo de los 19 `posiciones_*.csv` en `scripts/diagnostico/sjconsulta/resguardo_H235/`. No se corrió `cruce_sjconsulta.py` ni `unir_sjconsulta.py`. Cambiaron `kappa_sjconsulta.csv` (columnas nuevas), `kappa_sjconsulta_matriz.csv`, `kappa_sjconsulta_posiciones.csv`, `kappa_sjconsulta_posiciones_cambios.csv` (106 → 163 posiciones que cambiaron desde H221; 158 pasan a coincidir con SJ y 5 dejan de coincidir), `kappa_disposicion_via_sj.csv` y su matriz (el script no cambió, cambia la v45.0) y `sjconsulta_manifest.csv` (solo la fecha; los 250 sha256 iguales). Nuevo `kappa_sjconsulta_cobertura.csv`. La primera corrida escribió la cobertura como porcentaje; se pasó a proporción (`prop_comparados`) para que la lea el candado de documentación y se regeneró.
+
+### H235-05 — U5, documentación
+
+CODEBOOK §9 y §9.1, README y README de Dataverse con las cifras sobre la v45.0: renglón estricto, panel, cobertura por período y exclusiones; sale la frase de los 212 y la de "covers every ruling with a match"; disposición, mérito, vía y queja al día; brecha de la vía 186 → 187 (154 extraordinarios y 33 ordinarios). `_meta/documentacion/cifras_documentadas.csv` (R15, C55 y D19 leen `panel_igual` y `panel_distinto`; nuevas R54-R58, C68-C72 y D23-D27), `versiones_historicas.csv` (salen 5 menciones de v43.3 y v44.0) y `_meta/dataverse/archivos_publicacion.txt` (suma `kappa_sjconsulta_cobertura.csv`). `scripts/validacion/README.md` al día. Deuda: M69 pasa a parcial (queda adjudicar los 10 fallos de panel distinto), M66 con el recómputo, D5, D6 y D10 anotadas en DECISIONES. `check_documentacion.py` en el disco del operador y en una copia del repo: [CHECK] CLEAN con los mismos 20 avisos conocidos (M78) y 0 cifras sin declarar. PR #11 mergeado en `main`.
+
+### H235-06 — Cierre de M72
+
+`generar_tablero_deuda.py cerrar M72 --sesion H235`, candado 5 de 5. 153 deudas abiertas, `--check` en [CLEAN].
+
+### H235-07 — Anotado y no tocado
+
+- U4 sin hacer. Quedan sin leer en el tomo 9 desacuerdos de posición (340_p493, 346_p970, 346_p1075, 348_p60, 348_p534, 348_p1035 y 349_p251, voto en SJ y mayoría en el corpus, el patrón de M67; 330_p3853, mayoría en SJ y voto en el corpus; 338_p1444, disidencia en SJ y voto en el corpus) y las 10 diferencias de panel de M69.
+- `kappa_sjconsulta.py` y `kappa_sjconsulta_posiciones.py` escriben sus CSV con fin de línea CRLF en Windows (como la v0.1); git los normaliza al commitear.
+- En M69 sigue `bloquea_republicar: si`. Decisión del operador si la adjudicación de los 10 fallos frena la republicación ahora que los cuatro renglones están publicados.
+
+### H235 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0, sin cambios; golden y manifest sin tocar, sin CHANGELOG. No se corrió el pipeline.
+- **Validación contra sjconsulta (v45.0):** posiciones κ 0,989 [0,984; 0,994] sobre 10.348 posiciones en 2.491 fallos; estricto 0,984 [0,978; 0,990]; panel igual en 2.482 de 2.492. Disposición 0,915 (3.138), mérito 0,917 (2.996), queja 0,867 (2.559), vía 0,608 (2.559).
+- **Deuda:** 153 abiertas; M72 cerrada; M69 parcial.
+
+**Scripts cambiados:** `scripts/validacion/cruce_sjconsulta.py` 0.5, `kappa_sjconsulta.py` 0.2 y `kappa_sjconsulta_posiciones.py` 0.2. Scratch de la sesión en `scripts/diagnostico/H235/` (gitignoreado): `e15`, `e16` y `e17` de H230 y la copia de prueba de los scripts.
+
+**Commits:** 3 en el PR #11 (los scripts con las dos reglas; la documentación con la cobertura como proporción; las tablas regeneradas por el operador) y su merge en `main`, más 1 de cierre en el PR #12 (M72 a la deuda cerrada, tablero y esta entrada).
+
+### H235-08 — Adenda: M69 deja de bloquear la republicación
+
+Decisión del operador al cierre. Con los cuatro renglones publicados en CODEBOOK §9.1 y en los dos README, M69 pasa a `bloquea_republicar: no`. Lo que queda abierto, la adjudicación de los 10 fallos de panel distinto, no cambia ninguna cifra publicada. Tablero regenerado.
