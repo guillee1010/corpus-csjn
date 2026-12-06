@@ -113,7 +113,7 @@ corpus-csjn/
 ├── DEUDA_TECNICA.md                   ← tablero de la deuda abierta (generado desde deuda/, no se edita a mano)
 ├── deuda/                             ← un archivo por deuda abierta (deuda/B171.md), la convención y las decisiones pendientes
 ├── DEUDA_CERRADA.md                   ← deuda técnica cerrada, con su índice, y las secciones históricas de la DEUDA
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H236)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H237)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
