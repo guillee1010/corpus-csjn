@@ -19,7 +19,7 @@ corpus/*.md
   │
   ├─ construir_catalogo.py     [corpus]            → catalogo.csv, secciones_indices.csv
   │
-  ├─ detectar_paginas.py       [corpus, catalogo?] → mapa_paginas.csv  (+ sidecars*)
+  ├─ detectar_paginas.py       [corpus, catalogo]  → mapa_paginas.csv  (+ sidecars*)
   │
   └─ (los dos de arriba alimentan:)
        cruzar_catalogo_y_mapa.py [catalogo, mapa]  → fallos_localizados.csv  (+ _huerfanos, _resumen)
@@ -46,7 +46,7 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Orden de ejecución (topológico)
 
 1. `construir_catalogo.py`      — corpus → `catalogo.csv`, `secciones_indices.csv`
-2. `detectar_paginas.py`        — corpus (+ catalogo) → `mapa_paginas.csv`
+2. `detectar_paginas.py`        — corpus + catalogo → `mapa_paginas.csv` (el catálogo es obligatorio desde v1.02, H236: sin él el script sale con error)
 3. `cruzar_catalogo_y_mapa.py`  — catalogo + mapa → `fallos_localizados.csv`
 4. `parser.py`                  — localizados + mapa + corpus → los 5 CSV del parser
 5. `extraer_epilogos.py`        — casos + zonas → `csjn_casos_epilogo.csv`
@@ -88,7 +88,11 @@ el orquestador muestra una ALERTA con la lista al inicio y al final de la corrid
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
 **Upstream (orden 1–3: catálogo, páginas, cruce) queda FUERA del orquestador v1:**
-se corre a mano según este mapa, en sesión propia. La v2 lo incorpora cuando haya
+se corre a mano, en ese orden. Los comandos exactos de las nueve etapas, con sus
+argumentos y todos desde la raíz, están en `README.md` (“Cómo reproducir el dataset”)
+y en el README del paquete de Dataverse (“Reproducing the dataset”). El orquestador
+necesita `scripts/tests/`, que no va en el paquete de Dataverse, así que ahí la cadena
+se corre con esos comandos. La v2 lo incorpora cuando haya
 tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 
 ---
@@ -98,7 +102,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | script | consume | produce | tipo |
 |---|---|---|---|
 | `construir_catalogo.py` | `corpus/*.md` | `catalogo.csv`, `secciones_indices.csv` | etapa |
-| `detectar_paginas.py` | `corpus/*.md`, `catalogo.csv` (opcional, argv) | `mapa_paginas.csv` + sidecars | etapa |
+| `detectar_paginas.py` | `corpus/*.md`, `catalogo.csv` (obligatorio desde v1.02, argv) | `mapa_paginas.csv` + sidecars | etapa |
 | `cruzar_catalogo_y_mapa.py` | `catalogo.csv`, `mapa_paginas.csv` | `fallos_localizados.csv` (+ `_huerfanos`, `_resumen`) | etapa |
 | `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
 | `extraer_epilogos.py` | `csjn_casos.csv`, `csjn_casos_zonas.csv` | `csjn_casos_epilogo.csv` | etapa |

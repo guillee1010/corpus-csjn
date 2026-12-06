@@ -2,6 +2,14 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H236 (2026-12-05)
+
+- `detectar_paginas.py` v1.01→1.02: el catálogo pasa a ser obligatorio. Si la ruta del catálogo no existe o el archivo no trae filas, el script sale con código 1, explica el orden (primero `construir_catalogo.py`) y no escribe ningún archivo. Hasta 1.01 seguía sin la interpolación B116, terminaba con código 0 y el mapa salía con 46.936 filas en lugar de 46.980. Con el catálogo presente la salida de 1.02 es byte a byte la de 1.01 (`mapa_paginas.csv` y sus cinco archivos hermanos, más la salida de consola).
+- `requirements.txt`, nuevo, en la raíz: pandas para la cadena; numpy y openpyxl para `scripts/validacion/`. `check_allowlist_paths.py` 1.5→1.6 (`ROOT_FILES_OK` lo suma). `preparar_bundle_dataverse.py` 0.5→0.6 (lo copia a `dataverse/requirements.txt`) y `_meta/dataverse/archivos_publicacion.txt` lo lista (96→97 archivos).
+- `README.md`: sección nueva “Cómo reproducir el dataset”, con el comando exacto de las nueve etapas, todos desde la raíz, y una comprobación de los diez CSV contra el sello. `_meta/dataverse/README.md`: “Reproducing the dataset” reescrita con los mismos comandos; ya no dice que cada etapa corre con rutas por defecto.
+- `MAPA.md`, `CODEBOOK.md` §12 y `scripts/pipeline/README.md`: el catálogo deja de figurar como opcional para `detectar_paginas.py` y el orden catálogo, mapa, cruce queda fijo. `CODEBOOK.md` 4.0→4.1: §11 punto 7 describe cómo quedan afuera los tomos 335 y 336 (texto de referencia, al que remite el README).
+- Sin cambios en parser, derivers, outputs canónicos, golden ni manifest. Sin regolden. El manifest sigue declarando `detectar_paginas.py` 1.01 hasta el próximo sello.
+
 ## H231 (2026-12-05)
 
 - `scripts/tests/check_documentacion.py` v0.2, nuevo (solo lectura): candado que compara README, CODEBOOK, MAPA y el README de Dataverse con los CSV canónicos. Siete chequeos: tablas y cifras en línea del CODEBOOK (vía `actualizar_codebook.py`), variables declaradas, documentadas y con su tipo, versiones de scripts, copias denormalizadas, cifras declaradas, cobertura de cifras sin declarar y valores fuera de universo. Sobre v45.0: 305 cifras declaradas, 286 coinciden, 19 discrepancias conocidas más una de tipo (M78), 0 cifras sin declarar.

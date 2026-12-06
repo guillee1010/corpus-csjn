@@ -157,3 +157,5 @@ D24,_meta/dataverse/README.md,"From 2006 to 2014, ",fila_archivo,output/validaci
 D25,_meta/dataverse/README.md,"; from 2015 to 2021, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2015-2021,,"comparado,fallos_corpus,prop_comparados",,;,,
 D26,_meta/dataverse/README.md,"; from 2022 to 2026, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2022-2026,,"comparado,fallos_corpus,prop_comparados",,),,
 D27,_meta/dataverse/README.md,Left out are ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=total,,"conjueces,misma_pagina",, rulings whose,,
+D28,_meta/dataverse/README.md,tested on Linux with Python ,no_verificable,,,1,,,,,"versión del intérprete con que se probó la reproducción (H236); no sale de los datos"
+D29,_meta/dataverse/README.md,and pandas ,no_verificable,,,1,,,,,"versión de pandas con que se probó la reproducción (H236); no sale de los datos"

@@ -193,11 +193,90 @@ corpus/*.md
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.2; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos.
+El orquestador **`correr_pipeline.py`** (v1.2; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las nueve etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
+
+## Cómo reproducir el dataset
+
+Estos pasos regeneran los diez CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.0.5 (H236). La cadena completa tarda cerca de dos minutos.
+
+Todos los comandos se corren parados en la raíz del repositorio, que es la carpeta que contiene `corpus/`, `scripts/` y `output/`. Se corren en el orden en que están. Cada comando va en un solo renglón. Si en tu sistema el intérprete se llama `python3`, usá ese nombre en lugar de `python`.
+
+**Paso 1. Dependencias.** La cadena usa la librería estándar de Python y pandas.
+
+```
+pip install -r requirements.txt
+```
+
+**Paso 2. Catálogo.** Lee los índices de los tomos y arma la lista de fallos esperados.
+
+```
+python scripts/pipeline/construir_catalogo.py --input-dir corpus --output-catalogo output/catalogo/catalogo.csv --output-secciones output/catalogo/secciones_indices.csv --suplemento _meta/catalogo_suplemento_editorial.csv
+```
+
+**Paso 3. Mapa de páginas.** Necesita el catálogo del paso 2. Si el catálogo no está, sale con error y no escribe nada.
+
+```
+python scripts/pipeline/detectar_paginas.py corpus output/mapa/mapa_paginas.csv output/catalogo/catalogo.csv
+```
+
+**Paso 4. Cruce.** Ubica cada fallo del catálogo en el mapa de páginas.
+
+```
+python scripts/pipeline/cruzar_catalogo_y_mapa.py output/catalogo/catalogo.csv output/mapa/mapa_paginas.csv corpus output/localizacion/fallos_localizados.csv output/catalogo/secciones_indices.csv
+```
+
+**Paso 5. Parser.** Es el paso más largo, cerca de un minuto. Escribe `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv` y `csjn_casos_editorial.csv`.
+
+```
+python scripts/pipeline/parser.py --localizados output/localizacion/fallos_localizados.csv --mapa output/mapa/mapa_paginas.csv --corpus corpus --output output/parser/csjn_casos.csv
+```
+
+**Paso 6. Epílogos.**
+
+```
+python scripts/pipeline/extraer_epilogos.py --zonas output/parser/csjn_casos_zonas.csv --casos output/parser/csjn_casos.csv --corpus-dir corpus --output output/parser/csjn_casos_epilogo.csv
+```
+
+**Paso 7. Partes.**
+
+```
+python scripts/pipeline/derivar_partes.py --casos output/parser/csjn_casos.csv --epilogo output/parser/csjn_casos_epilogo.csv --output output/parser/csjn_casos_partes.csv
+```
+
+**Paso 8. Normas.**
+
+```
+python scripts/pipeline/extraer_normas.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --votos output/parser/csjn_casos_votos.csv --output output/parser/csjn_casos_normas.csv
+```
+
+**Paso 9. Materia.** Usa el archivo de normas del paso 8.
+
+```
+python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --normas output/parser/csjn_casos_normas.csv --output output/parser/csjn_casos_materia.csv --vocab-dir _meta/vocab_materia
+```
+
+**Paso 10. Recursos.**
+
+```
+python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --out output/parser/csjn_casos_recursos.csv
+```
+
+**Paso 11. Comprobación.** Calcula el sha256 de los diez CSV recién generados y lo compara con el que guarda el sello publicado (`output/parser/_manifest.json`).
+
+```
+python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('IGUAL   ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DISTINTO',k) for k,v in sorted(m.items())]"
+```
+
+Tiene que imprimir diez renglones y los diez tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
+
+Dos aclaraciones sobre lo que esta comprobación no cubre.
+
+- Los archivos intermedios de los pasos 2 a 4 (`catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv` y `fallos_localizados.csv`) se escriben con fin de línea de Windows en cualquier sistema, y el repositorio los guarda con fin de línea Unix. Su contenido es el mismo, pero su sha256 no coincide con el de un clon. Lo mismo pasa con las huellas de los `.md` del corpus que guarda el sello, que se calcularon en Windows. Por eso `generar_manifiesto.py --verify` informa diferencias fuera de Windows aunque los archivos sean los correctos (M70 en `DEUDA_TECNICA.md`). La comprobación del paso 11 se hace solo sobre los diez CSV, que salen idénticos en los dos sistemas.
+- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, el sello y el candado de documentación. Fuera de Windows vuelve a sellar el manifest por la diferencia de fin de línea, así que para reproducir el dataset se usan los comandos de arriba.
 
 ## Decisiones metodológicas relevantes
 
-- **Tomos 335 y 336 excluidos** porque sus firmas de votos son imagen (hológrafas): el texto salió del OCR, pero Tesseract corrompe las firmas y no se pueden extraer los votos. Vía de solución: re-escanear las páginas de cierre de los 62 fallos afectados (worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). No es una limitación del pipeline. El orquestador detecta que esos `.md` no están en el dataset y lo avisa en cada corrida con una alerta de corpus-drift, sin frenar.
+- **Tomos 335 y 336 excluidos** porque sus firmas de votos son imagen (hológrafas): el texto salió del OCR, pero Tesseract corrompe las firmas y no se pueden extraer los votos. Vía de solución: re-escanear las páginas de cierre de los 62 fallos afectados (worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). No es una limitación del pipeline. El orquestador detecta que esos `.md` no están en el dataset y lo avisa en cada corrida con una alerta de corpus-drift, sin frenar. Cómo quedan afuera: `detectar_paginas.py` saltea sus cuatro `.md`, así que el mapa de páginas no tiene filas de esos tomos; `construir_catalogo.py` sí los lee y lista 255 entradas del índice del 335 (en el 336 no encuentra índice, B099); el cruce marca esas 255 como `pagina_no_en_mapa` y el parser no genera filas. Los cuatro `.md` están en este repositorio y no van en el paquete de Dataverse. El texto de referencia es el punto 7 de CODEBOOK §11.
 - **Etapas standalone + orquestador acotado**: cada script se puede invocar manualmente (trazabilidad por etapa); `correr_pipeline.py` cablea la cadena parser→derivers→sello sin tocar upstream.
 - **Validación incremental**: snapshots antes de cada cambio, diff post-cambio, spot-check sobre casos recuperados. Un fix por vez. Golden + `check_regresion` + `_manifest.json` sellan el estado.
 - **Versionado por `__version__`**: cada script canónico tiene versión interna. Minor sube en .01 por fix; major sube solo con cambio de arquitectura. Git versiona los archivos de datos (sin sufijos de versión en nombres de archivo).

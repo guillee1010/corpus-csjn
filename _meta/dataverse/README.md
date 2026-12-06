@@ -13,7 +13,7 @@ The full variable dictionary, coded values, validation and known limitations are
 
 | Folder | Files | What it is |
 |---|---|---|
-| `dataverse/` | 3 | This README, the CODEBOOK and `MAPA.md` (pipeline dependency graph and run order). |
+| `dataverse/` | 4 | This README, the CODEBOOK, `MAPA.md` (pipeline dependency graph and run order) and `requirements.txt` (Python dependencies). |
 | `output/parser/` | 11 | **The dataset.** Ten CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
 | `output/validacion/` | 8 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
@@ -67,19 +67,89 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 
 ## Reproducing the dataset
 
-1. Download the whole dataset keeping its folder structure.
-2. With Python 3, run the scripts of `scripts/pipeline/` from the root folder in the order given in `dataverse/MAPA.md` (catalog, page map, localization, parser, epilogues and statutes, derivers, manifest). Each stage is a standalone script with default paths.
-3. Compare the outputs with `output/parser/_manifest.json`.
+These steps rebuild the ten CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.0.5, on the package exactly as published. The whole chain takes about two minutes.
 
-The orchestrator `correr_pipeline.py` runs the same chain with version checks and a regression check against a frozen golden copy, which live in the GitHub repository (`scripts/tests/`). For a fully checked run, clone the repository instead.
+Download the whole dataset keeping its folder structure, with the CSV files in **original format** (Harvard Dataverse converts CSV files to its tabular format on upload). Run every command from the root folder of the dataset, which is the folder that contains `corpus/`, `scripts/`, `output/` and `dataverse/`. Run them in the order given. Each command is a single line. If your interpreter is called `python3`, use that name instead of `python`.
 
-Two caveats for checking hashes. Harvard Dataverse converts CSV files to its tabular format on upload, so verify SHA-256 against the files downloaded in **original format**. And the `corpus/*.md` files are distributed with Unix line endings, while the corpus hashes in the manifest were computed on a Windows copy; the pipeline reads both identically and produces the same outputs, but the corpus hashes will not match.
+**Step 1. Dependencies.** The chain uses the Python standard library and pandas.
+
+```
+pip install -r dataverse/requirements.txt
+```
+
+**Step 2. Catalog.** Reads the volume indexes and lists the expected rulings.
+
+```
+python scripts/pipeline/construir_catalogo.py --input-dir corpus --output-catalogo output/catalogo/catalogo.csv --output-secciones output/catalogo/secciones_indices.csv --suplemento _meta/catalogo_suplemento_editorial.csv
+```
+
+**Step 3. Page map.** It needs the catalog from step 2. Without the catalog it exits with an error and writes nothing.
+
+```
+python scripts/pipeline/detectar_paginas.py corpus output/mapa/mapa_paginas.csv output/catalogo/catalogo.csv
+```
+
+**Step 4. Localization.** Locates each catalog entry in the page map.
+
+```
+python scripts/pipeline/cruzar_catalogo_y_mapa.py output/catalogo/catalogo.csv output/mapa/mapa_paginas.csv corpus output/localizacion/fallos_localizados.csv output/catalogo/secciones_indices.csv
+```
+
+**Step 5. Parser.** The longest step, about one minute. It writes `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv` and `csjn_casos_editorial.csv`.
+
+```
+python scripts/pipeline/parser.py --localizados output/localizacion/fallos_localizados.csv --mapa output/mapa/mapa_paginas.csv --corpus corpus --output output/parser/csjn_casos.csv
+```
+
+**Step 6. Epilogues.**
+
+```
+python scripts/pipeline/extraer_epilogos.py --zonas output/parser/csjn_casos_zonas.csv --casos output/parser/csjn_casos.csv --corpus-dir corpus --output output/parser/csjn_casos_epilogo.csv
+```
+
+**Step 7. Parties.**
+
+```
+python scripts/pipeline/derivar_partes.py --casos output/parser/csjn_casos.csv --epilogo output/parser/csjn_casos_epilogo.csv --output output/parser/csjn_casos_partes.csv
+```
+
+**Step 8. Statutes.**
+
+```
+python scripts/pipeline/extraer_normas.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --votos output/parser/csjn_casos_votos.csv --output output/parser/csjn_casos_normas.csv
+```
+
+**Step 9. Subject matter.** It uses the statutes file from step 8.
+
+```
+python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --normas output/parser/csjn_casos_normas.csv --output output/parser/csjn_casos_materia.csv --vocab-dir _meta/vocab_materia
+```
+
+**Step 10. Recourse layer.**
+
+```
+python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --out output/parser/csjn_casos_recursos.csv
+```
+
+**Step 11. Check.** Computes the SHA-256 of the ten rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
+
+```
+python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('SAME     ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DIFFERENT',k) for k,v in sorted(m.items())]"
+```
+
+It must print ten lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
+
+Three things this check does not cover.
+
+- The intermediate files of steps 2 to 4 (`catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv` and `fallos_localizados.csv`) are written with Windows line endings on every system, and the `corpus/*.md` files are distributed with Unix line endings while their hashes in the manifest were computed on a Windows copy. The pipeline reads both identically and produces the same outputs, but the hashes of those intermediate and corpus files will not match the manifest. The check of step 11 covers the ten CSV files only, which come out identical on both systems.
+- Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The ten CSV files are the same either way.
+- The orchestrator `correr_pipeline.py` is the project's maintenance tool. It needs the regression check and the frozen golden copy, which live in the GitHub repository (`scripts/tests/`) and are not part of this package, so it does not run here. Use the commands above.
 
 ## Known limitations
 
 The full list is in CODEBOOK §11. The main ones are:
 
-- Volumes 335–336 are not included.
+- Volumes 335–336 are not included, and their source files are not distributed (CODEBOOK §11, item 7).
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
 - `is_full_bench` means five titular justices signed; it equals a full bench only in volumes 339–344 (CODEBOOK §3).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
