@@ -26,6 +26,7 @@ output/validacion/kappa_disposicion_via_sj.csv
 output/validacion/kappa_disposicion_via_sj_matriz.csv
 output/validacion/kappa_resultados_parte.csv
 output/validacion/kappa_sjconsulta.csv
+output/validacion/kappa_sjconsulta_cobertura.csv
 output/validacion/kappa_sjconsulta_matriz.csv
 output/validacion/sjconsulta_manifest.csv
 # --- reproducción: fuente, insumos de localización, tablas y vocabularios

@@ -2,8 +2,10 @@
 
 Hace auditable la validación externa de la variable de votos:
   1. Recalcula, desde los JSON del cache (sj_AAAAMM_v03.json) y output/parser/csjn_casos.csv, los
-     pares juez×fallo con la MISMA lógica de cruce_sjconsulta.py (importa pos_sj, cat_corpus, norm;
-     no la duplica). Excluye conjueces y fallos sin bloque de votos; compara la intersección de jueces.
+     pares juez×fallo con la MISMA lógica de cruce_sjconsulta.py (importa pos_sj, cat_corpus, norm, norm_juez,
+     colisiones_pagina; no la duplica). Excluye conjueces, fallos sin bloque de votos y (v0.2) las páginas con
+     más de un fallo de SJ, la misma regla que kappa_disposicion_via_sj.py. Compara la intersección de jueces
+     y (v0.2) también en modo estricto: el juez que está en una sola de las dos fuentes cuenta como desacuerdo.
   2. Acuerdo y κ de Cohen por año y total, con IC 95% por bootstrap por FALLO (las posiciones de un
      mismo fallo no son independientes). Seed fija.
   3. Manifiesto del cache: archivo, sha256, bytes, registros. Permite verificar que los números salen
@@ -11,12 +13,21 @@ Hace auditable la validación externa de la variable de votos:
 
 No hace pedidos al sitio. Escribe en output/validacion/ (fuera del manifest del pipeline, allow-list):
   kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · sjconsulta_manifest.csv  (agregados y hashes; sin datos personales)
+  kappa_sjconsulta_cobertura.csv  (v0.2: fallos del corpus por período y por qué quedan dentro o fuera de la comparación)
+
+Columnas de kappa_sjconsulta.csv (v0.2; el año es el de la fecha de SJ):
+  fallos, posiciones, coinciden, acuerdo, kappa, ic95_*   jueces presentes en las dos fuentes
+  panel_igual, panel_distinto      fallos con posiciones en las dos fuentes, mismo conjunto de jueces o no
+  sin_posiciones_corpus            entradas del corpus sin posiciones (sumarios, fallo sin firma); no son fallos comparados
+  *_estricto                       mismas cuentas con el juez de una sola fuente como desacuerdo ("ausente")
+  conjueces_excluidos, misma_pagina_excluidos   fallos del corpus que quedan afuera por cada regla
+  (hasta la v0.1, conjuntos_distintos = sin_posiciones_corpus + panel_distinto)
 
 Uso:
   python scripts/validacion/kappa_sjconsulta.py [--cache DIR] [--boot 2000] [--seed 42]
 """
-__version__ = "0.1"  # H221
-import argparse, csv, glob, hashlib, json, random, sys
+__version__ = "0.2"  # H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,47 +87,89 @@ def main():
     idx = {tuple(map(int, c["caso_id_canonico"].split("_p"))): c for c in casos}
     pf = defaultdict(list)
     for r in regs: pf[r["id_fallo"]].append(r)
+    col = cx.colisiones_pagina(regs)   # v0.2
 
-    por_anio = defaultdict(list)    # año -> [Counter por fallo]
-    distintos = Counter(); excl_conj = Counter()
+    por_anio = defaultdict(list)    # año -> [Counter por fallo], jueces presentes en las dos fuentes
+    estr_anio = defaultdict(list)   # año -> [Counter por fallo], estricto (v0.2)
+    igual, distinto, sin_pos = Counter(), Counter(), Counter()
+    excl_conj, excl_pag = defaultdict(set), defaultdict(set)
+    destino = {}                    # caso_id_canonico -> motivo (para la cobertura)
     for ss in pf.values():
         s = ss[0]
         c = idx.get((s["tomo"], s["pagina"])) if s.get("tomo") else None
-        if not c or not s.get("an_votos"): continue
+        if not c: continue
+        cid = c["caso_id_canonico"]
+        if not s.get("an_votos"):
+            destino.setdefault(cid, "sj_sin_votos"); continue
         try: y = datetime.strptime(s["fecha"], "%d/%m/%Y").year
         except (TypeError, ValueError): continue
         if any("CONJUE" in cx.norm(m) for v in s["an_votos"] for m in v["ministros"]):
-            excl_conj[y] += 1; continue
+            excl_conj[y].add(cid); destino[cid] = "conjueces"; continue
+        if col[cid] > 1:            # v0.2: página con más de un fallo de SJ (M72, D6 a)
+            excl_pag[y].add(cid); destino[cid] = "misma_pagina"; continue
         sj = cx.pos_sj(s["an_votos"])
         try: co_raw = json.loads(c["posiciones"] or "{}")
         except json.JSONDecodeError: co_raw = {}
-        co = {cx.norm(k): cx.cat_corpus(v) for k, v in co_raw.items()}
-        if set(sj) != set(co): distintos[y] += 1
+        co = {cx.norm_juez(k): cx.cat_corpus(v) for k, v in co_raw.items()}
+        if not co:
+            sin_pos[y] += 1; destino[cid] = "corpus_sin_posiciones"; continue
+        destino[cid] = "comparado"
+        (igual if set(sj) == set(co) else distinto)[y] += 1
         cel = Counter((sj[j], co[j]) for j in set(sj) & set(co))
         if cel: por_anio[y].append(cel)
+        estr_anio[y].append(Counter((sj.get(j, "ausente"), co.get(j, "ausente")) for j in set(sj) | set(co)))
 
-    rng = random.Random(a.seed)
+    rng = random.Random(a.seed); rng_e = random.Random(a.seed)
     filas, matriz = [], []
     print(f"kappa_sjconsulta v{__version__} · cruce v{cx.__version__} · {len(archivos)} archivos · boot {a.boot} · seed {a.seed}\n")
-    print("  año  · fallos · posiciones · coinciden · acuerdo · κ      · IC95% (bootstrap por fallo) · conj. distintos · conjueces excl.")
-    grupos = sorted(por_anio) + ["total"]
-    for y in grupos:
-        fl = [f for yy in por_anio for f in por_anio[yy]] if y == "total" else por_anio[y]
-        tot = Counter()
+    print("  año  · fallos · posiciones · coinciden · acuerdo · κ      · IC95% (bootstrap por fallo) · panel igual/distinto · sin posiciones · κ estricto · conjueces · misma página")
+    anios = sorted(set(por_anio) | set(estr_anio) | set(sin_pos) | set(excl_conj) | set(excl_pag))
+    def r4(x): return round(x, 4) if x is not None else ""
+    for y in anios + ["total"]:
+        def junta(d): return [f for yy in d for f in d[yy]] if y == "total" else d.get(y, [])
+        def suma(d): return sum(d.values()) if y == "total" else d[y]
+        def cuenta(d): return sum(len(v) for v in d.values()) if y == "total" else len(d.get(y, ()))
+        fl, fe = junta(por_anio), junta(estr_anio)
+        tot, tote = Counter(), Counter()
         for f in fl: tot.update(f)
-        po, k = kappa(tot)
+        for f in fe: tote.update(f)
+        po, k = kappa(tot); poe, ke = kappa(tote)
         lo, hi = boot(fl, a.boot, rng) if fl else (None, None)
+        loe, hie = boot(fe, a.boot, rng_e) if fe else (None, None)
         n = sum(tot.values()); ok = sum(v for (p, q), v in tot.items() if p == q)
-        dist = sum(distintos.values()) if y == "total" else distintos[y]
-        conj = sum(excl_conj.values()) if y == "total" else excl_conj[y]
+        ne = sum(tote.values()); oke = sum(v for (p, q), v in tote.items() if p == q)
         filas.append({"anio": y, "fallos": len(fl), "posiciones": n, "coinciden": ok,
-                      "acuerdo": round(po, 4) if po is not None else "", "kappa": round(k, 4) if k is not None else "",
-                      "ic95_inf": round(lo, 4) if lo is not None else "", "ic95_sup": round(hi, 4) if hi is not None else "",
-                      "conjuntos_distintos": dist, "conjueces_excluidos": conj})
+                      "acuerdo": r4(po), "kappa": r4(k), "ic95_inf": r4(lo), "ic95_sup": r4(hi),
+                      "panel_igual": suma(igual), "panel_distinto": suma(distinto), "sin_posiciones_corpus": suma(sin_pos),
+                      "posiciones_estricto": ne, "coinciden_estricto": oke, "acuerdo_estricto": r4(poe),
+                      "kappa_estricto": r4(ke), "ic95_inf_estricto": r4(loe), "ic95_sup_estricto": r4(hie),
+                      "conjueces_excluidos": cuenta(excl_conj), "misma_pagina_excluidos": cuenta(excl_pag)})
         for (p, q), v in sorted(tot.items(), key=lambda kv: -kv[1]):
             matriz.append({"anio": y, "sj": p, "corpus": q, "n": v})
         f = filas[-1]
-        print(f"  {str(y):5s}· {f['fallos']:6d} · {n:10d} · {ok:9d} · {f['acuerdo']!s:7} · {f['kappa']!s:6} · [{f['ic95_inf']}, {f['ic95_sup']}] · {dist:15d} · {conj}")
+        print(f"  {str(y):5s}· {f['fallos']:6d} · {n:10d} · {ok:9d} · {f['acuerdo']!s:7} · {f['kappa']!s:6} · [{f['ic95_inf']}, {f['ic95_sup']}]"
+              f" · {f['panel_igual']}/{f['panel_distinto']} · {f['sin_posiciones_corpus']} · {f['kappa_estricto']} [{f['ic95_inf_estricto']}, {f['ic95_sup_estricto']}]"
+              f" · {f['conjueces_excluidos']} · {f['misma_pagina_excluidos']}")
+
+    # v0.2: cobertura. Fallos del corpus (tipo_entrada fallo) por período del año de su fecha y por destino.
+    def anio_corpus(c):
+        m = re.search(r"de\s+(\d{4})", c.get("date") or ""); return int(m.group(1)) if m else None
+    def periodo(y):
+        if y is None or y < 2006: return "sin_fecha_o_anterior"
+        return "2006-2014" if y <= 2014 else ("2015-2021" if y <= 2021 else "2022-2026")
+    MOTIVOS = ("comparado", "sj_sin_votos", "conjueces", "misma_pagina", "corpus_sin_posiciones", "sin_par_en_sj")
+    cob = defaultdict(Counter)
+    for c in casos:
+        if c["tipo_entrada"] != "fallo": continue
+        cob[periodo(anio_corpus(c))][destino.get(c["caso_id_canonico"], "sin_par_en_sj")] += 1
+    cob["total"] = sum(cob.values(), Counter())
+    filas_cob = []
+    print("\nCobertura (fallos del corpus por año de su fecha):")
+    for per in ("2006-2014", "2015-2021", "2022-2026", "sin_fecha_o_anterior", "total"):
+        t = sum(cob[per].values())
+        filas_cob.append({"periodo": per, "fallos_corpus": t, **{m: cob[per][m] for m in MOTIVOS},
+                          "prop_comparados": round(cob[per]["comparado"] / t, 4) if t else ""})
+        print(f"  {per:21s} {t:5d} · " + " · ".join(f"{m} {cob[per][m]}" for m in MOTIVOS) + (f" · {100 * cob[per]['comparado'] / t:.1f}%" if t else ""))
 
     OUT.mkdir(parents=True, exist_ok=True)
     def esc(nombre, rows, meta=None):
@@ -127,8 +180,9 @@ def main():
     meta = f"generado {gen} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}"
     esc("kappa_sjconsulta.csv", filas, meta)
     esc("kappa_sjconsulta_matriz.csv", matriz, meta)
+    esc("kappa_sjconsulta_cobertura.csv", filas_cob, meta)
     esc("sjconsulta_manifest.csv", man, f"generado {gen} · {len(archivos)} archivos de {cache.name}/ (datos locales, no versionados)")
-    print(f"\nEscritos en {OUT}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · sjconsulta_manifest.csv")
+    print(f"\nEscritos en {OUT}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv · sjconsulta_manifest.csv")
 
 if __name__ == "__main__":
     main()

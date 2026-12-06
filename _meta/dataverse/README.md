@@ -40,17 +40,18 @@ All files are UTF-8, comma-separated, keyed on `caso_id_canonico` (`{volume}_p{f
 
 ## Validation
 
-The main validation is a census against the Court's own summaries database (sjconsulta, kept by its Secretaría de Jurisprudencia), an external coder independent of the pipeline, over every ruling that could be matched. Cohen's κ with 95% bootstrap intervals:
+The main validation is a census against the Court's own summaries database (sjconsulta, kept by its Secretaría de Jurisprudencia), an external coder independent of the pipeline, over every ruling that could be matched and that SJ coded. Cohen's κ with 95% bootstrap intervals:
 
 | Variable | N | Agreement | κ |
 |---|---|---|---|
-| Position of each justice | 10,301 positions in 2,480 rulings | 99.7% | **0.988** |
-| Merit review (yes / no) | 2,984 | 96.3% | **0.916** |
-| Disposition | 3,126 | 93.7% | **0.914** |
-| *Queja* (yes / no) | 2,549 | 93.7% | **0.868** |
-| Appeal type | 2,549 | 91.5% | 0.606 |
+| Position of each justice | 10,348 positions in 2,491 rulings | 99.7% | **0.989** |
+| Position of each justice, strict | 10,362 positions | 99.6% | **0.984** |
+| Merit review (yes / no) | 2,996 | 96.3% | **0.917** |
+| Disposition | 3,138 | 93.8% | **0.915** |
+| *Queja* (yes / no) | 2,559 | 93.6% | **0.867** |
+| Appeal type | 2,559 | 91.5% | 0.608 |
 
-The position agreement compares the justices present in both sources; 212 of the 2,480 rulings have different sets of justices, which this κ does not count as disagreement (CODEBOOK §9.1). Figures computed at parser v43.3. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 

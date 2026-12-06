@@ -46,13 +46,14 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 
 | Variable | N | Acuerdo | κ |
 |---|---|---|---|
-| Posición de cada juez | 10.301 posiciones en 2.480 fallos | 99,7 % | **0,988** |
-| Mérito (fondo / no fondo) | 2.984 | 96,3 % | **0,916** |
-| Disposición | 3.126 | 93,7 % | **0,914** |
-| Queja | 2.549 | 93,7 % | **0,868** |
-| Vía del recurso | 2.549 | 91,5 % | 0,606 |
+| Posición de cada juez | 10.348 posiciones en 2.491 fallos | 99,7 % | **0,989** |
+| Posición de cada juez, modo estricto | 10.362 posiciones | 99,6 % | **0,984** |
+| Mérito (fondo / no fondo) | 2.996 | 96,3 % | **0,917** |
+| Disposición | 3.138 | 93,8 % | **0,915** |
+| Queja | 2.559 | 93,6 % | **0,867** |
+| Vía del recurso | 2.559 | 91,5 % | 0,608 |
 
-El acuerdo de posiciones compara los jueces presentes en las dos fuentes; 212 de los 2.480 fallos tienen conjuntos de jueces distintos, que este κ no cuenta como desacuerdo (CODEBOOK §9.1, M69). Cifras sobre parser v43.3. La vía tiene una brecha de detección (186 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 fallos (κ 0,804 y 0,458, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.482 fallos y distinto en 10 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 227 de 3.064 fallos (7,4 %); de 2015 a 2021, 1.481 de 1.729 (85,7 %); de 2022 a 2026, 698 de 776 (89,9 %). Quedan afuera 59 fallos con conjueces y 16 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v45.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 fallos (κ 0,804 y 0,458, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 

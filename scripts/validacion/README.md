@@ -34,6 +34,7 @@ Secretaría de Jurisprudencia), como segundo codificador externo. Lee `output/pa
 - v0.3: guarda también la capa funcionarial (código de usuario, nombre, cargo y fechas de carga/modificación por sumario, análisis y elemento cargado), sin CUIL ni mail; cache `sj_AAAAMM_v03.json`. Uso analítico; anonimizar en toda exposición.
 - Reintentos: mes → quincenas → semanas, y hasta 3 intentos por página.
 - Excluye fallos con CONJUECES en SJ. Diferencias de definición conocidas en M67.
+- v0.5 (H235, M72): los nombres de jueces se comparan con `norm_juez` (guion, raya y semirraya como espacio; SJ escribe GARCIA-MANSILLA). `colisiones_pagina` cuenta los fallos de SJ por tomo y página, con la definición de `unir_sjconsulta.py`. `posiciones_AAAA.csv` sigue guardando todas las filas; la exclusión de las páginas con más de un fallo de SJ la hacen los scripts de κ.
 - CLI: `AAAA [--cache DIR]` (default `scripts/diagnostico/sjconsulta/`, gitignoreado).
 
 ```powershell
@@ -46,6 +47,13 @@ Hace auditable la validación externa de votos. Recalcula desde el cache de `cru
 `kappa_sjconsulta.csv` (acuerdo y κ por año y total, IC 95% por bootstrap por fallo),
 `kappa_sjconsulta_matriz.csv` (matriz SJ × corpus) y `sjconsulta_manifest.csv` (sha256 y registros
 de cada archivo del cache). Los tres son agregados o hashes, sin datos personales, y se versionan.
+
+v0.2 (H235, M72 y M69): deja afuera las páginas con más de un fallo de SJ (la regla de `kappa_disposicion_via_sj.py`)
+y compara los nombres con `norm_juez`. La columna `conjuntos_distintos` de la v0.1 se separa en `sin_posiciones_corpus`
+(entradas del corpus sin posiciones, que no son fallos comparados) y `panel_distinto`; se suman `panel_igual`, el κ
+estricto (`*_estricto`, el juez que está en una sola fuente cuenta como desacuerdo) y `misma_pagina_excluidos`.
+Escribe además `kappa_sjconsulta_cobertura.csv`: los fallos del corpus por período de su fecha y por qué quedan dentro
+o fuera de la comparación (comparado, SJ sin votos, conjueces, misma página, corpus sin posiciones, sin par en SJ).
 
 ```powershell
 python scripts\validacion\kappa_sjconsulta.py
@@ -98,5 +106,8 @@ Salidas `output/validacion/kappa_disposicion_via_sj.csv` y `kappa_disposicion_vi
 ### `kappa_sjconsulta_posiciones.py` *(H224, M66)*
 κ de posiciones juez × fallo contra SJ recomputado sobre el `csjn_casos.csv` vigente, desde `posiciones_AAAA.csv`
 del cache (bloque de votos de SJ, sin funcionarios). Reusa `pos_sj`/`cat_corpus`/`norm` y `kappa`/`boot`.
-Brazo A (posiciones guardadas en H221) reproduce `kappa_sjconsulta.csv` (2480 fallos, 10.281 posiciones, κ 0,9598).
+Brazo A (posiciones guardadas en H221) reproducía `kappa_sjconsulta.csv` de H221 (2480 fallos, 10.281 posiciones, κ 0,9598).
+v0.2 (H235): aplica a los dos brazos las reglas de `kappa_sjconsulta.py` v0.2 (lee `fallos_sj_misma_pagina` de
+`casos_sjconsulta.csv`); la columna del brazo B en el archivo de cambios pasa de `corpus_v433` a `corpus_vigente`,
+con la versión del parser en el renglón de comentario.
 Salidas `output/validacion/kappa_sjconsulta_posiciones.csv` y `kappa_sjconsulta_posiciones_cambios.csv`.

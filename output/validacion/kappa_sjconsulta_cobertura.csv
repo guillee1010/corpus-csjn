@@ -1,0 +1,7 @@
+# generado 2026-12-06T00:47Z · kappa_sjconsulta v0.2 · cruce_sjconsulta v0.5 · boot 2000 seed 42
+periodo,fallos_corpus,comparado,sj_sin_votos,conjueces,misma_pagina,corpus_sin_posiciones,sin_par_en_sj,prop_comparados
+2006-2014,3064,227,2246,2,0,1,588,0.0741
+2015-2021,1729,1481,222,7,0,0,19,0.8566
+2022-2026,776,698,0,45,14,0,19,0.8995
+sin_fecha_o_anterior,163,86,52,5,2,0,18,0.5276
+total,5732,2492,2520,59,16,1,644,0.4348

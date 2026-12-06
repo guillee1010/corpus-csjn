@@ -14,7 +14,7 @@ cada juez titular. Escribe posiciones_AAAA.csv en el cache e imprime matriz y di
 
 Equivalencia (medida en H221): el primer bloque UNANIMIDAD o VOTO CONJUNTO = mayoría (sin
 ninguno de los dos, nadie es mayoría); otros bloques no disidentes = según su voto;
-DISIDENCIA* = en disidencia. Diferencia de DEFINICIÓN conocida: el corpus llama "mayoria" al
+DISIDENCIA* = en disidencia. Los nombres de jueces se comparan con norm_juez (sin guion, v0.5). Diferencia de DEFINICIÓN conocida: el corpus llama "mayoria" al
 voto que encabeza aunque tenga una sola firma (342_p761/1061/1665); SJ lo codifica VOTO
 PROPIO (ver M67). Excluye fallos con CONJUECES en SJ (bloque genérico, 342_p1847).
 
@@ -25,7 +25,7 @@ guardan CUIL (nombreUsuario) ni mail. Uso: análisis de la tesis; anonimizar en 
 Endpoint no documentado: puede cambiar sin aviso.
 Historia: H221 sj_mes/sj_anio v0.1-v0.2 en scripts/diagnostico/H221/ (scratch).
 """
-__version__ = "0.4"  # H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
+__version__ = "0.5"  # H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
 import argparse
 import csv, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from calendar import monthrange
@@ -65,6 +65,25 @@ def fecha(s):
 def norm(n):
     n = unicodedata.normalize("NFKD", n or "").encode("ascii", "ignore").decode().upper()
     return re.sub(r"\s+", " ", n).strip()
+
+# v0.5 (H235, M72): guion, raya, semirraya y signo menos. Se cambian por espacio ANTES de norm, porque norm
+# descarta la raya al pasar a ASCII y "GARCIA—MANSILLA" quedaría pegado.
+RE_GUION = re.compile(r"[-\u2010-\u2015\u2212]")
+
+def norm_juez(n):
+    """Nombre de juez para comparar SJ con el corpus: norm + guiones como espacio. Solo para nombres; los tipos
+    de voto, la marca de conjueces y las categorías del corpus siguen con norm."""
+    return norm(RE_GUION.sub(" ", n or ""))
+
+def colisiones_pagina(regs):
+    """Counter "<tomo>_p<pagina>" -> cantidad de fallos de SJ (id_fallo distintos) con ese tomo y página.
+    Misma definición que la columna fallos_sj_misma_pagina de unir_sjconsulta.py (H221)."""
+    vistos, col = {}, Counter()
+    for r in regs:
+        vistos.setdefault(r["id_fallo"], r)
+    for r in vistos.values():
+        if r.get("tomo") and r.get("pagina"): col[f"{r['tomo']}_p{r['pagina']}"] += 1
+    return col
 
 def val(o): return o.get("valor") if isinstance(o, dict) else None
 
@@ -185,7 +204,7 @@ def pos_sj(votos):
         elif "ABSTENCION" in t: cat = "abstencion"
         elif i == cabeza: cat = "mayoria"
         else: cat = "voto"
-        for mnz in v["ministros"]: out[norm(mnz)] = cat
+        for mnz in v["ministros"]: out[norm_juez(mnz)] = cat   # v0.5: norm_juez
     return out
 
 def cat_corpus(p):
@@ -224,7 +243,7 @@ def main():
         sj = pos_sj(s["an_votos"])
         try: co_raw = json.loads(c["posiciones"] or "{}")
         except json.JSONDecodeError: co_raw = {}
-        co = {norm(k): cat_corpus(v) for k, v in co_raw.items()}
+        co = {norm_juez(k): cat_corpus(v) for k, v in co_raw.items()}   # v0.5: norm_juez
         if set(sj) != set(co):
             jueces_mal.append((c["caso_id_canonico"], sorted(set(sj) - set(co)), sorted(set(co) - set(sj))))
         difs = []
