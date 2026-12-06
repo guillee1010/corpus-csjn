@@ -67,7 +67,7 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 
 ## Reproducing the dataset
 
-These steps rebuild the ten CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.0.5, on the package exactly as published. The whole chain takes about two minutes.
+These steps rebuild the ten CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
 
 Download the whole dataset keeping its folder structure, with the CSV files in **original format** (Harvard Dataverse converts CSV files to its tabular format on upload). Run every command from the root folder of the dataset, which is the folder that contains `corpus/`, `scripts/`, `output/` and `dataverse/`. Run them in the order given. Each command is a single line. If your interpreter is called `python3`, use that name instead of `python`.
 

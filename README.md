@@ -113,10 +113,11 @@ corpus-csjn/
 ├── DEUDA_TECNICA.md                   ← tablero de la deuda abierta (generado desde deuda/, no se edita a mano)
 ├── deuda/                             ← un archivo por deuda abierta (deuda/B171.md), la convención y las decisiones pendientes
 ├── DEUDA_CERRADA.md                   ← deuda técnica cerrada, con su índice, y las secciones históricas de la DEUDA
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H234)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H236)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
+├── requirements.txt                   ← dependencias de Python (pandas para la cadena; numpy y openpyxl para la validación)
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.2)
@@ -197,7 +198,7 @@ El orquestador **`correr_pipeline.py`** (v1.2; v1.0 en H179) corre la cadena can
 
 ## Cómo reproducir el dataset
 
-Estos pasos regeneran los diez CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.0.5 (H236). La cadena completa tarda cerca de dos minutos.
+Estos pasos regeneran los diez CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.1.2 (H236). La cadena completa tarda cerca de dos minutos.
 
 Todos los comandos se corren parados en la raíz del repositorio, que es la carpeta que contiene `corpus/`, `scripts/` y `output/`. Se corren en el orden en que están. Cada comando va en un solo renglón. Si en tu sistema el intérprete se llama `python3`, usá ese nombre en lugar de `python`.
 
