@@ -139,10 +139,18 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print ten lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-Three things this check does not cover.
+**Step 12. Full verification.** It compares the 65 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the four intermediate files of steps 2 to 4 and the ten CSV files.
 
-- Since H237 the stages of steps 2 to 4 write their files with Unix line endings on every system, as the parser does, so a rebuilt intermediate file no longer differs from the distributed one in its line endings (for the rows of volume 335 see the next point). The manifest in this package was sealed before that change (by `generar_manifiesto.py` v1.9, as its field `manifest_generator_version` tells). For the 46 `corpus/*.md` files and for `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv` it stores hashes computed on a copy with Windows line endings, which do not match the distributed files although the content is the same. The pipeline reads both identically and produces the same outputs. Until the next seal, the check of step 11 covers the ten CSV files only, which come out identical on every system.
+```
+python scripts/pipeline/generar_manifiesto.py --verify
+```
+
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 65 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+
+Three things to keep in mind.
+
 - Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The ten CSV files are the same either way.
+- If a file ends up on your disk with Windows line endings (for instance, rewritten by another tool), `--verify` reports it as different and says that it has Windows line endings.
 - The orchestrator `correr_pipeline.py` is the project's maintenance tool. It needs the regression check and the frozen golden copy, which live in the GitHub repository (`scripts/tests/`) and are not part of this package, so it does not run here. Use the commands above.
 
 ## Known limitations

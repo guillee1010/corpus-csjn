@@ -16,5 +16,3 @@ CODEBOOK.md,parser,45.0,fixed in parser v45.0,B193
 CODEBOOK.md,extraer_normas,1.2,since extraer_normas v1.2,desde cuándo el voto conjunto se cuenta una vez
 _meta/dataverse/README.md,parser,18.15,Version 3.0 was produced with parser v18.15,versión 3.0 del dataset
 MAPA.md,detectar_paginas,1.02,"obligatorio desde v1.02, argv",desde cuándo el catálogo es obligatorio (H236)
-README.md,generar_manifiesto,1.9,lo hizo `generar_manifiesto.py` v1.9,el sello publicado es anterior al candado de fin de línea (H237); se quita cuando el operador vuelva a sellar
-_meta/dataverse/README.md,generar_manifiesto,1.9,by `generar_manifiesto.py` v1.9,el sello publicado es anterior al candado de fin de línea (H237); se quita cuando el operador vuelva a sellar
