@@ -21231,3 +21231,17 @@ Probado en la simulación (53 archivos pasados a fin de línea de Windows, más 
 **Scripts cambiados:** `scripts/pipeline/construir_catalogo.py` 1.05, `detectar_paginas.py` 1.03, `cruzar_catalogo_y_mapa.py` 1.1, `generar_manifiesto.py` 1.10, `correr_pipeline.py` 1.3. Nuevos: `scripts/auxiliares/normalizar_fin_de_linea.py` 0.1, `scripts/tests/test_fin_de_linea_etapas_iniciales.py`, `scripts/tests/test_candado_fin_de_linea.py`. Scratch de la sesión, fuera del repo: los scripts de medición y de simulación y los registros de las pruebas.
 
 **Commits:** 5 en el PR (las tres etapas iniciales con su test y los dos logs; el candado y el orquestador con su test; la herramienta de conversión; la documentación con las decisiones y M70; el cierre con esta entrada).
+
+### H237-10 — El disco del operador, visto
+
+El operador corrió en su disco, con `main` en `7d1ba63`, los comandos de solo lectura que le pasó el asistente (`git status`, `git ls-files --eol` y versiones). Es la primera vez que se ve ese disco; hasta acá era una reconstrucción.
+
+- `git status` no muestra ningún archivo versionado como modificado. Hay dos carpetas sin versionar, `_meta/prompts y decisiones/` y `_meta/prompts_continuacion/Prompts post H230/`.
+- `core.autocrlf` es `true`. Git 2.54.0 para Windows y Python 3.14.4 (la cadena se había probado con 3.13.18).
+- 217 archivos versionados tienen fin de línea de Windows en el disco. De los 65 que se sellan son 49, los mismos que reconstruyó H236: 46 `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv`. `mapa_paginas.csv`, los vocabularios y los diez CSV están con fin de línea Unix.
+- Los otros 168 no se sellan: 145 en `estadisticas/`, 11 en `archivo/`, `catalogo_volumenes.csv`, `mapa_paginas_filtradas.csv`, `fallos_localizados_huerfanos.csv`, `fallos_localizados_resumen.csv`, `fallos_localizados_log.txt`, dos tablas de `output/validacion/`, tres scripts (`cruzar_catalogo_y_mapa.py`, `parser_editorial.py` y `generar_catalogo_volumenes.py`), `auditar_sincro.ps1`, que el repo guarda así a propósito, y `_manifest.json`.
+- `_manifest.json` no tiene regla en `.gitattributes`. El generador lo escribe con el fin de línea del sistema y llega al repo con fin de línea Unix porque `core.autocrlf` del operador lo convierte. No se sella a sí mismo. Anotado, no abierto.
+- De acá sale la causa del `dirty` siempre verdadero (H237-09): el generador usa `git status --porcelain`, que también lista las carpetas sin versionar.
+- Sobre `mapa_paginas.csv` con fin de línea Unix (H237-09), lo que se ve es compatible con que los archivos que llegan por `git pull` quedan con fin de línea Unix y los que genera el operador, con el de Windows. No se comprobó archivo por archivo.
+
+Alcance de la conversión, decidido con este dato: `corpus`, `output/catalogo`, `output/localizacion` y `output/mapa`. Lo demás queda como está, porque no se sella y el repo ya lo guarda con fin de línea Unix. `normalizar_fin_de_linea.py` suma un aviso cuando un archivo no se puede reescribir (en Windows, si otro programa lo tiene abierto) y lo deja como estaba.

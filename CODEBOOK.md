@@ -659,7 +659,7 @@ A manifest sealed by a `generar_manifiesto.py` earlier than v1.10 (the field `ma
 
 ### What the manifest says about the code
 
-`git.commit` is the commit that was checked out when the seal was made, that is, the code that produced the data. The manifest is committed afterwards, so the commit that carries a given manifest is a later one, normally its child. `git.dirty` is `true` when the working tree had uncommitted changes at that moment. It is `true` whenever the seal follows a run that changed the outputs, because they are committed together with the seal, so `dirty` alone does not tell whether a script was modified. The `__version__` of each script of the chain, recorded in `pipeline_scripts` and in the `generator_version` of each generated file, is the cross-check. The manifest does not store a hash of the scripts.
+`git.commit` is the commit that was checked out when the seal was made, that is, the code that produced the data. The manifest is committed afterwards, so the commit that carries a given manifest is a later one, normally its child. `git.dirty` is `true` when the working tree had uncommitted changes or untracked files at that moment. It is `true` whenever the seal follows a run that changed the outputs, because they are committed together with the seal, and also when the disk holds any file that is not in the repository, so `dirty` alone does not tell whether a script was modified. The `__version__` of each script of the chain, recorded in `pipeline_scripts` and in the `generator_version` of each generated file, is the cross-check. The manifest does not store a hash of the scripts.
 
 ### Versioning
 

@@ -125,8 +125,12 @@ def convertir(ruta: str) -> None:
     destino = REPO_ROOT / ruta
     unix = destino.read_bytes().replace(b"\r\n", b"\n")
     temporal = destino.with_name(destino.name + ".tmp_fin_de_linea")
-    temporal.write_bytes(unix)
-    os.replace(temporal, destino)
+    try:
+        temporal.write_bytes(unix)
+        os.replace(temporal, destino)
+    finally:
+        if temporal.exists():          # quedó a medias: el original no se tocó
+            temporal.unlink()
 
 
 def main() -> int:
@@ -185,8 +189,20 @@ def main() -> int:
               + (" " + " ".join(args.rutas) if args.rutas else ""))
         return 0
 
+    sin_escribir = []
     for m in seguros:
-        convertir(m["ruta"])
+        try:
+            convertir(m["ruta"])
+        except OSError as e:
+            # En Windows pasa cuando otro programa tiene el archivo abierto.
+            sin_escribir.append((m["ruta"], str(e)))
+    if sin_escribir:
+        print(f"\n[ATENCIÓN] {len(sin_escribir)} archivo(s) no se pudieron reescribir y quedaron "
+              "como estaban (¿abiertos en otro programa?). Cerrarlo y volver a correr:")
+        for ruta, error in sin_escribir:
+            print(f"  - {ruta}  ({error})")
+    escritos = {r for r, _ in sin_escribir}
+    seguros = [m for m in seguros if m["ruta"] not in escritos]
 
     fallas = []
     print(f"\nDESPUÉS — {len(seguros)} archivo(s) convertidos:")
@@ -203,7 +219,8 @@ def main() -> int:
     print(f"\nRESUMEN: {len(seguros) - len(fallas)} de {len(seguros)} convertidos con el contenido "
           f"intacto y byte a byte iguales al repositorio.")
     print(f"         Archivos que siguen con fin de línea de Windows: {len(quedan)}"
-          + (f" ({len(distintos)} por tener contenido distinto)" if distintos else ""))
+          + (f" ({len(distintos)} por tener contenido distinto)" if distintos else "")
+          + (f" ({len(sin_escribir)} que no se pudieron reescribir)" if sin_escribir else ""))
     if fallas:
         print("[ERROR] la comprobación falló en: " + ", ".join(fallas))
     return 1 if (fallas or quedan) else 0
