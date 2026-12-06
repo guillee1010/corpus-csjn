@@ -614,7 +614,7 @@ For analysts familiar with the U.S. Supreme Court Database, the recourse-layer a
 
 ### Coverage
 
-7. **Volumes 335–336 not yet included.** The `.md` files for these volumes are present in `corpus/` but are excluded from processing. The text comes from OCR, but the vote signatures are images (handwritten), which Tesseract corrupts, so the votes cannot be extracted. The planned solution is to rescan the closing pages of the affected rulings (62 rulings; worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). They cover parts of the 2012–2013 terms.
+7. **Volumes 335–336 not yet included.** The text comes from OCR, but the vote signatures are images (handwritten), which Tesseract corrupts, so the votes cannot be extracted. The four `.md` files of these volumes are in `corpus/` in the GitHub repository and are not distributed in the Dataverse package. How they are left out: `detectar_paginas.py` skips them, so the page map has no row for either volume; `construir_catalogo.py` does read them when they are on disk and lists 255 index entries of volume 335 (it finds no index in volume 336); `cruzar_catalogo_y_mapa.py` marks those 255 entries as `pagina_no_en_mapa` and the parser produces no row for them. The ten CSV files have no row of volumes 335–336, with or without the four files on disk. The planned solution is to rescan the closing pages of the affected rulings (62 rulings; worklist `archivo/335_y_336_ocr_legacy/335_firmas_a_escanear.csv`). They cover parts of the 2012–2013 terms.
 8. **Non-normalized lower courts.** 1,243 entries have `sin_marcador` status; even where detected, court names are not normalized.
 9. **No *secretaría letrada* information.** The dataset does not identify which law-clerk office drafted each ruling; this is absent from the published volumes.
 
@@ -638,14 +638,14 @@ For analysts familiar with the U.S. Supreme Court Database, the recourse-layer a
 The dataset is produced by a staged Python pipeline (`scripts/pipeline/`; dependency graph and run order in `MAPA.md`):
 
 1. **`construir_catalogo.py`** — Parses the volume indexes to produce a catalog of expected cases (`catalogo.csv`, `secciones_indices.csv`), with a curated errata supplement (`_meta/catalogo_suplemento_editorial.csv`).
-2. **`detectar_paginas.py`** — Reads the OCR-digitized markdown source files and builds a page map (`mapa_paginas.csv`).
+2. **`detectar_paginas.py`** — Reads the OCR-digitized markdown source files and builds a page map (`mapa_paginas.csv`). It requires the catalog of step 1, which it uses to infer the headers of pages that open a section; without the catalog it exits with an error.
 3. **`cruzar_catalogo_y_mapa.py`** — Cross-references catalog and page map to produce a localization table (`fallos_localizados.csv`).
 4. **`parser.py`** (v45.0) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions, and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
 5. **`extraer_epilogos.py`** and **`extraer_normas.py`** — Epilogue text and cited statutes (`csjn_casos_epilogo.csv`, `csjn_casos_normas.csv`).
 6. **Derivers** — `derivar_recursos.py` plus the M26 classifiers (`clasificador_disposicion.py`, `clasificador_via.py`, `clasificador_admision.py`, `clasificador_causa.py`) produce `csjn_casos_recursos.csv`; `derivar_partes.py` produces `csjn_casos_partes.csv`; `derivar_materia.py` (with the vocabularies in `_meta/vocab_materia/`) produces `csjn_casos_materia.csv`.
 7. **`generar_manifiesto.py`** — Seals the outputs, inputs, corpus and vocabularies in `_manifest.json`.
 
-`correr_pipeline.py` runs steps 4–7 in order with version checks, a regression check against a frozen golden copy and the manifest verification. Steps 1–3 are run by hand when volumes are added. Reliability validation lives in `scripts/validacion/` (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_confiabilidad.py`).
+The steps run in this order; step 2 depends on step 1 and step 3 on both. The exact command of each stage, with its arguments, is in the repository's `README.md` (“Cómo reproducir el dataset”) and in the README of the Dataverse package (“Reproducing the dataset”). `correr_pipeline.py` runs steps 4–7 in order with version checks, a regression check against a frozen golden copy and the manifest verification; it needs `scripts/tests/`, which is in the GitHub repository only. Steps 1–3 are run by hand when volumes are added. Reliability validation lives in `scripts/validacion/` (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_confiabilidad.py`).
 
 ### Versioning
 
@@ -682,4 +682,4 @@ Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.js
 
 ---
 
-*Codebook version: 4.0 — corpus-csjn parser v45.0 (H229). Version 4.0: schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*
+*Codebook version: 4.1 — corpus-csjn parser v45.0 (H236). Version 4.1: no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*

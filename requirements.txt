@@ -1,0 +1,11 @@
+# Dependencias de corpus-csjn. Instalar con:  pip install -r requirements.txt
+#
+# La cadena que produce los diez CSV de output/parser/ usa la librería estándar
+# de Python y una sola dependencia externa, pandas (la importa derivar_recursos.py).
+# Probado con Python 3.13.18 y pandas 3.0.5 y 3.1.2 (H236, clon limpio en Linux).
+pandas
+
+# Solo para los scripts de validación de scripts/validacion/ (kappa y tablas).
+# No hacen falta para reproducir el dataset.
+numpy
+openpyxl

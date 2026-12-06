@@ -193,6 +193,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B125 — t345: `por_ello_text` vacío en CSV donde la reconstrucción SÍ extrae dispositivo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - M06 — Verificación de la gramática del epílogo sobre el corpus completo — CERRADO H233 · cierre H233 · DEUDA_CERRADA.md
 - M72 — El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion — CERRADO H235 · cierre H235 · DEUDA_CERRADA.md
+- B199 — `detectar_paginas.py` sin el catálogo pierde 44 encabezados de página y sale con código 0 — CERRADO H236 · cierre H236 · DEUDA_CERRADA.md
+- M73 — Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta — CERRADO H236 · cierre H236 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2670,6 +2672,84 @@ Ninguno registrado.
 **Estado del fix:** aplicado en H235 (abajo). Hasta H235 no estaba diseñado y esperaba la decisión D6 (dos reglas del cruce).
 **H235 (decisión del operador D6 a en las dos reglas):** implementado en la rama `h235-sjconsulta-reglas-cruce` (PR #11). `cruce_sjconsulta.py` v0.5 suma `norm_juez` (guion, raya y semirraya como espacio, solo para nombres de jueces; `norm` no cambia) y `colisiones_pagina` (la definición de `unir_sjconsulta.py`); `kappa_sjconsulta.py` v0.2 y `kappa_sjconsulta_posiciones.py` v0.2 dejan afuera las páginas con más de un fallo de SJ. Medido en el disco del operador: salen 16 fallos (21 entradas del corpus), García Mansilla se compara en 348_p83, 348_p113, 348_p179 y 348_p189 y coincide en las 4; desaparecen los 2 desacuerdos y las 3 diferencias de panel fabricadas. Disposición, vía y queja no cambian (no importan el cruce). PR #11 mergeado en `main` (H235), con las tablas regeneradas por el operador en su disco y `check_documentacion.py` en CLEAN.
 **Referencias cruzadas:** M69, M66, B194. H230.
+
+### B199 — `detectar_paginas.py` sin el catálogo pierde 44 encabezados de página y sale con código 0 — CERRADO H236
+
+Cerrada en H236 con `generar_tablero_deuda.py cerrar`. Motivo: detectar_paginas.py v1.02: sin catálogo sale con error y no escribe nada (D7); con catálogo, salida byte a byte igual a v1.01
+
+Encabezado del archivo `deuda/B199.md` al cierre:
+
+- codigo: B199
+- titulo: "`detectar_paginas.py` sin el catálogo pierde 44 encabezados de página y sale con código 0"
+- estado: abierta
+- componente: mapa
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "si"
+- magnitud: "46.936 filas en lugar de 46.980"
+- magnitud_parser:
+- magnitud_sesion: H230
+- sesiones: [H230, H236]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H230).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B199 — `detectar_paginas.py` sin el catálogo pierde 44 encabezados de página y sale con código 0
+
+**Componente:** `scripts/pipeline/detectar_paginas.py`.
+**Origen / fuente del diagnóstico:** H230 (auditoría de solo lectura, replicabilidad desde clon limpio).
+**Causa raíz:** el script infiere con el catálogo 44 encabezados de página que abren una sección (B116). Sin catálogo no los infiere y no avisa.
+**Diagnóstico / evidencia:** corrido sin el catálogo, el mapa sale con 46.936 filas en lugar de 46.980 y el script termina con código 0. `MAPA.md` marca el catálogo como opcional, y CODEBOOK §12 y el README de Dataverse listan el mapa antes que el catálogo.
+**Estado de verificación:** `confirmado_cuantificado` (H230, clon limpio).
+**Validador propuesto:** que el script avise o falle cuando falta el catálogo, o que el orquestador compare la cantidad de filas del mapa.
+**Estado del fix:** aplicado en H236 (`detectar_paginas.py` v1.02, decisión D7 del operador: que falle). Si la ruta del catálogo no existe o el archivo no trae filas, el script sale con código 1, explica el orden y no escribe ningún archivo. Validación H236: con catálogo, `mapa_paginas.csv`, sus cinco archivos hermanos y la salida de consola salen byte a byte iguales a los de v1.01 (46.980 filas); sin catálogo, con catálogo vacío y desde la raíz sin tercer argumento, código 1 y cero archivos escritos. `MAPA.md`, CODEBOOK §12 y `scripts/pipeline/README.md` dejan de marcar el catálogo como opcional.
+**Referencias cruzadas:** B116, M73. H230.
+
+### M73 — Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta — CERRADO H236
+
+Cerrada en H236 con `generar_tablero_deuda.py cerrar`. Motivo: comandos exactos de las nueve etapas en los dos README, requirements.txt y dos pruebas de aceptación con los diez CSV idénticos (D7, opción a)
+
+Encabezado del archivo `deuda/M73.md` al cierre:
+
+- codigo: M73
+- titulo: "Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta"
+- estado: abierta
+- componente: orquestador
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "si"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H230, H236]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H230).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M73 — Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta
+
+**Componente:** replicabilidad (`construir_catalogo.py`, `detectar_paginas.py`, `cruzar_catalogo_y_mapa.py`, README de Dataverse, `MAPA.md`).
+**Origen / fuente del diagnóstico:** H230 (auditoría de solo lectura, clon limpio).
+**Diagnóstico / evidencia:** las tres etapas upstream fallan desde la raíz del repo sin argumentos (`construir_catalogo.py` llamado así sale con error). Las instrucciones de reproducción del README de Dataverse no corren como están. Ningún documento dice la versión de Python ni que hace falta pandas. La evidencia de H230 corrió con Python 3.13.18 y pandas 3.0.5.
+**Estado de verificación:** `confirmado_cuantificado` (H230, clon limpio).
+**Estado del fix:** aplicado en H236 (decisión D7 del operador, opción a). `README.md` (“Cómo reproducir el dataset”) y `_meta/dataverse/README.md` (“Reproducing the dataset”) traen el comando exacto de las nueve etapas, todos desde la raíz, y una comprobación de los diez CSV contra el sello; `requirements.txt` en la raíz (pandas para la cadena) viaja al paquete como `dataverse/requirements.txt`. Las rutas por defecto de las tres etapas iniciales no se tocaron (siguen relativas a `scripts/pipeline/`): por D7 a, lo que se arregla es el texto. Validación H236, dos pruebas de aceptación corriendo tal cual los comandos del texto publicado, en un entorno de Python vacío (3.13.18, pandas 3.1.2 instalado por el paso 1): clon limpio con el README del repo y paquete de Dataverse armado con `preparar_bundle_dataverse.py` en una copia descartable; en las dos, los diez CSV con el mismo sha256 que los del repo.
+**Referencias cruzadas:** B199, M70. H230.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

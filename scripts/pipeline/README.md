@@ -9,7 +9,7 @@ La tubería viva que produce el dataset (`output/parser/`). Cada script lleva su
 | Script | Ver. | Consume | Produce |
 |---|---|---|---|
 | `construir_catalogo.py` | 1.01 | índice de partes de cada tomo | `output/catalogo/{catalogo,secciones_indices}.csv` — casos esperados + refs de página |
-| `detectar_paginas.py` | 1.01 | `corpus/*.md` (+ catálogo, opcional) | `output/mapa/mapa_paginas.csv` — mapa de páginas (límites, números, estructura de tomo) |
+| `detectar_paginas.py` | 1.02 | `corpus/*.md` + catálogo (obligatorio) | `output/mapa/mapa_paginas.csv` — mapa de páginas (límites, números, estructura de tomo) |
 | `cruzar_catalogo_y_mapa.py` | 1.0 | catálogo + mapa | `output/localizacion/fallos_localizados.csv` — rango de líneas por fallo |
 | `parser.py` | 24.0 | `corpus/` + localización | `csjn_casos · _textos · _votos · _zonas · _editorial` — motor de extracción principal (carátula, fecha, jueces, posiciones, zonas, texto) |
 | `parser_editorial.py` | 1.0 | `catalogo.csv` | *librería importada por `parser.py` (sin `__main__`, ver ⚠ en MAPA.md); su CSV atribuido quedó fósil, fuera de canónicos (H167/M35)* |

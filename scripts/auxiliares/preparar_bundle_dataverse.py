@@ -3,7 +3,8 @@
 Corre en el runner de GitHub Actions sobre la copia que hace `actions/checkout` (NUNCA en el disco del
 operador: BORRA archivos). Deja en la copia SOLO lo que lista `_meta/dataverse/archivos_publicacion.txt`:
 
-  1. crea `dataverse/` con `README.md` (desde `_meta/dataverse/README.md`), `CODEBOOK.md` y `MAPA.md` (copias de la raíz);
+  1. crea `dataverse/` con `README.md` (desde `_meta/dataverse/README.md`), `CODEBOOK.md`, `MAPA.md` y
+     `requirements.txt` (copias de la raíz);
   2. dentro de las carpetas que se suben (ver CARPETAS) borra todo
      archivo que no esté en la lista;
   3. verifica que lo que queda sea EXACTAMENTE la lista (ni uno más, ni uno menos) y que el manifest
@@ -12,7 +13,7 @@ operador: BORRA archivos). Deja en la copia SOLO lo que lista `_meta/dataverse/a
 Uso:  python scripts/auxiliares/preparar_bundle_dataverse.py RAIZ_DE_LA_COPIA [--yo-se-que-borra]
 Imprime la lista final con tamaños. Sin `--yo-se-que-borra` solo verifica, no borra ni copia.
 """
-__version__ = "0.5"  # H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
+__version__ = "0.6"  # H236: copia requirements.txt de la raíz a dataverse/requirements.txt // 0.5 H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
 import json, shutil, sys
 from pathlib import Path
 
@@ -42,6 +43,7 @@ def main():
         shutil.copyfile(readme_src, raiz / "dataverse/README.md")
         shutil.copyfile(raiz / "CODEBOOK.md", raiz / "dataverse/CODEBOOK.md")
         shutil.copyfile(raiz / "MAPA.md", raiz / "dataverse/MAPA.md")
+        shutil.copyfile(raiz / "requirements.txt", raiz / "dataverse/requirements.txt")  # v0.6
         for c in CARPETAS:
             for p in sorted((raiz / c).rglob("*")):
                 if p.is_file() and p.relative_to(raiz).as_posix() not in lista:

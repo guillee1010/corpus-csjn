@@ -21059,3 +21059,88 @@ CODEBOOK §9 y §9.1, README y README de Dataverse con las cifras sobre la v45.0
 ### H235-08 — Adenda: M69 deja de bloquear la republicación
 
 Decisión del operador al cierre. Con los cuatro renglones publicados en CODEBOOK §9.1 y en los dos README, M69 pasa a `bloquea_republicar: no`. Lo que queda abierto, la adjudicación de los 10 fallos de panel distinto, no cambia ninguna cifra publicada. Tablero regenerado.
+
+
+## H236 — Que un tercero reproduzca el dataset sin preguntar (2026-12-05)
+
+**Objetivo:** que quien baje el repo o el paquete de Dataverse llegue a los diez CSV con el mismo sha256 siguiendo solo el texto publicado, sin leer docstrings ni código.
+
+Al abrir: `main` en `ce54744` (cierre de H235), parser v45.0. M70 abierta; el operador autorizó avanzar con la prueba de aceptación limitada a los diez CSV, que no dependen del fin de línea. Sesión en el clon del asistente (Linux, Python 3.13.18), rama `h236-reproduccion-por-tercero`.
+
+### H236-01 — U0, decisiones del operador
+
+1. Instrucciones, opción a de D7: comandos exactos, todos desde la raíz, y orden catálogo, mapa, cruce fijo en los documentos.
+2. Dependencias: `requirements.txt` en la raíz.
+3. `detectar_paginas.py` sin catálogo: que falle.
+4. Tomos 335 y 336: se unifica el texto; M51 (las exclusiones como dato) no entra.
+
+### H236-02 — U1, las fallas de H230 vueltas a medir
+
+Desde `03d70fa` en `scripts/pipeline/` solo había cambiado `correr_pipeline.py` (1.1 → 1.2, H231). Medido en copias descartables, con pandas 3.0.5.
+
+- Las tres etapas iniciales desde la raíz y sin argumentos salen con código 1; el parser, con código 2. Se sostiene.
+- `detectar_paginas.py` v1.01 sin catálogo: 46.936 filas, código 0. Con catálogo, 46.980. Imprimía un renglón entre paréntesis (“catalogo no disponible: sin validacion cruzada ni interpolacion B116”), perdido en la salida.
+- Cadena completa sobre una copia sin outputs: los diez CSV con el mismo sha256 que el repo (tres etapas iniciales 5 s, orquestador 174 s).
+- El orquestador sobre el paquete armado: aborta en el pre-flight con código 2 porque falta `scripts/tests/check_regresion.py`. H230 lo tenía como reconstruido; ahora está corrido.
+- Sobre el paquete, sin ningún CSV generado, las nueve etapas a mano desde la raíz con rutas explícitas: los diez CSV idénticos, 90 s. El paquete trae todos los insumos.
+- Ya no valían dos puntos de H230: el README de Dataverse ya ponía el catálogo primero (H231) y el orquestador ya no pide `--ignorar-corpus-drift` (H231).
+
+### H236-03 — U3, `detectar_paginas.py` v1.02
+
+El catálogo pasa a ser obligatorio (`_exigir_catalogo`, antes de tocar el disco). Si la ruta no existe o el archivo no trae filas, código 1, mensaje con el orden y los dos comandos, y ningún archivo escrito. Validación:
+
+- Con catálogo, v1.01 contra v1.02 con los mismos argumentos: `mapa_paginas.csv` (46.980 filas), `_filtradas`, `_inferidas`, `_resumen`, `_sin_banner`, `_log.txt` y la salida de consola, byte a byte iguales.
+- Tres casos de falla (ruta inexistente, catálogo con encabezado y sin filas, desde la raíz sin tercer argumento): código 1 y cero archivos escritos en los tres.
+- `test_detectar_paginas.py`: 31 pasan (con `PYTHONPATH=scripts/pipeline`).
+
+No se tocó la ruta por defecto del catálogo, que sigue relativa al directorio actual.
+
+### H236-04 — U2 y U5, instrucciones y documentación
+
+- `README.md`, sección nueva “Cómo reproducir el dataset”, y `_meta/dataverse/README.md`, “Reproducing the dataset” reescrita: once pasos (dependencias, nueve etapas, comprobación), todos desde la raíz. La comprobación calcula el sha256 de los diez CSV y lo compara con el del sello (`_manifest.json`); imprime `IGUAL` o `DISTINTO` por archivo (`SAME` o `DIFFERENT` en inglés). Probado que detecta un archivo cambiado.
+- `requirements.txt` en la raíz (pandas; numpy y openpyxl para la validación). `check_allowlist_paths.py` 1.6. `preparar_bundle_dataverse.py` 0.6 lo copia a `dataverse/requirements.txt`; la lista de publicación pasa de 96 a 97 archivos.
+- `MAPA.md`, CODEBOOK §12 y `scripts/pipeline/README.md`: el catálogo deja de figurar como opcional.
+- Tomos 335 y 336: el texto de referencia es el punto 7 de CODEBOOK §11 (CODEBOOK 4.1), con el mecanismo medido: `detectar_paginas.py` saltea los cuatro `.md`; `construir_catalogo.py` los lee y lista 255 entradas del 335 y ninguna del 336; el cruce marca las 255 como `pagina_no_en_mapa`; `csjn_casos.csv` no tiene filas de esos tomos. README y README de Dataverse remiten ahí.
+- `_meta/documentacion/cifras_documentadas.csv`: D28 y D29 (versiones de Python y pandas de la prueba, no verificables contra los datos).
+
+### H236-05 — U4, la prueba de aceptación, las dos veces
+
+Un script de la sesión (`correr_readme.py`) extrae los bloques de código de la sección del README y los corre tal cual y en orden, sin agregar ni reordenar nada. Cada prueba, en un entorno de Python vacío (venv nuevo; el paso 1 instaló pandas 3.1.2). Commit probado: el cuarto de la rama (el último antes del cierre documental; los commits posteriores no cambian ningún comando, verificado por sha256 de la lista de comandos extraída).
+
+- Prueba 1, clon limpio con el `README.md` del repo: 11 comandos, todos con código 0, 92 s. Diez renglones `IGUAL`. Los diez CSV, reescritos los diez, con el mismo sha256 que los de `main`.
+- Prueba 2, paquete de Dataverse (armado con `preparar_bundle_dataverse.py --yo-se-que-borra` en una copia descartable, 97 archivos, “el paquete es exactamente la lista”) con `dataverse/README.md`: 11 comandos, todos con código 0, 91 s. Diez renglones `SAME`. Los diez CSV, reescritos los diez, con el mismo sha256 que los de `main`.
+
+En ningún paso hizo falta mirar el código.
+
+### H236-06 — Deuda
+
+- D7 tomada (opción a). B199 y M73 cerradas con `generar_tablero_deuda.py cerrar`, candado 5 de 5 en las dos. 151 deudas abiertas, `--check` en [CLEAN].
+- M70: constancia de que las tres etapas iniciales escriben con fin de línea de Windows también en Linux.
+- D9: texto unificado; sigue abierto si `catalogo.csv` se publica con las 255 filas del 335.
+
+### H236-07 — Anotado y no abierto
+
+- Regenerados desde el paquete de Dataverse (sin los `.md` del 335 y el 336), `catalogo.csv` y `fallos_localizados.csv` salen con 255 filas menos que los que el paquete publica, y `secciones_indices.csv` con 8 menos. Los diez CSV no cambian. Quedó escrito en el README de Dataverse y en D9.
+- Después de reproducir en un clon, `git status` muestra como modificados los archivos intermedios (fin de línea) y `git diff` solo muestra cambios en los dos archivos de log. Familia M70.
+- El manifest declara `detectar_paginas.py` 1.01 hasta el próximo sello. `generar_manifiesto.py --verify` no compara versiones de scripts: con v1.02 en disco da [CLEAN] 65 sobre una copia sellada.
+- El golden pesa 85 MB y sus cinco archivos son copia exacta de cinco de los diez CSV publicados.
+- `scripts/tests/test_detectar_paginas.py`, `test_construir_catalogo.py` y `test_cruzar_catalogo_y_mapa.py` no encuentran sus módulos si se corren con pytest desde la raíz sin `PYTHONPATH=scripts/pipeline`. Con la ruta puesta, 9 tests de `test_cruzar_catalogo_y_mapa.py` fallan en `main` (igual antes y después de esta sesión).
+- `scripts/pipeline/README.md` tiene versiones viejas en su tabla (parser 24.0, entre otras). Solo se corrigió el renglón de `detectar_paginas.py`.
+- El README de Dataverse declara 8 archivos en `output/validacion/` y la lista de publicación tiene 9.
+- La prueba se corrió en Linux. No se corrió en Windows.
+
+### H236 — Estado final
+
+- **Corpus:** sin cambios. **Pipeline:** parser v45.0 sin cambios; `detectar_paginas.py` 1.01 → 1.02. Los diez CSV canónicos, el golden y el manifest, sin tocar. Sin regolden.
+- **sha256 de los diez CSV (prefijos), iguales en `main`, en el clon y en el paquete después de regenerarlos:** casos `fc9b06a3ed05`, editorial `30a6da652e3a`, epilogo `a52eaa608fe5`, materia `6bffc214c8f6`, normas `f432251cdc37`, partes `8e06125a0710`, recursos `80a2dff6fa1d`, textos `00f42ea1dba9`, votos `f88f9eaddc25`, zonas `c3d7d6d7e055`.
+- **Candados:** `check_documentacion` CLEAN con 20 avisos (los mismos 20 de antes), `check_allowlist_paths` CLEAN, `check_version_bump` CLEAN, `check_append_only_docs` CLEAN, tablero de deuda CLEAN.
+- **Deuda:** 151 abiertas; B199 y M73 cerradas.
+- **Pendiente del operador:** volver a sellar el manifest en su disco para que declare `detectar_paginas.py` 1.02 (o dejarlo para la sesión de M70, que vuelve a sellar).
+
+**Scripts cambiados:** `scripts/pipeline/detectar_paginas.py` 1.02, `scripts/tests/check_allowlist_paths.py` 1.6, `scripts/auxiliares/preparar_bundle_dataverse.py` 0.6. Nuevo: `requirements.txt`. Scratch de la sesión, fuera del repo: `correr_readme.py` y los registros de las dos pruebas.
+
+**Commits:** 5 en el PR (`detectar_paginas.py` 1.02; `requirements.txt` con allowlist, bundle y lista de publicación; instrucciones, MAPA, CODEBOOK y CHANGELOG; la nota de `git status` en el README; el cierre con la deuda, el tablero y esta entrada).
+
+### H236-08 — Adenda: un sello hecho antes del merge
+
+El operador corrió los pasos del re-sello antes de que el PR estuviera en `main` (el asistente se los había dado en el mismo mensaje en que pedía la autorización del merge). Quedó en `main` un commit con el mensaje “H236: re-sello del manifest (detectar_paginas 1.02)” que cambió dos renglones de `_manifest.json`, `generated_at` y `git.commit`. Ninguna huella cambió, y ese sello sigue declarando `detectar_paginas.py` 1.01 porque la 1.02 todavía no estaba en el disco del operador. El mensaje de ese commit no describe lo que selló. No se revierte. El sello que declara la 1.02 es el que el operador hace después del merge de este PR.
