@@ -65,20 +65,25 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.3 desde H237), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.4 desde H238), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
-python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate → verificación del manifest (no sella)
+python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate (diez CSV contra el golden) → verificación del manifest (no sella)
 python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → materia → recursos)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
-python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden + assert + re-sello
+python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (diez CSV) + assert + re-sello
 ```
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
-`--esperar "parser=24.0,..."`) · frescura post-etapa · assert **golden == producción**
-(sha256, los 5 CSV del parser) en toda corrida · verificación del manifest en toda corrida
+`--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
+(`scripts/tests/check_regresion.py` v2.0, H238: corre el parser y los cinco derivers en una
+carpeta temporal, con los mismos comandos del orquestador, y compara los diez CSV contra
+el golden; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
+que un cambio del parser; si cambia un encabezado, las columnas que ya existían se comparan
+celda por celda y las nuevas se informan aparte) · assert **golden == producción**
+(sha256, los diez CSV: 5 del parser y 5 de los derivers) en toda corrida · verificación del manifest en toda corrida
 (desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
 con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre

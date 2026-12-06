@@ -11,7 +11,7 @@ no reconstruidas). Mata la clase de errores de H174/H178: invocación de
 memoria, secuencia que sigue tras un fallo, golden congelado sin refrescar
 producción, manifest fuera de orden.
 
-Alcance v1.3 (H179 + M59/H209 + H231 + H237): parser → extraer_epilogos →
+Alcance v1.4 (H179 + M59/H209 + H231 + H237 + H238): parser → extraer_epilogos →
 derivar_partes → extraer_normas → derivar_materia → derivar_recursos →
 check_regresion → manifest → check_documentacion. Las etapas UPSTREAM
 (construir_catalogo / detectar_paginas / cruzar_catalogo_y_mapa) quedan FUERA
@@ -29,9 +29,10 @@ Invariantes cableados (lecciones H178):
   (b) Versiones: pre-flight lee __version__ de los 11 módulos de la cadena
       (el Select-String que salvó H178, cableado) + pin opcional --esperar.
       Post-etapa: frescura de outputs (existe + mtime >= arranque de etapa).
-  (c) golden == producción: assert final por sha256 de los 5 CSV del parser
-      (scripts/tests/golden/ vs output/parser/) en TODA corrida. El freno
-      del PoC POST de H178, permanente.
+  (c) golden == producción: assert final por sha256 de los DIEZ CSV, los 5
+      del parser y los 5 de los derivers (scripts/tests/golden/ vs
+      output/parser/), en TODA corrida. El freno del PoC POST de H178,
+      permanente; desde v1.4 (H238, M36) alcanza a los derivers.
   (d) Cero paths adivinados: constantes desde REPO_ROOT (patrón __file__ de
       generar_manifiesto), existencia verificada en pre-flight.
 
@@ -51,11 +52,11 @@ Modos:
   --consciente      post-fix deliberado: tolera [FAIL] del check, imprime
                     el diff y FRENA (exit 3) SIN tocar golden ni manifest.
                     La adjudicación es humana y previa a congelar nada.
-  --regolden        tras adjudicar: check_regresion --make-golden + assert
-                    (c) (si producción quedó stale vs el golden recién
-                    congelado, los hashes difieren → aborta: el incidente
-                    H178-2 es imposible por construcción) + re-sello +
-                    --verify. Es el único modo que sella.
+  --regolden        tras adjudicar: check_regresion --make-golden (congela
+                    los diez CSV) + assert (c) (si producción quedó stale vs
+                    el golden recién congelado, los hashes difieren → aborta:
+                    el incidente H178-2 es imposible por construcción) +
+                    re-sello + --verify. Es el único modo que sella.
   --esperar         pin de versiones "parser=24.0,clasificador_disposicion=1.15"
                     → mismatch aborta (hojas de ruta sin placeholders).
   --ignorar-corpus-drift  sin efecto desde v1.2 (el drift ya no frena); se
@@ -66,8 +67,14 @@ después del manifest. En --regolden un FALLO aborta (exit 1) con el golden y
 el sello ya hechos (la documentación no está sellada); en la corrida normal
 solo se informa.
 
+Una sola lista de comandos (v1.4, H238): etapas_cadena(out_dir) arma los
+comandos del parser y de los cinco derivers para una carpeta de salida. El
+orquestador la usa con output/parser/; check_regresion.py la importa y la usa
+con una carpeta temporal, así el control corre exactamente la misma cadena.
+
 Contrato con las herramientas existentes (Gate 3 — invoca, no duplica):
-check_regresion.py corre el parser a TEMP y adjudica vs golden (exit 0/1/2);
+check_regresion.py corre el parser y los derivers a TEMP y adjudica los diez
+CSV vs golden (exit 0/1/2);
 generar_manifiesto.py sella (sin flag) y verifica (--verify); desde su v1.10
 se niega a sellar (exit 3) si un archivo trae fin de línea de Windows. El
 orquestador solo ordena, frena y verifica.
@@ -92,7 +99,7 @@ import sys
 import time
 from pathlib import Path
 
-__version__ = "1.3"  # H237 (M70, D2 opción b): la corrida normal y --solo-derivers ya NO sellan. Si manifest --verify falla, se muestran las diferencias y la corrida frena con exit 4 y el manifest intacto (antes volvía a sellar y terminaba en 0, con lo que un clon pisaba el sello publicado). --regolden sigue sellando; si el candado de fin de línea de generar_manifiesto 1.10 impide el sello, aborta y lo dice. // 1.2 H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
+__version__ = "1.4"  # H238 (M36, D19 opción a; M62 punto a): el golden cubre los diez CSV. (1) etapas_cadena(out_dir) es la única lista de comandos del parser y de los cinco derivers; check_regresion.py 2.0 la importa y corre la cadena entera a una carpeta temporal (antes repetía solo el comando del parser y no corría los derivers). (2) El invariante (c), golden == producción, se afirma sobre los diez CSV; --regolden exige los diez en producción y comprueba que --make-golden refrescó los diez. (3) El aviso del código 4 deja de mandar a sellar a mano un cambio de deriver: ese cambio ahora lo frena check_regresion con el diff y se congela con --regolden. La lógica del sello (D2, H237) no cambia. Los comandos de las etapas no cambian (--plan imprime los mismos). // 1.3 H237 (M70, D2 opción b): la corrida normal y --solo-derivers ya NO sellan. Si manifest --verify falla, se muestran las diferencias y la corrida frena con exit 4 y el manifest intacto (antes volvía a sellar y terminaba en 0, con lo que un clon pisaba el sello publicado). --regolden sigue sellando; si el candado de fin de línea de generar_manifiesto 1.10 impide el sello, aborta y lo dice. // 1.2 H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
 
 # El orquestador imprime → sujeto a la misma clase charmap que el parser
 # (H174): degradar a '?' antes que morir por un print, en cualquier entorno.
@@ -131,9 +138,12 @@ NORMAS   = OUT_DIR / "csjn_casos_normas.csv"   # M59 (H209)
 MATERIA  = OUT_DIR / "csjn_casos_materia.csv"
 RECURSOS = OUT_DIR / "csjn_casos_recursos.csv"
 
-# Los 5 CSV del harness (espejo de check_regresion.OUTPUTS): el invariante (c)
-# se afirma sobre ESTOS, golden vs producción.
-PARSER_CSVS = [CASOS, TEXTOS, VOTOS, ZONAS, EDITORIAL]
+# Los 10 CSV del harness: 5 del parser y, desde v1.4 (H238, M36), 5 de los
+# derivers. check_regresion.py toma estas listas de acá (no las repite). El
+# invariante (c) se afirma sobre GOLDEN_CSVS, golden vs producción.
+PARSER_CSVS  = [CASOS, TEXTOS, VOTOS, ZONAS, EDITORIAL]
+DERIVER_CSVS = [EPILOGO, PARTES, NORMAS, MATERIA, RECURSOS]
+GOLDEN_CSVS  = PARSER_CSVS + DERIVER_CSVS
 
 PY = sys.executable
 
@@ -145,52 +155,66 @@ PY = sys.executable
 # `from parser_editorial import ...`; extraer_normas importa derivar_materia
 # con sys.path propio; a los derivers, que resuelven por __file__, no los
 # afecta).
-ETAPA_PARSER = ("parser", [
-    PY, str(PIPELINE / "parser.py"),
-    "--localizados", str(LOCALIZADOS),
-    "--mapa", str(MAPA_PAG),
-    "--corpus", str(CORPUS),
-    "--output", str(CASOS),
-], PARSER_CSVS)
+def etapas_cadena(out_dir: Path = OUT_DIR):
+    """Comandos del parser y de los cinco derivers para la carpeta `out_dir`.
+    Devuelve (etapa_parser, etapas_derivers); cada etapa es (nombre, comando,
+    outputs esperados). ÚNICA lista de comandos de la cadena (v1.4, H238): el
+    orquestador la usa con output/parser/ y check_regresion.py con una carpeta
+    temporal. Los insumos que no produce la cadena (corpus, mapa, localizados,
+    vocabularios) son siempre los del repo."""
+    def c(csv_prod: Path) -> Path:
+        return out_dir / csv_prod.name
 
-ETAPAS_DERIVERS = [
-    ("extraer_epilogos", [
-        PY, str(PIPELINE / "extraer_epilogos.py"),
-        "--zonas", str(ZONAS),
-        "--casos", str(CASOS),
-        "--corpus-dir", str(CORPUS),
-        "--output", str(EPILOGO),
-    ], [EPILOGO]),
-    ("derivar_partes", [
-        PY, str(PIPELINE / "derivar_partes.py"),
-        "--casos", str(CASOS),
-        "--epilogo", str(EPILOGO),
-        "--output", str(PARTES),
-    ], [PARTES]),
-    # M59 (H209): extractor canónico de normas citadas — ANTES de materia,
-    # que consume su sidecar (ambito=considerando).
-    ("extraer_normas", [
-        PY, str(PIPELINE / "extraer_normas.py"),
-        "--casos", str(CASOS),
-        "--textos", str(TEXTOS),
-        "--votos", str(VOTOS),
-        "--output", str(NORMAS),
-    ], [NORMAS]),
-    ("derivar_materia", [
-        PY, str(PIPELINE / "derivar_materia.py"),
-        "--input", str(CASOS),
-        "--textos", str(TEXTOS),
-        "--normas", str(NORMAS),
-        "--output", str(MATERIA),
-        "--vocab-dir", str(VOCAB_DIR),
-    ], [MATERIA]),
-    ("derivar_recursos", [
-        PY, str(PIPELINE / "derivar_recursos.py"),
-        "--casos", str(CASOS),
-        "--textos", str(TEXTOS),
-        "--out", str(RECURSOS),          # sic: --out, no --output
-    ], [RECURSOS]),
-]
+    etapa_parser = ("parser", [
+        PY, str(PIPELINE / "parser.py"),
+        "--localizados", str(LOCALIZADOS),
+        "--mapa", str(MAPA_PAG),
+        "--corpus", str(CORPUS),
+        "--output", str(c(CASOS)),
+    ], [c(p) for p in PARSER_CSVS])
+
+    etapas_derivers = [
+        ("extraer_epilogos", [
+            PY, str(PIPELINE / "extraer_epilogos.py"),
+            "--zonas", str(c(ZONAS)),
+            "--casos", str(c(CASOS)),
+            "--corpus-dir", str(CORPUS),
+            "--output", str(c(EPILOGO)),
+        ], [c(EPILOGO)]),
+        ("derivar_partes", [
+            PY, str(PIPELINE / "derivar_partes.py"),
+            "--casos", str(c(CASOS)),
+            "--epilogo", str(c(EPILOGO)),
+            "--output", str(c(PARTES)),
+        ], [c(PARTES)]),
+        # M59 (H209): extractor canónico de normas citadas — ANTES de materia,
+        # que consume su sidecar (ambito=considerando).
+        ("extraer_normas", [
+            PY, str(PIPELINE / "extraer_normas.py"),
+            "--casos", str(c(CASOS)),
+            "--textos", str(c(TEXTOS)),
+            "--votos", str(c(VOTOS)),
+            "--output", str(c(NORMAS)),
+        ], [c(NORMAS)]),
+        ("derivar_materia", [
+            PY, str(PIPELINE / "derivar_materia.py"),
+            "--input", str(c(CASOS)),
+            "--textos", str(c(TEXTOS)),
+            "--normas", str(c(NORMAS)),
+            "--output", str(c(MATERIA)),
+            "--vocab-dir", str(VOCAB_DIR),
+        ], [c(MATERIA)]),
+        ("derivar_recursos", [
+            PY, str(PIPELINE / "derivar_recursos.py"),
+            "--casos", str(c(CASOS)),
+            "--textos", str(c(TEXTOS)),
+            "--out", str(c(RECURSOS)),          # sic: --out, no --output
+        ], [c(RECURSOS)]),
+    ]
+    return etapa_parser, etapas_derivers
+
+
+ETAPA_PARSER, ETAPAS_DERIVERS = etapas_cadena(OUT_DIR)
 
 CMD_CHECK       = [PY, str(CHECK_REGRESION)]
 CMD_MAKE_GOLDEN = [PY, str(CHECK_REGRESION), "--make-golden"]
@@ -199,7 +223,8 @@ CMD_VERIFY      = [PY, str(GENERAR_MANIFIESTO), "--verify"]
 CMD_DOC         = [PY, str(TESTS / "check_documentacion.py")]   # H231: candado de cifras documentadas (solo lectura)
 
 # ── Versiones: los módulos cuyo __version__ describe el estado de la cadena.
-#    check_regresion.py no declara __version__ (verificado H179) → "—". ──────
+#    check_regresion.py declara __version__ desde su v2.0 (H238); se informa
+#    en el pre-flight pero no entra a esta tabla (no moldea datos). ──────────
 VERSION_FILES = {
     "parser":                   PIPELINE / "parser.py",
     "extraer_epilogos":         PIPELINE / "extraer_epilogos.py",
@@ -272,10 +297,13 @@ def preflight(args) -> dict[str, str | None]:
     # (d) existencia de TODO lo que la corrida toca, antes de invocar nada.
     requeridos = [CHECK_REGRESION, GENERAR_MANIFIESTO, CORPUS, VOCAB_DIR,
                   LOCALIZADOS, MAPA_PAG] + list(VERSION_FILES.values())
-    if args.solo_derivers or args.regolden:
-        # los derivers consumen la salida del parser; --regolden asume
-        # producción ya refrescada por la corrida --consciente previa.
+    if args.solo_derivers:
+        # los derivers consumen la salida del parser.
         requeridos += [CASOS, TEXTOS, VOTOS, ZONAS]
+    if args.regolden:
+        # --regolden asume producción ya refrescada por la corrida
+        # --consciente previa: los diez CSV que el golden va a congelar.
+        requeridos += GOLDEN_CSVS
     faltan = [p for p in requeridos if not p.exists()]
     if faltan:
         print("[pre-flight] paths faltantes:")
@@ -289,7 +317,7 @@ def preflight(args) -> dict[str, str | None]:
     print("\n[pre-flight] versiones en disco:")
     for n, v in versiones.items():
         print(f"   {n:26s} {v or '—'}")
-    print(f"   {'check_regresion':26s} — (sin __version__, verificado H179)")
+    print(f"   {'check_regresion':26s} {leer_version(CHECK_REGRESION) or '—'}  (control; no admite --esperar)")
 
     # pin opcional --esperar.
     if args.esperar:
@@ -358,10 +386,11 @@ def etapa(nombre: str, cmd: list[str], outputs: list[Path]):
 
 
 def assert_golden_eq_prod():
-    """(c) golden == producción, sha256 sobre los 5 CSV del parser."""
-    print("\n[invariante c] golden == producción (sha256, 5 CSV del parser):")
+    """(c) golden == producción, sha256 sobre los diez CSV (5 del parser y,
+    desde v1.4, 5 de los derivers)."""
+    print("\n[invariante c] golden == producción (sha256, 10 CSV: 5 del parser y 5 de los derivers):")
     malos = []
-    for p in PARSER_CSVS:
+    for p in GOLDEN_CSVS:
         g = GOLDEN_DIR / p.name
         if not g.exists() or not p.exists():
             malos.append((p.name, "falta " + ("golden" if not g.exists() else "producción")))
@@ -394,10 +423,13 @@ def gate_manifest(sellar: bool):
               "corrida NO sella. El manifest quedó intacto.\n"
               "   · Si estás reproduciendo el dataset: la corrida no reprodujo "
               "lo sellado; las líneas de arriba dicen qué archivo difiere.\n"
-              "   · Si el cambio es tuyo y deliberado (un deriver, las etapas "
-              "iniciales, un vocabulario): revisá las diferencias y sellá con\n"
+              "   · Si el cambio es tuyo y deliberado y NO movió ninguno de los "
+              "diez CSV (las etapas iniciales, un vocabulario): revisá las "
+              "diferencias y sellá con\n"
               "       python scripts/pipeline/generar_manifiesto.py\n"
-              "     y después  python scripts/pipeline/generar_manifiesto.py --verify", 4)
+              "     y después  python scripts/pipeline/generar_manifiesto.py --verify\n"
+              "   · Un cambio en alguno de los diez CSV no llega hasta acá: lo "
+              "frena antes check_regresion, con el diff, y se congela con --regolden.", 4)
     print("[manifest] verify falló (esperado: --regolden congela un cambio "
           "adjudicado) → re-sellando…")
     rc_sello = correr(CMD_SELLO, "manifest sello")
@@ -480,7 +512,7 @@ def main() -> int:
         rc = correr(CMD_MAKE_GOLDEN, "check_regresion --make-golden")
         if rc != 0:
             abort(f"--make-golden salió con código {rc}.", 1)
-        frios = [p.name for p in PARSER_CSVS
+        frios = [p.name for p in GOLDEN_CSVS
                  if not (GOLDEN_DIR / p.name).exists()
                  or (GOLDEN_DIR / p.name).stat().st_mtime < t0 - 1]
         if frios:
@@ -511,9 +543,10 @@ def main() -> int:
         if not args.consciente:
             abort("check_regresion [REGRESION] y la corrida NO es --consciente. "
                   "Estado: producción refrescada, golden viejo, manifest NO "
-                  "resellado. Si el cambio es deliberado: adjudicar el diff de "
-                  "arriba y correr --consciente / --regolden; si no, revertir "
-                  "el fix y re-correr.", 1)
+                  "resellado. Si el cambio es deliberado (parser, deriver, "
+                  "clasificador o vocabulario): adjudicar el diff de arriba y "
+                  "correr --consciente / --regolden; si no, revertir el cambio "
+                  "y re-correr.", 1)
         print("\n[CONSCIENTE] check [FAIL] tolerado como esperado. El diff quedó "
               "impreso arriba. FRENO acá: golden y manifest NO tocados.")
         print("  Siguiente paso tras adjudicar el diff:  correr_pipeline.py --regolden")

@@ -2,6 +2,15 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H238 (2026-12-06)
+
+- `scripts/tests/check_regresion.py` v2.0 (antes sin versión; M36, decisión D19 opción a): el golden pasa de cinco a diez CSV. El control corre el parser y los cinco derivers en una carpeta temporal, estos sobre la salida temporal del parser, y compara contra el golden los diez CSV de `output/parser/` (los cinco del parser y epílogo, partes, normas, materia y recursos). Los comandos ya no están escritos en el control: los toma de `correr_pipeline.etapas_cadena()`. Un CSV que falta en el golden pasa a ser una falla con código 1 (antes se salteaba con `[skip]`), y `--make-golden` no copia nada si la corrida no generó los diez. Tarda unos 17 s más (los derivers, medidos en un clon de Linux).
+- `check_regresion.py` v2.0 (M62, punto a): cuando a un CSV le cambia el encabezado, las columnas se emparejan por nombre. Las que ya existían se comparan celda por celda, con el total de celdas distintas, y las nuevas y las quitadas se informan aparte. Hasta acá la comparación se cortaba en “HEADER cambiado”. El CSV sigue en `[FAIL]`.
+- `correr_pipeline.py` v1.3→1.4: `etapas_cadena(out_dir)` es la única lista de comandos del parser y de los cinco derivers, y la usan el orquestador y el control. El invariante golden == producción se afirma sobre los diez CSV. `--regolden` exige los diez en producción y comprueba que `--make-golden` refrescó los diez. El aviso del código 4 deja de mandar a sellar a mano un cambio de deriver. La lógica del sello (D2, H237) no cambia, y `--plan` imprime los mismos comandos que la v1.3.
+- Test nuevo: `scripts/tests/test_check_regresion_columnas.py` (9 comprobaciones sobre la comparación por columnas y sobre la lista de CSV del control).
+- `README.md` y `MAPA.md`: versiones nuevas y el alcance del golden.
+- Sin cambios en parser, derivers, los diez CSV ni manifest. El golden de los cinco derivers lo genera el operador con `--regolden` después del merge; hasta entonces el control en `main` informa `[GOLDEN INCOMPLETO]` y termina con código 1.
+
 ## H237 (2026-12-05)
 
 - `construir_catalogo.py` v1.04→1.05, `detectar_paginas.py` v1.02→1.03 y `cruzar_catalogo_y_mapa.py` v1.0→1.1 (M70, decisión D1): los diez escritores de CSV fijan el fin de línea Unix (`lineterminator="\n"`) y los dos logs se abren con `newline="\n"`, así que las tres etapas escriben igual en cualquier sistema, como ya hacía el parser. Regenerados en un clon limpio de Linux con los comandos del README, los ocho CSV versionados (`catalogo.csv`, `secciones_indices.csv`, `mapa_paginas.csv`, `mapa_paginas_filtradas.csv`, `mapa_paginas_resumen.csv`, `fallos_localizados.csv`, `fallos_localizados_huerfanos.csv` y `fallos_localizados_resumen.csv`) salen byte a byte iguales a los del repo.

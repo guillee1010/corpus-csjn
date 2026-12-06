@@ -21282,3 +21282,85 @@ Pruebas de aceptación contra ese sello, en clones del asistente (Linux):
 - Anotado y no abierto: `deuda/M36.md` todavía nombra el re-sello automático del orquestador como agravante, y desde `correr_pipeline.py` 1.3 ese re-sello no existe.
 
 **Estado final de H237, tras el sello.** Manifest: formato 4, generador 1.10, 65 archivos, [CLEAN] 65 en el disco del operador, en un clon limpio de Linux y en el paquete de Dataverse. Los diez CSV, sin cambios (mismos sha256 del Estado final de arriba). Candados: `check_documentacion` CLEAN con 20 avisos, `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, tablero CLEAN. Pendientes que no son de esta sesión: D3 opción b (hash de cada script en el manifest), D9 (`catalogo.csv` y el tomo 335) y la actualización del skill de cierre.
+
+## H238 — Un candado para los cinco CSV de los derivers y la comparación por columnas (2026-12-06)
+
+**Objetivo:** que un cambio en un deriver, en un clasificador o en un vocabulario de materia frene la cadena con el diff a la vista (M36), y que un cambio de encabezado no deje sin comparar las columnas que ya existían (M62, punto a).
+
+Al abrir: `main` en `db28bd5` (cierre de H237). Parser v45.0, `correr_pipeline.py` 1.3, `generar_manifiesto.py` 1.10. La auditoría H230 midió sobre `03d70fa`; desde ahí hay 48 commits, varios en `scripts/pipeline/`, y ninguno cambió un CSV canónico. Los diez CSV del clon coinciden con el sello vigente, y los cinco de los derivers con los sha256 del encargo (epílogo `a52eaa608fe5`, partes `8e06125a0710`, normas `f432251cdc37`, materia `6bffc214c8f6`, recursos `80a2dff6fa1d`). Sesión en el clon del asistente (Linux, Python 3.13.18, pandas 3.0.5), rama `h238-candado-derivers`. Nada se corrió en el disco del operador.
+
+### H238-01 — U0, la premisa vuelta a leer y las decisiones del operador
+
+La premisa del encargo quedó vieja en un punto. Decía que un cambio en un deriver deja terminar bien la cadena. Era cierto en `03d70fa`. Desde `correr_pipeline.py` 1.3 (H237) la corrida normal no sella y frena con código 4 si el disco no coincide con el sello, que guarda la huella de los diez CSV y de los vocabularios. Leído en el código, el hueco que quedaba tenía tres partes: el código 4 nombra el archivo que cambió y no las celdas; con `--consciente`, un cambio solo de deriver no frenaba con código 3 y el diff sino con código 4 y la indicación de sellar a mano; y en un ciclo que cambia a la vez el parser y un deriver, `--consciente` mostraba solo el diff del parser y `--regolden` sellaba los diez.
+
+Decisiones del operador:
+
+1. D19, la forma del candado. Opción a, el golden se extiende a los cinco CSV de los derivers. La b (sha256 de los cinco contra el último sello) es lo que el manifest ya hace desde H237. El operador objetó que en H237 se había justificado sellar a mano un cambio de deriver. Revisado el registro de H237 (D2 y el aviso del código 4), ese sello a mano era el único camino disponible mientras los derivers no tuvieran golden, no una elección de diseño. Con la opción a ese camino pasa a ser `--consciente`, adjudicar, `--regolden`, y el sello a mano queda para las tres etapas iniciales y para un vocabulario que no mueve ningún CSV. D2 no cambia.
+2. Alcance de M62. Entra solo el punto (a). Los puntos (b) y (c) quedan en `deuda/M62.md`.
+3. El golden pesa 85 MB y pasa a unos 89 MB. El límite de 100 MiB de GitHub es por archivo. El archivo más grande del repo es `csjn_casos_textos.csv`, de 65,5 MB, que está en `output/parser/` y en el golden; los cinco de los derivers suman 3,5 MB.
+
+### H238-02 — U1, medición y diseño
+
+Parser y cinco derivers corridos a una carpeta aparte con los comandos del orquestador. Tiempos: parser 82,1 s, `extraer_epilogos` 1,0 s, `derivar_partes` 0,4 s, `extraer_normas` 3,5 s, `derivar_materia` 2,8 s, `derivar_recursos` 9,0 s; los cinco derivers, 16,7 s. Los diez CSV salen iguales a los del repo, 10 de 10 por sha256, y ningún deriver deja archivos al lado de su salida.
+
+Diseño aprobado por el operador:
+
+- El control corre la cadena entera en la carpeta temporal y compara los diez. La alternativa, comparar los CSV de `output/parser/` sin volver a correr los derivers, ahorra 17 s, pero el control corrido solo no ve un cambio en el código de un deriver.
+- La lista de comandos queda en un solo lugar, en `correr_pipeline.py`, y el control la importa. Hasta acá el comando del parser estaba escrito en los dos scripts.
+- Un CSV que falta en el golden es una falla. Entre el merge y el `--regolden` del operador, el control en `main` falla por los cinco que faltan. Se prefirió eso a que el PR trajera los cinco archivos, porque el `--regolden` del operador es la prueba en Windows del código nuevo.
+- `check_regresion.py` gana `__version__`.
+
+### H238-03 — U2, implementación
+
+`check_regresion.py` 2.0. `correr_cadena()` corre las seis etapas que devuelve `correr_pipeline.etapas_cadena(out_dir)`, con `cwd=scripts/pipeline` y `PYTHONUTF8=1`. `diff_schema()` es la comparación cuando cambia el encabezado: empareja por nombre, compara celda por celda las columnas que ya existían, cuenta todas las celdas distintas y muestra las primeras 25, e informa aparte las columnas nuevas y las quitadas, con cuántas filas tienen valor y cinco valores de muestra. Con nombres de columna repetidos no empareja y lo dice. Con el encabezado igual el diff es el de siempre. `--make-golden` no copia nada si falta alguno de los diez.
+
+`correr_pipeline.py` 1.3 → 1.4. `etapas_cadena(out_dir)`, `DERIVER_CSVS` y `GOLDEN_CSVS`. El invariante golden == producción, el control de frescura de `--regolden` y sus paths requeridos pasan a los diez. El aviso del código 4 queda para lo que no mueve ninguno de los diez CSV. `gate_manifest` no se tocó. La salida de `--plan` y de `--plan --regolden`, comparada con `diff` antes y después, cambia solo en el renglón de la versión y en el de `check_regresion`.
+
+Corrido en una copia descartable del clon:
+
+- control con el golden de `main` (cinco CSV): 5 `[OK]`, 5 `[FALTA]`, `[GOLDEN INCOMPLETO]`, código 1;
+- `--regolden`: congela los diez, los cinco de los derivers con los sha256 vigentes; golden == producción 10 de 10; manifest `[CLEAN] 65`, sin volver a sellar;
+- corrida normal completa: control `[CLEAN]` en los diez, código 0.
+
+Test nuevo `scripts/tests/test_check_regresion_columnas.py`, 9 comprobaciones que pasan.
+
+### H238-04 — U3, demostración
+
+Sobre la copia descartable, con el golden de diez. Cada cambio se hizo y se revirtió en la copia.
+
+- Prueba 1, una etiqueta cambiada en `derivar_materia.py` (`CAPA_DICTAMEN`). Corrida normal: el control marca `[FAIL]` en `csjn_casos_materia.csv`, muestra las celdas de `materia_capa`, los otros nueve `[OK]`, y la cadena aborta con código 1. Con `--solo-derivers --consciente`: el mismo diff y freno con código 3, golden y manifest sin tocar.
+- Prueba 2, un renglón de `_meta/vocab_materia/vocab_keywords.csv` (la primera ancla, de laboral a penal). `--solo-derivers`: `[FAIL]` en materia con las celdas de `materia`, `materia_capa` y `materia_fuente` que se movieron, código 1.
+- Prueba 3a, una columna nueva al final de `csjn_casos_materia.csv`. `ENCABEZADO cambiado: 1 columna(s) nueva(s)`; las 4 columnas que ya existían, 0 celdas distintas en 5894 filas; la columna nueva aparte, 59 de 5894 filas con valor. Código 3 con `--consciente`.
+- Prueba 3b, la columna nueva y además la etiqueta de la prueba 1. Columnas que ya existían: 77 celdas distintas en 77 filas, mostradas; la nueva, aparte.
+- Vuelta. Todo revertido, corrida normal completa: `[CLEAN]` en los diez, golden == producción 10 de 10, manifest `[CLEAN] 65`, código 0. `git status` y los sha256 de los diez CSV, de los diez del golden y del manifest, iguales antes de la prueba 1 y después de la vuelta.
+
+La salida de las cinco corridas y de la vuelta se entregó al operador (`H238_U3_salida_de_las_pruebas.txt`). Nada de esto se probó en Windows.
+
+### H238-05 — Documentación y deuda
+
+- `README.md` y `MAPA.md`: `correr_pipeline.py` 1.4, `check_regresion.py` 2.0 y el alcance del golden. CHANGELOG H238.
+- `deuda/DECISIONES.md`: D19 tomada, opción a. `deuda/M36.md`: `en_validacion`, con la lista de los cinco CSV corregida (la de H166 traía `csjn_editorial_indice_partes`, dado de baja en M35, y no traía normas) y lo aplicado; se cierra cuando el golden de diez esté en `main`. `deuda/M62.md`: `parcial`, punto (a) aplicado y (b) y (c) abiertos. `deuda/M24.md`: el criterio de H138 de dejar materia y recursos fuera de la regresión byte a byte queda revisado por D19.
+- El manifest no se vuelve a sellar: `correr_pipeline.py` y `check_regresion.py` no figuran entre los scripts que el manifest declara, y ningún archivo sellado cambió.
+- El skill de cierre (Paso 2) y el índice del skill de apertura hablan de un golden de cinco CSV y del sello a mano para un cambio de deriver. El texto nuevo se le entrega al operador para después de su `--regolden`.
+
+### H238-06 — Anotado y no abierto
+
+- El diff del control compara fila contra fila por posición. En los CSV con varias filas por fallo (normas, votos y zonas), una fila agregada o quitada corre todas las siguientes y el diff se llena de ruido. Ya pasaba con votos y zonas. Leído en el código, no corrido.
+- `csjn_casos_textos.csv` pesa 65,5 MB y GitHub bloquea los archivos de más de 100 MiB. El límite alcanza al CSV canónico y a su copia en el golden.
+- Correr `pytest` desde la raíz deja una carpeta `.pytest_cache/`, que git ignora y que `check_allowlist_paths.py` informa como carpeta no permitida mientras esté en el disco.
+- `scripts/pipeline/README.md` sigue con versiones viejas en la tabla y en el renglón del orquestador (ya anotado en H237).
+- El encabezado de `deuda/DECISIONES.md` dice que ninguna decisión está tomada (ya anotado en H237).
+
+### H238 — Estado final
+
+- **Corpus:** sin cambios. 5894 entradas (5732 fallos + 128 sumario_con_link + 34 sumario_editorial). **Pipeline:** parser v45.0 sin cambios; `correr_pipeline.py` 1.4, `check_regresion.py` 2.0. Los diez CSV canónicos, el golden y el manifest, sin tocar. Sin regolden.
+- **sha256 de los diez CSV (prefijos), iguales en `main`, en el sello y en el clon después de regenerarlos:** casos `fc9b06a3ed05`, editorial `30a6da652e3a`, epilogo `a52eaa608fe5`, materia `6bffc214c8f6`, normas `f432251cdc37`, partes `8e06125a0710`, recursos `80a2dff6fa1d`, textos `00f42ea1dba9`, votos `f88f9eaddc25`, zonas `c3d7d6d7e055`.
+- **Golden:** en la rama, los cinco CSV del parser, sin cambios. Los cinco de los derivers los genera el operador.
+- **Manifest:** el de H237 (generador 1.10), `[CLEAN] 65` en el clon.
+- **Candados:** `check_documentacion` CLEAN con 20 avisos (los mismos 20), `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, `check_version_bump` CLEAN, tablero de deuda CLEAN.
+- **Deuda:** 150 abiertas. M36 en validación, M62 parcial.
+- **Pendiente del operador, después del merge:** `git pull`, `correr_pipeline.py --regolden` en su disco, comprobar que los cinco CSV nuevos del golden tienen los sha256 vigentes, commit y push del golden. Después, el cierre de M36 y la actualización de los dos skills.
+
+**Scripts cambiados:** `scripts/pipeline/correr_pipeline.py` 1.4, `scripts/tests/check_regresion.py` 2.0. Nuevo: `scripts/tests/test_check_regresion_columnas.py`. Scratch de la sesión, fuera del repo: el script de medición, los parches, el guion de la demostración y los registros de las corridas.
+
+**Commits:** 2 en el PR (el control y el orquestador con su test; la documentación, la deuda y esta entrada).
