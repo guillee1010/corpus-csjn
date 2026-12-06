@@ -21140,3 +21140,7 @@ En ningún paso hizo falta mirar el código.
 **Scripts cambiados:** `scripts/pipeline/detectar_paginas.py` 1.02, `scripts/tests/check_allowlist_paths.py` 1.6, `scripts/auxiliares/preparar_bundle_dataverse.py` 0.6. Nuevo: `requirements.txt`. Scratch de la sesión, fuera del repo: `correr_readme.py` y los registros de las dos pruebas.
 
 **Commits:** 5 en el PR (`detectar_paginas.py` 1.02; `requirements.txt` con allowlist, bundle y lista de publicación; instrucciones, MAPA, CODEBOOK y CHANGELOG; la nota de `git status` en el README; el cierre con la deuda, el tablero y esta entrada).
+
+### H236-08 — Adenda: un sello hecho antes del merge
+
+El operador corrió los pasos del re-sello antes de que el PR estuviera en `main` (el asistente se los había dado en el mismo mensaje en que pedía la autorización del merge). Quedó en `main` un commit con el mensaje “H236: re-sello del manifest (detectar_paginas 1.02)” que cambió dos renglones de `_manifest.json`, `generated_at` y `git.commit`. Ninguna huella cambió, y ese sello sigue declarando `detectar_paginas.py` 1.01 porque la 1.02 todavía no estaba en el disco del operador. El mensaje de ese commit no describe lo que selló. No se revierte. El sello que declara la 1.02 es el que el operador hace después del merge de este PR.
