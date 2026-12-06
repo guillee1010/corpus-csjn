@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 154 archivos en `deuda/` (106 abiertas, 13 diseñadas, 23 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 153 archivos en `deuda/` (105 abiertas, 13 diseñadas, 23 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -148,7 +148,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 1.076 de 5.894 filas con materia_fuente sin_ancla (v45.0, H233) | D17 |  |
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | abierta | `dictamen_presente`, `dictamen_text` | gold ciego construido; deriver sin diseñar (H119) | D11 |  |
 
-### Bloquean republicar y no tocan la tesis (7)
+### Bloquean republicar y no tocan la tesis (6)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -156,7 +156,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M51](deuda/M51.md) | Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) | abierta |  | sin medir | D9 | sí |
 | [M70](deuda/M70.md) | El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix | abierta |  | sin medir | D1 | sí |
-| [M72](deuda/M72.md) | El validador de posiciones contra sjconsulta compara 16 fallos contra dos sentencias de SJ que comparten página y no empareja apellidos con guion | abierta |  | 16 fallos (H230) |  | sí |
 | [M73](deuda/M73.md) | Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta | abierta |  | sin medir | D7 | sí |
 | [M74](deuda/M74.md) | `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora | abierta |  | sin medir | D8 | sí |
 
