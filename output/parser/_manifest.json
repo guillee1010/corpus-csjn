@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
   "manifest_generator_version": "1.9",
-  "generated_at": "2026-11-23T06:01:49.904868+00:00",
+  "generated_at": "2026-12-06T01:30:10.916929+00:00",
   "git": {
-    "commit": "439adba1e1ee8d909c5710dbcaf7de49dbebc6a6",
+    "commit": "ce547444518c0b715eca16b4880666c0647cc334",
     "dirty": true
   },
   "pipeline_scripts": {
