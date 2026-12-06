@@ -10,6 +10,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - Test nuevo: `scripts/tests/test_check_regresion_columnas.py` (9 comprobaciones sobre la comparación por columnas y sobre la lista de CSV del control).
 - `README.md` y `MAPA.md`: versiones nuevas y el alcance del golden.
 - Sin cambios en parser, derivers, los diez CSV ni manifest. El golden de los cinco derivers lo genera el operador con `--regolden` después del merge; hasta entonces el control en `main` informa `[GOLDEN INCOMPLETO]` y termina con código 1.
+- `scripts/tests/golden/`: golden extendido por el operador con `correr_pipeline.py --regolden` en su disco, después del merge. Entran `csjn_casos_epilogo.csv`, `csjn_casos_partes.csv`, `csjn_casos_normas.csv`, `csjn_casos_materia.csv` y `csjn_casos_recursos.csv`, byte a byte iguales a los de `output/parser/` (sha256 `a52eaa608fe5`, `8e06125a0710`, `f432251cdc37`, `6bffc214c8f6` y `80a2dff6fa1d`). Los cinco del parser no cambian. El manifest no se volvió a sellar (`[CLEAN] 65`). El control da `[CLEAN]` en los diez en el disco del operador y en un clon limpio de Linux. M36 cerrada.
 
 ## H237 (2026-12-05)
 
