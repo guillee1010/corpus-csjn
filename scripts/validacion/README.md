@@ -41,6 +41,30 @@ Secretaría de Jurisprudencia), como segundo codificador externo. Lee `output/pa
 foreach ($y in 2016..2026) { python scripts\validacion\cruce_sjconsulta.py $y *> scripts\diagnostico\sjconsulta\log_$y.txt }
 ```
 
+### `descargar_sjconsulta.py` *(H241, M66)*
+Descarga nueva de sjconsulta **sin datos de personas**, a una carpeta propia
+(`scripts/diagnostico/sjconsulta_v04/`, gitignoreada; la crea el script). No toca el cache `v03` ni lo reemplaza
+todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
+
+- Reusa la descarga de `cruce_sjconsulta.py` (v0.6: `descargar` y `cargar_mes` aceptan un limpiador por página, un
+  sufijo y una carpeta; sin esos argumentos hacen lo mismo que antes). Retoma solo: no vuelve a pedir un mes que ya
+  tiene su `sj_AAAAMM_v04.json`.
+- Guarda una lista cerrada de campos: la de la v0.3 más cuestiones federales, referencias normativas, materias,
+  competencia, remisión, voces y marcas del análisis, página y tipo público de cada voto, y cámara de origen y objeto
+  del juicio del expediente del fallo. Dos carátulas (`autos` y `caratula_web`) para medir si difieren.
+- No guarda, en ningún nivel, a quienes cargan y modifican los registros (el sitio manda apellido, nombre, cargo,
+  mail y CUIL), ni las demás carátulas, ni la lista de expedientes del recibo, ni el texto libre de observaciones.
+- Los campos que el sondeo del 8/12/2026 vio vacíos (recusaciones y excusaciones, fórmulas, enlaces, notas y otros)
+  van bajo `sin_mapear` con una copia saneada; el chequeo informa qué claves traen.
+- Al terminar corre un chequeo que imprime y guarda en `chequeo_v04.txt` solo cantidades y nombres de campos:
+  datos de personas en la carpeta nueva, cobertura, y comparación mes por mes con el cache `v03`.
+- Test con registros sintéticos: `scripts/tests/test_descargar_sjconsulta.py`.
+
+```powershell
+python scripts\validacion\descargar_sjconsulta.py 2006 2026
+python scripts\validacion\descargar_sjconsulta.py --solo-chequeo
+```
+
 ### `kappa_sjconsulta.py` *(H221, M66)*
 Hace auditable la validación externa de votos. Recalcula desde el cache de `cruce_sjconsulta.py`
 (importa su lógica, no la duplica) los pares juez×fallo y escribe en `output/validacion/`:
