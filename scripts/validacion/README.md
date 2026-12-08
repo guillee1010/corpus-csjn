@@ -54,6 +54,9 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   o cerrarse, y un dato que no se tomó ya no se recupera.
 - No guarda el CUIL (`nombreUsuario`), el mail ni los datos de la cuenta de cada empleado (`intentos`, `tieneToken`),
   la misma minimización de la v0.3 de `cruce_sjconsulta.py`.
+- v0.3: tampoco guarda un valor que sea entero una dirección de mail, en cualquier clave, ni un valor con arroba bajo
+  una clave de usuario (la corrida de 2025 mostró un mail usado como nombre de usuario). `--resanear` vuelve a aplicar
+  la regla a los archivos ya grabados, sin pedidos al sitio, y reescribe solo los que cambian.
 - **La carpeta es solo local**, como la del `v03`: tiene nombres de empleados; no se versiona ni se publica. Para lo
   que salga de ahí están `aplanar` (vista ordenada de un registro, sin datos de personas, con los nombres de campo de
   la v0.3 más los nuevos) y `sin_personas` (copia de un registro sin la capa funcionarial).
@@ -66,6 +69,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
 ```powershell
 python scripts\validacion\descargar_sjconsulta.py 2006 2026
 python scripts\validacion\descargar_sjconsulta.py --solo-chequeo
+python scripts\validacion\descargar_sjconsulta.py --resanear
 ```
 
 ### `kappa_sjconsulta.py` *(H221, M66)*

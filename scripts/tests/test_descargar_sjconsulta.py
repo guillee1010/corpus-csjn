@@ -18,6 +18,9 @@ una persona inventada, y comprueba:
   6. cargar_mes y descargar de cruce_sjconsulta.py conservan sus valores por defecto (cache v03, indent 1);
   7. cargar_mes graba en la carpeta nueva, en JSON compacto, y retoma sin volver a pedir;
   8. el chequeo no imprime valores, detecta un CUIL y un mail plantados y cuenta las diferencias con el v03.
+  9. (v0.3) un valor que es una dirección de mail no se guarda en ninguna clave, ni un valor con arroba bajo
+     una clave de usuario; un texto que solo menciona un mail se guarda y lo informa el chequeo;
+ 10. (v0.3) --resanear aplica la regla a los archivos ya grabados, no toca los que no cambian y es idempotente.
 
 No hace pedidos al sitio y no escribe dentro del repo. Es una prueba sobre datos sintéticos: orienta, no
 reemplaza la corrida real en el disco del operador.
@@ -268,3 +271,44 @@ def test_main_de_punta_a_punta_sin_red(tmp_path, monkeypatch, capsys):
     assert "sin cache v03: no se hizo" in salida and (tmp_path / "n" / "chequeo_v04.txt").exists()
     assert "'nombreUsuario'" in salida and "'mail'" in salida        # informa lo que no guardó, por nombre de clave
     for s in (APE, NOM, MAIL, CUIL): assert s not in salida
+
+
+def test_valor_que_es_un_mail_no_se_guarda():
+    c = crudo(1)
+    c["citasRex"] = [{"alias": "x", "aliasWeb": "348:1", "fallo": {"analisisDocumental": {
+        "materia": {"valor": MAIL, "usuarioMod": "Zz Persona <" + MAIL + ">", "usuarioCreacion": COD, "activo": "S"}}}}]
+    c["texto"] = "El recurrente denunció el correo " + MAIL + " como domicilio."
+    reg = ds.limpiar_pagina([c])[0]
+    materia = reg["crudo"]["citasRex"][0]["fallo"]["analisisDocumental"]["materia"]
+    assert materia == {"usuarioCreacion": COD, "activo": "S"}      # ni el valor que es un mail ni el usuario con arroba
+    assert MAIL in reg["crudo"]["texto"]                             # un texto que lo menciona no se toca
+    assert ds.aplanar(reg)["citado_por"] == ["348:1"]
+
+
+def test_resanear_aplica_la_regla_a_lo_grabado(tmp_path, capsys):
+    limpio = ds.limpiar_pagina([crudo(1)])
+    sucio = ds.limpiar_pagina([crudo(2)])
+    sucio[0]["crudo"]["analisisDocumental"]["materia"] = {"valor": MAIL, "usuarioMod": MAIL, "activo": "S"}   # como lo dejó la v0.2
+    a, b = tmp_path / "sj_202502_crudo.json", tmp_path / "sj_202503_crudo.json"
+    a.write_text(json.dumps(limpio, ensure_ascii=False), encoding="utf-8")
+    b.write_text(json.dumps(sucio, ensure_ascii=False), encoding="utf-8")
+    antes = a.read_bytes()
+    assert ds.resanear(tmp_path) == 1
+    salida = capsys.readouterr().out
+    assert "archivos reescritos 1" in salida and "'valor (valor que es un mail)': 1" in salida and "'usuarioMod (valor que es un mail)': 1" in salida
+    assert MAIL not in salida and a.read_bytes() == antes and not list(tmp_path.glob("*.tmp"))
+    grabado = json.loads(b.read_text(encoding="utf-8"))
+    assert grabado[0]["crudo"]["analisisDocumental"]["materia"] == {"activo": "S"} and MAIL not in b.read_text(encoding="utf-8")
+    assert grabado[0]["crudo"]["texto"] == "Texto del sumario." and grabado[0]["an_origen"] == sucio[0]["an_origen"]
+    assert ds.resanear(tmp_path) == 0                                # la segunda pasada no cambia nada
+    lineas, bien = ds.chequear(tmp_path)
+    assert bien and "A2. valores con arroba (campo: cuántos): 0" in "\n".join(lineas)
+
+
+def test_main_resanear_no_pide_al_sitio(tmp_path, monkeypatch, capsys):
+    def no(*a, **k): raise AssertionError("no tiene que pedir nada al sitio")
+    monkeypatch.setattr(cx, "descargar", no)
+    (tmp_path / "sj_202503_crudo.json").write_text(json.dumps(ds.limpiar_pagina([crudo(1)]), ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["x", "--resanear", "--cache", str(tmp_path), "--sin-comparar"])
+    assert ds.main() == 0
+    assert "archivos reescritos 0" in capsys.readouterr().out

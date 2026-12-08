@@ -7,6 +7,9 @@ paginado, pausa de 1,5 s y reintentos mes → quincenas → semanas); lo que cam
 Uso, desde la raíz del repo (la carpeta de salida la crea el script):
   python scripts/validacion/descargar_sjconsulta.py 2006 2026      baja lo que falte y después chequea
   python scripts/validacion/descargar_sjconsulta.py --solo-chequeo  no hace pedidos al sitio
+  python scripts/validacion/descargar_sjconsulta.py --resanear      vuelve a aplicar la regla de qué no se
+                                                                    guarda a los archivos ya grabados (sin
+                                                                    pedidos al sitio) y después chequea
 Opciones: --cache DIR (default scripts/diagnostico/sjconsulta_v04/, gitignoreado) · --viejo DIR (cache v03
 con el que se compara; default scripts/diagnostico/sjconsulta/) · --sin-comparar.
 Retoma solo: un mes que ya tiene su archivo sj_AAAAMM_crudo.json no se vuelve a pedir.
@@ -22,6 +25,8 @@ sitio manda el expediente completo una sola vez por respuesta y después solo su
 Qué NO se guarda (la misma minimización de la v0.3, H221): el CUIL (`nombreUsuario`), el mail y los datos
 de la cuenta de cada empleado (`intentos`, `tieneToken`). No sirven a ningún análisis: a la persona ya la
 identifican el código y el nombre. Un valor con forma de CUIL bajo una clave de usuario tampoco se guarda.
+Desde la v0.3 tampoco se guarda un valor que sea entero una dirección de mail, en cualquier clave, ni un valor
+con arroba bajo una clave de usuario: la corrida de 2025 mostró un mail usado como nombre de usuario.
 
 LA CARPETA ES SOLO LOCAL, como la del cache v03: tiene nombres de empleados y no se versiona, no se publica
 y no sale de la máquina del operador. Lo que se publique sale de tablas con columnas elegidas; para eso
@@ -41,7 +46,7 @@ en los comunes (responde si el contenido del sitio cambió desde la descarga de 
 Sin verificar (hipótesis, se miden con el chequeo): que `analisisDocumental.expediente` sea el `id` del
 expediente que trae el recibo; que las carátulas coincidan entre sí. Endpoint no documentado.
 """
-__version__ = "0.2"  # H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
+__version__ = "0.3"  # H241: no guarda un valor que es una dirección de mail (cualquier clave) ni un valor con arroba bajo una clave de usuario (la corrida de 2025 dio 2 valores con arroba en citasRex[].fallo.analisisDocumental.materia); --resanear reaplica la regla a los archivos ya grabados, sin pedidos al sitio // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
 import argparse, glob, json, re, sys
 from collections import Counter, defaultdict
 from datetime import date
@@ -61,6 +66,7 @@ RE_QUITAR = re.compile(r"^(nombreUsuario\w*|e?mail|intentos|tieneToken)$|cuil|pa
 # La capa funcionarial entera (para armar copias publicables con sin_personas).
 RE_USUARIO = re.compile(r"usuario", re.I)
 RE_CUIL = re.compile(r"(?<!\d)(?:20|23|24|27)-?\d{8}-?\d(?!\d)")
+RE_MAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 FORMA_PERSONA = {"apellido", "nombreusuario", "cuil"}
 
 # Campos que el sondeo del 8/12/2026 vio vacíos o nulos: el chequeo informa qué traen.
@@ -92,6 +98,8 @@ def guardar(o, clave=""):
             if RE_QUITAR.search(str(k)): QUITADAS[str(k)] += 1
             elif isinstance(v, str) and RE_USUARIO.search(str(k)) and RE_CUIL.fullmatch(v.strip()):
                 QUITADAS[f"{k} (valor con forma de CUIL)"] += 1
+            elif isinstance(v, str) and (RE_MAIL.fullmatch(v.strip()) or ("@" in v and RE_USUARIO.search(str(k)))):
+                QUITADAS[f"{k} (valor que es un mail)"] += 1   # v0.3
             else: out[k] = guardar(v, str(k))
         return out
     if isinstance(o, list): return [guardar(x, clave) for x in o]
@@ -206,6 +214,26 @@ def descargar_rango(desde, hasta, cache):
     print(f"\nDescarga {desde}-{hasta}: {n} sumarios en la carpeta · meses sin grabar: {len(fallidos)} {fallidos}")
     if QUITADAS: print(f"Claves que no se guardaron (nombre: veces): {dict(QUITADAS)}")
     return fallidos
+
+def resanear(cache):
+    """Vuelve a aplicar `guardar` al crudo de cada archivo ya grabado y reescribe solo los que cambian.
+    No hace pedidos al sitio. Sirve cuando la regla de qué no se guarda se ajusta después de una descarga."""
+    QUITADAS.clear()
+    n_arch = n_reg = cambiados = 0
+    for mes, ruta in sorted(_archivos(cache, SUFIJO).items()):
+        regs = _json(ruta); n_arch += 1; n_reg += len(regs); toca = False
+        for reg in regs:
+            nuevo = guardar(reg.get("crudo"))
+            if nuevo != reg.get("crudo"): reg["crudo"] = nuevo; toca = True
+        if toca:
+            mal = sorted({c for r in regs for c in claves_quitar(r)})
+            if mal: raise RuntimeError(f"candado: claves de CUIL, mail o cuenta en {ruta.name} {mal}; no se reescribe")
+            tmp = ruta.with_suffix(".tmp")
+            tmp.write_text(json.dumps(regs, ensure_ascii=False), encoding="utf-8"); tmp.replace(ruta)
+            cambiados += 1
+    print(f"Resaneado: {n_arch} archivos, {n_reg} sumarios · archivos reescritos {cambiados}")
+    print(f"Lo que se sacó (nombre: veces): {dict(QUITADAS) if QUITADAS else 'nada'}")
+    return cambiados
 
 # ---------------------------------------------------------------------------------------------- chequeo
 
@@ -335,11 +363,15 @@ def main():
     ap.add_argument("--cache", default=str(CACHE_V04))
     ap.add_argument("--viejo", default=str(cx.CACHE_DEFAULT))
     ap.add_argument("--solo-chequeo", action="store_true")
+    ap.add_argument("--resanear", action="store_true")
     ap.add_argument("--sin-comparar", action="store_true")
     a = ap.parse_args()
     cache = Path(a.cache)
-    if not a.solo_chequeo:
-        if a.desde is None: ap.error("falta el año inicial (o usar --solo-chequeo)")
+    if a.resanear:
+        print(f"descargar_sjconsulta v{__version__} · resanear · carpeta {cache}\n")
+        resanear(cache)
+    elif not a.solo_chequeo:
+        if a.desde is None: ap.error("falta el año inicial (o usar --solo-chequeo o --resanear)")
         cache.mkdir(parents=True, exist_ok=True)
         print(f"descargar_sjconsulta v{__version__} · {a.desde}-{a.hasta or a.desde} · carpeta {cache}\n")
         descargar_rango(a.desde, a.hasta or a.desde, cache)
