@@ -25,7 +25,7 @@ guardan CUIL (nombreUsuario) ni mail. Uso: análisis de la tesis; anonimizar en 
 Endpoint no documentado: puede cambiar sin aviso.
 Historia: H221 sj_mes/sj_anio v0.1-v0.2 en scripts/diagnostico/H221/ (scratch).
 """
-__version__ = "0.5"  # H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
+__version__ = "0.6"  # H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
 import argparse
 import csv, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from calendar import monthrange
@@ -135,7 +135,9 @@ def limpiar(r):
                          for v in a.get("votosAnalisisDocumental") or []],
             "funcionarial": funcionarial(r)}
 
-def descargar(anio, mes, d1=1, d2=None):
+def descargar(anio, mes, d1=1, d2=None, limpiar_pagina=None):
+    """limpiar_pagina (v0.6): función que recibe la página cruda (lista de registros) y devuelve los registros
+    limpios, en el mismo orden y cantidad. Sin ella se aplica limpiar() a cada registro, como hasta la 0.5."""
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     op.addheaders = [("User-Agent", UA)]
     op.open(f"{B}/consultaSumarios/consulta.html", timeout=20).read(); time.sleep(PAUSA)
@@ -160,12 +162,12 @@ def descargar(anio, mes, d1=1, d2=None):
             except (json.JSONDecodeError, TimeoutError, urllib.error.URLError):
                 if intento == 2: raise
         if not p: break
-        regs += [limpiar(x) for x in p]
+        regs += limpiar_pagina(p) if limpiar_pagina else [limpiar(x) for x in p]
     print(f"  {mes:02d}/{anio} [{d1}-{d2 or 'fin'}]: total declarado {total} · descargados {len(regs)}")
     return regs
 
-def cargar_mes(anio, mes):
-    cache = AQUI / f"sj_{anio}{mes:02d}_v03.json"
+def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None):
+    cache = (carpeta or AQUI) / f"sj_{anio}{mes:02d}_{sufijo}.json"
     if cache.exists():
         regs = json.loads(cache.read_text(encoding="utf-8"))
         print(f"  {mes:02d}/{anio}: cache {cache.name} · {len(regs)}")
@@ -178,7 +180,7 @@ def cargar_mes(anio, mes):
         try:
             acum, vistos = [], set()
             for d1, d2 in tramos:
-                for r in descargar(anio, mes, d1, d2):
+                for r in descargar(anio, mes, d1, d2, limpiar_pagina):
                     if r["id_sumario"] not in vistos:
                         vistos.add(r["id_sumario"]); acum.append(r)
             regs = acum; break
