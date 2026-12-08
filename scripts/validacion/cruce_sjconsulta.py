@@ -25,7 +25,7 @@ guardan CUIL (nombreUsuario) ni mail. Uso: análisis de la tesis; anonimizar en 
 Endpoint no documentado: puede cambiar sin aviso.
 Historia: H221 sj_mes/sj_anio v0.1-v0.2 en scripts/diagnostico/H221/ (scratch).
 """
-__version__ = "0.6"  # H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
+__version__ = "0.7"  # H241: cargar_mes acepta `indent` (None graba el JSON compacto; por defecto 1, como siempre) // 0.6 H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
 import argparse
 import csv, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from calendar import monthrange
@@ -166,7 +166,7 @@ def descargar(anio, mes, d1=1, d2=None, limpiar_pagina=None):
     print(f"  {mes:02d}/{anio} [{d1}-{d2 or 'fin'}]: total declarado {total} · descargados {len(regs)}")
     return regs
 
-def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None):
+def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None, indent=1):
     cache = (carpeta or AQUI) / f"sj_{anio}{mes:02d}_{sufijo}.json"
     if cache.exists():
         regs = json.loads(cache.read_text(encoding="utf-8"))
@@ -188,7 +188,7 @@ def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None):
             ultimo = e
             print(f"  {mes:02d}/{anio}: falló por {nombre} ({e!r})")
     if regs is None: raise ultimo
-    cache.write_text(json.dumps(regs, ensure_ascii=False, indent=1), encoding="utf-8")
+    cache.write_text(json.dumps(regs, ensure_ascii=False, indent=indent), encoding="utf-8")
     return regs
 
 def pos_sj(votos):
