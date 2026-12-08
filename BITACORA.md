@@ -21380,3 +21380,38 @@ En un clon limpio de Linux sobre el `main` con el golden commiteado: los cinco C
 M36 cerrada con `generar_tablero_deuda.py cerrar`. Constancia: los pasos se le dieron al operador con la indicación de frenar si `git status` mostraba cualquier otro archivo, sin avisarle de las dos carpetas sin versionar ya conocidas; frenó antes del commit y siguió cuando se le aclaró.
 
 **Estado final de H238, tras el regolden.** Golden: diez CSV, iguales a producción. Manifest: el de H237 (generador 1.10), `[CLEAN] 65` en el disco del operador y en un clon limpio de Linux. Los diez CSV, sin cambios (mismos sha256 del Estado final de arriba). Candados: `check_documentacion` CLEAN con 20 avisos, `check_allowlist_paths` CLEAN, `check_append_only_docs` CLEAN, tablero CLEAN. Deuda: 149 abiertas; M62 sigue parcial, con los puntos (b) y (c) sin diseñar. Pendiente que no es del repo: guardar los cambios propuestos a los skills de cierre y de apertura.
+
+## H239 — Prompts fuera del repo, decisiones D4 y D8 sin registrar y las dos publicaciones en Dataverse (2026-12-07)
+
+**Objetivo:** sesión documental. Sacar del repo los prompts de sesión, que entraron por error, y registrar lo que pasó fuera de los cierres. Pipeline intocado: 0 scripts de la cadena, 0 `__version__`, outputs, golden y manifest sin cambios. Sin entrada de CHANGELOG.
+
+### H239-01 — Los prompts de sesión salen del repo
+
+Decisión del operador: los prompts no debieron publicarse. `git rm --cached` de los 18 archivos de `_meta/prompts_continuacion/` (siguen en el disco del operador, verificado después del `git pull`) y `.gitignore` con `_meta/prompts_continuacion/` y `_meta/prompts y decisiones/`. Siguen en el historial de GitHub; no se reescribe la historia de `main`. Revisados los 18, ninguno trae datos personales (solo mencionan la capa de funcionarios de sjconsulta, sin datos).
+
+### H239-02 — D8 tomada en H231 y no registrada
+
+El commit de H231 "herramientas — extraer_caso.py versionado" aplicó la opción a de D8 (`!scripts/diagnostico/extraer_caso.py` en el `.gitignore`), pero la BITACORA de H231 cuenta solo el candado de documentación y ni `deuda/DECISIONES.md` ni M74 se actualizaron. D8 anotada como tomada en H231, reconstruida de ese commit; M74 cerrada con `generar_tablero_deuda.py cerrar`. Causa: el inventario del cierre se armó repasando la conversación y no los commits de la sesión. Propuesta al operador: que el cierre arme el inventario también desde `git log` de la sesión y le muestre la lista de decisiones pendientes, y que pregunte si pasó algo fuera de sesión.
+
+### H239-03 — Las dos publicaciones en Dataverse
+
+Ninguna estaba registrada. Medido con la API de Dataverse:
+
+| Versión | Publicada | Parser | Archivos | Manifest |
+|---|---|---|---|---|
+| 4.0 | 23/11/2026 | v43.3 | 95 | generado el 22/11, commit 2fdb190, `dirty` verdadero |
+| 5.0 | 7/12/2026 | v45.0 | 97 | el sellado en H237 (md5 igual al de `main`) |
+
+La 5.0 suma `output/validacion/kappa_sjconsulta_cobertura.csv` y `dataverse/requirements.txt` y no quita ninguno. Su README es el de `main` tal cual, y dice "Version 4.0", "Changes since version 3.0" y cita "Version 4.0"; el de la 4.0 decía "Version 3.0". Abierta M83 (el README de Dataverse sale con el número de versión anterior), a corregir en la próxima publicación. D4 queda sin objeto: su premisa, de H230, era que lo publicado seguía siendo la 3.0 con el parser v18.15.
+
+### H239-04 — D9, sin cambios
+
+Revisada a pedido del operador: está bien registrada (mecanismo en H231, texto en H236) y le queda abierta la parte de `catalogo.csv` con las 255 filas del 335. M51 (las exclusiones como dato) sigue abierta con D9, aunque la decisión de H231 descartó la lista de exclusiones en un archivo de datos; queda para que el operador decida si se cierra como descartada.
+
+### H239 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237).
+- Deuda: 149 abiertas (cerrada M74, abierta M83). D4 sin objeto, D8 tomada.
+- Candados: `check_allowlist_paths --all`, `check_append_only_docs`, `check_documentacion` (20 avisos conocidos, M78) y `generar_tablero_deuda.py --check`.
+
+**Commits:** 2 (los prompts fuera del repo; el registro de D4, D8, M74, M83 y las dos publicaciones).

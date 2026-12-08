@@ -197,6 +197,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M73 — Las tres etapas iniciales no corren desde la raíz con las rutas por defecto y ningún documento dice qué versión de Python ni qué librerías hacen falta — CERRADO H236 · cierre H236 · DEUDA_CERRADA.md
 - M70 — El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix — CERRADO H237 · cierre H237 · DEUDA_CERRADA.md
 - M36 — Frontera del harness de regresión: los derivers no tienen golden — CERRADO H238 · cierre H238 · DEUDA_CERRADA.md
+- M74 — `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora — CERRADO H239 · cierre H239 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2833,6 +2834,44 @@ Ninguno registrado.
 **Validador propuesto:** extender el golden a los outputs de derivers (requiere fijar la invocación canónica de cada deriver + sus inputs, ya mapeada en `MAPA.md`). Decisión D19, tomada en H238: opción a, un solo golden de diez CSV en `check_regresion.py`, sin runner aparte (M24 sigue diferida).
 **Estado del fix:** aplicado y validado en H238 (`check_regresion.py` 2.0 y `correr_pipeline.py` 1.4; golden de diez CSV en `main`). El control corre el parser y los cinco derivers en una carpeta temporal, con los comandos que toma de `correr_pipeline.etapas_cadena()`, y compara los diez CSV contra el golden; el invariante golden == producción y `--regolden` alcanzan a los diez; un CSV que falta en el golden es una falla (antes se salteaba). Medido en un clon de Linux: los derivers a una carpeta temporal tardan 16,7 s y salen 10 de 10 iguales a los publicados. Demostrado en una copia de trabajo (BITACORA H238-04): una etiqueta cambiada en `derivar_materia.py` y un renglón cambiado en `_meta/vocab_materia/vocab_keywords.csv` frenan la cadena con el diff de `csjn_casos_materia.csv` a la vista (código 1, y 3 con `--consciente`); revertidos, la cadena vuelve a [CLEAN] en los diez. Validación (BITACORA H238-07): el operador corrió `--regolden` en su disco (Windows, Python 3.14) después del merge; los cinco CSV de los derivers quedaron en el golden con los sha256 vigentes (epílogo `a52eaa608fe5`, partes `8e06125a0710`, normas `f432251cdc37`, materia `6bffc214c8f6`, recursos `80a2dff6fa1d`), golden == producción 10 de 10, manifest `[CLEAN] 65` sin volver a sellar; la corrida normal siguiente dio `[CLEAN]` en los diez con código 0, en ese disco y en un clon limpio de Linux sobre el `main` con el golden commiteado. Las pruebas de falla (etiqueta, vocabulario y columna nueva) se corrieron solo en Linux. Histórico H230: sin aplicar, agravado por el re-sello automático de `correr_pipeline.py`, que H237 quitó (v1.3).
 **Referencias cruzadas:** **M24** (runner general — superconjunto natural), M14 (manifiesto: sella los 10 outputs por hash pero NO compara contenido), `MAPA.md`. H166. Sin ID histórico.
+
+### M74 — `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora — CERRADO H239
+
+Cerrada en H239 con `generar_tablero_deuda.py cerrar`. Motivo: D8 tomada en H231, opción a: extraer_caso.py versionado (registrada en H239)
+
+Encabezado del archivo `deuda/M74.md` al cierre:
+
+- codigo: M74
+- titulo: "`extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora"
+- estado: abierta
+- componente: documentacion
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "si"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H230, H231, H239]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H230).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M74 — `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora
+
+**Componente:** documentación y control de versiones (`.gitignore`, `scripts/diagnostico/extraer_caso.py`).
+**Origen / fuente del diagnóstico:** H230.
+**Diagnóstico / evidencia:** `.gitignore` línea 42 (`scripts/diagnostico/*`) ignora `scripts/diagnostico/extraer_caso.py`, y tres documentos mandan a verificar con ese script (ver el informe H230). Un tercero que replique no lo tiene. `auditar_fallo.py`, en cambio, está versionado.
+**Estado de verificación:** `confirmado_cuantificado` (H230; la línea del `.gitignore` se reprodujo con `git check-ignore`).
+**Estado del fix:** aplicado en H231 (D8, opción a). El commit "H231: herramientas — extraer_caso.py versionado" agrega `!scripts/diagnostico/extraer_caso.py` al `.gitignore` y versiona el script. Verificado en H239: `git ls-files scripts/diagnostico/extraer_caso.py` lo lista en `main` (commit 9ca4882). El cierre de H231 no actualizó esta entrada; se cierra en H239.
+**Referencias cruzadas:** M73. H230.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
