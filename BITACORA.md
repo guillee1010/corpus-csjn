@@ -21415,3 +21415,9 @@ Revisada a pedido del operador: está bien registrada (mecanismo en H231, texto 
 - Candados: `check_allowlist_paths --all`, `check_append_only_docs`, `check_documentacion` (20 avisos conocidos, M78) y `generar_tablero_deuda.py --check`.
 
 **Commits:** 2 (los prompts fuera del repo; el registro de D4, D8, M74, M83 y las dos publicaciones).
+
+### H239-05 — Adenda: D9 tomada y M51 descartada
+
+Al cierre, a pregunta del operador sobre si los `.md` del 335 y el 336 hacen ruido: medido que las 255 filas del 335 en `catalogo.csv` y `fallos_localizados.csv` (estado `pagina_no_en_mapa`, sin archivo) las descarta el parser porque ningún fallo del 335 tiene archivo en el mapa, y que `detectar_paginas.py` excluye los dos tomos por código. Sumarlos al paquete de Dataverse cerraría `--verify` en los tres archivos de insumo, pero haría que el orquestador muestre la alerta de corpus-drift en cada corrida y dejaría vieja la cifra de 46 archivos de `corpus/` en el CODEBOOK y en el README de Dataverse. El operador anticipó el ruido; la propuesta inicial de sumarlos se hizo sin revisar los consumidores y se retiró. Decisión del operador: D9 tomada por la opción a completa (dejarlo como está; el README de Dataverse ya explica las 255 filas). M51 cerrada como descartada; B098 y B099 siguen diferidas, sin decisión pendiente.
+
+**Commits:** 1 más (D9, M51 y esta adenda).

@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 149 archivos en `deuda/` (101 abiertas, 12 diseñadas, 24 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 148 archivos en `deuda/` (100 abiertas, 12 diseñadas, 24 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -148,12 +148,11 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 1.076 de 5.894 filas con materia_fuente sin_ancla (v45.0, H233) | D17 |  |
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | abierta | `dictamen_presente`, `dictamen_text` | gold ciego construido; deriver sin diseñar (H119) | D11 |  |
 
-### Bloquean republicar y no tocan la tesis (3)
+### Bloquean republicar y no tocan la tesis (2)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
-| [M51](deuda/M51.md) | Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) | abierta |  | sin medir | D9 | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
 ### El resto, por componente (102)
@@ -184,7 +183,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B090](deuda/B090.md) | Tier 5: fallback para sin_dispositivo con dispositivo embebido | diseñada | `outcome` | 21 filas con outcome sin_dispositivo; 3 de los 4 testigos siguen así (v45.0, H233) |  |  |
 | [B095](deuda/B095.md) | Token corto en refinar_inicio_por_titulo (ancla_catalogo residual) | parcial, sin verificar desde H076 |  | sin medir |  |  |
 | [B096](deuda/B096.md) | Residuo post-epílogo: sumarios del caso siguiente en bloque | abierta, sin verificar desde H075 |  | sin medir |  |  |
-| [B098](deuda/B098.md) | Tomo 335: encabezados de voto fragmentados por OCR | diferida |  | sin medir | D9 |  |
+| [B098](deuda/B098.md) | Tomo 335: encabezados de voto fragmentados por OCR | diferida |  | sin medir |  |  |
 | [B104](deuda/B104.md) | Encabezados de página (running-heads) inyectados mid-considerando rompen regex cross-token | abierta, sin verificar desde H095 |  | sin medir |  |  |
 | [B106](deuda/B106.md) | `case_name_cuerpo` vacío teniendo «Vistos los autos: "…"» presente en el cuerpo | abierta | `case_name_cuerpo` | 895 filas con case_name_cuerpo_fuente vacío (v45.0, H230) |  |  |
 | [B110](deuda/B110.md) | `es_queja` sub-detectado (falsos negativos) | parcial | `es_queja` | quedan la cola de ancla débil (unos 11 casos) y la capa considerando, sin medir (v18.23, H108) |  |  |
@@ -236,7 +235,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B045](deuda/B045.md) | Frontera catalográfica mal puesta entre casos consecutivos | abierta |  | 5.152 de 5.668 fallos con arrastre etiquetado como residuo (H055) |  |  |
-| [B099](deuda/B099.md) | Tomo 336: construir_catalogo no detecta índice editorial | diferida |  | sin medir | D9 |  |
+| [B099](deuda/B099.md) | Tomo 336: construir_catalogo no detecta índice editorial | diferida |  | sin medir |  |  |
 | [B152](deuda/B152.md) | Colisión de página: dos fallos que arrancan en la misma página colapsan en una fila (Figueiredo c/ Malagoli) | abierta |  | 1 par de fallos (Figueiredo c/ Malagoli) (H189) | D27 |  |
 | [B192](deuda/B192.md) | Fallos impresos que el catálogo no indexa, absorbidos por el bloque de otra entrada | abierta |  | 6 fallos leídos (H227) |  |  |
 

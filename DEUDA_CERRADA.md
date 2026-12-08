@@ -198,6 +198,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M70 — El manifest sella los `.md` del corpus, `catalogo.csv`, `secciones_indices.csv` y `fallos_localizados.csv` con fin de línea de Windows y el repo los guarda con fin de línea Unix — CERRADO H237 · cierre H237 · DEUDA_CERRADA.md
 - M36 — Frontera del harness de regresión: los derivers no tienen golden — CERRADO H238 · cierre H238 · DEUDA_CERRADA.md
 - M74 — `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora — CERRADO H239 · cierre H239 · DEUDA_CERRADA.md
+- M51 — Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) — DESCARTADO H239 · descarte H239 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2872,6 +2873,46 @@ Ninguno registrado.
 **Estado de verificación:** `confirmado_cuantificado` (H230; la línea del `.gitignore` se reprodujo con `git check-ignore`).
 **Estado del fix:** aplicado en H231 (D8, opción a). El commit "H231: herramientas — extraer_caso.py versionado" agrega `!scripts/diagnostico/extraer_caso.py` al `.gitignore` y versiona el script. Verificado en H239: `git ls-files scripts/diagnostico/extraer_caso.py` lo lista en `main` (commit 9ca4882). El cierre de H231 no actualizó esta entrada; se cierra en H239.
 **Referencias cruzadas:** M73. H230.
+
+### M51 — Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) — DESCARTADO H239
+
+Cerrada en H239 con `generar_tablero_deuda.py cerrar`. Motivo: Descartada: H231 pasó el corpus-drift a alerta y el operador descartó la lista de exclusiones como dato; D9 tomada por la opción a (H239)
+
+Encabezado del archivo `deuda/M51.md` al cierre:
+
+- codigo: M51
+- titulo: "Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`)"
+- estado: abierta
+- componente: orquestador
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "si"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H192, H210, H211]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** H231: el aviso de tomos faltantes pasó de frenar a alertar; las exclusiones como dato siguen pendientes.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M51 — Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`)
+
+**Origen:** H192 (decisión de Guillermo: el gate de corpus-drift obliga `--ignorar-corpus-drift` en CADA corrida por la exclusión YA documentada de 335/336 — mala ergonomía que normaliza el bypass: el día que aparezca un quinto `.md` inesperado, pasa desapercibido dentro del mismo flag).
+**Diseño candidato (patrón dato-curado M46):** `_meta/corpus_exclusiones.csv` (archivo, motivo, referencia B098/B099) consultado por el pre-flight: `.md` fuera del universo `source_file` Y fuera de la lista → ABORT como hoy; en la lista → `[INFO] N exclusiones declaradas` y sigue sin flag. Auto-limpieza: tomo desparqueado que entra a `source_file` pero sigue listado → aviso de fila stale. El flag queda solo para drift genuinamente excepcional.
+**Estado del fix:** descartado en H239. La molestia que la originó (el ABORT por corpus-drift en cada corrida) la resolvió H231, que pasó el drift a alerta. En H231 el operador además descartó dejar la lista de exclusiones en un archivo de datos, y en H239 tomó D9 por la opción a (dejarlo como está). No diseñado en detalle (entrada de diseño). Tocarlo implica `correr_pipeline.py` v1.x + posiblemente `generar_manifiesto` (que ya conoce la exclusión) — leer ambos gates antes.
+**Referencias cruzadas:** M42 (orquestador), M46 (patrón dato-curado), B098/B099 (335/336 parqueados). H192, H210.
+
+**Constancia H211 (tercera evidencia):** los ciclos de M58 (paso 1 y paso 2, tres corridas del orquestador) volvieron a pagar el ABORT + relanzamiento con `--ignorar-corpus-drift` por los mismos 4 `.md` de 335/336 — verificados idénticos cada vez. El costo ya es rutina; la entrada sigue esperando su unidad chica.
+
+**Constancia H210 (segunda evidencia de ergonomía):** el ciclo `--consciente` de M49 ABORTÓ por corpus-drift en la primera corrida; se verificó el drift (exactamente los 4 `.md` de 335/336, nada nuevo) y se relanzó con `--ignorar-corpus-drift`. El costo se pagó de nuevo — aunque esta vez el freno forzó la verificación explícita antes de declarar la exclusión, que es exactamente el comportamiento que esta entrada quiere hacer BARATO (lista declarada → [INFO] y sigue).
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
