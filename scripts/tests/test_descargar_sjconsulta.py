@@ -228,7 +228,7 @@ def test_chequeo_bien_y_comparacion_sin_diferencias(tmp_path):
     (n / "sj_202501_v04.json").write_text("[]", encoding="utf-8")   # resto de la v0.1
     lineas, bien = ds.chequear(n, _viejo(tmp_path))
     informe = "\n".join(lineas)
-    assert bien and "A1. claves de CUIL, mail o cuenta: 0" in informe and "A2. valores con arroba (campo: cuántos): 0" in informe
+    assert bien and "A1. claves de CUIL, mail o cuenta: 0" in informe and "A2. valores con forma de dirección de mail (campo: cuántos): 0" in informe
     assert "AVISO: hay 1 archivos sj_*_v04.json de la v0.1" in informe
     assert "meses 1 (202503 a 202503) · sumarios 2 · fallos 1" in informe
     assert "'analisis.caratula distinta': 2, 'autos igual': 2, 'caratulaLex distinta': 2" in informe
@@ -249,7 +249,7 @@ def test_chequeo_detecta_cuil_y_mail_plantados_y_diferencias(tmp_path):
     informe = "\n".join(lineas)
     assert not bien
     assert "A1. claves de CUIL, mail o cuenta: 1 {'crudo.usuarioCreacion.mail': 1}" in informe
-    assert "A2. valores con arroba (campo: cuántos): 2" in informe and "'texto': 1" in informe
+    assert "A2. valores con forma de dirección de mail (campo: cuántos): 2" in informe and "'texto': 1" in informe
     assert "A3. valores con un número con forma de CUIL (campo: cuántos): 1 {'texto': 1}" in informe
     cola = informe.split("campos distintos")[1]
     assert "'texto': 1" in cola and "'an_sentido': 1" in cola and "meses con alguna diferencia: 1" in cola
@@ -268,3 +268,25 @@ def test_main_de_punta_a_punta_sin_red(tmp_path, monkeypatch, capsys):
     assert "sin cache v03: no se hizo" in salida and (tmp_path / "n" / "chequeo_v04.txt").exists()
     assert "'nombreUsuario'" in salida and "'mail'" in salida        # informa lo que no guardó, por nombre de clave
     for s in (APE, NOM, MAIL, CUIL): assert s not in salida
+
+
+def test_arroba_del_catalogo_de_materias_no_es_un_mail(tmp_path):
+    """La descarga completa dio 5.138 valores con arroba y ninguno era un mail (v0.3)."""
+    c = crudo(1); c["analisisDocumental"]["materia"] = dict(tabla("@REGIMEN IMPOSITIVO"), usuarioMod="@SISTEMA")
+    regs = ds.limpiar_pagina([c])
+    assert regs[0]["crudo"]["analisisDocumental"]["materia"]["valor"] == "@REGIMEN IMPOSITIVO"     # se guarda
+    (tmp_path / "sj_202503_crudo.json").write_text(json.dumps(regs, ensure_ascii=False), encoding="utf-8")
+    lineas, bien = ds.chequear(tmp_path)
+    informe = "\n".join(lineas)
+    assert bien and "A2. valores con forma de dirección de mail (campo: cuántos): 0" in informe
+    assert "valores con arroba que no tienen forma de mail: 2 en 2 campos" in informe
+
+
+def test_inventario_lista_campos_sin_valores(tmp_path, capsys):
+    (tmp_path / "sj_202503_crudo.json").write_text(json.dumps(ds.limpiar_pagina([crudo(1), crudo(2)]), ensure_ascii=False), encoding="utf-8")
+    assert ds.inventario(tmp_path) > 100
+    texto = (tmp_path / "inventario_v04.txt").read_text(encoding="utf-8")
+    assert "sumario.analisisDocumental.recusExcus[].tipo n=2 {'str': 2}" in texto
+    assert "sumario.analisisDocumental.votosAnalisisDocumental n=2 {'list': 2} largo max 2" in texto
+    for v in (APE, NOM, COD, "EXCUSACION", "ROSATTI", "Texto del sumario", "CARATULA INTERNA"): assert v not in texto
+    assert APE not in capsys.readouterr().out

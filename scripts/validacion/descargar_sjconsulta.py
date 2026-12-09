@@ -7,6 +7,8 @@ paginado, pausa de 1,5 s y reintentos mes → quincenas → semanas); lo que cam
 Uso, desde la raíz del repo (la carpeta de salida la crea el script):
   python scripts/validacion/descargar_sjconsulta.py 2006 2026      baja lo que falte y después chequea
   python scripts/validacion/descargar_sjconsulta.py --solo-chequeo  no hace pedidos al sitio
+  python scripts/validacion/descargar_sjconsulta.py --inventario    lista los campos que hay en la carpeta
+                                                                    (solo nombres, tipos y cantidades)
 Opciones: --cache DIR (default scripts/diagnostico/sjconsulta_v04/, gitignoreado) · --viejo DIR (cache v03
 con el que se compara; default scripts/diagnostico/sjconsulta/) · --sin-comparar.
 Retoma solo: un mes que ya tiene su archivo sj_AAAAMM_crudo.json no se vuelve a pedir.
@@ -41,7 +43,7 @@ en los comunes (responde si el contenido del sitio cambió desde la descarga de 
 Sin verificar (hipótesis, se miden con el chequeo): que `analisisDocumental.expediente` sea el `id` del
 expediente que trae el recibo; que las carátulas coincidan entre sí. Endpoint no documentado.
 """
-__version__ = "0.2"  # H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
+__version__ = "0.3"  # H241: el chequeo A2 cuenta solo los valores con forma de dirección de mail (la descarga completa dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con arroba adelante, p. ej. "@REGIMEN IMPOSITIVO"); --inventario lista los campos de la carpeta sin valores. La regla de qué se guarda no cambia // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
 import argparse, glob, json, re, sys
 from collections import Counter, defaultdict
 from datetime import date
@@ -61,6 +63,7 @@ RE_QUITAR = re.compile(r"^(nombreUsuario\w*|e?mail|intentos|tieneToken)$|cuil|pa
 # La capa funcionarial entera (para armar copias publicables con sin_personas).
 RE_USUARIO = re.compile(r"usuario", re.I)
 RE_CUIL = re.compile(r"(?<!\d)(?:20|23|24|27)-?\d{8}-?\d(?!\d)")
+RE_MAIL = re.compile(r"[^@\s<>\"',;()]+@[^@\s<>\"',;()]+\.[A-Za-z]{2,}")
 FORMA_PERSONA = {"apellido", "nombreusuario", "cuil"}
 
 # Campos que el sondeo del 8/12/2026 vio vacíos o nulos: el chequeo informa qué traen.
@@ -207,6 +210,28 @@ def descargar_rango(desde, hasta, cache):
     if QUITADAS: print(f"Claves que no se guardaron (nombre: veces): {dict(QUITADAS)}")
     return fallidos
 
+def inventario(cache):
+    """Lista cada campo que hay en los registros grabados: ruta, en cuántos registros aparece, tipos y largo
+    máximo de las listas. Ningún valor. Lo guarda en inventario_v04.txt."""
+    S = defaultdict(lambda: [0, Counter(), 0])
+    def recorrer(o, ruta):
+        s = S[ruta]; s[0] += 1; s[1][type(o).__name__] += 1
+        if isinstance(o, dict):
+            for k, v in o.items(): recorrer(v, f"{ruta}.{k}")
+        elif isinstance(o, list):
+            s[2] = max(s[2], len(o))
+            for x in o: recorrer(x, ruta + "[]")
+    n = 0
+    for mes, ruta in sorted(_archivos(cache, SUFIJO).items()):
+        for reg in _json(ruta): recorrer(reg.get("crudo"), "sumario"); n += 1
+    lineas = [f"descargar_sjconsulta v{__version__} · inventario de {cache} · {n} sumarios · {len(S)} campos",
+              "campo · registros en que aparece · tipos · largo máximo si es lista"]
+    lineas += [f"{r} n={s[0]} {dict(s[1])}" + (f" largo max {s[2]}" if "list" in s[1] else "") for r, s in sorted(S.items())]
+    destino = Path(cache) / "inventario_v04.txt"
+    destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    print(f"{lineas[0]}\nInventario guardado en {destino}")
+    return len(S)
+
 # ---------------------------------------------------------------------------------------------- chequeo
 
 def _textos(o, ruta=""):
@@ -245,7 +270,7 @@ def chequear(cache, viejo_dir=None):
         p(f"No hay archivos sj_*_{SUFIJO}.json en la carpeta."); return L, False
     viejo = _archivos(viejo_dir, "v03") if viejo_dir and Path(viejo_dir).is_dir() else {}
 
-    claves, arroba, cuil, car = Counter(), Counter(), Counter(), Counter()
+    claves, mail, arroba, cuil, car = Counter(), Counter(), Counter(), Counter(), Counter()
     n_sum, fallos = 0, {}
     vacios = defaultdict(lambda: [0, set()])
     tot, dif_campo, meses_dif = Counter(), Counter(), []
@@ -255,7 +280,7 @@ def chequear(cache, viejo_dir=None):
         for reg in regs:
             claves.update(claves_quitar(reg))
             for ruta, t in _textos(reg.get("crudo")):
-                if "@" in t: arroba[ruta] += 1
+                if "@" in t: (mail if RE_MAIL.search(t) else arroba)[ruta] += 1
                 if RE_CUIL.search(t): cuil[ruta] += 1
             c = _d(reg.get("crudo")); a = _d(c.get("analisisDocumental")); f = aplanar(reg)
             planos[f["id_sumario"]] = f
@@ -290,10 +315,12 @@ def chequear(cache, viejo_dir=None):
     # --- A. lo que no tiene que estar
     p("\nA. Lo que no tiene que estar en la carpeta nueva")
     p(f"  A1. claves de CUIL, mail o cuenta: {sum(claves.values())} {dict(claves) if claves else ''}")
-    p(f"  A2. valores con arroba (campo: cuántos): {sum(arroba.values())} {dict(arroba) if arroba else ''}")
+    p(f"  A2. valores con forma de dirección de mail (campo: cuántos): {sum(mail.values())} {dict(mail) if mail else ''}")
+    p(f"      valores con arroba que no tienen forma de mail: {sum(arroba.values())} en {len(arroba)} campos"
+      " (el catálogo viejo de materias escribe sus temas con una arroba adelante)")
     p(f"  A3. valores con un número con forma de CUIL (campo: cuántos): {sum(cuil.values())} {dict(cuil) if cuil else ''}")
     p("      (A3 puede contar el CUIT de una parte en un texto; se mira en el disco según el campo)")
-    limpio = not claves and not arroba
+    limpio = not claves and not mail
 
     # --- B. cobertura
     p("\nB. Cobertura de la carpeta nueva")
@@ -335,9 +362,12 @@ def main():
     ap.add_argument("--cache", default=str(CACHE_V04))
     ap.add_argument("--viejo", default=str(cx.CACHE_DEFAULT))
     ap.add_argument("--solo-chequeo", action="store_true")
+    ap.add_argument("--inventario", action="store_true")
     ap.add_argument("--sin-comparar", action="store_true")
     a = ap.parse_args()
     cache = Path(a.cache)
+    if a.inventario:
+        inventario(cache); return 0
     if not a.solo_chequeo:
         if a.desde is None: ap.error("falta el año inicial (o usar --solo-chequeo)")
         cache.mkdir(parents=True, exist_ok=True)

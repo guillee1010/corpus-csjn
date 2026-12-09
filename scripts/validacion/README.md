@@ -61,11 +61,20 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   resuelve al bajar, porque el sitio manda el expediente completo una sola vez por respuesta.
 - Al terminar corre un chequeo, mes por mes, que imprime y guarda en `chequeo_v04.txt` solo cantidades y nombres de
   campos: lo que no tiene que estar (CUIL, mail, cuenta), cobertura, y comparación con el cache `v03`.
-- Test con registros sintéticos: `scripts/tests/test_descargar_sjconsulta.py`.
+- v0.3: el chequeo A2 cuenta solo los valores con forma de dirección de mail. La descarga completa (29.713 sumarios,
+  250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
+  una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
+  `inventario_v04.txt`.
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.1 lee esa carpeta y escribe en ella
+  `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios. Mide el cruce
+  con el corpus por `pagina` y por `paginaFallo` (M76) sin decidir entre las dos llaves.
+- Tests con registros sintéticos: `scripts/tests/test_descargar_sjconsulta.py` y `test_tabla_fallos_sjconsulta.py`.
 
 ```powershell
 python scripts\validacion\descargar_sjconsulta.py 2006 2026
 python scripts\validacion\descargar_sjconsulta.py --solo-chequeo
+python scripts\validacion\descargar_sjconsulta.py --inventario
+python scripts\analisis\tabla_fallos_sjconsulta.py
 ```
 
 ### `kappa_sjconsulta.py` *(H221, M66)*
