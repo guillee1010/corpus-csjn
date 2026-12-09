@@ -65,9 +65,13 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.1 lee esa carpeta y escribe en ella
-  `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios. Mide el cruce
-  con el corpus por `pagina` y por `paginaFallo` (M76) sin decidir entre las dos llaves.
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.2 lee esa carpeta y escribe en ella
+  `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
+  `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
+  expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y
+  por ministro (`votosSumario` y `expedienteSumario.votos`, 2006 a 2011). La equivalencia de los tipos por ministro
+  con las categorías del corpus no está medida. `expediente_fuero` es el prefijo del expediente, no el tribunal de
+  origen. La v0.1 midió la llave con `paginaFallo`: no agrega ningún par (M76 sigue igual).
 - Tests con registros sintéticos: `scripts/tests/test_descargar_sjconsulta.py` y `test_tabla_fallos_sjconsulta.py`.
 
 ```powershell
