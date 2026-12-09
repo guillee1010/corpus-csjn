@@ -21421,3 +21421,75 @@ Revisada a pedido del operador: está bien registrada (mecanismo en H231, texto 
 Al cierre, a pregunta del operador sobre si los `.md` del 335 y el 336 hacen ruido: medido que las 255 filas del 335 en `catalogo.csv` y `fallos_localizados.csv` (estado `pagina_no_en_mapa`, sin archivo) las descarta el parser porque ningún fallo del 335 tiene archivo en el mapa, y que `detectar_paginas.py` excluye los dos tomos por código. Sumarlos al paquete de Dataverse cerraría `--verify` en los tres archivos de insumo, pero haría que el orquestador muestre la alerta de corpus-drift en cada corrida y dejaría vieja la cifra de 46 archivos de `corpus/` en el CODEBOOK y en el README de Dataverse. El operador anticipó el ruido; la propuesta inicial de sumarlos se hizo sin revisar los consumidores y se retiró. Decisión del operador: D9 tomada por la opción a completa (dejarlo como está; el README de Dataverse ya explica las 255 filas). M51 cerrada como descartada; B098 y B099 siguen diferidas, sin decisión pendiente.
 
 **Commits:** 1 más (D9, M51 y esta adenda).
+
+## H241 — sjconsulta: descarga de registro entero, tabla por fallo y votos por ministro de 2006 a 2011 (2026-12-09)
+
+**Objetivo:** volver a bajar la base de sumarios de sjconsulta con los campos que la descarga de H221 descartaba, y sacar de ahí una primera tabla por fallo. Sesión de validación (M66): no se tocó el pipeline ni ningún output canónico.
+
+La sesión de chat del 8/12/2026 que se numeró H240 (decisiones pendientes) no dejó cambios en el repo ni decisiones tomadas; sus tres observaciones se registran en H241-06.
+
+### H241-01 — El script de descarga: de una lista de campos al registro entero
+
+`scripts/validacion/descargar_sjconsulta.py` (nuevo) reusa la descarga de `cruce_sjconsulta.py`, que pasa de la 0.5 a la 0.7: `descargar` y `cargar_mes` aceptan un limpiador por página, un sufijo, una carpeta y `indent`, y sin esos argumentos hacen lo mismo que antes. Escribe en `scripts/diagnostico/sjconsulta_v04/`, ignorada por git, sin tocar el cache `v03`.
+
+- v0.1 (PR #18): lista cerrada de campos, sin datos de personas. No llegó a correrse la descarga completa.
+- v0.2 (PR #19): guarda el registro tal como lo manda el sitio. Decisión del operador (D28): el sitio puede cambiar, cerrarse o poner un captcha, y un dato que no se tomó ya no se recupera. Quedan afuera cinco claves (`nombreUsuario`, que es el CUIL, `nombreUsuarioMigrado`, `mail`, `intentos` y `tieneToken`) y los valores con forma de CUIL bajo una clave de usuario. La capa funcionarial (código, apellido, nombre, cargo, estado y fechas) queda guardada en la carpeta local; D10 sigue por la opción b y esos campos se quitan cuando se compruebe que nada más se pierde (M84). `aplanar` da la vista ordenada de un registro sin datos de personas y `sin_personas` una copia sin la capa funcionarial.
+- v0.3 (PR #21): `--inventario` lista los campos de la carpeta sin valores, y el chequeo cuenta como sospechoso solo lo que tiene forma de dirección de mail.
+
+Un sondeo previo de 40 registros (03/2025, solo nombres de campos) mostró que los 22 campos que leía `cruce_sjconsulta.py` seguían en la respuesta del sitio. Ese sondeo vio vacíos campos que la descarga completa trae en miles de fallos (H241-04): una muestra de un mes no alcanza para decidir qué se descarta.
+
+### H241-02 — La descarga, corrida en el disco del operador
+
+Prueba con 2025: 1.334 sumarios, 409 fallos, sin diferencias con el cache `v03`. Descarga completa 2006-2026: **29.713 sumarios en 250 de 252 meses**. No se grabaron 06/2015 (HTTP 500 por mes; JSON truncado por quincenas y por semanas) y 05/2023 (JSON truncado), los mismos dos meses que faltan en el `v03`.
+
+- Chequeo de lo que no tiene que estar: ninguna clave de CUIL, mail o cuenta y ningún número con forma de CUIL. Las cinco claves que no se guardan aparecieron 80.263 veces cada una, y 1.520 valores con forma de CUIL bajo `datosUsuarioCreacion` tampoco se guardaron.
+- Contra el `v03` (bajado el 21/11/2026): los 29.608 sumarios del `v03` están todos; 105 nuevos (1 en 12/2021, 16 en 11/2026, 88 en 12/2026). Campos distintos en los comunes solo en 10/2026 y 11/2026 (`an_sentido` 24, `tomo` y `pagina` 148, `an_votos` 9, `autos` 3): son fallos recientes que la Secretaría siguió cargando. El contenido del sitio no cambió.
+- Inventario: 3.790 campos.
+
+### H241-03 — Los valores con arroba y el PR #20, descartado
+
+La prueba de 2025 dio 2 valores con arroba y se los leyó como un mail usado como nombre de usuario. Se escribió el PR #20 (no guardar valores que son un mail; `--resanear` para aplicarlo a lo ya grabado). El operador no autorizó fusionarlo antes de verlo. La descarga completa dio 5.138, todos en `materia`: son 195 temas del catálogo viejo de materias, que llevan una arroba adelante ("@REGIMEN IMPOSITIVO", "@INTERPOSICION Y TRAMITE DEL RECURSO"), y un único valor de sistema en `usuarioMod`. Ninguno es un mail. El PR #20 se cerró sin fusionar: una de sus dos reglas no tocaba nada y la otra habría borrado ese valor en 2.569 lugares.
+
+### H241-04 — La tabla por fallo
+
+`scripts/analisis/tabla_fallos_sjconsulta.py` (nuevo) lee la carpeta local y escribe en ella `fallos_sjconsulta.csv`, una fila por fallo, sin datos de personas ni texto de sumarios.
+
+- v0.1 (PR #21): 9.462 filas. Error: hizo una fila con cada uno de los 1.958 sumarios que no tienen `idFallo` ni análisis.
+- v0.2 (PR #22): **8.128 filas**, 7.504 fallos con análisis y 624 grupos de sumarios sin análisis, agrupados por `documentoSumario` y `expedienteSumario`. De esos 1.958 sumarios, 1.553 son de 2006.
+
+Cruce por tomo y página con los 5.894 casos del corpus (v45.0): 5.818 con par (5.244 en un fallo con análisis y 574 solo en sumarios sin análisis, casi todos del tomo 329) y 76 sin par. De los 76, 17 son del tomo 338 y 22 del 346, los tomos de los dos meses que el sitio no entrega. Medido con la v0.1: la llave armada con `paginaFallo` no une ningún caso que la página común no una (M76 sigue igual).
+
+Lo que la Secretaría codifica y la descarga de H221 no guardaba, en fallos con análisis: remisión en 2.021 (total al dictamen de la PGN 1.632, parcial 288, a precedentes 101); tipo de recurso del expediente en 7.502; competencia en 5.264; catálogo temático viejo en 1.711 (2010 a 2019, 212 temas); tipo de acción en 1.559 (2010 a 2016); cuestiones federales en 2.386; normas en 2.097; fórmulas en 141 (art. 280 CPCCN 83); recusaciones y excusaciones en 16. Límites medidos: `secretaria` dice MIGRACION en 2.806 fallos (2006 a 2010) y la secretaría real existe para 4.698; el prefijo del expediente es CSJ en 5.347 de 7.502 y en todos hasta 2014, así que no es el tribunal de origen (la v0.1 lo llamaba `camara_origen`, la v0.2 `expediente_fuero`); cuatro marcas casi no se usan.
+
+Carátulas: el registro trae tres. `autos` difiere de la pública (`caratulaWeb`) en 162 sumarios. `caratulaLex` y la del análisis difieren en 1.490 y 1.349 fallos; 473 y 465 solo en la forma, y en 132 y 160 la pública tiene más iniciales que la interna. Muestreo leído por el operador en su disco: en la mayoría la interna es la carátula del sistema de gestión en otro formato; hay casos en que la pública oculta un nombre que la interna conserva. Quedan en la carpeta local y fuera de toda tabla que salga de ahí (D28).
+
+### H241-05 — Votos por ministro de 2006 a 2011
+
+El sitio codifica los votos de dos maneras. Por bloques (`votosAnalisisDocumental`), lo validado hasta H235, completos desde 2017. Y por ministro, con una letra por juez: `votosSumario` en 2.774 fallos (7 votos en 2.696) y `expedienteSumario.votos` en 203 grupos de sumarios sin análisis. Letras: M 14.612, A 4.011, D 1.475, V 798. Los ministros son los siete de esa Corte.
+
+Filas con algún voto, por año: 2006 525 de 1.072 · 2007 1.100 de 1.125 · 2008 634 de 659 · 2009 325 de 348 · 2010 251 de 266 · 2011 191 de 209 · 2012 46 de 277 · 2013 40 de 202 · 2014 46 de 208 · 2015 156 de 421 · 2016 128 de 421 · 2017 a 2026 todas.
+
+**Casos del corpus con votos de SJ: 4.886 de 5.894** (por bloques 2.718, por ministro 2.326, las dos 158). Son 2.168 casos, casi todos de los tomos 329 a 334, que el κ de posiciones no cubría. Por tomo: 329 515 de 1.065 · 330 737 de 757 · 331 370 de 388 · 332 321 de 338 · 333 242 de 255 · 334 188 de 205 · 337 31 de 130 · 338 121 de 167 · 339 127 de 328 · 340 a 349 2.234 de 2.261.
+
+Sin verificar: que M sea mayoría, D disidencia, V según su voto y A el juez que no firma (1,3 por fallo). No hay letra para la disidencia parcial. La equivalencia con las categorías del corpus no está medida; los 158 casos con las dos codificaciones permiten verificar la lectura sin el corpus. Queda como pendiente de M66.
+
+### H241-06 — Decisiones y deuda
+
+- **D28, tomada:** la descarga guarda el registro entero; la carpeta es solo local; lo que se publique sale de tablas con columnas elegidas; las carátulas internas no salen de la carpeta; el PR #20 se descarta.
+- **D10, sigue pendiente de implementar por la opción b**, ahora también para `descargar_sjconsulta.py`. Lo que git ignora es la carpeta de datos; los scripts están en el repo público. Abierta **M84** con el validador propuesto (copia sin personas comparada registro por registro).
+- **D29, abierta:** qué se publica de sjconsulta.
+- D11 a D27 siguen pendientes; el operador no tomó ninguna. Se anotó un dato nuevo, sin decidir, en D11 (remisión), D17 (materia) y D24 (tipo de recurso).
+- M66 y M76 actualizadas con las mediciones de la sesión.
+- Observaciones de la sesión de chat del 8/12/2026, verificadas en este cierre y anotadas en su deuda: el archivo de adjudicación de B179 tiene 19 filas que no son B179 y la deuda dice 16; `m67_mayoria_absoluta.csv` sigue con las cifras de la v43.3 (301) y no con las del recómputo de H230 (295), y su script escribe con fin de línea de Windows (D15).
+
+Constancias de método (asistente): la recomendación sobre qué guardar cambió dos veces en la sesión, y la v0.1 se construyó sobre un "ok" del operador que no aprobaba la lista cerrada; "bajá todo" se leyó como "todo menos los funcionarios"; con 2 casos se afirmó que la arroba era un mail; la v0.1 de la tabla no previó los sumarios sin análisis y nombró tribunal de origen a un prefijo de expediente. Lo corrigieron el operador (las tres primeras) y la corrida real sobre su disco (las dos últimas).
+
+### H241 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237). Sin entrada en el CHANGELOG y sin cambios en el CODEBOOK.
+- Scripts: `cruce_sjconsulta.py` 0.5 → 0.7 · `descargar_sjconsulta.py` 0.3 (nuevo) · `tabla_fallos_sjconsulta.py` 0.2 (nuevo) · `test_descargar_sjconsulta.py` y `test_tabla_fallos_sjconsulta.py` (nuevos, 19 pruebas con registros sintéticos).
+- En el disco del operador, sin versionar: `scripts/diagnostico/sjconsulta_v04/` con 250 archivos mensuales, `chequeo_v04.txt`, `inventario_v04.txt`, `fallos_sjconsulta.csv` y `resumen_fallos_sjconsulta.txt`. Los scripts de κ y `unir_sjconsulta.py` siguen leyendo el cache `v03`.
+- Deuda: 149 abiertas (abierta M84). D28 tomada, D29 abierta.
+- Candados: `check_allowlist_paths --all`, `check_append_only_docs`, `check_documentacion` (20 avisos conocidos, M78), `check_version_bump` y `generar_tablero_deuda.py --check`.
+
+**Commits:** 5 (la descarga sin datos de personas; la descarga de registro entero; la tabla por fallo con el inventario y el chequeo afinado; la tabla con los sumarios sin análisis agrupados y los votos por ministro; este cierre).
