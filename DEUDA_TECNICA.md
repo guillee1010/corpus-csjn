@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 148 archivos en `deuda/` (100 abiertas, 12 diseñadas, 24 parciales, 1 en validación, 11 diferidas).
+- Deuda abierta: 149 archivos en `deuda/` (101 abiertas, 12 diseñadas, 24 parciales, 1 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -155,7 +155,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (102)
+### El resto, por componente (103)
 
 #### parser (51)
 
@@ -245,13 +245,14 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 |---|---|---|---|---|---|---|
 | [B012](deuda/B012.md) | Catálogo de localización con `linea_fin` extendido sobre próximo caso | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 
-#### validacion (3)
+#### validacion (4)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B130](deuda/B130.md) | Gold de `reenvía`: clase negativa ruidosa (codificación) → κ no reportable | abierta | `reenvia` | sin medir |  |  |
 | [M17](deuda/M17.md) | Revalidar validaciones de cola previas sobre tomos con volúmenes solapados | parcial, sin verificar desde H095 |  | sin medir |  |  |
 | [M76](deuda/M76.md) | SJ registra siete fallos con una página distinta de la del corpus y el cruce los pierde | abierta |  | 7 fallos (H230) |  |  |
+| [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | abierta |  | 2 scripts (H241) |  |  |
 
 #### orquestador (5)
 
