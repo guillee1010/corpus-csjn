@@ -21493,3 +21493,9 @@ Constancias de método (asistente): la recomendación sobre qué guardar cambió
 - Candados: `check_allowlist_paths --all`, `check_append_only_docs`, `check_documentacion` (20 avisos conocidos, M78), `check_version_bump` y `generar_tablero_deuda.py --check`.
 
 **Commits:** 5 (la descarga sin datos de personas; la descarga de registro entero; la tabla por fallo con el inventario y el chequeo afinado; la tabla con los sumarios sin análisis agrupados y los votos por ministro; este cierre).
+
+### H241-07 — Adenda: alcance de M67 y plan de lectura de una muestra
+
+Al cierre, sobre M67. Criterio del operador, registrado en la deuda: el orden de la firma es protocolar (dicho en la sesión de chat del 8/12/2026 y no anotado entonces); un fallo con el texto principal firmado por un juez y dos concurrencias según su voto tiene mayoría en la solución; y si hay coincidencia en los fundamentos se lee, no se cuenta, porque dos votos pueden decir lo mismo con otras palabras, agregar un obiter o diferir de verdad. M67 queda como dato formal (ningún texto firmado por la mayoría absoluta del tribunal) que delimita el universo a leer. Corrección del asistente: había afirmado que esos fallos no forman mayoría en los fundamentos, y eso no se sigue del conteo de firmas. Plan, sin ejecutar: leer una muestra de los 201 fallos de mérito para ver si los votos coinciden en los fundamentos; el método no está decidido y por el número puede ser a mano.
+
+**Commits:** 1 más (esta adenda y M67).
