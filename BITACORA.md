@@ -21499,3 +21499,21 @@ Constancias de método (asistente): la recomendación sobre qué guardar cambió
 Al cierre, sobre M67. Criterio del operador, registrado en la deuda: el orden de la firma es protocolar (dicho en la sesión de chat del 8/12/2026 y no anotado entonces); un fallo con el texto principal firmado por un juez y dos concurrencias según su voto tiene mayoría en la solución; y si hay coincidencia en los fundamentos se lee, no se cuenta, porque dos votos pueden decir lo mismo con otras palabras, agregar un obiter o diferir de verdad. M67 queda como dato formal (ningún texto firmado por la mayoría absoluta del tribunal) que delimita el universo a leer. Corrección del asistente: había afirmado que esos fallos no forman mayoría en los fundamentos, y eso no se sigue del conteo de firmas. Plan, sin ejecutar: leer una muestra de los 201 fallos de mérito para ver si los votos coinciden en los fundamentos; el método no está decidido y por el número puede ser a mano.
 
 **Commits:** 1 más (esta adenda y M67).
+
+## H242 — Los tomos 335 y 336 no se recuperan escaneando el libro (2026-12-19)
+
+**Objetivo:** dejar documentado que la vía de solución prevista para los tomos 335 y 336 desde H080 no existe.
+
+### H242-01 — Los ejemplares impresos también traen las firmas como imagen
+
+Verificación del operador, fuera del repositorio. Los ejemplares impresos de los tomos 335 y 336 traen las firmas de los votos como imagen, igual que el PDF, sin los nombres tipeados. En H080 se había decidido re-escanear las páginas de cierre del tomo papel de los 62 fallos rotos, en el supuesto de que el libro tenía los nombres tipeados y daría un OCR limpio, y la vía quedó parqueada hasta conseguir el papel. Ese supuesto queda refutado y escanear el libro no recupera esos tomos.
+
+Cambios de documentación. B098 (encabezados de voto y cierre ilegibles en el 335) suma la vía como intento descartado y su estado del fix pasa a "sin vía de arreglo desde el documento". B099 (el 336 sin índice de nombres) deja de esperar el re-escaneo, y queda constancia de que la rama `tomos-335-336` ya no existe en el remoto (medido con `git ls-remote`) y de que el patch de `construir_catalogo.py` v1.01 sigue en `archivo/335_y_336_ocr_legacy/`. M66 (validación contra sjconsulta) anota que sjconsulta es la única fuente registrada para los votos de esos dos tomos, con cobertura parcial. README y CODEBOOK §11 punto 7 dejan de dar el re-escaneo como solución prevista. CODEBOOK 4.2 → 4.3, sin cambios en los datos. B098 y B099 siguen diferidas y sin decisión pendiente.
+
+### H242 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237). Sin entrada en el CHANGELOG.
+- Deuda: B098, B099 y M66 editadas. Ninguna abierta ni cerrada. Sin decisiones del operador tomadas.
+- Scripts: ninguno.
+
+**Commits:** 1 (la vía de re-escaneo descartada en la deuda, el README, el CODEBOOK y esta entrada).
