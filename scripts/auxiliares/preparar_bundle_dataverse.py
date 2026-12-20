@@ -13,7 +13,7 @@ operador: BORRA archivos). Deja en la copia SOLO lo que lista `_meta/dataverse/a
 Uso:  python scripts/auxiliares/preparar_bundle_dataverse.py RAIZ_DE_LA_COPIA [--yo-se-que-borra]
 Imprime la lista final con tamaños. Sin `--yo-se-que-borra` solo verifica, no borra ni copia.
 """
-__version__ = "0.6"  # H236: copia requirements.txt de la raíz a dataverse/requirements.txt // 0.5 H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
+__version__ = "0.7"  # H244-22: las tablas de _meta/jueces se comparan con la sección tablas_jueces del manifest // 0.6 H236: copia requirements.txt de la raíz a dataverse/requirements.txt // 0.5 H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
 import json, shutil, sys
 from pathlib import Path
 
@@ -67,7 +67,8 @@ def main():
 
     esperado = {f"corpus/{f}" for f in man["corpus"]["files"]} | {v["path"] for v in man["inputs"].values()} \
         | {f"_meta/vocab_materia/{f}" for f in man["vocabularios"]["files"]}
-    en_lista = {x for x in lista if x.startswith(("corpus/", "output/mapa/", "output/catalogo/", "output/localizacion/", "_meta/vocab_materia/"))}
+    esperado |= {f"_meta/jueces/{f}" for f in man.get("tablas_jueces", {}).get("files", {})}  # v0.7
+    en_lista = {x for x in lista if x.startswith(("corpus/", "output/mapa/", "output/catalogo/", "output/localizacion/", "_meta/vocab_materia/", "_meta/jueces/"))}
     if esperado != en_lista:
         errores.append(f"corpus/insumos/vocabularios de la lista no coinciden con el manifest: {sorted(esperado ^ en_lista)}")
     print(f"preparar_bundle_dataverse v{__version__} · {'BORRA (copia de CI)' if borra else 'solo verifica'} · {len(lista)} archivos en la lista")

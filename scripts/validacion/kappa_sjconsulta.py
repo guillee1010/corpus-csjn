@@ -26,7 +26,7 @@ Columnas de kappa_sjconsulta.csv (v0.2; el año es el de la fecha de SJ):
 Uso:
   python scripts/validacion/kappa_sjconsulta.py [--cache DIR] [--boot 2000] [--seed 42]
 """
-__version__ = "0.2"  # H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+__version__ = "0.3"  # H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
 import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--cache", default=str(cx.CACHE_DEFAULT))
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--dataset", action="store_true",
+                    help="κ del dataset: compara la salida con las correcciones de B198 aplicadas (por defecto, κ del parser)")
     a = ap.parse_args()
     cache = Path(a.cache)
     archivos = sorted(glob.glob(str(cache / "sj_*_v03.json")))
@@ -108,8 +110,11 @@ def main():
         if col[cid] > 1:            # v0.2: página con más de un fallo de SJ (M72, D6 a)
             excl_pag[y].add(cid); destino[cid] = "misma_pagina"; continue
         sj = cx.pos_sj(s["an_votos"])
-        try: co_raw = json.loads(c["posiciones"] or "{}")
-        except json.JSONDecodeError: co_raw = {}
+        if a.dataset:
+            try: co_raw = json.loads(c["posiciones"] or "{}")
+            except json.JSONDecodeError: co_raw = {}
+        else:
+            co_raw = cx.posiciones_del_parser(cid, c["posiciones"])   # v0.3
         co = {cx.norm_juez(k): cx.cat_corpus(v) for k, v in co_raw.items()}
         if not co:
             sin_pos[y] += 1; destino[cid] = "corpus_sin_posiciones"; continue
@@ -173,11 +178,14 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     def esc(nombre, rows, meta=None):
+        if a.dataset:   # v0.3: el κ del dataset va en archivos propios; los publicados son del parser
+            if nombre == "sjconsulta_manifest.csv": return
+            nombre = nombre.replace("kappa_sjconsulta", "kappa_dataset_sjconsulta")
         with (OUT / nombre).open("w", encoding="utf-8", newline="") as fh:
             if meta: fh.write(f"# {meta}\n")
             w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     gen = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    meta = f"generado {gen} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}"
+    meta = f"generado {gen} · {'κ del dataset (correcciones de B198 aplicadas)' if a.dataset else 'κ del parser (correcciones de B198 deshechas)'} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}"
     esc("kappa_sjconsulta.csv", filas, meta)
     esc("kappa_sjconsulta_matriz.csv", matriz, meta)
     esc("kappa_sjconsulta_cobertura.csv", filas_cob, meta)

@@ -71,7 +71,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.11"  # H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
+__version__ = "1.12"  # H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
 
 # csjn_casos.csv tiene campos de texto grandes (considerando_text). Subimos el
 # límite de campo de csv a un valor amplio pero seguro en Windows (sys.maxsize
@@ -84,9 +84,10 @@ REPO_ROOT  = SCRIPT_DIR.parent.parent                 # raíz del repo
 OUTPUT_DIR = REPO_ROOT / "output"
 CORPUS_DIR = REPO_ROOT / "corpus"
 VOCAB_DIR  = REPO_ROOT / "_meta" / "vocab_materia"
+JUECES_DIR = REPO_ROOT / "_meta" / "jueces"
 MANIFEST_PATH = OUTPUT_DIR / "parser" / "_manifest.json"
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5  # H244-22: + tablas_jueces
 
 # ── Capa B: scripts del pipeline, en orden de la cadena ──────────────────────
 PIPELINE_SCRIPTS = [
@@ -148,6 +149,16 @@ VOCABULARIOS = [
     "vocab_coocurrencia.csv",
 ]
 
+# ── Capa C'': tablas de jueces que lee parser.py (H244-22) ─────────────────
+# Sin generador: el parser las lee fijas y cambian lo que publica (quién es juez
+# de la Corte y en qué período, is_full_bench vacío de B186, posiciones que el
+# tomo corrige contra la firma de B198). Allow-list explícita, como vocabularios.
+TABLAS_JUECES = [
+    "jueces_csjn.csv",
+    "is_full_bench_vacio.csv",
+    "correcciones_posiciones.csv",
+]
+
 # CSV del que se derivan los archivos crudos del corpus (columna source_file).
 CASOS_CSV = OUTPUT_DIR / "parser" / "csjn_casos.csv"
 
@@ -180,6 +191,7 @@ def archivos_que_se_sellan() -> list[tuple[str, Path]]:
     orden del manifiesto. Misma derivación que construir_manifiesto()."""
     return ([("corpus", CORPUS_DIR / n) for n in fuentes_corpus()]
             + [("vocabularios", VOCAB_DIR / n) for n in VOCABULARIOS]
+            + [("tablas_jueces", JUECES_DIR / n) for n in TABLAS_JUECES]
             + [("inputs", OUTPUT_DIR / p) for p, _ in INPUTS]
             + [("outputs", OUTPUT_DIR / p) for p, _ in OUTPUTS])
 
@@ -329,10 +341,17 @@ def entradas_vocabularios() -> dict:
     return _seccion_autorada(files)
 
 
+def entradas_tablas_jueces() -> dict:
+    files = dict(entrada_artefacto(JUECES_DIR / nombre, None)
+                 for nombre in TABLAS_JUECES)
+    return _seccion_autorada(files)
+
+
 # ── Construcción / escritura / verificación ──────────────────────────────────
 def construir_manifiesto() -> dict:
     corpus       = entradas_corpus()
     vocabularios = entradas_vocabularios()
+    tablas_jueces = entradas_tablas_jueces()
     inputs       = dict(entrada_artefacto(OUTPUT_DIR / p, g) for p, g in INPUTS)
     outputs      = dict(entrada_artefacto(OUTPUT_DIR / p, g) for p, g in OUTPUTS)
     return {
@@ -343,6 +362,7 @@ def construir_manifiesto() -> dict:
         "pipeline_scripts": versiones_pipeline(),
         "corpus": corpus,
         "vocabularios": vocabularios,
+        "tablas_jueces": tablas_jueces,
         "inputs": inputs,
         "outputs": outputs,
     }
@@ -352,7 +372,7 @@ def escribir(m: dict) -> None:
     MANIFEST_PATH.write_text(
         json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"[OK] {MANIFEST_PATH}")
-    for clave in ("corpus", "vocabularios"):
+    for clave in ("corpus", "vocabularios", "tablas_jueces"):
         s = m[clave]
         print(f"  -- {clave} --   {s['n_files']} archivos   digest {s['digest'][:12]}…")
     for seccion in ("inputs", "outputs"):
@@ -402,7 +422,9 @@ def verificar() -> int:
     problemas, n = [], 0
 
     # secciones autoradas: corpus + vocabularios (hash por archivo + digest único)
-    for clave in ("corpus", "vocabularios"):
+    for clave in ("corpus", "vocabularios", "tablas_jueces"):
+        if clave not in g:
+            problemas.append(f"el manifiesto no tiene la sección {clave} (anterior a 1.12): re-sellar"); continue
         seccion = g.get(clave, {})
         n += len(seccion.get("files", {}))
         problemas += _verificar_seccion_digest(seccion, clave)

@@ -21680,3 +21680,14 @@ Por pedido del operador, se leyeron en el tomo las 24 filas de B198 en las que e
 ### H244-21 — Candado M71, el control de palabras de los votos
 
 Por pedido del operador, M71 pasa a ser un candado. `scripts/validacion/check_m71_palabras.py` v0.1 controla que `word_count` sea `wc_mayoria` + `wc_votos` en todos los fallos (se cumple en los 5.723) y que la suma de `wc_voto`, una fila por `voto_firmantes`, dé `wc_votos` (cierra en 2.175 de 2.189 con votos separados, ninguno de más). Los 14 que no cierran son los de H229 y quedan como línea de base en `output/validacion/m71_baseline.csv`. `correr_candados.py` v0.4 lo corre como `m71`, así que ahora son trece candados. No cambia datos.
+
+### H244-22 — D14, tabla de correcciones de posición (parser 47.3)
+
+El operador decidió D14 por la tabla de correcciones (opción b), después de ver que ninguna regla mecánica sirve: la del header se equivoca en 4 posiciones y decide sola las 4 ambiguas. Objetó que una tabla manual no escala. Por eso se sumó un candado que obliga a leer cada desacuerdo nuevo, y la tabla entra al sello.
+
+PoC antes de tocar el parser, con dos brazos sobre la v47.2: el brazo A igual a main byte a byte; el B, con la tabla, cambia `posiciones` en 9 fallos y `posicion` en 13 filas de votos, y nada más. A pedido del operador se leyó 329_p94, la cruzada que estaba sin leer: la disidencia de Lorenzetti (LibroVol329.1, header en la línea 4225 en base 0) declara mal concedido el recurso como Petracchi, contra la mayoría que lo declara procedente; la firma imprime "(según su voto)". Pasa a la tabla, que queda con 14 filas en 10 fallos. El PoC rehecho cambia esas 14 posiciones y nada más; M67 no cambia de clase.
+
+El operador objetó que la corrección manual no debía mover el κ contra sjconsulta, porque el error que mide es el del parser. La tabla guarda la posición impresa al lado de la corregida, y el cruce y los κ la deshacen antes de comparar (`posiciones_del_parser`, comprobado sobre los 5.894 fallos: igual a la 47.2). El κ de la salida corregida queda como otra cifra, con `--dataset`. De las 14, una (340_p1433) apareció primero como diferencia con sjconsulta en H221; las demás salieron del candado M68 por juez.
+
+Sello: `tablas_jueces` en el manifiesto con jueces_csjn, is_full_bench_vacio y la tabla nueva; cierra el pendiente de las tablas de `_meta` que cambian la salida sin estar selladas.
+

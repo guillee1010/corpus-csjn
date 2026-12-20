@@ -15,7 +15,7 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 | `csjn_casos_partes.csv` | 5.894 | Recurrente / recurrido + rol (deriver, M29) |
 | `csjn_casos_materia.csv` | 5.894 | Materia inferida (deriver: capa 1 tribunal→fuero + capa 2 sobre considerando) |
 | `csjn_casos_recursos.csv` | 5.894 | Ejes M26 (deriver): `disposicion`, `admisibilidad`, `causa_inadmisibilidad`, `via_recurso`, `es_revision_fondo`, `reenvia`, `parte_ganadora` |
-| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (65 artefactos) |
+| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (68 artefactos) |
 
 ## Cómo se producen (`_manifest.json`, schema v4)
 

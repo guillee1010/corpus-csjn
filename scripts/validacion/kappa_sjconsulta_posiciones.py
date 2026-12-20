@@ -12,7 +12,7 @@ Uso: python scripts/validacion/kappa_sjconsulta_posiciones.py [DIR_CACHE]   (def
 Escribe output/validacion/kappa_sjconsulta_posiciones.csv (brazo B por año y total) y
 kappa_sjconsulta_posiciones_cambios.csv (posiciones que cambiaron entre el brazo A y el B, sin datos personales;
 v0.2: la columna del brazo B se llama corpus_vigente y la versión del parser va en el renglón de comentario)."""
-__version__ = "0.2"  # H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
+__version__ = "0.3"  # H244-22: el brazo B mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser), como kappa_sjconsulta.py // 0.2 H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
 import csv, glob, json, random, sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -26,7 +26,7 @@ PARSER = json.loads((RAIZ / "output/parser/_manifest.json").read_text(encoding="
 SJC = D / "casos_sjconsulta.csv"
 if not SJC.exists(): sys.exit(f"ERROR: falta {SJC} (salida de scripts/analisis/unir_sjconsulta.py)")
 col = {r["caso_id_canonico"]: int(r["fallos_sj_misma_pagina"] or 1) for r in csv.DictReader(SJC.open(encoding="utf-8", newline=""))}
-cur = {c["caso_id_canonico"]: c["posiciones"] for c in csv.DictReader((RAIZ / "output/parser/csjn_casos.csv").open(encoding="utf-8", newline=""))}
+cur = {c["caso_id_canonico"]: json.dumps(cx.posiciones_del_parser(c["caso_id_canonico"], c["posiciones"]), ensure_ascii=False) for c in csv.DictReader((RAIZ / "output/parser/csjn_casos.csv").open(encoding="utf-8", newline=""))}
 def votos(s):
     out = []
     for b in s.split(" ; "):

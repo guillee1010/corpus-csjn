@@ -16,7 +16,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 329_p83,329,2006,False,6,6,0,unanime,unanime
 329_p85,329,2006,False,5,5,0,unanime,unanime
 329_p88,329,2006,True,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-329_p94,329,2006,True,7,2,1,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
+329_p94,329,2006,True,7,2,2,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
 329_p117,329,2006,False,7,4,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p120,329,2006,False,5,5,0,unanime,unanime
 329_p123,329,2006,True,7,6,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs

@@ -97,6 +97,11 @@ estricto (`*_estricto`, el juez que está en una sola fuente cuenta como desacue
 Escribe además `kappa_sjconsulta_cobertura.csv`: los fallos del corpus por período de su fecha y por qué quedan dentro
 o fuera de la comparación (comparado, SJ sin votos, conjueces, misma página, corpus sin posiciones, sin par en SJ).
 
+v0.3 (H244-22, B198, pedido del operador): mide al parser. Antes de comparar deshace las correcciones de
+`_meta/jueces/correcciones_posiciones.csv` con `cruce_sjconsulta.posiciones_del_parser()` (que usan también el cruce y
+`kappa_sjconsulta_posiciones.py`), así la cifra publicada no cambia con la tabla. Con `--dataset` compara la salida
+corregida y escribe `kappa_dataset_sjconsulta*.csv`, otra cifra con su propio nombre; no toca los archivos del parser.
+
 ```powershell
 python scripts\validacion\kappa_sjconsulta.py
 ```
@@ -130,6 +135,12 @@ Relectura de la anterior sobre la v47.2. Una fila por juez y, en los fallos deci
 Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
 leídas en el tomo. Por fila: header y su línea, calificador de la firma y su línea (base 0), `posicion_publicada`, quién tiene
 razón (`header`, `firma`, `ambiguo`, `B186`), la posición que da la lectura y lo leído en el dispositivo. No cambia `posiciones`.
+Desde la v47.3 (D14, H244-22) las 13 del header están en `_meta/jueces/correcciones_posiciones.csv`, junto con 329_p94.
+
+### `output/validacion/b198_conocidas.csv` *(dato curado, H244-22)*
+Los desacuerdos entre header del voto y firma que se publican como están impresos, uno por juez, con clase (`parcial` o
+`cruzada`), decisión (`manda_la_firma`, `ambiguo`, `b186`) y lo leído. Los corregidos van en
+`_meta/jueces/correcciones_posiciones.csv`. Los dos los lee el candado `check_b198_posiciones.py`.
 
 ### `validar_full_bench_sjconsulta.py` *(H243, B156)*
 Compara `is_full_bench` y `titulares_ausentes` de `csjn_casos.csv` con la integración que codifica la
@@ -138,13 +149,14 @@ Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la t
 informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--cache <carpeta>] [--casos <csv>]`.
 
 ### Candados y mediciones *(solo lectura)*
-`scripts/tests/correr_candados.py` corre estos cuatro junto con los de `scripts/tests/` y el tablero de la deuda, con estos mismos argumentos.
+`scripts/tests/correr_candados.py` corre estos cinco junto con los de `scripts/tests/` y el tablero de la deuda, con estos mismos argumentos.
 
 | Script | Qué controla | Uso en los candados del ciclo |
 |---|---|---|
 | `check_m55_quorum.py` *(H201, M55)* | Fallos con `n_jueces` 1 o 2, que no pueden existir (quórum mínimo 3). | `--casos output/parser/csjn_casos.csv --out <csv> --esperar-filas 5894` |
 | `validar_m68.py` *(H226, M68)* | Fallos con encabezado de voto o disidencia que no se refleja en `posiciones`; con `--por-juez`, juez por juez. | `--baseline output/validacion/m68_pool_baseline.csv --out <csv>` · `--por-juez --baseline output/validacion/m68_por_juez_baseline.csv --out <csv>` |
 | `check_m71_palabras.py` *(H244, M71)* | Que `word_count` = `wc_mayoria` + `wc_votos` en todos los fallos y que la suma de `wc_voto` (una fila por `voto_firmantes`) dé `wc_votos`. Frena si aparece un fallo nuevo que no cierra o uno que suma de más. | `--baseline output/validacion/m71_baseline.csv --out <csv>` |
+| `check_b198_posiciones.py` *(H244, B198)* | Que cada desacuerdo entre header del voto y firma (parcial contra no parcial, voto contra disidencia; la comparación de `validar_m68.py --por-juez`) esté en la tabla de correcciones o en `b198_conocidas.csv`. Frena y lista los que no tienen lectura; avisa si una conocida ya no está en desacuerdo. | `--out <csv>` |
 | `medir_b206.py` *(H244, B206)* | Fallos que leen la firma del fallo anterior del mismo tomo. | `--outputs output/parser --corpus corpus --out <csv> --esperar 0` |
 | `medir_b207.py` *(H244, B207)* | Entradas clasificadas como sumario que traen un fallo impreso; la lista se adjudica leyendo el tomo. | `--outputs output/parser --corpus corpus --out <csv>` |
 

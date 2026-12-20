@@ -25,7 +25,7 @@ guardan CUIL (nombreUsuario) ni mail. Uso: análisis de la tesis; anonimizar en 
 Endpoint no documentado: puede cambiar sin aviso.
 Historia: H221 sj_mes/sj_anio v0.1-v0.2 en scripts/diagnostico/H221/ (scratch).
 """
-__version__ = "0.7"  # H241: cargar_mes acepta `indent` (None graba el JSON compacto; por defecto 1, como siempre) // 0.6 H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
+__version__ = "0.8"  # H244-22: posiciones_del_parser() deshace las correcciones de B198 (_meta/jueces/correcciones_posiciones.csv), así el cruce y los κ contra SJ miden al parser y no a la tabla (pedido del operador) // 0.7 H241: cargar_mes acepta `indent` (None graba el JSON compacto; por defecto 1, como siempre) // 0.6 H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
 import argparse
 import csv, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from calendar import monthrange
@@ -50,6 +50,27 @@ def _config():
     AQUI = Path(args.cache); AQUI.mkdir(parents=True, exist_ok=True)
 
 CASOS = RAIZ / "output" / "parser" / "csjn_casos.csv"
+CORRECCIONES = RAIZ / "_meta" / "jueces" / "correcciones_posiciones.csv"
+_CORR = None
+
+def posiciones_del_parser(caso_id, raw):
+    """H244-22: `posiciones` de csjn_casos.csv (JSON) con las correcciones de B198
+    deshechas, o sea lo que el parser lee de la firma impresa. El cruce y los κ
+    contra sjconsulta miden al parser, no a la tabla de correcciones (operador,
+    H244-22). Frena si la salida no trae la posición que la tabla dice publicar."""
+    global _CORR
+    if _CORR is None:
+        _CORR = {}
+        if CORRECCIONES.exists():
+            for r in csv.DictReader(CORRECCIONES.open(encoding="utf-8", newline="")):
+                _CORR.setdefault(r["caso_id_canonico"], {})[r["juez"]] = (r["posicion_firma"], r["posicion_tomo"])
+    try: d = json.loads(raw or "{}")
+    except json.JSONDecodeError: return {}
+    for juez, (firma, tomo) in _CORR.get(caso_id, {}).items():
+        if d.get(juez) != tomo:
+            sys.exit(f"[FATAL] {caso_id} {juez}: la tabla de correcciones publica '{tomo}' y csjn_casos.csv trae '{d.get(juez)}'")
+        d[juez] = firma
+    return d
 B = "https://sjconsulta.csjn.gov.ar/sjconsulta"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) corpus-csjn/sondeo (investigacion academica)"
 PAUSA = 1.5
@@ -243,8 +264,7 @@ def main():
         if not s["an_votos"]:
             sin_votos.append(c["caso_id_canonico"]); continue
         sj = pos_sj(s["an_votos"])
-        try: co_raw = json.loads(c["posiciones"] or "{}")
-        except json.JSONDecodeError: co_raw = {}
+        co_raw = posiciones_del_parser(c["caso_id_canonico"], c["posiciones"])   # v0.8
         co = {norm_juez(k): cat_corpus(v) for k, v in co_raw.items()}   # v0.5: norm_juez
         if set(sj) != set(co):
             jueces_mal.append((c["caso_id_canonico"], sorted(set(sj) - set(co)), sorted(set(co) - set(sj))))
@@ -255,7 +275,7 @@ def main():
         if difs: pos_mal.append((c, s, difs))
         filas.append({"caso_id_canonico": c["caso_id_canonico"], "sj_votos":
                       " ; ".join(f"{v['tipo']}: {', '.join(v['ministros'])}" for v in s["an_votos"]),
-                      "posiciones_corpus": c["posiciones"], "voting_pattern": c["voting_pattern"],
+                      "posiciones_corpus": json.dumps(co_raw, ensure_ascii=False) if c["caso_id_canonico"] in (_CORR or {}) else c["posiciones"], "voting_pattern": c["voting_pattern"],
                       "jueces_coinciden": set(sj) == set(co), "difs": " | ".join(difs)})
 
     print(f"\nSumarios {len(regs)} · fallos SJ {len(pf)} · con par en corpus {n_cruce} · sin par {len(sin_par)}"

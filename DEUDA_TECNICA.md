@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 153 archivos en `deuda/` (101 abiertas, 12 diseñadas, 27 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 153 archivos en `deuda/` (100 abiertas, 12 diseñadas, 28 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -127,7 +127,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B188](deuda/B188.md) | `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla | abierta | `texto_voto` | 15 encabezados sin juez en 13 casos (H226) |  |  |
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
 | [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 8 fallos, 9 encabezados (v47.0, H244) |  |  |
-| [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | abierta | `posiciones` | 24 filas de parcial contra no parcial en 16 fallos, leídas (H244): el header acierta en 13, la firma en 4, 4 ambiguas y 3 de B186 (v47.2, H244) | D14 |  |
+| [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
 | [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; queda 331_p1468 sin firma (v47.0, H244) |  |  |
 | [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial y 1 fallo sin firma con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque; 4 leídas en el tomo (v47.0, H244) |  |  |
@@ -145,7 +145,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M65](deuda/M65.md) | Unificación RE_CALIFICADOR / RE_CALIFICADOR_FIRMA (radio por medir) | abierta | `posiciones` | radio sin medir (H216) |  |  |
 | [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,989 [0,984; 0,994] en 10.322 posiciones de 2.483 fallos (v47.0, H244) |  |  |
 | [M67](deuda/M67.md) | `mayoria` = voto que ENCABEZA aunque tenga una sola firma: derivar el tamaño del bloque encabezante | abierta | `posiciones`, `voting_pattern` | 295 de 5.723 fallos con voto de cabeza sin mayoría absoluta (v47.2) (v47.2, H244) | D15 |  |
-| [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 36 filas en 25 fallos en el candado por juez (v45.0, H230) |  |  |
+| [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 20 filas en 14 fallos en el candado por juez (parser 47.3; eran 36 en 25) (v47.3, H244-22) |  |  |
 | [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  |  |
 | [M71](deuda/M71.md) | Control de palabras: la suma de `wc_voto` de los votos distintos de un fallo tiene que dar `wc_votos` | abierta | `wc_voto`, `wc_votos` | cierra en 2.175 de 2.189 fallos con votos separados (v47.2); no cierran 14, en la línea de base del candado (v47.2, H244) |  |  |
 | [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 1.076 de 5.894 filas con materia_fuente sin_ancla (v45.0, H233) | D17 |  |

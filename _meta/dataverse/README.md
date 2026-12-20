@@ -139,13 +139,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print ten lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 12. Full verification.** It compares the 65 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the four intermediate files of steps 2 to 4 and the ten CSV files.
+**Step 12. Full verification.** It compares the 68 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the ten CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 65 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 68 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
 
 Three things to keep in mind.
 

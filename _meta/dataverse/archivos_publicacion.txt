@@ -82,6 +82,7 @@ output/catalogo/secciones_indices.csv
 output/localizacion/fallos_localizados.csv
 output/mapa/mapa_paginas.csv
 _meta/catalogo_suplemento_editorial.csv
+_meta/jueces/correcciones_posiciones.csv
 _meta/jueces/is_full_bench_vacio.csv
 _meta/jueces/jueces_csjn.csv
 _meta/vocab_materia/indice_normas.csv
