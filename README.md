@@ -153,6 +153,7 @@ corpus-csjn/
 │   │   └── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los diez CSV (v2.0)
+│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; salidas en output/_tmp_candados/ (v0.1)
 │   │   └── test_*.py · gate_manifiesto.py · check_*.py
 │   ├── auditoria/                     ← auditor canónico (+ PoCs por sesión)
 │   │   └── auditar_fallo.py
