@@ -145,7 +145,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M64](deuda/M64.md) | Mapeo Anuario→`materia` como CAPA DE REPORTE (`anuario_mapeo.csv` nunca formalizado) | abierta | `materia` | sin medir |  |  |
 | [M65](deuda/M65.md) | Unificación RE_CALIFICADOR / RE_CALIFICADOR_FIRMA (radio por medir) | abierta | `posiciones` | radio sin medir (H216) |  |  |
 | [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,989 [0,984; 0,994] en 10.322 posiciones de 2.483 fallos (v47.0, H244) |  |  |
-| [M67](deuda/M67.md) | `mayoria` = voto que ENCABEZA aunque tenga una sola firma: derivar el tamaño del bloque encabezante | abierta | `posiciones`, `voting_pattern` | 295 de 5.732 fallos con voto de cabeza sin mayoría absoluta (v45.0, H230) | D15 |  |
+| [M67](deuda/M67.md) | `mayoria` = voto que ENCABEZA aunque tenga una sola firma: derivar el tamaño del bloque encabezante | abierta | `posiciones`, `voting_pattern` | 295 de 5.723 fallos con voto de cabeza sin mayoría absoluta (v47.2) (v47.2, H244) | D15 |  |
 | [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 36 filas en 25 fallos en el candado por juez (v45.0, H230) |  |  |
 | [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  |  |
 | [M71](deuda/M71.md) | Control de palabras: la suma de `wc_voto` de los votos distintos de un fallo tiene que dar `wc_votos` | abierta | `wc_voto`, `wc_votos` | cierra en 2.176 de 2.190 fallos con votos separados; no cierran 14 (v45.0, H230) |  |  |
