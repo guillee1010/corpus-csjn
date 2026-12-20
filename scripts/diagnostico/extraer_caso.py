@@ -64,7 +64,7 @@
 # (no tira WARN falso). Crudo/perillas garantizados en modo canonico (rango de lineas);
 # en --md/glob (anclaje por texto) el bloque sale normalizado y se avisa.
 
-__version__ = "2.3"
+__version__ = "2.4"  # H244-13: causa_inadmisibilidad se lee de csjn_casos_recursos.csv (salió de csjn_casos.csv en H148); antes salía siempre vacía
 
 import argparse
 import ast
@@ -88,6 +88,7 @@ def _find_root(start: Path) -> Path:
 ROOT = _find_root(Path(__file__).resolve().parent)
 CSV_CANONICO = ROOT / "output" / "parser" / "csjn_casos.csv"
 CSV_TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"  # sidecar H113: considerando_text/por_ello_text
+CSV_RECURSOS = ROOT / "output" / "parser" / "csjn_casos_recursos.csv"  # H148: causa_inadmisibilidad vive acá
 PIPELINE_DIR = ROOT / "scripts" / "pipeline"
 CORPUS_DEFAULT = ROOT / "corpus"
 
@@ -166,6 +167,14 @@ def main():
                      and x.get("tipo_entrada") == "fallo"), None)
     if fila is None:
         sys.exit(f"[FATAL] {args.caso_id} no esta en el CSV (o no es tipo fallo)")
+
+    # --- H244-13: causa_inadmisibilidad vive en csjn_casos_recursos.csv desde H148 ---
+    if not fila.get("causa_inadmisibilidad") and CSV_RECURSOS.exists():
+        with open(CSV_RECURSOS, encoding="utf-8") as f:
+            rfila = next((x for x in csv.DictReader(f)
+                          if x.get("caso_id_canonico") == args.caso_id), None)
+        if rfila is not None:
+            fila["causa_inadmisibilidad"] = rfila.get("causa_inadmisibilidad", "")
 
     # --- B128 (H135): considerando_text/por_ello_text viven en el sidecar desde H113 ---
     # El canonico ya no los trae; sin este merge, ancla/pe quedan vacios y mueren los

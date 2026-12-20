@@ -38,7 +38,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 13.962
 - **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H244 del operador sobre el dataset de parser v47.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.10` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.11` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -137,7 +137,7 @@ corpus-csjn/
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.1, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.10)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.11)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
