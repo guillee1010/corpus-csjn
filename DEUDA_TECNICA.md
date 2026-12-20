@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 154 archivos en `deuda/` (102 abiertas, 12 diseñadas, 27 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 153 archivos en `deuda/` (101 abiertas, 12 diseñadas, 27 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (48)
+### Tocan la tesis (47)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -125,11 +125,10 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | abierta | `posiciones` | 65 posiciones en 38 fallos, todas publicadas como mayoría; 21 fallos con alguna disidencia en el texto (piso) (H244) | D13 |  |
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | abierta | `n_jueces`, `posiciones` | 6 casos leídos, 2 con panel publicado incorrecto (H226) |  |  |
 | [B188](deuda/B188.md) | `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla | abierta | `texto_voto` | 15 encabezados sin juez en 13 casos (H226) |  |  |
-| [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
+| [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
 | [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 8 fallos, 9 encabezados (v47.0, H244) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | abierta | `posiciones` | 24 filas del candado por juez en 16 fallos de parcial contra no parcial; 3 erratas del tomo leídas (v45.0, H229) | D14 |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
-| [B205](deuda/B205.md) | La firma se toma de una mención a un juez en el dispositivo y no del pie de firma | abierta | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones` | 1 caso leído (347_p520) (v46.0, H243) |  |  |
 | [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; queda 331_p1468 sin firma (v47.0, H244) |  |  |
 | [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial y 1 fallo sin firma con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque; 4 leídas en el tomo (v47.0, H244) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
@@ -310,7 +309,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (19)
+### Códigos y nombres que ahora están dentro de otra deuda (20)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -321,6 +320,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | B062 | [B189](deuda/B189.md) |
 | B092 | [B163](deuda/B163.md) |
 | B157 | [B186](deuda/B186.md) |
+| B205 | [B189](deuda/B189.md) |
 | M28 | [HM-01](deuda/HM-01.md) |
 | calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |
 | capa dictamen | [M81](deuda/M81.md) |
