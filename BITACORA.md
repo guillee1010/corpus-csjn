@@ -21535,3 +21535,7 @@ Con la regla "firman todos los titulares en funciones a la fecha", sobre la v45.
 - Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237). Sin entrada en el CHANGELOG.
 - Deuda: M47 pasa a parcial y B156 a diseñada. D30 abierta.
 - Scripts versionados: ninguno. En el clon de trabajo, sin versionar: `scripts/diagnostico/H243/` (`periodos.py` y `flipset.py` v0.2, y los cinco casos extraídos).
+
+### H243-03 — Respuesta del operador a D30 y rechequeo a mano
+
+Decisiones del operador del 20/12/2026, en el chat. Punto 2 de D30, opción a (los fallos sin fecha toman la integración de sus vecinos del tomo). Punto 4, opción nueva: el juez cuenta desde el primer acuerdo posterior al juramento, y los acuerdos son las fechas de los fallos del corpus; mueve 3 fallos del 27/2/2025. Los puntos 1 y 3 siguen abiertos. Para el 3, el operador pidió identificar y rechequear a mano los casos. Hecho sobre 15 fallos: 9 precedentes transcriptos dentro de otro fallo (familia B186), 2 fallos propios publicados tarde en el tomo 346 (2014 y 2018, dentro del período por cualquiera de las dos fechas), 1 fecha del dictamen (B035) y 3 firmantes mal leídos. Para el 1, medidas las abstenciones que deja ver la regla. Detalle en B156 (H243-03 y H243-04).
