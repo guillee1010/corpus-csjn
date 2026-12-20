@@ -26,3 +26,5 @@ CODEBOOK.md,parser,46.1,"(since parser v46.1, H243)",desde cuándo existe titula
 CODEBOOK.md,parser,46.1,period-aware since parser v46.1,desde cuándo is_full_bench se mide por período
 _meta/dataverse/README.md,parser,46.1,"parser v46.1 does not change positions, panels or outcomes",la v46.1 no cambió posiciones
 _meta/dataverse/README.md,parser,46.1,"computed at parser v46.1 (CODEBOOK",el cruce con sjconsulta se hizo en v46.1
+CODEBOOK.md,parser,18.15,simple random sample with a fixed seed over parser v18.15,parser con el que se sorteó la muestra de 300 (M19)
+CODEBOOK.md,parser,46.1,with parser v46.1 both rows counted,las dos entradas eran fallo hasta la v46.1

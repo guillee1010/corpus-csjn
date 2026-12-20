@@ -12,10 +12,19 @@ Uso (PowerShell):
     --out .\\output\\confiabilidad\\kappa_resultados.csv
 
 Requiere: pandas, numpy, openpyxl (si el gold es .xlsx).
+
+Universo (v0.2, H244): la muestra de 300 se sorteó entre los fallos (M19, muestrear_validacion.py:
+las entradas que no eran fallo se descartaron). El cálculo aplica la misma regla con el parser vigente:
+cuenta solo las filas del gold cuyo caso es `tipo_entrada = fallo` en --casos (por defecto
+output/parser/csjn_casos.csv) e informa las que deja afuera. El gold no se modifica.
 """
+__version__ = "0.2"  # H244: cuenta solo las filas del gold que son fallo en el csjn_casos.csv vigente (regla del sorteo M19); --casos // 0.1: primera versión (H139)
 import argparse, re
+from pathlib import Path
 import numpy as np
 import pandas as pd
+
+RAIZ = Path(__file__).resolve().parents[2]
 
 # (nombre, columna_gold, fuente_pred, columna_pred)
 # 'recursos' = csjn_casos_recursos.csv. Para sumar cf/dictamen/materia, agregar la fuente
@@ -70,10 +79,16 @@ def main():
     ap.add_argument("--recursos", required=True)
     ap.add_argument("--out", default=None)
     ap.add_argument("--boot", type=int, default=5000)
+    ap.add_argument("--casos", default=str(RAIZ / "output" / "parser" / "csjn_casos.csv"))
     args = ap.parse_args()
 
     gold = load_table(args.gold)
     gold = gold[gold["caso_id_canonico"].notna()].set_index("caso_id_canonico")
+    tipo = load_table(args.casos).set_index("caso_id_canonico")["tipo_entrada"]
+    afuera = [i for i in gold.index if tipo.get(i) != "fallo"]
+    print(f"gold: {len(gold)} filas · cuentan {len(gold) - len(afuera)} fallos · afuera {len(afuera)}"
+          + (": " + ", ".join(f"{i} ({tipo.get(i, 'sin fila')})" for i in afuera) if afuera else ""))
+    gold = gold.drop(index=afuera)
     SOURCES = {"recursos": load_table(args.recursos).set_index("caso_id_canonico")}
 
     rows = []

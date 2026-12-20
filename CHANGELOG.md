@@ -10,6 +10,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `_meta/jueces/is_full_bench_vacio.csv`: el motivo de 339_p270 pasa a B169 (prosa de la recusación leída como firma), no B206.
 - `CODEBOOK.md` 5.1→5.2 (sin cambio de schema): cifras, §3, §11 ítems 13 y 17, ítem 20 nuevo (B207). `README.md` y `_meta/dataverse/README.md`: versión del parser y cifras. `_meta/documentacion/`: cuatro cifras nuevas en `cifras_documentadas.csv` y cinco menciones históricas en `versiones_historicas.csv`.
 - Deuda: B206 parcial, B207 nueva, constancias en B169 y M55.
+- `scripts/validacion/kappa_confiabilidad.py` v0.1→0.2 (H244-06, decisión del operador): cuenta solo las filas del gold que son `tipo_entrada = fallo` en el `csjn_casos.csv` vigente, la regla con que se sorteó la muestra de 300 (M19), e informa las que deja afuera; `--casos` nuevo. Con v47.0 quedan afuera 345_p154 y 346_p1241 (B206). `output/validacion/kappa_resultados_parte.csv` regenerado: n 298, parte 0,804 y reenvío 0,457. Con v46.1 la v0.2 reproduce el archivo publicado. El gold no cambia. CODEBOOK §9, README y README de Dataverse con las cifras nuevas.
 - Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 14d2f64cb711…, votos 11ff7cac290d…, textos 9044cb2fe8b5…, zonas 33c6d947e5dc…, epílogo e5c04f95227d…, partes af3d78e4e6cd…, normas b6398c76ead8…, materia a5ee80ade1a2…, recursos f89c1c9e3cf2…; editorial sin cambio.
 
 ## H243 (2026-12-20)
