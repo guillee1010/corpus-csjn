@@ -16,3 +16,9 @@ CODEBOOK.md,parser,45.0,fixed in parser v45.0,B193
 CODEBOOK.md,extraer_normas,1.2,since extraer_normas v1.2,desde cuándo el voto conjunto se cuenta una vez
 _meta/dataverse/README.md,parser,18.15,Version 3.0 was produced with parser v18.15,versión 3.0 del dataset
 MAPA.md,detectar_paginas,1.02,"obligatorio desde v1.02, argv",desde cuándo el catálogo es obligatorio (H236)
+README.md,parser,45.0,Cifras sobre parser v45.0,κ de M66 medido en H235 sobre la v45.0
+README.md,parser,45.0,"el sello H237, sobre la v45.0",sello anterior (H237)
+CODEBOOK.md,parser,45.0,Figures as of parser v45.0 (H235),κ de M66 medido en H235
+CODEBOOK.md,parser,45.0,The one distributed with parser v45.0 up to H236,manifest de H236
+_meta/dataverse/README.md,parser,45.0,**Version 4.0** · parser v45.0,versión 4.0 del dataset publicada en Dataverse (H239); se actualiza al republicar
+_meta/dataverse/README.md,parser,45.0,Figures computed at parser v45.0,κ de M66 medido en H235

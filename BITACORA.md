@@ -21517,3 +21517,50 @@ Cambios de documentación. B098 (encabezados de voto y cierre ilegibles en el 33
 - Scripts: ninguno.
 
 **Commits:** 1 (la vía de re-escaneo descartada en la deuda, el README, el CODEBOOK y esta entrada).
+
+## H243 — Períodos de los titulares (M47) y diseño de `is_full_bench` por período (B156) (2026-12-20)
+
+**Objetivo:** cargar los períodos de los jueces en la tabla y medir qué cambia en `is_full_bench` con ellos, sin tocar el parser hasta que el operador decida la política.
+
+### H243-01 — Períodos de los 17 titulares en `_meta/jueces/jueces_csjn.csv`
+
+`periodo_desde` (juramento) y `periodo_hasta` (último día en funciones) cargados para los 15 `titular` y los 2 `titular_historico`, con una columna nueva al final, `periodo_fuente`, que lleva la fuente y la cita de cada fecha. Cinco juramentos anteriores a 1998 sin fuente encontrada quedan vacíos (Boggiano, Nazareno, López, Vázquez y Bossert). El parser compila los mismos 110 patrones que antes (comparado contra el CSV de HEAD), así que ningún output cambia. Control contra el corpus: cada titular firma dentro de su período salvo 5 fallos, que son errores de firma o de fecha. Detalle en M47.
+
+### H243-02 — `is_full_bench` por período: flip-set medido, sin aplicar
+
+Con la regla "firman todos los titulares en funciones a la fecha", sobre la v45.0 cambian 2.675 de 5.732 fallos (1.792 de 0 a 1, 877 de 1 a 0, 6 a vacío). Los 149 fallos sin fecha se encuadran con sus vecinos del tomo (148; validado leave-one-out, 5.497 aciertos de 5.505). Los 5 fallos con un titular fuera de su período se leyeron en el tomo. Dos costos de firma cortada o equivocada, uno aceptable (329_p5493, clase B158). Detalle en B156. La política queda como D30 (nueva, pendiente). La adjudicación se entregó al operador en `H243_adjudicacion_is_full_bench.xlsx`.
+
+### H243 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237). Sin entrada en el CHANGELOG.
+- Deuda: M47 pasa a parcial y B156 a diseñada. D30 abierta.
+- Scripts versionados: ninguno. En el clon de trabajo, sin versionar: `scripts/diagnostico/H243/` (`periodos.py` y `flipset.py` v0.2, y los cinco casos extraídos).
+
+### H243-03 — Respuesta del operador a D30 y rechequeo a mano
+
+Decisiones del operador del 20/12/2026, en el chat. Punto 2 de D30, opción a (los fallos sin fecha toman la integración de sus vecinos del tomo). Punto 4, opción nueva: el juez cuenta desde el primer acuerdo posterior al juramento, y los acuerdos son las fechas de los fallos del corpus; mueve 3 fallos del 27/2/2025. Los puntos 1 y 3 siguen abiertos. Para el 3, el operador pidió identificar y rechequear a mano los casos. Hecho sobre 15 fallos: 9 precedentes transcriptos dentro de otro fallo (familia B186), 2 fallos propios publicados tarde en el tomo 346 (2014 y 2018, dentro del período por cualquiera de las dos fechas), 1 fecha del dictamen (B035) y 3 firmantes mal leídos. Para el 1, medidas las abstenciones que deja ver la regla. Detalle en B156 (H243-03 y H243-04).
+
+### H243-04 — D30 tomada y arreglo aplicado en parser v46.0
+
+Decisión del operador del 20/12/2026 ("ok" en el chat a la propuesta): D30 (1) a con una columna nueva de titulares que no firman, (3) vacío para los fallos con un titular fuera de período y para los precedentes transcriptos leídos a mano, (2) a y (4) c como se había decidido. 346_p921 y 346_p931 no quedan vacíos aunque la propuesta los nombraba entre los 15: son fallos propios publicados tarde, con su fecha correcta, y se calculan con ella (corrección de la propuesta, a confirmar por el operador antes del merge).
+
+`parser.py` 46.0: `asignar_full_bench` y la columna `titulares_ausentes`; tabla nueva `_meta/jueces/is_full_bench_vacio.csv` (9 casos de B186). Corrida en el clon de trabajo: brazo A (v45.0) byte-idéntico al publicado; brazo B cambia solo `is_full_bench` en casos (2.684 celdas) y votos (13.886 filas) más la columna nueva; los otros ocho CSV byte-idénticos. Candados en el clon con las salidas nuevas copiadas en su lugar y vueltas atrás después: `check_documentacion` CLEAN (20 avisos conocidos), `actualizar_codebook --check` limpio tras escribir. Deuda: B156 en validación, M47 parcial, B204 nueva, constancias en B035, B158 y B186. CODEBOOK 5.0. Golden y manifest pendientes del regolden del operador después del merge.
+
+### H243 — Estado final (actualizado)
+
+- Parser v46.0 en la rama, sin regolden. Outputs canónicos versionados sin cambios hasta la corrida del operador.
+- Deuda: 150 abiertas (B204 nueva). D30 tomada.
+
+### H243-05 — Validación contra sjconsulta antes del merge
+
+Pedido del operador del 20/12/2026: confrontar el resultado con el cache de sjconsulta de su disco antes de fusionar. `scripts/validacion/validar_full_bench_sjconsulta.py` v0.1 (solo lectura) lee `fallos_sjconsulta.csv` del cache local, sin datos de personas, y compara cuatro cosas: la letra A de los votos por ministro (hipótesis M66, el juez que no firma), los bloques de abstención, los ministros que SJ nombra fuera de su período según M47 y las recusaciones y excusaciones. Con el `csjn_casos.csv` publicado (v45.0) calcula en memoria los valores de v46.0 con `asignar_full_bench`; en el clon de trabajo esto da 0 diferencias con la corrida v46.0 en las 5.894 filas. Probado solo con datos sintéticos (test nuevo); la corrida real queda para el disco del operador.
+
+### H243-06 — Resultado del cruce con sjconsulta y ajuste
+
+El operador corrió `validar_full_bench_sjconsulta.py` en su disco el 20/12/2026 y pegó la salida. Por ministro coinciden 2.256 de 2.310 fallos y por bloques 2.540 de 2.547; los períodos de M47 no contradicen a SJ salvo en 340_p169 (fecha del dictamen, B035). Leídos los casos distintos: el corpus daba los 7 titulares ausentes en fallos sin firma leída, y eso se corrige (vacío si `n_jueces` es 0, 8 fallos); los demás son excusados que SJ no marca, firmas impresas que contradicen a SJ y dos errores del parser (329_p3917 conocido, 347_p520 nuevo, B205). Detalle en B156 (H243-06) y M66. Cifras finales contra v45.0: 2.692 celdas de `is_full_bench` en casos, 22 vacías.
+- Deuda al cierre de H243-06: 151 abiertas (B204 y B205 nuevas).
+- Parser 46.0→46.1 en el mismo ciclo (la 46.0 nunca se selló); la versión que va al regolden es la 46.1.
+
+### H243-07 — OK del operador al merge de la PR 26
+
+Decisiones del operador del 20/12/2026, en el chat. (a) Fusionar la PR 26 con 346_p921 y 346_p931 calculados con su fecha (confirma la corrección de H243-04); los dos no van a `is_full_bench_vacio.csv`. (b) La clasificación por ministro de sjconsulta (M, V, D y A) se tiene en cuenta aunque no sea la del corpus: queda como medición pendiente en M66, en especial la letra que SJ pone a la disidencia parcial. Antes del OK se le explicó que 2.670 de los 2.692 cambios de `is_full_bench` salen del tamaño de la Corte (la regla vieja daba 1 con cinco firmas aunque hubiera siete, cuatro o tres titulares en funciones) y que en esta PR no cambia ninguna firma leída. Las 54 diferencias por ministro con SJ no se leyeron una por una; quedan para cuando el operador comparta `fallos_sjconsulta.csv`. Regolden y sello quedan para la corrida del operador después del merge.
