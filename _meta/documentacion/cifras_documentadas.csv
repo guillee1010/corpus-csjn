@@ -17,30 +17,30 @@ R15,README.md,El panel (el conjunto de jueces) es el mismo en ,fila_archivo,outp
 R16,README.md,300 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, y ,,
 R17,README.md,300 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", este último",,
 R18,README.md,`is_merit_decision = 1`: ,conteo,is_merit_decision,1,1,,,,,
-R19,README.md,`is_merit_decision = 1`: ,porcentaje,is_merit_decision,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
-R20,README.md,· `= 0`: ,conteo,is_merit_decision,0,1,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios como 0)
-R21,README.md,· `= 0`: ,porcentaje,is_merit_decision,0,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R19,README.md,`is_merit_decision = 1`: ,porcentaje,is_merit_decision,1,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
+R20,README.md,· `= 0`: ,conteo,is_merit_decision,0,1,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
+R21,README.md,· `= 0`: ,porcentaje,is_merit_decision,0,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R22,README.md,`es_revision_fondo = si`: ,conteo,es_revision_fondo,si,,,,,,
 R23,README.md,`is_originaria = 1`: ,conteo,is_originaria,1,1,,,,,
-R24,README.md,`is_originaria = 1`: ,porcentaje,is_originaria,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R24,README.md,`is_originaria = 1`: ,porcentaje,is_originaria,1,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R25,README.md,Distribución sobre los ,universo,casos,,,,,,,
 R26,README.md,`no_fondo` ,distribucion,disposicion,,,,casos,,,el texto nombra la base: “sobre los 5.894 casos”
-R27,README.md,`admisibilidad`: ,distribucion,admisibilidad,,,,,,sin_marcador;*%,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra; sin_marcador cuenta los 162 sumarios
+R27,README.md,`admisibilidad`: ,distribucion,admisibilidad,,,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R28,README.md,`INADMISIBLE_SIN_CAUSAL_EXPLICITA` ,distribucion,causa_inadmisibilidad,,,,,,,
 R29,README.md,admisibilidad = inadmite` (,conteo,admisibilidad,inadmite,1,,,,,
-R30,README.md,admisibilidad = inadmite` (,porcentaje,admisibilidad,inadmite,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R30,README.md,admisibilidad = inadmite` (,porcentaje,admisibilidad,inadmite,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R31,README.md,admisibilidad = inadmite` (,universo,casos,,3,,,,,
-R32,README.md,`via_recurso`: ,distribucion,via_recurso,,,,,,(vacio);*%,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra; el vacío cuenta los 162 sumarios
+R32,README.md,`via_recurso`: ,distribucion,via_recurso,,,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R33,README.md,`es_queja = 1`: ,conteo,es_queja,1,1,,,,,
-R34,README.md,`es_queja = 1`: ,porcentaje,es_queja,1,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R34,README.md,`es_queja = 1`: ,porcentaje,es_queja,1,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R35,README.md,`queja_resultado` (sobre las quejas): ,distribucion,queja_resultado,parcial,,,,,,
 R36,README.md,`civil_comercial` ,distribucion,materia,,,,, · vacío,,
-R37,README.md,`penal_cambiario` ,conteo,materia,(vacio),2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios)
-R38,README.md,`penal_cambiario` ,porcentaje,materia,(vacio),3,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra
+R37,README.md,`penal_cambiario` ,conteo,materia,(vacio),2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
+R38,README.md,`penal_cambiario` ,porcentaje,materia,(vacio),3,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R39,README.md,`sin_clasificar` ,conteo,materia_capa,sin_clasificar,1,,,,,
-R40,README.md,`sin_clasificar` ,conteo,materia_capa,no_aplica,2,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (los 162 son los sumarios)
+R40,README.md,`sin_clasificar` ,conteo,materia_capa,no_aplica,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R41,README.md,Rol del recurrente (10 valores): ,distribucion,recurrente_rol,,,,, · sin rol,,
-R42,README.md,· sin rol ,conteo,recurrente_rol,(vacio),,,,,*,M78 (a): el README no nombra la base; sobre los fallos la cifra es otra (cuenta los 162 sumarios)
+R42,README.md,· sin rol ,conteo,recurrente_rol,(vacio),,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R43,README.md,(`csjn_casos_epilogo.csv`): ,conteo,epilogo_status,ok,1,,,,,
 R44,README.md,(`csjn_casos_epilogo.csv`): ,universo,fallos,,2,,,,,
 R45,README.md,(`csjn_casos_epilogo.csv`): ,porcentaje,epilogo_status,ok,3,,,,,
@@ -62,7 +62,7 @@ C07,CODEBOOK.md,| Volumes (tomos) covered | ,distintos,csjn_casos.csv:tomo,,,,,,
 C08,CODEBOOK.md,| Source files | ,distintos,csjn_casos.csv:source_file,,,,,,,
 C09,CODEBOOK.md,| Distinct judge names in `csjn_casos_votos.csv` | ,distintos,juez,,,,,,,
 C10,CODEBOOK.md,"operative clause, separate votes), ",distintos,csjn_casos_normas.csv:caso_id_canonico,,,,,,,
-C11,CODEBOOK.md,(162 null; ,conteo,tribunal_origen,SIN_TRIBUNAL_ORIGEN,,,,,,
+C11,CODEBOOK.md,(171 null; ,conteo,tribunal_origen,SIN_TRIBUNAL_ORIGEN,,,,,,
 C12,CODEBOOK.md,Art. 117 of the Constitution). ,conteo,is_originaria,1,,,,,,
 C13,CODEBOOK.md,after a denied extraordinary appeal). ,conteo,es_queja,1,,,,,,
 C14,CODEBOOK.md,"(concurring with separate reasoning) votes. Counts vote headers, not judges (sum over the file: ",suma,n_votos_svoto,,,,,,,
@@ -110,8 +110,8 @@ C54,CODEBOOK.md,9.1 External validation >> | `via_recurso` | `tipo_recurso` | ,f
 C55,CODEBOOK.md,The panel (the set of justices) is the same in ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"panel_igual,panel_distinto",, (M69),,
 C56,CODEBOOK.md,(`sin_firma`: ,conteo,voting_pattern,sin_firma,1,,,,,
 C57,CODEBOOK.md,(`sin_firma`: ,porcentaje,voting_pattern,sin_firma,2,,,,,
-C58,CODEBOOK.md,not ISO. ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “311 entries”
-C59,CODEBOOK.md,not ISO. ,porcentaje,date,(vacio),2,,casos,,,el texto nombra la base: “311 entries”
+C58,CODEBOOK.md,not ISO. ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “306 entries”
+C59,CODEBOOK.md,not ISO. ,porcentaje,date,(vacio),2,,casos,,,el texto nombra la base: “306 entries”
 C60,CODEBOOK.md,**Non-normalized lower courts.** ,conteo,tribunal_origen_status,sin_marcador,,,,,,
 C61,CODEBOOK.md,uses a provisional schema; ,conteo,tipo_voto_sep,indeterminado,1,,votos_distintos,,,el texto nombra la base: “distinct separate votes”
 C62,CODEBOOK.md,uses a provisional schema; ,universo,votos_distintos,,2,,,,,
@@ -142,12 +142,14 @@ D19,_meta/dataverse/README.md,The panel (the set of justices) is the same in ,fi
 D20,_meta/dataverse/README.md,300 rulings applies (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, and ,,
 D21,_meta/dataverse/README.md,300 rulings applies (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", the latter",,
 D22,_meta/dataverse/README.md,`materia` is incomplete (,porcentaje,materia,(vacio),,,casos,,,el texto nombra la base: “of entries”
-X01,CODEBOOK.md,,excepcion_tipo,csjn_casos.csv:dictamen_presente,,,,,,*,"M78 (b): el CODEBOOK declara boolean; el CSV trae True, False y 0 (el 0, en los 162 sumarios)"
+X01,CODEBOOK.md,,excepcion_tipo,csjn_casos.csv:dictamen_presente,,,,,,*,"M78 (b): el CODEBOOK declara boolean; el CSV trae True, False y 0 (el 0, en los 171 sumarios)"
 R54,README.md,"| Posición de cada juez, modo estricto | ",fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones_estricto,acuerdo_estricto,kappa_estricto",,,,
 R55,README.md,De 2006 a 2014 se comparan ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2006-2014,,"comparado,fallos_corpus,prop_comparados",,;,,
 R56,README.md,"; de 2015 a 2021, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2015-2021,,"comparado,fallos_corpus,prop_comparados",,;,,
 R57,README.md,"; de 2022 a 2026, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2022-2026,,"comparado,fallos_corpus,prop_comparados",,),,
 R58,README.md,Quedan afuera ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=total,,"conjueces,misma_pagina",, cuya página,,
+R59,README.md,se cuentan sobre las ,universo,casos,,1,,,,,M78 (a): base declarada de las cifras de mérito a partes
+R60,README.md,así que sobre los ,universo,fallos,,1,,,,,M78 (a): base de los fallos como contraste
 C68,CODEBOOK.md,"9.1 External validation >> | `posicion`, strict (a justice in one source only is a disagreement) | vote blocks | ",fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones_estricto,acuerdo_estricto,kappa_estricto,ic95_inf_estricto,ic95_sup_estricto",,,,
 C69,CODEBOOK.md,"From 2006 to 2014, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2006-2014,,"comparado,fallos_corpus,prop_comparados",,;,,
 C70,CODEBOOK.md,"; from 2015 to 2021, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2015-2021,,"comparado,fallos_corpus,prop_comparados",,;,,
@@ -158,8 +160,8 @@ D24,_meta/dataverse/README.md,"From 2006 to 2014, ",fila_archivo,output/validaci
 D25,_meta/dataverse/README.md,"; from 2015 to 2021, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2015-2021,,"comparado,fallos_corpus,prop_comparados",,;,,
 D26,_meta/dataverse/README.md,"; from 2022 to 2026, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2022-2026,,"comparado,fallos_corpus,prop_comparados",,),,
 D27,_meta/dataverse/README.md,Left out are ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=total,,"conjueces,misma_pagina",, rulings whose,,
-D28,_meta/dataverse/README.md,tested on Linux with Python ,no_verificable,,,1,,,,,"versión del intérprete con que se probó la reproducción (H236); no sale de los datos"
-D29,_meta/dataverse/README.md,and pandas ,no_verificable,,,1,,,,,"versión de pandas con que se probó la reproducción (H236); no sale de los datos"
+D28,_meta/dataverse/README.md,tested on Linux with Python ,no_verificable,,,1,,,,,versión del intérprete con que se probó la reproducción (H236); no sale de los datos
+D29,_meta/dataverse/README.md,and pandas ,no_verificable,,,1,,,,,versión de pandas con que se probó la reproducción (H236); no sale de los datos
 C17c,CODEBOOK.md,the set of absent titular justices is the same in ,no_verificable,,,1,,,,,cruce con el cache local de sjconsulta (H243)
 C17d,CODEBOOK.md,the set of absent titular justices is the same in ,no_verificable,,,2,,,,,cruce con el cache local de sjconsulta (H243)
 D30,_meta/dataverse/README.md,the set of absent titular justices is the same in ,no_verificable,,,1,,,,,cruce con el cache local de sjconsulta (H243)
@@ -167,5 +169,10 @@ D31,_meta/dataverse/README.md,the set of absent titular justices is the same in 
 D32,_meta/dataverse/README.md,The value changes in ,no_verificable,,,1,,,,,cambio contra la versión 5.0 (parser v45.0) medido en H243; no sale de los datos vigentes
 C73,CODEBOOK.md,and the ruling is missing from the ,universo,fallos,,,,,,,
 C74,CODEBOOK.md,a printed ruling become summaries (,universo,fallos,,,,,,,
+C75,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “306 entries”
+C76,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),2,,fallos,,,el texto nombra la base: “135 rulings”
+C77,CODEBOOK.md,entries where detection failed (,conteo,tribunal_origen,(vacio),1,,casos,,,el texto nombra la base: “171 null”
+C78,CODEBOOK.md,"`sentencia`, or null (",conteo,apertura_tipo,(vacio),1,,casos,,,el texto nombra la base: “202 null”
+C79,CODEBOOK.md,legacy `outcome`: ,conteo,outcome,sin_dispositivo,1,,casos,,,el texto nombra la base: “20 cases”
 D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",universo,fallos,,,,,,,
 D34,_meta/dataverse/README.md,rulings instead of ,no_verificable,,,1,,,,,cifra histórica (fallos en la versión 5.0 y en parser v46.1)

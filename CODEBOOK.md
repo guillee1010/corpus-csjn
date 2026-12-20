@@ -78,8 +78,8 @@ The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row 
 
 | Variable | Type | Description |
 |---|---|---|
-| `date` | string | Date of the ruling in Spanish natural-language format (e.g., `7 de febrero de 2006`). Null for 311 entries (149 rulings and the 162 editorial entries) where no date marker was detected. |
-| `tribunal_origen` | string | Name of the lower court whose decision is being reviewed. Null for original-jurisdiction cases and entries where detection failed (162 null; 1,810 rows carry the text `SIN_TRIBUNAL_ORIGEN`). Free text; not normalized. |
+| `date` | string | Date of the ruling in Spanish natural-language format (e.g., `7 de febrero de 2006`). Null for 306 entries (135 rulings and the 171 editorial entries) where no date marker was detected. |
+| `tribunal_origen` | string | Name of the lower court whose decision is being reviewed. Null for original-jurisdiction cases and entries where detection failed (171 null; 1,810 rows carry the text `SIN_TRIBUNAL_ORIGEN`). Free text; not normalized. |
 | `tribunal_origen_status` | string | Detection status for the lower court. See [Coded Values](#tribunal_origen_status). |
 | `is_originaria` | integer (0/1) | Whether the case falls under the Court's original jurisdiction (*competencia originaria*, Art. 117 of the Constitution). 598 cases. |
 | `es_queja` | integer (0/1) | Whether the case arises from a *recurso de queja* (complaint appeal filed after a denied extraordinary appeal). 2,312 cases. Also published, denormalized, in `csjn_casos_recursos.csv`. |
@@ -90,7 +90,7 @@ The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row 
 
 | Variable | Type | Description |
 |---|---|---|
-| `apertura_tipo` | string | Type of ruling opening marker detected: `fallo`, `sentencia`, or null (207 null). |
+| `apertura_tipo` | string | Type of ruling opening marker detected: `fallo`, `sentencia`, or null (202 null). |
 | `outcome` | string | **LEGACY — frozen (*congelada*).** Single-axis dispositional outcome extracted from the *por ello* clause under the pre-M26 schema. Superseded by the orthogonal axes in `csjn_casos_recursos.csv` (§4). Retained for backward compatibility and reproducibility of earlier analyses; **not** the recommended field for new outcome analysis. See [Coded Values](#outcome). |
 | `voting_pattern` | string | Voting configuration of the panel. See [Coded Values](#voting_pattern). |
 | `n_jueces` | integer | Total number of judges who signed the ruling. |
@@ -384,8 +384,8 @@ Specific ground for inadmissibility. Derived in the recourse layer (`clasificado
 
 | Value | N | | Value | N |
 |---|---|---|---|---|
-| `hace_lugar` | 1,404 | | `nulidad_concesion` | 32 |
-| `competencia` | 935 | | `sin_dispositivo` | 21 |
+| `hace_lugar` | 1,404 | | `nulidad_concesion` | 31 |
+| `competencia` | 935 | | `sin_dispositivo` | 20 |
 | `desestima` | 819 | | `inadmisible_280` | 24 |
 | `procedente` | 756 | | `inadmisible` | 23 |
 | `otro` | 350 | | `improcedente` | 23 |
@@ -610,7 +610,7 @@ For analysts familiar with the U.S. Supreme Court Database, the recourse-layer a
 2. **`reenvia` reliability pending (B130).** κ for the remand axis is not yet reportable; manual recoding of the reversal universe is in progress. Treat `reenvia` as provisional.
 3. **Party identity/type not derived.** `parte_ganadora` records whether the *recurrente* won, but the dataset does not yet identify the parties (actor/demandado) or their type (individual, business, state, etc.). This precludes a `decisionDirection`-style analysis (which party type the Court favors). The raw material is present (captions, party index); the derivation is a planned layer (see §10 and the technical-debt register).
 4. **Missing signatures (`sin_firma`: 9 rulings, 0.2%).** OCR artifacts or non-standard formatting.
-5. **Missing dispositional clause (`sin_dispositivo` in legacy `outcome`: 21 cases).** No extractable *por ello* clause.
+5. **Missing dispositional clause (`sin_dispositivo` in legacy `outcome`: 20 cases).** No extractable *por ello* clause.
 6. **Dates in natural language.** `date` is Spanish free text, not ISO. 306 entries (5.2%) have no date.
 
 ### Coverage

@@ -59,7 +59,9 @@ El primer renglón de posiciones compara los jueces que están en las dos fuente
 
 Tras el cierre de M39 (paso 3, H178), `is_merit_decision` se deriva del gate del clasificador (`es_revision_fondo`) como fuente única para todo el corpus; la divergencia entre ambas capas es **0 por construcción**.
 
-`is_merit_decision = 1`: **2.973** (50,6 %) · `= 0`: 2.913 (49,4 %), idéntico a `es_revision_fondo = si`: 2.973.
+Las cifras de esta sección y las de admisibilidad, vía y queja, materia y partes se cuentan sobre las 5.894 entradas, fallos y sumarios. Los 171 sumarios llevan `0`, `sin_marcador`, `no_aplica` o vacío en estas variables (M78), así que sobre los 5.723 fallos los porcentajes son otros.
+
+`is_merit_decision = 1`: **2.973** (50,4 %) · `= 0`: 2.921 (49,6 %), idéntico a `es_revision_fondo = si`: 2.973.
 `is_originaria = 1`: **598** (10,1 %).
 
 ### Disposición (`disposicion`), eje de mérito canónico
@@ -70,28 +72,28 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 2.892 (49,2 %) · `sin_marcador` 1295 (22,0 %) · `inadmite` 1.129 (19,1 %) · `no_aplica` 572 (9,7 %).
+`admisibilidad`: `admite` 2.892 (49,1 %) · `sin_marcador` 1301 (22,1 %) · `inadmite` 1.129 (19,2 %) · `no_aplica` 572 (9,7 %).
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (13 valores):
 
 `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 478 (gate sin causal nominada) · `ART_280` 232 · `INADMISIBLE_REMITE_DICTAMEN` 170 · `CUESTION_ABSTRACTA` 94 · `ACORDADA_4_2007` 51 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 10 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
 
-Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.129** casos, 19,1 %; se cumple en los 5.894).
+Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.129** casos, 19,2 %; se cumple en los 5.894).
 
 ### Vía y queja
 
-`via_recurso`: `recurso_extraordinario` 3.389 (57,7 %) · `recurso_ordinario` 327 (5,5 %) · vacío 2168.
+`via_recurso`: `recurso_extraordinario` 3.389 (57,5 %) · `recurso_ordinario` 327 (5,5 %) · vacío 2178.
 `es_queja = 1`: 2.312 (39,2 %). `queja_resultado` (sobre las quejas): `hace_lugar` 1.220 · `desestima` 529 · `procedente` 181 · `admisible` 101 · `agreguese` 30 · resto ≤ 19 · vacío 186.
 
 ### Materia (inferida)
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 1.000 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 478 · `previsional` 355 · `tributario` 353 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.904 (32,3 %; `sin_clasificar` 1.126, `no_aplica` 162).
+`civil_comercial` 1.000 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 478 · `previsional` 355 · `tributario` 353 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.909 (32,4 %; `sin_clasificar` 1.126, `no_aplica` 171).
 
 ### Partes (recurrente / recurrido)
 
-`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 395 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.160. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.433 / 5.723 fallos (77,5 %).
+`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 395 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.165. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.433 / 5.723 fallos (77,5 %).
 
 ### Outcome (legacy)
 
@@ -101,7 +103,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Voting pattern y posiciones
 
-`unanime` 3.520 (61,5 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 763 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 9 (+ 162 sumarios).
+`unanime` 3.520 (61,5 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 763 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 9 (+ 171 sumarios).
 
 `posicion` (votos): `mayoria` 24.192 · `según su voto` 1.588 · `en disidencia` 2.032 · `en disidencia parcial` 238. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
 
