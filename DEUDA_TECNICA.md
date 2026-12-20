@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 152 archivos en `deuda/` (102 abiertas, 12 diseñadas, 25 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 153 archivos en `deuda/` (102 abiertas, 12 diseñadas, 26 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (47)
+### Tocan la tesis (48)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -130,7 +130,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | abierta | `posiciones` | 24 filas del candado por juez en 16 fallos de parcial contra no parcial; 3 erratas del tomo leídas (v45.0, H229) | D14 |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
 | [B205](deuda/B205.md) | La firma se toma de una mención a un juez en el dispositivo y no del pie de firma | abierta | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones` | 1 caso leído (347_p520) (v46.0, H243) |  |  |
-| [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | abierta | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 4 casos leídos (329_p2063, 331_p1468, 339_p270, 345_p599); vecinos sin medir (v46.1, H243) |  |  |
+| [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; queda 331_p1468 sin firma (v47.0, H244) |  |  |
+| [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial con FALLO DE LA CORTE SUPREMA y firma impresa; 3 leídas en el tomo (v47.0, H244) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
@@ -139,7 +140,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M48](deuda/M48.md) | Backlog headroom de derivers post-B147-1A (auditoría H191 Unidad B) | abierta | `materia` | sin medir |  |  |
 | [M50](deuda/M50.md) | Semántica de `word_count`/`wc_mayoria`/`wc_voto`: la zona firma entra al conteo | abierta | `word_count`, `wc_mayoria`, `wc_voto` | sin medir | D18 |  |
 | [M54](deuda/M54.md) | Auditoría firmas × vigencia de jueces: anomalías temporales como instrumento (publicación tardía / transcripciones / voto-fantasma del juez-parte) | abierta |  | sin medir |  |  |
-| [M55](deuda/M55.md) | Invariante de quórum: `n_jueces` ∈ {0} ∪ [3, ∞) en todo `tipo_entrada=fallo` (detector de FP y errores silenciosos) | parcial | `n_jueces` | 5 fallos con menos de 3 jueces leídos, ninguno con menos de 3 firmas impresas (v46.1, H243) |  |  |
+| [M55](deuda/M55.md) | Invariante de quórum: `n_jueces` ∈ {0} ∪ [3, ∞) en todo `tipo_entrada=fallo` (detector de FP y errores silenciosos) | parcial | `n_jueces` | 2 fallos con menos de 3 jueces leídos (339_p270, 347_p520), ninguno con menos de 3 firmas impresas (v47.0, H244) |  |  |
 | [M58](deuda/M58.md) | Canal DICTAMEN para materia: exportar `dictamen_text` (4ª columna de textos.csv) + tier dictamen en `derivar_materia` | en_validacion | `materia`, `dictamen_text` | sin medir |  |  |
 | [M64](deuda/M64.md) | Mapeo Anuario→`materia` como CAPA DE REPORTE (`anuario_mapeo.csv` nunca formalizado) | abierta | `materia` | sin medir |  |  |
 | [M65](deuda/M65.md) | Unificación RE_CALIFICADOR / RE_CALIFICADOR_FIRMA (radio por medir) | abierta | `posiciones` | radio sin medir (H216) |  |  |

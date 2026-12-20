@@ -1,6 +1,6 @@
 # corpus-csjn: A Structured Dataset of Argentine Supreme Court Rulings, Volumes 329–349 (2006–2026)
 
-**Version 6.0** · parser v46.1 · December 2026
+**Version 6.0** · parser v47.0 · December 2026
 **Author:** Guillermo Rubinetti
 **DOI:** [10.7910/DVN/TJTVKW](https://doi.org/10.7910/DVN/TJTVKW) · **License:** data CC-BY 4.0, code MIT
 **Source code and history:** <https://github.com/guillee1010/corpus-csjn>
@@ -27,16 +27,16 @@ The full variable dictionary, coded values, validation and known limitations are
 |---|---|---|
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
-| `csjn_casos_votos.csv` | 28,080 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
+| `csjn_casos_votos.csv` | 28,050 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 13,959 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 13,962 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
-| `csjn_casos_zonas.csv` | 138,597 | Text zone × case, with line ranges. |
-| `csjn_casos_epilogo.csv` | 5,732 | Ruling: editorial epilogue text. |
+| `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
+| `csjn_casos_epilogo.csv` | 5,723 | Ruling: editorial epilogue text. |
 | `csjn_casos_editorial.csv` | 152 | Editorial section of each volume (indexes, *acordadas*). |
 
-All files are UTF-8, comma-separated, keyed on `caso_id_canonico` (`{volume}_p{first page}`, e.g. `344_p174`). Of the 5,894 entries, 5,732 are full rulings and 162 are editorial summaries; filter on `tipo_entrada = 'fallo'` for ruling-level analysis.
+All files are UTF-8, comma-separated, keyed on `caso_id_canonico` (`{volume}_p{first page}`, e.g. `344_p174`). Of the 5,894 entries, 5,723 are full rulings and 171 are editorial summaries; filter on `tipo_entrada = 'fallo'` for ruling-level analysis.
 
 ## Validation
 
@@ -51,7 +51,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | *Queja* (yes / no) | 2,559 | 93.6% | **0.867** |
 | Appeal type | 2,559 | 91.5% | 0.608 |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0; parser v46.1 does not change positions, panels or outcomes. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0; parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17); the agreement figures were not recomputed. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 
@@ -159,10 +159,10 @@ The full list is in CODEBOOK §11. The main ones are:
 
 - Volumes 335–336 are not included, and their source files are not distributed (CODEBOOK §11, item 7).
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
-- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,304 rulings (CODEBOOK §3 and §11, item 17).
+- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,304 rulings, computed at parser v46.1 (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
-- `materia` is incomplete (32.3% of entries unclassified) and its taxonomy is not final.
+- `materia` is incomplete (32.4% of entries unclassified) and its taxonomy is not final.
 - The appeal type is missing for part of the rulings (see Validation).
 - Text comes from OCR; residual OCR errors exist.
 
@@ -174,7 +174,7 @@ The dataset contains the names of the justices and of the parties as they appear
 
 ## Changes in version 6.0
 
-Version 6.0 is produced with parser v46.1. `is_full_bench` is now 1 when every titular justice in office on the date of the ruling signed it. Until version 5.0 it was 1 when five titular justices signed, whatever the size of the Court. The periods in office come from `_meta/jueces/jueces_csjn.csv`, which now gives the first and last day of each of the 17 titular justices with its source. The new column `titulares_ausentes` in `csjn_casos.csv` names the titular justices in office who did not sign. The value changes in 2,697 rulings, and 27 rulings are left empty (CODEBOOK §3). The copy of `is_full_bench` in `csjn_casos_votos.csv` changes with it. The new table `_meta/jueces/is_full_bench_vacio.csv` lists the rulings that are left out: precedents transcribed inside another ruling and rulings whose signature was read from another ruling. No other column changes, and the other eight CSV files are byte-identical to version 5.0.
+Version 6.0 is produced with parser v47.0. `is_full_bench` is now 1 when every titular justice in office on the date of the ruling signed it. Until version 5.0 it was 1 when five titular justices signed, whatever the size of the Court. The periods in office come from `_meta/jueces/jueces_csjn.csv`, which now gives the first and last day of each of the 17 titular justices with its source. The new column `titulares_ausentes` in `csjn_casos.csv` names the titular justices in office who did not sign. The value changes in 2,689 rulings, and 25 rulings are left empty (CODEBOOK §3). The copy of `is_full_bench` in `csjn_casos_votos.csv` changes with it. The new table `_meta/jueces/is_full_bench_vacio.csv` lists the rulings that are left out: precedents transcribed inside another ruling and rulings whose signature read is not their own. Parser v47.0 also fixes the start of 28 entries whose first page is shared with the previous ruling (B206). Nine entries that print only the summaries and a note pointing to the Court's website were counted as rulings with the signature of the previous ruling; they are now summaries, so the dataset has 5,723 rulings instead of 5,732. Six rulings now read their own signature, and twelve no longer include the end of the previous ruling. Apart from `is_full_bench`, its copy in `csjn_casos_votos.csv` and the new column `titulares_ausentes`, only these 28 entries change.
 
 ## Earlier versions
 

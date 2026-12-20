@@ -2,6 +2,16 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H244 (2026-12-20)
+
+- `parser.py` v46.1→47.0 (MAJOR, cambia el universo de fallos; mismo schema): B206, decisión del operador H244. En `procesar_archivo`, si el caso anterior del mismo archivo ya extendió su `linea_fin_real` hasta este caso, el título de este no se encuentra (ancla `catalogo` o `vistos`) y la línea siguiente a ese fin parece carátula (`_es_caratula_v2`), la delimitación se repite una vez arrancando en esa línea. Antes el fallo arrancaba en el encabezado de página, se quedaba con la firma del anterior y, si no tenía fallo impreso, contaba como fallo.
+- Flip-set medido con un PoC antes de implementar (parser 46.1 sin tocar con `fallos_localizados.csv` corrido, brazo A byte-idéntico a `main`): 28 casos, 0 fuera. 9 entradas sin fallo impreso pasan a sumario (fallos 5.732 → 5.723; 7 `sumario_con_link` y 2 `sumario_editorial` más), 6 fallos reales leen su firma impresa, 331_p1468 queda sin firma y 12 pierden el final del fallo anterior. Filas: votos 28.080 → 28.050, zonas 138.597 → 138.546, epílogo 5.732 → 5.723, normas 13.959 → 13.962; editorial byte-idéntico. Los 10 CSV del parser 47.0 son byte-idénticos al brazo B del PoC.
+- `scripts/validacion/medir_b206.py` v0.1 y `scripts/validacion/medir_b207.py` v0.1, nuevos (solo lectura). El primero mide los fallos cuya firma cae en el rango del anterior (16 con v46.1, 0 con v47.0; `--esperar` como candado). El segundo lista las entradas que no son fallo y traen "FALLO DE LA CORTE SUPREMA" y una firma impresa (B207).
+- `_meta/jueces/is_full_bench_vacio.csv`: el motivo de 339_p270 pasa a B169 (prosa de la recusación leída como firma), no B206.
+- `CODEBOOK.md` 5.1→5.2 (sin cambio de schema): cifras, §3, §11 ítems 13 y 17, ítem 20 nuevo (B207). `README.md` y `_meta/dataverse/README.md`: versión del parser y cifras. `_meta/documentacion/`: cuatro cifras nuevas en `cifras_documentadas.csv` y cinco menciones históricas en `versiones_historicas.csv`.
+- Deuda: B206 parcial, B207 nueva, constancias en B169 y M55.
+- Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 14d2f64cb711…, votos 11ff7cac290d…, textos 9044cb2fe8b5…, zonas 33c6d947e5dc…, epílogo e5c04f95227d…, partes af3d78e4e6cd…, normas b6398c76ead8…, materia a5ee80ade1a2…, recursos f89c1c9e3cf2…; editorial sin cambio.
+
 ## H243 (2026-12-20)
 
 - `_meta/jueces/jueces_csjn.csv` (M47): `periodo_desde` y `periodo_hasta` de los 17 titulares y columna nueva `periodo_fuente`, con la fuente y la cita de cada fecha. Con la v45.0 los cinco CSV del parser salen byte-idénticos (corrida en el clon de trabajo).
