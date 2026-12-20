@@ -3,7 +3,7 @@
 Visor Streamlit **read-only** sobre los outputs canónicos del pipeline.
 No recomputa lógica del parser (lección H045: los regex del visor
 divergían) ni escribe nada en `output/`. Herramienta no canónica
-(`scripts/explorador/`, gitignoreada). Cierra el pendiente M16
+(`scripts/explorador/`, versionada en git; desde H244 solo con la v8). Cierra el pendiente M16
 (modo auditoría-de-precisión + panel inline de textos completos).
 
 ## Uso
@@ -177,3 +177,12 @@ por_ello / firma completos desde textos.csv), y **Votos y zonas**
   grupos, tabs Tabla/Resumen, descarga CSV.
 - v4.1 (H056): outliers, presets de zona.
 - v1 (H045): visor inicial + diagnóstico sin_firma.
+
+Desde H244 la carpeta guarda solo `exploradorv8.py`. Las versiones anteriores
+(`explorador.py`, `exploradorv2.py` a `exploradorv7.py`) y `patch_explorador_editorial.py`,
+el parche de la vista editorial para la v5, salieron del repositorio. Siguen en el historial
+de git, por ejemplo en la etiqueta `v6.0`:
+
+```
+git show v6.0:scripts/explorador/exploradorv7.py
+```
