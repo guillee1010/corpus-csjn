@@ -14,17 +14,25 @@ Uso, desde la raíz del repo:
   python scripts/tests/correr_candados.py --solo doc,allowlist
   python scripts/tests/correr_candados.py --lista            # nombres y comandos, sin correr nada
 
+Mientras corre muestra qué candado va ([3/12]) y cuánto lleva. En `regresion`, el único lento,
+muestra además el avance de la cadena: tomos procesados por el parser, derivers y comparación con
+el golden, como porcentaje de esos 52 pasos (46 tomos, 5 derivers y la comparación). El porcentaje
+cuenta pasos, no tiempo. Si la salida no va a una consola (por ejemplo, a un archivo), no muestra
+el avance y escribe solo el resultado de cada candado.
+
 Sale con 0 si todos dan PASS y con 1 si alguno falla; de los que fallan muestra el final de lo
 que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS. El resumen
 lo marca como no corrido.
 """
-__version__ = "0.1"  # H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.2"  # H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -68,6 +76,82 @@ def candados(out):
     ]
 
 
+# Avance de `regresion`: check_regresion.py corre la cadena con correr_pipeline.correr(), que
+# deja pasar la salida de cada etapa. El parser imprime un renglón por tomo ("  LibroVol….md... N
+# fallos → …") y cada etapa empieza con "[run:<etapa>]". La comparación empieza con "── Comparacion".
+_RE_TOMO = re.compile(r"^\s+(LibroVol\S+\.md)\.\.\.")
+_RE_TOTAL_TOMOS = re.compile(r"^Archivos a procesar:\s*(\d+)")
+_RE_ETAPA = re.compile(r"^\[run:(\w+)\]")
+_DERIVERS = 5
+
+
+class Avance:
+    """Renglón de avance que se reescribe en la consola. Fuera de una consola no muestra nada."""
+
+    def __init__(self, nombre, k, total, t0):
+        self.nombre, self.k, self.total, self.t0 = nombre, k, total, t0
+        self.consola = sys.stdout.isatty()
+        self.tomos_total, self.tomos, self.derivers, self.comparando = 46, 0, 0, False
+        self.detalle = ""
+        self.ultimo = ""
+        self.ancho = 0
+        self._lock = threading.Lock()
+        self._fin = threading.Event()
+        if self.consola:
+            # El reloj sigue aunque el candado no imprima nada por un rato (en regresión,
+            # derivar_recursos pasa unos 8 s sin imprimir).
+            threading.Thread(target=self._reloj, daemon=True).start()
+
+    def _reloj(self):
+        while not self._fin.wait(1.0):
+            self.mostrar(self.ultimo)
+
+    def mostrar(self, detalle):
+        if not self.consola:
+            return
+        self.ultimo = detalle
+        texto = f"  [{self.k}/{self.total}] ...        {self.nombre:15} {time.monotonic() - self.t0:6.1f} s  {detalle}"
+        with self._lock:
+            if self._fin.is_set():
+                return
+            print("\r" + texto.ljust(self.ancho), end="", flush=True)
+            self.ancho = max(self.ancho, len(texto))
+
+    def leer(self, linea):
+        if self.nombre != "regresion":
+            return
+        m = _RE_TOTAL_TOMOS.match(linea)
+        if m:
+            self.tomos_total = int(m.group(1))
+        m = _RE_TOMO.match(linea)
+        if m:
+            self.tomos += 1
+            self.detalle = f"parser {self.tomos}/{self.tomos_total} tomos ({m.group(1)})"
+        m = _RE_ETAPA.match(linea)
+        if m and m.group(1) != "parser":
+            self.derivers += 1
+            self.detalle = f"derivers {self.derivers}/{_DERIVERS} ({m.group(1)})"
+        if linea.lstrip().startswith("── Comparacion"):
+            self.comparando = True
+            self.detalle = "comparando los diez CSV con el golden"
+        pasos = self.tomos_total + _DERIVERS + 1
+        if self.comparando:
+            hechos = self.tomos_total + _DERIVERS
+        elif self.derivers:
+            hechos = self.tomos_total + self.derivers - 1
+        else:
+            hechos = self.tomos
+        self.mostrar(f"{100 * hechos // pasos:3d} %  {self.detalle}")
+
+    def terminar(self, texto):
+        if self.consola:
+            with self._lock:
+                self._fin.set()
+                print("\r" + texto.ljust(self.ancho), flush=True)
+        else:
+            print(texto, flush=True)
+
+
 def _nombres(texto, validos, opcion):
     if texto is None:
         return None
@@ -102,24 +186,38 @@ def main(argv=None):
 
     # En Windows, un hijo con la salida en un pipe escribe en cp1252 y falla con «κ» o «→»:
     # se le pide UTF-8, que es también como se lee acá.
-    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    # PYTHONUNBUFFERED hace que cada etapa escriba al renglón, así el avance llega mientras corre.
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
     print(f"correr_candados v{__version__} · salidas en {SALIDA.relative_to(RAIZ).as_posix()}/")
     filas = []
+    corren = [x for x in todos if not ((solo is not None and x[0] not in solo) or x[0] in sin)]
+    total = len(corren)
     for n, d, cmd in todos:
-        if (solo is not None and n not in solo) or n in sin:
+        if (n, d, cmd) not in corren:
             filas.append((n, "NO CORRIDO", 0.0))
             continue
+        k = corren.index((n, d, cmd)) + 1
         t0 = time.monotonic()
-        r = subprocess.run([PY, *cmd], cwd=RAIZ, env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace")
-        seg = time.monotonic() - t0
+        avance = Avance(n, k, total, t0)
+        avance.mostrar("")
         log = SALIDA / f"{n}.log"
-        log.write_text(f"$ python {' '.join(cmd)}\n\n{r.stdout}{r.stderr}", encoding="utf-8", newline="\n")
-        estado = "PASS" if r.returncode == 0 else f"FAIL ({r.returncode})"
+        lineas = []
+        with log.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(f"$ python {' '.join(cmd)}\n\n")
+            pr = subprocess.Popen([PY, *cmd], cwd=RAIZ, env=env, stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                                  errors="replace", bufsize=1)
+            for linea in pr.stdout:
+                fh.write(linea)
+                lineas.append(linea)
+                avance.leer(linea)
+            rc = pr.wait()
+        seg = time.monotonic() - t0
+        estado = "PASS" if rc == 0 else f"FAIL ({rc})"
         filas.append((n, estado, seg))
-        print(f"  {estado:10} {n:15} {seg:6.1f} s  {d}", flush=True)
-        if r.returncode != 0:
-            cola = (r.stdout + r.stderr).rstrip().splitlines()[-15:]
+        avance.terminar(f"  [{k}/{total}] {estado:10} {n:15} {seg:6.1f} s  {d}")
+        if rc != 0:
+            cola = "".join(lineas).rstrip().splitlines()[-15:]
             print("\n".join(f"      | {l}" for l in cola))
 
     fallan = [n for n, e, _ in filas if e.startswith("FAIL")]
