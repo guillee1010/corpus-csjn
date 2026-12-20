@@ -115,7 +115,7 @@ corpus-csjn/
 ├── DEUDA_TECNICA.md                   ← tablero de la deuda abierta (generado desde deuda/, no se edita a mano)
 ├── deuda/                             ← un archivo por deuda abierta (deuda/B171.md), la convención y las decisiones pendientes
 ├── DEUDA_CERRADA.md                   ← deuda técnica cerrada, con su índice, y las secciones históricas de la DEUDA
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H237)
+├── BITACORA.md                        ← log cronológico de sesiones (H001–H244)
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
@@ -143,7 +143,11 @@ corpus-csjn/
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
 │   │   ├── kappa_disposicion_via_sj.py ← κ de disposición, mérito, vía y queja contra SJ
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
-│   │   └── validar_m68.py · superficie_b177.py · superficie_b179.py
+│   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente
+│   │   ├── validar_full_bench_sjconsulta.py ← is_full_bench y titulares_ausentes contra SJ
+│   │   ├── check_m55_quorum.py · validar_m68.py ← candados de quórum (M55) y de encabezado × posición (M68)
+│   │   ├── medir_b206.py · medir_b207.py ← medición de B206 (firma del fallo anterior) y B207 (sumario con fallo impreso)
+│   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
 │   │   └── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
