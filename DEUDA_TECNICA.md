@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 154 archivos en `deuda/` (102 abiertas, 13 diseñadas, 26 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 155 archivos en `deuda/` (103 abiertas, 13 diseñadas, 26 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -159,9 +159,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (104)
+### El resto, por componente (105)
 
-#### parser (52)
+#### parser (53)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -210,6 +210,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B197](deuda/B197.md) | Renglón de continuación de firma etiquetado como zona `sumario` de una línea | abierta | `zona` | 14 segmentos (H227) |  |  |
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
 | [B208](deuda/B208.md) | El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0 | diseñada |  | 0 tomos salteados en la corrida v47.0 (riesgo, no error actual) (v47.0, H244) |  |  |
+| [B209](deuda/B209.md) | El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice | abierta | `date`, `apertura_tipo`, `case_name_cuerpo`, `word_count`, `linea_inicio` | 4 fallos sin fecha ni apertura (330_p69, 329_p4862, 331_p1592, 334_p1193); 330_p69 pierde además el comienzo del considerando (v47.0, H244) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |
