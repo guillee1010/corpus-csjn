@@ -2,6 +2,15 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H243 (2026-12-20)
+
+- `_meta/jueces/jueces_csjn.csv` (M47): `periodo_desde` y `periodo_hasta` de los 17 titulares y columna nueva `periodo_fuente`, con la fuente y la cita de cada fecha. Con la v45.0 los cinco CSV del parser salen byte-idénticos (corrida en el clon de trabajo).
+- `parser.py` v45.0→46.0 (MAJOR, cambia la semántica de `is_full_bench` y el schema de `csjn_casos.csv`): B156, decisión del operador D30. `is_full_bench` = firman todos los titulares en funciones a la fecha del fallo (un juez cuenta desde el primer acuerdo posterior a su juramento; los fallos sin fecha toman la integración de sus vecinos del tomo; vacío si no se sabe, si firma un titular fuera de su período o si el caso está en `_meta/jueces/is_full_bench_vacio.csv`, tabla nueva con 9 precedentes transcriptos de B186). Columna nueva `titulares_ausentes` al final de `csjn_casos.csv`. Se calcula en `asignar_full_bench`, una pasada final que también actualiza la copia de `csjn_casos_votos.csv`.
+- Flip-set contra v45.0 (corrida en el clon de trabajo, brazo A byte-idéntico al publicado): `csjn_casos.csv` 2.684 celdas de `is_full_bench` (1.794 de 0 a 1, 876 de 1 a 0, 14 a vacío) más la columna nueva (3.255 filas con valor); `csjn_casos_votos.csv` 13.886 filas, solo `is_full_bench`; textos, zonas, editorial, epílogo, partes, normas, materia y recursos byte-idénticos (`check_regresion.py`).
+- `CODEBOOK.md` 4.3→5.0 (cambio de schema): `is_full_bench`, `titulares_ausentes`, límite 17. `README.md` (versión del parser y del sello). `_meta/documentacion/`: `titulares_ausentes` en `variables.csv`, C17 y C17b en `cifras_documentadas.csv`, seis menciones históricas en `versiones_historicas.csv` (entre ellas el encabezado del README de Dataverse, que describe la versión 4.0 publicada y se actualiza al republicar).
+- Deuda: B156 en validación; M47 parcial; D30 tomada; constancias en B035, B158 y B186; B204 nueva.
+- Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 8bed67c192dd…, votos 0fe94d57b9eb…; los otros ocho sin cambio.
+
 ## H238 (2026-12-06)
 
 - `scripts/tests/check_regresion.py` v2.0 (antes sin versión; M36, decisión D19 opción a): el golden pasa de cinco a diez CSV. El control corre el parser y los cinco derivers en una carpeta temporal, estos sobre la salida temporal del parser, y compara contra el golden los diez CSV de `output/parser/` (los cinco del parser y epílogo, partes, normas, materia y recursos). Los comandos ya no están escritos en el control: los toma de `correr_pipeline.etapas_cadena()`. Un CSV que falta en el golden pasa a ser una falla con código 1 (antes se salteaba con `[skip]`), y `--make-golden` no copia nada si la corrida no generó los diez. Tarda unos 17 s más (los derivers, medidos en un clon de Linux).

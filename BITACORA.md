@@ -21539,3 +21539,14 @@ Con la regla "firman todos los titulares en funciones a la fecha", sobre la v45.
 ### H243-03 — Respuesta del operador a D30 y rechequeo a mano
 
 Decisiones del operador del 20/12/2026, en el chat. Punto 2 de D30, opción a (los fallos sin fecha toman la integración de sus vecinos del tomo). Punto 4, opción nueva: el juez cuenta desde el primer acuerdo posterior al juramento, y los acuerdos son las fechas de los fallos del corpus; mueve 3 fallos del 27/2/2025. Los puntos 1 y 3 siguen abiertos. Para el 3, el operador pidió identificar y rechequear a mano los casos. Hecho sobre 15 fallos: 9 precedentes transcriptos dentro de otro fallo (familia B186), 2 fallos propios publicados tarde en el tomo 346 (2014 y 2018, dentro del período por cualquiera de las dos fechas), 1 fecha del dictamen (B035) y 3 firmantes mal leídos. Para el 1, medidas las abstenciones que deja ver la regla. Detalle en B156 (H243-03 y H243-04).
+
+### H243-04 — D30 tomada y arreglo aplicado en parser v46.0
+
+Decisión del operador del 20/12/2026 ("ok" en el chat a la propuesta): D30 (1) a con una columna nueva de titulares que no firman, (3) vacío para los fallos con un titular fuera de período y para los precedentes transcriptos leídos a mano, (2) a y (4) c como se había decidido. 346_p921 y 346_p931 no quedan vacíos aunque la propuesta los nombraba entre los 15: son fallos propios publicados tarde, con su fecha correcta, y se calculan con ella (corrección de la propuesta, a confirmar por el operador antes del merge).
+
+`parser.py` 46.0: `asignar_full_bench` y la columna `titulares_ausentes`; tabla nueva `_meta/jueces/is_full_bench_vacio.csv` (9 casos de B186). Corrida en el clon de trabajo: brazo A (v45.0) byte-idéntico al publicado; brazo B cambia solo `is_full_bench` en casos (2.684 celdas) y votos (13.886 filas) más la columna nueva; los otros ocho CSV byte-idénticos. Candados en el clon con las salidas nuevas copiadas en su lugar y vueltas atrás después: `check_documentacion` CLEAN (20 avisos conocidos), `actualizar_codebook --check` limpio tras escribir. Deuda: B156 en validación, M47 parcial, B204 nueva, constancias en B035, B158 y B186. CODEBOOK 5.0. Golden y manifest pendientes del regolden del operador después del merge.
+
+### H243 — Estado final (actualizado)
+
+- Parser v46.0 en la rama, sin regolden. Outputs canónicos versionados sin cambios hasta la corrida del operador.
+- Deuda: 150 abiertas (B204 nueva). D30 tomada.

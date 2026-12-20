@@ -34,6 +34,7 @@ csjn_casos.csv,wc_dictamen,csjn_casos.csv,fallos
 csjn_casos.csv,jueces,csjn_casos.csv,fallos
 csjn_casos.csv,jueces_conocidos,csjn_casos.csv,fallos
 csjn_casos.csv,jueces_desconocidos,csjn_casos.csv,fallos
+csjn_casos.csv,titulares_ausentes,csjn_casos.csv,fallos
 csjn_casos.csv,posiciones,csjn_casos.csv,fallos
 csjn_casos.csv,tipo_entrada,csjn_casos.csv,casos
 csjn_casos.csv,status_localizacion,csjn_casos.csv,casos
