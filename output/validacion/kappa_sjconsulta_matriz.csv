@@ -1,4 +1,4 @@
-# generado 2026-12-06T00:47Z · kappa_sjconsulta v0.2 · cruce_sjconsulta v0.5 · boot 2000 seed 42
+# generado 2026-12-20T13:56Z · kappa_sjconsulta v0.2 · cruce_sjconsulta v0.7 · boot 2000 seed 42
 anio,sj,corpus,n
 2006,mayoria,mayoria,190
 2006,voto,voto,30
@@ -69,11 +69,11 @@ anio,sj,corpus,n
 2021,disid_parcial,disid_parcial,11
 2021,voto,mayoria,1
 2021,mayoria,voto,1
-2022,mayoria,mayoria,503
+2022,mayoria,mayoria,493
 2022,voto,voto,38
 2022,disidencia,disidencia,30
 2022,disid_parcial,disid_parcial,1
-2023,mayoria,mayoria,480
+2023,mayoria,mayoria,473
 2023,voto,voto,43
 2023,disidencia,disidencia,26
 2023,disid_parcial,disid_parcial,2
@@ -82,17 +82,17 @@ anio,sj,corpus,n
 2024,voto,voto,84
 2024,disidencia,disidencia,30
 2024,disid_parcial,disid_parcial,3
-2025,mayoria,mayoria,542
+2025,mayoria,mayoria,534
 2025,voto,voto,43
-2025,voto,mayoria,3
+2025,voto,mayoria,2
 2026,mayoria,mayoria,106
 2026,voto,voto,13
 2026,voto,mayoria,1
-total,mayoria,mayoria,8790
+total,mayoria,mayoria,8765
 total,voto,voto,772
 total,disidencia,disidencia,682
 total,disid_parcial,disid_parcial,73
-total,voto,mayoria,17
+total,voto,mayoria,16
 total,disidencia,disid_parcial,5
 total,mayoria,voto,4
 total,disidencia,mayoria,3

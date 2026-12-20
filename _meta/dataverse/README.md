@@ -44,14 +44,14 @@ The main validation is a census against the Court's own summaries database (sjco
 
 | Variable | N | Agreement | κ |
 |---|---|---|---|
-| Position of each justice | 10,348 positions in 2,491 rulings | 99.7% | **0.989** |
-| Position of each justice, strict | 10,362 positions | 99.6% | **0.984** |
-| Merit review (yes / no) | 2,996 | 96.3% | **0.917** |
-| Disposition | 3,138 | 93.8% | **0.915** |
-| *Queja* (yes / no) | 2,559 | 93.6% | **0.867** |
-| Appeal type | 2,559 | 91.5% | 0.608 |
+| Position of each justice | 10,322 positions in 2,483 rulings | 99.7% | **0.989** |
+| Position of each justice, strict | 10,334 positions | 99.6% | **0.985** |
+| Merit review (yes / no) | 2,989 | 96.4% | **0.919** |
+| Disposition | 3,130 | 93.9% | **0.916** |
+| *Queja* (yes / no) | 2,557 | 93.7% | **0.868** |
+| Appeal type | 2,557 | 91.5% | 0.608 |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0; parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17); the agreement figures were not recomputed. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,475 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,069 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 
@@ -159,7 +159,7 @@ The full list is in CODEBOOK §11. The main ones are:
 
 - Volumes 335–336 are not included, and their source files are not distributed (CODEBOOK §11, item 7).
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
-- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,304 rulings, computed at parser v46.1 (CODEBOOK §3 and §11, item 17).
+- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,259 of 2,304 rulings, computed at parser v47.0 (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
 - `materia` is incomplete (32.4% of entries unclassified) and its taxonomy is not final.
