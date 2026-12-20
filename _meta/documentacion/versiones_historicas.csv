@@ -29,3 +29,12 @@ _meta/dataverse/README.md,parser,45.0,"Since parser v45.0, parser v46.1",las cif
 README.md,generar_manifiesto,1.10,desde la v1.10 se niega,desde qué versión se niega a sellar con CRLF (H237)
 CODEBOOK.md,generar_manifiesto,1.10,earlier than v1.10,manifiestos sellados antes del candado de fin de línea (H237)
 CODEBOOK.md,construir_catalogo,1.05,since `construir_catalogo.py` v1.05,desde qué versión escribe con fin de línea Unix (H237)
+README.md,parser,47.0,Cifras sobre parser v47.0,cruce con sjconsulta calculado con la v47.0 (H244-07); la v47.1 no cambia posiciones ni paneles
+CODEBOOK.md,parser,47.0,Since parser v47.0 two of the 300,desde qué versión dos entradas de la muestra son sumarios (H244-06)
+CODEBOOK.md,parser,47.0,Figures as of parser v47.0 (H244,cruce con sjconsulta calculado con la v47.0 (H244-07)
+CODEBOOK.md,parser,47.0,"computed at parser v47.0, H244",titulares ausentes contra sjconsulta calculado con la v47.0 (H244-07)
+CODEBOOK.md,parser,47.0,parser v47.0 fixes the shifted start,historia de la versión 5.2 del CODEBOOK
+_meta/dataverse/README.md,parser,47.0,parser v47.0 · December 2026,texto de la V6 publicada; se actualiza con la próxima versión (M83)
+_meta/dataverse/README.md,parser,47.0,Figures computed at parser v47.0 (H244),texto de la V6 publicada
+_meta/dataverse/README.md,parser,47.0,computed at parser v47.0 (CODEBOOK,texto de la V6 publicada
+_meta/dataverse/README.md,parser,47.0,Version 6.0 is produced with parser v47.0,texto de la V6 publicada
