@@ -46,17 +46,18 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"  # H244-13: importa parser.py desde scripts/pipeline/ (antes fallaba al arrancar con ModuleNotFoundError: parser_editorial)
 
 # ── Importar parser.py (fuente única de verdad para heurísticas) ──────────────
 
 # El script vive en scripts/auditoria/, parser.py vive en scripts/pipeline/.
-# Agregamos scripts/ al sys.path para poder importar pipeline.parser.
+# Agregamos scripts/pipeline/ al sys.path: parser.py importa parser_editorial y los
+# clasificadores como módulos sueltos de esa carpeta (H244-13).
 _AUDITORIA_DIR = Path(__file__).resolve().parent
 _SCRIPTS_DIR = _AUDITORIA_DIR.parent
-sys.path.insert(0, str(_SCRIPTS_DIR))
+sys.path.insert(0, str(_SCRIPTS_DIR / "pipeline"))
 
-from pipeline.parser import (  # noqa: E402
+from parser import (  # noqa: E402
     RE_APERTURA,
     RE_FECHA_LINEA,
     RE_CONSIDERANDO,

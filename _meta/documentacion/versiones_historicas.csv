@@ -26,3 +26,6 @@ CODEBOOK.md,parser,18.15,simple random sample with a fixed seed over parser v18.
 CODEBOOK.md,parser,46.1,with parser v46.1 both rows counted,las dos entradas eran fallo hasta la v46.1
 CODEBOOK.md,parser,45.0,first computed at parser v45.0,primera corrida del cruce con sjconsulta (H235)
 _meta/dataverse/README.md,parser,45.0,"Since parser v45.0, parser v46.1",las cifras del cruce se calcularon antes con la v45.0
+README.md,generar_manifiesto,1.10,desde la v1.10 se niega,desde qué versión se niega a sellar con CRLF (H237)
+CODEBOOK.md,generar_manifiesto,1.10,earlier than v1.10,manifiestos sellados antes del candado de fin de línea (H237)
+CODEBOOK.md,construir_catalogo,1.05,since `construir_catalogo.py` v1.05,desde qué versión escribe con fin de línea Unix (H237)

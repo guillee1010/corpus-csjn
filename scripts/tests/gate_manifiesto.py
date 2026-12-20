@@ -28,14 +28,19 @@ Exit 0 = [CLEAN]   |   Exit 1 = manifest stale / mismatch / verificador fallo
 """
 import subprocess
 import sys
+from pathlib import Path
 
-VERIFICADOR = ["python", "scripts/pipeline/generar_manifiesto.py", "--verify"]
+# H244-13: el mismo Python que corre este gate (no "python" del PATH, que en Windows
+# puede ser otro) y la ruta anclada al repo, para que no dependa de la carpeta actual.
+RAIZ = Path(__file__).resolve().parents[2]
+VERIFICADOR = [sys.executable, str(RAIZ / "scripts" / "pipeline" / "generar_manifiesto.py"), "--verify"]
 MARCA_OK = "[CLEAN]"  # >> VERIFICA: marca de exito que imprime tu --verify
 
 
 def main():
     try:
-        r = subprocess.run(VERIFICADOR, capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run(VERIFICADOR, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
     except FileNotFoundError as e:
         print(f"[FAIL] no pude correr el verificador: {e}")
         print(f"       comando: {' '.join(VERIFICADOR)}")
