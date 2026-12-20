@@ -21517,3 +21517,21 @@ Cambios de documentación. B098 (encabezados de voto y cierre ilegibles en el 33
 - Scripts: ninguno.
 
 **Commits:** 1 (la vía de re-escaneo descartada en la deuda, el README, el CODEBOOK y esta entrada).
+
+## H243 — Períodos de los titulares (M47) y diseño de `is_full_bench` por período (B156) (2026-12-20)
+
+**Objetivo:** cargar los períodos de los jueces en la tabla y medir qué cambia en `is_full_bench` con ellos, sin tocar el parser hasta que el operador decida la política.
+
+### H243-01 — Períodos de los 17 titulares en `_meta/jueces/jueces_csjn.csv`
+
+`periodo_desde` (juramento) y `periodo_hasta` (último día en funciones) cargados para los 15 `titular` y los 2 `titular_historico`, con una columna nueva al final, `periodo_fuente`, que lleva la fuente y la cita de cada fecha. Cinco juramentos anteriores a 1998 sin fuente encontrada quedan vacíos (Boggiano, Nazareno, López, Vázquez y Bossert). El parser compila los mismos 110 patrones que antes (comparado contra el CSV de HEAD), así que ningún output cambia. Control contra el corpus: cada titular firma dentro de su período salvo 5 fallos, que son errores de firma o de fecha. Detalle en M47.
+
+### H243-02 — `is_full_bench` por período: flip-set medido, sin aplicar
+
+Con la regla "firman todos los titulares en funciones a la fecha", sobre la v45.0 cambian 2.675 de 5.732 fallos (1.792 de 0 a 1, 877 de 1 a 0, 6 a vacío). Los 149 fallos sin fecha se encuadran con sus vecinos del tomo (148; validado leave-one-out, 5.497 aciertos de 5.505). Los 5 fallos con un titular fuera de su período se leyeron en el tomo. Dos costos de firma cortada o equivocada, uno aceptable (329_p5493, clase B158). Detalle en B156. La política queda como D30 (nueva, pendiente). La adjudicación se entregó al operador en `H243_adjudicacion_is_full_bench.xlsx`.
+
+### H243 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v45.0, manifest de H237). Sin entrada en el CHANGELOG.
+- Deuda: M47 pasa a parcial y B156 a diseñada. D30 abierta.
+- Scripts versionados: ninguno. En el clon de trabajo, sin versionar: `scripts/diagnostico/H243/` (`periodos.py` y `flipset.py` v0.2, y los cinco casos extraídos).
