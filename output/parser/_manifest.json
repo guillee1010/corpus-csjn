@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
   "manifest_generator_version": "1.10",
-  "generated_at": "2026-12-20T10:39:41.233975+00:00",
+  "generated_at": "2026-12-20T11:37:31.020917+00:00",
   "git": {
-    "commit": "2c3551d5ae3e534d00cb2f031fdeff846c4c2809",
+    "commit": "f056d8af6436f99bab870c036c79618872f85d40",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -333,9 +333,9 @@
       "path": "output/parser/csjn_casos.csv",
       "generated_by": "parser.py",
       "generator_version": "46.1",
-      "sha256": "f2ac37b47ea98b222f836d3f1c47e45fbdbfda104d728f78593143166832c6f7",
+      "sha256": "741cf4b12e4906e407bd19b9d5095d3290696a02b94b704f34cd0446a46c08bc",
       "n_rows": 5894,
-      "n_bytes": 4374600
+      "n_bytes": 4374395
     },
     "csjn_casos_textos.csv": {
       "path": "output/parser/csjn_casos_textos.csv",
@@ -349,9 +349,9 @@
       "path": "output/parser/csjn_casos_votos.csv",
       "generated_by": "parser.py",
       "generator_version": "46.1",
-      "sha256": "0fe94d57b9eb60584b41abe95a8a8505e02ff318437ece454432c0bd5db72e5f",
+      "sha256": "fa942385cd9594313878db12637773b8a1ca126214efc7c07334b3a57bcf64b3",
       "n_rows": 28080,
-      "n_bytes": 13752988
+      "n_bytes": 13752980
     },
     "csjn_casos_zonas.csv": {
       "path": "output/parser/csjn_casos_zonas.csv",
