@@ -16,7 +16,9 @@ No es κ de doble codificación (esa validaría la reproducibilidad del codebook
 - Variables evaluadas: `es_revision_fondo`, `via_recurso`, `disposicion`,
   `parte_ganadora`, `reenvia` (la lista `VARIABLES` se edita en el head del script;
   para sumar `cuestion_federal`/`dictamen`/`materia` hay que agregar la fuente en `SOURCES`).
-- CLI: `--gold <xlsx|csv> --recursos <csv> [--out <csv>] [--boot N]`.
+- CLI: `--gold <xlsx|csv> --recursos <csv> [--casos <csv>] [--out <csv>] [--boot N]`.
+- Desde v0.2 (H244) cuenta solo las filas del gold que son `tipo_entrada = fallo` en `--casos`
+  (por defecto `output/parser/csjn_casos.csv`) e informa las que deja afuera. El gold no se modifica.
 
 ```powershell
 python scripts\validacion\kappa_confiabilidad.py `
@@ -117,6 +119,20 @@ sobre `considerando_text` y `por_ello_text` des-guionados. Una fila por match, c
 ### `output/validacion/adjudicacion_b179_h224.csv` *(dato curado, H224)*
 Una fila por juez en cada fallo de la superficie B179 v0.6: clase (RV, RD, RA, VC, RS, PUB, FP_*), efecto
 en el resultado (disiente si el por_ello dice "por mayoría"; concurre; sin_determinar) y evidencia.
+
+### `validar_full_bench_sjconsulta.py` *(H243, B156)*
+Compara `is_full_bench` y `titulares_ausentes` de `csjn_casos.csv` con la integración que codifica la
+Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la tabla por fallo de
+`scripts/analisis/tabla_fallos_sjconsulta.py`, sin datos de personas). No cambia nada del repo; deja su
+informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--cache <carpeta>] [--casos <csv>]`.
+
+### Candados y mediciones *(solo lectura)*
+| Script | Qué controla | Uso en los candados del ciclo |
+|---|---|---|
+| `check_m55_quorum.py` *(H201, M55)* | Fallos con `n_jueces` 1 o 2, que no pueden existir (quórum mínimo 3). | `--casos output/parser/csjn_casos.csv --out <csv> --esperar-filas 5894` |
+| `validar_m68.py` *(H226, M68)* | Fallos con encabezado de voto o disidencia que no se refleja en `posiciones`; con `--por-juez`, juez por juez. | `--baseline output/validacion/m68_pool_baseline.csv --out <csv>` · `--por-juez --baseline output/validacion/m68_por_juez_baseline.csv --out <csv>` |
+| `medir_b206.py` *(H244, B206)* | Fallos que leen la firma del fallo anterior del mismo tomo. | `--outputs output/parser --corpus corpus --out <csv> --esperar 0` |
+| `medir_b207.py` *(H244, B207)* | Entradas clasificadas como sumario que traen un fallo impreso; la lista se adjudica leyendo el tomo. | `--outputs output/parser --corpus corpus --out <csv>` |
 
 ### Resto del subsistema *(rol; internals sin leer — verificar)*
 | Archivo | Rol (aproximado) |

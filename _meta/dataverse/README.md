@@ -15,7 +15,7 @@ The full variable dictionary, coded values, validation and known limitations are
 |---|---|---|
 | `dataverse/` | 4 | This README, the CODEBOOK, `MAPA.md` (pipeline dependency graph and run order) and `requirements.txt` (Python dependencies). |
 | `output/parser/` | 11 | **The dataset.** Ten CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
-| `output/validacion/` | 8 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
+| `output/validacion/` | 9 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
 | `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |

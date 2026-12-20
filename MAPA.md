@@ -9,6 +9,10 @@ y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
 de normas citadas, insumo de `derivar_materia` v4.1.
+**Actualizado H244 (dic-2026):** entradas que el mapa no nombraba, leídas en el código
+(`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
+`_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
+materia y el corpus y `secciones_indices.csv` que recibe `cruzar_catalogo_y_mapa.py`.
 
 ---
 
@@ -17,21 +21,22 @@ de normas citadas, insumo de `derivar_materia` v4.1.
 ```
 corpus/*.md
   │
-  ├─ construir_catalogo.py     [corpus]            → catalogo.csv, secciones_indices.csv
+  ├─ construir_catalogo.py     [corpus, suplemento*] → catalogo.csv, secciones_indices.csv
   │
   ├─ detectar_paginas.py       [corpus, catalogo]  → mapa_paginas.csv  (+ sidecars*)
   │
   └─ (los dos de arriba alimentan:)
-       cruzar_catalogo_y_mapa.py [catalogo, mapa]  → fallos_localizados.csv  (+ _huerfanos, _resumen)
+       cruzar_catalogo_y_mapa.py [catalogo, mapa, corpus, secciones_indices]
+                                 → fallos_localizados.csv  (+ _huerfanos, _resumen, _log.txt)
 
-parser.py   [fallos_localizados, mapa_paginas, corpus]
+parser.py   [fallos_localizados, mapa_paginas, corpus, tablas de jueces*]
             → csjn_casos.csv, csjn_casos_textos.csv, csjn_casos_votos.csv,
               csjn_casos_zonas.csv, csjn_casos_editorial.csv          (5 CSV)
 
-extraer_epilogos.py  [casos, zonas]                → csjn_casos_epilogo.csv
+extraer_epilogos.py  [casos, zonas, corpus]        → csjn_casos_epilogo.csv
 derivar_partes.py    [casos, epilogo]              → csjn_casos_partes.csv
 extraer_normas.py    [casos, textos, votos]        → csjn_casos_normas.csv   (M59, H209)
-derivar_materia.py   [casos, textos, normas]       → csjn_casos_materia.csv
+derivar_materia.py   [casos, textos, normas, vocabularios*] → csjn_casos_materia.csv
 derivar_recursos.py  [casos, textos] + clasif.(lib) → csjn_casos_recursos.csv
 
 ⚠ parser_editorial.py  [catalogo]                  → (sin salida propia; librería, ver nota abajo)
@@ -40,6 +45,14 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ```
 \* `detectar_paginas` también emite `_resumen`, `_filtradas`, `_inferidas`,
 `_sin_banner`; el canónico que consume `cruzar` es `mapa_paginas.csv`.
+\* Tablas de `_meta/`, escritas a mano y versionadas en git (ninguna etapa las genera):
+- suplemento: `_meta/catalogo_suplemento_editorial.csv`, fe de erratas del catálogo (H189), con `--suplemento`.
+- tablas de jueces: `_meta/jueces/jueces_csjn.csv` (patrones de los jueces desde B153, H191, y
+  períodos de los titulares desde la v46.0, H243) y `_meta/jueces/is_full_bench_vacio.csv`
+  (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0). `parser.py` las lee
+  al importarse, sin argumento. Si falta alguna, frena.
+- vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
+  `vocab_objeto`, `vocab_coocurrencia`), con `--vocab-dir`.
 
 ---
 
@@ -114,14 +127,14 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 
 | script | consume | produce | tipo |
 |---|---|---|---|
-| `construir_catalogo.py` | `corpus/*.md` | `catalogo.csv`, `secciones_indices.csv` | etapa |
+| `construir_catalogo.py` | `corpus/*.md`, `_meta/catalogo_suplemento_editorial.csv` (`--suplemento`) | `catalogo.csv`, `secciones_indices.csv` | etapa |
 | `detectar_paginas.py` | `corpus/*.md`, `catalogo.csv` (obligatorio desde v1.02, argv) | `mapa_paginas.csv` + sidecars | etapa |
-| `cruzar_catalogo_y_mapa.py` | `catalogo.csv`, `mapa_paginas.csv` | `fallos_localizados.csv` (+ `_huerfanos`, `_resumen`) | etapa |
-| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
-| `extraer_epilogos.py` | `csjn_casos.csv`, `csjn_casos_zonas.csv` | `csjn_casos_epilogo.csv` | etapa |
+| `cruzar_catalogo_y_mapa.py` | `catalogo.csv`, `mapa_paginas.csv`, `corpus/*.md`, `secciones_indices.csv` (los dos últimos opcionales, argv) | `fallos_localizados.csv` (+ `_huerfanos`, `_resumen`, `_log.txt`) | etapa |
+| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md`, `_meta/jueces/jueces_csjn.csv`, `_meta/jueces/is_full_bench_vacio.csv` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
+| `extraer_epilogos.py` | `csjn_casos.csv`, `csjn_casos_zonas.csv`, `corpus/*.md` | `csjn_casos_epilogo.csv` | etapa |
 | `derivar_partes.py` | `csjn_casos.csv`, `csjn_casos_epilogo.csv` | `csjn_casos_partes.csv` | etapa |
 | `extraer_normas.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv` (+ `_norm` importado de `derivar_materia`) | `csjn_casos_normas.csv` | etapa (M59, H209) |
-| `derivar_materia.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_normas.csv` | `csjn_casos_materia.csv` | etapa |
+| `derivar_materia.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_normas.csv`, `_meta/vocab_materia/` (5 tablas) | `csjn_casos_materia.csv` | etapa |
 | `derivar_recursos.py` | `csjn_casos.csv`, `csjn_casos_textos.csv` + clasificadores | `csjn_casos_recursos.csv` | etapa |
 | `parser_editorial.py` | `catalogo.csv` | — (librería; el CSV `csjn_editorial_indice_partes.csv` fue eliminado, M35) | librería del parser |
 | `generar_manifiesto.py` | toda la cadena | `_manifest.json` | sello |
