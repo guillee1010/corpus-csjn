@@ -21691,3 +21691,5 @@ El operador objetó que la corrección manual no debía mover el κ contra sjcon
 
 Sello: `tablas_jueces` en el manifiesto con jueces_csjn, is_full_bench_vacio y la tabla nueva; cierra el pendiente de las tablas de `_meta` que cambian la salida sin estar selladas.
 
+El operador corrió los κ contra sjconsulta sobre la rama: dan igual que los publicados (2.483 fallos, κ 0,9891, estricto 0,9848, brazo A 0,9598). Cambió la tabla de cobertura, que estaba sobre la v47.0: la 47.2 recuperó 67 fechas y 69 fallos dejaron el grupo sin fecha (conteo por período sobre csjn_casos.csv: 47.0 da 3.069 y 1.729, 47.2 y 47.3 dan 3.116 y 1.751). Se regeneró con los números de su corrida (el blob coincide con el de su disco) y se corrigió la frase en los tres documentos. El candado de documentación no lo había visto porque compara el texto contra el archivo guardado: deuda nueva M85.
+

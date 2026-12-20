@@ -39,6 +39,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `scripts/validacion/check_b198_posiciones.py` v0.1, nuevo (solo lectura), y `output/validacion/b198_conocidas.csv` (dato curado, 15 filas): cada desacuerdo entre header del voto y firma tiene que estar corregido o declarado con su lectura. `correr_candados.py` 0.5 lo suma como b198 (14 candados).
 - `output/validacion/m68_por_juez_baseline.csv` regenerada sobre la v47.3: 36→20 filas. `estadisticas/resultados/m67_mayoria_absoluta.csv` regenerado: solo 329_p94 cambia de 1 a 2 disidentes, misma clase.
 - `CODEBOOK.md` 5.5→5.6 (sin cambio de schema), README, MAPA y README de Dataverse al día. Deuda: B198 parcial (D14 decidida), M68.
+- `output/validacion/kappa_sjconsulta_cobertura.csv` regenerada en el disco del operador sobre la rama (H244-22): estaba sobre la v47.0 y la 47.2 movió 69 fallos de período por las fechas recuperadas. 2006-2014 233 de 3.116 (7,5 %), 2015-2021 1.496 de 1.751 (85,4 %); README, CODEBOOK y README de Dataverse al día. Los κ dan igual que los publicados. Deuda nueva M85: el candado `doc` no ve un archivo de validación hecho con un parser anterior.
 - Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 14d2f64cb711…, votos 11ff7cac290d…, textos 9044cb2fe8b5…, zonas 33c6d947e5dc…, epílogo e5c04f95227d…, partes af3d78e4e6cd…, normas b6398c76ead8…, materia a5ee80ade1a2…, recursos f89c1c9e3cf2…; editorial sin cambio.
 
 ## H243 (2026-12-20)
