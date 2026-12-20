@@ -120,6 +120,12 @@ sobre `considerando_text` y `por_ello_text` des-guionados. Una fila por match, c
 Una fila por juez en cada fallo de la superficie B179 v0.6: clase (RV, RD, RA, VC, RS, PUB, FP_*), efecto
 en el resultado (disiente si el por_ello dice "por mayoría"; concurre; sin_determinar) y evidencia.
 
+### `output/validacion/adjudicacion_b179_h244.csv` *(dato curado, H244)*
+Relectura de la anterior sobre la v47.2. Una fila por juez y, en los fallos decididos por cuestiones, por juez y cuestión: tipo
+(`disidencia_en_texto`, `voto_propio_en_texto`, `decision_por_cuestiones`, `sin_determinar`, `no_b179` con su motivo), efecto
+(disiente, disiente_en_parte, concurre, sin_determinar), mayoría de la cuestión, `posicion_publicada`, línea del tomo en base 0
+(como `linea_inicio`), texto, lo que registra sjconsulta donde se tiene y la clase de H224. No cambia `posiciones`.
+
 ### `validar_full_bench_sjconsulta.py` *(H243, B156)*
 Compara `is_full_bench` y `titulares_ausentes` de `csjn_casos.csv` con la integración que codifica la
 Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la tabla por fallo de

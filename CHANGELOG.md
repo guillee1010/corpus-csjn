@@ -28,6 +28,8 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `CODEBOOK.md` 5.3→5.4 (sin cambio de schema): `date` y §11 ítem 6; el ámbito `voto` de `csjn_casos_normas.csv` documenta el corte de 5.000 caracteres. `README.md`: versión del parser.
 - Deuda: B034 parcial; B210 nueva (abierta), el corte de 5.000 caracteres de `texto_voto` le esconde a `extraer_normas` 828 filas del ámbito voto en 332 casos, medido sin cambiar nada.
 - `estadisticas/resultados/m67_mayoria_absoluta.csv` regenerado sobre la v47.2 (H244-17, pedido del operador; estaba sobre la v43.3): 5.723 fallos, 295 con cabeza sin mayoría absoluta, 303 de 2.194 no unánimes (13,8 %). Sin cambio de script ni de dataset. Constancia y sensibilidad de D15 en M67.
+- `output/validacion/adjudicacion_b179_h244.csv`, nueva (H244-18, pedido del operador; dato curado, sin cambio de datos ni de `posiciones`): B179 releído sobre la v47.2, los fallos decididos por cuestiones cuestión por cuestión, los `sin_determinar` leídos en el tomo y la columna de sjconsulta. 65 posiciones en 38 fallos, 21 con alguna disidencia en el texto. `CODEBOOK.md` 5.4→5.5 (§11 ítem 14), `scripts/validacion/README.md` y deuda B179.
+- `adjudicacion_b179_h244.csv`: columnas `sj` y `sj_registra` completas con las filas de B179 del cruce M67 × sjconsulta del operador. SJ registra 7 de 20 posiciones juez por fallo.
 - Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 14d2f64cb711…, votos 11ff7cac290d…, textos 9044cb2fe8b5…, zonas 33c6d947e5dc…, epílogo e5c04f95227d…, partes af3d78e4e6cd…, normas b6398c76ead8…, materia a5ee80ade1a2…, recursos f89c1c9e3cf2…; editorial sin cambio.
 
 ## H243 (2026-12-20)
