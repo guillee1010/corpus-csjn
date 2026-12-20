@@ -21,3 +21,8 @@ README.md,parser,45.0,"el sello H237, sobre la v45.0",sello anterior (H237)
 CODEBOOK.md,parser,45.0,Figures as of parser v45.0 (H235),κ de M66 medido en H235
 CODEBOOK.md,parser,45.0,The one distributed with parser v45.0 up to H236,manifest de H236
 _meta/dataverse/README.md,parser,45.0,Figures computed at parser v45.0,κ de M66 medido en H235; la v46.1 no cambia posiciones (H243)
+CODEBOOK.md,parser,46.1,"Since parser v46.1 (H243, decision D30)",desde cuándo is_full_bench se mide por período
+CODEBOOK.md,parser,46.1,"(since parser v46.1, H243)",desde cuándo existe titulares_ausentes
+CODEBOOK.md,parser,46.1,period-aware since parser v46.1,desde cuándo is_full_bench se mide por período
+_meta/dataverse/README.md,parser,46.1,"parser v46.1 does not change positions, panels or outcomes",la v46.1 no cambió posiciones
+_meta/dataverse/README.md,parser,46.1,"computed at parser v46.1 (CODEBOOK",el cruce con sjconsulta se hizo en v46.1

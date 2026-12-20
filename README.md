@@ -29,16 +29,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v46.1
+- **Versión del parser:** v47.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
-- **Casos:** 5.894 (5.732 fallos + 128 sumarios con link a fallo + 34 sumarios editoriales)
-- **Votos individuales:** 28.080
-- **Zonas de texto:** 138.597
+- **Casos:** 5.894 (5.723 fallos + 135 sumarios con link a fallo + 36 sumarios editoriales)
+- **Votos individuales:** 28.050
+- **Zonas de texto:** 138.546
 - **Zonas editoriales:** 152
-- **Normas citadas:** 13.959
-- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H243 del operador sobre el dataset de parser v46.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 13.962
+- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H244 del operador sobre el dataset de parser v47.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `46.1` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.10` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.10` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -59,51 +59,51 @@ El primer renglón de posiciones compara los jueces que están en las dos fuente
 
 Tras el cierre de M39 (paso 3, H178), `is_merit_decision` se deriva del gate del clasificador (`es_revision_fondo`) como fuente única para todo el corpus; la divergencia entre ambas capas es **0 por construcción**.
 
-`is_merit_decision = 1`: **2.981** (50,6 %) · `= 0`: 2.913 (49,4 %), idéntico a `es_revision_fondo = si`: 2.981.
+`is_merit_decision = 1`: **2.973** (50,6 %) · `= 0`: 2.913 (49,4 %), idéntico a `es_revision_fondo = si`: 2.973.
 `is_originaria = 1`: **598** (10,1 %).
 
 ### Disposición (`disposicion`), eje de mérito canónico
 
 Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobre los 5.894 casos (11 valores):
 
-`no_fondo` 1821 · `deja_sin_efecto` 1373 · `revoca` 914 · `no_revision_competencia` 592 · `confirma` 542 · `no_revision_procesal` 359 · `no_revision_demanda` 181 · `nulidad` 57 · `nulidad_concesion` 42 · `grant_remand_implicito` 9 · `modifica` 4.
+`no_fondo` 1.830 · `deja_sin_efecto` 1.369 · `revoca` 913 · `no_revision_competencia` 591 · `confirma` 540 · `no_revision_procesal` 360 · `no_revision_demanda` 180 · `nulidad` 57 · `nulidad_concesion` 41 · `grant_remand_implicito` 9 · `modifica` 4.
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 2900 (49,2 %) · `sin_marcador` 1295 (22,0 %) · `inadmite` 1127 (19,1 %) · `no_aplica` 572 (9,7 %).
+`admisibilidad`: `admite` 2.892 (49,2 %) · `sin_marcador` 1295 (22,0 %) · `inadmite` 1.129 (19,1 %) · `no_aplica` 572 (9,7 %).
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (13 valores):
 
-`INADMISIBLE_SIN_CAUSAL_EXPLICITA` 476 (gate sin causal nominada) · `ART_280` 232 · `INADMISIBLE_REMITE_DICTAMEN` 170 · `CUESTION_ABSTRACTA` 94 · `ACORDADA_4_2007` 51 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 10 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
+`INADMISIBLE_SIN_CAUSAL_EXPLICITA` 478 (gate sin causal nominada) · `ART_280` 232 · `INADMISIBLE_REMITE_DICTAMEN` 170 · `CUESTION_ABSTRACTA` 94 · `ACORDADA_4_2007` 51 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 10 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
 
-Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.127** casos, 19,1 %; se cumple en los 5.894).
+Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.129** casos, 19,1 %; se cumple en los 5.894).
 
 ### Vía y queja
 
-`via_recurso`: `recurso_extraordinario` 3399 (57,7 %) · `recurso_ordinario` 327 (5,5 %) · vacío 2168.
-`es_queja = 1`: 2.313 (39,2 %). `queja_resultado` (sobre las quejas): `hace_lugar` 1224 · `desestima` 528 · `procedente` 182 · `admisible` 101 · `agreguese` 30 · resto ≤ 19 · vacío 184.
+`via_recurso`: `recurso_extraordinario` 3.389 (57,7 %) · `recurso_ordinario` 327 (5,5 %) · vacío 2168.
+`es_queja = 1`: 2.312 (39,2 %). `queja_resultado` (sobre las quejas): `hace_lugar` 1.220 · `desestima` 529 · `procedente` 181 · `admisible` 101 · `agreguese` 30 · resto ≤ 19 · vacío 186.
 
 ### Materia (inferida)
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 1001 · `contencioso_administrativo` 939 · `penal` 684 · `laboral` 479 · `previsional` 354 · `tributario` 353 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.904 (32,3 %; `sin_clasificar` 1.130, `no_aplica` 162).
+`civil_comercial` 1.000 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 478 · `previsional` 355 · `tributario` 353 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.904 (32,3 %; `sin_clasificar` 1.126, `no_aplica` 162).
 
 ### Partes (recurrente / recurrido)
 
-`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 595 · `demandada` 518 · `penal` 395 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.160. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.445 / 5.732 fallos (77,5 %).
+`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 395 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.160. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.433 / 5.723 fallos (77,5 %).
 
 ### Outcome (legacy)
 
 `outcome` es el campo plano heredado, **congelado como legacy** tras el refactor M26 (los ejes canónicos son `disposicion` + `admisibilidad` + `causa_inadmisibilidad`). Se conserva por continuidad. Distribución (22 valores):
 
-`hace_lugar` 1409 · `competencia` 936 · `desestima` 818 · `procedente` 760 · `confirma` 351 · `otro` 350 · `revoca` 342 · `rechaza` 284 · `abstracto` 150 · `deja_sin_efecto` 82 · `nulidad` 42 · `mal_concedido` 38 · `nulidad_concesion` 32 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 21 · `caducidad` 15 · `desierto` 12 · `desistimiento` 10 · `cautelar` 5 · `inadmisible_acordada_4` 5.
+`hace_lugar` 1404 · `competencia` 935 · `desestima` 819 · `procedente` 756 · `confirma` 351 · `otro` 350 · `revoca` 342 · `rechaza` 285 · `abstracto` 150 · `deja_sin_efecto` 83 · `nulidad` 42 · `mal_concedido` 38 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 20 · `caducidad` 15 · `desierto` 12 · `desistimiento` 10 · `cautelar` 5 · `inadmisible_acordada_4` 5.
 
 ### Voting pattern y posiciones
 
-`unanime` 3529 (61,6 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 764 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 8 (+ 162 sumarios).
+`unanime` 3.520 (61,5 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 763 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 9 (+ 162 sumarios).
 
-`posicion` (votos): `mayoria` 24.222 · `según su voto` 1.588 · `en disidencia` 2.032 · `en disidencia parcial` 238. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.192 · `según su voto` 1.588 · `en disidencia` 2.032 · `en disidencia parcial` 238. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -121,7 +121,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v46.1)
+│   │   ├── parser.py                  ← parser principal (v47.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -158,11 +158,11 @@ corpus-csjn/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
-│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.080)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.597)
+│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.050)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.546)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.959, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.962, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
 │   │   └── csjn_casos_recursos.csv    ← disposición/admisibilidad/causa/vía (deriver)
