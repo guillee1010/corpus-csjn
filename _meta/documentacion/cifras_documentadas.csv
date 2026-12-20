@@ -87,7 +87,7 @@ C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"
 C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
 C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
 C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,*,M78 (c): §8 conserva el κ anterior de reenvia (0.408); §9 y el archivo de resultados dicen 0.458
-C35,CODEBOOK.md,Counts as of parser v47.1 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
+C35,CODEBOOK.md,Counts as of parser v47.2 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
 C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
 C37,CODEBOOK.md,every row with a separate-vote text (,universo,votos_distintos,,2,,,,,
 C38,CODEBOOK.md,null for the remaining ,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
@@ -110,8 +110,8 @@ C54,CODEBOOK.md,9.1 External validation >> | `via_recurso` | `tipo_recurso` | ,f
 C55,CODEBOOK.md,The panel (the set of justices) is the same in ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"panel_igual,panel_distinto",, (M69),,
 C56,CODEBOOK.md,(`sin_firma`: ,conteo,voting_pattern,sin_firma,1,,,,,
 C57,CODEBOOK.md,(`sin_firma`: ,porcentaje,voting_pattern,sin_firma,2,,,,,
-C58,CODEBOOK.md,not ISO. ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “306 entries”
-C59,CODEBOOK.md,not ISO. ,porcentaje,date,(vacio),2,,casos,,,el texto nombra la base: “306 entries”
+C58,CODEBOOK.md,not ISO. ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “237 entries”
+C59,CODEBOOK.md,not ISO. ,porcentaje,date,(vacio),2,,casos,,,el texto nombra la base: “237 entries”
 C60,CODEBOOK.md,**Non-normalized lower courts.** ,conteo,tribunal_origen_status,sin_marcador,,,,,,
 C61,CODEBOOK.md,uses a provisional schema; ,conteo,tipo_voto_sep,indeterminado,1,,votos_distintos,,,el texto nombra la base: “distinct separate votes”
 C62,CODEBOOK.md,uses a provisional schema; ,universo,votos_distintos,,2,,,,,
@@ -169,8 +169,8 @@ D31,_meta/dataverse/README.md,the set of absent titular justices is the same in 
 D32,_meta/dataverse/README.md,The value changes in ,no_verificable,,,1,,,,,cambio contra la versión 5.0 (parser v45.0) medido en H243; no sale de los datos vigentes
 C73,CODEBOOK.md,and the ruling is missing from the ,universo,fallos,,,,,,,
 C74,CODEBOOK.md,a printed ruling become summaries (,universo,fallos,,,,,,,
-C75,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “306 entries”
-C76,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),2,,fallos,,,el texto nombra la base: “135 rulings”
+C75,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “237 entries”
+C76,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),2,,fallos,,,el texto nombra la base: “66 rulings”
 C77,CODEBOOK.md,entries where detection failed (,conteo,tribunal_origen,(vacio),1,,casos,,,el texto nombra la base: “171 null”
 C78,CODEBOOK.md,"`sentencia`, or null (",conteo,apertura_tipo,(vacio),1,,casos,,,el texto nombra la base: “202 null”
 C79,CODEBOOK.md,legacy `outcome`: ,conteo,outcome,sin_dispositivo,1,,casos,,,el texto nombra la base: “20 cases”
@@ -182,3 +182,5 @@ C84,CODEBOOK.md,the values are ,no_verificable,,,6,,,,,κ manual con las 300 fil
 C85,CODEBOOK.md,At parser v46.1 it was ,no_verificable,,,1,,,,,cruce de is_full_bench con el cache local de sjconsulta con parser v46.1 (H243)
 D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",universo,fallos,,,,,,,
 D34,_meta/dataverse/README.md,rulings instead of ,no_verificable,,,1,,,,,cifra histórica (fallos en la versión 5.0 y en parser v46.1)
+C86,CODEBOOK.md,which keeps only the first ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); B210
+C87,CODEBOOK.md,`csjn_casos_normas.csv` documents the ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); historia de la versión 5.4

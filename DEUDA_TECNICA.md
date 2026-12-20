@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 153 archivos en `deuda/` (102 abiertas, 12 diseñadas, 26 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 154 archivos en `deuda/` (102 abiertas, 12 diseñadas, 27 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -159,9 +159,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (103)
+### El resto, por componente (104)
 
-#### parser (51)
+#### parser (52)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -175,7 +175,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B027](deuda/B027.md) | `Autos y Vistos;` / `Autos y Vistos:` sin regex específica (V4/V5) | abierta, sin verificar desde registro (05/2026) | `case_name_cuerpo` | sin medir |  |  |
 | [B028](deuda/B028.md) | `find_tribunal_origen` ventana excede el bloque | diseñada | `tribunal_origen` | sin medir |  |  |
 | [B031](deuda/B031.md) | `linea_es_header_sumario` requiere MAYÚSCULAS en primeros 5 caracteres | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
-| [B034](deuda/B034.md) | `RE_FECHA_LINEA` no cubre formatos con paréntesis o guiones | abierta, sin verificar desde registro (05/2026) | `date` | 44 fallos con apertura y sin fecha que escriben 1º de (v47.0); el resto sin medir (v47.0, H244) |  |  |
+| [B034](deuda/B034.md) | `RE_FECHA_LINEA` no cubre formatos con paréntesis o guiones | parcial, sin verificar desde registro (05/2026) | `date` | 66 fallos sin fecha en v47.2 (67 recuperados en v47.2 por el ordinal 1º); el resto sin leer (v47.2, H244) |  |  |
 | [B035](deuda/B035.md) | Fecha sin marcador de apertura captura del dictamen | diseñada, sin verificar desde registro (05/2026) | `date` | sin medir |  |  |
 | [B043](deuda/B043.md) | `primer_token_de_caratula` no excluye sustantivos institucionales genéricos | abierta, sin verificar desde H024 |  | sin medir |  |  |
 | [B044](deuda/B044.md) | Apertura espuria de span voto sobre header de voto arrastrado del previo | abierta, sin verificar desde H025 |  | sin medir |  |  |
@@ -209,6 +209,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B190](deuda/B190.md) | La zona `sumario` de `zonas.csv` no marca los sumarios impresos antes de la sentencia | abierta | `zona` | 1 testigo (344_p174) (H224) |  |  |
 | [B197](deuda/B197.md) | Renglón de continuación de firma etiquetado como zona `sumario` de una línea | abierta | `zona` | 14 segmentos (H227) |  |  |
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
+| [B210](deuda/B210.md) | `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto | abierta | `texto_voto`, `norma`, `n_menciones` | 828 filas de normas del ámbito voto en 332 casos (559 normas que el caso no cita en otro ámbito, 244 casos) y 516 filas con menos menciones; 1.338 votos cortados (v47.1, H244) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |
