@@ -126,6 +126,11 @@ Relectura de la anterior sobre la v47.2. Una fila por juez y, en los fallos deci
 (disiente, disiente_en_parte, concurre, sin_determinar), mayoría de la cuestión, `posicion_publicada`, línea del tomo en base 0
 (como `linea_inicio`), texto, lo que registra sjconsulta donde se tiene y la clase de H224. No cambia `posiciones`.
 
+### `output/validacion/lectura_b198_h244.csv` *(dato curado, H244)*
+Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
+leídas en el tomo. Por fila: header y su línea, calificador de la firma y su línea (base 0), `posicion_publicada`, quién tiene
+razón (`header`, `firma`, `ambiguo`, `B186`), la posición que da la lectura y lo leído en el dispositivo. No cambia `posiciones`.
+
 ### `validar_full_bench_sjconsulta.py` *(H243, B156)*
 Compara `is_full_bench` y `titulares_ausentes` de `csjn_casos.csv` con la integración que codifica la
 Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la tabla por fallo de
