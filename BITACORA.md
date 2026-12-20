@@ -21550,3 +21550,7 @@ Decisión del operador del 20/12/2026 ("ok" en el chat a la propuesta): D30 (1) 
 
 - Parser v46.0 en la rama, sin regolden. Outputs canónicos versionados sin cambios hasta la corrida del operador.
 - Deuda: 150 abiertas (B204 nueva). D30 tomada.
+
+### H243-05 — Validación contra sjconsulta antes del merge
+
+Pedido del operador del 20/12/2026: confrontar el resultado con el cache de sjconsulta de su disco antes de fusionar. `scripts/validacion/validar_full_bench_sjconsulta.py` v0.1 (solo lectura) lee `fallos_sjconsulta.csv` del cache local, sin datos de personas, y compara cuatro cosas: la letra A de los votos por ministro (hipótesis M66, el juez que no firma), los bloques de abstención, los ministros que SJ nombra fuera de su período según M47 y las recusaciones y excusaciones. Con el `csjn_casos.csv` publicado (v45.0) calcula en memoria los valores de v46.0 con `asignar_full_bench`; en el clon de trabajo esto da 0 diferencias con la corrida v46.0 en las 5.894 filas. Probado solo con datos sintéticos (test nuevo); la corrida real queda para el disco del operador.

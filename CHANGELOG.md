@@ -10,6 +10,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `CODEBOOK.md` 4.3→5.0 (cambio de schema): `is_full_bench`, `titulares_ausentes`, límite 17. `README.md` (versión del parser y del sello). `_meta/documentacion/`: `titulares_ausentes` en `variables.csv`, C17 y C17b en `cifras_documentadas.csv`, seis menciones históricas en `versiones_historicas.csv` (entre ellas el encabezado del README de Dataverse, que describe la versión 4.0 publicada y se actualiza al republicar).
 - Deuda: B156 en validación; M47 parcial; D30 tomada; constancias en B035, B158 y B186; B204 nueva.
 - Golden + `_manifest.json`: PENDIENTES de regolden en el disco del operador. sha esperados: casos 8bed67c192dd…, votos 0fe94d57b9eb…; los otros ocho sin cambio.
+- `scripts/validacion/validar_full_bench_sjconsulta.py` v0.1, nuevo (solo lectura, pedido del operador antes del merge): cruza `is_full_bench` y `titulares_ausentes` con los votos de sjconsulta (`fallos_sjconsulta.csv` del cache local; letra A por ministro, bloques de abstención, ministros fuera de período, recusaciones y excusaciones). Con un `csjn_casos.csv` de v45.0 calcula los valores de v46.0 en memoria con `asignar_full_bench` (en el clon, 0 diferencias contra la corrida v46.0 en las 5.894 filas). Test nuevo `scripts/tests/test_validar_full_bench_sjconsulta.py` (datos sintéticos).
 
 ## H238 (2026-12-06)
 
