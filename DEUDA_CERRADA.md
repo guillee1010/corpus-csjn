@@ -199,6 +199,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M36 — Frontera del harness de regresión: los derivers no tienen golden — CERRADO H238 · cierre H238 · DEUDA_CERRADA.md
 - M74 — `extraer_caso.py` está citado como herramienta de verificación en tres documentos y git lo ignora — CERRADO H239 · cierre H239 · DEUDA_CERRADA.md
 - M51 — Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) — DESCARTADO H239 · descarte H239 · DEUDA_CERRADA.md
+- B208 — El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0 — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B209 — El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2913,6 +2915,90 @@ Ninguno registrado.
 **Constancia H211 (tercera evidencia):** los ciclos de M58 (paso 1 y paso 2, tres corridas del orquestador) volvieron a pagar el ABORT + relanzamiento con `--ignorar-corpus-drift` por los mismos 4 `.md` de 335/336 — verificados idénticos cada vez. El costo ya es rutina; la entrada sigue esperando su unidad chica.
 
 **Constancia H210 (segunda evidencia de ergonomía):** el ciclo `--consciente` de M49 ABORTÓ por corpus-drift en la primera corrida; se verificó el drift (exactamente los 4 `.md` de 335/336, nada nuevo) y se relanzó con `--ignorar-corpus-drift`. El costo se pagó de nuevo — aunque esta vez el freno forzó la verificación explícita antes de declarar la exclusión, que es exactamente el comportamiento que esta entrada quiere hacer BARATO (lista declarada → [INFO] y sigue).
+
+### B208 — El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0 — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: Arreglado en parser v47.1 (H244-15): un tomo que falta, está vacío o falla frena antes de escribir ningún CSV
+
+Encabezado del archivo `deuda/B208.md` al cierre:
+
+- codigo: B208
+- titulo: "El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0"
+- estado: "diseñada"
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "0 tomos salteados en la corrida v47.0 (riesgo, no error actual)"
+- magnitud_parser: v47.0
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B208 — El parser no frena cuando falla un tomo
+
+**Origen:** H244-13, verificación de una auditoría externa del repo que trajo el operador.
+**Causa raíz:** en el `main` de `parser.py`, el bucle sobre los tomos tiene tres salidas que siguen de largo. Si el `.md` no está en el corpus imprime "ARCHIVO NO ENCONTRADO en corpus, salteado". Si tiene menos de 200 bytes imprime "[VACÍO/incompleto, salteado]". Si `procesar_archivo` lanza una excepción imprime el traceback y hace `continue`. En los tres casos escribe los cinco CSV sin ese tomo y sale con código 0.
+**Efecto:** en la cadena del operador lo frena `check_regresion.py`, porque los CSV no coinciden con el golden. Quien reproduzca el dataset desde el paquete de Dataverse corre el parser suelto y solo lo ve en el paso 11, al comparar los sha256.
+**Estado de verificación:** `confirmado_mecanismo` (H244). En la corrida de la v47.0 no se saltea ningún tomo. Lo de las tres salidas se leyó en el código de main y no se corrió contra un corpus incompleto.
+**Estado del fix:** diseñado y probado en el clon de trabajo (H244-13), sin aplicar. Los tres casos frenan con `sys.exit` y un mensaje que nombra el tomo, antes de escribir ningún CSV. Con el corpus completo, los diez CSV salen byte por byte iguales. Con el corpus sin `LibroVol329.1.md` sale con código 1 y no escribe nada. No se aplicó porque obliga a subir el parser a 47.1. El candado de documentación pide entonces cambiar o declarar como históricas unas 35 menciones de la v47.0, entre ellas las del README de Dataverse de la V6. Va con el próximo cambio del parser, cuando la versión se mueve de todas formas.
+**Referencias cruzadas:** M75 (los tests que no cargan), M70 (sello y fin de línea). H244.
+
+**Arreglo aplicado (parser v47.1, H244-15, OK del operador):** el diseño de H244-13, sin cambios. Los tres casos frenan con `sys.exit` y un mensaje que nombra el tomo, antes de escribir ningún CSV. Probado otra vez sobre la v47.1: con el corpus sin `LibroVol329.1.md` sale con código 1 y no escribe nada. Con el corpus completo no cambia ningún dato (los diez CSV de la v47.1 son iguales al brazo B del PoC de B209, que no tenía este cambio).
+
+### B209 — El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: Arreglado en parser v47.1 (H244-15): los 4 casos recuperan la apertura; el residual de la fecha 1º pasa a B034
+
+Encabezado del archivo `deuda/B209.md` al cierre:
+
+- codigo: B209
+- titulo: "El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice"
+- estado: abierta
+- componente: parser
+- variables: [date, apertura_tipo, case_name_cuerpo, word_count, linea_inicio]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "4 fallos sin fecha ni apertura (330_p69, 329_p4862, 331_p1592, 334_p1193); 330_p69 pierde además el comienzo del considerando"
+- magnitud_parser: v47.0
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B209 — El inicio se ancla después de la apertura del propio fallo
+
+**Origen:** H244-15. Auditoría del operador con el explorador sobre 330_p69 (Lale Demoz c/ Galdeano), que salió con la fecha vacía y el inicio en mitad del considerando.
+**Lectura en el tomo:** en `LibroVol330.1.md` (las líneas del parser cuentan desde 0, así que en un editor son una más), 330_p64 termina en la 2410 con "tancia en lo Civil Nº 91." y no pierde nada. De la 2411 a la 2428 están la carátula de 330_p69 ("EDITH HILDA LALE DEMOZ Y OTRA V. JOSE MIGUEL GALEANO"), el sumario, "FALLO DE LA CORTE SUPREMA", la fecha (13 de febrero de 2007), "Autos y Vistos; Considerando:" y el comienzo del considerando. El parser arranca el fallo en la 2429, en "y otra c/ Galdeano, José Miguel” –en la que se discute...", que es la cita de la otra causa dentro del considerando.
+**Causa raíz:** `refinar_inicio_por_titulo` busca el token del índice ("Galdeano") en las primeras 50 líneas del bloque. La carátula impresa dice GALEANO, así que no coincide. La primera línea con "Galdeano" es la del considerando, y pasa la guarda D1 (B147) porque tiene el conector " c/ ". El parser corta todo lo anterior y con eso pierde la apertura y la fecha. En los otros tres casos el token o el nombre completo tampoco coincide con la carátula impresa y el ancla cae en la línea "Vistos los autos", después de la fecha. En 329_p4862 el índice dice "INPS" y la carátula "I.N.P.S" (ancla `vistos`). En 334_p1193 el índice dice "(TF 15806-I)" y la carátula "(TF 15.806-I)" (ancla `vistos`). En 331_p1592 la carátula impresa ("M. de los A. D. c/ I.N.S.S.J.P. y/o E.N.", línea 22495 de `LibroVol331.2.md`) quedó como última línea del caso anterior, 331_p1583, y el nombre completo del índice ("D., M. de los A.", token corto, Pista 5b) coincide después en la línea "Vistos los autos".
+**Efecto:** los cuatro salen con `date` y `apertura_tipo` vacíos. 330_p69 pierde también las tres primeras líneas del considerando (`word_count` 169). 331_p1583 se lleva una línea de más, la carátula de 331_p1592. En 329_p4862, 331_p1592 y 334_p1193 el `case_name_cuerpo` vacío que registra B174 es consecuencia de esto. La firma, el dispositivo y el `outcome` salen bien en los cuatro.
+**Medición (v47.0, solo lectura, en el clon de trabajo):** para cada fallo se miró el hueco entre el `linea_fin_real` del caso anterior del mismo archivo y su `linea_inicio`, y se buscó en el hueco una apertura ("FALLO DE LA CORTE SUPREMA", "Buenos Aires, <fecha>", "Autos y Vistos", "Vistos los autos"). Hay 30 huecos con apertura. Se leyeron los 30.
+- 4 son este patrón: 330_p69, 329_p4862, 331_p1592 y 334_p1193.
+- 15 son de B207 (el fallo anterior cortado antes de tiempo y clasificado como sumario, con su apertura y su firma en el hueco).
+- 3 tienen la carátula partida por el orden de la página en el `.md` (329_p2733, 329_p4815 y 330_p1854). Tienen fecha y les falta la apertura. Es otra forma y queda para leer aparte.
+- 1 es la nota al pie de 330_p224 (B161).
+- 7 son restos del encabezado de página que el `.md` repite antes de la carátula (331_p2283, 332_p582, 338_p651, 341_p715, 341_p1367, 345_p241 y 348_p287). No pierden nada.
+**Estado de verificación:** `confirmado_cuantificado` para los cuatro, leídos en el tomo.
+**Arreglo propuesto (H244-15, primera redacción):** después de `refinar_inicio_por_titulo`, si entre el `linea_fin_real` del caso anterior y el ancla queda una apertura de la Corte ("FALLO DE LA CORTE SUPREMA" o "SENTENCIA DE LA CORTE SUPREMA") sin ninguna firma de juez en el medio, retroceder `linea_inicio` a la primera línea con forma de carátula (`_es_caratula_v2`) después de ese fin. En 331_p1592 esa línea es la del sumario, porque la carátula quedó en el caso anterior. Recupera la fecha y la apertura igual, y la línea que se llevó 331_p1583 queda como residual. Es la misma idea que la segunda pasada de B206, con otra condición. La guarda de la firma deja afuera los huecos de B207. Hace falta un PoC antes de implementarlo: flip-set contra main, con los cuatro casos como testigos y los siete de encabezado y los tres de carátula partida como control. Cambia datos, así que obliga a subir el parser.
+**PoC (H244-15, fuera de la cadena, brazo A byte por byte igual a main):** la versión 1, sin más guardas que la de la firma, movió 9 casos y dejó mal 3. 330_p5294 se quedaba con el fallo de Jara (B207) y cambiaba de jueces y de `outcome`, 330_p224 (B161) tomaba otro fallo y 329_p2733 perdía la fecha. La versión 2 agrega dos guardas. El ancla de `refinar_inicio_por_titulo` tiene que haber sido `titulo` o `vistos` (no `catalogo`), y la línea de carátula encontrada, o la última línea del caso anterior, tiene que nombrar al caso (un token significativo del índice, o el nombre completo de 8 o más caracteres comparado solo por letras y dígitos). Flip-set de la versión 2: exactamente los 4 casos, 0 fuera, leídos en el tomo.
+**Arreglo aplicado (parser v47.1, H244-15, OK del operador):** la versión 2 del PoC, en `procesar_archivo` (`_b209_nuevo_inicio`). Los diez CSV salen byte por byte iguales al brazo B del PoC. Los cuatro recuperan la apertura y el comienzo del fallo. 330_p69 y 329_p4862 recuperan la fecha. 329_p4862, 331_p1592 y 334_p1193 recuperan `case_name_cuerpo` (B174 baja de 6 a 3). 334_p1193 pasa de `contencioso_administrativo` a `tributario` (es IVA y ganancias). 331_p1592 arranca en el último rubro del sumario ("CORTE SUPREMA."), porque su carátula quedó en el caso anterior.
+**Residual escindido:** 331_p1592 y 334_p1193 siguen sin fecha porque la escriben "1º de", que `RE_FECHA_EXTRACT` no lee. Pasa a B034 (formatos de fecha), con la medición de H244-15.
+**Referencias cruzadas:** B147 (guarda D1 del ancla), B174 (`case_name_cuerpo` vacío de tres de estos casos), B206 (segunda pasada del inicio), B207 (huecos con un fallo entero), B161 (330_p224). H244.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

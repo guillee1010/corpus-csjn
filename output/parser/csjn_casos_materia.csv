@@ -2944,7 +2944,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p1172,previsional,lectura_tribunal,regla:seguridad social
 334_p1182,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 334_p1187,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-334_p1193,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+334_p1193,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 334_p1198,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 334_p1204,penal,lectura_texto,objeto(1)
 334_p1216,penal,lectura_tribunal,regla:casacion penal

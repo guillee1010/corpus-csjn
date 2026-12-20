@@ -29,16 +29,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.0
+- **Versión del parser:** v47.1
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.723 fallos + 135 sumarios con link a fallo + 36 sumarios editoriales)
 - **Votos individuales:** 28.050
-- **Zonas de texto:** 138.546
+- **Zonas de texto:** 138.562
 - **Zonas editoriales:** 152
 - **Normas citadas:** 13.962
-- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H244 del operador sobre el dataset de parser v47.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H244-15 sobre el dataset de parser v47.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.0` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.11` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.1` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.11` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -89,7 +89,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 1.000 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 478 · `previsional` 355 · `tributario` 353 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.909 (32,4 %; `sin_clasificar` 1.126, `no_aplica` 171).
+`civil_comercial` 1.000 · `contencioso_administrativo` 934 · `penal` 684 · `laboral` 478 · `previsional` 355 · `tributario` 354 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.909 (32,4 %; `sin_clasificar` 1.126, `no_aplica` 171).
 
 ### Partes (recurrente / recurrido)
 
@@ -123,7 +123,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.0)
+│   │   ├── parser.py                  ← parser principal (v47.1)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -166,7 +166,7 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.050)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.546)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.562)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
 │   │   ├── csjn_casos_normas.csv      ← normas citadas (13.962, extractor)
