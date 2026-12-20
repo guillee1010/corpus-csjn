@@ -21676,3 +21676,7 @@ Por pedido del operador, `scripts/analisis/m67_mayoria_absoluta.py` v0.2 saca de
 ### H244-20 — B198 leído en el tomo, sin decidir D14
 
 Por pedido del operador, se leyeron en el tomo las 24 filas de B198 en las que el header y la firma no coinciden en "parcial" (16 fallos), comparando el dispositivo de cada disidencia con el de la mayoría. El header acierta en 13 (en 12 la firma omite "parcial" y en 330_p704 lo agrega de más), la firma acierta en 4 (333_p31 y Rodríguez c/ Google, 337_p1174), 4 son ambiguas porque la disidencia "parcial" desestima la queja entera mientras la mayoría hace lugar en parte, y 3 son de B186 (329_p4804 y 329_p5157, precedentes transcriptos publicados como caso propio). La tabla queda en `output/validacion/lectura_b198_h244.csv`. No cambia `posiciones` ni el dataset. Ninguna regla mecánica deja bien las 24, así que la lectura apoya la opción (b) de D14, una tabla de correcciones manuales.
+
+### H244-21 — Candado M71, el control de palabras de los votos
+
+Por pedido del operador, M71 pasa a ser un candado. `scripts/validacion/check_m71_palabras.py` v0.1 controla que `word_count` sea `wc_mayoria` + `wc_votos` en todos los fallos (se cumple en los 5.723) y que la suma de `wc_voto`, una fila por `voto_firmantes`, dé `wc_votos` (cierra en 2.175 de 2.189 con votos separados, ninguno de más). Los 14 que no cierran son los de H229 y quedan como línea de base en `output/validacion/m71_baseline.csv`. `correr_candados.py` v0.4 lo corre como `m71`, así que ahora son trece candados. No cambia datos.

@@ -144,6 +144,7 @@ informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--
 |---|---|---|
 | `check_m55_quorum.py` *(H201, M55)* | Fallos con `n_jueces` 1 o 2, que no pueden existir (quórum mínimo 3). | `--casos output/parser/csjn_casos.csv --out <csv> --esperar-filas 5894` |
 | `validar_m68.py` *(H226, M68)* | Fallos con encabezado de voto o disidencia que no se refleja en `posiciones`; con `--por-juez`, juez por juez. | `--baseline output/validacion/m68_pool_baseline.csv --out <csv>` · `--por-juez --baseline output/validacion/m68_por_juez_baseline.csv --out <csv>` |
+| `check_m71_palabras.py` *(H244, M71)* | Que `word_count` = `wc_mayoria` + `wc_votos` en todos los fallos y que la suma de `wc_voto` (una fila por `voto_firmantes`) dé `wc_votos`. Frena si aparece un fallo nuevo que no cierra o uno que suma de más. | `--baseline output/validacion/m71_baseline.csv --out <csv>` |
 | `medir_b206.py` *(H244, B206)* | Fallos que leen la firma del fallo anterior del mismo tomo. | `--outputs output/parser --corpus corpus --out <csv> --esperar 0` |
 | `medir_b207.py` *(H244, B207)* | Entradas clasificadas como sumario que traen un fallo impreso; la lista se adjudica leyendo el tomo. | `--outputs output/parser --corpus corpus --out <csv>` |
 
