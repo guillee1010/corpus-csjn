@@ -162,3 +162,6 @@ D28,_meta/dataverse/README.md,tested on Linux with Python ,no_verificable,,,1,,,
 D29,_meta/dataverse/README.md,and pandas ,no_verificable,,,1,,,,,"versión de pandas con que se probó la reproducción (H236); no sale de los datos"
 C17c,CODEBOOK.md,the set of absent titular justices is the same in ,no_verificable,,,1,,,,,cruce con el cache local de sjconsulta (H243)
 C17d,CODEBOOK.md,the set of absent titular justices is the same in ,no_verificable,,,2,,,,,cruce con el cache local de sjconsulta (H243)
+D30,_meta/dataverse/README.md,the set of absent titular justices is the same in ,no_verificable,,,1,,,,,cruce con el cache local de sjconsulta (H243)
+D31,_meta/dataverse/README.md,the set of absent titular justices is the same in ,no_verificable,,,2,,,,,cruce con el cache local de sjconsulta (H243)
+D32,_meta/dataverse/README.md,The value changes in ,no_verificable,,,1,,,,,cambio contra la versión 5.0 (parser v45.0) medido en H243; no sale de los datos vigentes
