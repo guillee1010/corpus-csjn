@@ -1,6 +1,6 @@
 # corpus-csjn: A Structured Dataset of Argentine Supreme Court Rulings, Volumes 329–349 (2006–2026)
 
-**Version 4.0** · parser v45.0 · November 2026
+**Version 6.0** · parser v46.1 · December 2026
 **Author:** Guillermo Rubinetti
 **DOI:** [10.7910/DVN/TJTVKW](https://doi.org/10.7910/DVN/TJTVKW) · **License:** data CC-BY 4.0, code MIT
 **Source code and history:** <https://github.com/guillee1010/corpus-csjn>
@@ -18,14 +18,14 @@ The full variable dictionary, coded values, validation and known limitations are
 | `output/validacion/` | 8 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
-| `_meta/` | 7 | Reference tables used by the pipeline (justices, catalog errata, subject-matter vocabularies). |
+| `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |
 | `scripts/pipeline/` | 16 | The pipeline code. |
 
 ### The ten CSV files
 
 | File | Rows | Unit |
 |---|---|---|
-| `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, merit, *queja*. |
+| `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_votos.csv` | 28,080 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
@@ -51,7 +51,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | *Queja* (yes / no) | 2,559 | 93.6% | **0.867** |
 | Appeal type | 2,559 | 91.5% | 0.608 |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,482 rulings and differs in 10. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,064 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 16 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v45.0; parser v46.1 does not change positions, panels or outcomes. The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 rulings applies (κ 0.804 and 0.458, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 
@@ -159,7 +159,7 @@ The full list is in CODEBOOK §11. The main ones are:
 
 - Volumes 335–336 are not included, and their source files are not distributed (CODEBOOK §11, item 7).
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
-- `is_full_bench` means five titular justices signed; it equals a full bench only in volumes 339–344 (CODEBOOK §3).
+- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,310 rulings (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
 - `materia` is incomplete (32.3% of entries unclassified) and its taxonomy is not final.
@@ -172,10 +172,14 @@ The source is the *Colección de Fallos de la Corte Suprema de Justicia de la Na
 
 The dataset contains the names of the justices and of the parties as they appear in the published rulings. The validation uses only the votes and outcomes recorded in sjconsulta; no data about the court staff who load that database is included.
 
-## Changes since version 3.0
+## Changes in version 6.0
 
-Version 3.0 was produced with parser v18.15. Version 4.0 adds the recourse layer (disposition, merit review, admissibility and its cause, appeal type, party winning, remand), the subject-matter, parties, statutes and epilogue files, the Procuración's opinion text, partial dissent as its own position, many corrections to signatures and positions, the source corpus and inputs for reproduction, and the census validation against sjconsulta. The file `csjn_editorial_indice_partes.csv` is no longer produced and was removed.
+Version 6.0 is produced with parser v46.1. `is_full_bench` is now 1 when every titular justice in office on the date of the ruling signed it. Until version 5.0 it was 1 when five titular justices signed, whatever the size of the Court. The periods in office come from `_meta/jueces/jueces_csjn.csv`, which now gives the first and last day of each of the 17 titular justices with its source. The new column `titulares_ausentes` in `csjn_casos.csv` names the titular justices in office who did not sign. The value changes in 2,692 rulings, and 22 rulings are left empty (CODEBOOK §3). The copy of `is_full_bench` in `csjn_casos_votos.csv` changes with it. The new table `_meta/jueces/is_full_bench_vacio.csv` lists the precedents transcribed inside another ruling that are left out. No other column changes, and the other eight CSV files are byte-identical to version 5.0.
+
+## Earlier versions
+
+Version 3.0 was produced with parser v18.15. Version 4.0 and version 5.0 (published on 23 November and 7 December 2026, with parsers v43.3 and v45.0) added the recourse layer (disposition, merit review, admissibility and its cause, appeal type, party winning, remand), the subject-matter, parties, statutes and epilogue files, the Procuración's opinion text, partial dissent as its own position, many corrections to signatures and positions, the source corpus and inputs for reproduction, and the census validation against sjconsulta. The file `csjn_editorial_indice_partes.csv` is no longer produced and was removed. The README published with version 4.0 and version 5.0 gave the number of the version before it (version 3.0 and version 4.0).
 
 ## Citation
 
-> Rubinetti, Guillermo (2026). *corpus-csjn: A Structured Dataset of Argentine Supreme Court Rulings, Volumes 329–349 (2006–2026)*. Version 4.0. Harvard Dataverse. https://doi.org/10.7910/DVN/TJTVKW
+> Rubinetti, Guillermo (2026). *corpus-csjn: A Structured Dataset of Argentine Supreme Court Rulings, Volumes 329–349 (2006–2026)*. Version 6.0. Harvard Dataverse. https://doi.org/10.7910/DVN/TJTVKW
