@@ -6,7 +6,9 @@ reimplementa ninguno. Solo los llama en orden y mira su código de salida (0 = P
 
 La salida de cada candado (lo que imprime y los CSV que escribe) queda en
 output/_tmp_candados/, que el .gitignore ya ignora (regla output/_tmp_*/), así que no aparece en
-git status ni en check_allowlist_paths. La carpeta se vacía al empezar cada corrida.
+git status ni en check_allowlist_paths. Al empezar cada corrida se borra lo que hay adentro;
+la carpeta misma queda, porque en Windows no se puede borrar mientras algo la tiene abierta
+(el Explorador, una terminal parada adentro, el antivirus).
 
 Uso, desde la raíz del repo:
   python scripts/tests/correr_candados.py                    # todos
@@ -24,7 +26,7 @@ Sale con 0 si todos dan PASS y con 1 si alguno falla; de los que fallan muestra 
 que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS. El resumen
 lo marca como no corrido.
 """
-__version__ = "0.2"  # H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.3"  # H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import os
@@ -152,6 +154,31 @@ class Avance:
             print(texto, flush=True)
 
 
+def _vaciar(carpeta, intentos=5, espera=0.5):
+    """Deja la carpeta creada y vacía. Devuelve la primera ruta que no se pudo borrar, o None.
+
+    No borra la carpeta misma: en Windows eso falla con WinError 5 si el Explorador, una terminal
+    o el antivirus la tienen abierta, aunque esté vacía. Cada archivo se reintenta unas veces,
+    porque el antivirus suele soltar un archivo recién escrito en menos de un segundo.
+    """
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for ruta in sorted(carpeta.iterdir(), key=lambda r: r.is_dir()):
+        for i in range(intentos):
+            try:
+                if ruta.is_dir() and not ruta.is_symlink():
+                    shutil.rmtree(ruta)
+                else:
+                    ruta.unlink()
+                break
+            except FileNotFoundError:
+                break
+            except PermissionError:
+                if i == intentos - 1:
+                    return ruta
+                time.sleep(espera)
+    return None
+
+
 def _nombres(texto, validos, opcion):
     if texto is None:
         return None
@@ -180,9 +207,11 @@ def main(argv=None):
     solo = _nombres(a.solo, validos, "--solo")
     sin = _nombres(a.sin, validos, "--sin") or set()
 
-    if SALIDA.exists():
-        shutil.rmtree(SALIDA)
-    SALIDA.mkdir(parents=True)
+    trabado = _vaciar(SALIDA)
+    if trabado:
+        print(f"No pude borrar {trabado.relative_to(RAIZ).as_posix()}. Algún programa lo tiene abierto, "
+              f"por ejemplo Excel con un CSV. Cerralo y volvé a correr.")
+        return 2
 
     # En Windows, un hijo con la salida en un pipe escribe en cp1252 y falla con «κ» o «→»:
     # se le pide UTF-8, que es también como se lee acá.
