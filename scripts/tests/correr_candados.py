@@ -1,11 +1,11 @@
 """correr_candados.py — corre todos los candados del repo y resume PASS o FAIL. Solo lectura.
 
 Junta en un comando los candados que se corren antes de cada commit. Cada uno sigue en su
-script, con su versión, y se corre con el mismo comando que se usaba a mano: este script no
-reimplementa ninguno, solo los llama en orden y mira su código de salida (0 = PASS).
+script, con su versión, y se corre con el mismo comando que se usaba a mano. Este script no
+reimplementa ninguno. Solo los llama en orden y mira su código de salida (0 = PASS).
 
 La salida de cada candado (lo que imprime y los CSV que escribe) queda en
-output/_tmp_candados/, que el .gitignore ya ignora (regla output/_tmp_*/): no aparece en
+output/_tmp_candados/, que el .gitignore ya ignora (regla output/_tmp_*/), así que no aparece en
 git status ni en check_allowlist_paths. La carpeta se vacía al empezar cada corrida.
 
 Uso, desde la raíz del repo:
@@ -15,7 +15,7 @@ Uso, desde la raíz del repo:
   python scripts/tests/correr_candados.py --lista            # nombres y comandos, sin correr nada
 
 Sale con 0 si todos dan PASS y con 1 si alguno falla; de los que fallan muestra el final de lo
-que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS: el resumen
+que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS. El resumen
 lo marca como no corrido.
 """
 __version__ = "0.1"  # H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
