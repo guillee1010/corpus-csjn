@@ -127,6 +127,8 @@ Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la t
 informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--cache <carpeta>] [--casos <csv>]`.
 
 ### Candados y mediciones *(solo lectura)*
+`scripts/tests/correr_candados.py` corre estos cuatro junto con los de `scripts/tests/` y el tablero de la deuda, con estos mismos argumentos.
+
 | Script | Qué controla | Uso en los candados del ciclo |
 |---|---|---|
 | `check_m55_quorum.py` *(H201, M55)* | Fallos con `n_jueces` 1 o 2, que no pueden existir (quórum mínimo 3). | `--casos output/parser/csjn_casos.csv --out <csv> --esperar-filas 5894` |
