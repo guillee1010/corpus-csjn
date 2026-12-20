@@ -159,7 +159,7 @@ The full list is in CODEBOOK §11. The main ones are:
 
 - Volumes 335–336 are not included, and their source files are not distributed (CODEBOOK §11, item 7).
 - Six printed rulings of 2022–2024 are not indexed in the volume catalog and have no row of their own (CODEBOOK §11, item 16).
-- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,310 rulings (CODEBOOK §3 and §11, item 17).
+- `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,256 of 2,304 rulings (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
 - `materia` is incomplete (32.3% of entries unclassified) and its taxonomy is not final.
@@ -174,7 +174,7 @@ The dataset contains the names of the justices and of the parties as they appear
 
 ## Changes in version 6.0
 
-Version 6.0 is produced with parser v46.1. `is_full_bench` is now 1 when every titular justice in office on the date of the ruling signed it. Until version 5.0 it was 1 when five titular justices signed, whatever the size of the Court. The periods in office come from `_meta/jueces/jueces_csjn.csv`, which now gives the first and last day of each of the 17 titular justices with its source. The new column `titulares_ausentes` in `csjn_casos.csv` names the titular justices in office who did not sign. The value changes in 2,692 rulings, and 22 rulings are left empty (CODEBOOK §3). The copy of `is_full_bench` in `csjn_casos_votos.csv` changes with it. The new table `_meta/jueces/is_full_bench_vacio.csv` lists the precedents transcribed inside another ruling that are left out. No other column changes, and the other eight CSV files are byte-identical to version 5.0.
+Version 6.0 is produced with parser v46.1. `is_full_bench` is now 1 when every titular justice in office on the date of the ruling signed it. Until version 5.0 it was 1 when five titular justices signed, whatever the size of the Court. The periods in office come from `_meta/jueces/jueces_csjn.csv`, which now gives the first and last day of each of the 17 titular justices with its source. The new column `titulares_ausentes` in `csjn_casos.csv` names the titular justices in office who did not sign. The value changes in 2,697 rulings, and 27 rulings are left empty (CODEBOOK §3). The copy of `is_full_bench` in `csjn_casos_votos.csv` changes with it. The new table `_meta/jueces/is_full_bench_vacio.csv` lists the rulings that are left out: precedents transcribed inside another ruling and rulings whose signature was read from another ruling. No other column changes, and the other eight CSV files are byte-identical to version 5.0.
 
 ## Earlier versions
 
