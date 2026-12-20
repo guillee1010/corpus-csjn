@@ -126,12 +126,12 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | abierta | `n_jueces`, `posiciones` | 6 casos leídos, 2 con panel publicado incorrecto (H226) |  |  |
 | [B188](deuda/B188.md) | `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla | abierta | `texto_voto` | 15 encabezados sin juez en 13 casos (H226) |  |  |
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
-| [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 7 fallos, 8 encabezados (H227) |  |  |
+| [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 8 fallos, 9 encabezados (v47.0, H244) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | abierta | `posiciones` | 24 filas del candado por juez en 16 fallos de parcial contra no parcial; 3 erratas del tomo leídas (v45.0, H229) | D14 |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
 | [B205](deuda/B205.md) | La firma se toma de una mención a un juez en el dispositivo y no del pie de firma | abierta | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones` | 1 caso leído (347_p520) (v46.0, H243) |  |  |
 | [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; queda 331_p1468 sin firma (v47.0, H244) |  |  |
-| [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial con FALLO DE LA CORTE SUPREMA y firma impresa; 3 leídas en el tomo (v47.0, H244) |  |  |
+| [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial y 1 fallo sin firma con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque; 4 leídas en el tomo (v47.0, H244) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
@@ -299,7 +299,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M37](deuda/M37.md) | BITACORA atrasada respecto del código (H164–H165 sin documentar) | abierta |  | sin bloque de sesión en la BITÁCORA: H164, H165, H168 y H175 a H198 (H232) |  |  |
 | [M41](deuda/M41.md) | Deriva del schema de directorios: salidas de diagnóstico fuera del árbol canónico | parcial |  | sin medir |  |  |
 | [M63](deuda/M63.md) | `git status` como GATE del cierre (el árbol sucio sobrevivió a dos cierres) | diseñada, sin verificar desde H215 |  | sin medir |  |  |
-| [M78](deuda/M78.md) | Discrepancias conocidas entre la documentación y los datos (candado `check_documentacion.py`) | abierta |  | 20 discrepancias conocidas y 25 variables con valor en los sumarios (v45.0, H231) | D22 |  |
+| [M78](deuda/M78.md) | Discrepancias conocidas entre la documentación y los datos (candado `check_documentacion.py`) | abierta |  | 2 discrepancias conocidas y 25 variables con valor en los sumarios (v47.0, H244) | D22 |  |
 
 #### metodologia (3)
 
