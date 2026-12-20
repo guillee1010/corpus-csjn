@@ -21554,3 +21554,9 @@ Decisión del operador del 20/12/2026 ("ok" en el chat a la propuesta): D30 (1) 
 ### H243-05 — Validación contra sjconsulta antes del merge
 
 Pedido del operador del 20/12/2026: confrontar el resultado con el cache de sjconsulta de su disco antes de fusionar. `scripts/validacion/validar_full_bench_sjconsulta.py` v0.1 (solo lectura) lee `fallos_sjconsulta.csv` del cache local, sin datos de personas, y compara cuatro cosas: la letra A de los votos por ministro (hipótesis M66, el juez que no firma), los bloques de abstención, los ministros que SJ nombra fuera de su período según M47 y las recusaciones y excusaciones. Con el `csjn_casos.csv` publicado (v45.0) calcula en memoria los valores de v46.0 con `asignar_full_bench`; en el clon de trabajo esto da 0 diferencias con la corrida v46.0 en las 5.894 filas. Probado solo con datos sintéticos (test nuevo); la corrida real queda para el disco del operador.
+
+### H243-06 — Resultado del cruce con sjconsulta y ajuste
+
+El operador corrió `validar_full_bench_sjconsulta.py` en su disco el 20/12/2026 y pegó la salida. Por ministro coinciden 2.256 de 2.310 fallos y por bloques 2.540 de 2.547; los períodos de M47 no contradicen a SJ salvo en 340_p169 (fecha del dictamen, B035). Leídos los casos distintos: el corpus daba los 7 titulares ausentes en fallos sin firma leída, y eso se corrige (vacío si `n_jueces` es 0, 8 fallos); los demás son excusados que SJ no marca, firmas impresas que contradicen a SJ y dos errores del parser (329_p3917 conocido, 347_p520 nuevo, B205). Detalle en B156 (H243-06) y M66. Cifras finales contra v45.0: 2.692 celdas de `is_full_bench` en casos, 22 vacías.
+- Deuda al cierre de H243-06: 151 abiertas (B204 y B205 nuevas).
+- Parser 46.0→46.1 en el mismo ciclo (la 46.0 nunca se selló); la versión que va al regolden es la 46.1.

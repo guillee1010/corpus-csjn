@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (100 abiertas, 12 diseñadas, 25 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 151 archivos en `deuda/` (101 abiertas, 12 diseñadas, 25 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (45)
+### Tocan la tesis (46)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -114,7 +114,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B139](deuda/B139.md) | FN de `disposicion()`: verbo de fondo con objeto MATERIAL, y «rechaza la demanda» en sede recursiva (art. 16 in fine ley 48) | diferida | `disposicion`, `es_revision_fondo` | 10 falsos negativos reales del gate, en 5 mecanismos, documentados sin guard (H176) |  |  |
 | [B140](deuda/B140.md) | FP del gate: revoca-FORMAL en abstracto (sin juicio de mérito) y nulidad-de-concesión fuera de la ventana del guard | diferida | `es_revision_fondo` | 1 caso (ADC) como falso positivo conocido (H175) |  |  |
 | [B142](deuda/B142.md) | Sesgo de mérito/outcome en dispositivos MIXTOS: la señal accesoria le gana al verbo dominante en AMBAS capas | abierta | `outcome`, `is_merit_decision`, `es_revision_fondo` | sin medir |  |  |
-| [B156](deuda/B156.md) | `is_full_bench` no es period-aware (semántica `==5` sobre bancos de 7/9) | en_validacion | `is_full_bench` | v46.0 contra v45.0: cambian 2.684 de 5.732 fallos (1.794 de 0 a 1, 876 de 1 a 0, 14 a vacío) (v46.0, H243) |  |  |
+| [B156](deuda/B156.md) | `is_full_bench` no es period-aware (semántica `==5` sobre bancos de 7/9) | en_validacion | `is_full_bench` | v46.0 contra v45.0: cambian 2.692 de 5.732 fallos (1.794 de 0 a 1, 876 de 1 a 0, 22 a vacío) (v46.0, H243) |  |  |
 | [B161](deuda/B161.md) | Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) | abierta | `dictamen_presente`, `wc_dictamen` | 6 casos por marcador, 1 leído entero (H196) |  |  |
 | [B163](deuda/B163.md) | 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) | abierta | `dictamen_presente`, `wc_dictamen` | 1 caso leído (334_p109); clase sin dimensionar (H196) |  |  |
 | [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome` | (b1)-B: 7 casos, 4 con daño (v37.0, H207) |  |  |
@@ -129,6 +129,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 7 fallos, 8 encabezados (H227) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | abierta | `posiciones` | 24 filas del candado por juez en 16 fallos de parcial contra no parcial; 3 erratas del tomo leídas (v45.0, H229) | D14 |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
+| [B205](deuda/B205.md) | La firma se toma de una mención a un juez en el dispositivo y no del pie de firma | abierta | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones` | 1 caso leído (347_p520) (v46.0, H243) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |

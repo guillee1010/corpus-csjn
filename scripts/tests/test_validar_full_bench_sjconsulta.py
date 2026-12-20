@@ -29,15 +29,15 @@ SIETE = ["Petracchi", "Highton de Nolasco", "Fayt", "Maqueda", "Zaffaroni", "Lor
 
 
 def _casos(tmp_path):
-    cols = ["caso_id_canonico", "tomo", "date", "jueces_conocidos", "is_full_bench", "tipo_entrada"]
+    cols = ["caso_id_canonico", "tomo", "date", "jueces_conocidos", "n_jueces", "is_full_bench", "tipo_entrada"]
     filas = [
         {"caso_id_canonico": "329_p12", "tomo": "329", "date": "7 de febrero de 2006",
-         "jueces_conocidos": " | ".join(SIETE), "is_full_bench": "0", "tipo_entrada": "fallo"},
+         "jueces_conocidos": " | ".join(SIETE), "n_jueces": "7", "is_full_bench": "0", "tipo_entrada": "fallo"},
         {"caso_id_canonico": "329_p19", "tomo": "329", "date": "7 de febrero de 2006",
          "jueces_conocidos": " | ".join(j for j in SIETE if j not in ("Fayt", "Argibay")),
-         "is_full_bench": "1", "tipo_entrada": "fallo"},
+         "n_jueces": "5", "is_full_bench": "1", "tipo_entrada": "fallo"},
         {"caso_id_canonico": "329_p30", "tomo": "329", "date": "14 de febrero de 2006",
-         "jueces_conocidos": " | ".join(j for j in SIETE if j != "Fayt"), "is_full_bench": "0",
+         "jueces_conocidos": " | ".join(j for j in SIETE if j != "Fayt"), "n_jueces": "6", "is_full_bench": "0",
          "tipo_entrada": "fallo"},
     ]
     p = tmp_path / "csjn_casos.csv"

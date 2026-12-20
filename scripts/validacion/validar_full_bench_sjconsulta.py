@@ -25,7 +25,7 @@ Uso, desde la raíz del repo, con la rama de la PR (parser v46.0):
   python scripts/validacion/validar_full_bench_sjconsulta.py
   python scripts/validacion/validar_full_bench_sjconsulta.py --cache RUTA --casos RUTA
 """
-__version__ = "0.1"  # H243: primera versión (B156, M47, M66)
+__version__ = "0.2"  # H243: en [4], is_full_bench 0 se mostraba como "(vacío)"; ahora muestra 0 // 0.1 H243: primera versión (B156, M47, M66)
 
 import argparse, csv, io, json, re, sys, unicodedata
 from collections import Counter
@@ -212,7 +212,8 @@ def main():
         if rx:
             n += 1
             c = casos[cid]
-            p(f"  {cid} · SJ: {rx} · corpus is_full_bench={c['is_full_bench'] or '(vacío)'} "
+            fb = c["is_full_bench"]
+            p(f"  {cid} · SJ: {rx} · corpus is_full_bench={'(vacío)' if fb == '' else fb} "
               f"ausentes=[{c['titulares_ausentes']}]")
     p(f"  fallos: {n}")
 
