@@ -16,15 +16,13 @@ CODEBOOK.md,parser,45.0,fixed in parser v45.0,B193
 CODEBOOK.md,extraer_normas,1.2,since extraer_normas v1.2,desde cuándo el voto conjunto se cuenta una vez
 _meta/dataverse/README.md,parser,18.15,Version 3.0 was produced with parser v18.15,versión 3.0 del dataset
 MAPA.md,detectar_paginas,1.02,"obligatorio desde v1.02, argv",desde cuándo el catálogo es obligatorio (H236)
-README.md,parser,45.0,Cifras sobre parser v45.0,κ de M66 medido en H235 sobre la v45.0
 README.md,parser,45.0,"el sello H237, sobre la v45.0",sello anterior (H237)
-CODEBOOK.md,parser,45.0,Figures as of parser v45.0 (H235),κ de M66 medido en H235
 CODEBOOK.md,parser,45.0,The one distributed with parser v45.0 up to H236,manifest de H236
-_meta/dataverse/README.md,parser,45.0,Figures computed at parser v45.0,κ de M66 medido en H235; la v46.1 no cambia posiciones (H243)
 CODEBOOK.md,parser,46.1,"Since parser v46.1 (H243, decision D30)",desde cuándo is_full_bench se mide por período
 CODEBOOK.md,parser,46.1,"(since parser v46.1, H243)",desde cuándo existe titulares_ausentes
 CODEBOOK.md,parser,46.1,period-aware since parser v46.1,desde cuándo is_full_bench se mide por período
 _meta/dataverse/README.md,parser,46.1,"parser v46.1 does not change positions, panels or outcomes",la v46.1 no cambió posiciones
-_meta/dataverse/README.md,parser,46.1,"computed at parser v46.1 (CODEBOOK",el cruce con sjconsulta se hizo en v46.1
 CODEBOOK.md,parser,18.15,simple random sample with a fixed seed over parser v18.15,parser con el que se sorteó la muestra de 300 (M19)
 CODEBOOK.md,parser,46.1,with parser v46.1 both rows counted,las dos entradas eran fallo hasta la v46.1
+CODEBOOK.md,parser,45.0,first computed at parser v45.0,primera corrida del cruce con sjconsulta (H235)
+_meta/dataverse/README.md,parser,45.0,"Since parser v45.0, parser v46.1",las cifras del cruce se calcularon antes con la v45.0

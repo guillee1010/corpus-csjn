@@ -179,5 +179,6 @@ C81,CODEBOOK.md,the values are ,no_verificable,,,2,,,,,κ manual con las 300 fil
 C82,CODEBOOK.md,the values are ,no_verificable,,,4,,,,,κ manual con las 300 filas del gold y el parser v47.0 (H244); sin archivo de resultados guardado
 C83,CODEBOOK.md,the values are ,no_verificable,,,5,,,,,κ manual con las 300 filas del gold y el parser v47.0 (H244); sin archivo de resultados guardado
 C84,CODEBOOK.md,the values are ,no_verificable,,,6,,,,,κ manual con las 300 filas del gold y el parser v47.0 (H244); sin archivo de resultados guardado
+C85,CODEBOOK.md,At parser v46.1 it was ,no_verificable,,,1,,,,,cruce de is_full_bench con el cache local de sjconsulta con parser v46.1 (H243)
 D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",universo,fallos,,,,,,,
 D34,_meta/dataverse/README.md,rulings instead of ,no_verificable,,,1,,,,,cifra histórica (fallos en la versión 5.0 y en parser v46.1)
