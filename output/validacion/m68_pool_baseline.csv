@@ -1,6 +1,4 @@
 caso_id_canonico,tomo,rama,n_disidencias,n_votos_svoto,voting_pattern,posiciones
-329_p1930,329,D,1,0,unanime,"{""Petracchi"": ""mayoria"", ""Highton de Nolasco"": ""mayoria"", ""Fayt"": ""mayoria"", ""Maqueda"": ""mayoria"", ""Zaffaroni"": ""mayoria"", ""Lorenzetti"": ""mayoria"", ""Argibay"": ""mayoria""}"
-329_p2063,329,D,1,0,segun_su_voto,"{""Fayt"": ""mayoria"", ""Zaffaroni"": ""mayoria""}"
 329_p3148,329,D+V,2,2,unanime,"{""Belluscio"": ""mayoria"", ""Petracchi"": ""mayoria"", ""López"": ""mayoria""}"
 329_p3568,329,V,0,2,disidencia,"{""Belluscio"": ""en disidencia"", ""Petracchi"": ""en disidencia"", ""Moliné O'Connor"": ""mayoria"", ""Boggiano"": ""mayoria"", ""López"": ""mayoria"", ""Vázquez"": ""mayoria"", ""Maqueda"": ""mayoria""}"
 329_p4524,329,D,1,0,segun_su_voto,"{""Petracchi"": ""mayoria"", ""Highton de Nolasco"": ""mayoria"", ""Maqueda"": ""mayoria"", ""Zaffaroni"": ""mayoria"", ""Lorenzetti"": ""mayoria"", ""Argibay"": ""según su voto""}"

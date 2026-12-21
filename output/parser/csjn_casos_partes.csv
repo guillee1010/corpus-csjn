@@ -311,8 +311,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1917,,,,,,sin_epilogo,sin_zona
 329_p1921,,,,,,sin_epilogo,sin_zona
 329_p1924,,,,,,sin_epilogo,sin_zona
-329_p1928,,,,,,sin_epilogo,sin_zona
-329_p1930,Sra. María Elvira Puente,,,,no,epilogo,epilogo:recurso
+329_p1928,Sra. María Elvira Puente,,,,no,epilogo,epilogo:recurso
+329_p1930,,,,,,sin_epilogo,sin_zona
 329_p1933,Estado Nacional,,Baiter S.A.,,no,epilogo,epilogo:recurso+traslado
 329_p1936,,,,,,epilogo,sin_marcador_recurso
 329_p1938,señor,penal,Ilan Weil Levy,,no,epilogo,epilogo:recurso+traslado
@@ -677,7 +677,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4111,I.B.M. Argentina S.A. e I.B.M Latin America Corporation,,,,no,epilogo,epilogo:recurso
 329_p4133,Carlos Alberto Pantana,,,,no,epilogo,epilogo:recurso
 329_p4134,Productos e Insumos de Fitness S.A. y Braxton International Corp. con el patrocinio letrado de los Dres. Martín Oyhanarte y Martín Oyhanarte (h),,,,no,epilogo,epilogo:recurso
-329_p4135,Empresa Nacional de Telecomunicaciones,demandada,,,no,caratula,caratula:rol_causa
+329_p4135,E.N.Tel,,,,no,epilogo,epilogo:recurso
 329_p4140,"demandada, ENCOTeSA (Empresa Nacional de Correos y Telégrafos S.A.), en su carácter de apoderada",demandada,,,no,epilogo,epilogo:recurso
 329_p4147,,,,,,sin_epilogo,sin_zona
 329_p4148,,,,,,sin_epilogo,sin_zona
@@ -687,8 +687,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4168,,,,,,sin_epilogo,sin_zona
 329_p4170,,,,,,sin_epilogo,sin_zona
 329_p4172,,,,,,epilogo,sin_marcador_recurso
-329_p4176,,,,,,sin_epilogo,sin_zona
-329_p4178,,,,,,epilogo,sin_marcador_recurso
+329_p4176,,,,,,epilogo,sin_marcador_recurso
+329_p4178,,,,,,sin_epilogo,sin_zona
 329_p4181,,,,,,sin_epilogo,sin_zona
 329_p4184,,,,,,sin_epilogo,sin_zona
 329_p4187,,,,,,sin_epilogo,sin_zona
@@ -806,8 +806,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4775,"Raúl Oscar Saavedra, Dr. Ricardo E. J. Calvo Arrázola",penal,,,no,epilogo,epilogo:recurso
 329_p4781,Marina Alejandra Canosa Liñeiro,,,,no,epilogo,epilogo:recurso
 329_p4783,R. A. T.,,,,no,epilogo,epilogo:nombre_recurrente
-329_p4789,,,,,,sin_epilogo,sin_zona
-329_p4804,,,,,,epilogo,sin_marcador_recurso
+329_p4789,,,,,,epilogo,sin_marcador_recurso
+329_p4804,,,,,,sin_epilogo,sin_zona
 329_p4808,,,,,,epilogo,sin_marcador_recurso
 329_p4811,,,,,,epilogo,sin_marcador_recurso
 329_p4815,,,,,,sin_epilogo,sin_zona
@@ -874,8 +874,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5138,,,,,,sin_epilogo,sin_zona
 329_p5139,"Daniel Ruiz y Myriam Adriana Molina, padre del menor M. R. M.",actora,,,no,epilogo,epilogo:recurso
 329_p5148,Toba S. A. Marítima Comercial y Financiera e Industrial,actora,,,no,epilogo,epilogo:recurso+indice:nombre_rol
-329_p5151,,,,,,sin_epilogo,sin_zona
-329_p5157,,,,,,epilogo,sin_marcador_recurso
+329_p5151,,,,,,epilogo,sin_marcador_recurso
+329_p5157,,,,,,sin_epilogo,sin_zona
 329_p5160,,,,,,sin_epilogo,sin_zona
 329_p5169,,,,,,sin_epilogo,sin_zona
 329_p5172,,,,,,epilogo,sin_marcador_recurso
@@ -1504,8 +1504,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2767,,,,,,sin_epilogo,sin_zona
 330_p2774,,,,,,sin_epilogo,sin_zona
 330_p2786,María Rodríguez,,,,no,epilogo,epilogo:recurso
-330_p2792,,,,,,sin_epilogo,sin_zona
-330_p2793,Recio Maciel Celso,,,,no,epilogo,epilogo:recurso
+330_p2792,Recio Maciel Celso,,,,no,epilogo,epilogo:recurso
+330_p2793,,,,,,sin_epilogo,sin_zona
 330_p2794,,,,,,sin_epilogo,sin_zona
 330_p2795,Rubén Delriso,,,,si,epilogo,epilogo:recurso
 330_p2798,,,,,,sin_epilogo,sin_zona
