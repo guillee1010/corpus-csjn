@@ -27,7 +27,7 @@ The full variable dictionary, coded values, validation and known limitations are
 |---|---|---|
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
-| `csjn_casos_votos.csv` | 28,117 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
+| `csjn_casos_votos.csv` | 28,118 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
 | `csjn_casos_normas.csv` | 13,966 | Case × statute × scope: statutes cited ("ley N"). |

@@ -29,16 +29,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.6
+- **Versión del parser:** v47.7
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.726 fallos + 135 sumarios con link a fallo + 33 sumarios editoriales)
-- **Votos individuales:** 28.117
+- **Votos individuales:** 28.118
 - **Zonas de texto:** 138.629
 - **Zonas editoriales:** 152
 - **Normas citadas:** 13.966
-- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-23 sobre el dataset de parser v47.6; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-25 sobre el dataset de parser v47.7; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.6` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.7` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -105,7 +105,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `unanime` 3.526 (61,6 %) · `disidencia` 1128 (19,7 %) · `segun_su_voto` 765 (13,4 %) · `mixed` 307 (5,4 %) · `sin_firma` 0 (+ 171 sumarios).
 
-`posicion` (votos): `mayoria` 24.248 · `según su voto` 1.589 · `en disidencia` 2.024 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.249 · `según su voto` 1.589 · `en disidencia` 2.024 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -123,7 +123,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.6)
+│   │   ├── parser.py                  ← parser principal (v47.7)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -165,7 +165,7 @@ corpus-csjn/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
-│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.117)
+│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.118)
 │   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.629)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
