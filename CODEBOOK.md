@@ -19,7 +19,7 @@ The dataset was constructed automatically by a Python pipeline from OCR-digitize
 | Editorial summaries with link (`sumario_con_link`) | 136 |
 | Editorial summaries (`sumario_editorial`) | 21 |
 | Individual votes | 28,165 |
-| Text zones | 138,835 |
+| Text zones | 138,845 |
 | Volumes (tomos) covered | 19 (329–334, 337–349) |
 | Source files | 46 |
 | Temporal span | Feb 2006 – Mar 2026 |
@@ -29,7 +29,7 @@ The dataset was constructed automatically by a Python pipeline from OCR-digitize
 
 ## 2. File Descriptions
 
-The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row counts and generator version of each file). All files are UTF-8 encoded with comma separators and are keyed on `caso_id_canonico` where a case-level key applies. Counts as of parser v47.9.
+The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row counts and generator version of each file). All files are UTF-8 encoded with comma separators and are keyed on `caso_id_canonico` where a case-level key applies. Counts as of parser v47.10.
 
 ### Primary files
 
@@ -38,7 +38,7 @@ The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row 
 | `csjn_casos.csv` | Case | 5,894 | 41 | Case-level metadata: parties, date, voting configuration, word counts, judge panel, jurisdiction, localization within source files, and the legacy `outcome` field (see §3). |
 | `csjn_casos_recursos.csv` | Case (recourse layer) | 5,894 | 10 | The M26 recourse-and-disposition layer: the orthogonal admissibility / disposition / merit-review / party-winning / remand axes plus `via_recurso`, `multi_recurso`, `causa_inadmisibilidad` and `es_queja`. Keyed 1:1 to `csjn_casos.csv`. This is the canonical layer for outcome analysis (see §4). |
 | `csjn_casos_votos.csv` | Judge × Case | 28,165 | 20 | One row per judge per case. Records each justice's voting position and, where applicable, the text and classification of their separate opinion. Includes denormalized case-level fields for analytical convenience. |
-| `csjn_casos_zonas.csv` | Text zone × Case | 138,835 | 8 | Segmentation of each ruling into structural zones (opinion body, dictamen, operative clause, signature block, separate votes, etc.) with line references and word counts. |
+| `csjn_casos_zonas.csv` | Text zone × Case | 138,845 | 8 | Segmentation of each ruling into structural zones (opinion body, dictamen, operative clause, signature block, separate votes, etc.) with line references and word counts. |
 
 ### Auxiliary files
 
@@ -47,7 +47,7 @@ The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row 
 | `csjn_casos_textos.csv` | Case | 5,894 | 5 | Full-text fields extracted per case: `considerando_text`, `por_ello_text`, `firma_raw`, `dictamen_text`. Keyed 1:1 by `caso_id_canonico`. |
 | `csjn_casos_materia.csv` | Case | 5,894 | 4 | Subject-matter (*materia*) sidecar, keyed 1:1. Under active development; see §7 and §8. |
 | `csjn_casos_partes.csv` | Case | 5,894 | 8 | Appellant (*recurrente*) and respondent (*recurrido*) with their procedural role, derived from the editorial epilogue and the caption. See §7. |
-| `csjn_casos_normas.csv` | Case × statute × scope | 13,985 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,122 cases with at least one. See §7. |
+| `csjn_casos_normas.csv` | Case × statute × scope | 13,986 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,123 cases with at least one. See §7. |
 | `csjn_casos_epilogo.csv` | Ruling | 5,737 | 7 | Raw text of the editorial epilogue after the signature (appeal and filing notes, counsel, court of origin), input of `csjn_casos_partes.csv`. See §7. |
 | `csjn_casos_editorial.csv` | Editorial section | 152 | 7 | Non-judicial editorial content in the volumes: indexes (by parties, by subject, by legislation), *acordadas* (administrative resolutions), and miscellaneous texts. |
 
@@ -90,7 +90,7 @@ The dataset consists of ten CSV files, sealed by `_manifest.json` (SHA-256, row 
 
 | Variable | Type | Description |
 |---|---|---|
-| `apertura_tipo` | string | Type of ruling opening marker detected: `fallo`, `sentencia`, or null (182 null). |
+| `apertura_tipo` | string | Type of ruling opening marker detected: `fallo`, `sentencia`, or null (179 null). |
 | `outcome` | string | **LEGACY — frozen (*congelada*).** Single-axis dispositional outcome extracted from the *por ello* clause under the pre-M26 schema. Superseded by the orthogonal axes in `csjn_casos_recursos.csv` (§4). Retained for backward compatibility and reproducibility of earlier analyses; **not** the recommended field for new outcome analysis. See [Coded Values](#outcome). |
 | `voting_pattern` | string | Voting configuration of the panel. See [Coded Values](#voting_pattern). |
 | `n_jueces` | integer | Total number of judges who signed the ruling. |
@@ -432,7 +432,7 @@ Outcome of the *recurso de queja*, where `es_queja = 1`.
 | *(null)* | 157 | Not available (editorial entries). |
 | `sin_firma` | 0 | No judicial signatures could be extracted. |
 
-Counts as of parser v47.9. The pattern is derived from the signature block (and, since v43.3, from vote headers; see `posicion`). Positions a judge states only inside the common opinion (e.g., "la jueza X se remite a su disidencia en…") are not captured; see Known Limitations.
+Counts as of parser v47.10. The pattern is derived from the signature block (and, since v43.3, from vote headers; see `posicion`). Positions a judge states only inside the common opinion (e.g., "la jueza X se remite a su disidencia en…") are not captured; see Known Limitations.
 
 ### `tipo_entrada` {#tipo_entrada}
 
@@ -451,7 +451,7 @@ Counts as of parser v47.9. The pattern is derived from the signature block (and,
 | `en disidencia` | 2,026 | Judge dissented from the majority disposition. |
 | `en disidencia parcial` | 256 | Judge dissented in part, as marked in the signature block "(en disidencia parcial)". A vote header "Disidencia parcial" does not override a printed "(en disidencia)" by rule; where the two disagree, each position was read in the volume (B198, H244). Since parser v47.3 the 14 positions the volume corrects (13 between full and partial dissent, 1 printed "según su voto" under a dissent header) are published as the volume reads them, from `_meta/jueces/correcciones_posiciones.csv`; the other 15 disagreements stay as printed, each with its reading in `output/validacion/b198_conocidas.csv`. Counts as a dissent for `voting_pattern`. Since parser v43.0 (H225, B177). |
 
-Source of the position: the qualifier printed in the signature block. Since parser v43.3 (H226, B180 (b)), when the signature carries no qualifier for a judge who heads a separate vote or dissent in the text, the position stated by that header is published instead (never overriding a printed qualifier). Since parser v47.3 (H244-22, B198) the table `_meta/jueces/correcciones_posiciones.csv` overrides the printed qualifier in 14 positions read in the volume; it keeps the printed position (`posicion_firma`) beside the published one (`posicion_tomo`), so the parser's own reading can always be rebuilt, and the agreement with sjconsulta (§9.1) is computed on that reading, not on the corrected one. Counts as of parser v47.9 (28,044 rows at parser v44.0; 11 positions in 10 rulings moved from `mayoria` at v43.3; 2 more at v45.0, when co-signers of a joint vote became visible to the header rule: 330_p4399 and 344_p2441).
+Source of the position: the qualifier printed in the signature block. Since parser v43.3 (H226, B180 (b)), when the signature carries no qualifier for a judge who heads a separate vote or dissent in the text, the position stated by that header is published instead (never overriding a printed qualifier). Since parser v47.3 (H244-22, B198) the table `_meta/jueces/correcciones_posiciones.csv` overrides the printed qualifier in 14 positions read in the volume; it keeps the printed position (`posicion_firma`) beside the published one (`posicion_tomo`), so the parser's own reading can always be rebuilt, and the agreement with sjconsulta (§9.1) is computed on that reading, not on the corrected one. Counts as of parser v47.10 (28,044 rows at parser v44.0; 11 positions in 10 rulings moved from `mayoria` at v43.3; 2 more at v45.0, when co-signers of a joint vote became visible to the header rule: 330_p4399 and 344_p2441).
 
 ### `tipo_voto_sep` (in `csjn_casos_votos.csv`) {#tipo_voto_sep}
 
@@ -471,17 +471,17 @@ Classification of separate votes by their structural relationship to the majorit
 | Value | N (segments) | Description |
 |---|---|---|
 | `header_pagina` | 44,855 | Page header inserted by the publisher. Not part of the ruling. |
-| `cuerpo` | 25,519 | Body of the majority opinion (*considerandos* and reasoning). |
+| `cuerpo` | 25,522 | Body of the majority opinion (*considerandos* and reasoning). |
 | `dictamen` | 17,023 | Opinion of the Procurador General or Fiscal, embedded before the Court's decision. |
 | `dispositivo` | 11,614 | Operative section (*por ello* clause). |
 | `firma` | 9,800 | Signature block listing the judges' names. |
-| `sumario` | 8,052 | Intended for the editorial summaries printed before the ruling. **Not reliable for that purpose** (see Known Limitations). |
+| `sumario` | 8,057 | Intended for the editorial summaries printed before the ruling. **Not reliable for that purpose** (see Known Limitations). |
 | `epilogo` | 4,930 | Trailing text after the signature: notifications, dissent notes, annotations. |
-| `residuo_caso_anterior` | 7,784 | Residual text belonging to the preceding case on a shared page. |
-| `apertura` | 5,833 | Opening section: case caption, date, initial procedural framing. |
+| `residuo_caso_anterior` | 7,783 | Residual text belonging to the preceding case on a shared page. |
+| `apertura` | 5,836 | Opening section: case caption, date, initial procedural framing. |
 | `voto_separado` | 3,425 | Separate opinion (concurrence or dissent) by an individual judge. |
 
-Counts as of parser v47.9. `linea_ini` and `linea_fin` are offsets relative to the case block: the absolute line in the source file is `linea_inicio` + offset + 1.
+Counts as of parser v47.10. `linea_ini` and `linea_fin` are offsets relative to the case block: the absolute line in the source file is `linea_inicio` + offset + 1.
 
 ### `tribunal_origen_status` {#tribunal_origen_status}
 
@@ -496,12 +496,12 @@ Counts as of parser v47.9. `linea_ini` and `linea_fin` are offsets relative to t
 
 | Value | N | Description |
 |---|---|---|
-| `ok` | 5,647 | Standard localization via page map and opening markers. |
-| `ok_sin_marcador_apertura` | 173 | Located without the standard opening marker. |
+| `ok` | 5,650 | Standard localization via page map and opening markers. |
+| `ok_sin_marcador_apertura` | 172 | Located without the standard opening marker. |
 | `ok_ancla_catalogo` | 23 | Located using the volume catalog as anchor. |
 | `fallo_cruza_archivos` | 27 | Ruling spans two source files. |
 | `ok_cortado_en_indice` | 19 | Case spans a page boundary indicated in the index. |
-| `ok_sin_marcador_apertura_ancla_catalogo` | 4 | Compound: no opening marker +  catalog anchor. |
+| `ok_sin_marcador_apertura_ancla_catalogo` | 2 | Compound: no opening marker +  catalog anchor. |
 | `ok_sin_marcador_apertura_ancla_vistos` | 0 | Compound: no opening marker + *vistos* anchor. |
 | `ok_ancla_vistos` | 1 | Located using the *vistos* clause as anchor. |
 
@@ -642,7 +642,7 @@ The dataset is produced by a staged Python pipeline (`scripts/pipeline/`; depend
 1. **`construir_catalogo.py`** — Parses the volume indexes to produce a catalog of expected cases (`catalogo.csv`, `secciones_indices.csv`), with a curated errata supplement (`_meta/catalogo_suplemento_editorial.csv`).
 2. **`detectar_paginas.py`** — Reads the OCR-digitized markdown source files and builds a page map (`mapa_paginas.csv`). It requires the catalog of step 1, which it uses to infer the headers of pages that open a section; without the catalog it exits with an error.
 3. **`cruzar_catalogo_y_mapa.py`** — Cross-references catalog and page map to produce a localization table (`fallos_localizados.csv`).
-4. **`parser.py`** (v47.9) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions (with the corrections of `_meta/jueces/correcciones_posiciones.csv`), and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
+4. **`parser.py`** (v47.10) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions (with the corrections of `_meta/jueces/correcciones_posiciones.csv`), and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
 5. **`extraer_epilogos.py`** and **`extraer_normas.py`** — Epilogue text and cited statutes (`csjn_casos_epilogo.csv`, `csjn_casos_normas.csv`).
 6. **Derivers** — `derivar_recursos.py` plus the M26 classifiers (`clasificador_disposicion.py`, `clasificador_via.py`, `clasificador_admision.py`, `clasificador_causa.py`) produce `csjn_casos_recursos.csv`; `derivar_partes.py` produces `csjn_casos_partes.csv`; `derivar_materia.py` (with the vocabularies in `_meta/vocab_materia/`) produces `csjn_casos_materia.csv`.
 7. **`generar_manifiesto.py`** — Seals the outputs, inputs, corpus and vocabularies in `_manifest.json`. It does not seal if one of those files has Windows line endings (see “Line endings of the sealed files” below).
@@ -665,7 +665,7 @@ A manifest sealed by a `generar_manifiesto.py` earlier than v1.10 (the field `ma
 
 ### Versioning
 
-Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.json`. This dataset was produced with **parser.py v47.9**. The full version history and bug registry are in the repository's `BITACORA.md` (session journal), `CHANGELOG.md` and `DEUDA_TECNICA.md` (open technical-debt and bug tracker, with an index of closed entries) and `DEUDA_CERRADA.md` (closed entries).
+Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.json`. This dataset was produced with **parser.py v47.10**. The full version history and bug registry are in the repository's `BITACORA.md` (session journal), `CHANGELOG.md` and `DEUDA_TECNICA.md` (open technical-debt and bug tracker, with an index of closed entries) and `DEUDA_CERRADA.md` (closed entries).
 
 ---
 
@@ -698,4 +698,4 @@ Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.js
 
 ---
 
-*Codebook version: 5.11 — corpus-csjn parser v47.9 (H244). Version 5.11 (H244-27): no change in the schema; parser v47.9 keeps inside the ruling a separate vote or dissent printed after the majority signature, and starts an entry at its own caption when the caption follows right after the end of the previous ruling (B206); eight rulings gain a vote or dissent and seven entries now start at their printed caption. Version 5.10 (H244-26): no change in the schema; parser v47.8 recovers eleven printed rulings that were cut before their own `FALLO DE LA CORTE SUPREMA` and published as `sumario_editorial` (B207): when an entry has no opening of its own, its end moves to the signature of the next opening, unless the caption of the next case comes first (rulings 5,726 → 5,737). Version 5.9 (H244-25): no change in the schema; parser v47.7 reads a judge's name when the OCR prints a comma instead of the period after an initial ("E, RAÚL ZAFFARONI"); one ruling gains a justice (329_p324). Version 5.8 (H244-24): no change in the schema; parser v47.6 searches for the end of a ruling only after the end of the previous one (B207), retries one page further when the index gives the next case the wrong page, and sends entries without a signature or an opening of the Court to `sumario_editorial` (B164); two rulings recover their signature, three printed rulings stop being summaries and an editorial article leaves the rulings (rulings 5,724 → 5,726). Version 5.7 (H244-23): no change in the schema; parser v47.5 gives seven rulings cut short by the note that transcribes a cited precedent (B186) their own operative clause, signature, votes and footer, and the seven precedents the index lists as entries of their own lose them (14 entries change; 330_p222 becomes a ruling, 5,723 → 5,724; rulings without a signature 9 → 3). Version 5.6 (H244-22): no change in the schema; parser v47.3 publishes 14 positions in 10 rulings as the volume reads them (B198), from a table that keeps the printed position beside the corrected one; the seal adds the three tables in `_meta/jueces/` (68 files); the agreement with sjconsulta stays the parser's. Version 5.5 (H244-18): no change in the schema or the data; §11 item 14 gives the B179 counts of the H244 re-read. Version 5.4 (H244-16): no change in the schema; parser v47.2 reads dates whose day carries an ordinal (`1º de julio de 2008`), so 67 rulings gain a date (B034) and rulings without a date drop from 133 to 66; `csjn_casos_normas.csv` documents the 5,000-character cut of `texto_voto` (B210). Version 5.3 (H244-15): no change in the schema; parser v47.1 starts four rulings at their own caption when the printed caption differs from the index (B209: 330_p69, 329_p4862, 331_p1592 and 334_p1193 recover their opening, two of them their date), and stops without writing any CSV when a volume is missing, empty or fails (B208); counts updated. Version 5.2 (H244): no change in the schema; parser v47.0 fixes the shifted start of 28 entries (B206): nine entries without a printed ruling become summaries (5,723 rulings), six rulings read their own signature and twelve lose the end of the previous ruling; counts updated, §3 and §11 items 13, 17 and 20. Version 5.1 (H243): no change in the schema; five rulings whose signature was read from another ruling or from the operative part leave `is_full_bench` and `titulares_ausentes` empty (B206, B205), §3 and §11 item 17. Version 5.0 (H243): schema change, new column `titulares_ausentes` in `csjn_casos.csv`, and `is_full_bench` measured against the justices in office on each date (B156, M47, decision D30); §3 and §11 item 17. Version 4.3 (H242): no change in the data; §11 item 7 no longer gives rescanning the printed volumes as the planned solution for volumes 335–336. Version 4.2 (H237): no change in the data; §12 adds how line endings are kept out of the seal and what the manifest records about the code. Version 4.1 (H236): no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*
+*Codebook version: 5.12 — corpus-csjn parser v47.10 (H244). Version 5.12 (H244-28): no change in the schema; parser v47.10 starts a ruling at its own opening when the page printed the caption, the opening and the first *considerando* before the page header and the rest of the caption, the summary and the date after it; that displaced summary is zoned as `sumario` and kept out of the *considerando*. Three rulings recover their opening, two of them also their first *considerando*; no date changes. Version 5.11 (H244-27): no change in the schema; parser v47.9 keeps inside the ruling a separate vote or dissent printed after the majority signature, and starts an entry at its own caption when the caption follows right after the end of the previous ruling (B206); eight rulings gain a vote or dissent and seven entries now start at their printed caption. Version 5.10 (H244-26): no change in the schema; parser v47.8 recovers eleven printed rulings that were cut before their own `FALLO DE LA CORTE SUPREMA` and published as `sumario_editorial` (B207): when an entry has no opening of its own, its end moves to the signature of the next opening, unless the caption of the next case comes first (rulings 5,726 → 5,737). Version 5.9 (H244-25): no change in the schema; parser v47.7 reads a judge's name when the OCR prints a comma instead of the period after an initial ("E, RAÚL ZAFFARONI"); one ruling gains a justice (329_p324). Version 5.8 (H244-24): no change in the schema; parser v47.6 searches for the end of a ruling only after the end of the previous one (B207), retries one page further when the index gives the next case the wrong page, and sends entries without a signature or an opening of the Court to `sumario_editorial` (B164); two rulings recover their signature, three printed rulings stop being summaries and an editorial article leaves the rulings (rulings 5,724 → 5,726). Version 5.7 (H244-23): no change in the schema; parser v47.5 gives seven rulings cut short by the note that transcribes a cited precedent (B186) their own operative clause, signature, votes and footer, and the seven precedents the index lists as entries of their own lose them (14 entries change; 330_p222 becomes a ruling, 5,723 → 5,724; rulings without a signature 9 → 3). Version 5.6 (H244-22): no change in the schema; parser v47.3 publishes 14 positions in 10 rulings as the volume reads them (B198), from a table that keeps the printed position beside the corrected one; the seal adds the three tables in `_meta/jueces/` (68 files); the agreement with sjconsulta stays the parser's. Version 5.5 (H244-18): no change in the schema or the data; §11 item 14 gives the B179 counts of the H244 re-read. Version 5.4 (H244-16): no change in the schema; parser v47.2 reads dates whose day carries an ordinal (`1º de julio de 2008`), so 67 rulings gain a date (B034) and rulings without a date drop from 133 to 66; `csjn_casos_normas.csv` documents the 5,000-character cut of `texto_voto` (B210). Version 5.3 (H244-15): no change in the schema; parser v47.1 starts four rulings at their own caption when the printed caption differs from the index (B209: 330_p69, 329_p4862, 331_p1592 and 334_p1193 recover their opening, two of them their date), and stops without writing any CSV when a volume is missing, empty or fails (B208); counts updated. Version 5.2 (H244): no change in the schema; parser v47.0 fixes the shifted start of 28 entries (B206): nine entries without a printed ruling become summaries (5,723 rulings), six rulings read their own signature and twelve lose the end of the previous ruling; counts updated, §3 and §11 items 13, 17 and 20. Version 5.1 (H243): no change in the schema; five rulings whose signature was read from another ruling or from the operative part leave `is_full_bench` and `titulares_ausentes` empty (B206, B205), §3 and §11 item 17. Version 5.0 (H243): schema change, new column `titulares_ausentes` in `csjn_casos.csv`, and `is_full_bench` measured against the justices in office on each date (B156, M47, decision D30); §3 and §11 item 17. Version 4.3 (H242): no change in the data; §11 item 7 no longer gives rescanning the printed volumes as the planned solution for volumes 335–336. Version 4.2 (H237): no change in the data; §12 adds how line endings are kept out of the seal and what the manifest records about the code. Version 4.1 (H236): no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*
