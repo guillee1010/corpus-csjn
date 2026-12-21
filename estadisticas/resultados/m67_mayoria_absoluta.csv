@@ -4449,7 +4449,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 343_p681,343,2020,True,5,2,1,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
 343_p702,343,2020,True,5,5,0,unanime,unanime
 343_p711,343,2020,False,3,3,0,unanime,unanime
-343_p720,343,2020,False,4,4,0,unanime,unanime
+343_p720,343,2020,True,4,4,0,unanime,unanime
 343_p723,343,2020,True,4,4,0,unanime,unanime
 343_p726,343,2020,False,5,5,0,unanime,unanime
 343_p740,343,2020,False,5,5,0,unanime,unanime

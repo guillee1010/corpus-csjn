@@ -173,7 +173,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 329_p984,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0
 329_p988,no_revision_procesal,no,no_aplica,,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 329_p989,no_revision_procesal,no,no_aplica,recurso_ordinario,no,no,inadmite,ART_280,1
-329_p991,no_fondo,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,0
+329_p991,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 329_p993,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,ART_280,1
 329_p997,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 329_p1002,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
@@ -572,7 +572,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 329_p3399,no_fondo,no,no_aplica,,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 329_p3400,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 329_p3403,no_revision_demanda,no,no_aplica,,no,si,no_aplica,,0
-329_p3444,no_fondo,no,no_aplica,,no,no,no_aplica,,0
+329_p3444,deja_sin_efecto,no,recurrente_gana,,no,no,no_aplica,,0
 329_p3445,no_revision_procesal,no,no_aplica,,no,no,sin_marcador,,0
 329_p3450,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 329_p3452,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
@@ -1251,7 +1251,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 330_p1158,no_revision_procesal,no,no_aplica,,no,no,no_aplica,,0
 330_p1167,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p1169,nulidad,no,recurrente_gana,,no,no,admite,,0
-330_p1172,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
+330_p1172,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p1175,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p1179,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p1181,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
@@ -1504,9 +1504,9 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 330_p2767,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p2774,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 330_p2786,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
-330_p2792,no_fondo,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,0
+330_p2792,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 330_p2793,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0
-330_p2794,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
+330_p2794,no_fondo,no,no_aplica,,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 330_p2795,revoca,no,recurrente_gana,recurso_extraordinario,si,si,admite,,1
 330_p2798,confirma,no,recurrente_pierde,recurso_ordinario,no,si,admite,,0
 330_p2799,no_revision_procesal,no,no_aplica,,no,no,sin_marcador,,0
@@ -3763,7 +3763,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 340_p802,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
 340_p808,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 340_p810,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
-340_p812,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
+340_p812,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 340_p815,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 340_p819,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
 340_p822,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
@@ -4450,7 +4450,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 343_p681,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 343_p702,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0
 343_p711,no_fondo,no,no_aplica,,no,no,no_aplica,,0
-343_p720,no_fondo,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,1
+343_p720,revoca,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 343_p723,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 343_p726,no_fondo,no,no_aplica,,no,no,no_aplica,,0
 343_p740,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
@@ -5286,7 +5286,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 346_p1062,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
 346_p1063,no_revision_procesal,no,no_aplica,,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0
 346_p1065,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1
-346_p1068,no_fondo,no,no_aplica,,no,no,sin_marcador,,0
+346_p1068,no_revision_procesal,no,no_aplica,,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
 346_p1070,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 346_p1075,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0
 346_p1081,no_fondo,no,no_aplica,,no,no,sin_marcador,,0

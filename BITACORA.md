@@ -21755,3 +21755,13 @@ Regla G: si el bloque no tiene apertura y en ese hueco hay exactamente una, el c
 Se probó también una ventana de 40 para todo fallo con apertura: fecharía 22 de los 66 fallos sin fecha de B034, pero 340_p236 tomaría la del precedente transcripto (3 de febrero de 2016; la suya es del 28 de marzo de 2017). Queda para B034, sin cambio en este ciclo. B188 (variantes de nombre en los encabezados de voto) se sumó a la lista de pendientes del traspaso.
 
 Corrida del operador sobre la rama con la 47.10: 15 PASS. Los CSV del κ contra sjconsulta solo cambian en los encabezados (fecha y versión del parser), porque los tres fallos no cambian `posiciones` ni `voting_pattern`. El κ queda en 0,9891 [0,9837; 0,9935] sobre 2.491 fallos y 10.356 posiciones. Se copiaron de su diff.
+
+### H244-29 — B090 cerrada: dispositivo dentro del considerando (parser 47.11)
+
+El operador eligió seguir con B090. En la v47.10 quedaban 15 fallos con `outcome` `sin_dispositivo` (el traspaso decía 16), y se leyeron todos en el tomo. Nueve tienen la decisión dentro del considerando sin fórmula de apertura ("devuélvanse las actuaciones", "se declara que deberá entender", "corresponde dejar sin efecto el archivo", "declárase operada la perención", "fíjase la audiencia", "estese a la remisión"). Cuatro abren el dispositivo con "Por lo tanto", que el parser descartó como fórmula general porque en la mayoría de los fallos es argumental. Dos tienen "se resuelve" a mitad de renglón.
+
+Tier 5: solo corre si los tiers 1 a 4 no dieron dispositivo, así que no puede desplazar ninguno, y exige la firma como los demás. El PoC cambió exactamente los 15. Tres salían mal clasificados: 329_p991 como caducidad porque la Corte difiere la queja "para evitar que se declare la caducidad", y las perenciones 330_p2792 y 330_p2794 como otro. El operador eligió la opción 2, que además hace que "perención" cuente como caducidad y que el aviso no cuente; ese ajuste no toca ningún otro fallo del corpus.
+
+Quedan dos residuales, anotados como deuda nueva. B211: 343_p473 queda en otro porque el texto del dispositivo corta en el punto 1) y la competencia está en el 2). B212: el fin de 344_p997 pasa a la carátula y los sumarios del caso siguiente; hasta ahora esos sumarios le daban arbitrariedad y la ley 21.499, y con el Tier 5 ya no cuentan en el considerando.
+
+Corrida del operador sobre la rama con la 47.11: 15 PASS. Los CSV del κ contra sjconsulta solo cambian en los encabezados (fecha y versión del parser), porque B090 no toca `posiciones` ni `voting_pattern`. El κ queda en 0,9891 [0,9837; 0,9935]. Se copiaron de su diff.
