@@ -1,6 +1,16 @@
 # Consulta del corpus para terceros
 
-Cinco tablas (H244-34): por juez, las posiciones (disidencia total y parcial, según su voto) y los fallos en que era titular y no firmó, con su intervalo de confianza del 95 %; por año, la unanimidad, cuántos jueces firman y la regla de mayoría (M67), para los fallos de los tomos 329 a 349 (2006–2026). Lee `csjn_casos.csv` y `_manifest.json` de la rama main en GitHub y muestra arriba el commit y la versión del parser que está leyendo.
+Herramienta de análisis (H244-35) de los fallos de los tomos 329 a 349 (2006–2026), en pestañas, con filtros por año, integración, materia, vía, queja y decisión de mérito, y descarga de cada recorte:
+
+- **Por juez y año:** disidencia total y parcial, según su voto, firma de la cabeza en fallos divididos y no firma siendo titular, con conteos y porcentajes, por año o por integración, con gráfico.
+- **Comparar integraciones:** unanimidad, disenso, voto propio, mayoría absoluta, tribunal completo y mérito por composición de la Corte.
+- **Regla de mayoría y margen:** jueces en funciones menos votos exigidos (la regla la elige quien consulta) y qué pasa con la unanimidad, el disenso y los votos separados en cada margen; clase del voto que encabeza por año (M67).
+- **Acuerdo entre pares:** en qué proporción de los fallos firmados por dos titulares quedan del mismo lado de la decisión (no mide fundamentos).
+- **Tamaño de la mayoría:** cuántos firman el voto que encabeza en los fallos no unánimes.
+- **Conjueces:** cuándo y con cuántos titulares en funciones firman.
+- **Resumen:** las tablas agregadas de la versión anterior.
+
+Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_manifest.json` y `estadisticas/resultados/m67_mayoria_absoluta.csv` de la rama main en GitHub y muestra arriba el commit y la versión del parser que está leyendo. Los cálculos están en `analisis.py`, sin Streamlit.
 
 Es otra herramienta que `scripts/explorador`, que sirve para auditar el corte de fallos y firmas.
 

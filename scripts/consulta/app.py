@@ -14,7 +14,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.2"  # H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.3"  # H244-35: herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
 import math
@@ -52,18 +52,31 @@ def commit_main():
 
 
 def cargar():
-    """(casos, manifiesto). casos: solo fallos, con su año."""
+    """(casos, manifiesto). casos: solo fallos, con su año, materia, recursos y clase M67."""
     import io
     casos = pd.read_csv(io.BytesIO(_leer("csjn_casos.csv")), dtype=str,
                         keep_default_na=False,
                         usecols=["caso_id_canonico", "date", "tipo_entrada", "posiciones",
-                                 "voting_pattern", "n_jueces", "is_full_bench", "titulares_ausentes"])
+                                 "voting_pattern", "n_jueces", "is_full_bench", "titulares_ausentes",
+                                 "is_originaria", "is_merit_decision", "es_queja"])
     casos = casos[casos["tipo_entrada"] == "fallo"].copy()
     casos["anio"] = casos["date"].str.extract(RE_ANIO, expand=False)
     manifiesto = json.loads(_leer("_manifest.json"))
     m67 = pd.read_csv(io.BytesIO(_leer("m67_mayoria_absoluta.csv", "estadisticas/resultados")),
-                      dtype=str, keep_default_na=False, usecols=["caso_id_canonico", "clase"])
-    casos = casos.merge(m67, on="caso_id_canonico", how="left")
+                      dtype=str, keep_default_na=False,
+                      usecols=["caso_id_canonico", "clase", "n_cabeza", "n_tribunal"])
+    materia = pd.read_csv(io.BytesIO(_leer("csjn_casos_materia.csv")), dtype=str,
+                          keep_default_na=False, usecols=["caso_id_canonico", "materia"])
+    recursos = pd.read_csv(io.BytesIO(_leer("csjn_casos_recursos.csv")), dtype=str,
+                           keep_default_na=False,
+                           usecols=["caso_id_canonico", "via_recurso", "disposicion"])
+    for t in (m67, materia, recursos):
+        casos = casos.merge(t, on="caso_id_canonico", how="left")
+    casos["materia"] = casos["materia"].replace("", "(sin materia)").fillna("(sin materia)")
+    casos["via"] = casos.apply(
+        lambda r: "originaria" if r["is_originaria"] == "1" else
+        {"recurso_extraordinario": "recurso extraordinario", "recurso_ordinario": "recurso ordinario"}
+        .get(r["via_recurso"], "otra o sin dato"), axis=1)
     return casos, manifiesto
 
 
@@ -210,82 +223,200 @@ def tabla_mayoria(casos, desde=None, hasta=None):
     return _por_anio(casos, desde, hasta, fila)
 
 
+def _descarga(st, df, nombre, clave):
+    st.download_button("Descargar este recorte (CSV)", df.to_csv(index=False).encode("utf-8"),
+                       nombre, "text/csv", key=clave)
+
+
+def _que_cuenta(st, para, texto):
+    st.caption(f"Para qué sirve: {para}")
+    with st.expander("Qué cuenta"):
+        st.markdown(texto)
+
+
+AVISO_ANIOS = ("Faltan 2012 y 2013: los tomos 335 y 336 están fuera del corpus porque sus "
+               "firmas son imagen. Los años anteriores a 2006 son fallos cuya fecha leída es la "
+               "de un precedente transcripto; por eso el período arranca en 2006.")
+
+
 def main():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import analisis as an
     import streamlit as st
-    st.set_page_config(page_title="Corpus CSJN · disidencias por juez", layout="wide")
+
+    st.set_page_config(page_title="Corpus CSJN · análisis de votos", layout="wide")
     casos, man = st.cache_data(ttl=3600)(cargar)()
     commit = st.cache_data(ttl=3600)(commit_main)()
+    casos = st.cache_data(ttl=3600)(an.preparar)(casos)
     parser = man.get("pipeline_scripts", {}).get("parser.py", "?")
     st.caption(f"Datos: rama main de github.com/{REPO} (commit {commit}) · parser v{parser} · "
                f"sello generado el {man.get('generated_at', '?')[:10]}. "
                "La versión citable es la V6 de Dataverse (parser 47.0); "
                "estas cifras pueden diferir de las publicadas allí.")
-    st.title("Cómo votan los jueces, Fallos 329 a 349 (2006–2026)")
+    st.title("Cómo votan los jueces de la Corte, Fallos 329 a 349 (2006–2026)")
+
+    # ── filtros comunes ──────────────────────────────────────────────────────
+    sb = st.sidebar
+    sb.header("Recorte")
     anios = sorted(a for a in casos["anio"].dropna().unique())
-    c1, c2, c3 = st.columns(3)
-    desde = c1.selectbox("Desde", anios, index=anios.index("2006") if "2006" in anios else 0)
-    hasta = c2.selectbox("Hasta", anios, index=len(anios) - 1)
-    minimo = c3.number_input("Mínimo de fallos firmados", 1, 5000, 500, step=50)
-    st.subheader("Posición de cada juez")
-    t = tabla_disidencias(casos, desde, hasta, minimo)
-    st.dataframe(t, hide_index=True, width="stretch")
-    st.download_button("Descargar CSV", t.to_csv(index=False).encode("utf-8"),
-                       "posiciones_por_juez.csv", "text/csv", key="d1")
-    st.subheader("Unanimidad por año")
-    u = tabla_unanimidad(casos, desde, hasta)
-    st.dataframe(u, hide_index=True, width="stretch")
-    st.download_button("Descargar CSV", u.to_csv(index=False).encode("utf-8"),
-                       "unanimidad_por_anio.csv", "text/csv", key="d2")
-    st.subheader("Cuántos jueces firman y tribunal completo, por año")
-    i = tabla_integracion(casos, desde, hasta)
-    st.dataframe(i, hide_index=True, width="stretch")
-    st.download_button("Descargar CSV", i.to_csv(index=False).encode("utf-8"),
-                       "integracion_por_anio.csv", "text/csv", key="d3")
-    st.subheader("Titulares que no firman, por juez")
-    a = tabla_ausencias(casos, desde, hasta, minimo)
-    st.dataframe(a, hide_index=True, width="stretch")
-    st.download_button("Descargar CSV", a.to_csv(index=False).encode("utf-8"),
-                       "titulares_que_no_firman.csv", "text/csv", key="d5")
-    st.markdown(
-        "**Titulares que no firman.** Para cada juez, los fallos en que era titular en "
-        "funciones (por su fecha) y cuántos de ellos no firmó. El dataset no distingue "
-        "abstención, excusación, licencia ni recusación: solo sabe que no firma. Se cuentan "
-        "los fallos en que la integración se puede saber (tribunal completo con dato).")
-    st.subheader("Regla de mayoría, por año")
-    r = tabla_mayoria(casos, desde, hasta)
-    st.dataframe(r, hide_index=True, width="stretch")
-    st.download_button("Descargar CSV", r.to_csv(index=False).encode("utf-8"),
-                       "mayoria_por_anio.csv", "text/csv", key="d4")
-    st.markdown(
-        "**Integración.** Se cuentan los jueces que firman el fallo, conjueces incluidos. "
-        "Tribunal completo es que firman todos los titulares en funciones a la fecha del "
-        "fallo (los conjueces no cuentan y una vacante achica el total); se calcula sobre "
-        "los fallos en que se puede saber. Con conjuez: firma al menos un conjuez.\n\n"
-        "**Regla de mayoría.** El voto que encabeza es el que firman los jueces sin "
-        "calificador, aunque lo firme uno solo. Con mayoría absoluta: lo firman más de la "
-        "mitad de los que firman el fallo. Sin mayoría absoluta: la decisión se forma "
-        "sumando votos propios. Por cuestiones: el fallo decide por mayorías distintas en "
-        "cada cuestión (lectura en el tomo). Sin cabeza: ningún juez firma sin "
-        "calificador. Tabla M67 del repo (estadisticas/resultados/m67_mayoria_absoluta.csv).")
-    st.markdown(
-        "**Qué cuenta.** El universo son las entradas de Fallos clasificadas como fallo "
-        "(no cuentan sumarios, acordadas ni editoriales, ni las sentencias que no se "
-        "publican en Fallos). Un fallo firmado por un juez es uno en cuya firma está.\n\n"
-        "- **Disidencia total:** firma *en disidencia*. **Parcial:** *en disidencia parcial*.\n"
-        "- **Según su voto:** el juez acompaña la decisión con un voto propio (voto "
-        "concurrente). **Solo mayoría:** firma la mayoría sin calificador.\n"
-        "- **Unánime:** todos los firmantes suscriben el voto de la mayoría, sin disidencia "
-        "ni voto propio. **Con las dos:** el fallo tiene a la vez disidencia y voto propio.\n\n"
-        "**Lo que el dataset no distingue.** Abstención, excusación, licencia y vacancia: "
-        "solo se sabe que un titular en funciones no firma, así que no hay tabla de "
-        "abstenciones. Tampoco se cuentan las posiciones que un juez anuncia dentro del "
-        "voto común (por ejemplo, que se remite a una disidencia anterior), porque la "
-        "posición sale de la firma y de los encabezados de los votos.\n\n"
-        "**Años.** Faltan 2012 y 2013: los tomos 335 y 336 están fuera del corpus porque "
-        "sus firmas son imagen. Los años anteriores a 2006 son unos pocos fallos cuya fecha "
-        "leída es la de un precedente transcripto; por eso el período arranca en 2006.\n\n"
-        "El intervalo es de Wilson al 95 %. Los fallos sin fecha leída no entran. "
-        "Método y variables: CODEBOOK.md del repo.")
+    desde = sb.selectbox("Desde", anios, index=anios.index("2006") if "2006" in anios else 0)
+    hasta = sb.selectbox("Hasta", anios, index=len(anios) - 1)
+    integ = ["Todas"] + sorted(i for i in casos["integracion_rotulo"].unique() if i != "sin dato")
+    integracion = sb.selectbox("Integración (titulares en funciones)", integ)
+    materias = sorted(casos["materia"].unique())
+    materia = sb.multiselect("Materia", materias, default=[])
+    vias = sorted(casos["via"].unique())
+    via = sb.multiselect("Vía", vias, default=[])
+    queja = sb.radio("Queja", ["Todas", "Solo quejas", "Sin quejas"], horizontal=True)
+    merito = sb.radio("Decisión de mérito", ["Todas", "Solo mérito", "Sin mérito"], horizontal=True)
+    sb.caption(AVISO_ANIOS)
+
+    sel = casos[casos["anio"].notna() & (casos["anio"] >= desde) & (casos["anio"] <= hasta)]
+    if integracion != "Todas":
+        sel = sel[sel["integracion_rotulo"] == integracion]
+    if materia:
+        sel = sel[sel["materia"].isin(materia)]
+    if via:
+        sel = sel[sel["via"].isin(via)]
+    if queja != "Todas":
+        sel = sel[sel["es_queja"] == ("1" if queja == "Solo quejas" else "0")]
+    if merito != "Todas":
+        sel = sel[sel["is_merit_decision"] == ("1" if merito == "Solo mérito" else "0")]
+    f = an.firmas(sel)
+    st.write(f"**{len(sel):,} fallos** en el recorte.".replace(",", "."))
+
+    titulares = (f[~f["conjuez"]].groupby("juez").size().sort_values(ascending=False))
+    pest = st.tabs(["Por juez y año", "Comparar integraciones", "Regla de mayoría y margen",
+                    "Acuerdo entre pares", "Tamaño de la mayoría", "Conjueces", "Resumen"])
+
+    # 1 ── por juez ────────────────────────────────────────────────────────────
+    with pest[0]:
+        _que_cuenta(st, "seguir a cada juez en el tiempo: cuánto disiente, cuánto vota "
+                    "por separado, cuánto firma la cabeza cuando hay división y cuánto deja de firmar.",
+                    "- **Firmados:** fallos del recorte en cuya firma está el juez.\n"
+                    "- **Disidencia total / parcial / según su voto:** su firma lleva ese calificador; "
+                    "porcentaje sobre sus firmados.\n"
+                    "- **Firma la cabeza en divididos:** en los fallos no unánimes que firmó, cuántas "
+                    "veces firmó sin calificador el voto que encabeza.\n"
+                    "- **No firma:** fallos en que era titular en funciones (por la fecha) y no firmó, "
+                    "sobre los fallos en que estaba en funciones y la integración se puede saber. "
+                    "No distingue abstención, excusación, licencia ni recusación.\n"
+                    "- La posición sale de la firma y de los encabezados de los votos; lo que un juez "
+                    "dice dentro del voto común no se cuenta.")
+        jueces = st.multiselect("Jueces", list(titulares.index),
+                                default=[j for j in titulares.index if titulares[j] >= 100][:9])
+        por = st.radio("Agrupar por", ["Año", "Integración"], horizontal=True)
+        t = an.serie_juez(f, jueces, "anio" if por == "Año" else "integracion")
+        metricas = [c for c in t.columns if c.endswith("(%)")]
+        if len(t) and por == "Año":
+            m = st.selectbox("Gráfico", metricas, index=0)
+            ch = t.pivot(index="Año", columns="Juez", values=m)
+            st.line_chart(ch)
+            st.caption("Los puntos de 2011 y 2014 quedan unidos aunque 2012 y 2013 no tienen datos.")
+        st.dataframe(t, hide_index=True, width="stretch")
+        _descarga(st, t, "por_juez.csv", "d1")
+
+    # 2 ── integraciones ───────────────────────────────────────────────────────
+    with pest[1]:
+        _que_cuenta(st, "comparar composiciones de la Corte entre sí (por ejemplo, la de cinco "
+                    "con la de tres o cuatro jueces).",
+                    "Integración es el conjunto de titulares en funciones a la fecha del fallo; "
+                    "solo se arma cuando el dataset lo puede saber. Unánime: todos firman el voto de "
+                    "la mayoría sin calificador. Sin mayoría absoluta: el voto que encabeza no reúne a "
+                    "más de la mitad de los firmantes (tabla M67).")
+        filas = []
+        for i, g in sel[sel["integracion_rotulo"] != "sin dato"].groupby("integracion_rotulo"):
+            n = len(g)
+            vp = g["voting_pattern"]
+            filas.append({"Integración": i, "Titulares": int(g["n_funciones"].iloc[0]), "Fallos": n,
+                          "% unánimes": an.pct(int((vp == "unanime").sum()), n),
+                          "% con disidencia": an.pct(int(vp.isin(["disidencia", "mixed"]).sum()), n),
+                          "% con voto propio": an.pct(int(vp.isin(["segun_su_voto", "mixed"]).sum()), n),
+                          "% sin mayoría absoluta": an.pct(int((g["clase"] == "cabeza_sin_mayoria_abs").sum()), n),
+                          "% tribunal completo": an.pct(int((g["is_full_bench"] == "1").sum()), n),
+                          "% mérito": an.pct(int((g["is_merit_decision"] == "1").sum()), n)})
+        t = pd.DataFrame(filas)
+        if len(t):
+            t = t.sort_values("Fallos", ascending=False)
+        st.dataframe(t, hide_index=True, width="stretch")
+        _descarga(st, t, "integraciones.csv", "d2")
+
+    # 3 ── regla de mayoría ────────────────────────────────────────────────────
+    with pest[2]:
+        _que_cuenta(st, "ver si la unanimidad, el disenso y los votos separados cambian según "
+                    "cuántos jueces pueden no acompañar sin que se pierda la mayoría.",
+                    "**Jueces en funciones:** titulares en funciones a la fecha del fallo (firmen o no). "
+                    "**Votos exigidos:** los elegís vos abajo; la app no decide cuál es la regla legal "
+                    "de cada período. **Margen:** jueces en funciones menos votos exigidos, o sea "
+                    "cuántos pueden no acompañar. Con margen 0, la decisión necesita a todos "
+                    "(unanimidad necesaria).")
+        regla = st.radio("Votos exigidos", ["Mayoría absoluta de los jueces en funciones",
+                                             "Número fijo"], horizontal=True)
+        fijo = st.number_input("Número fijo de votos", 1, 9, 3) if regla == "Número fijo" else 3
+        t = an.margen_regla(sel, "absoluta" if regla.startswith("Mayoría") else "fijo", fijo)
+        st.dataframe(t, hide_index=True, width="stretch")
+        _descarga(st, t, "margen_regla.csv", "d3")
+        st.subheader("Clase del voto que encabeza, por año (M67)")
+        r = tabla_mayoria(sel)
+        st.dataframe(r, hide_index=True, width="stretch")
+        _descarga(st, r, "mayoria_por_anio.csv", "d3b")
+
+    # 4 ── acuerdo entre pares ─────────────────────────────────────────────────
+    with pest[3]:
+        _que_cuenta(st, "ver qué jueces quedan del mismo lado de la decisión y cómo cambia "
+                    "entre integraciones o períodos (usá los filtros de la izquierda).",
+                    "Para cada par de titulares, los fallos del recorte que firmaron los dos. "
+                    "Mismo lado: los dos con la decisión (mayoría o según su voto) o los dos en "
+                    "disidencia total. Si uno firma en disidencia parcial, el fallo no cuenta para ese "
+                    "par. **No mide coincidencia de fundamentos:** dos jueces que votan por separado "
+                    "quedan del mismo lado aunque razonen distinto, y dos disidentes pueden disentir "
+                    "por razones distintas.")
+        minimo = st.number_input("Mínimo de fallos juntos", 1, 5000, 30, step=10)
+        pares = an.acuerdo_pares(f, minimo)
+        st.dataframe(an.matriz(pares), width="stretch")
+        st.dataframe(pares.sort_values("% mismo lado") if len(pares) else pares,
+                     hide_index=True, width="stretch")
+        _descarga(st, pares, "acuerdo_pares.csv", "d4")
+
+    # 5 ── tamaño de la mayoría ────────────────────────────────────────────────
+    with pest[4]:
+        _que_cuenta(st, "ver con cuántas firmas se arma el voto que encabeza cuando la Corte "
+                    "no es unánime.",
+                    "Fallos no unánimes del recorte. Cabeza de N: N jueces firman sin calificador el "
+                    "voto que encabeza. Cabeza / firmantes: esa cantidad sobre todos los que firman "
+                    "el fallo, en promedio. Tabla M67 del repo.")
+        t = an.tamanio_mayoria(sel)
+        st.dataframe(t, hide_index=True, width="stretch")
+        _descarga(st, t, "tamanio_mayoria.csv", "d5")
+
+    # 6 ── conjueces ───────────────────────────────────────────────────────────
+    with pest[5]:
+        _que_cuenta(st, "ver cuándo y con cuántos titulares en funciones la Corte se integra "
+                    "con conjueces.",
+                    "Con conjuez: firma al menos un conjuez. Titulares en funciones: los de la fecha "
+                    "del fallo, cuando se puede saber.")
+        a, b, c = an.conjueces(f, sel)
+        st.dataframe(a, hide_index=True, width="stretch")
+        st.dataframe(b, hide_index=True, width="stretch")
+        st.dataframe(c, hide_index=True, width="stretch")
+        _descarga(st, c, "conjueces.csv", "d6")
+
+    # 7 ── resumen ─────────────────────────────────────────────────────────────
+    with pest[6]:
+        _que_cuenta(st, "las cifras agregadas del recorte, para comparar con otras tablas "
+                    "publicadas (por ejemplo, disidencia por juez con mínimo de firmados).",
+                    "Las mismas definiciones de las otras pestañas, sumadas en todo el recorte. "
+                    "Intervalos de Wilson al 95 %.")
+        minimo_r = st.number_input("Mínimo de fallos firmados", 1, 5000, 100, step=50)
+        for titulo, t, clave in [
+                ("Posición de cada juez", tabla_disidencias(sel, None, None, minimo_r), "r1"),
+                ("Titulares que no firman", tabla_ausencias(sel, None, None, minimo_r), "r2"),
+                ("Unanimidad por año", tabla_unanimidad(sel), "r3"),
+                ("Cuántos jueces firman, por año", tabla_integracion(sel), "r4")]:
+            st.subheader(titulo)
+            st.dataframe(t, hide_index=True, width="stretch")
+            _descarga(st, t, f"{clave}.csv", clave)
 
 
 if __name__ == "__main__":
