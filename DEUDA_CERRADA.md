@@ -205,6 +205,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B207 — Fallos impresos que el parser corta antes de tiempo y clasifica como sumario — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B196 — Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B206 — Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B090 — Tier 5: fallback para sin_dispositivo con dispositivo embebido — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3231,6 +3232,58 @@ Ninguno registrado.
 **Regla F (parser v47.9, `_b206_mismo_nombre`).** En la primera pasada, si la primera línea útil después del fin real del caso anterior dice el nombre del índice con las mismas palabras (sin orden ni puntuación), el caso empieza ahí. No actúa si en las 80 líneas siguientes aparece otra línea, o un par de líneas, con un nombre del índice: el índice da dos causas en la página (B152). La primera versión del PoC, sin esa guarda, movía 345_p380 y 347_p824 a la carátula de la otra causa.
 **Efecto.** 329_p3221 empieza en su carátula (gana dictamen, 3.692 palabras), 330_p5294 en "L. A. L." (pierde el final de 330_p5292). La regla mueve además siete comienzos, leídos uno por uno: 331_p427 empezaba en el dispositivo, la firma y el pie de 331_p423 (L15908-15916) y ahora en su carátula (L15917); 333_p935, 341_p1768 y 329_p4339 empiezan en su carátula (antes en el segundo renglón, en una nota al pie y en el encabezado de página); 346_p969 incluye su carátula y la nota "(*) Sentencia del … Ver fallo" y pasa de `sumario_editorial` a `sumario_con_link`; en 329_p3917 y 333_p1789 el comienzo no cambia y solo cambia `status_localizacion`.
 **Resultado.** `medir_b206.py` da 0 fallos con la firma del anterior y 0 casos con una firma huérfana después del bloque. Flip-set total de la v47.9: 17 entradas.
+
+### B090 — Tier 5: fallback para sin_dispositivo con dispositivo embebido — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: Tier 5 en parser v47.11: los 15 fallos sin_dispositivo recuperan el dispositivo; residuales en B211 y B212
+
+Encabezado del archivo `deuda/B090.md` al cierre:
+
+- codigo: B090
+- titulo: "Tier 5: fallback para sin_dispositivo con dispositivo embebido"
+- estado: "diseñada"
+- componente: parser
+- variables: [outcome]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "15 fallos con outcome sin_dispositivo en v47.10; 0 en v47.11"
+- magnitud_parser: v47.11
+- magnitud_sesion: H244
+- sesiones: [H072, H233, H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Tier 5 diseñado, sin PoC. **Control sobre el código o los datos (v45.0).** 330_p1172, 330_p2794 y 343_p473 siguen sin_dispositivo; 344_p776 pasó a competencia.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B090 — Tier 5: fallback para sin_dispositivo con dispositivo embebido
+
+**Componente:** parser (detección de dispositivo).
+**Origen / fuente del diagnóstico:** H072, revisión manual B086 residuales.
+**Causa raíz:** fallos cortos donde el dispositivo está integrado en el
+considerando sin fórmula introductoria ("Por ello", "tribunal resuelve").
+Patrones: "deberá entender" (competencia), "declárase competente",
+"declárase operada la perención" (caducidad).
+**Casos testigo:** 330_p1172, 330_p2794, 343_p473, 344_p776.
+**Diseño propuesto:** Tier 5 que solo corre cuando por_ello_idx sigue
+None después de Tiers 1-4. Buscar patrones embebidos con firma validada.
+Sin riesgo de desplazar dispositivo correcto (no hay ninguno que
+desplazar). Guarda opcional de wc bajo.
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Estado del fix:** diseñado, PoC pendiente.
+**Referencias cruzadas:** H072. B086.
+
+###### H244-29 — Cierre (parser v47.11, Tier 5)
+
+**Pedido del operador:** pendiente 4 del traspaso. En la v47.10 quedaban 15 fallos con `outcome` `sin_dispositivo`, leídos todos en el tomo. Tres causas: 9 con la decisión dentro del considerando sin fórmula de apertura ("devuélvanse", "se declara que deberá entender", "corresponde dejar sin efecto", "declárase operada la perención", "fíjase la audiencia", "estese a la remisión"); 4 con "Por lo tanto" (329_p4590, 333_p1140, 343_p720, 346_p1068), descartada como fórmula general porque es argumental en la mayoría de los fallos; 2 con "se resuelve" a mitad de renglón (343_p473, 344_p997).
+**Arreglo (parser v47.11, `_cand_t5`).** Tier 5 en `resolver_dispositivo`, solo si los tiers 1 a 4 no dieron dispositivo, así que no desplaza ninguno. Lee esas fórmulas en cualquier parte del renglón, con la firma validada por `_barrer` como los demás. Opción 2 del operador: el patrón `caducidad` del dispositivo acepta "perención" y no toma el aviso "evitar que se declare la caducidad" (329_p991 difiere la queja).
+**PoC antes de implementar:** cambian exactamente los 15; ningún otro `outcome` del corpus. Quedan competencia 3 (329_p3444, 330_p1172, 340_p812), caducidad 2 (330_p2792, 330_p2794), hace lugar 1 (343_p720), desestima 1 (346_p1068) y otro 8. Los residuales van aparte: 343_p473 en B211 y 344_p997 en B212.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

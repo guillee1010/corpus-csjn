@@ -3554,7 +3554,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 329_p991,329,header_pagina,1,5,7,3,7
 329_p991,329,sumario,2,8,12,5,56
 329_p991,329,apertura,1,13,13,1,5
-329_p991,329,cuerpo,1,14,28,15,154
+329_p991,329,cuerpo,1,14,21,8,82
+329_p991,329,dispositivo,1,22,28,7,72
 329_p991,329,firma,1,29,30,2,17
 329_p991,329,epilogo,1,31,35,5,45
 329_p993,329,residuo_caso_anterior,1,0,0,1,5
@@ -11948,9 +11949,10 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 329_p3444,329,firma,1,3,3,1,3
 329_p3444,329,sumario,1,4,26,23,246
 329_p3444,329,apertura,1,27,27,1,5
-329_p3444,329,cuerpo,1,28,32,5,33
+329_p3444,329,cuerpo,1,28,30,3,22
+329_p3444,329,dispositivo,1,31,32,2,11
 329_p3444,329,header_pagina,2,33,35,3,7
-329_p3444,329,cuerpo,2,36,43,8,96
+329_p3444,329,dispositivo,2,36,43,8,96
 329_p3444,329,firma,2,44,45,2,17
 329_p3445,329,residuo_caso_anterior,1,0,0,1,10
 329_p3445,329,sumario,1,1,19,19,178
@@ -15911,7 +15913,7 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 329_p4590,329,header_pagina,1,30,32,3,7
 329_p4590,329,cuerpo,2,33,73,41,438
 329_p4590,329,header_pagina,2,74,76,3,7
-329_p4590,329,cuerpo,3,77,84,8,83
+329_p4590,329,dispositivo,1,77,84,8,83
 329_p4590,329,firma,1,85,86,2,17
 329_p4592,329,residuo_caso_anterior,1,0,0,1,7
 329_p4592,329,sumario,1,1,5,5,48
@@ -25442,9 +25444,10 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 330_p1172,330,header_pagina,2,46,48,3,7
 330_p1172,330,dictamen,2,49,69,21,226
 330_p1172,330,apertura,1,70,70,1,5
-330_p1172,330,cuerpo,1,71,78,8,72
+330_p1172,330,cuerpo,1,71,73,3,20
+330_p1172,330,dispositivo,1,74,78,5,52
 330_p1172,330,header_pagina,3,79,81,3,7
-330_p1172,330,cuerpo,2,82,83,2,12
+330_p1172,330,dispositivo,2,82,83,2,12
 330_p1172,330,firma,1,84,85,2,17
 330_p1175,330,residuo_caso_anterior,1,0,0,1,4
 330_p1175,330,sumario,1,1,11,11,110
@@ -27193,7 +27196,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 330_p1642,330,apertura,1,7,7,1,5
 330_p1642,330,cuerpo,1,8,13,6,51
 330_p1642,330,header_pagina,1,14,16,3,7
-330_p1642,330,cuerpo,2,17,21,5,61
+330_p1642,330,cuerpo,2,17,18,2,23
+330_p1642,330,dispositivo,1,19,21,3,38
 330_p1642,330,firma,1,22,24,3,24
 330_p1643,330,residuo_caso_anterior,1,0,1,2,14
 330_p1643,330,sumario,1,2,15,14,155
@@ -31023,7 +31027,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 330_p2792,330,sumario,1,1,11,11,105
 330_p2792,330,header_pagina,1,12,14,3,7
 330_p2792,330,apertura,1,15,15,1,5
-330_p2792,330,cuerpo,1,16,59,44,199
+330_p2792,330,cuerpo,1,16,52,37,123
+330_p2792,330,dispositivo,1,53,59,7,76
 330_p2792,330,firma,1,60,61,2,12
 330_p2792,330,epilogo,1,62,66,5,40
 330_p2793,330,residuo_caso_anterior,1,0,0,1,5
@@ -31036,7 +31041,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 330_p2793,330,residuo_caso_anterior,2,25,39,15,0
 330_p2794,330,residuo_caso_anterior,1,0,0,1,3
 330_p2794,330,apertura,1,1,1,1,5
-330_p2794,330,cuerpo,1,2,14,13,161
+330_p2794,330,cuerpo,1,2,8,7,90
+330_p2794,330,dispositivo,1,9,14,6,71
 330_p2794,330,firma,1,15,16,2,19
 330_p2795,330,residuo_caso_anterior,1,0,0,1,7
 330_p2795,330,sumario,1,1,27,27,332
@@ -60772,7 +60778,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 333_p1140,333,apertura,1,26,27,2,8
 333_p1140,333,cuerpo,1,28,46,19,169
 333_p1140,333,header_pagina,2,47,49,3,7
-333_p1140,333,cuerpo,2,50,83,34,354
+333_p1140,333,cuerpo,2,50,79,30,312
+333_p1140,333,dispositivo,1,80,83,4,42
 333_p1140,333,firma,1,84,86,3,14
 333_p1140,333,header_pagina,3,87,89,3,7
 333_p1140,333,firma,2,90,92,3,23
@@ -62463,7 +62470,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 333_p1732,333,header_pagina,2,48,50,3,7
 333_p1732,333,dictamen,2,51,66,16,175
 333_p1732,333,apertura,1,67,68,2,8
-333_p1732,333,cuerpo,1,69,76,8,79
+333_p1732,333,cuerpo,1,69,72,4,36
+333_p1732,333,dispositivo,1,73,76,4,43
 333_p1732,333,firma,1,77,79,3,20
 333_p1735,333,residuo_caso_anterior,1,0,26,27,300
 333_p1735,333,header_pagina,1,27,29,3,7
@@ -86165,7 +86173,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 340_p812,340,dictamen,2,58,89,32,362
 340_p812,340,header_pagina,3,90,92,3,7
 340_p812,340,apertura,1,93,93,1,5
-340_p812,340,cuerpo,1,94,103,10,90
+340_p812,340,cuerpo,1,94,97,4,31
+340_p812,340,dispositivo,1,98,103,6,59
 340_p812,340,firma,1,104,105,2,16
 340_p815,340,sumario,1,0,12,13,108
 340_p815,340,header_pagina,1,13,15,3,7
@@ -95503,7 +95512,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 342_p93,342,epilogo,1,164,172,9,96
 342_p98,342,residuo_caso_anterior,1,0,8,9,68
 342_p98,342,apertura,1,9,9,1,5
-342_p98,342,cuerpo,1,10,22,13,125
+342_p98,342,cuerpo,1,10,19,10,105
+342_p98,342,dispositivo,1,20,22,3,20
 342_p98,342,firma,1,23,24,2,16
 342_p99,342,residuo_caso_anterior,1,0,8,9,87
 342_p99,342,sumario,1,9,31,23,235
@@ -103002,7 +103012,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 343_p473,343,dictamen,2,70,103,34,345
 343_p473,343,header_pagina,3,104,106,3,7
 343_p473,343,apertura,1,107,107,1,5
-343_p473,343,cuerpo,1,108,123,16,164
+343_p473,343,cuerpo,1,108,109,2,10
+343_p473,343,dispositivo,1,110,123,14,154
 343_p473,343,firma,1,124,125,2,13
 343_p476,343,residuo_caso_anterior,1,0,6,7,56
 343_p476,343,header_pagina,1,7,9,3,7
@@ -103645,7 +103656,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 343_p720,343,header_pagina,1,29,31,3,7
 343_p720,343,cuerpo,2,32,66,35,375
 343_p720,343,header_pagina,2,67,69,3,7
-343_p720,343,cuerpo,3,70,101,32,380
+343_p720,343,cuerpo,3,70,94,25,297
+343_p720,343,dispositivo,1,95,101,7,83
 343_p720,343,firma,1,102,103,2,14
 343_p720,343,epilogo,1,104,107,4,26
 343_p720,343,header_pagina,3,108,110,3,7
@@ -110786,9 +110798,10 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 344_p997,344,header_pagina,2,69,71,3,7
 344_p997,344,cuerpo,2,72,110,39,422
 344_p997,344,header_pagina,3,111,113,3,7
-344_p997,344,cuerpo,3,114,151,38,379
+344_p997,344,cuerpo,3,114,147,34,357
+344_p997,344,dispositivo,1,148,151,4,22
 344_p997,344,header_pagina,4,152,154,3,7
-344_p997,344,cuerpo,4,155,181,27,273
+344_p997,344,dispositivo,2,155,181,27,273
 344_p997,344,firma,1,182,183,2,16
 344_p997,344,epilogo,1,184,187,4,34
 344_p997,344,header_pagina,5,188,190,3,7
@@ -125114,7 +125127,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 346_p1068,346,apertura,1,17,17,1,5
 346_p1068,346,cuerpo,1,18,52,35,363
 346_p1068,346,header_pagina,2,53,55,3,7
-346_p1068,346,cuerpo,2,56,65,10,104
+346_p1068,346,cuerpo,2,56,60,5,50
+346_p1068,346,dispositivo,1,61,65,5,54
 346_p1068,346,firma,1,66,67,2,11
 346_p1070,346,residuo_caso_anterior,1,0,11,12,118
 346_p1070,346,sumario,1,12,13,2,11
