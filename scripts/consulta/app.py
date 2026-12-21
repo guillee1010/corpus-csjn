@@ -245,7 +245,7 @@ def _que_cuenta(st, para, texto):
 
 AVISO_ANIOS = ("Faltan 2012 y 2013, porque los tomos 335 y 336 están fuera del corpus (sus "
                "firmas son imagen). Los años anteriores a 2006 son fallos cuya fecha leída es la "
-               "de un precedente transcripto, y por eso el período arranca en 2006.")
+               "de un precedente transcripto. Por eso el período arranca en 2006.")
 
 
 def main():
@@ -260,7 +260,7 @@ def main():
     casos = st.cache_data(ttl=3600)(an.preparar)(casos)
     parser = man.get("pipeline_scripts", {}).get("parser.py", "?")
     st.caption(f"Fuente: [corpus-csjn en GitHub](https://github.com/{REPO}), rama main "
-               f"(commit {commit}, parser v{parser}, sello del {man.get('generated_at', '?')[:10]}), "
+               f"(commit {commit}, parser v{parser}, sello del {man.get('generated_at', '?')[:10]}) "
                f"y el dataset [corpus-csjn en Harvard Dataverse]({DOI}) (Rubinetti, 2026). "
                "La app lee el repo, que va por delante del dataset publicado. La V6 del dataset "
                "(parser 47.0) está en revisión en Dataverse, así que estas cifras pueden diferir "
@@ -401,7 +401,7 @@ def main():
                     "Mismo lado: los dos con la decisión (mayoría o según su voto) o los dos en "
                     "disidencia total. Si uno firma en disidencia parcial, el fallo no cuenta para ese "
                     "par. **No mide coincidencia de fundamentos:** dos jueces que votan por separado "
-                    "quedan del mismo lado aunque razonen distinto, y dos disidentes pueden disentir "
+                    "quedan del mismo lado aunque razonen distinto. Dos disidentes también pueden disentir "
                     "por razones distintas.")
         minimo = st.number_input("Mínimo de fallos juntos", 1, 5000, 30, step=10)
         pares = an.acuerdo_pares(f, minimo)
