@@ -1893,7 +1893,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p419,Carlos Alberto Oviedo,,,,no,epilogo,epilogo:recurso
 331_p422,Ricardo Constantino Cacchione,,,,no,epilogo,epilogo:recurso
 331_p423,Roberto Felipe Rosales,penal,,,no,epilogo,epilogo:recurso
-331_p427,Roberto Felipe Rosales,penal,,,no,epilogo,epilogo:recurso
+331_p427,,,,,,sin_epilogo,sin_zona
 331_p430,ANSeS,,Luisa Esther Bidegain,,no,epilogo,epilogo:recurso+traslado
 331_p432,Nilda Eulalia Duarte,,ANSeS,,no,epilogo,epilogo:recurso+traslado
 331_p434,el,penal,,,no,caratula,caratula:recurso
@@ -5279,7 +5279,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 346_p944,,,,,,epilogo,sin_marcador_recurso
 346_p960,Instituto Nacional de Investigación y Desarrollo Pesquero,demandada,,,no,epilogo,epilogo:recurso
 346_p965,,,,,,sin_epilogo,sin_zona
-346_p969,,,,,,no_aplica,tipo_entrada=sumario_editorial
+346_p969,,,,,,no_aplica,tipo_entrada=sumario_con_link
 346_p970,entonces titular de la Procuración General de la Nación,penal,Universidad Nacional de La Matanza,,no,epilogo,epilogo:recurso+traslado
 346_p1015,,,,,,epilogo,sin_marcador_recurso
 346_p1039,La Segunda Aseguradora de Riesgos del Trabajo S.A.,,La Segunda Aseguradora de Riesgos del Trabajo S.A.,,si,epilogo,epilogo:recurso+traslado

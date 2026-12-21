@@ -203,6 +203,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B209 — El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B164 — 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración) — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B207 — Fallos impresos que el parser corta antes de tiempo y clasifica como sumario — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B196 — Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B206 — Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3105,6 +3107,130 @@ Ninguno registrado.
 **Regla D (parser v47.8, `_b207_regla_d`).** Después de las reglas A y B, si la pista fue `sumario_siguiente` o `marcador_apertura_siguiente` y el bloque (desde el comienzo refinado) no tiene una línea FALLO DE LA CORTE SUPREMA, se busca la siguiente hacia adelante y la primera firma de juez después de ella; el fin pasa al final de esa firma. No actúa si la carátula del caso siguiente aparece en el bloque o antes del FALLO. Después de la firma sigue por los votos y disidencias impresos (encabezado reconocido y firma después de su texto).
 **PoC.** La primera versión sumaba 348_p53, un `sumario_con_link` cuyo bloque ya contenía la carátula de 348_p54 (LibroVol348-1.md L2073): la guarda de carátula dentro del bloque lo dejó afuera. La segunda cortaba 344_p1211 en el segundo renglón del encabezado de la disidencia; con la firma pedida después del texto, toma la disidencia completa. Versión final: cambian exactamente las 11, ninguna otra entrada, y los diez CSV de la rama son iguales al PoC.
 **Efecto.** Las 11 pasan de `sumario_editorial` a fallo con fecha, firma y resultado leídos en el tomo. Fallos 5.726 → 5.737, `sumario_editorial` 33 → 22. `medir_b207.py` queda con las 3 `sumario_con_link` de B192, que no son de esta deuda.
+
+### B196 — Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser v47.9 (regla E) mete en el bloque los votos y disidencias impresos después de la firma; los 8 fallos medidos los toman y medir_b206 queda sin firmas sueltas.
+
+Encabezado del archivo `deuda/B196.md` al cierre:
+
+- codigo: B196
+- titulo: "Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo"
+- estado: abierta
+- componente: parser
+- variables: [texto_voto]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "8 fallos, 9 encabezados"
+- magnitud_parser: v47.0
+- magnitud_sesion: H244
+- sesiones: [H227, H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H227).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B196 — Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo
+
+**Componente:** parser (`detectar_fin_real`).
+**Origen / fuente del diagnóstico:** H227 (auditoría FABLE-03, hallazgo N2; generaliza el residual de B019).
+**Causa raíz:** sin diagnosticar en detalle; en 5 de los 7 el voto arranca en la página siguiente, detrás del header de página, y la cascada corta en la firma.
+**Diagnóstico / evidencia:** headers `_hdr_tipo_wrap` entre `linea_fin_real` y el inicio de la entrada siguiente (`u2_b019_d_voto_fuera_de_bloque.csv`): 8 headers en 7 fallos, todos leídos. 338_p1060 (LibroVol338.2 L15307), 329_p5210 (LibroVol329.4 L12746 y L12831), 342_p1426 (LibroVol342-2 L5029), 343_p1646 (LibroVol343-3 L7917), 344_p1030 (LibroVol344-1 L40073), 345_p1205 (LibroVol345-2 L12723), 347_p1891 (LibroVol347-2 L29282). Las posiciones están bien por el calificador de la firma; se pierden `texto_voto`, `n_disidencias`/`n_votos_svoto` y `wc_votos`.
+**Constancia H244 (parser v47.0):** `medir_b206.py` (firma de juez después de `linea_fin_real`, antes del caso siguiente) encuentra los 7 y uno más, 345_p849 (LibroVol345-1 L33279). Ahí la disidencia de Rosenkrantz arranca detrás del encabezado de página y su encabezado ocupa dos líneas ("Doctor Don Carlos" / "Fernando Rosenkrantz"). El detector de H227 no la contó y no está verificado por qué. Los ocho están leídos en el tomo. En 344_p1030, 345_p849 y 347_p1891 el voto empieza en la página siguiente; en 345_p1205 empieza en la línea siguiente a la firma, sin cambio de página.
+**Estado de verificación:** `confirmado_cuantificado` (8).
+**Estado del fix:** no diseñado. Candidato: extender `linea_fin_real` cuando lo que sigue a la firma, saltando header de página, es un header de voto de un juez del panel con calificador. Menos de 10 y no mueve posiciones: solo junto con otro ciclo de frontera.
+**Referencias cruzadas:** B019, B060. H227.
+
+##### H244-27 — Arreglo en parser v47.9 (regla E)
+
+**Pedido del operador:** cerrar B206 (H244-27), que lista estos fallos como firmas sueltas después del bloque.
+**Regla E (parser v47.9, `_b206_seguir_votos`).** Después de B019, si el bloque termina en una firma de juez, se saltean los renglones del encabezado de página y, si viene un encabezado de voto o disidencia (`_hdr_tipo_wrap`), el fin pasa a la firma que sigue al texto de ese voto; se repite mientras siga otro. No pasa la carátula del caso siguiente ni un FALLO DE LA CORTE SUPREMA. Es el mismo tramo que la regla D de B207 usaba para 344_p1211.
+**Efecto (PoC, flip-set exacto).** Los 8 fallos de esta deuda toman su voto o disidencia y nada más cambia por esta regla: 329_p5210 (voto de Petracchi y disidencia, fin L12744 → L12839), 338_p1060 (voto de Maqueda, L15305 → L15340), 342_p1426 (disidencia de Highton de Nolasco y Rosatti, L5023 → L5038; además lee su tribunal de origen), 343_p1646 (disidencia de Rosatti, L7911 → L7923), 344_p1030 (disidencia de Rosenkrantz, L40067 → L40080), 345_p849 (disidencia de Rosenkrantz, L33274 → L33289), 345_p1205 (disidencia de Rosatti, L12721 → L12733) y 347_p1891 (disidencia de Rosatti y Maqueda, L29276 → L29292). Las posiciones no cambian, porque la firma de la mayoría ya traía los calificadores.
+
+### B206 — Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser v47.0 a v47.9 (comienzo corrido, reglas B, E y F): medir_b206 da 0 fallos con la firma del anterior y 0 firmas huérfanas; las entradas leídas en el tomo están en la deuda.
+
+Encabezado del archivo `deuda/B206.md` al cierre:
+
+- codigo: B206
+- titulo: "Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena"
+- estado: parcial
+- componente: cruzador
+- variables: [jueces, jueces_conocidos, n_jueces, n_titulares, posiciones, is_full_bench, titulares_ausentes]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; 331_p1468 con su firma desde v47.6"
+- magnitud_parser: v47.6
+- magnitud_sesion: H244
+- sesiones: [H243, H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B206 — Firma ajena por el comienzo corrido del fallo
+
+**Origen:** H243, lectura en el tomo de los 5 fallos del pool de M55 (menos de 3 firmas leídas) pedida por el operador antes de publicar la versión 6.0.
+**Diagnóstico:** el catálogo ubica el comienzo del fallo en la página del índice, y en esa página todavía termina el fallo anterior. La línea de inicio de `fallos_localizados.csv` cae entonces en el final del anterior, y el parser lee como firma la del anterior o la de una disidencia o un voto suyo. Casos leídos:
+- 329_p2063 (Rojas c/ Liberty ART): lee la disidencia de Fayt y Zaffaroni de 329:2062 (LibroVol329.2.md L26311-26319). La firma propia está en la p. 2064 (L26344-26345): Petracchi, Highton, Maqueda, Zaffaroni y Lorenzetti.
+- 331_p1468 (San Juan c/ AFIP): lee el final del voto de Lorenzetti en 331:1455 (LibroVol331.2.md L17747). El fallo sigue hasta la p. 1479 y su firma (L18186-18188: Lorenzetti, Highton, Fayt, Petracchi, Maqueda y Zaffaroni) cae en el rango de 331_p1478.
+- 339_p270: el fallo sigue en la p. 272 y su firma (LibroVol339.1.md L10014-10015: Lorenzetti, Highton y Maqueda, toda la Corte en marzo de 2016) cae en el rango de 339_p272.
+- 345_p599 (Villafañe c/ BTF Media): el tomo publica solo los sumarios y remite a la Secretaría de Jurisprudencia; el parser lee el final de 345:583 (LibroVol345-1.md L22949, "Horacio Rosatti - Juan Carlos Maqueda").
+**Efecto medido:** en los cuatro, la firma leída tiene 1 o 2 jueces. Con parser v46.1, 339_p270 daba `is_full_bench` 0 y el valor real es 1; 345_p599 no tiene firma impresa; en 329_p2063 y 331_p1468 el 0 era correcto pero `titulares_ausentes` no. Los cuatro pasan a `_meta/jueces/is_full_bench_vacio.csv` (decisión del operador, H243-09). Las demás columnas que salen de la firma (`jueces`, `n_jueces`, `n_titulares`, posiciones) siguen mal en los cuatro.
+**Sin medir:** los vecinos que reciben una firma completa ajena (por ejemplo, el rango de 339_p272 contiene la firma de 339_p270) no se detectan con el invariante de quórum (M55) y no están contados.
+**Estado del fix:** no diseñado. El arreglo de fondo es ubicar el comienzo real del fallo dentro de la página (carátula o "FALLO DE LA CORTE SUPREMA") y no solo la página del índice. Medir primero cuántos rangos empiezan antes de la carátula del fallo.
+**Referencias cruzadas:** M55, B156, B205, B186. H243.
+
+##### H244 — Medición, arreglo en parser v47.0 y correcciones a lo anotado en H243
+
+**Medición (parser v46.1).** `scripts/validacion/medir_b206.py` v0.1 ubica en el tomo la firma que leyó el parser (`firma_raw`, comparada solo en letras y dígitos) y marca el fallo si esa firma cae dentro del rango del caso anterior. Da 16 fallos. M55 (control de quórum) veía 3 (329_p2063, 331_p1468, 345_p599). Leídos en el tomo:
+- 9 entradas sin fallo impreso, con solo los sumarios y la nota "(*) Sentencia del … Ver" que remite a la Secretaría de Jurisprudencia, contadas como fallos con la firma del anterior: 345_p154, 345_p296, 345_p378, 345_p599, 346_p1086, 346_p1241, 348_p60, 348_p259 y 348_p473. Seis tenían `is_full_bench` 1.
+- 7 fallos reales con la firma del anterior: 329_p472 (carátula L17820, firma propia L17844-17845), 329_p988 (L37333, firma L37358-37360), 329_p2063 (firma L26343-26344), 329_p3917 (carátula L37177), 329_p4769 (L69374, firma L69403-69404), 331_p1468 (firma L18185-18187) y 332_p1624 (L27123, firma L27272-27273). En los siete `is_full_bench` daba 0 igual; estaban mal jueces, ausentes, resultado y fecha.
+
+**Causa común.** El caso anterior extiende su `linea_fin_real` hasta la carátula de este (pista `caratula_siguiente` o `sumario_siguiente`), pero este no encuentra su título (ancla `catalogo` o `vistos`), arranca en el encabezado de página y `detectar_fin_real`, que corre antes de refinar el comienzo, corta en la firma del anterior.
+
+**Correcciones a H243.** 339_p270 no es B206: el parser lee como firma el considerando 2°, donde la parte recusa a Lorenzetti, Highton y Maqueda (B169). Su firma propia (LibroVol339.1.md L10014-10015) está en su rango y el valor real de `is_full_bench` es 1. Sigue en la tabla de vacíos con el motivo corregido. La firma de 331_p1468 está en la p. 1478, no en la 1479.
+
+**Arreglo (parser v47.0, decisión del operador H244 opción 1, después del PoC).** Si el caso anterior del mismo archivo ya extendió su fin hasta este caso, el título de este no se encuentra y la línea siguiente al fin del anterior parece carátula (`_es_caratula_v2`), la delimitación se repite una vez arrancando en esa línea. Sin la guarda de carátula, 330_p1179 y 346_p1521 perdían su carátula, que el anterior ya se había quedado. PoC (parser 46.1 sin tocar con `fallos_localizados.csv` corrido; H244/poc_inicio.py modo guarda): 28 casos, 0 fuera; los 10 CSV del parser 47.0 byte-idénticos al brazo B. Los 9 pasan a sumario (fallos 5.732 → 5.723), 6 de los 7 toman su firma y 12 fallos más pierden el final del anterior (palabras, epílogo y recurrente pasan a ser los propios). `medir_b206.py` da 0 con v47.0.
+
+**Tabla de vacíos (H244, después del regolden v47.0).** Con v47.0 345_p599 es `sumario_editorial` y el parser aplica `_meta/jueces/is_full_bench_vacio.csv` solo a los fallos, así que su fila no actuaba y el parser avisaba en cada corrida ("nombra 345_p599, que no es un fallo de esta corrida"). El aviso ya salía en el PoC. Se sacó la fila y los 10 CSV quedan idénticos al golden (check_regresion), sin el aviso.
+
+**Resto abierto.** 331_p1468 queda sin firma (`n_jueces` 0): su firma propia queda fuera del alcance de `detectar_fin_real`. Sigue en `_meta/jueces/is_full_bench_vacio.csv`. El problema inverso, fallos impresos cortados antes y clasificados como sumario, queda en B207.
+
+##### H244-24 — 331_p1468 con su firma (parser v47.6, regla B)
+
+**Causa leída.** El índice ubica a 331_p1478 (Fioroni) en la p. 1478, pero empieza en la p. 1479 (LibroVol331.2.md L18192, base 0). El límite de búsqueda del fin de 331_p1468 es el encabezado de la p. 1478 más 50 líneas (L18173), antes de su firma (L18185-18187), y el parser daba `fin_no_detectado`.
+**Regla B (parser v47.6).** Si no se encontró el fin y hay un encabezado de página siguiente, la búsqueda se repite una vez con el encabezado de la página que sigue, y solo se acepta si encuentra la carátula del caso siguiente o la firma del propio. La primera versión del PoC aceptaba cualquier pista y movía el fin de 8 `sumario_con_link`; con la restricción no cambia ninguna otra entrada.
+**Efecto.** 331_p1468 toma su firma (6 jueces: Lorenzetti, Highton de Nolasco, Fayt, Petracchi, Maqueda y Zaffaroni), su fin pasa a L18191 y su resultado a `hace_lugar`. Su fila de `_meta/jueces/is_full_bench_vacio.csv` (motivo "firma ajena") ya no corresponde y se sacó: `is_full_bench` pasa de vacío a 0 y `titulares_ausentes` a Argibay. El epílogo queda incompleto: tiene "Profesionales intervinientes" y le faltan los nombres de la actora y la demandada.
+**Lo que queda.** `medir_b206.py` v0.2 da 0 fallos con la firma del anterior. Los casos con una firma de juez huérfana después del bloque bajan de 24 a 19: 10 son los `sumario_editorial` de B207 y 9 son fallos con firma propia (329_p3218, 329_p5210, 338_p1060, 342_p1426, 343_p1646, 344_p1030, 345_p849, 345_p1205, 347_p1891) que no se leyeron en el tomo. La deuda sigue parcial hasta leer esos 9.
+
+##### H244-26 — Firmas sueltas después de la regla D de B207 (parser v47.8)
+
+`medir_b206.py` da 0 fallos con la firma del anterior y 9 casos con una firma huérfana después del bloque (eran 19): los 10 `sumario_editorial` de B207 la recuperaron. Quedan los 9 fallos sin leer de la constancia anterior. Además, el bloque de 330_p5294 empieza en LibroVol330.4.md L37531, dentro del dispositivo y la firma de 330_p5292 (L37532-37538); lee su propia firma, pero su texto incluye esos renglones del anterior.
+
+##### H244-27 — Cierre (parser v47.9, reglas E y F)
+
+**Pedido del operador:** cerrar B206 con PoC antes de implementar.
+**Lectura en el tomo de las 9 firmas sueltas y de 330_p5294 (base 0).**
+- 8 son votos o disidencias impresos después de la firma del fallo (B196): 329_p5210, 338_p1060, 342_p1426, 343_p1646, 344_p1030, 345_p849, 345_p1205 y 347_p1891. Los arregla la regla E (ver B196).
+- 329_p3218 no tenía una firma suelta: "ANTONIO BOGGIANO" (LibroVol329.3.md L9694) es la carátula del caso siguiente, 329_p3221 (Boggiano, Antonio). Ese fallo empezaba en L9734, en el medio de su dictamen, donde se cita su carátula, y perdía la carátula, los sumarios y el comienzo del dictamen (L9694-9733).
+- 330_p5294 empezaba en L37531, dentro del dispositivo y la firma de 330_p5292 (L37532-37538). Su carátula "L. A. L." (L37539) no pasa `_es_caratula_v2`, así que la regla de la v47.0 no actuaba.
+**Regla F (parser v47.9, `_b206_mismo_nombre`).** En la primera pasada, si la primera línea útil después del fin real del caso anterior dice el nombre del índice con las mismas palabras (sin orden ni puntuación), el caso empieza ahí. No actúa si en las 80 líneas siguientes aparece otra línea, o un par de líneas, con un nombre del índice: el índice da dos causas en la página (B152). La primera versión del PoC, sin esa guarda, movía 345_p380 y 347_p824 a la carátula de la otra causa.
+**Efecto.** 329_p3221 empieza en su carátula (gana dictamen, 3.692 palabras), 330_p5294 en "L. A. L." (pierde el final de 330_p5292). La regla mueve además siete comienzos, leídos uno por uno: 331_p427 empezaba en el dispositivo, la firma y el pie de 331_p423 (L15908-15916) y ahora en su carátula (L15917); 333_p935, 341_p1768 y 329_p4339 empiezan en su carátula (antes en el segundo renglón, en una nota al pie y en el encabezado de página); 346_p969 incluye su carátula y la nota "(*) Sentencia del … Ver fallo" y pasa de `sumario_editorial` a `sumario_con_link`; en 329_p3917 y 333_p1789 el comienzo no cambia y solo cambia `status_localizacion`.
+**Resultado.** `medir_b206.py` da 0 fallos con la firma del anterior y 0 casos con una firma huérfana después del bloque. Flip-set total de la v47.9: 17 entradas.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

@@ -1,4 +1,4 @@
-# generado 2026-12-21T02:42Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.3 · cruce_sjconsulta v0.8 · boot 2000 seed 42
+# generado 2026-12-21T03:16Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.3 · cruce_sjconsulta v0.8 · boot 2000 seed 42
 anio,fallos,posiciones,coinciden,acuerdo,kappa,ic95_inf,ic95_sup,panel_igual,panel_distinto,sin_posiciones_corpus,posiciones_estricto,coinciden_estricto,acuerdo_estricto,kappa_estricto,ic95_inf_estricto,ic95_sup_estricto,conjueces_excluidos,misma_pagina_excluidos
 2006,40,245,245,1.0,1.0,1.0,1.0,39,1,0,246,245,0.9959,0.9884,0.9627,1.0,1,0
 2007,43,270,266,0.9852,0.971,0.9323,1.0,43,0,0,270,266,0.9852,0.971,0.9323,1.0,0,0
