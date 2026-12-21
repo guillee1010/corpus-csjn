@@ -9049,7 +9049,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 340_p204,ley,24432,considerando,1
 340_p204,ley,21839,dispositivo,1
 340_p204,ley,24432,dispositivo,1
-340_p204,ley,21839,voto,3
+340_p204,ley,21839,voto,2
 340_p204,ley,24432,voto,1
 340_p207,ley,21839,dispositivo,1
 340_p207,ley,24432,dispositivo,1
@@ -10057,7 +10057,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 341_p1679,ley,19549,considerando,8
 341_p1679,ley,21708,considerando,1
 341_p1679,ley,24522,considerando,2
-341_p1704,ley,8024,voto,1
 341_p1708,ley,12921,dictamen,2
 341_p1708,ley,8024,dictamen,7
 341_p1708,ley,9316,dictamen,13
@@ -10341,7 +10340,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 342_p988,ley,14441,considerando,1
 342_p988,ley,13661,voto,1
 342_p1001,ley,26773,considerando,2
-342_p1001,ley,24240,voto,3
 342_p1004,ley,24240,considerando,2
 342_p1004,ley,12962,dictamen,1
 342_p1004,ley,15348,dictamen,4
@@ -10704,6 +10702,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p264,ley,26422,considerando,1
 343_p264,ley,26546,considerando,2
 343_p264,ley,27360,considerando,1
+343_p264,ley,23982,dispositivo,1
 343_p264,ley,11672,voto,1
 343_p264,ley,23982,voto,4
 343_p264,ley,26546,voto,3
@@ -10722,6 +10721,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p319,ley,16986,dictamen,2
 343_p319,ley,25675,dictamen,1
 343_p334,ley,8573,dictamen,2
+343_p345,ley,27148,dispositivo,1
 343_p373,ley,24051,caratula,1
 343_p373,ley,24051,considerando,5
 343_p373,ley,25675,considerando,2
@@ -11103,8 +11103,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p1784,ley,24557,voto,1
 343_p1794,ley,24557,considerando,1
 343_p1794,ley,24557,voto,1
-343_p1794,ley,24901,voto,1
-343_p1794,ley,26480,voto,1
 343_p1800,ley,24901,considerando,2
 343_p1800,ley,26480,considerando,1
 343_p1827,ley,25713,considerando,1
@@ -11228,7 +11226,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p2145,ley,24557,considerando,2
 343_p2151,ley,14771,considerando,1
 343_p2151,ley,18345,considerando,1
-343_p2151,ley,23696,voto,2
 343_p2151,ley,14771,dictamen,1
 343_p2151,ley,18345,dictamen,1
 343_p2158,ley,23696,dictamen,3
@@ -11792,7 +11789,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p2086,ley,17319,considerando,1
 344_p2086,ley,17319,dictamen,1
 344_p2098,ley,1285,voto,1
-344_p2098,ley,19032,voto,1
 344_p2104,ley,1285,dictamen,1
 344_p2104,ley,19032,dictamen,2
 344_p2109,ley,16986,dictamen,1

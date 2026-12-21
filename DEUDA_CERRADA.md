@@ -207,6 +207,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B206 — Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B090 — Tier 5: fallback para sin_dispositivo con dispositivo embebido — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B188 — `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B211 — El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3325,6 +3327,78 @@ Ninguno registrado.
 **Validador propuesto:** `superficie_u2_b184.py` (H226/) tal cual, clase `sin_juez`. Plan: cerrar junto con B182/B187 en una revisión de patrones de `jueces_csjn.csv` con superficie de radio (todo consumidor de `JUECES_CONOCIDOS`).
 **Estado del fix:** cerrado en el parser 47.13 (H244-31, opción 1 del operador después del PoC). Superficie con 47.12 (grabadora sobre la cadena real, 2.895 encabezados): 12 encabezados sin juez y 9 co-firmantes de votos conjuntos sin leer, todos leídos en el tomo y del mismo juez que firma el fallo. Fix: columna `patron_encabezado` en `_meta/jueces/jueces_csjn.csv`, que el parser suma a la tabla solo para el encabezado del voto (`JUECES_ENCABEZADO`). Descartadas con dato: las variantes en la tabla para todos rompen 329_p3649 ("SANTIAGO CORCUERA Y OTROS" es la carátula; el fallo pierde fecha y carátula) y, ancladas a "doctor", 343_p1457 ("doctor Pablo Daniel Bertuzzi" en el texto; 800 renglones del dispositivo pasan a firma) y la zona de 40 fallos. Flip-set igual al PoC: 20 fallos, solo `csjn_casos_votos.csv` (39 filas: 20 ganan `texto_voto`, 12 suman el co-firmante en `voto_firmantes`, 7 dejan de llevarse el texto del voto siguiente) y `csjn_casos_normas.csv` (5 fallos, ámbito voto, +2 filas). Casos, textos y zonas sin cambio. Quedan fuera 348_p728 (B170) y 330_p4263 (voto de una acordada anexada, B186); tres residuos de vocabulario ("DOCTOR A", "vcepresidentadoctora", "Dorctor") no pierden juez.
 **Referencias cruzadas:** B184, B182, B187, B180 (b), M46. H226. Sin ID histórico.
+
+### B211 — El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser 47.14 (H244-32): el dispositivo numerado cortado en un punto 1 que no decide se lee hasta la firma; 30 fallos del tomo 343
+
+Encabezado del archivo `deuda/B211.md` al cierre:
+
+- codigo: B211
+- titulo: "El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes"
+- estado: abierta
+- componente: parser
+- variables: [outcome]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "1 caso leído (343_p473); sin medir en el corpus"
+- magnitud_parser: v47.11
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B211 — El dispositivo numerado se lee solo hasta su primer punto
+
+**Origen:** H244-29, residual de B090.
+**Causa raíz:** `_barrer` arma el texto del dispositivo con hasta 6 renglones o hasta el primer punto. En 343_p473 el dispositivo dice "se resuelve: 1) Habilitar días y horas inhábiles…" y la competencia está en el punto 2) ("declarar que resulta competente para conocer… el Juzgado Federal de Primera Instancia de Tartagal"), así que `outcome` queda en otro.
+**Verificado en el tomo:** 343_p473, `LibroVol343-1.md` L18080-18089.
+**Estado del fix:** cerrado en el parser 47.14 (H244-32, OK del operador después del PoC). Medido en el corpus: 30 fallos, todos del tomo 343, cuyo punto 1 es "Habilitar días y horas inhábiles del día de la fecha…" (feria de la pandemia) y la decisión está en el punto 2. `_b211_extender_numerado` lee los puntos siguientes hasta la firma solo si el texto tiene el punto 1 y no el 2 y no decide nada (outcome otro), y adopta el texto si aparece el punto 2 y el outcome deja de ser otro. Flip-set igual al PoC: otro → competencia 9, revoca 7, hace_lugar 6, desestima 3, procedente 2, deja_sin_efecto 1, confirma 1; 343_p412 inadmisible_acordada_4 → revoca; 343_p536 queda en revoca por B213. Cambian también queja_resultado (13), is_merit_decision (18) y la capa de recursos (28 fallos). 343_p389 pasa a is_originaria 1, igual que 343_p319 y 343_p547 (demandas contra una provincia que la Corte declara ajenas a su competencia originaria). Los 30 puntos 2 leídos en el tomo.
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Referencias cruzadas:** B090, B122. H244.
+
+### B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser 47.14 (H244-32): la frase del dictamen inoficioso se enmascara antes de clasificar; 26 fallos dejan abstracto, leídos en el tomo
+
+Encabezado del archivo `deuda/B213.md` al cierre:
+
+- codigo: B213
+- titulo: "\"Resultando inoficioso que dictamine el señor Procurador General\" se clasificaba como abstracto"
+- estado: abierta
+- componente: parser
+- variables: [outcome]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "26 fallos con outcome abstracto que deciden el fondo"
+- magnitud_parser: v47.13
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto
+
+**Origen:** H244-32, al medir B211 (343_p536).
+**Causa raíz:** `classify_outcome` tiene dos lecturas de lo abstracto que toman la frase con que la Corte dice que resuelve sin pedir dictamen al Procurador ("resultando inoficioso que dictamine el señor Procurador General"): `RE_DISP_INOFICIOSO` (rama "result… inoficioso") y el patrón `abstracto` de la cascada (`\binoficioso\b`). Esos fallos deciden el fondo (procedente, revoca, confirma, nulidad) y salían `abstracto`.
+**Verificado en el tomo:** los 26 dispositivos leídos (330_p2795, 331_p1024, 331_p1105, 331_p2491, 331_p2898, 332_p424, 332_p588, 332_p797, 332_p1152, 333_p914, 333_p1316, 333_p1467, 334_p35, 334_p1272, 338_p349, 339_p919, 341_p648, 343_p536, 343_p961, 344_p672, 344_p1481, 344_p1535, 346_p802, 346_p1514, 347_p327, 347_p684). Ninguno declara abstracta la cuestión.
+**Estado del fix:** cerrado en el parser 47.14 (H244-32, OK del operador, que pidió leer los 26 antes de implementar). `RE_B213_INOFICIOSO_DICTAMEN` enmascara la frase en el Paso 0b de `classify_outcome`. Flip-set: exactamente los 26, abstracto → procedente 16, revoca 6, confirma 2, hace_lugar 1, nulidad 1 (343_p536 incluido, que llega por B211). `queja_resultado` e `is_merit_decision` ya los daban bien y no cambian.
+**Estado de verificación:** `confirmado_cuantificado`.
+**Referencias cruzadas:** B211, B119. H244.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
