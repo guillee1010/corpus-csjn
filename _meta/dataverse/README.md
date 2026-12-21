@@ -27,16 +27,16 @@ The full variable dictionary, coded values, validation and known limitations are
 |---|---|---|
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
-| `csjn_casos_votos.csv` | 28,118 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
+| `csjn_casos_votos.csv` | 28,165 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 13,966 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 13,984 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
-| `csjn_casos_epilogo.csv` | 5,726 | Ruling: editorial epilogue text. |
+| `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |
 | `csjn_casos_editorial.csv` | 152 | Editorial section of each volume (indexes, *acordadas*). |
 
-All files are UTF-8, comma-separated, keyed on `caso_id_canonico` (`{volume}_p{first page}`, e.g. `344_p174`). Of the 5,894 entries, 5,726 are full rulings and 168 are editorial summaries; filter on `tipo_entrada = 'fallo'` for ruling-level analysis.
+All files are UTF-8, comma-separated, keyed on `caso_id_canonico` (`{volume}_p{first page}`, e.g. `344_p174`). Of the 5,894 entries, 5,737 are full rulings and 157 are editorial summaries; filter on `tipo_entrada = 'fallo'` for ruling-level analysis.
 
 ## Validation
 
@@ -162,7 +162,7 @@ The full list is in CODEBOOK §11. The main ones are:
 - `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,259 of 2,304 rulings, computed at parser v47.0 (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
-- `materia` is incomplete (32.3% of entries unclassified) and its taxonomy is not final.
+- `materia` is incomplete (32.2% of entries unclassified) and its taxonomy is not final.
 - The appeal type is missing for part of the rulings (see Validation).
 - Text comes from OCR; residual OCR errors exist.
 
