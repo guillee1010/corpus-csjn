@@ -14,6 +14,10 @@ El corpus está disponible como dataset académico de acceso libre:
 
 Licencia: CC-BY 4.0.
 
+## Consulta en línea (beta)
+
+<https://corpus-csjn.streamlit.app/> permite analizar los votos sin descargar nada: por juez, año e integración, regla de mayoría, acuerdo entre pares, conjueces. Lee la rama main de este repo y dice con qué versión del parser. Es una beta: los errores y las sugerencias se reciben como issues desde la misma app. Código en `scripts/consulta/`.
+
 ## Qué es
 
 Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publicación oficial de la Secretaría de Jurisprudencia) y produce un dataset estructurado con metadatos por fallo, organizado en ejes analíticos separados:
