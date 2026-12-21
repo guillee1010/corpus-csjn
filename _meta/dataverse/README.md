@@ -44,14 +44,14 @@ The main validation is a census against the Court's own summaries database (sjco
 
 | Variable | N | Agreement | κ |
 |---|---|---|---|
-| Position of each justice | 10,327 positions in 2,484 rulings | 99.7% | **0.989** |
-| Position of each justice, strict | 10,339 positions | 99.6% | **0.985** |
+| Position of each justice | 10,356 positions in 2,491 rulings | 99.7% | **0.989** |
+| Position of each justice, strict | 10,368 positions | 99.6% | **0.985** |
 | Merit review (yes / no) | 2,989 | 96.4% | **0.919** |
 | Disposition | 3,130 | 93.9% | **0.916** |
 | *Queja* (yes / no) | 2,557 | 93.7% | **0.868** |
 | Appeal type | 2,557 | 91.5% | 0.608 |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,476 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,121 rulings are compared (7.5%); from 2015 to 2021, 1,496 of 1,751 (85.4%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,483 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,503 of 1,760 (85.4%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 
