@@ -202,6 +202,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B208 — El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0 — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B209 — El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B164 — 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración) — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B207 — Fallos impresos que el parser corta antes de tiempo y clasifica como sumario — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3045,6 +3046,65 @@ Ninguno registrado.
 **Lectura en el tomo.** 347_p109 es el artículo editorial "Rey c/ Rocha. Sobre el origen de la doctrina de arbitrariedad" (LibroVol347-1.md L4164-4440, base 0). No tiene firma ni apertura de la Corte.
 **Regla C (parser v47.6).** En `clasificar_tipo_entrada`, una entrada cuyas zonas no tienen firma ni apertura es `sumario_editorial`. Con v47.6 la regla reclasifica una sola entrada, 347_p109 (fallos 5.726 con las reglas A y B).
 **Candado b164 (pedido del operador).** `scripts/validacion/check_b164_editorial.py` v0.1 rearma el bloque de cada `sumario_editorial`, lo zonifica con las funciones del parser y lista los que tienen cuerpo o dispositivo, que son los que entran por la regla C. Frena si alguno no está en `output/validacion/b164_editoriales_leidas.csv` con su lectura, y avisa si uno de la lista deja de entrar. Corre en `correr_candados.py` v0.7. Si una corrida nueva suma una entrada, hay que leerla en el tomo antes de sumarla a la lista.
+
+### B207 — Fallos impresos que el parser corta antes de tiempo y clasifica como sumario — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser v47.6 (regla A) y v47.8 (regla D) devuelven a fallo las 15 entradas medidas, leídas en el tomo; medir_b207 queda con las 3 sumario_con_link de B192.
+
+Encabezado del archivo `deuda/B207.md` al cierre:
+
+- codigo: B207
+- titulo: "Fallos impresos que el parser corta antes de tiempo y clasifica como sumario"
+- estado: parcial
+- componente: parser
+- variables: [tipo_entrada, jueces, n_jueces, is_full_bench, outcome, word_count]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "11 entradas sumario_editorial con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque (eran 14 y 1 fallo sin firma en v47.0; 4 arregladas en v47.6)"
+- magnitud_parser: v47.8
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B207 — Fallo impreso clasificado como sumario
+
+**Origen:** H244, al medir B206 (el problema inverso).
+**Diagnóstico:** el detector de fin (`detectar_fin_real`) corta la entrada en uno de sus propios sumarios o antes de la línea "FALLO DE LA CORTE SUPREMA", y el bloque que queda tiene solo sumarios: el clasificador lo da como `sumario_editorial` y el fallo impreso (apertura, considerandos, dispositivo y firma) queda fuera de todo rango o dentro del rango del caso siguiente.
+**Medición:** `scripts/validacion/medir_b207.py` v0.1 busca, en las entradas que no son fallo, una línea "FALLO DE LA CORTE SUPREMA" seguida de una firma de juez antes de la apertura del caso siguiente. Con parser v47.0 da 17: 14 `sumario_editorial` (329_p324, 329_p326, 330_p1643, 330_p1759, 330_p5292, 339_p1353, 339_p1380, 340_p232, 340_p538, 340_p793, 341_p892, 344_p325, 344_p1211, 344_p2115) y 3 `sumario_con_link` que son B192 (fallos sin fila en el catálogo). Leídos en el tomo: 329_p324 (fallo del 28/2/2006, LibroVol329.1.md L12163-12208), 344_p325 (fallo del 18/3/2021, LibroVol344-1.md L12956-12969) y 330_p5292 (fallo del 18/12/2007, LibroVol330.4.md L37513-37538, firma en el rango de 330_p5294). Los tres son fallos impresos.
+**Constancia H244 (después del regolden v47.0):** 329_p4243 tiene el mismo mecanismo con `tipo_entrada = fallo`. El bloque (LibroVol329.3.md L49431-49444) termina en el encabezado de página que sigue a sus sumarios. Su FALLO DE LA CORTE SUPREMA (L49449, 3/10/2006) y su firma (L49471-49472, cinco jueces) quedan fuera, y la fila sale con `n_jueces = 0`. `medir_b207.py` no la ve porque mira solo las entradas que no son fallo, y `medir_b206.py` la marca como firma huérfana después del bloque.
+**Corrección a la BITACORA:** la constancia de H241 que dice que 340_p232, 340_p538 y 340_p793 "no son errores" por ser `sumario_editorial` no se sostiene: en el tomo los tres tienen fallo impreso y firma.
+**Efecto:** el universo de fallos pierde hasta 14 fallos impresos, con sus votos, y 329_p4243 queda sin firma.
+**Estado del fix:** no diseñado. Leer las 15 antes de diseñar.
+**Referencias cruzadas:** B206 (el problema espejo), B192, M66. H244.
+
+##### H244-24 — Arreglo parcial en parser v47.6 (regla A)
+
+**Pedido del operador:** los tres fallos sin firma que quedaban después de B186 (329_p4243, 331_p1468, 347_p109), con PoC antes de implementar.
+**Causa leída en 329_p4243.** El título del fallo está fuera de la ventana de 15 líneas de B074, así que `detectar_fin_real` arranca en el comienzo del bloque (LibroVol329.3.md L49409, base 0). La pista 3 toma el segundo sumario ("RECURSO DE QUEJA: Trámite.", L49444) como el comienzo del caso siguiente y corta en L49443. El FALLO DE LA CORTE SUPREMA está en L49449 y la firma en L49471-49472.
+**Regla A (parser v47.6).** Si el caso anterior del mismo archivo terminó en una línea igual o posterior a la línea desde la que se busca el fin, la búsqueda arranca en la línea siguiente al fin real del anterior. Así un sumario que el anterior ya cubrió no se toma como comienzo del siguiente.
+**Efecto (flip-set igual al PoC).** 329_p4243 recupera fallo y firma (5 jueces, desestima). 329_p324, 329_p326 y 330_p1759 pasan de `sumario_editorial` a fallo con firma, los tres leídos en el tomo. 347_p1376 (`sumario_con_link`) solo cambia su fin, de L7815 a L7819.
+**Residuos.** 329_p324 queda con 4 jueces: la firma trae "E, RAÚL ZAFFARONI" (coma del OCR, LibroVol329.1.md L12207) y el parser no lo lee. `medir_b207.py` v0.1 da 14 candidatas con v47.6 (eran 17): 11 `sumario_editorial` (330_p1643, 330_p5292, 339_p1353, 339_p1380, 340_p232, 340_p538, 340_p793, 341_p892, 344_p325, 344_p1211, 344_p2115) y las 3 `sumario_con_link` de B192. En las 11 la regla A no actúa porque el corte no viene de un sumario que el anterior ya cubrió. Siguen sin diseño.
+
+**Constancia H244-25 (parser v47.7).** 329_p324 lee ahora a Zaffaroni: los patrones de jueces se buscan sobre el texto con la coma del OCR después de una inicial cambiada por punto (pedido del operador). Queda con sus cinco firmantes.
+
+##### H244-26 — Arreglo de las 11 que quedaban (parser v47.8, regla D)
+
+**Pedido del operador:** seguir con B207 después de la PR 50, con PoC antes de implementar.
+**Lectura en el tomo (base 0).** En las 11 el bloque termina antes del FALLO DE LA CORTE SUPREMA propio. Tres causas:
+- 7 cortes en el propio FALLO (pista `marcador_apertura_siguiente`): el fallo empieza en la página que el índice le da al caso siguiente y `detectar_fin_real` toma su FALLO DE LA CORTE como la apertura del siguiente. 339_p1353 (LibroVol339.2.md L15520, firma L15529-15530), 339_p1380 (L16456, firma L16466-16467), 340_p232 (LibroVol340.1.md L8537, firma L8551-8552), 340_p538 (L20340, firma L20349-20350), 340_p793 (L29945, firma L29965-29966), 341_p892 (LibroVol341.2.md L1311, firma L1327-1328), 344_p325 (LibroVol344-1.md L12956, firma L12968-12969).
+- 2 cortes en un sumario propio (pista `sumario_siguiente`): 330_p1643 (LibroVol330.2.md, corte en "HONORARIOS: Regulación." L12026; FALLO L12029, firma L12064-12066) y 330_p5292 (LibroVol330.4.md, FALLO L37513, firma L37536-37538).
+- 2 cortes en un renglón en mayúsculas del dictamen (pista `sumario_siguiente`): 344_p1211 (LibroVol344-1.md, FALLO L47262, firma L47271-47273, disidencia de Rosenkrantz y Maqueda L47278-47288) y 344_p2115 (LibroVol344-2.md, FALLO L33632, firma L33650-33651).
+**Regla D (parser v47.8, `_b207_regla_d`).** Después de las reglas A y B, si la pista fue `sumario_siguiente` o `marcador_apertura_siguiente` y el bloque (desde el comienzo refinado) no tiene una línea FALLO DE LA CORTE SUPREMA, se busca la siguiente hacia adelante y la primera firma de juez después de ella; el fin pasa al final de esa firma. No actúa si la carátula del caso siguiente aparece en el bloque o antes del FALLO. Después de la firma sigue por los votos y disidencias impresos (encabezado reconocido y firma después de su texto).
+**PoC.** La primera versión sumaba 348_p53, un `sumario_con_link` cuyo bloque ya contenía la carátula de 348_p54 (LibroVol348-1.md L2073): la guarda de carátula dentro del bloque lo dejó afuera. La segunda cortaba 344_p1211 en el segundo renglón del encabezado de la disidencia; con la firma pedida después del texto, toma la disidencia completa. Versión final: cambian exactamente las 11, ninguna otra entrada, y los diez CSV de la rama son iguales al PoC.
+**Efecto.** Las 11 pasan de `sumario_editorial` a fallo con fecha, firma y resultado leídos en el tomo. Fallos 5.726 → 5.737, `sumario_editorial` 33 → 22. `medir_b207.py` queda con las 3 `sumario_con_link` de B192, que no son de esta deuda.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

@@ -1,4 +1,4 @@
-# kappa_sjconsulta_posiciones v0.3 · corpus_vigente = posiciones del parser v47.7
+# kappa_sjconsulta_posiciones v0.3 · corpus_vigente = posiciones del parser v47.8
 caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 329_p1638,ARGIBAY,disid_parcial,disidencia,disid_parcial
 329_p3403,PETRACCHI,disid_parcial,disidencia,disid_parcial
@@ -60,7 +60,20 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 340_p1570,LORENZETTI,disid_parcial,disidencia,disid_parcial
 340_p1644,ROSATTI,disid_parcial,disidencia,disid_parcial
 340_p1795,ROSATTI,disid_parcial,disidencia,disid_parcial
+340_p232,HIGHTON DE NOLASCO,mayoria,,mayoria
+340_p232,LORENZETTI,mayoria,,mayoria
+340_p232,MAQUEDA,mayoria,,mayoria
+340_p232,ROSATTI,mayoria,,mayoria
+340_p232,ROSENKRANTZ,mayoria,,mayoria
 340_p403,MAQUEDA,mayoria,,mayoria
+340_p538,HIGHTON DE NOLASCO,mayoria,,mayoria
+340_p538,LORENZETTI,mayoria,,mayoria
+340_p538,MAQUEDA,mayoria,,mayoria
+340_p793,HIGHTON DE NOLASCO,mayoria,,mayoria
+340_p793,LORENZETTI,mayoria,,mayoria
+340_p793,MAQUEDA,mayoria,,mayoria
+340_p793,ROSATTI,mayoria,,mayoria
+340_p793,ROSENKRANTZ,mayoria,,mayoria
 341_p146,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 341_p1649,ROSATTI,disid_parcial,disidencia,disid_parcial
 341_p1854,ROSATTI,disid_parcial,disidencia,disid_parcial
@@ -69,6 +82,9 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 341_p327,ROSATTI,disid_parcial,disidencia,disid_parcial
 341_p726,MAQUEDA,mayoria,,mayoria
 341_p774,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
+341_p892,HIGHTON DE NOLASCO,mayoria,,mayoria
+341_p892,LORENZETTI,mayoria,,mayoria
+341_p892,MAQUEDA,mayoria,,mayoria
 342_p193,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 342_p2136,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 342_p2198,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
@@ -82,16 +98,29 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 343_p195,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 343_p681,ROSATTI,disid_parcial,disidencia,disid_parcial
 344_p1030,ROSATTI,mayoria,,mayoria
+344_p1211,HIGHTON DE NOLASCO,mayoria,,mayoria
+344_p1211,LORENZETTI,mayoria,,mayoria
+344_p1211,MAQUEDA,disidencia,,disidencia
+344_p1211,ROSATTI,mayoria,,mayoria
+344_p1211,ROSENKRANTZ,disidencia,,disidencia
 344_p1444,ROSENKRANTZ,disidencia,mayoria,disidencia
 344_p1481,LORENZETTI,disid_parcial,disidencia,disid_parcial
 344_p1481,MAQUEDA,disid_parcial,disidencia,disid_parcial
 344_p1757,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 344_p2086,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
+344_p2115,HIGHTON DE NOLASCO,mayoria,,mayoria
+344_p2115,LORENZETTI,mayoria,,mayoria
+344_p2115,MAQUEDA,mayoria,,mayoria
+344_p2115,ROSATTI,mayoria,,mayoria
 344_p2441,LORENZETTI,voto,mayoria,voto
 344_p2791,MAQUEDA,disid_parcial,disidencia,disid_parcial
 344_p2858,ROSATTI,disid_parcial,disidencia,disid_parcial
 344_p2991,ROSATTI,disid_parcial,disidencia,disid_parcial
 344_p3095,MAQUEDA,disid_parcial,disidencia,disid_parcial
+344_p325,HIGHTON DE NOLASCO,mayoria,,mayoria
+344_p325,LORENZETTI,mayoria,,mayoria
+344_p325,MAQUEDA,mayoria,,mayoria
+344_p325,ROSATTI,mayoria,,mayoria
 344_p362,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
 344_p3636,LORENZETTI,disid_parcial,disidencia,disid_parcial
 344_p3695,MAQUEDA,mayoria,,mayoria

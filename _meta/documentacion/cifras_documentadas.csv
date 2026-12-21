@@ -88,7 +88,7 @@ C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"
 C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
 C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
 C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,*,M78 (c): §8 conserva el κ anterior de reenvia (0.408); §9 y el archivo de resultados dicen 0.458
-C35,CODEBOOK.md,Counts as of parser v47.7 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
+C35,CODEBOOK.md,Counts as of parser v47.8 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
 C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
 C37,CODEBOOK.md,every row with a separate-vote text (,universo,votos_distintos,,2,,,,,
 C38,CODEBOOK.md,null for the remaining ,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
