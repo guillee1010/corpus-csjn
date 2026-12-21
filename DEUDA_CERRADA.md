@@ -206,6 +206,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B196 — Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B206 — Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B090 — Tier 5: fallback para sin_dispositivo con dispositivo embebido — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B188 — `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3284,6 +3285,46 @@ desplazar). Guarda opcional de wc bajo.
 **Pedido del operador:** pendiente 4 del traspaso. En la v47.10 quedaban 15 fallos con `outcome` `sin_dispositivo`, leídos todos en el tomo. Tres causas: 9 con la decisión dentro del considerando sin fórmula de apertura ("devuélvanse", "se declara que deberá entender", "corresponde dejar sin efecto", "declárase operada la perención", "fíjase la audiencia", "estese a la remisión"); 4 con "Por lo tanto" (329_p4590, 333_p1140, 343_p720, 346_p1068), descartada como fórmula general porque es argumental en la mayoría de los fallos; 2 con "se resuelve" a mitad de renglón (343_p473, 344_p997).
 **Arreglo (parser v47.11, `_cand_t5`).** Tier 5 en `resolver_dispositivo`, solo si los tiers 1 a 4 no dieron dispositivo, así que no desplaza ninguno. Lee esas fórmulas en cualquier parte del renglón, con la firma validada por `_barrer` como los demás. Opción 2 del operador: el patrón `caducidad` del dispositivo acepta "perención" y no toma el aviso "evitar que se declare la caducidad" (329_p991 difiere la queja).
 **PoC antes de implementar:** cambian exactamente los 15; ningún otro `outcome` del corpus. Quedan competencia 3 (329_p3444, 330_p1172, 340_p812), caducidad 2 (330_p2792, 330_p2794), hace lugar 1 (343_p720), desestima 1 (346_p1068) y otro 8. Los residuales van aparte: 343_p473 en B211 y 344_p997 en B212.
+
+### B188 — `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser 47.13 (H244-31): variantes de nombre leídas solo en el encabezado del voto (columna patron_encabezado); 20 fallos ganan el texto de 20 votos y 12 votos conjuntos su co-firmante
+
+Encabezado del archivo `deuda/B188.md` al cierre:
+
+- codigo: B188
+- titulo: "`detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla"
+- estado: abierta
+- componente: parser
+- variables: [texto_voto]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "15 encabezados sin juez en 13 casos"
+- magnitud_parser:
+- magnitud_sesion: H226
+- sesiones: [H226, H227, H228, H229]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H226).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B188 — `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla
+
+**Componente:** parser (`detectar_juez_en_voto_header`, `JUECES_CONOCIDOS`).
+**Origen / fuente del diagnóstico:** H226 (superficie de B184, `superficie_u2_b184.py`).
+**Causa raíz:** los patrones de `jueces_csjn.csv` exigen la forma canónica completa; el header usa variantes. Superficie corpus-wide con el parser real: 17 headers sin juez en 15 casos, 2 son B184 (cerrado); quedan **15 en 13 casos**: (a) titulares con variante de nombre, 5: 340_p72 "Carlos Rosenkrantz", 334_p690 "Raúl E. Zaffaroni", 343_p1772 "Elena Highton de Nolasco", 330_p4920 "Carmen. M. Argibay" (punto de OCR), 330_p4263 "Carmen Argibay"; (b) conjueces fuera de la tabla, 8: 329_p3235 Tazza, 342_p459 Medina, 347_p1084 Bertuzzi, 347_p1673 Hornos y Rabbi-Baldi sin "Luis", 347_p1701 Sánchez Torres, 348_p728 Borinsky, 339_p323 Vélez Funes; (c) 330_p563 "Ampliación de fundamentos de la señora ministro doctora doña Elena Highton de Nolasco"; (d) el FP B170 de 348_p728.
+**Efecto:** el marcador no se registra, `votos.texto_voto` del juez queda vacío, y desde v43.3 el juez queda INVISIBLE para B180 (b) (la vía del header exige juez detectado). Además, en headers CONJUNTOS el marcador lleva un solo juez, el primero en el orden de la tabla, no el primero del texto.
+**Estado de verificación:** `confirmado_cuantificado` (15/13, parser real; reproducido H227 con la sonda, 15 en 13). Constancia H228, sin re-medir la superficie: con las filas nuevas ganan `texto_voto` Hornos R.E. (347_p1673), Borinsky y Alcalá (348_p728) y García Mansilla (348_p113, 348_p189); siguen entrando al panel sin texto Sánchez en 347_p1701 (el header dice "Abel Sánchez Torres"), Vélez Funes en 339_p323 ("Ignacio M."), y Bertuzzi (347_p1084) y Medina (342_p459), cuyos patrones van anclados a la raya y no pueden leer un header. La parte de headers CONJUNTOS (el marcador lleva un solo juez) tiene número propio desde H227, B193, por cardinalidad (956 co-firmantes). **Constancia H229 (superficie re-medida sobre v44.1, `u1_superficie.py`, H229/; B193 cerrado en v45.0):** 14 headers sin ningún juez de la tabla, de los cuales 12 son esta entrada (329_p3235 Tazza, 330_p563, 330_p4263, 330_p4920, 334_p690, 339_p323, 340_p72, 342_p459, 343_p1772, 347_p1084, 347_p1673, 347_p1701), 1 es el FP B170 (348_p728 L28308) y 1 es 330_p1950 (el nombre está en el renglón siguiente, con marcador). Además, 9 headers CONJUNTOS con un co-firmante que la tabla no lee, leídos en el tomo, todos con el calificador correcto en la firma del caso y sin `texto_voto` para ese juez: 329_p4506 (conjuez "EMILIO LISANDRO FERNÁNDEZ", L59731), 330_p829 ("ELENA HIGHTON DE NOLASCO", L31577), 331_p72 y 334_p376 ("Ricardo L. Lorenzetti", L2526 y L15041), 341_p1346 y 343_p432 ("Carlos F. Rosenkrantz", L18795 y L16680), 343_p827 ("Elena Higthon de Nolasco", L6053), 343_p1389 ("Elena Highton de Nolasco", L27810) y 348_p1383 ("Santiago Corcuera", L54563). El fix es de la tabla (variantes de nombre), con radio propio sobre las firmas; decisión del operador H229: fuera del ciclo de B193.
+**Validador propuesto:** `superficie_u2_b184.py` (H226/) tal cual, clase `sin_juez`. Plan: cerrar junto con B182/B187 en una revisión de patrones de `jueces_csjn.csv` con superficie de radio (todo consumidor de `JUECES_CONOCIDOS`).
+**Estado del fix:** cerrado en el parser 47.13 (H244-31, opción 1 del operador después del PoC). Superficie con 47.12 (grabadora sobre la cadena real, 2.895 encabezados): 12 encabezados sin juez y 9 co-firmantes de votos conjuntos sin leer, todos leídos en el tomo y del mismo juez que firma el fallo. Fix: columna `patron_encabezado` en `_meta/jueces/jueces_csjn.csv`, que el parser suma a la tabla solo para el encabezado del voto (`JUECES_ENCABEZADO`). Descartadas con dato: las variantes en la tabla para todos rompen 329_p3649 ("SANTIAGO CORCUERA Y OTROS" es la carátula; el fallo pierde fecha y carátula) y, ancladas a "doctor", 343_p1457 ("doctor Pablo Daniel Bertuzzi" en el texto; 800 renglones del dispositivo pasan a firma) y la zona de 40 fallos. Flip-set igual al PoC: 20 fallos, solo `csjn_casos_votos.csv` (39 filas: 20 ganan `texto_voto`, 12 suman el co-firmante en `voto_firmantes`, 7 dejan de llevarse el texto del voto siguiente) y `csjn_casos_normas.csv` (5 fallos, ámbito voto, +2 filas). Casos, textos y zonas sin cambio. Quedan fuera 348_p728 (B170) y 330_p4263 (voto de una acordada anexada, B186); tres residuos de vocabulario ("DOCTOR A", "vcepresidentadoctora", "Dorctor") no pierden juez.
+**Referencias cruzadas:** B184, B182, B187, B180 (b), M46. H226. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

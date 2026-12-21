@@ -47,8 +47,8 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 `_sin_banner`; el canónico que consume `cruzar` es `mapa_paginas.csv`.
 \* Tablas de `_meta/`, escritas a mano y versionadas en git (ninguna etapa las genera):
 - suplemento: `_meta/catalogo_suplemento_editorial.csv`, fe de erratas del catálogo (H189), con `--suplemento`.
-- tablas de jueces: `_meta/jueces/jueces_csjn.csv` (patrones de los jueces desde B153, H191, y
-  períodos de los titulares desde la v46.0, H243) y `_meta/jueces/is_full_bench_vacio.csv`
+- tablas de jueces: `_meta/jueces/jueces_csjn.csv` (patrones de los jueces desde B153, H191, variantes que se leen solo en el
+  encabezado del voto desde la v47.13, B188, y períodos de los titulares desde la v46.0, H243) y `_meta/jueces/is_full_bench_vacio.csv`
   (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0). `parser.py` las lee
   al importarse, sin argumento. Si falta alguna, frena.
 - vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
