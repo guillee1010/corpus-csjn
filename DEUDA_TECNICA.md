@@ -5,7 +5,7 @@
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
 - Deuda abierta: 151 archivos en `deuda/` (99 abiertas, 11 diseñadas, 28 parciales, 2 en validación, 11 diferidas).
-- Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Sin verificar: 47 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -171,7 +171,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B027](deuda/B027.md) | `Autos y Vistos;` / `Autos y Vistos:` sin regex específica (V4/V5) | abierta, sin verificar desde registro (05/2026) | `case_name_cuerpo` | sin medir |  |  |
 | [B028](deuda/B028.md) | `find_tribunal_origen` ventana excede el bloque | diseñada | `tribunal_origen` | sin medir |  |  |
 | [B031](deuda/B031.md) | `linea_es_header_sumario` requiere MAYÚSCULAS en primeros 5 caracteres | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
-| [B034](deuda/B034.md) | `RE_FECHA_LINEA` no cubre formatos con paréntesis o guiones | parcial, sin verificar desde registro (05/2026) | `date` | 66 fallos sin fecha en v47.2 (67 recuperados en v47.2 por el ordinal 1º); el resto sin leer (v47.2, H244) |  |  |
+| [B034](deuda/B034.md) | `RE_FECHA_LINEA` no cubre formatos con paréntesis o guiones | parcial | `date` | 3 fallos sin fecha en v47.12 (64 en v47.11, 61 recuperados; 67 recuperados antes en v47.2 por el ordinal 1º) (v47.12, H244) |  |  |
 | [B035](deuda/B035.md) | Fecha sin marcador de apertura captura del dictamen | diseñada, sin verificar desde registro (05/2026) | `date` | sin medir |  |  |
 | [B043](deuda/B043.md) | `primer_token_de_caratula` no excluye sustantivos institucionales genéricos | abierta, sin verificar desde H024 |  | sin medir |  |  |
 | [B044](deuda/B044.md) | Apertura espuria de span voto sobre header de voto arrastrado del previo | abierta, sin verificar desde H025 |  | sin medir |  |  |
