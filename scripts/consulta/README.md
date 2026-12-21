@@ -1,6 +1,6 @@
 # Consulta del corpus para terceros
 
-Versión chica (H244-33): una sola tabla, la disidencia por juez con su intervalo de confianza del 95 %, para los fallos de los tomos 329 a 349 (2006–2026). Lee `csjn_casos.csv` y `_manifest.json` de la rama main en GitHub y muestra arriba el commit y la versión del parser que está leyendo.
+Cinco tablas (H244-34): por juez, las posiciones (disidencia total y parcial, según su voto) y los fallos en que era titular y no firmó, con su intervalo de confianza del 95 %; por año, la unanimidad, cuántos jueces firman y la regla de mayoría (M67), para los fallos de los tomos 329 a 349 (2006–2026). Lee `csjn_casos.csv` y `_manifest.json` de la rama main en GitHub y muestra arriba el commit y la versión del parser que está leyendo.
 
 Es otra herramienta que `scripts/explorador`, que sirve para auditar el corte de fallos y firmas.
 
