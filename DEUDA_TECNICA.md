@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 152 archivos en `deuda/` (98 abiertas, 12 diseñadas, 29 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 150 archivos en `deuda/` (97 abiertas, 12 diseñadas, 28 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (46)
+### Tocan la tesis (44)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -126,10 +126,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | parcial | `n_jueces`, `posiciones` | parser 47.4 y 47.5: 7 fallos anfitriones cortados por la nota (ii) recuperan firma, dispositivo y pie (330_p222 incluido); quedan las acordadas (i), los fallos transcriptos (iii) y 330_p2794 (v47.5, H244-23) |  |  |
 | [B188](deuda/B188.md) | `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla | abierta | `texto_voto` | 15 encabezados sin juez en 13 casos (H226) |  |  |
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
-| [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 8 fallos, 9 encabezados (v47.0, H244) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
-| [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; 331_p1468 con su firma desde v47.6 (v47.6, H244) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |

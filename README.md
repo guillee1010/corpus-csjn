@@ -29,16 +29,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.8
+- **Versión del parser:** v47.9
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
-- **Casos:** 5.894 (5.737 fallos + 135 sumarios con link a fallo + 22 sumarios editoriales)
+- **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.165
-- **Zonas de texto:** 138.786
+- **Zonas de texto:** 138.835
 - **Zonas editoriales:** 152
-- **Normas citadas:** 13.984
-- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-26 sobre el dataset de parser v47.8; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 13.985
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-27 sobre el dataset de parser v47.9; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.8` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.9` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -93,7 +93,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Partes (recurrente / recurrido)
 
-`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 395 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.165. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.442 / 5.737 fallos (77,4 %).
+`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 394 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.166. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.441 / 5.737 fallos (77,4 %).
 
 ### Outcome (legacy)
 
@@ -123,7 +123,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.8)
+│   │   ├── parser.py                  ← parser principal (v47.9)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -166,10 +166,10 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.165)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.786)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.835)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.984, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.985, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
 │   │   └── csjn_casos_recursos.csv    ← disposición/admisibilidad/causa/vía (deriver)
