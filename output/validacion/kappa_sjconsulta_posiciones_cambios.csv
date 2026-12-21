@@ -1,9 +1,14 @@
-# kappa_sjconsulta_posiciones v0.2 · corpus_vigente = posiciones del parser v47.0
+# kappa_sjconsulta_posiciones v0.3 · corpus_vigente = posiciones del parser v47.5
 caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 329_p1638,ARGIBAY,disid_parcial,disidencia,disid_parcial
 329_p3403,PETRACCHI,disid_parcial,disidencia,disid_parcial
 329_p3966,ARGIBAY,disid_parcial,disidencia,disid_parcial
 329_p3966,HIGHTON DE NOLASCO,disid_parcial,disidencia,disid_parcial
+329_p4176,ARGIBAY,mayoria,,mayoria
+329_p4176,FAYT,mayoria,,mayoria
+329_p4176,MAQUEDA,mayoria,,mayoria
+329_p4176,PETRACCHI,mayoria,,mayoria
+329_p4176,ZAFFARONI,mayoria,,mayoria
 329_p4944,ARGIBAY,disid_parcial,disidencia,disid_parcial
 329_p4944,PETRACCHI,disid_parcial,disidencia,disid_parcial
 329_p5913,LORENZETTI,voto,mayoria,voto

@@ -185,3 +185,5 @@ D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",no_verificabl
 D34,_meta/dataverse/README.md,rulings instead of ,no_verificable,,,1,,,,,cifra histórica (fallos en la versión 5.0 y en parser v46.1)
 C86,CODEBOOK.md,which keeps only the first ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); B210
 C87,CODEBOOK.md,`csjn_casos_normas.csv` documents the ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); historia de la versión 5.4
+C88,CODEBOOK.md,"330_p222 becomes a ruling, ",no_verificable,,,1,,,,,historia de la versión 5.7 del CODEBOOK: fallos antes de 330_p222
+C89,CODEBOOK.md,"330_p222 becomes a ruling, ",no_verificable,,,2,,,,,historia de la versión 5.7 del CODEBOOK: fallos con la v47.5
