@@ -84,6 +84,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `scripts/consulta/app.py` 0.3 y `analisis.py` 0.2→0.3 (H244-35, pedido del operador): casilla "Excluir fallos con deuda abierta", marcada por defecto, que saca de todas las pestañas los fallos con un error conocido del parser: `_meta/jueces/is_full_bench_vacio.csv`, las líneas de base de M68 y M71 en `output/validacion/` y los dos de B204. Con 2006–2026 son 18 fallos; la pantalla los lista con su deuda y vuelven al desmarcar.
 - `scripts/consulta/app.py` 0.3→0.4 (H244-36, pedido del operador antes de abrir la app): aviso de versión en prueba arriba y link "reportá un error" a un issue nuevo con la plantilla `.github/ISSUE_TEMPLATE/error_consulta.md` (fallo, pestaña, filtros, cifra que parece mal y versión).
 - `scripts/consulta/app.py` 0.4, mismo ciclo (H244-36, pedido del operador): la app se presenta como beta en el título y el aviso, con dos links, reportar un error y dejar una sugerencia; plantilla nueva `.github/ISSUE_TEMPLATE/sugerencia_consulta.md`. README: la línea del árbol pasa a app v0.4.
+- README.md y `scripts/consulta/README.md` (H244-37): dirección de la consulta en línea, <https://corpus-csjn.streamlit.app/>, creada por el operador en Streamlit Community Cloud.
 
 ## H243 (2026-12-20)
 

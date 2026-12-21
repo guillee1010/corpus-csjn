@@ -1,5 +1,7 @@
 # Consulta del corpus para terceros
 
+En línea, en beta: <https://corpus-csjn.streamlit.app/>
+
 Herramienta de análisis (H244-35) de los fallos de los tomos 329 a 349 (2006–2026), en pestañas, con filtros por año, integración, materia, vía, queja y decisión de mérito, y descarga de cada recorte:
 
 - **Por juez y año:** disidencia total y parcial, según su voto, firma de la cabeza en fallos divididos y no firma siendo titular, con conteos y porcentajes, por año o por integración, con gráfico.
