@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (98 abiertas, 11 diseñadas, 28 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 149 archivos en `deuda/` (96 abiertas, 11 diseñadas, 29 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 47 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -154,9 +154,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (105)
+### El resto, por componente (104)
 
-#### parser (52)
+#### parser (51)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -203,8 +203,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B197](deuda/B197.md) | Renglón de continuación de firma etiquetado como zona `sumario` de una línea | abierta | `zona` | 14 segmentos (H227) |  |  |
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
 | [B210](deuda/B210.md) | `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto | abierta | `texto_voto`, `norma`, `n_menciones` | 828 filas de normas del ámbito voto en 332 casos (559 normas que el caso no cita en otro ámbito, 244 casos) y 516 filas con menos menciones; 1.338 votos cortados (v47.1, H244) |  |  |
-| [B211](deuda/B211.md) | El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes | abierta | `outcome` | 1 caso leído (343_p473); sin medir en el corpus (v47.11, H244) |  |  |
-| [B212](deuda/B212.md) | El fin de un fallo pasa a la carátula y los sumarios del caso siguiente cuando la pista es la apertura del siguiente | abierta | `linea_fin_real`, `tipo_cuestion_federal`, `norma` | 1 caso leído (344_p997); sin medir en el corpus (v47.11, H244) |  |  |
+| [B212](deuda/B212.md) | El fin de un fallo pasa a la carátula y los sumarios del caso siguiente cuando la pista es la apertura del siguiente | parcial | `linea_fin_real`, `tipo_cuestion_federal`, `norma` | parser 47.14: 35 entradas corregidas; quedan 11 (5 carátulas casi en minúsculas y 6 con un renglón de carátula de iniciales) (v47.11, H244) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |

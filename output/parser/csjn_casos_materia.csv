@@ -4419,7 +4419,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p354,,sin_clasificar,sin_ancla
 343_p365,constitucional,lectura_texto,objeto(1)
 343_p373,ambiental,lectura_texto,norma:24051+norma:25675(2)
-343_p389,civil_comercial,lectura_texto,objeto(1)
+343_p389,,originaria,originaria
 343_p396,ambiental,lectura_texto,norma:24051+norma:25675(2)
 343_p412,,sin_clasificar,sin_ancla
 343_p425,contencioso_administrativo,lectura_texto,provincia:ca
