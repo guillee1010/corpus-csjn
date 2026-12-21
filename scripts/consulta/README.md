@@ -31,6 +31,6 @@ Para leer un clon local en vez de GitHub, definir `CORPUS_CSJN_LOCAL` con la ra�
 
 El repo es público, así que cerrar la app no oculta los CSV.
 
-## Reportar errores
+## Errores y sugerencias
 
-La app muestra arriba un aviso de versión en prueba y un link a un issue nuevo con la plantilla `.github/ISSUE_TEMPLATE/error_consulta.md`, que pide el fallo, la pestaña, los filtros, la cifra que parece mal y la versión. Reportar exige una cuenta de GitHub.
+La app es una beta. Arriba muestra dos links a un issue nuevo del repo: reportar un error (plantilla `.github/ISSUE_TEMPLATE/error_consulta.md`, que pide el fallo, la pestaña, los filtros, la cifra que parece mal y la versión) y dejar una sugerencia (plantilla `sugerencia_consulta.md`, que pide qué ver o filtrar y para qué pregunta). Hace falta una cuenta de GitHub.

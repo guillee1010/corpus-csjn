@@ -1,5 +1,5 @@
 ---
-name: Error en la consulta de votos
+name: Error en la consulta de votos (beta)
 about: Una cifra o un fallo de la app de consulta que parece mal
 title: "Consulta: "
 ---

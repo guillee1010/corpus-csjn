@@ -21825,3 +21825,5 @@ Pedido del operador: que los fallos con deuda se puedan sacar con una casilla ma
 ### H244-36 — Consulta: aviso de prueba y reporte de errores
 
 El operador va a abrir la app al público para que otros la usen y le encuentren errores. `app.py` 0.4 muestra arriba que es una versión en prueba cuyas cifras pueden cambiar y un link a un issue nuevo con la plantilla `.github/ISSUE_TEMPLATE/error_consulta.md`, que pide el fallo, la pestaña, los filtros, la cifra que parece mal y la versión. El link a la app en el README queda para cuando esté la dirección de Streamlit.
+
+En el mismo ciclo, a pedido del operador, la app se llama beta y suma un link para sugerencias con su propia plantilla (`sugerencia_consulta.md`), además del de errores. Él la abre y la anuncia después de fusionar.
