@@ -30,3 +30,7 @@ Para leer un clon local en vez de GitHub, definir `CORPUS_CSJN_LOCAL` con la ra�
 3. Para abrirla, cambiar el acceso a público. No hace falta tocar el código ni volver a desplegar.
 
 El repo es público, así que cerrar la app no oculta los CSV.
+
+## Reportar errores
+
+La app muestra arriba un aviso de versión en prueba y un link a un issue nuevo con la plantilla `.github/ISSUE_TEMPLATE/error_consulta.md`, que pide el fallo, la pestaña, los filtros, la cifra que parece mal y la versión. Reportar exige una cuenta de GitHub.

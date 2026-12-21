@@ -14,7 +14,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.3"  # H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.4"  # H244-36: aviso de versión en prueba y link para reportar un error (plantilla de issue error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
 import math
@@ -28,6 +28,7 @@ import pandas as pd
 REPO = "guillee1010/corpus-csjn"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 LOCAL = os.environ.get("CORPUS_CSJN_LOCAL")
+REPORTAR = f"https://github.com/{REPO}/issues/new?template=error_consulta.md"
 RE_ANIO = re.compile(r"((?:19|20)\d\d)\s*$")
 
 
@@ -261,6 +262,9 @@ def main():
                "La versión citable es la V6 de Dataverse (parser 47.0); "
                "estas cifras pueden diferir de las publicadas allí.")
     st.title("Cómo votan los jueces de la Corte, Fallos 329 a 349 (2006–2026)")
+    st.warning("Versión en prueba. Las cifras salen de un parser que todavía se corrige y "
+               "pueden cambiar. Si ves algo que parece mal, "
+               f"[reportá un error]({REPORTAR}) con el fallo, la pestaña y los filtros.")
 
     # ── filtros comunes ──────────────────────────────────────────────────────
     sb = st.sidebar
