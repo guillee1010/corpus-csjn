@@ -21831,3 +21831,5 @@ En el mismo ciclo, a pedido del operador, la app se llama beta y suma un link pa
 ### H244-37 — Dirección de la consulta en el README
 
 El operador creó la app en Streamlit Community Cloud, en <https://corpus-csjn.streamlit.app/>, y la va a anunciar. El README del repo y el de `scripts/consulta/` suman la dirección.
+
+El operador pidió la versión en el título antes de "(beta)". La app toma la de su `__version__`, hoy 0.4, así no se desfasa cuando cambie.

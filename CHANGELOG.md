@@ -85,6 +85,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `scripts/consulta/app.py` 0.3→0.4 (H244-36, pedido del operador antes de abrir la app): aviso de versión en prueba arriba y link "reportá un error" a un issue nuevo con la plantilla `.github/ISSUE_TEMPLATE/error_consulta.md` (fallo, pestaña, filtros, cifra que parece mal y versión).
 - `scripts/consulta/app.py` 0.4, mismo ciclo (H244-36, pedido del operador): la app se presenta como beta en el título y el aviso, con dos links, reportar un error y dejar una sugerencia; plantilla nueva `.github/ISSUE_TEMPLATE/sugerencia_consulta.md`. README: la línea del árbol pasa a app v0.4.
 - README.md y `scripts/consulta/README.md` (H244-37): dirección de la consulta en línea, <https://corpus-csjn.streamlit.app/>, creada por el operador en Streamlit Community Cloud.
+- `scripts/consulta/app.py` 0.4, mismo ciclo (H244-37, pedido del operador): el título y la pestaña del navegador muestran la versión de la app (`__version__`, hoy 0.4) antes de "(beta)".
 
 ## H243 (2026-12-20)
 
