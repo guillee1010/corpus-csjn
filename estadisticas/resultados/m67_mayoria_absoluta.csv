@@ -58,6 +58,8 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 329_p314,329,2006,True,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p317,329,2006,False,5,5,0,unanime,unanime
 329_p318,329,2006,True,7,3,1,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
+329_p324,329,2006,False,4,4,0,unanime,unanime
+329_p326,329,2006,False,6,5,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p329,329,2006,False,6,6,0,unanime,unanime
 329_p330,329,2006,False,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p335,329,2006,True,7,3,1,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
@@ -702,7 +704,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 329_p4234,329,2006,True,5,5,0,unanime,unanime
 329_p4241,329,2006,False,6,6,0,unanime,unanime
 329_p4242,329,2006,False,5,5,0,unanime,unanime
-329_p4243,329,,False,0,0,0,sin_posiciones,sin_posiciones
+329_p4243,329,2006,False,5,5,0,unanime,unanime
 329_p4245,329,2006,False,5,5,0,unanime,unanime
 329_p4248,329,2006,True,8,5,3,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p4255,329,2006,False,6,6,0,unanime,unanime
@@ -1354,6 +1356,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 330_p1740,330,2007,False,7,4,3,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p1748,330,2007,True,5,5,0,unanime,unanime
 330_p1751,330,2007,False,7,6,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
+330_p1759,330,2007,False,4,4,0,unanime,unanime
 330_p1762,330,2007,False,4,4,0,unanime,unanime
 330_p1763,330,2007,True,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p1772,330,2007,True,5,5,0,unanime,unanime
@@ -2015,7 +2018,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 331_p1441,331,2008,True,5,4,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 331_p1449,331,2008,True,6,6,0,unanime,unanime
 331_p1455,331,2008,False,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-331_p1468,331,2008,False,0,0,0,sin_posiciones,sin_posiciones
+331_p1468,331,2008,True,6,6,0,unanime,unanime
 331_p1478,331,2008,True,5,5,0,unanime,unanime
 331_p1481,331,2008,True,6,6,0,unanime,unanime
 331_p1486,331,2008,False,7,7,0,unanime,unanime
@@ -5258,7 +5261,6 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 347_p94,347,2024,True,4,3,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 347_p100,347,2024,True,4,4,0,unanime,unanime
 347_p105,347,2024,True,4,4,0,unanime,unanime
-347_p109,347,,True,0,0,0,sin_posiciones,sin_posiciones
 347_p116,347,,True,4,4,0,unanime,unanime
 347_p128,347,2024,True,5,3,2,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 347_p178,347,,True,5,3,2,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs

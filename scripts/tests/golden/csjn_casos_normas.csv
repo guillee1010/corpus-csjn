@@ -2698,6 +2698,9 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 330_p1748,ley,25561,dictamen,4
 330_p1748,ley,25820,dictamen,5
 330_p1751,ley,24557,voto,2
+330_p1759,ley,1285,considerando,2
+330_p1759,ley,15271,considerando,1
+330_p1759,ley,26183,considerando,1
 330_p1763,ley,16463,caratula,1
 330_p1763,ley,16463,considerando,3
 330_p1763,ley,16463,dictamen,9
@@ -12984,7 +12987,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 347_p83,ley,23311,dictamen,1
 347_p105,ley,16986,caratula,2
 347_p105,ley,16986,considerando,2
-347_p109,ley,3975,considerando,3
 347_p116,ley,11683,dictamen,3
 347_p116,ley,20628,dictamen,4
 347_p116,ley,24441,dictamen,1
