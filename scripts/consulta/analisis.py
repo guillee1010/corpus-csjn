@@ -6,7 +6,7 @@ titular en funciones, no firma. Las demás funciones agregan esa tabla.
 
 H244-35 (pedido del operador): herramienta de análisis por juez y año.
 """
-__version__ = "0.1"  # H244-35: primera versión.
+__version__ = "0.2"  # H244-35: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
 
 import json
 import math
@@ -16,6 +16,17 @@ import pandas as pd
 
 ESTADOS = ["mayoria", "según su voto", "en disidencia", "en disidencia parcial", "no firma"]
 ANIOS_SIN_DATOS = ["2012", "2013"]   # tomos 335 y 336, fuera del corpus
+
+# Fallos desde 2006 con is_full_bench vacío: la firma que lee el parser no es la del fallo.
+# Quedan fuera de las cuentas por juez. Deudas abiertas en deuda/.
+FIRMA_DUDOSA = {
+    "329_p1092": "Rosatti firma como conjuez en 2006 y se lo lee como titular (B204)",
+    "329_p2063": "se lee la firma del fallo anterior (B206)",
+    "329_p3148": "Belluscio y López salen de una disidencia citada (B186)",
+    "339_p270": "se lee como firma la prosa que nombra a los jueces recusados (B169)",
+    "347_p520": "se lee la firma del resolutorio de la excusación de Rosatti (B205)",
+    "348_p1553": "Belluscio es el abogado del epílogo (B204)",
+}
 
 
 def wilson(k, n, z=1.96):
@@ -65,6 +76,8 @@ def firmas(casos):
     cols = ["caso_id_canonico", "anio", "posiciones", "titulares_ausentes", "is_full_bench",
             "voting_pattern", "integracion_rotulo", "n_funciones"]
     for cid, anio, pos, aus, fb, vp, integ, nf in casos[cols].itertuples(index=False):
+        if fb not in ("0", "1"):
+            continue   # firma dudosa: is_full_bench vacío (ver FIRMA_DUDOSA)
         for juez, p in (json.loads(pos) if pos else {}).items():
             filas.append((cid, anio, juez, p, vp, integ, nf, es_conjuez(juez)))
         if fb in ("0", "1"):
@@ -101,7 +114,11 @@ def serie_juez(f, jueces=None, por="anio"):
         fila["No firma (n)"] = no_firma if en_func is not None else None
         fila["No firma (%)"] = pct(no_firma, en_func) if en_func else None
         filas.append(fila)
-    return pd.DataFrame(filas)
+    t = pd.DataFrame(filas)
+    for col in ("En funciones (n)", "No firma (n)"):
+        if col in t:
+            t[col] = t[col].astype("Int64")
+    return t
 
 
 def margen_regla(casos, regla="absoluta", fijo=3):

@@ -302,8 +302,12 @@ def main():
                     "- **No firma:** fallos en que era titular en funciones (por la fecha) y no firmó, "
                     "sobre los fallos en que estaba en funciones y la integración se puede saber. "
                     "No distingue abstención, excusación, licencia ni recusación.\n"
+                    "- Un juez recién jurado suele no firmar los fallos que ya circulaban antes de su "
+                    "llegada (por ejemplo, Rosatti en julio y agosto de 2016); cuenta como no firma.\n"
                     "- La posición sale de la firma y de los encabezados de los votos; lo que un juez "
-                    "dice dentro del voto común no se cuenta.")
+                    "dice dentro del voto común no se cuenta.\n"
+                    "- Quedan fuera de las cuentas por juez los fallos cuya firma el parser lee mal "
+                    "(deuda abierta): " + "; ".join(f"{k}, {v}" for k, v in an.FIRMA_DUDOSA.items()) + ".")
         jueces = st.multiselect("Jueces", list(titulares.index),
                                 default=[j for j in titulares.index if titulares[j] >= 100][:9])
         por = st.radio("Agrupar por", ["Año", "Integración"], horizontal=True)
