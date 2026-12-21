@@ -159,7 +159,7 @@ corpus-csjn/
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
-│   ├── consulta/                      ← consulta para terceros en Streamlit: posiciones y titulares que no firman por juez, unanimidad, integración y regla de mayoría por año (app.py v0.2)
+│   ├── consulta/                      ← consulta para terceros en Streamlit: herramienta de análisis por juez, año e integración (app.py v0.3, analisis.py)
 │   ├── explorador/                    ← explorador Streamlit del corpus (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/
