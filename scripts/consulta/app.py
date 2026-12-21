@@ -14,7 +14,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.3"  # H244-35: herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.3"  # H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
 import math
@@ -77,6 +77,12 @@ def cargar():
         lambda r: "originaria" if r["is_originaria"] == "1" else
         {"recurso_extraordinario": "recurso extraordinario", "recurso_ordinario": "recurso ordinario"}
         .get(r["via_recurso"], "otra o sin dato"), axis=1)
+    deuda = {n: pd.read_csv(io.BytesIO(_leer(a, c)), dtype=str, keep_default_na=False)
+             for n, a, c in [("vacio", "is_full_bench_vacio.csv", "_meta/jueces"),
+                             ("m68_pool", "m68_pool_baseline.csv", "output/validacion"),
+                             ("m68_juez", "m68_por_juez_baseline.csv", "output/validacion"),
+                             ("m71", "m71_baseline.csv", "output/validacion")]}
+    manifiesto["_deuda"] = deuda
     return casos, manifiesto
 
 
@@ -271,6 +277,8 @@ def main():
     queja = sb.radio("Queja", ["Todas", "Solo quejas", "Sin quejas"], horizontal=True)
     merito = sb.radio("Decisión de mérito", ["Todas", "Solo mérito", "Sin mérito"], horizontal=True)
     sb.caption(AVISO_ANIOS)
+    excluir = sb.checkbox("Excluir fallos con deuda abierta", value=True)
+    con_deuda = an.fallos_con_deuda(**man["_deuda"])
 
     sel = casos[casos["anio"].notna() & (casos["anio"] >= desde) & (casos["anio"] <= hasta)]
     if integracion != "Todas":
@@ -283,8 +291,19 @@ def main():
         sel = sel[sel["es_queja"] == ("1" if queja == "Solo quejas" else "0")]
     if merito != "Todas":
         sel = sel[sel["is_merit_decision"] == ("1" if merito == "Solo mérito" else "0")]
+    afectados = sel[sel["caso_id_canonico"].isin(con_deuda)]
+    if excluir:
+        sel = sel[~sel["caso_id_canonico"].isin(con_deuda)]
     f = an.firmas(sel)
     st.write(f"**{len(sel):,} fallos** en el recorte.".replace(",", "."))
+    if len(afectados):
+        verbo = "Se excluyen" if excluir else "Están incluidos"
+        with st.expander(f"{verbo} {len(afectados)} fallos del recorte con deuda abierta del parser"):
+            st.markdown("Fallos en que el parser lee mal la firma o los votos, con la deuda "
+                        "que lo registra. Al desmarcar la casilla vuelven a todas las pestañas.")
+            st.dataframe(pd.DataFrame(
+                [{"Fallo": c, "Deuda": " · ".join(con_deuda[c])}
+                 for c in sorted(afectados["caso_id_canonico"])]), hide_index=True, width="stretch")
 
     titulares = (f[~f["conjuez"]].groupby("juez").size().sort_values(ascending=False))
     pest = st.tabs(["Por juez y año", "Comparar integraciones", "Regla de mayoría y margen",
@@ -306,8 +325,8 @@ def main():
                     "llegada (por ejemplo, Rosatti en julio y agosto de 2016); cuenta como no firma.\n"
                     "- La posición sale de la firma y de los encabezados de los votos; lo que un juez "
                     "dice dentro del voto común no se cuenta.\n"
-                    "- Quedan fuera de las cuentas por juez los fallos cuya firma el parser lee mal "
-                    "(deuda abierta): " + "; ".join(f"{k}, {v}" for k, v in an.FIRMA_DUDOSA.items()) + ".")
+                    "- Los fallos con deuda abierta del parser se excluyen con la casilla de la "
+                    "izquierda (marcada por defecto); la lista está arriba de las pestañas.")
         jueces = st.multiselect("Jueces", list(titulares.index),
                                 default=[j for j in titulares.index if titulares[j] >= 100][:9])
         por = st.radio("Agrupar por", ["Año", "Integración"], horizontal=True)

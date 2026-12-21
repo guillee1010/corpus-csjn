@@ -6,7 +6,7 @@ titular en funciones, no firma. Las demás funciones agregan esa tabla.
 
 H244-35 (pedido del operador): herramienta de análisis por juez y año.
 """
-__version__ = "0.2"  # H244-35: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
+__version__ = "0.3"  # H244-35: fallos_con_deuda() junta los fallos con deuda abierta del parser (is_full_bench_vacio, líneas de base de M68 y M71, B204) para la casilla que los excluye; firmas() ya no los saltea por su cuenta. // 0.2: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
 
 import json
 import math
@@ -47,6 +47,31 @@ def es_conjuez(juez):
     return "(conjuez" in juez
 
 
+def fallos_con_deuda(vacio, m68_pool, m68_juez, m71):
+    """{caso: [motivos]} de los fallos con un error conocido del parser y deuda abierta.
+
+    Fuentes, todas del repo: _meta/jueces/is_full_bench_vacio.csv (firma que no es la del
+    fallo; su columna deuda), las líneas de base de los candados M68 (encabezado del voto y
+    posición de la firma no coinciden) y M71 (las palabras de los votos no suman las del
+    fallo), y los dos fallos de B204 que no figuran en ninguna lista.
+    """
+    motivos = {}
+
+    def sumar(ids, texto):
+        for i in ids:
+            motivos.setdefault(i, [])
+            if texto not in motivos[i]:
+                motivos[i].append(texto)
+    for cid, deuda in zip(vacio["caso_id_canonico"], vacio["deuda"]):
+        sumar([cid], f"{deuda}: firma que no es la del fallo")
+    sumar(m68_pool["caso_id_canonico"], "M68: posiciones que no cierran con los votos")
+    sumar(m68_juez["caso_id_canonico"], "M68: encabezado del voto y firma no coinciden")
+    sumar(m71["caso_id_canonico"], "M71: las palabras de los votos no cierran")
+    for cid in ("329_p1092", "348_p1553"):
+        sumar([cid], "B204: " + FIRMA_DUDOSA[cid].replace(" (B204)", ""))
+    return motivos
+
+
 def preparar(casos):
     """Agrega a cada fallo los titulares en funciones y la integración."""
     casos = casos.copy()
@@ -76,8 +101,6 @@ def firmas(casos):
     cols = ["caso_id_canonico", "anio", "posiciones", "titulares_ausentes", "is_full_bench",
             "voting_pattern", "integracion_rotulo", "n_funciones"]
     for cid, anio, pos, aus, fb, vp, integ, nf in casos[cols].itertuples(index=False):
-        if fb not in ("0", "1"):
-            continue   # firma dudosa: is_full_bench vacío (ver FIRMA_DUDOSA)
         for juez, p in (json.loads(pos) if pos else {}).items():
             filas.append((cid, anio, juez, p, vp, integ, nf, es_conjuez(juez)))
         if fb in ("0", "1"):
