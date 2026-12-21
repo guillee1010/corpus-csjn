@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 154 archivos en `deuda/` (100 abiertas, 12 diseñadas, 29 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 153 archivos en `deuda/` (98 abiertas, 12 diseñadas, 30 parciales, 2 en validación, 11 diferidas).
 - Sin verificar: 48 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -129,8 +129,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B196](deuda/B196.md) | Voto o disidencia que queda fuera del bloque, detrás de la firma del fallo | abierta | `texto_voto` | 8 fallos, 9 encabezados (v47.0, H244) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
-| [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; queda 331_p1468 sin firma (v47.0, H244) |  |  |
-| [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | abierta | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 14 entradas sumario_editorial y 1 fallo sin firma con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque; 4 leídas en el tomo (v47.0, H244) |  |  |
+| [B206](deuda/B206.md) | Un fallo cuyo comienzo cae en una página donde termina el anterior toma una firma ajena | parcial | `jueces`, `jueces_conocidos`, `n_jueces`, `n_titulares`, `posiciones`, `is_full_bench`, `titulares_ausentes` | 16 fallos con la firma del anterior en v46.1 (9 sin fallo impreso y 7 reales); 0 en v47.0; 331_p1468 con su firma desde v47.6 (v47.6, H244) |  |  |
+| [B207](deuda/B207.md) | Fallos impresos que el parser corta antes de tiempo y clasifica como sumario | parcial | `tipo_entrada`, `jueces`, `n_jueces`, `is_full_bench`, `outcome`, `word_count` | 11 entradas sumario_editorial con FALLO DE LA CORTE SUPREMA y firma impresa fuera del bloque (eran 14 y 1 fallo sin firma en v47.0; 4 arregladas en v47.6) (v47.6, H244) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
@@ -158,9 +158,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (105)
+### El resto, por componente (104)
 
-#### parser (52)
+#### parser (51)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -198,7 +198,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B155](deuda/B155.md) | Bleed de epílogo dentro de `firma_raw` (~157 casos) | abierta | `firma_raw` | unos 157 casos (H192) |  |  |
 | [B158](deuda/B158.md) | `firma_raw` truncada residual: fragmento final de firma wrapeada AUSENTE del texto (clase v27.0-espejo) | abierta | `firma_raw` | sin medir |  |  |
 | [B160](deuda/B160.md) | Residuo del detector B148 (4 sub-clases nuevas) + colector de firma sin breaks de epílogo | abierta |  | sin medir |  |  |
-| [B164](deuda/B164.md) | 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración) | abierta |  | 1 caso (347_p109) (v45.0, H233) |  |  |
 | [B165](deuda/B165.md) | D1 residual: metadata perdida en 2 flips (carátula del juez-PARTE muerta por el guard firma + salto a «Vistos» sobre apertura) | diseñada |  | 2 casos (H200) |  |  |
 | [B167](deuda/B167.md) | Wrap-FP de RE_POR_ELLO: «por ello» en minúscula a inicio de línea por corte del OCR (familia B159/B162, ahora sobre la variante madre) | abierta | `por_ello_text` | sin medir |  |  |
 | [B173](deuda/B173.md) | 329_p2063 (Rojas c/ Liberty ART) MAL LOCALIZADO: el bloque publicado es ÍNTEGRAMENTE la cola de 329_p2062 (Rusillo); el caso propio no lo posee ningún bloque | diferida |  | 1 caso (329_p2063) (H217) |  |  |

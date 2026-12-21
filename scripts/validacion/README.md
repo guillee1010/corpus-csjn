@@ -142,6 +142,11 @@ Los desacuerdos entre header del voto y firma que se publican como están impres
 `cruzada`), decisión (`manda_la_firma`, `ambiguo`, `b186`) y lo leído. Los corregidos van en
 `_meta/jueces/correcciones_posiciones.csv`. Los dos los lee el candado `check_b198_posiciones.py`.
 
+### `output/validacion/b164_editoriales_leidas.csv` *(dato curado, H244-24)*
+Las entradas que el parser pasa a `sumario_editorial` porque su bloque no tiene firma ni apertura de la Corte (regla C de
+parser 47.6), cada una leída en el tomo, con lo leído. Hoy solo 347_p109, un artículo editorial. La lee el candado
+`check_b164_editorial.py`.
+
 ### `validar_full_bench_sjconsulta.py` *(H243, B156)*
 Compara `is_full_bench` y `titulares_ausentes` de `csjn_casos.csv` con la integración que codifica la
 Secretaría de Jurisprudencia. Lee `fallos_sjconsulta.csv` del cache local (la tabla por fallo de
@@ -157,6 +162,7 @@ informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--
 | `validar_m68.py` *(H226, M68)* | Fallos con encabezado de voto o disidencia que no se refleja en `posiciones`; con `--por-juez`, juez por juez. | `--baseline output/validacion/m68_pool_baseline.csv --out <csv>` · `--por-juez --baseline output/validacion/m68_por_juez_baseline.csv --out <csv>` |
 | `check_m71_palabras.py` *(H244, M71)* | Que `word_count` = `wc_mayoria` + `wc_votos` en todos los fallos y que la suma de `wc_voto` (una fila por `voto_firmantes`) dé `wc_votos`. Frena si aparece un fallo nuevo que no cierra o uno que suma de más. | `--baseline output/validacion/m71_baseline.csv --out <csv>` |
 | `check_b198_posiciones.py` *(H244, B198)* | Que cada desacuerdo entre header del voto y firma (parcial contra no parcial, voto contra disidencia; la comparación de `validar_m68.py --por-juez`) esté en la tabla de correcciones o en `b198_conocidas.csv`. Frena y lista los que no tienen lectura; avisa si una conocida ya no está en desacuerdo. | `--out <csv>` |
+| `check_b164_editorial.py` *(H244, B164)* | Que cada entrada que el parser pasa a `sumario_editorial` por no tener firma ni apertura de la Corte (regla C, parser 47.6) esté leída en el tomo y anotada en `output/validacion/b164_editoriales_leidas.csv`; frena con la lista de las que no. | `--out <csv>` |
 | `medir_b206.py` *(H244, B206)* | Fallos que leen la firma del fallo anterior del mismo tomo. | `--outputs output/parser --corpus corpus --out <csv> --esperar 0` |
 | `medir_b207.py` *(H244, B207)* | Entradas clasificadas como sumario que traen un fallo impreso; la lista se adjudica leyendo el tomo. | `--outputs output/parser --corpus corpus --out <csv>` |
 

@@ -201,6 +201,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M51 — Orquestador: exclusiones de corpus-drift como DATO (`_meta/corpus_exclusiones.csv`) — DESCARTADO H239 · descarte H239 · DEUDA_CERRADA.md
 - B208 — El parser saltea un tomo que falla y escribe un dataset parcial con código de salida 0 — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B209 — El inicio del fallo se ancla después de su propia apertura cuando la carátula impresa no coincide con el índice — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B164 — 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración) — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -2999,6 +3000,51 @@ Ninguno registrado.
 **Arreglo aplicado (parser v47.1, H244-15, OK del operador):** la versión 2 del PoC, en `procesar_archivo` (`_b209_nuevo_inicio`). Los diez CSV salen byte por byte iguales al brazo B del PoC. Los cuatro recuperan la apertura y el comienzo del fallo. 330_p69 y 329_p4862 recuperan la fecha. 329_p4862, 331_p1592 y 334_p1193 recuperan `case_name_cuerpo` (B174 baja de 6 a 3). 334_p1193 pasa de `contencioso_administrativo` a `tributario` (es IVA y ganancias). 331_p1592 arranca en el último rubro del sumario ("CORTE SUPREMA."), porque su carátula quedó en el caso anterior.
 **Residual escindido:** 331_p1592 y 334_p1193 siguen sin fecha porque la escriben "1º de", que `RE_FECHA_EXTRACT` no lee. Pasa a B034 (formatos de fecha), con la medición de H244-15.
 **Referencias cruzadas:** B147 (guarda D1 del ancla), B174 (`case_name_cuerpo` vacío de tres de estos casos), B206 (segunda pasada del inicio), B207 (huecos con un fallo entero), B161 (330_p224). H244.
+
+### B164 — 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración) — CERRADO H244
+
+Cerrada en H244 con `generar_tablero_deuda.py cerrar`. Motivo: parser v47.6 (regla C) manda 347_p109, artículo editorial leído en el tomo, a sumario_editorial; el candado b164 frena si la regla reclasifica una entrada que no esté leída.
+
+Encabezado del archivo `deuda/B164.md` al cierre:
+
+- codigo: B164
+- titulo: "347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración)"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "1 caso (347_p109)"
+- magnitud_parser: v47.6
+- magnitud_sesion: H244
+- sesiones: [H197, H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Sin diseño. **Control sobre el código o los datos (v45.0).** 347_p109 sigue publicado como fallo, sin firma y con outcome revoca.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B164 — 347_p109: bloque con comentario DOCTRINAL parseado como fallo (outcome fabricado de narración)
+
+**Componente:** localización / clase de entrada (no es un problema de anclas: el texto no es un fallo).
+**Origen / fuente del diagnóstico:** H197 (lectura del extracto al adjudicar los picks expuestos de B162).
+**Causa raíz (leída en 347_p109):** el bloque [4164,4440] contiene texto de análisis doctrinal («En síntesis, podríamos decir, conforme Carrió…»; el único «Por ello» es «Por ello, para la Corte…», narración) — probablemente material editorial del tomo tratado como fallo. El pick actual es «En consecuencia resolvió que no había mérito para revocar…» (narra al a quo) y `outcome=revoca` sale fabricado de esa narración.
+**Diagnóstico / evidencia:** `confirmado_caso_testigo` (1 caso leído entero; cardinalidad de la clase SIN medir — ¿hay más bloques doctrinales en los tomos?).
+**Validador propuesto:** dimensionar con señales de voz doctrinal («podríamos decir», «conforme <autor>», ausencia de carátula/firma canónicas) antes de diseñar; puede ser clase del catálogo/cruce más que del parser.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** B162 (destape), familia B012/B045 (entradas espurias). H197. Sin ID histórico.
+
+##### H244-24 — Arreglo en parser v47.6 (regla C) y candado b164
+
+**Lectura en el tomo.** 347_p109 es el artículo editorial "Rey c/ Rocha. Sobre el origen de la doctrina de arbitrariedad" (LibroVol347-1.md L4164-4440, base 0). No tiene firma ni apertura de la Corte.
+**Regla C (parser v47.6).** En `clasificar_tipo_entrada`, una entrada cuyas zonas no tienen firma ni apertura es `sumario_editorial`. Con v47.6 la regla reclasifica una sola entrada, 347_p109 (fallos 5.726 con las reglas A y B).
+**Candado b164 (pedido del operador).** `scripts/validacion/check_b164_editorial.py` v0.1 rearma el bloque de cada `sumario_editorial`, lo zonifica con las funciones del parser y lista los que tienen cuerpo o dispositivo, que son los que entran por la regla C. Frena si alguno no está en `output/validacion/b164_editoriales_leidas.csv` con su lectura, y avisa si uno de la lista deja de entrar. Corre en `correr_candados.py` v0.7. Si una corrida nueva suma una entrada, hay que leerla en el tomo antes de sumarla a la lista.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
