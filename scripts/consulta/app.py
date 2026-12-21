@@ -14,7 +14,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.1"  # H244-33: primera versión, una sola tabla.
+__version__ = "0.2"  # H244-34: suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
 import math
@@ -56,7 +56,8 @@ def cargar():
     import io
     casos = pd.read_csv(io.BytesIO(_leer("csjn_casos.csv")), dtype=str,
                         keep_default_na=False,
-                        usecols=["caso_id_canonico", "date", "tipo_entrada", "posiciones"])
+                        usecols=["caso_id_canonico", "date", "tipo_entrada", "posiciones",
+                                 "voting_pattern"])
     casos = casos[casos["tipo_entrada"] == "fallo"].copy()
     casos["anio"] = casos["date"].str.extract(RE_ANIO, expand=False)
     manifiesto = json.loads(_leer("_manifest.json"))
@@ -71,38 +72,72 @@ def wilson(k, n, z=1.96):
     return c - h, c + h
 
 
-def tabla_disidencias(casos, desde=None, hasta=None, minimo=500):
-    """Una fila por juez con al menos `minimo` fallos firmados en el período."""
+def _pct_ic(k, n):
+    lo, hi = wilson(k, n)
+    return round(100 * k / n, 2), f"{100 * lo:.1f}–{100 * hi:.1f}"
+
+
+def _periodo(casos, desde=None, hasta=None):
     sel = casos
     if desde is not None:
         sel = sel[sel["anio"].fillna("0") >= str(desde)]
     if hasta is not None:
         sel = sel[sel["anio"].fillna("9999") <= str(hasta)]
+    return sel
+
+
+def tabla_disidencias(casos, desde=None, hasta=None, minimo=500):
+    """Una fila por juez con al menos `minimo` fallos firmados en el período."""
     cuenta = {}
-    for pos in sel["posiciones"]:
+    for pos in _periodo(casos, desde, hasta)["posiciones"]:
         if not pos:
             continue
         for juez, p in json.loads(pos).items():
-            c = cuenta.setdefault(juez, {"n": 0, "total": 0, "parcial": 0})
+            c = cuenta.setdefault(juez, {"n": 0, "total": 0, "parcial": 0, "voto": 0})
             c["n"] += 1
             c["total"] += p == "en disidencia"
             c["parcial"] += p == "en disidencia parcial"
+            c["voto"] += p == "según su voto"
     filas = []
     for juez, c in cuenta.items():
         if c["n"] < minimo:
             continue
-        lo, hi = wilson(c["total"], c["n"])
+        n = c["n"]
+        t, t_ic = _pct_ic(c["total"], n)
+        pa, pa_ic = _pct_ic(c["parcial"], n)
+        v, v_ic = _pct_ic(c["voto"], n)
         filas.append({
-            "Juez": juez,
-            "Firmados": c["n"],
-            "% disid. total": round(100 * c["total"] / c["n"], 2),
-            "IC 95 %": f"{100 * lo:.1f}–{100 * hi:.1f}",
-            "% parcial": round(100 * c["parcial"] / c["n"], 2),
-            "Total + parcial": round(100 * (c["total"] + c["parcial"]) / c["n"], 2),
+            "Juez": juez, "Firmados": n,
+            "% disid. total": t, "IC 95 % total": t_ic,
+            "% disid. parcial": pa, "IC 95 % parcial": pa_ic,
+            "Total + parcial": round(100 * (c["total"] + c["parcial"]) / n, 2),
+            "% según su voto": v, "IC 95 % voto": v_ic,
+            "% solo mayoría": round(100 * (n - c["total"] - c["parcial"] - c["voto"]) / n, 2),
         })
-    t = pd.DataFrame(filas, columns=["Juez", "Firmados", "% disid. total", "IC 95 %",
-                                     "% parcial", "Total + parcial"])
+    columnas = ["Juez", "Firmados", "% disid. total", "IC 95 % total", "% disid. parcial",
+                "IC 95 % parcial", "Total + parcial", "% según su voto", "IC 95 % voto",
+                "% solo mayoría"]
+    t = pd.DataFrame(filas, columns=columnas)
     return t.sort_values("% disid. total", ascending=False).reset_index(drop=True)
+
+
+def tabla_unanimidad(casos, desde=None, hasta=None):
+    """Una fila por año y una del período, según voting_pattern."""
+    sel = _periodo(casos, desde, hasta)
+    sel = sel[sel["anio"].notna()]
+
+    def fila(nombre, g):
+        n = len(g)
+        vp = g["voting_pattern"]
+        u, u_ic = _pct_ic(int((vp == "unanime").sum()), n)
+        return {"Año": nombre, "Fallos": n, "% unánimes": u, "IC 95 % unánimes": u_ic,
+                "% con disidencia": round(100 * vp.isin(["disidencia", "mixed"]).sum() / n, 2),
+                "% con voto propio": round(100 * vp.isin(["segun_su_voto", "mixed"]).sum() / n, 2),
+                "% con las dos": round(100 * (vp == "mixed").sum() / n, 2)}
+    filas = [fila(a, g) for a, g in sel.groupby("anio") if len(g)]
+    if len(sel):
+        filas.append(fila("Período", sel))
+    return pd.DataFrame(filas)
 
 
 def main():
@@ -115,21 +150,39 @@ def main():
                f"sello generado el {man.get('generated_at', '?')[:10]}. "
                "La versión citable es la V6 de Dataverse (parser 47.0); "
                "estas cifras pueden diferir de las publicadas allí.")
-    st.title("Disidencia por juez, Fallos 329 a 349 (2006–2026)")
+    st.title("Cómo votan los jueces, Fallos 329 a 349 (2006–2026)")
     anios = sorted(a for a in casos["anio"].dropna().unique())
     c1, c2, c3 = st.columns(3)
-    desde = c1.selectbox("Desde", anios, index=0)
+    desde = c1.selectbox("Desde", anios, index=anios.index("2006") if "2006" in anios else 0)
     hasta = c2.selectbox("Hasta", anios, index=len(anios) - 1)
     minimo = c3.number_input("Mínimo de fallos firmados", 1, 5000, 500, step=50)
+    st.subheader("Posición de cada juez")
     t = tabla_disidencias(casos, desde, hasta, minimo)
     st.dataframe(t, hide_index=True, width="stretch")
     st.download_button("Descargar CSV", t.to_csv(index=False).encode("utf-8"),
-                       "disidencias_por_juez.csv", "text/csv")
+                       "posiciones_por_juez.csv", "text/csv", key="d1")
+    st.subheader("Unanimidad por año")
+    u = tabla_unanimidad(casos, desde, hasta)
+    st.dataframe(u, hide_index=True, width="stretch")
+    st.download_button("Descargar CSV", u.to_csv(index=False).encode("utf-8"),
+                       "unanimidad_por_anio.csv", "text/csv", key="d2")
     st.markdown(
-        "**Qué cuenta.** Un fallo firmado es una entrada de Fallos clasificada como "
-        "fallo en cuya firma está el juez. Disidencia total es la firma "
-        "*en disidencia*; parcial, *en disidencia parcial*. No cuentan sumarios, "
-        "acordadas ni editoriales, ni las sentencias que no se publican en Fallos. "
+        "**Qué cuenta.** El universo son las entradas de Fallos clasificadas como fallo "
+        "(no cuentan sumarios, acordadas ni editoriales, ni las sentencias que no se "
+        "publican en Fallos). Un fallo firmado por un juez es uno en cuya firma está.\n\n"
+        "- **Disidencia total:** firma *en disidencia*. **Parcial:** *en disidencia parcial*.\n"
+        "- **Según su voto:** el juez acompaña la decisión con un voto propio (voto "
+        "concurrente). **Solo mayoría:** firma la mayoría sin calificador.\n"
+        "- **Unánime:** todos los firmantes suscriben el voto de la mayoría, sin disidencia "
+        "ni voto propio. **Con las dos:** el fallo tiene a la vez disidencia y voto propio.\n\n"
+        "**Lo que el dataset no distingue.** Abstención, excusación, licencia y vacancia: "
+        "solo se sabe que un titular en funciones no firma, así que no hay tabla de "
+        "abstenciones. Tampoco se cuentan las posiciones que un juez anuncia dentro del "
+        "voto común (por ejemplo, que se remite a una disidencia anterior), porque la "
+        "posición sale de la firma y de los encabezados de los votos.\n\n"
+        "**Años.** Faltan 2012 y 2013: los tomos 335 y 336 están fuera del corpus porque "
+        "sus firmas son imagen. Los años anteriores a 2006 son unos pocos fallos cuya fecha "
+        "leída es la de un precedente transcripto; por eso el período arranca en 2006.\n\n"
         "El intervalo es de Wilson al 95 %. Los fallos sin fecha leída no entran. "
         "Método y variables: CODEBOOK.md del repo.")
 

@@ -21801,3 +21801,9 @@ Pedido del operador después del diseño (fuera del repo) y de ver la tabla de d
 Con la 47.14 y el período completo: Argibay 19,2 % (2.283 firmados), Rosenkrantz 10,9 % (1.766), Zaffaroni 9,3 %, Rosatti 9,2 %, Highton de Nolasco 6,5 %, Fayt 6,4 %, Petracchi 4,8 %, Lorenzetti 4,4 %, Maqueda 3,8 %. El orden de los que comparten período con la tabla de Álvarez Ugarte coincide, y los porcentajes de Argibay, Rosenkrantz, Rosatti y Highton quedan a menos de un punto. Zaffaroni, Fayt y Petracchi no se comparan, porque su tabla cuenta años anteriores a 2006.
 
 La app arranca cerrada: se publica privada en Streamlit Community Cloud y se abre cambiando el acceso, sin tocar el código (pedido del operador).
+
+### H244-34 — Consulta para terceros: voto propio y unanimidad
+
+Pedido del operador: la versión chica le pareció básica porque no mostraba votos concurrentes ni unanimidad. `scripts/consulta/app.py` 0.2 suma, por juez, la disidencia parcial y el voto según su voto con su IC 95 %, y una tabla de unanimidad por año desde `voting_pattern`. Abstención y excusación no se muestran, porque el dataset solo sabe que un titular en funciones no firma; la pantalla lo dice.
+
+Con la 47.14 y 2006–2026: 61,7 % de los 5.725 fallos con fecha son unánimes (IC 60,4–62,9), 25,0 % tienen disidencia y 18,7 % voto propio. Por juez, el voto según su voto más alto es el de Argibay (13,0 %) y Rosenkrantz (12,6 %), y el más bajo el de Maqueda (3,1 %). 2016 es el año más unánime (93,0 %). Faltan 2012 y 2013 (tomos 335 y 336, excluidos). Nueve fallos con fecha anterior a 2006 (la de un precedente transcripto) quedan fuera del período por defecto.
