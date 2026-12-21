@@ -8521,7 +8521,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 339_p316,ley,1285,dictamen,1
 339_p316,ley,24488,dictamen,6
 339_p323,ley,24018,considerando,4
-339_p323,ley,24018,voto,4
+339_p323,ley,24018,voto,9
 339_p323,ley,24018,dictamen,23
 339_p323,ley,24241,dictamen,1
 339_p349,ley,26994,considerando,1
@@ -8983,6 +8983,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 340_p44,ley,21708,dictamen,1
 340_p47,ley,23054,voto,1
 340_p47,ley,24946,dictamen,1
+340_p72,ley,25156,voto,1
+340_p72,ley,26993,voto,1
 340_p72,ley,25156,dictamen,4
 340_p76,ley,23660,considerando,2
 340_p76,ley,24241,considerando,2
@@ -10229,8 +10231,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 342_p411,ley,20628,dictamen,9
 342_p459,ley,24522,considerando,5
 342_p459,ley,24522,dispositivo,1
-342_p459,ley,24522,voto,3
-342_p459,ley,26061,voto,1
+342_p459,ley,24522,voto,4
+342_p459,ley,26061,voto,2
 342_p459,ley,24522,dictamen,9
 342_p459,ley,26061,dictamen,2
 342_p509,ley,1285,considerando,2
@@ -13222,7 +13224,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 347_p1061,ley,4970,considerando,2
 347_p1061,ley,6523,considerando,1
 347_p1061,ley,6758,considerando,1
-347_p1084,ley,7469,voto,3
+347_p1084,ley,7469,voto,6
 347_p1128,ley,11683,dictamen,1
 347_p1128,ley,22415,dictamen,1
 347_p1128,ley,27541,dictamen,14
@@ -13320,7 +13322,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 347_p1620,ley,26689,dictamen,1
 347_p1648,ley,26061,dictamen,1
 347_p1673,ley,24018,considerando,6
-347_p1673,ley,24018,voto,8
+347_p1673,ley,24018,voto,16
 347_p1697,ley,24241,caratula,2
 347_p1697,ley,24241,considerando,3
 347_p1709,ley,27348,considerando,1
