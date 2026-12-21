@@ -107,8 +107,8 @@ la corrida con el golden y el sello ya hechos, en la corrida normal solo informa
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.11) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 65 trae fin de línea de
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.12) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 68 trae fin de línea de
 Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).

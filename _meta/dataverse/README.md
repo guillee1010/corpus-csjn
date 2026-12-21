@@ -51,7 +51,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | *Queja* (yes / no) | 2,557 | 93.7% | **0.868** |
 | Appeal type | 2,557 | 91.5% | 0.608 |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,475 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 227 of 3,069 rulings are compared (7.4%); from 2015 to 2021, 1,481 of 1,729 (85.7%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,475 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 233 of 3,116 rulings are compared (7.5%); from 2015 to 2021, 1,496 of 1,751 (85.4%); from 2022 to 2026, 698 of 776 (89.9%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.457, the latter not reportable). Details in CODEBOOK §9.
 
 ## Quick start
 
@@ -139,13 +139,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print ten lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 12. Full verification.** It compares the 65 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the four intermediate files of steps 2 to 4 and the ten CSV files.
+**Step 12. Full verification.** It compares the 68 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the ten CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 65 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 68 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
 
 Three things to keep in mind.
 

@@ -29,16 +29,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.2
+- **Versión del parser:** v47.3
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.723 fallos + 135 sumarios con link a fallo + 36 sumarios editoriales)
 - **Votos individuales:** 28.050
 - **Zonas de texto:** 138.562
 - **Zonas editoriales:** 152
 - **Normas citadas:** 13.962
-- **Manifiesto:** `_manifest.json` sella 65 artefactos `[CLEAN]` (sello H244-16 sobre el dataset de parser v47.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-22 sobre el dataset de parser v47.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.2` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.11` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.3` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -53,7 +53,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Queja | 2.557 | 93,7 % | **0,868** |
 | Vía del recurso | 2.557 | 91,5 % | 0,608 |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.475 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 227 de 3.069 fallos (7,4 %); de 2015 a 2021, 1.481 de 1.729 (85,7 %); de 2022 a 2026, 698 de 776 (89,9 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,457, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.475 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 233 de 3.116 fallos (7,5 %); de 2015 a 2021, 1.496 de 1.751 (85,4 %); de 2022 a 2026, 698 de 776 (89,9 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,457, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 
@@ -105,7 +105,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `unanime` 3.520 (61,5 %) · `disidencia` 1124 (19,6 %) · `segun_su_voto` 763 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 9 (+ 171 sumarios).
 
-`posicion` (votos): `mayoria` 24.192 · `según su voto` 1.588 · `en disidencia` 2.032 · `en disidencia parcial` 238. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.192 · `según su voto` 1.587 · `en disidencia` 2.022 · `en disidencia parcial` 249. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -123,7 +123,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.2)
+│   │   ├── parser.py                  ← parser principal (v47.3)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -137,7 +137,7 @@ corpus-csjn/
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.1, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.11)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.12)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
@@ -153,7 +153,7 @@ corpus-csjn/
 │   │   └── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los diez CSV (v2.0)
-│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; salidas en output/_tmp_candados/ (v0.4)
+│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; salidas en output/_tmp_candados/ (v0.5)
 │   │   └── test_*.py · gate_manifiesto.py · check_*.py
 │   ├── auditoria/                     ← auditor canónico (+ PoCs por sesión)
 │   │   └── auditar_fallo.py
@@ -279,13 +279,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir diez renglones y los diez tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 12. Verificación completa.** Compara contra el sello los 65 archivos que guarda. Son los 46 `.md` del corpus, los cinco vocabularios, los cuatro archivos intermedios de los pasos 2 a 4 y los diez CSV.
+**Paso 12. Verificación completa.** Compara contra el sello los 68 archivos que guarda. Son los 46 `.md` del corpus, los cinco vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, los cuatro archivos intermedios de los pasos 2 a 4 y los diez CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 65 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 68 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 

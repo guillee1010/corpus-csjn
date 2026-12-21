@@ -26,7 +26,7 @@ Sale con 0 si todos dan PASS y con 1 si alguno falla; de los que fallan muestra 
 que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS. El resumen
 lo marca como no corrido.
 """
-__version__ = "0.4"  # H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.5"  # H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import os
@@ -73,6 +73,8 @@ def candados(out):
         ("m71", "las palabras de los votos suman wc_votos; los 14 que no cierran están en la línea de base",
          ["scripts/validacion/check_m71_palabras.py", "--baseline", "output/validacion/m71_baseline.csv",
           "--out", str(out / "m71.csv")]),
+        ("b198", "header del voto contra firma: cada desacuerdo corregido o declarado con su lectura",
+         ["scripts/validacion/check_b198_posiciones.py", "--out", str(out / "b198.csv")]),
         ("b206", "ningún fallo con la firma del fallo anterior",
          ["scripts/validacion/medir_b206.py", "--outputs", "output/parser", "--corpus", "corpus",
           "--out", str(out / "b206.csv"), "--esperar", "0"]),
