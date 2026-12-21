@@ -21793,3 +21793,11 @@ Al leer los puntos 2 apareció 343_p536, que salía abstracto por la frase "Resu
 Flip-set igual a la unión de los tres PoC: 89 entradas. B211 cambia también la capa de recursos en 28 fallos (admisibilidad, revisión de fondo, parte ganadora, reenvío) y 343_p389 pasa a originaria, como los otros dos fallos del tomo que declaran una demanda contra una provincia ajena a la competencia originaria. B212 queda parcial con 11: cuatro carátulas casi en minúsculas, 345_p1138 y seis bloques que se llevan un solo renglón de carátula con iniciales. Deudas abiertas 149.
 
 Corrida del operador sobre la rama con la 47.14: 15 PASS. El κ, el brazo de posiciones y la cobertura quedan iguales, porque ninguna firma ni fecha cambió. Los CSV de validación cambian solo en el encabezado y se suben copiados de su diff.
+
+### H244-33 — Consulta para terceros, versión chica: disidencia por juez
+
+Pedido del operador después del diseño (fuera del repo) y de ver la tabla de disidencias de 1958 a 2026 que publicó Ramiro Álvarez Ugarte sin decir la fuente. `scripts/consulta/app.py` arma la misma tabla para los tomos 329 a 349 con método a la vista: firmado es un fallo (`tipo_entrada = fallo`) en cuya firma está el juez; disidencia total es "en disidencia" y parcial "en disidencia parcial"; IC de Wilson al 95 %; mínimo de 500 fallos firmados por defecto. Lee de GitHub, así que muestra el commit de main y la versión del parser.
+
+Con la 47.14 y el período completo: Argibay 19,2 % (2.283 firmados), Rosenkrantz 10,9 % (1.766), Zaffaroni 9,3 %, Rosatti 9,2 %, Highton de Nolasco 6,5 %, Fayt 6,4 %, Petracchi 4,8 %, Lorenzetti 4,4 %, Maqueda 3,8 %. El orden de los que comparten período con la tabla de Álvarez Ugarte coincide, y los porcentajes de Argibay, Rosenkrantz, Rosatti y Highton quedan a menos de un punto. Zaffaroni, Fayt y Petracchi no se comparan, porque su tabla cuenta años anteriores a 2006.
+
+La app arranca cerrada: se publica privada en Streamlit Community Cloud y se abre cambiando el acceso, sin tocar el código (pedido del operador).
