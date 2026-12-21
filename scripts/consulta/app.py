@@ -14,7 +14,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.4"  # H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.5"  # H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
 import math
@@ -29,6 +29,7 @@ REPO = "guillee1010/corpus-csjn"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 LOCAL = os.environ.get("CORPUS_CSJN_LOCAL")
 REPORTAR = f"https://github.com/{REPO}/issues/new?template=error_consulta.md"
+DOI = "https://doi.org/10.7910/DVN/TJTVKW"
 SUGERIR = f"https://github.com/{REPO}/issues/new?template=sugerencia_consulta.md"
 RE_ANIO = re.compile(r"((?:19|20)\d\d)\s*$")
 
@@ -242,9 +243,9 @@ def _que_cuenta(st, para, texto):
         st.markdown(texto)
 
 
-AVISO_ANIOS = ("Faltan 2012 y 2013: los tomos 335 y 336 están fuera del corpus porque sus "
-               "firmas son imagen. Los años anteriores a 2006 son fallos cuya fecha leída es la "
-               "de un precedente transcripto; por eso el período arranca en 2006.")
+AVISO_ANIOS = ("Faltan 2012 y 2013, porque los tomos 335 y 336 están fuera del corpus (sus "
+               "firmas son imagen). Los años anteriores a 2006 son fallos cuya fecha leída es la "
+               "de un precedente transcripto. Por eso el período arranca en 2006.")
 
 
 def main():
@@ -258,10 +259,12 @@ def main():
     commit = st.cache_data(ttl=3600)(commit_main)()
     casos = st.cache_data(ttl=3600)(an.preparar)(casos)
     parser = man.get("pipeline_scripts", {}).get("parser.py", "?")
-    st.caption(f"Datos: rama main de github.com/{REPO} (commit {commit}) · parser v{parser} · "
-               f"sello generado el {man.get('generated_at', '?')[:10]}. "
-               "La versión citable es la V6 de Dataverse (parser 47.0); "
-               "estas cifras pueden diferir de las publicadas allí.")
+    st.caption(f"Fuente: [corpus-csjn en GitHub](https://github.com/{REPO}), rama main "
+               f"(commit {commit}, parser v{parser}, sello del {man.get('generated_at', '?')[:10]}) "
+               f"y el dataset [corpus-csjn en Harvard Dataverse]({DOI}) (Rubinetti, 2026). "
+               "La app lee el repo, que va por delante del dataset publicado. La V6 del dataset "
+               "(parser 47.0) está en revisión en Dataverse, así que estas cifras pueden diferir "
+               "de las de la versión que se cita.")
     st.title(f"Cómo votan los jueces de la Corte, Fallos 329 a 349 (2006–2026) · v{__version__} (beta)")
     st.warning("Beta. Las cifras salen de un parser que todavía se corrige y pueden cambiar. "
                f"[Reportar un error]({REPORTAR}) · [Dejar una sugerencia]({SUGERIR}). "
@@ -398,7 +401,7 @@ def main():
                     "Mismo lado: los dos con la decisión (mayoría o según su voto) o los dos en "
                     "disidencia total. Si uno firma en disidencia parcial, el fallo no cuenta para ese "
                     "par. **No mide coincidencia de fundamentos:** dos jueces que votan por separado "
-                    "quedan del mismo lado aunque razonen distinto, y dos disidentes pueden disentir "
+                    "quedan del mismo lado aunque razonen distinto. Dos disidentes también pueden disentir "
                     "por razones distintas.")
         minimo = st.number_input("Mínimo de fallos juntos", 1, 5000, 30, step=10)
         pares = an.acuerdo_pares(f, minimo)

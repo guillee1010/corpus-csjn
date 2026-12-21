@@ -21833,3 +21833,7 @@ En el mismo ciclo, a pedido del operador, la app se llama beta y suma un link pa
 El operador creó la app en Streamlit Community Cloud, en <https://corpus-csjn.streamlit.app/>, y la va a anunciar. El README del repo y el de `scripts/consulta/` suman la dirección.
 
 El operador pidió la versión en el título antes de "(beta)". La app toma la de su `__version__`, hoy 0.4, así no se desfasa cuando cambie.
+
+### H244-38 — Consulta: fuente con GitHub y Dataverse
+
+Pedido del operador: la app debe citar como fuente el repo y el dataset. `app.py` 0.5 lo hace arriba, con links al repo y al DOI de Harvard Dataverse. La línea anterior decía que la V6 era la versión citable, y la V6 sigue en revisión; ahora dice que la app lee el repo, que va por delante del dataset publicado.
