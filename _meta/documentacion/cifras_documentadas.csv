@@ -62,7 +62,7 @@ C07,CODEBOOK.md,| Volumes (tomos) covered | ,distintos,csjn_casos.csv:tomo,,,,,,
 C08,CODEBOOK.md,| Source files | ,distintos,csjn_casos.csv:source_file,,,,,,,
 C09,CODEBOOK.md,| Distinct judge names in `csjn_casos_votos.csv` | ,distintos,juez,,,,,,,
 C10,CODEBOOK.md,"operative clause, separate votes), ",distintos,csjn_casos_normas.csv:caso_id_canonico,,,,,,,
-C11,CODEBOOK.md,(171 null; ,conteo,tribunal_origen,SIN_TRIBUNAL_ORIGEN,,,,,,
+C11,CODEBOOK.md,entries where detection failed (,conteo,tribunal_origen,SIN_TRIBUNAL_ORIGEN,2,,,,,
 C12,CODEBOOK.md,Art. 117 of the Constitution). ,conteo,is_originaria,1,,,,,,
 C13,CODEBOOK.md,after a denied extraordinary appeal). ,conteo,es_queja,1,,,,,,
 C14,CODEBOOK.md,"(concurring with separate reasoning) votes. Counts vote headers, not judges (sum over the file: ",suma,n_votos_svoto,,,,,,,
@@ -88,7 +88,7 @@ C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"
 C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
 C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
 C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,*,M78 (c): §8 conserva el κ anterior de reenvia (0.408); §9 y el archivo de resultados dicen 0.458
-C35,CODEBOOK.md,Counts as of parser v47.4 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
+C35,CODEBOOK.md,Counts as of parser v47.5 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
 C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
 C37,CODEBOOK.md,every row with a separate-vote text (,universo,votos_distintos,,2,,,,,
 C38,CODEBOOK.md,null for the remaining ,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
@@ -169,7 +169,7 @@ D30,_meta/dataverse/README.md,the set of absent titular justices is the same in 
 D31,_meta/dataverse/README.md,the set of absent titular justices is the same in ,no_verificable,,,2,,,,,cruce con el cache local de sjconsulta (H243)
 D32,_meta/dataverse/README.md,The value changes in ,no_verificable,,,1,,,,,cambio contra la versión 5.0 (parser v45.0) medido en H243; no sale de los datos vigentes
 C73,CODEBOOK.md,and the ruling is missing from the ,universo,fallos,,,,,,,
-C74,CODEBOOK.md,a printed ruling become summaries (,universo,fallos,,,,,,,
+C74,CODEBOOK.md,a printed ruling become summaries (,no_verificable,,,1,,,,,historia de la versión 5.2 del CODEBOOK: fallos con la v47.0
 C75,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),1,,casos,,,el texto nombra la base: “237 entries”
 C76,CODEBOOK.md,2006`). Null for ,conteo,date,(vacio),2,,fallos,,,el texto nombra la base: “66 rulings”
 C77,CODEBOOK.md,entries where detection failed (,conteo,tribunal_origen,(vacio),1,,casos,,,el texto nombra la base: “171 null”
@@ -181,7 +181,7 @@ C82,CODEBOOK.md,the values are ,no_verificable,,,4,,,,,κ manual con las 300 fil
 C83,CODEBOOK.md,the values are ,no_verificable,,,5,,,,,κ manual con las 300 filas del gold y el parser v47.0 (H244); sin archivo de resultados guardado
 C84,CODEBOOK.md,the values are ,no_verificable,,,6,,,,,κ manual con las 300 filas del gold y el parser v47.0 (H244); sin archivo de resultados guardado
 C85,CODEBOOK.md,At parser v46.1 it was ,no_verificable,,,1,,,,,cruce de is_full_bench con el cache local de sjconsulta con parser v46.1 (H243)
-D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",universo,fallos,,,,,,,
+D33,_meta/dataverse/README.md,"now summaries, so the dataset has ",no_verificable,,,1,,,,,texto de la V6 publicada: fallos con la v47.0
 D34,_meta/dataverse/README.md,rulings instead of ,no_verificable,,,1,,,,,cifra histórica (fallos en la versión 5.0 y en parser v46.1)
 C86,CODEBOOK.md,which keeps only the first ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); B210
 C87,CODEBOOK.md,`csjn_casos_normas.csv` documents the ,no_verificable,,,1,,,,,parámetro del parser (texto_voto[:5000]); historia de la versión 5.4

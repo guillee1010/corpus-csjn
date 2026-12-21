@@ -1120,6 +1120,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 330_p215,330,2007,False,5,5,0,unanime,unanime
 330_p217,330,2007,False,5,5,0,unanime,unanime
 330_p220,330,2007,True,5,5,0,unanime,unanime
+330_p222,330,2007,False,5,4,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p224,330,2003,False,5,5,0,unanime,unanime
 330_p228,330,2007,True,4,4,0,unanime,unanime
 330_p230,330,2007,True,5,4,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
