@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v49.0
+- **Versión del parser:** v49.1
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.165
-- **Zonas de texto:** 138.761
+- **Zonas de texto:** 138.768
 - **Zonas editoriales:** 152
-- **Normas citadas:** 14.832
-- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H248 sobre el dataset de parser v49.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 15.075
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.19` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `49.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.19` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -80,7 +80,7 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (13 valores):
 
-`INADMISIBLE_SIN_CAUSAL_EXPLICITA` 487 (gate sin causal nominada) · `ART_280` 231 · `INADMISIBLE_REMITE_DICTAMEN` 172 · `CUESTION_ABSTRACTA` 91 · `ACORDADA_4_2007` 50 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 11 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
+`INADMISIBLE_SIN_CAUSAL_EXPLICITA` 484 (gate sin causal nominada) · `ART_280` 231 · `INADMISIBLE_REMITE_DICTAMEN` 175 · `CUESTION_ABSTRACTA` 91 · `ACORDADA_4_2007` 50 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 11 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
 
 Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.136** casos, 19,3 %; se cumple en los 5.894).
 
@@ -93,7 +93,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 1.003 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 480 · `previsional` 355 · `tributario` 356 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 29 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.901 (32,3 %; `sin_clasificar` 1.129, `no_aplica` 157).
+`civil_comercial` 1.003 · `contencioso_administrativo` 935 · `penal` 684 · `laboral` 480 · `previsional` 355 · `tributario` 356 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 30 · `salud` 19 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.900 (32,2 %; `sin_clasificar` 1.128, `no_aplica` 157).
 
 ### Partes (recurrente / recurrido)
 
@@ -127,7 +127,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v49.0)
+│   │   ├── parser.py                  ← parser principal (v49.1)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -171,10 +171,10 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.165)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.761)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.768)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (14.832, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.075, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
 │   │   └── csjn_casos_recursos.csv    ← disposición/admisibilidad/causa/vía (deriver)

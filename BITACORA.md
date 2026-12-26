@@ -22022,3 +22022,28 @@ Para el doctorado queda anotado que esos PDF son los fallos y no solo los sumari
 ### H249-05 — Primera corrida del respaldo
 
 La 0.1 corrió en el disco del operador y terminó en `[FAIL] … quedó incompleto` después del zip del proyecto, sin llegar a las descargas. El zip se bajó de Drive y se verificó: 206 MB, 3.511 archivos, ninguno dañado, los 662 versionados iguales al commit, sin `.env` ni archivo funcionarial. El que falló fue el control de tamaño. La explicación más probable es que Drive informa tarde el tamaño de lo recién copiado. La 0.3 vuelve a mirarlo hasta un minuto y, si no coincide, dice los dos números.
+
+---
+
+## H250 — El dictamen (2026-12-26)
+
+**Objetivo:** D11. Registrar cómo usa la Corte el dictamen. Orden pedido por el operador: dictamen, materia contra secretaría, vía contra tipo de recurso.
+
+### H250-01 — Los dictámenes que el parser no veía
+
+De los 25 fallos en que sjconsulta carga una remisión y el parser no tenía dictamen, casi todos lo tienen impreso bajo el título "Dictámenes", en plural. PoC de la cadena entera sobre una copia, OK del operador y parser 49.1. Detalle en B217.
+
+### H250-02 — Diseño de la capa dictamen
+
+El operador propuso mirar solo el dispositivo. Medido, alcanza para conformidad y oído, pero en 280 de las 914 remisiones de sjconsulta el dispositivo no nombra el dictamen. Quedan dos columnas. Los sumarios del tomo dan un control nuevo para todos los años. Diseño y cifras en M81.
+
+### H250-03 — La extensión de la Corte
+
+Al revisar los conteos apareció que la zona sumario aporta un 16 % estimado de `wc_mayoria` en los fallos sin votos separados. Anotado en B024.
+
+### H250 — Estado final
+
+- Parser v49.1, CODEBOOK 5.21. Golden y manifest regenerados en el clon de trabajo, `_manifest.json` con 68 artefactos.
+- B217 en validación, D11 tomada, M81 diseñada.
+- **Sigue:** la extensión (B024), las dos columnas del dictamen (M81), materia contra secretaría (M80) y vía contra tipo de recurso (M23).
+- Pendiente del operador: candados en su disco.

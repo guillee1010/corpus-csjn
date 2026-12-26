@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (96 abiertas, 11 diseñadas, 30 parciales, 2 en validación, 11 diferidas).
+- Deuda abierta: 151 archivos en `deuda/` (95 abiertas, 12 diseñadas, 30 parciales, 3 en validación, 11 diferidas).
 - Sin verificar: 46 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,11 +99,11 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (43)
+### Tocan la tesis (44)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | sin medir |  |  |
+| [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | estimado 16 % de las palabras de los 3.536 fallos sin votos separados (v49.1, H250) |  |  |
 | [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
@@ -121,12 +121,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B168](deuda/B168.md) | Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS | parcial | `n_jueces`, `posiciones` | 1 caso residual (329_p5741) (v41.0, H217) |  |  |
 | [B169](deuda/B169.md) | Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) | abierta | `n_jueces` | 3 casos con panel equivocado aceptados como costo; el resto sin medir (v36.0, H206) |  |  |
 | [B170](deuda/B170.md) | `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio | abierta | `texto_voto` | 647 coincidencias sospechosas en 612 casos; el índice de votos se mueve en 496 (cota superior, sin adjudicar) (v42.1, H220) |  |  |
-| [B171](deuda/B171.md) | Tipología de votos Tipo A: `RE_TIPO_A_REMISION_DICTAMEN` subcuenta remisiones al dictamen | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 92 filas en 61 votos candidatos a tipo A no contados; a nivel mayoría, 1.136 fallos por fórmula (v45.0, H230) | D11 |  |
+| [B171](deuda/B171.md) | Tipología de votos Tipo A: `RE_TIPO_A_REMISION_DICTAMEN` subcuenta remisiones al dictamen | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 92 filas en 61 votos candidatos a tipo A no contados; a nivel mayoría, 1.136 fallos por fórmula (v45.0, H230) |  |  |
 | [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | parcial | `posiciones` | 71 posiciones en 44 fallos, todas mayoría en la firma; 20 fallos con alguna disidencia en el texto (piso) (v48.0, H247) |  |  |
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | parcial | `n_jueces`, `posiciones` | parser 47.4 y 47.5: 7 fallos anfitriones cortados por la nota (ii) recuperan firma, dispositivo y pie (330_p222 incluido); quedan las acordadas (i), los fallos transcriptos (iii) y 330_p2794 (v47.5, H244-23) |  |  |
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
+| [B217](deuda/B217.md) | El título “Dictámenes de la Procuración General”, en plural, no se reconoce y el dictamen se cuenta como texto de la Corte | en_validacion | `dictamen_presente`, `dictamen_text`, `wc_dictamen`, `wc_mayoria`, `word_count` | 94 fallos sin dictamen y 187.478 palabras del Procurador atribuidas a la Corte (v49.0, H250) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
@@ -145,7 +146,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  |  |
 | [M71](deuda/M71.md) | Control de palabras: la suma de `wc_voto` de los votos distintos de un fallo tiene que dar `wc_votos` | abierta | `wc_voto`, `wc_votos` | cierra en 2.194 de 2.201 fallos con votos separados (v47.13); no cierran 7, en la línea de base del candado (v47.2, H244) |  |  |
 | [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 1.076 de 5.894 filas con materia_fuente sin_ancla (v45.0, H233) | D17 |  |
-| [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | abierta | `dictamen_presente`, `dictamen_text` | gold ciego construido; deriver sin diseñar (H119) | D11 |  |
+| [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | diseñada | `dictamen_presente`, `dictamen_text` | gold ciego construido; deriver sin diseñar (H119) |  |  |
 
 ### Bloquean republicar y no tocan la tesis (2)
 

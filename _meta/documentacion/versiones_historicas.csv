@@ -65,3 +65,7 @@ CODEBOOK.md,parser,47.15,complete since parser v47.15;,ámbito voto de normas (H
 CODEBOOK.md,parser,47.15,the schema; parser v47.15 publishes,historia de la versión 5.17 del CODEBOOK
 CODEBOOK.md,parser,48.0,"New in parser v48.0 (H247, B179)",columna remision_en_texto (H247)
 CODEBOOK.md,parser,48.0,since parser v48.0 the sentence is in,§11 item 14 (H247)
+CODEBOOK.md,parser,49.0,"Since parser v49.0 (H248, B215)",por_ello_text con todos los puntos (H248)
+CODEBOOK.md,parser,49.0,and parser v49.0 (H248) for the other rows,§9.1 κ calculados en H248
+CODEBOOK.md,parser,49.0,the schema; parser v49.0 publishes,historia de la versión 5.19 del CODEBOOK
+CODEBOOK.md,parser,49.0,"Up to parser v49.0, 94 rulings",dictamen_presente (H250)

@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H250 (2026-12-26)
+
+- `parser.py` v49.0→49.1 (mismo schema; B217, OK del operador después del PoC). Lee el título "Dictámenes de la Procuración General", en plural. 94 fallos recuperan su dictamen y dejan de contarlo como texto de la Corte. `causa_inadmisibilidad` cambia en 3, `materia` en 1, epílogo en 2; normas 14.832→15.075, ámbito dictamen. Sin cambio en votos, firmas, `outcome` ni disposición.
+- `CODEBOOK.md` 5.20→5.21, README y README de Dataverse con las cifras al día; golden y `_manifest.json` regenerados.
+
 ## H249 (2026-12-26)
 
 - `scripts/analisis/datos_sjconsulta_por_fallo.py` v0.1 (nuevo) y `output/externos/csjn_casos_sjconsulta.csv` (nuevo, 5.737 filas, 6 columnas; D29): lo que la Secretaría de Jurisprudencia carga de cada fallo. Fuera de la cadena y del sello; los diez CSV no cambian.
