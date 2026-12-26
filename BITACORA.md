@@ -22081,3 +22081,11 @@ Estado final: parser v49.2, derivar_materia 4.3, CODEBOOK 6.2.
 Buscando indicadores para los fallos sin materia aparecieron las voces que la Secretaría de Jurisprudencia imprime sobre cada sumario. Están en el 94 % de los fallos y no se usaban. El operador propuso cruzarlas con la secretaría, y ese cruce armó la tabla de voces por materia. Se descartó un modelo entrenado con el texto porque no se puede explicar y porque su mejor señal penal era la firma del dictamen. Cambian 296 fallos y los sin materia bajan de 830 a 572. Los años 2006 a 2009, sin secretaría, tienen ahora un control externo, con 85 % de coincidencia. Detalle en M86.
 
 Estado final: parser v49.2, derivar_materia 5.0, extraer_voces 1.0, doce CSV, CODEBOOK 7.0, manifiesto de 71 artefactos.
+
+### H250-09 — Vía del recurso, salto de instancia y acceso mixto
+
+La vía fallaba por vacíos y no por errores. Se completó con el epílogo del tomo, la extradición y la queja, y el κ contra sjconsulta pasó de 0,834 a 0,933. El operador decidió D24: la vía se publica y el salto de instancia tiene valor propio. Pidió además que el parser lo encuentre en el dispositivo y no dependa de sjconsulta, y advirtió que en el cuerpo habría falsos positivos. Medido, los 5 del dispositivo son correctos, el epílogo suma 6 y los 12 del cuerpo son falsos. Se agregó `acceso_mixto`, porque 110 quejas resuelven también un extraordinario ya concedido y para H1 no son lo mismo que una queja pura.
+
+Al volver a medir el κ del gold, el de revisión de fondo dio 0,873 en vez de 0,899. Los 4 casos nuevos son aciertos del parser sobre un gold codificado con el dispositivo cortado. Detalle en M23.
+
+Estado final: parser v49.3, derivar_recursos 0.7, clasificador_via 0.2, CODEBOOK 8.0, doce CSV, manifiesto de 71 artefactos.

@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 92.
+Intentos registrados: 94.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -78,6 +78,8 @@ Intentos registrados: 92.
 | [M20](M20.md) | abierta | H119 | Contar votos (n_disidencias, n_votos_svoto) en el codebook de validación | Descartado por costo. voting_pattern queda como derivación opcional | BITACORA H119 |
 | [M20](M20.md) | abierta | H153 | Variante con guard multi_recurso (Ruta 2) para la convención de recurrente de referencia en parte_ganadora | SCDB asigna binario incluso en multi-recurrente, y la convención ya es transversal a revoca, deja y confirma | BITACORA H153 |
 | [M23](M23.md) | abierta | H132 | Per saltum (art. 257 bis) en clasificador_via v0.2 | Detectaba 16, con la vía en 0,956 intacta y 0 robados al gold, pero se revirtió a v0.1. La primacía sobre extraordinario es innecesaria para menos del 1% y un per saltum es un extraordinario | Entrada de este archivo; BITACORA H132 (H132-04); CHANGELOG H132 |
+| [M23](M23.md) | abierta | H250 | Buscar el salto de instancia en los considerandos o el dictamen | 12 fallos lo mencionan solo en el cuerpo y los 12 son falsos: relatan un salto anterior, el recurso local o lo usan de comparación | Entrada de este archivo |
+| [M23](M23.md) | abierta | H250 | Marcar es_queja siempre que el epílogo diga "recurso de queja" | 74 fallos, casi todos reposiciones, recusaciones o intimaciones dentro de una queja, que no son queja | Entrada de este archivo |
 | M25 | cerrada | H158 | Detector de inversiones de rol para parte_ganadora (cruce disposición × recurrente_rol y la segunda ruta determinística) | La primera sobredispara. Probadas en disco las dos rutas, quedó descartado y lockeado, sin código | Entrada de M25 en DEUDA_CERRADA.md; BITACORA H158 |
 | [M26](M26.md) | abierta | H149 | Seed de por_ello para el clasificador de causa | El 40,8% de las causas (incluida ART_280) está anclado solo en el considerando y el gold no tiene considerando. La ancla es cod_causa ciego de M19 | BITACORA H149 (H149-03) |
 | [M26](M26.md) | abierta | H149 | Renombrar las columnas a camelCase como SCDB | Descartado. El crosswalk de SCDB va en el CODEBOOK contra los nombres en español, sin renombrar | BITACORA H149 (H149-04); DEUDA_CERRADA, secciones históricas |

@@ -61,23 +61,27 @@ HERE = Path(__file__).resolve().parent       # scripts/pipeline/
 ROOT = HERE.parents[1]                        # raiz del repo
 sys.path.insert(0, str(HERE))
 from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revision_fondo, __version__ as CLF_VER
-from clasificador_via import via_recurso, __version__ as VIA_VER
+from clasificador_via import via_recurso, completar_via, acceso_mixto, __version__ as VIA_VER
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
 from clasificador_causa import causa_inadmisibilidad, __version__ as CAUSA_VER
 
-__version__ = "0.6"
+__version__ = "0.7"  # H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
+EPILOGO = ROOT / "output" / "parser" / "csjn_casos_epilogo.csv"
 OUT    = ROOT / "output" / "parser" / "csjn_casos_recursos.csv"
 
-def derivar(casos_path=CASOS, textos_path=TEXTOS, out_path=OUT):
+def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     casos = pd.read_csv(casos_path, dtype=str, keep_default_na=False)
     textos = pd.read_csv(textos_path, dtype=str, keep_default_na=False)[
         ["caso_id_canonico", "por_ello_text", "considerando_text"]]
     df = casos.merge(textos, on="caso_id_canonico", how="left")
     df["por_ello_text"] = df["por_ello_text"].fillna("")
     df["considerando_text"] = df["considerando_text"].fillna("")
+    epilogos = pd.read_csv(epilogo_path, dtype=str, keep_default_na=False)[["caso_id_canonico", "epilogo_text"]]
+    df = df.merge(epilogos, on="caso_id_canonico", how="left")
+    df["epilogo_text"] = df["epilogo_text"].fillna("")
 
     res = df["por_ello_text"].map(disposicion)
     out = pd.DataFrame({
@@ -89,7 +93,12 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, out_path=OUT):
 
     # vía recursiva (v0.2): dispositivo + considerando, primacía del ordinario
     v = df.apply(lambda r: via_recurso(r["por_ello_text"], r["considerando_text"]), axis=1)
-    out["via_recurso"]   = v.map(lambda t: t[0])
+    # v0.7: los vacíos se completan con el epílogo, la carátula y es_queja (clasificador_via 0.2)
+    out["via_recurso"] = [
+        completar_via(t[0], pe, ep, f"{cu} {ci}", q == "1", o == "1") if tipo == "fallo" else t[0]
+        for t, pe, ep, cu, ci, q, o, tipo in zip(
+            v, df["por_ello_text"], df["epilogo_text"], df["case_name_cuerpo"], df["case_name_indice"],
+            df["es_queja"], df["is_originaria"], df["tipo_entrada"])]
     out["multi_recurso"] = v.map(lambda t: "si" if t[1] else "no")
 
     # es_revision_fondo (M26 v0.3 + B136 H169): GATE derivado de caseDisposition + guards;
@@ -118,15 +127,17 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, out_path=OUT):
             df["dictamen_presente"], df["outcome"])]
 
     out["es_queja"] = df.get("es_queja", "")
+    out["acceso_mixto"] = [acceso_mixto(q == "1", pe, ep)
+                           for q, pe, ep in zip(df["es_queja"], df["por_ello_text"], df["epilogo_text"])]
     return out
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--casos"); ap.add_argument("--textos"); ap.add_argument("--out")
+    ap.add_argument("--casos"); ap.add_argument("--textos"); ap.add_argument("--epilogo"); ap.add_argument("--out")
     a = ap.parse_args()
     out = derivar(Path(a.casos) if a.casos else CASOS,
                   Path(a.textos) if a.textos else TEXTOS,
-                  Path(a.out) if a.out else OUT)
+                  Path(a.epilogo) if a.epilogo else EPILOGO)
     dest = Path(a.out) if a.out else OUT
     out.to_csv(dest, index=False, lineterminator="\n")
     print(f"[derivar_recursos v{__version__} / disp v{CLF_VER} / via v{VIA_VER} / adm v{ADM_VER} / causa v{CAUSA_VER}]  {len(out)} filas -> {dest.name}")

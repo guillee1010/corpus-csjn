@@ -11,8 +11,8 @@ R09,README.md,**Normas citadas:** ,universo,normas,,,,,,,
 R10,README.md,| Posición de cada juez | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,acuerdo,kappa",,,,
 R11,README.md,| Mérito (fondo / no fondo) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa",,,,
 R12,README.md,| Disposición | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa",,,,
-R13,README.md,| Queja | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
-R14,README.md,| Vía del recurso | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
+R13,README.md,| Queja | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
+R14,README.md,| Vía del recurso | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
 R15,README.md,El panel (el conjunto de jueces) es el mismo en ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"panel_igual,panel_distinto",, (M69),,
 R16,README.md,298 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, y ,,
 R17,README.md,298 fallos (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", este último",,
@@ -85,7 +85,7 @@ C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"
 C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
 C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
 C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,*,M78 (c): §8 conserva el κ anterior de reenvia (0.408); §9 y el archivo de resultados dicen 0.458
-C35,CODEBOOK.md,Counts as of parser v49.2 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
+C35,CODEBOOK.md,Counts as of parser v49.3 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
 C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
 C37,CODEBOOK.md,every row with a separate-vote text (,universo,votos_distintos,,2,,,,,
 C38,CODEBOOK.md,null for the remaining ,conteo,tipo_voto_sep,(vacio),,,votos,,,el texto cuenta las filas de jueces sin voto separado
@@ -101,10 +101,10 @@ C47,CODEBOOK.md,The previous published values (,no_verificable,,,,,,) predate,,v
 C48,CODEBOOK.md,access signals (≈,no_verificable,,,1,,,,,consistencia del reetiquetado; sin archivo de resultados en el repo
 C49,CODEBOOK.md,remains capped below ,no_verificable,,,1,,,,,no es una cifra del dataset (techo teórico de κ)
 C50,CODEBOOK.md,9.1 External validation >> | `posicion` (justice × ruling) | vote blocks | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,_,_,acuerdo,kappa,ic95_inf,ic95_sup",,,,
-C51,CODEBOOK.md,9.1 External validation >> | `es_queja` | `tipo_recurso` = queja | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C51,CODEBOOK.md,9.1 External validation >> | `es_queja` | `recurso_tipo_sj` = queja | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=es_queja,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
 C52,CODEBOOK.md,9.1 External validation >> | `disposicion` | `sentido` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
 C53,CODEBOOK.md,9.1 External validation >> | `es_revision_fondo` (merit / non-merit) | `sentido` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
-C54,CODEBOOK.md,9.1 External validation >> | `via_recurso` | `tipo_recurso` | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
+C54,CODEBOOK.md,9.1 External validation >> | `via_recurso` | `recurso_tipo_sj` | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=via_recurso,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,
 C55,CODEBOOK.md,The panel (the set of justices) is the same in ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"panel_igual,panel_distinto",, (M69),,
 C56,CODEBOOK.md,(`sin_firma`: ,conteo,voting_pattern,sin_firma,1,,,,,
 C57,CODEBOOK.md,(`sin_firma`: ,porcentaje,voting_pattern,sin_firma,2,,,,,
@@ -134,8 +134,8 @@ D13,_meta/dataverse/README.md,Of the ,conteo,tipo_entrada,sumario_con_link|sumar
 D14,_meta/dataverse/README.md,| Position of each justice | ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones,fallos,acuerdo,kappa",,,,
 D15,_meta/dataverse/README.md,| Merit review (yes / no) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=fondo_binario,,"n,acuerdo,kappa",,,,
 D16,_meta/dataverse/README.md,| Disposition | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=disposicion,,"n,acuerdo,kappa",,,,
-D17,_meta/dataverse/README.md,| *Queja* (yes / no) | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
-D18,_meta/dataverse/README.md,| Appeal type | ,fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
+D17,_meta/dataverse/README.md,| *Queja* (yes / no) | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=es_queja,,"n,acuerdo,kappa",,,,
+D18,_meta/dataverse/README.md,| Appeal type | ,fila_archivo,output/validacion/kappa_via_sjconsulta.csv,eje=via_recurso,,"n,acuerdo,kappa",,,,
 D19,_meta/dataverse/README.md,The panel (the set of justices) is the same in ,fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"panel_igual,panel_distinto",,. Coverage,,
 D20,_meta/dataverse/README.md,298 rulings (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, and ,,
 D21,_meta/dataverse/README.md,298 rulings (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", the latter",,

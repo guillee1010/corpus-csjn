@@ -27,6 +27,7 @@ output/validacion/adjudicacion_b179_h224.csv
 output/validacion/adjudicacion_sjconsulta_h221.csv
 output/validacion/kappa_disposicion_via_sj.csv
 output/validacion/kappa_disposicion_via_sj_matriz.csv
+output/validacion/kappa_via_sjconsulta.csv
 output/validacion/kappa_resultados_parte.csv
 output/validacion/kappa_sjconsulta.csv
 output/validacion/kappa_sjconsulta_cobertura.csv

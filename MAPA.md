@@ -81,7 +81,7 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.6 desde H238), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.7 desde H238), que implementa
 este grafo:
 
 ```powershell

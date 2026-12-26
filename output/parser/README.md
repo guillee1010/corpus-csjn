@@ -33,7 +33,7 @@ csjn_casos (+ derivers)
   ├─ derivar_partes 0.18   (+ epilogo)             → csjn_casos_partes
   ├─ extraer_voces 1.0     (+ localizacion, corpus) → csjn_casos_voces
   ├─ derivar_materia 5.0    (+ _textos, _normas, _voces, vocab)     → csjn_casos_materia
-  ├─ derivar_recursos 0.6  (+ clasificador_*)      → csjn_casos_recursos
+  ├─ derivar_recursos 0.7  (+ epilogo, clasificador_*)      → csjn_casos_recursos
   └─ derivar_dictamen 1.0  (usa recursos)          → csjn_casos_dictamen
 ```
 
