@@ -6,8 +6,9 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 - `parser.py` 50.0→51.0 (MAJOR, mismo schema). `is_originaria` suma una señal por la carátula y deja de marcar los fallos que deciden un recurso: 194 entran, 15 salen, 601→780 (M82). El dictamen impreso sin título se reconoce por su cierre: 27 fallos (B163, cerrada). `outcome` lee dos fórmulas más: 9 fallos (B216, cerrada).
 - `clasificador_disposicion.py` 1.20→1.21: "deben continuar su trámite ante" es competencia (3 fallos), y la impugnación de una liquidación no es fondo.
-- Ocho CSV cambian. `admisibilidad` en 190, `es_revision_fondo` en 36, `materia` en 210, normas 15.142→15.177, votos 28.165→28.167.
-- `kappa_via_sjconsulta.py` 0.2→0.3, eje `is_originaria` (κ 0,971; antes 0,810). `acuerdo_rechazos.py` 1.3→1.4. `kappa_resultados_parte.csv` regenerado. `CODEBOOK.md` 12.0→12.1.
+- Ocho CSV cambian. `admisibilidad` en 190, `es_revision_fondo` en 36, normas 15.142→15.177, votos 28.165→28.167.
+- `kappa_via_sjconsulta.py` 0.2→0.3, eje `is_originaria` (κ 0,971; antes 0,810). `acuerdo_rechazos.py` 1.3→1.4. `kappa_resultados_parte.csv` regenerado.
+- `derivar_materia.py` 5.1→6.0 (MAJOR; D33) y `vocab_originarias.csv`, nuevo: las causas originarias llevan materia. 693 de 780. `materia_capa` pierde el valor `originaria`. `generar_manifiesto.py` 1.15→1.16, 73 artefactos. `CODEBOOK.md` 12.0→13.0.
 
 ## H250 (2026-12-26)
 

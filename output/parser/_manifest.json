@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
-  "manifest_generator_version": "1.15",
-  "generated_at": "2026-12-26T21:42:17.870195+00:00",
+  "manifest_generator_version": "1.16",
+  "generated_at": "2026-12-26T22:14:32.779304+00:00",
   "git": {
-    "commit": "fc5d0de3ddc1c862a5a079028b09b0383c000caf",
+    "commit": "becfe43e0d3840f3d62a87b1ecac79f126aa3dda",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,7 +12,7 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "51.0",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "5.1",
+    "derivar_materia.py": "6.0",
     "derivar_recursos.py": "1.1",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
@@ -261,8 +261,8 @@
     }
   },
   "vocabularios": {
-    "n_files": 7,
-    "digest": "f6688c010faf2a525ccbe72caa69dc20a53543e6637141b1a5327c4a8fdb2db0",
+    "n_files": 8,
+    "digest": "a37812140d06d06d78861ed4b88f99a2909f76c6548ab3953beb3c75677b4e16",
     "files": {
       "indice_normas.csv": {
         "path": "_meta/vocab_materia/indice_normas.csv",
@@ -305,6 +305,12 @@
         "sha256": "aeeda6f49317621d4dbff8179bdfd1ac999448c8c66ab07b1ed472bc9376d8ae",
         "n_rows": 63,
         "n_bytes": 4163
+      },
+      "vocab_originarias.csv": {
+        "path": "_meta/vocab_materia/vocab_originarias.csv",
+        "sha256": "cbcc445a76e113de50e22bb9a08fd4045ab167c0357fe0d46be27161bc232ab1",
+        "n_rows": 16,
+        "n_bytes": 3597
       }
     }
   },
@@ -418,10 +424,10 @@
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "5.1",
-      "sha256": "1820a74783e44ca1ab5530a7fd8c675b0e83338f398a396ebc46896e57ca8d38",
+      "generator_version": "6.0",
+      "sha256": "b28f45d7fd34ce746089b43e76677c0b74bb10771dc68291db0fe58741f192b2",
       "n_rows": 5894,
-      "n_bytes": 319629
+      "n_bytes": 337915
     },
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",

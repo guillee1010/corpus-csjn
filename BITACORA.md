@@ -22166,7 +22166,7 @@ El plan de H249 era no tocar el parser, porque en la mayoría el texto no dice "
 
 Al marcarlos apareció que "rechazar la impugnación" contaba como fondo también cuando lo impugnado era una liquidación. Corregido en el clasificador.
 
-Consecuencia que queda para decidir: las originarias no llevan materia, así que 194 fallos la perdieron (D33).
+Consecuencia: las originarias no llevaban materia, así que 194 fallos la perdían. Se resolvió en H251-05.
 
 ### H251-03 — Los dictámenes sin título
 
@@ -22176,12 +22176,16 @@ Eran 28 y no 18. En 26 el tomo no imprimió el título. Se reconocen por el cier
 
 Medidas en todo el corpus, cambian 9 fallos. En 347_p520 figuraba como único firmante el juez que se había excusado. La primera versión de esa regla rompía el voto de 329_p3021; la comparación lo mostró y se acotó. Se cierra B216.
 
+### H251-05 — La materia de las originarias
+
+Antes de fusionar, el operador decidió D33. Las originarias tienen tema, y originario es el trámite. Con las reglas de siempre, 348 de las 780 caían en contencioso administrativo solo por tener una provincia en la carátula. Se leyó un extracto de todas y se les dio un vocabulario propio. Quedan 693 con materia y 87 vacías, casi todas trámites. Una muestra de 70 al azar, clasificada a ciegas, coincidió en 67. Ningún fallo de los demás cambia. Detalle en M80.
+
 ### H251 — Estado final
 
 - **Corpus:** 5.894 casos, 5.737 fallos. Sin firma 0. Votos 28.167 filas.
-- **Cambios:** `csjn_casos.csv` en 245 fallos, `csjn_casos_recursos.csv` en 205, `csjn_casos_materia.csv` en 211, `csjn_casos_textos.csv` en 28, `csjn_casos_dictamen.csv` en 17, normas 15.142 → 15.177, zonas 138.768 → 138.781. Sin cambio en partes, epílogo, voces ni editorial.
+- **Cambios:** `csjn_casos.csv` en 245 fallos, `csjn_casos_recursos.csv` en 205, `csjn_casos_materia.csv` en 734, `csjn_casos_textos.csv` en 28, `csjn_casos_dictamen.csv` en 17, normas 15.142 → 15.177, zonas 138.768 → 138.781. Sin cambio en partes, epílogo, voces ni editorial.
 - **Valores:** fondo 3.043 → 3.075, `inadmite` 840 → 831, `sin_marcador` 1.464 → 1.285, `no_aplica` 585 → 775. Quién gana no cambia.
 - **Gold manual:** `es_revision_fondo` κ 0,873 → 0,859, por dos originarias nuevas que el gold codifica `no` con el criterio anterior a B136. Los otros ejes, igual.
-- **Versiones:** parser 51.0, clasificador_disposicion 1.21, kappa_via_sjconsulta 0.3, acuerdo_rechazos 1.4, CODEBOOK 12.1, manifiesto de 72 artefactos.
+- **Versiones:** parser 51.0, clasificador_disposicion 1.21, derivar_materia 6.0, generar_manifiesto 1.16, kappa_via_sjconsulta 0.3, acuerdo_rechazos 1.4, CODEBOOK 13.0, manifiesto de 73 artefactos.
 
-**Commits:** 1 (parser, clasificador, datos, validación y documentación).
+**Commits:** 2 (los errores chicos; la materia de las originarias).
