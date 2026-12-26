@@ -71,7 +71,7 @@ NO modificar sin re-validar contra el gold/A/B.
 """
 import re
 
-__version__ = "0.8"  # H250 (M27): rechazo_que_contesta separa los dos usos de "se desestima"; la opinión del dictamen empieza en el capítulo II si ahí ya opina. 0.7: H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
+__version__ = "0.9"  # H250 (M27): lectura de los 457 rechazos que faltaban; la acordada 4/2007 y el art. 280 solo son la causa si los aplica la Corte; el 280 parcial no borra lo que se contesta. 0.8: H250 (M27): rechazo_que_contesta separa los dos usos de "se desestima"; la opinión del dictamen empieza en el capítulo II si ahí ya opina. 0.7: H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
 
 # disposiciones de FONDO (verbo de mérito) — espejo de clasificador_disposicion._FONDO.
 # Se replica como literal para no acoplar el import a la firma; si _FONDO cambia allá,
@@ -83,8 +83,51 @@ _DISP_FONDO = {"revoca", "deja_sin_efecto", "nulidad", "confirma", "modifica",
 def _unhyphenate(text: str) -> str:
     return re.sub(r"(\w)[­\u00ad-]\s+(\w)", r"\1\2", text)
 
+# el encabezado de página del tomo cae a veces en medio de una palabra ("sustancial- 647 DE JUSTICIA DE LA NACIÓN 337 mente")
+_RE_ENCABEZADO = re.compile(r"\s*(?:\b\d{1,6}\s+)?(?:FALLOS DE LA CORTE SUPREMA|DE JUSTICIA DE LA NACI[OÓ]N)(?:\s+\d{1,6}\b)?\s*")
+_RE_ENCABEZADO_COLA = re.compile(r"\s+\d{3}\s+(?=\d{1,6}\s+(?:FALLOS DE LA CORTE|DE JUSTICIA DE LA NAC))")
+
+
 def _prep(text):
-    return re.sub(r"\s+", " ", _unhyphenate(text or "")).strip()
+    text = _RE_ENCABEZADO.sub(" ", _RE_ENCABEZADO_COLA.sub(" ", re.sub(r"\s+", " ", text or "")))
+    return re.sub(r"\s+", " ", _unhyphenate(text)).strip()
+
+
+# v0.9 (H250). Lo que la Corte cuenta no es lo que la Corte decide.
+# Los sumarios del editor, cuando el tomo los imprime pegados al fallo, traen hasta el voto de un solo juez (330_p4454).
+_RE_SUMARIOS = re.compile(r"^.*\bFALLO DE LA CORTE SUPREMA\b", re.S)
+# el 280 de otra causa ("declarado inadmisible (artículo 280…) en fecha 1º de julio de 2008", 331_p2376)
+_RE_280_DE_OTRA_CAUSA = re.compile(r"declarad\w+\s+inadmisibles?\s+\(art[^)]{0,90}280[^)]*\)\s+(?:en|con)\s+fecha", re.I)
+# la acordada 4/2007 con que el tribunal apelado denegó el recurso, o la carátula que ella prevé (345_p1421, 348_p1502)
+_RE_ACORDADA_CONTADA = re.compile(
+    r"a\s+juicio\s+del\s+a\s+quo|(?:la|dicha)\s+(?:alzada|c[aá]mara)\s+(?:rechaz|deneg)|car[aá]tula\s+prevista|por\s+no\s+presentado\s+el\s+recurso", re.I)
+# después de mencionar la acordada, la Corte dice por qué rechaza
+_CIERRE_DEL_RECHAZO = (
+    ("SIN_CUESTION_FEDERAL", re.compile(r"no\s+hay\s+materia\s+federal\s+que\s+habilite|ausencia\s+de\s+toda\s+demostraci[oó]n[^.]{0,90}debido\s+proceso", re.I)),
+    ("FALTA_SENTENCIA_DEFINITIVA", re.compile(r"ausencia\s+de\s+sentencia\s+definitiva\s+que[^.]{0,60}determina", re.I)),
+)
+
+
+# el motivo que la Corte da para un agravio suelto no es la causa del rechazo si dio otra (330_p834, 343_p15)
+_RE_DEFINITIVA_PARCIAL = re.compile(r"en\s+(?:este|ese)\s+(?:aspecto|punto),?\s+el\s+recurso\s+extraordinario\s+no\s+se\s+dirige[^.]*", re.I)
+_RE_280_RESTANTES = re.compile(
+    r"(?:\brestantes\s+agravios\b|\bagravios\b[^.;]{0,160}\b(?:tambi[eé]n|tampoco)\b)[^;]{0,200}?\(art[^)]{0,10}280[^)]*\)", re.I)
+_RE_RECHAZA_ANTES = re.compile(r"(?:desestim|rechaz)\w*\s+(?:la\s+queja|por\s+falta\s+de\s+fundamentaci[oó]n)\b.{0,220}inoficioso", re.I)
+
+
+def _solo_la_corte(co):
+    co = _RE_280_DE_OTRA_CAUSA.sub(" ", _RE_SUMARIOS.sub("", co))
+    return _RE_DEFINITIVA_PARCIAL.sub(" ", co)
+
+
+def _acordada_4(co):
+    """Causa de un rechazo que menciona la acordada 4/2007. "" si no la menciona, o si solo cuenta que otro la aplicó."""
+    menciones = [m for patron in (RE_ACORDADA_4_CONSIDERANDO, RE_ACORDADA_4_REGLAMENTO, RE_ACORDADA_4_DIRECTA) for m in patron.finditer(co)]
+    propias = [m for m in menciones if not _RE_ACORDADA_CONTADA.search(co[max(0, m.start() - 330):m.end()])]
+    if not propias:
+        return ""
+    cola = co[min(m.start() for m in propias):]
+    return next((causa for causa, patron in _CIERRE_DEL_RECHAZO if patron.search(cola)), "ACORDADA_4_2007")
 
 # ── 280 / Acordada 4 (VERBATIM parser L276-318) ───────────────────────────────
 RE_280_CONSIDERANDO = re.compile(
@@ -280,13 +323,14 @@ _RESIDUAL_CONSIDERANDO = (
         r"no\s+(?:refut[aó]|rebat[ei]|controvierte)n?\s+(?:todos|los\s+(?:motivos|argumentos|fundamentos)|el\s+fundamento)|omitido\s+refutar|"
         r"debe\s+rebatir\s+todos\s+y\s+cada\s+uno|exigencia\s+de\s+precisar\s+y\s+demostrar|omisi[oó]n\s+argumentativa|requisitos\s+m[ií]nimos\s+de\s+desarrollo\s+argumentativo|no\s+ha\s+sido\s+adecuadamente\s+rebatid|carece\s+de\s+(?:la\s+debida\s+)?fundamentaci[oó]n\s+suficiente|"
         r"no\s+satisfacen?\s+(?:el|los)\s+(?:requisitos?|recaudos?)\s+(?:legal\s+previsto|de\s+fundamentaci[oó]n)|cr[ií]tica\s+(?:prolija|concreta\s+y\s+razonada)")),
-    ("CASO_NO_JUSTICIABLE", _c(r"no\s+constituye\s+una\s+cuesti[oó]n\s+justiciable|declaraci[oó]n\s+general\s+y\s+directa\s+de\s+inconstitucionalidad")),
+    ("CASO_NO_JUSTICIABLE", _c(r"no\s+constituye\s+una\s+cuesti[oó]n\s+justiciable|declaraci[oó]n\s+general\s+y\s+directa\s+de\s+inconstitucionalidad|"
+        r"no\s+demuestra\s+que[^.]{0,80}habilitad\w+\s+para\s+(?:promover|demandar)")),
     ("SIN_CUESTION_FEDERAL", _c(
         r"no\s+hay\s+materia\s+federal|autoridad\s+ejercida\s+en\s+nombre\s+de\s+la\s+naci[oó]n|resoluci[oó]n\s+contraria\s+al\s+derecho\s+federal\s+invocado|(?:no\s+guardan|carecen\s+de)\s+relaci[oó]n\s+directa|no\s+se\s+advierte\s+un\s+caso\s+de\s+arbitrariedad|"
         r"n[ií]tida,\s+inequ[ií]voca\s+y\s+concluyente|fundamentos\s+de\s+hecho\s+y\s+de\s+derecho\s+no\s+federal|"
         r"cuesti[oó]n\s+de\s+[ií]ndole\s+procesal|sin\s+que\s+se\s+observen\s+razones\s+que\s+tornen\s+arbitraria|"
         r"cuestiones\s+de\s+(?:hecho|derecho)[^.]{0,80}(?:com[uú]n|procesal|no\s+federal|local)|equivocaci[oó]n\s+(?:del\s+pronunciamiento\s+)?[^.]{0,30}tan\s+grosera|"
-        r"hecho\s+y\s+prueba\s+y\s+de\s+derecho\s+procesal|conducen\s+al\s+examen\s+de\s+los\s+hechos|no\s+tiene\s+el\s+car[aá]cter\s+que\s+le\s+atribuy[oó]\s+el\s+a\s+quo|derecho\s+p[uú]blico\s+local|interpretaci[oó]n\s+de\s+normas\s+locales|sin\s+incurrir\s+en\s+arbitrariedad|resuelta\s+sin\s+arbitrariedad|vicios\s+de\s+fundamento\s+que\s+susciten\s+cuesti[oó]n\s+federal")),
+        r"hecho\s+y\s+prueba\s+y\s+de\s+derecho\s+procesal|aspectos\s+de\s+hecho\s+y\s+derecho\s+com[uú]n|cuestiones\s+de\s+naturaleza\s+procesal\s+extra[ñn]as|conducen\s+al\s+examen\s+de\s+los\s+hechos|no\s+tiene\s+el\s+car[aá]cter\s+que\s+le\s+atribuy[oó]\s+el\s+a\s+quo|derecho\s+p[uú]blico\s+local|interpretaci[oó]n\s+de\s+normas\s+locales|sin\s+incurrir\s+en\s+arbitrariedad|resuelta\s+sin\s+arbitrariedad|vicios\s+de\s+fundamento\s+que\s+susciten\s+cuesti[oó]n\s+federal")),
     ("REMITE_PRECEDENTE", _c(
         r"(?:sustancial(?:mente)?\s+an[aá]log\w+|a\s+cuyos?\s+(?:fundamentos|conclusiones)[^.]{0,60}(?:cabe|corresponde)\s+remitir|"
         r"ya\s+(?:fueron\s+resueltas|han\s+sido\s+examinadas)\b[^.]{0,60}(?:tribunal|corte)|consolidado\s+una\s+jurisprudencia)")),
@@ -306,6 +350,8 @@ def _causas_del_residual(co, pe, con_remisiones=True):
     ordinario = _RE_ORDINARIO.search(pe) or _RE_ORDINARIO_DENEGADO.search(co) or (
         not re.search(r"recurso\s+extraordinario|remedio\s+federal", co, re.I) and _RE_ORDINARIO.search(co))
     if ordinario:
+        return "RECURSO_ORDINARIO_SIN_REQUISITOS"
+    if re.search(r"mal\s+concedido\b[^.;]{0,20}\s+el\s+recurso\s+de\s+apelaci[oó]n", pe, re.I):   # el de la ley de extradición
         return "RECURSO_ORDINARIO_SIN_REQUISITOS"
     if re.search(r"ti[eé]nese\s+por\s+desistid", pe, re.I):
         return "PAGO_SIN_RESERVA" if _PAGO.search(co) else "DESISTIMIENTO"
@@ -330,7 +376,7 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
     """
     if admisibilidad != "inadmite":
         return ""
-    co = _prep(considerando_text)
+    co = _solo_la_corte(_prep(considerando_text))
     pe = _prep(por_ello_text)
     txt = co + " || " + pe
 
@@ -343,7 +389,10 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
     # Señal primaria = outcome=="abstracto" (validada por el parser). El respaldo RE_MOOT
     # se ancla al DISPOSITIVO (pe), NO al considerando: un "inoficioso/abstracto" incidental
     # del considerando es antecedente, no holding (testigos 329_p4446/344_p2011/345_p423).
-    if disposicion not in _DISP_FONDO and (outcome == "abstracto" or RE_MOOT.search(pe)):
+    # v0.9: "se desestima la queja y, en consecuencia, es inoficioso pronunciarse sobre los amigos del tribunal"
+    # rechaza por otra causa (338_p1291)
+    if (disposicion not in _DISP_FONDO and (outcome == "abstracto" or RE_MOOT.search(pe))
+            and not _RE_RECHAZA_ANTES.search(pe)):
         return "CUESTION_ABSTRACTA"
 
     # v0.6: el recurso ordinario desierto cita el art. 280, párrafo segundo (memorial), que no es el
@@ -352,12 +401,15 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
         return "RECURSO_ORDINARIO_DESIERTO"
 
     # 2. fórmulas del CONSIDERANDO (280/ac4)
-    if RE_280_CONSIDERANDO.search(co) or RE_280_LIBRE.search(co):
+    sin_restantes = _RE_280_RESTANTES.sub(" ", co)
+    if RE_280_CONSIDERANDO.search(sin_restantes) or RE_280_LIBRE.search(sin_restantes):
         return "ART_280"
-    if (RE_ACORDADA_4_CONSIDERANDO.search(co)
-            or RE_ACORDADA_4_REGLAMENTO.search(co)
-            or RE_ACORDADA_4_DIRECTA.search(co)):
-        return "ACORDADA_4_2007"
+    if sin_restantes != co:      # el 280 cubre solo los agravios que quedaban: manda el motivo de los otros
+        otra = causa_inadmisibilidad(admisibilidad, disposicion, sin_restantes, por_ello_text, dictamen_presente, outcome)
+        return otra if otra != "INADMISIBLE_SIN_CAUSAL_EXPLICITA" else "ART_280"
+    acordada = _acordada_4(co)
+    if acordada:
+        return acordada
 
     # 3. cola validada H092 (inferencia sobre el fundamento) + guards antecedente
     if RE_CAUSA_SENTENCIA_DEFINITIVA.search(txt):
@@ -531,6 +583,8 @@ _RE_ADMITE_Y_TRATA = _c(
 # la Corte contesta sin decir que el recurso es admisible
 _RE_CORTE_CONTESTA = _c(
     r"lo\s+expuesto\s+lleva\s+a\s+concluir\s+que|no\s+advierte\s+la\s+presencia\s+de\s+norma\s+alguna")
+_RE_280_PARCIAL = _c(r"\bagravios\b[^.;]{0,120}(?:inadmisibles|h[aá]biles)\b[^;]{0,90}\(art[^)]{0,10}280")
+_RE_POR_PRECEDENTE = _c(r"sustancialmente\s+an[aá]log\w+\s+a\s+(?:la|las|lo|los)\s+(?:resuelt|decidid|examinad|tratad)[^;]{0,400}\bremitir")
 _RE_FUERO_NEGADO = _c(r"excepci[oó]n[^.]{0,140}(?:denegatoria|denegaci[oó]n)\s+del\s+fuero\s+federal")
 _RE_DICTAMEN_CONTESTA = _c(
     r"asist(?:e|i[oó])\s+raz[oó]n\s+a|regla\s+de\s+interpretaci[oó]n\s+de\s+las\s+leyes|"
@@ -556,5 +610,8 @@ def rechazo_que_contesta(considerando_text, por_ello_text, dictamen_text=""):
     if _RE_REMITE_AL_DICTAMEN.search(co) and len(co) < 1500:
         return _dictamen_contesta(dictamen_text)
     if _RE_ADMITE_Y_TRATA.search(co) or _RE_CORTE_CONTESTA.search(co):
+        return "fondo"
+    # v0.9: el art. 280 cubre solo algunos agravios y los otros reciben respuesta por un precedente (337_p637)
+    if _RE_280_PARCIAL.search(co) and _RE_POR_PRECEDENTE.search(co):
         return "fondo"
     return ""

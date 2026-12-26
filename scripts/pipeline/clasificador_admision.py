@@ -45,7 +45,7 @@ NO modificar sin re-validar contra el gold como held-out.
 import re
 from clasificador_disposicion import norm   # normalizador compartido (\xad-aware)
 
-__version__ = "0.3"  # H250 (M27): el rechazo mira QUÉ se desestima. 0.2: B133, mootness puro -> inadmite
+__version__ = "0.4"  # H250 (B218): saltea toda la cláusula "bajo apercibimiento" y reconoce "el planteo… como así también la queja" (340_p217). 0.3: H250 (M27): el rechazo mira QUÉ se desestima. 0.2: B133, mootness puro -> inadmite
 
 # ── Eje queja (de queja_resultado, parser — ESTABLE, A/B reproducido 1485/595) ──
 Q_ADMITE   = {"hace_lugar", "admisible", "procedente"}
@@ -78,7 +78,7 @@ _LIMPIA = [re.compile(x, re.I) for x in (
     r"\([^()]{0,160}\)",
     r"(?<=\bart)\.",
     r"\b(?:de|a)\s+fs\.\s*[\d/]+(?:\s*vta\.)?(?:\s*(?:,|y)\s*[\d/]+(?:\s*vta\.)?)*",
-    r"bajo\s+(?:el\s+)?apercibimiento\s+de[^.;]*",
+    r"bajo\s+(?:el\s+)?apercibimiento\b[^.;]*",
     r"dif(?:iér|ier|er)\w*\s+(?:la\s+consideraci[oó]n|el\s+(?:estudio|tratamiento))\s+[^.;]*",
     r"para\s+evitar\s+que\s+se\s+declare[^.;]*",
     r"(?:en\s+el\s+)?punto\s+\w+\s+de\s+(?:esta|la|su)\s+(?:presente\s+)?(?:queja|presentaci[oó]n\s+directa)",
@@ -95,7 +95,7 @@ _RECURSO = (
 _RE_RECHAZA_RECURSO = re.compile(_VERBO_RECHAZA + r"[^.;]{0,120}?\b" + _RECURSO, re.I)
 _RE_REPOSICION = re.compile(r"recursos?\s+(?:de\s+)?(?:reconsideraci[oó]n|aclaratoria|nulidad)|revocatoria|reposici[oó]n", re.I)
 # "la petición formulada en esta queja" no es rechazar la queja; "el planteo de nulidad y la queja", sí
-_RE_OTRO_OBJETO = re.compile(r"(?:petici[oó]n|planteos?|pedidos?|solicitad)(?!.*\by\s+(?:se\s+\w+\s+)?(?:la|el|los|las)\s+\S+(?:\s+\S+){0,2}$)", re.I)
+_RE_OTRO_OBJETO = re.compile(r"(?:petici[oó]n|planteos?|pedidos?|solicitad)(?!.*\b(?:y|como\s+as[ií]\s+tambi[eé]n)\s+(?:se\s+\w+\s+)?(?:la|el|los|las)\s+\S+(?:\s+\S+){0,2}$)", re.I)
 _RE_PIERDE_DEPOSITO = re.compile(r"perdido\s+el\s+dep[oó]sito", re.I)
 _RE_FORMULA_RECHAZO = re.compile(
     r"\bmal\s+concedid\w+|\bdesiert\w+|perenci[oó]n\s+de\s+la\s+instancia|"

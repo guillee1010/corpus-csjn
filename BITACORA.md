@@ -22139,3 +22139,15 @@ Decidió que no son inadmisibilidades, sino fondo o competencia, y pidió ver si
 Cambian 10 fallos, 8 a fondo y 2 a competencia. `inadmite` baja a 842 y los fallos de fondo suben a 3.023.
 
 Estado final: parser v49.4, derivar_recursos 1.1, clasificador_causa 0.8, CODEBOOK 11.1, doce CSV, manifiesto de 72 artefactos.
+
+### H250-16 — Los rechazos sin leer y la parte resolutiva cortada
+
+Al terminar H250-15 se le dijo al operador que no debían quedar muchos rechazos mal clasificados entre los no leídos. Contestó que eso no era una respuesta robusta. Se leyeron los 457 que faltaban y 181 más de `sin_marcador`. De los 457, 429 estaban bien, 7 no eran inadmisibilidades y 21 tenían mal la causa.
+
+La lectura mostró un problema mayor. En 329_p5467 la Corte desestima dos quejas y en la oración siguiente admite otra y deja sin efecto la sentencia, y el corpus tenía solo lo primero. El parser cortaba la parte resolutiva en el primer punto o a los seis renglones. B215 lo había arreglado en las numeradas. Medido, 2.247 textos estaban incompletos y se perdían 427 reenvíos. Se registra como B218.
+
+Efecto: `reenvia` sí pasa de 1.399 a 1.819, los fallos de fondo de 3.023 a 3.043 y `inadmite` de 842 a 840. En el gold manual el reenvío pasa de 63 a 71 aciertos en 74 (κ 0,457 a 0,778) y los otros ejes no se mueven. El recurrente gana en 2.399 de 2.953 (81,2 %), igual que antes.
+
+Consecuencia para el uso del dato: ninguna proporción de reenvío calculada antes de CODEBOOK 12.0 es válida.
+
+Estado final: parser v50.0, clasificador_disposicion 1.20, clasificador_admision 0.4, clasificador_causa 0.9, CODEBOOK 12.0, doce CSV, manifiesto de 72 artefactos.

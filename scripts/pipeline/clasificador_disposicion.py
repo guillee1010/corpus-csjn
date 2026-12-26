@@ -17,7 +17,7 @@ v1.01 — norm() ahora des-hifena el soft-hyphen (\u00ad) de fin de línea del O
         REQUIERE regenerar la clave (build_m20) y re-sellar antes de cerrar.
 """
 import re
-__version__ = "1.19"
+__version__ = "1.20"
 
 # v1.18 (B143-extensión — H181, unidad C). El pe completo de Pereyra 348_p1352
 # (destapado por M21 Fase 3, parser v25.0) muestra «se deja sin efecto todo lo
@@ -303,7 +303,13 @@ RE_NULIDAD_ACTUADO = re.compile(r"\bnulidad\s+de\s+todo\s+lo\s+actuado\b", re.I)
 # v1.15 (B143): excepción sustitutiva — nulidad + absolución (art. 16 2ª parte ley 48)
 # = fondo. Testigo 330_p399 (López).
 RE_ABSOLUCION = re.compile(r"\babsuelv\w+|\babsolv\w+|\babsoluci[oó]n\b", re.I)
-RE_REMAND = re.compile(r"vuelvan?\s+los\s+autos|dicte\s+(?:un\s+)?nuev[ao]|nuevo\s+(?:pronunciamiento|fallo|sentencia)", re.I)
+RE_VUELVEN = re.compile(r"vuelvan?\s+(?:los\s+autos|las\s+actuaciones|la\s+causa|el\s+expediente)(?!\s+a\s+esta\s+Corte)", re.I)
+# v1.20 (B218, H250): devolver el expediente no es reenviar. "Vuelvan los autos al tribunal de origen", sin más, sigue a
+# un fallo que terminó el pleito (330_p4001). Reenvía si dice para qué vuelven, o si manda dictar otra sentencia.
+RE_REMAND = re.compile(
+    r"vuelvan?\s+(?:los\s+autos|las\s+actuaciones|la\s+causa|el\s+expediente)(?!\s+a\s+esta\s+Corte)[^.]{0,120}?"
+    r"\b(?:para\s+que|a\s+fin\s+de|a\s+(?:los\s+)?efectos\s+de|a\s+los\s+fines\s+de)\b|"
+    r"dict\w+\s+(?:un[ao]?\s+)?nuev[ao]s?\b|nuev[ao]s?\s+(?:pronunciamiento|fallo|sentencia)s?\b", re.I)
 RE_COMPET = re.compile(r"\bresulta\s+competente\b|\bdeclara\s+(?:la\s+)?(?:in)?competencia\b|\bdeber[áa]\s+entender\b|\bdeclara\s+competente\b", re.I)
 RE_DEMANDA = re.compile(r"\b(?:hac\w+\s+lugar|rechaz\w+|admit\w+|desestim\w+)\b[^.;]{0,30}\b(?:demanda|acci[oó]n|pretensi[oó]n)\b", re.I)
 RE_PROCESAL = re.compile(r"\bcaducidad\b|\breposici[oó]n\b|\baclaratoria\b|\bhonorarios\b|\bcitaci[oó]n\b|\bterceros?\b|"
@@ -354,11 +360,21 @@ def disposicion(pe):
         label1 = _disposicion(punto1)[0]
         if label1 in _FONDO:
             label = label1
+    # quien deja sin efecto o anula y devuelve la causa "a sus efectos" la reenvía (337_p1263)
+    if label in ("deja_sin_efecto", "nulidad") and RE_VUELVEN.search(norm(pe)):
+        remand = True
     return label, remand
+
+# v1.20 (B218, H250): desde el parser 50.0 por_ello_text llega hasta la firma y trae las órdenes de trámite
+# del final. No deciden nada, y nombran cosas que las reglas de abajo leerían como decisión.
+_RE_TRAMITE = re.compile(
+    r"bajo\s+apercibimiento\b[^.]*|(?:resoluci[oó]n|decisi[oó]n)\s+que\s+conced\w+\s+el\s+beneficio\s+de\s+litigar(?:\s+sin\s+gastos)?|"
+    r"incidente\s+sobre\s+medida\s+cautelar\s+formado\s+por\s+separado", re.I)
 
 def _disposicion(pe):
     pe = norm(pe)
     remand = bool(RE_REMAND.search(pe))
+    pe = _RE_TRAMITE.sub(" ", pe)
     if RE_NULIDAD_CONCESION.search(pe):           # B131: nulidad/deja del auto de concesión = vía, no fondo
         return "nulidad_concesion", remand
     enc = [lab for lab, pat in DISP if pat.search(pe)]
@@ -478,6 +494,13 @@ def es_revision_fondo(disp, por_ello, is_originaria, considerando=""):
     numerado resuelve el fondo si lo hace leído entero, en su punto 1 o en el resto: un punto 2
     que declara inoficioso otro recurso no borra lo que decidió el 1 (330_p261)."""
     if _es_revision_fondo(disp, por_ello, is_originaria, considerando) == "si":
+        return "si"
+    # v1.20 (B218): "se revoca la sentencia. Declárase inoficioso el recurso de los letrados" resolvió el fondo
+    # antes de declarar inoficioso lo otro
+    pe = norm(por_ello)
+    m = RE_DISP_INOFICIOSO.search(pe)
+    antes = pe[:pe.rfind(". ", 0, m.start()) + 1] if m else ""
+    if antes and _es_revision_fondo(disposicion(antes)[0], antes, is_originaria, considerando) == "si":
         return "si"
     punto1, resto = separar_punto1(por_ello)
     if not resto:
