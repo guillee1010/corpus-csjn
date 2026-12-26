@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 98.
+Intentos registrados: 99.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -86,6 +86,7 @@ Intentos registrados: 98.
 | [M26](M26.md) | abierta | H151 | majOpinAssigner como variable de tesis | Error de categoría para la CSJN, que decide per curiam. Quedó como gap declarado del crosswalk | BITACORA H151 y H153 |
 | [M27](M27.md) | abierta | H150 | Buscar en el residual las frases del tratado, una causa por vez | Rendía 2 o 3 y se concluyó que el residual era irreducible. La conclusión era equivocada: la mitad del residual no eran rechazos de un recurso y a la otra mitad le faltaban causas que no se buscaron | BITACORA H150-03 y H250-13 |
 | [M27](M27.md) | abierta | H250 | Contar causas en el residual con una frase por causa, sin leer | De 47 leídos, 15 tenían la causa asignada. La Corte cita la regla aunque no sea el motivo | BITACORA H250-13 |
+| [M27](M27.md) | abierta | H250 | Probar el lector de dictámenes contra 27 fallos donde la Corte da ella misma la causa | Dio 11 de 27, pero la vara era mala: en casi todos la Corte rechaza por un motivo distinto al del dictamen. Se reemplazó por una lectura a ciegas de los dictámenes | BITACORA H250-14 |
 | [M29](M29.md) | abierta | H163 | Capa de adjudicación manual de derivar_partes (v0.16, 30 overrides en partes_adjudicacion_manual.csv) | Construida y revertida. El override pisa la salida del regex y tapa los casos que falla, y como input sellado arrastra deuda de procedencia. El deriver quedó en v0.15, regex puro | BITACORA H163 (H163-02); DEUDA_CERRADA, secciones históricas; CHANGELOG H163 |
 | [M29](M29.md) | abierta | H164 | Parche v0.16 de derivar_partes, fallback al cuerpo | Apuntaba al lugar equivocado y nació de una medición rota del “V.”. No se mergeó y el deriver quedó sellado en v0.15 | BITACORA H164 (estado de arranque) |
 | [M44](M44.md) | abierta | H183 | Deshifenar el corpus o el bloque de verdad (unir líneas) | Rompe mapa_paginas, linea_inicio, spans y golden | Entrada de este archivo |

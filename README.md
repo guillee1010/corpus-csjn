@@ -25,7 +25,7 @@ Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publ
 - **Composición y voto:** firmantes, `voting_pattern` (unánime, disidencia, según su voto, mixed), número de jueces / titulares / disidencias, votos individuales denormalizados.
 - **Eje de mérito (SCDB-equivalente):** `is_merit_decision` — si la Corte revisó el fondo — derivado del gate del clasificador como fuente única, con `is_originaria` como rama propia.
 - **Eje de disposición:** `disposicion` (multiclass fino: revoca, confirma, deja sin efecto, nulidad, no-fondo, no-revisión, etc.).
-- **Eje de admisibilidad / gatekeeping:** `admisibilidad` (admite / inadmite / no aplica) y `causa_inadmisibilidad` (vocabulario controlado: por qué la Corte no entra al fondo).
+- **Eje de admisibilidad / gatekeeping:** `admisibilidad` (admite / inadmite / no aplica) y `causa_inadmisibilidad` (vocabulario controlado: por qué la Corte no entra al fondo) y `causa_fuente` (si la causa la da el fallo o el dictamen al que remite).
 - **Vía y queja:** `via_recurso` (extraordinario / ordinario / salto de instancia), `via_fuente` (de dónde sale), `es_queja`, `acceso_mixto`, `queja_resultado`.
 - **Cuestión federal, materia, partes:** `tipo_cuestion_federal`; `materia` inferida; recurrente/recurrido y sus roles; tribunal de origen; fecha; y zonas de texto (dictamen, considerandos, parte dispositiva, firma).
 
@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.075
 - **Manifiesto:** `_manifest.json` sella 72 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `0.9` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.3` · clasificador_causa `0.6` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `1.0` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.3` · clasificador_causa `0.7` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -80,9 +80,11 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
-`ART_280` 226 · `INADMISIBLE_REMITE_DICTAMEN` 152 · `CUESTION_ABSTRACTA` 95 · `FALTA_SENTENCIA_DEFINITIVA` 52 · `SIN_CUESTION_FEDERAL` 43 · `FALTA_FUNDAMENTACION_AUTONOMA` 39 · `ACORDADA_4_2007` 36 · `QUEJA_IMPROCEDENTE` 24 · `FUERA_DE_TERMINO` 22 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 20 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 12 · `DESISTIMIENTO` 12 · `FALTA_FIRMA_O_PERSONERIA` 11 · `INTERPOSICION_INCORRECTA` 10 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 8 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 8 · `PAGO_SIN_RESERVA` 8 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 4 · `FALTA_GRAVAMEN` 3 · `CASO_NO_JUSTICIABLE` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
+`ART_280` 227 · `SIN_CUESTION_FEDERAL` 110 · `CUESTION_ABSTRACTA` 99 · `FALTA_SENTENCIA_DEFINITIVA` 85 · `FALTA_FUNDAMENTACION_AUTONOMA` 56 · `ACORDADA_4_2007` 36 · `FUERA_DE_TERMINO` 25 · `QUEJA_IMPROCEDENTE` 25 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 21 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 12 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 12 · `DESISTIMIENTO` 12 · `INADMISIBLE_REMITE_DICTAMEN` 11 · `PAGO_SIN_RESERVA` 11 · `INTERPOSICION_INCORRECTA` 11 · `FALTA_FIRMA_O_PERSONERIA` 11 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 9 · `FALTA_GRAVAMEN` 7 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 4 · `CASO_NO_JUSTICIABLE` 4 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
 
 `INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 245 que rechazaban un recurso dan una razón o remiten a un dictamen o precedente que la da. Los otros 239 no eran rechazos de un recurso.
+
+Cuando la Corte remite al dictamen, la causa se lee en el dictamen y `causa_fuente` vale `dictamen`. En esos casos la causa es menos segura que la que da el fallo, porque los dictámenes suelen sumar motivos.
 
 Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**852** casos, 14,5 %; se cumple en los 5.894).
 
@@ -140,12 +142,12 @@ corpus-csjn/
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v5.1)
-│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.9)
+│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.0)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.19, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.3, librería)
-│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.6, librería)
+│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.7, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.15)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)

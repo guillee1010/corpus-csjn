@@ -52,6 +52,12 @@ final de la cascada y solo vacía el residual, nunca reemplaza una causa ya asig
 H150-03, que había dado el residual por irreducible: medía frases sueltas sobre todo el
 residual, y la mitad de ese residual no eran rechazos de un recurso (ver clasificador_admision 0.3).
 
+Cambios H250 (M27, v0.7). La remisión al dictamen es la forma de fundar el rechazo y no su causa.
+`causa_y_fuente` la busca, en este orden, en lo que la Corte agrega de propio y en el dictamen al
+que remite, y dice en cuál la leyó. Queda INADMISIBLE_REMITE_DICTAMEN solo cuando el dictamen no
+da un motivo de rechazo (abre el recurso y contesta la cuestión de fondo) o el programa no lo
+reconoce. Los dictámenes suelen sumar motivos: se toma el primero que la tabla encuentra.
+
 Cascada (dispositivo/explícito antes que considerando/inferencia; espejo B109):
   caducidad → desistimiento → abstracta → 280 → ac4 → SD → FUND → DEPOSITO →
   FUERA → NO_RECURRIBLE → REMITE_DICTAMEN(co) → REMITE_DICTAMEN(disp,H151) → INTERPOSICION_INCORRECTA → SIN_CAUSAL.
@@ -62,7 +68,7 @@ NO modificar sin re-validar contra el gold/A/B.
 """
 import re
 
-__version__ = "0.6"  # H250 (M27): causas del tratado que quedaban en el residual
+__version__ = "0.7"  # H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
 
 # disposiciones de FONDO (verbo de mérito) — espejo de clasificador_disposicion._FONDO.
 # Se replica como literal para no acoplar el import a la firma; si _FONDO cambia allá,
@@ -288,7 +294,10 @@ _RE_ORDINARIO_DENEGADO = _c(r"recurso\s+ordinario\s+de\s+apelaci[oó]n\b[^.]{0,1
 _RE_ABREVIATURA = _c(r"\b(arts?|incs?|fs|conf|confr|vta|ap)\.")
 
 
-def _causas_del_residual(co, pe):
+_REMISIONES = ("INADMISIBLE_REMITE_DICTAMEN", "REMITE_PRECEDENTE")
+
+
+def _causas_del_residual(co, pe, con_remisiones=True):
     """Causa de un rechazo que la cascada anterior no reconoció. "" si tampoco se la encuentra acá."""
     co, pe = _RE_ABREVIATURA.sub(r"\1", co), _RE_ABREVIATURA.sub(r"\1", pe)   # el punto de "art." no cierra la oración
     ordinario = _RE_ORDINARIO.search(pe) or _RE_ORDINARIO_DENEGADO.search(co) or (
@@ -302,7 +311,7 @@ def _causas_del_residual(co, pe):
     if re.search(r"280\s+del\s+c[oó]digo\s+(?:procesal|citado)|280\s+del\s+texto\s+legal", co + " " + pe, re.I):
         return "ART_280"
     for causa, patron in _RESIDUAL_CONSIDERANDO:
-        if patron.search(co):
+        if patron.search(co) and (con_remisiones or causa not in _REMISIONES):
             return causa
     if re.search(r"inoficioso\s+un\s+pronunciamiento|se\s+ha\s+tornado\s+(?:inoficioso|abstract)|perdido\s+actualidad\s+el\s+agravio|circunstancias\s+existentes\s+al\s+momento\s+de\s+(?:la\s+decisi[oó]n|decidir)", co, re.I):
         return "CUESTION_ABSTRACTA"
@@ -384,3 +393,112 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
     if residual:
         return residual
     return "INADMISIBLE_SIN_CAUSAL_EXPLICITA"
+
+
+# ── La causa en el dictamen (v0.7, H250) ──────────────────────────────────────
+_RE_PUNTO = re.compile(r"\b(arts?|incs?|fs|conf|confr|cfr|vta|ap|cons|Nros?|V\. ?E|S\. ?C|L|E|n)\.", re.I)
+_RE_CIERRE = _c(r"(?:Buenos\s+Aires|Bs\.\s*As\.),?\s+(?:de\s+)?\d{0,2}\s*(?:de\s+)?\w*\s+de\s+\d{4}\.?[^.]*\.?[^.]*\.?\s*$")
+# los dictámenes van en capítulos: I los antecedentes, II los agravios, III en adelante la opinión
+_RE_CAPITULO_II = _c(r"[–-]\s?II\s?[–-]")
+_RE_CAPITULO_III = _c(r"[–-]\s?III\s?(?:[–-]|(?=[A-ZÉ]))")
+_RE_OPINA = _c(
+    r"\b(?:a\s+mi\s+(?:modo\s+de\s+ver|juicio|entender|ver)|en\s+mi\s+(?:opini[oó]n|criterio|concepto|parecer)|adelanto\s+(?:que|desde)|"
+    r"cabe\s+(?:recordar|se[ñn]alar|precisar|advertir|destacar|aclarar)|corresponde\s+(?:recordar|se[ñn]alar|precisar)|tiene\s+dicho|es\s+doctrina|"
+    r"estimo|considero|opino|entiendo|pienso|advierto|ante\s+todo|en\s+primer\s+(?:lugar|t[eé]rmino)|creo\s+conveniente)\b")
+_RE_CONFIRMAR = _c(r"confirmar?(?:se)?\s+(?:la|el)\s+(?:sentencia|pronunciamiento|fallo|decisi)")
+_RE_RECHAZAR = _c(r"desestim|rechaz|inadmis|improced|mal\s+conced|bien\s+deneg")
+_ABRE_EL_RECURSO = "ABRE_EL_RECURSO"   # interno: el dictamen admite el recurso y contesta la cuestión
+
+# Orden: lo que corta el examen, después si el dictamen abre el recurso, después los requisitos y al
+# final la falta de cuestión federal, que casi todos mencionan aunque el motivo sea otro.
+_CAUSAS_DICTAMEN = (
+    ("PAGO_SIN_RESERVA", _c(r"desistimiento\s+t[aá]cito|t[aá]citamente,?\s+implic[oó]\s+haber\s+desistido")),
+    ("SUPERIOR_TRIBUNAL_DE_LA_CAUSA", _c(r"no\s+se\s+dirige\s+contra\s+una\s+sentencia\s+dictada\s+por\s+el\s+tribunal\s+superior")),
+    ("QUEJA_IMPROCEDENTE", _c(r"requiere\s+una\s+denegatoria\s+expresa")),
+    ("INTERPOSICION_INCORRECTA", _c(r"debe\s+interponerse\s+ante\s+el\s+tribunal\s+que\s+dict[oó][^.]{0,120}sin\s+que")),
+    ("CUESTION_ABSTRACTA", _c(
+        r"(?:cuesti[oó]n|agravio)[^.]{0,120}carece\s+de\s+actualidad|resulta\s+meramente\s+te[oó]rica|torna\s+inoficiosa\s+una\s+decisi[oó]n|"
+        r"devenido\s+inoficioso|vuelve\s+insustancial\s+la\s+cuesti[oó]n|no\s+se\s+reduzca\s+a\s+una\s+cuesti[oó]n\s+abstracta")),
+    ("FUERA_DE_TERMINO", _c(
+        r"art[^ ]*\s+257[^.]{0,160}no\s+se\s+(?:suspende|interrumpe)\s+ni\s+(?:se\s+)?(?:suspende|interrumpe)|interpuesto\s+extempor[aá]neamente")),
+    (_ABRE_EL_RECURSO, _c(
+        r"(?:recurso|remedio|apelaci[oó]n)[^.]{0,60}(?<!no )\bes\s+(?:formalmente\s+)?(?:admisible|procedente)(?:\s+(?:en\s+cuanto|pues|dado|toda|ya)|,)|"
+        r"recurso\s+extraordinario\s+(?:fue|ha\s+sido)\s+(?:correctamente|bien)\s+concedido|en\s+el\s+caso\s+existe\s+cuesti[oó]n\s+federal\s+suficiente|"
+        r"cabe\s+hacer\s+una\s+excepci[oó]n\s+a\s+este\s+principio[^.]{0,120}denegatoria\s+del\s+fuero|ha\s+hecho\s+excepci[oó]n\s+a\s+tal\s+criterio")),
+    ("FALTA_SENTENCIA_DEFINITIVA", _c(
+        r"no\s+(?:se\s+dirige\s+contra|constituy\w+|rev[ei]st\w+|configur\w+|es|tiene|son|puede\s+considerarse|re[uú]nen?|logr\w+\s+acreditar|consigue\s+acreditar)\b[^.]{0,90}\bdefinitiv[oa]s?\b|"
+        r"(?:ausencia|requisito)\s+de\s+(?:la\s+)?sentencia\s+definitiva|falta\s+(?:del\s+car[aá]cter\s+de|de)\s+.{0,3}definitiv|"
+        r"no\s+(?:se\s+da|est[aá]|existe|se\s+verifica)[^.]{0,60}(?:sentencia|decisi[oó]n)\s+definitiva|"
+        r"resoluciones\s+en\s+materia\s+de\s+competencia\s+no\s+habilitan|medidas\s+precautorias[^.]{0,120}no\s+constituyen|"
+        r"equiparar\s+la\s+interlocutoria\s+atacada|continuar\s+sometido\s+al?\s+proceso[^.]{0,40}no\s+(?:re[uú]nen|constituyen)")),
+    ("CUESTION_FEDERAL_NO_INTRODUCIDA", _c(r"fundadas\s+por\s+primera\s+vez|agravio\s+extempor[aá]neo|introducci[oó]n\s+tard[ií]a\s+de\s+nuevos\s+agravios")),
+    ("CASO_NO_JUSTICIABLE", _c(r"no\s+se\s+encuentra\s+legitimad")),
+    ("FALTA_GRAVAMEN", _c(
+        r"no\s+le\s+causa\s+gravamen|ausencia\s+de\s+gravamen|no\s+logran\s+demostrar\s+el\s+perjuicio\s+concreto|no\s+se\s+demuestra\s+cu[aá]l\s+ser[ií]a\s+el\s+perjuicio")),
+    ("FALTA_FUNDAMENTACION_AUTONOMA", _c(
+        r"(?:no\s+(?:cumple|cuentan?|intent[oó]\s+cumplir|satisface|ha\s+sido\s+satisfecho)|carecen?)\b[^.]{0,60}(?:fundamentaci[oó]n|fundamento)[^.]{0,60}(?:aut[oó]noma|art[^ ]*\s+15|suficiente)|"
+        r"requisito\s+no\s+ha\s+sido\s+satisfecho|por\s+no\s+satisfacer\s+la\s+exigencia\s+de\s+fundamentaci[oó]n|carece\s+de\s+la\s+debida\s+fundamentaci[oó]n|"
+        r"no\s+se\s+hace\s+cargo\s+de\s+todos|no\s+han\s+sido\s+impugnados|no\s+rebate\s+en\s+forma\s+suficiente|suple\s+la\s+cr[ií]tica\s+concreta|"
+        r"debida\s+fundamentaci[oó]n\s+del\s+remedio\s+federal|carece\s+en\s+todos|ninguna\s+idea\s+que\s+siquiera\s+intente\s+refutar|"
+        r"dista\s+de\s+contener\s+una\s+cr[ií]tica|no\s+(?:formula|contiene)[^.]{0,50}cr[ií]tica\s+concreta")),
+    ("SIN_CUESTION_FEDERAL", _c(
+        r"arbitrari|(?:cuestiones|aspectos|temas)\s+(?:de\s+hecho|f[aá]ctic|ajenos\s+a\s+la\s+instancia)|relaci[oó]n\s+directa|cuesti[oó]n\s+federal|"
+        r"derecho\s+(?:p[uú]blico\s+)?local|insustancial|debido\s+proceso")),
+)
+
+# la falta de fundamentación de un agravio suelto, o la de la sentencia, no es el motivo del rechazo
+_RE_FUNDAMENTACION_PARCIAL = _c(
+    r"\b(?:este|ese|dicho|tal|otro)\s+(?:agravio|aspecto|planteo)|en\s+(?:este|ese)\s+(?:aspecto|punto)|agravio\s+(?:referente|relacionado|vinculado|relativo)|"
+    r"en\s+cuanto\s+(?:cuestiona|controvierte)|(?:pronunciamiento|resoluci[oó]n|sentencia|fallo)\s+(?:recurrid[oa]\s+|apelad[oa]\s+)?care[cz]")
+
+
+# "si bien no constituye sentencia definitiva, es equiparable": el requisito está cumplido
+_RE_DEFINITIVA_EQUIPARADA = _c(r"\bsi\s+bien\b.*\b(?:(?:es|son)\s+equiparab|hace\w*\s+excepci[oó]n)")
+_SALVEDAD = {"FALTA_FUNDAMENTACION_AUTONOMA": _RE_FUNDAMENTACION_PARCIAL, "FALTA_SENTENCIA_DEFINITIVA": _RE_DEFINITIVA_EQUIPARADA}
+
+
+def _reconoce(causa, patron, texto):
+    """Primera coincidencia cuya oración no lleve la salvedad que le quita valor."""
+    if causa not in _SALVEDAD:
+        return patron.search(texto)
+    for m in patron.finditer(texto):
+        ini, fin = texto.rfind(".", 0, m.start()) + 1, texto.find(".", m.end())
+        if not _SALVEDAD[causa].search(texto[ini:fin if fin > 0 else len(texto)]):
+            return m
+    return None
+
+
+def _opinion(dictamen):
+    """Tramo donde el Procurador opina. Antes cuenta el caso, y ahí el motivo puede ser el del tribunal apelado."""
+    m = _RE_CAPITULO_III.search(dictamen)
+    if m and len(dictamen) - m.end() > 500:
+        return dictamen[m.end():]
+    m = _RE_CAPITULO_II.search(dictamen)
+    ini = m.end() if m and len(dictamen) - m.end() > 300 else int(len(dictamen) * .3)
+    m = _RE_OPINA.search(dictamen, ini)
+    return dictamen[m.start() if m else ini:]
+
+
+def causa_del_dictamen(dictamen_text):
+    """Motivo por el que el dictamen aconseja rechazar. "" si abre el recurso o no se lo reconoce."""
+    t = _RE_PUNTO.sub(lambda m: m.group(1).replace(".", ""), _opinion(_prep(dictamen_text)))
+    t = _RE_CIERRE.sub("", t)
+    if _RE_CONFIRMAR.search(t[-260:]) and not _RE_RECHAZAR.search(t[-320:]):
+        return ""
+    for causa, patron in _CAUSAS_DICTAMEN:
+        if _reconoce(causa, patron, t):
+            return "" if causa == _ABRE_EL_RECURSO else causa
+    return ""
+
+
+def causa_y_fuente(admisibilidad, disposicion, considerando_text, por_ello_text,
+                   dictamen_presente="", outcome="", dictamen_text=""):
+    """(causa, fuente). Fuente: "fallo" si la da la Corte, "dictamen" si la Corte remite a él."""
+    causa = causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
+                                  por_ello_text, dictamen_presente, outcome)
+    if causa != "INADMISIBLE_REMITE_DICTAMEN":
+        return causa, "fallo" if causa else ""
+    propia = _causas_del_residual(_prep(considerando_text), _prep(por_ello_text), con_remisiones=False)
+    if propia:
+        return propia, "fallo"
+    return causa_del_dictamen(dictamen_text) or causa, "dictamen"

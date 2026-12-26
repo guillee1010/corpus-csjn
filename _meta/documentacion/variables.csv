@@ -52,6 +52,7 @@ csjn_casos_recursos.csv,causa_inadmisibilidad,csjn_casos_recursos.csv,fallos
 csjn_casos_recursos.csv,es_queja,csjn_casos.csv,fallos
 csjn_casos_recursos.csv,acceso_mixto,csjn_casos_recursos.csv,quejas
 csjn_casos_recursos.csv,via_fuente,csjn_casos_recursos.csv,fallos
+csjn_casos_recursos.csv,causa_fuente,csjn_casos_recursos.csv,fallos
 csjn_casos_textos.csv,caso_id_canonico,csjn_casos_textos.csv,casos
 csjn_casos_textos.csv,considerando_text,csjn_casos_textos.csv,fallos
 csjn_casos_textos.csv,por_ello_text,csjn_casos_textos.csv,fallos

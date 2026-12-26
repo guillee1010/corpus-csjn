@@ -224,4 +224,6 @@ Salidas `output/validacion/kappa_sjconsulta_posiciones.csv` y `kappa_sjconsulta_
 ### `acuerdo_rechazos.py` *(H250, M27)*
 Compara `admisibilidad` y `causa_inadmisibilidad` con `lectura_rechazos_484.csv`, la lectura de los 484 rechazos
 que no tenían causa, y muestra el sentido que cargó la Corte en sjconsulta para cada valor. El acuerdo con la
-lectura mide ajuste y no generalización, porque las reglas se escribieron con ella a la vista. No escribe archivos.
+lectura mide ajuste y no generalización, porque las reglas se escribieron con ella a la vista. Desde la 1.1 mide también
+la causa leída en el dictamen contra `lectura_dictamenes_rechazo.csv` (152 rechazos que remiten al dictamen y 86
+dictámenes de otros fallos leídos a ciegas, en tres muestras). No escribe archivos.

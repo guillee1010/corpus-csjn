@@ -8,7 +8,7 @@ La lógica se importa de módulos fuente-única (mismos que validan en build_m20
   - clasificador_disposicion.py  -> disposicion, reenvia, parte_ganadora, es_revision_fondo
   - clasificador_via.py          -> via_recurso, multi_recurso
   - clasificador_admision.py     -> admisibilidad (eje puro de acceso)
-  - clasificador_causa.py         -> causa_inadmisibilidad (re-cableada, gate=inadmite)
+  - clasificador_causa.py         -> causa_inadmisibilidad y causa_fuente (gate=inadmite)
 
 Salida: output/parser/csjn_casos_recursos.csv (1 fila por caso).
 
@@ -63,9 +63,9 @@ sys.path.insert(0, str(HERE))
 from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revision_fondo, __version__ as CLF_VER
 from clasificador_via import via_recurso, completar_via, acceso_mixto, __version__ as VIA_VER
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
-from clasificador_causa import causa_inadmisibilidad, __version__ as CAUSA_VER
+from clasificador_causa import causa_y_fuente, __version__ as CAUSA_VER
 
-__version__ = "0.9"  # H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "1.0"  # H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
@@ -75,10 +75,11 @@ OUT    = ROOT / "output" / "parser" / "csjn_casos_recursos.csv"
 def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     casos = pd.read_csv(casos_path, dtype=str, keep_default_na=False)
     textos = pd.read_csv(textos_path, dtype=str, keep_default_na=False)[
-        ["caso_id_canonico", "por_ello_text", "considerando_text"]]
+        ["caso_id_canonico", "por_ello_text", "considerando_text", "dictamen_text"]]
     df = casos.merge(textos, on="caso_id_canonico", how="left")
     df["por_ello_text"] = df["por_ello_text"].fillna("")
     df["considerando_text"] = df["considerando_text"].fillna("")
+    df["dictamen_text"] = df["dictamen_text"].fillna("")
     epilogos = pd.read_csv(epilogo_path, dtype=str, keep_default_na=False)[["caso_id_canonico", "epilogo_text"]]
     df = df.merge(epilogos, on="caso_id_canonico", how="left")
     df["epilogo_text"] = df["epilogo_text"].fillna("")
@@ -120,17 +121,20 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     # GATE = admisibilidad=="inadmite" (eje puro), ya NO `outcome`. Detectores textuales
     # caducidad/desistimiento/abstracta anclados al tratado de la Secretaría; cola H092
     # verbatim. La columna sale del parser (clasificador_causa fuente única).
-    out["causa_inadmisibilidad"] = [
-        causa_inadmisibilidad(adm, d, co, pe, dic, o)
-        for adm, d, co, pe, dic, o in zip(
+    # v1.0: si la Corte remite al dictamen, la causa se lee ahí y causa_fuente lo dice.
+    causas = [
+        causa_y_fuente(adm, d, co, pe, dic, o, dt)
+        for adm, d, co, pe, dic, o, dt in zip(
             out["admisibilidad"], out["disposicion"],
             df["considerando_text"], df["por_ello_text"],
-            df["dictamen_presente"], df["outcome"])]
+            df["dictamen_presente"], df["outcome"], df["dictamen_text"])]
+    out["causa_inadmisibilidad"] = [causa for causa, _ in causas]
 
     out["es_queja"] = df.get("es_queja", "")
     out["acceso_mixto"] = [acceso_mixto(q == "1", pe, ep)
                            for q, pe, ep in zip(df["es_queja"], df["por_ello_text"], df["epilogo_text"])]
     out["via_fuente"] = [fuente for _, fuente in completas]
+    out["causa_fuente"] = [fuente for _, fuente in causas]
     return out
 
 def main():
@@ -151,6 +155,7 @@ def main():
     print(f"  multi_recurso=si: {(out.multi_recurso=='si').sum()}")
     print("  dist admisibilidad:"); print(out.admisibilidad.value_counts().to_string())
     print("  dist causa_inadmisibilidad:"); print(out.causa_inadmisibilidad.value_counts().to_string())
+    print("  dist causa_fuente:"); print(out.causa_fuente.value_counts().to_string())
 
 if __name__ == "__main__":
     main()

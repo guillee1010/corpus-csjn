@@ -22119,3 +22119,13 @@ Cambian 324 fallos en admisibilidad. `inadmite` baja de 1.136 a 852 y el residua
 Consecuencia para el uso del dato: ningún cálculo anterior a CODEBOOK 10.0 sobre la proporción de rechazos o de rechazos sin fundamento es válido.
 
 Estado final: parser v49.3, derivar_recursos 0.9, clasificador_admision 0.3, clasificador_causa 0.6, CODEBOOK 10.0, doce CSV, manifiesto de 72 artefactos.
+
+### H250-14 — La causa en el dictamen
+
+Quedaban 152 rechazos con `INADMISIBLE_REMITE_DICTAMEN`, que dice cómo funda la Corte y no por qué rechaza. El operador preguntó si los dictámenes se iban a encontrar. Están los 152, con el texto completo, porque el tomo los publica pegados al fallo.
+
+Se leyeron y se probó si un programa podía llegar a lo mismo. La primera prueba fuera de la muestra dio 11 de 27 y resultó mal planteada: comparaba el dictamen con la causa que da la Corte cuando no remite a él, y en esos casos suele rechazar por otro motivo. Se leyeron entonces 86 dictámenes nuevos a ciegas, en tres muestras. La primera dio 24 de 32 y engañaba, porque casi todos eran de la misma causa. La segunda, repartida entre causas, dio 22 de 37, y la tercera 10 de 17. Contando cualquiera de los motivos del dictamen, 30, 27 y 13. Después de cada una se corrigió la regla. Sobre los 152 publicados, el valor coincide con la lectura en 138. Cambian 141 fallos, `INADMISIBLE_REMITE_DICTAMEN` baja de 152 a 11 y la columna nueva `causa_fuente` deja a la vista cuáles vienen del dictamen.
+
+En 10 fallos el dictamen admite el recurso y contesta la cuestión, y la Corte lo desestima remitiendo a él. Quedan marcados en M27 y sin causa.
+
+Estado final: parser v49.3, derivar_recursos 1.0, clasificador_causa 0.7, CODEBOOK 11.0, doce CSV, manifiesto de 72 artefactos.
