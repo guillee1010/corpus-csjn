@@ -212,6 +212,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B210 — `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto — CERRADO H246 · cierre H246 · DEUDA_CERRADA.md
 - B215 — El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso — CERRADO H248 · cierre H248 · DEUDA_CERRADA.md
 - B134 — `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada — CERRADO H250 · cierre H250 · DEUDA_CERRADA.md
+- B163 — 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) — CERRADO H251 · cierre H251 · DEUDA_CERRADA.md
+- B216 — Fórmulas de decisión que classify_outcome no lee en dispositivos numerados — CERRADO H251 · cierre H251 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3527,6 +3529,149 @@ Ninguno registrado.
 **Referencias cruzadas:** H149, M27, cajón SIN_CAUSAL, `clasificador_admision`. Sin ID histórico.
 
 **H250, fix aplicado.** `clasificador_admision` 0.3 (M27) mira qué se rechaza antes de decidir. Los juicios originarios sin recurso rechazado van a `no_aplica` y dejaron de entrar por `outcome = desestima`. Pasan 10. Quedan 3 con `is_originaria = 1` e `inadmite` (338_p724, 347_p2025, 349_p163), y en los tres la Corte rechaza de verdad un recurso: el error está en `is_originaria`, que sigue en M82.
+
+### B163 — 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) — CERRADO H251
+
+Cerrada en H251 con `generar_tablero_deuda.py cerrar`. Motivo: Dimensionada en 28 fallos; 27 recuperados en el parser 51.0 y el resto documentado en la entrada
+
+Encabezado del archivo `deuda/B163.md` al cierre:
+
+- codigo: B163
+- titulo: "334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR)"
+- estado: abierta
+- componente: parser
+- variables: [dictamen_presente, wc_dictamen]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "28 fallos con dictamen impreso sin título o perdido"
+- magnitud_parser: v51.0
+- magnitud_sesion: H251
+- sesiones: [H052, H072, H196, H208, H233, H251]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: [B092]
+
+> **Triage H233.** Sin diseño.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B163 — 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR)
+
+**Componente:** parser (`zonificar_bloque` / `RE_DICT_HDR` — miss de anclaje, no FP).
+**Origen / fuente del diagnóstico:** H196 (constancia del diff del ciclo B159: `dictamen_presente` True→False en 334_p109 destapó que el True previo era el bolsillo FP; el dictamen REAL de Righi — «Suprema Corte:» … «Buenos Aires, 7 de agosto de 2009. Esteban Righi.» — está zonificado como `sumario` desde siempre porque su título no aparece a inicio de línea en el OCR).
+**Efecto:** `wc_dictamen` 0 / `dictamen_presente` False para un caso CON dictamen; `lineas_dictamen` no lo excluye de nada (benigno para outcome — el caso resolvió bien), pero el eje dictamen queda falso para ese caso. PREEXISTENTE: no lo crea ni lo agrava el fix B159.
+**Estado de verificación:** `confirmado_caso_testigo` (1 caso leído; ¿clase? — «Suprema Corte:» sin header de título es forma conocida de tomos con dictamen embebido: dimensionar con detector «Suprema Corte:» en zona no-dictamen antes de diseñar).
+**Estado del fix:** no diseñado.
+**Constancia H208 (canal hermano destapado):** en la clase competencia-dirimente del pool sin_ancla, `considerando_text` ARRANCA con la voz temática del sumario editorial («JURISDICCION Y COMPETENCIA: Competencia ordinaria. Por la materia. Cuestiones previsionales/laborales/civiles…» — testigos 329_p1389, 329_p5190, 331_p1900, 330_p2345 y ~10/73 de la muestra H208). Doble lectura: constancia de zonificación (sumario dentro del considerando en layouts de competencia, familia de esta entrada) Y ancla candidata de materia de altísima precisión aparente — la voz NOMBRA la materia subyacente. Dimensionar como parte del diseño post-decisión-taxonómica.
+**Referencias cruzadas:** B159 (contexto del destape), H052. H196, H208. Sin ID histórico.
+
+#### Fundida en H233: B092
+
+B092 se fundió en esta deuda en H233 con `generar_tablero_deuda.py fundir`. Motivo: Es la misma clase que B163, el dictamen sin título de encabezado que no se zonifica como dictamen. El testigo de B092, 329_p49, se publica en v45.0 con dictamen_presente True y wc_dictamen 954; lo que queda es dimensionar la clase, que ya es el pendiente de B163. Decisión del operador, H233.
+
+Encabezado del archivo `deuda/B092.md` al fundirse:
+
+- codigo: B092
+- titulo: "Dictamen embebido sin header: zonificador no detecta, infla dispositivo"
+- estado: abierta
+- componente: parser
+- variables: [dictamen_presente, wc_dictamen]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H072]
+- decision_pendiente:
+- sin_verificar_desde: H072
+- alias: []
+
+> **Triage H233.** Un testigo (329_p49); cardinalidad nunca medida. **Control sobre el código o los datos (v45.0).** 329_p49 hoy tiene dictamen_presente True y wc_dictamen 954. **Candidata a cierre.** El único testigo está curado.
+
+##### Intentos descartados
+
+Ninguno registrado.
+
+##### Entrada
+
+###### B092 — Dictamen embebido sin header: zonificador no detecta, infla dispositivo
+
+**Componente:** parser (zonificador).
+**Origen / fuente del diagnóstico:** H072, inspección de 329_p49.
+**Causa raíz:** dictámenes que aparecen antes de "FALLO DE LA CORTE
+SUPREMA" sin header "DICTAMEN DEL PROCURADOR" no son clasificados como
+zona dictamen. Si contienen "Por ello" (ej: "Por ello, es mi parecer"),
+el zonificador los clasifica como zona dispositivo, inflando wc del
+dispositivo. Resultado: `dictamen_presente=False`, `wc_dictamen=0`,
+zona dispositivo inflada.
+**Caso testigo:** 329_p49 (Cáceres c/ La Rioja). Dictamen de Bausset
+con "Por ello, es mi parecer..." clasificado como dispositivo (2 seg,
+308 wc). Parser captura dispositivo correcto del Tribunal más abajo.
+**Impacto:** campos estructurales (outcome, por_ello_text, firma)
+correctos. Solo afecta `dictamen_presente`, `wc_dictamen` y zonas.
+**Estado de verificación:** `confirmado_caso_testigo`. Cardinalidad
+desconocida.
+**Estado del fix:** no diseñado. B089 (trimming pre-carátula)
+mitigaría parcialmente.
+**Referencias cruzadas:** H072. B089.
+
+#### Cierre H251
+
+**Dimensión.** Se buscó en todo el corpus el cierre del dictamen (lugar, fecha y firma del procurador) antes de "FALLO DE LA CORTE SUPREMA" en fallos sin dictamen. Son 28 y no los 18 estimados en B217. 334_p109, el testigo de esta deuda, ya se leía bien.
+**Causa.** En 26 el tomo no imprimió el título y el dictamen quedaba dentro del sumario. En 330_p222 el título está, y el dictamen se perdía al separar la sentencia transcripta al pie (B186). 330_p224 es esa transcripción.
+**Fix aplicado (parser 51.0).** `_inicio_dictamen_sin_titulo`: con ese cierre, el dictamen empieza en "Suprema Corte:" o en "– I –". En 330_p222 el bloque llega hasta la nota.
+**Validación.** 27 fallos cambian `dictamen_text`: 25 sin título, 330_p222 y 334_p1342, que tenía 43 palabras y pasa a 1.130. Normas 15.142 → 15.177. 332_p287 y 332_p1738 pierden el dictamen de sus considerandos. 332_p1738 pierde también `tipo_cuestion_federal`, que salía de ahí. `resultado_vs_dictamen` se completa en 14.
+**Queda afuera.** 334_p1063 no tiene ni "– I –" ni "Suprema Corte:". 348_p1109 trae un dictamen de la Defensoría General, que no es de la Procuración. En 330_p5257 y 333_p1401 el dictamen empieza cortado, porque el fallo arranca una página tarde.
+
+### B216 — Fórmulas de decisión que classify_outcome no lee en dispositivos numerados — CERRADO H251
+
+Cerrada en H251 con `generar_tablero_deuda.py cerrar`. Motivo: Las formulas se midieron en todo el corpus; 9 fallos corregidos en el parser 51.0
+
+Encabezado del archivo `deuda/B216.md` al cierre:
+
+- codigo: B216
+- titulo: "Fórmulas de decisión que classify_outcome no lee en dispositivos numerados"
+- estado: abierta
+- componente: parser
+- variables: [outcome, por_ello_text, queja_resultado]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "4 fallos vistos; superficie sin medir"
+- magnitud_parser: v51.0
+- magnitud_sesion: H251
+- sesiones: [H248, H251]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B216 — Fórmulas de decisión que classify_outcome no lee en dispositivos numerados
+
+**Origen:** H248, residual de B215.
+**Casos:**
+- 343_p560, "2) … se resuelve declarar mal concedido el recurso extraordinario", queda en otro.
+- 343_p463, "2) … la causa debe continuar su trámite ante la justicia de la Provincia de Buenos Aires", queda en otro.
+- 347_p520, el texto se corta en "Doctor Don Horacio Rosatti.", que se lee como firma, y se pierde "2) No hacer lugar a los recursos".
+- 331_p2406, al leerse el punto II ("Desestimar el recurso de hecho C.767.XL") el caso pasa a `es_queja` 1 y `admisibilidad` inadmite, aunque el punto I admite el recurso extraordinario y confirma.
+**Siguiente paso:** medir cada fórmula en todo el corpus antes de tocar.
+**Constancia aparte:** `scripts/validacion/M20_clave_parser_n300.csv` no se regenera desde la v33.0 (2026-07); `build_m20.py` sobre la v49.0 cambia 12 de 300 filas, 5 de ellas por B215. No se actualizó. Ver M43.
+**Estado de verificación:** `confirmado` en los cuatro.
+**Referencias cruzadas:** B215, B211, M43. H248.
+
+#### Cierre H251
+
+**Medición en todo el corpus.** "Mal concedido" quedaba en `otro` en 5 fallos (330_p940, 330_p2284, 330_p4170, 331_p2223, 343_p560), por el plural o el infinitivo. "Deben continuar su trámite ante" es una decisión de competencia en 3 (343_p463, 344_p386, 346_p1201). El corte en el nombre del presidente está solo en 347_p520. 331_p2406 ya estaba bien desde B218.
+**Fix aplicado (parser 51.0, clasificador_disposicion 1.21).** Las dos fórmulas, y una línea que nombra al presidente de la Corte no es firma. Una versión más amplia, por el tratamiento "Doctor Don", se descartó porque cortaba el voto de 329_p3021.
+**Validación.** Cambian esos 9 fallos. 347_p520 recupera su decisión y sus tres jueces; antes figuraba Rosatti, que se había excusado, como único firmante.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

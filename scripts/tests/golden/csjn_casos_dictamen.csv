@@ -1217,7 +1217,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 330_p829,,remite,coincide
 330_p834,oido,oido,se_aparta
 330_p855,oido,remite_parcial,se_aparta
-330_p940,oido,oido,
+330_p940,oido,oido,se_aparta
 330_p948,,,
 330_p950,,,
 330_p960,conformidad,remite,
@@ -1808,7 +1808,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 330_p5237,,remite,coincide
 330_p5245,conformidad,conformidad,coincide
 330_p5251,,remite,
-330_p5257,,remite,
+330_p5257,,remite,coincide
 330_p5267,conformidad,remite_parcial,
 330_p5272,,remite_parcial,
 330_p5279,oido,oido,
@@ -2105,7 +2105,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 331_p2195,conformidad,conformidad,coincide
 331_p2202,oido,oido,coincide
 331_p2217,,remite,coincide
-331_p2223,,,
+331_p2223,,,coincide
 331_p2231,conformidad,remite,coincide
 331_p2237,,,
 331_p2240,,,
@@ -2225,7 +2225,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 332_p105,,,
 332_p111,oido,oido,se_aparta
 332_p155,,remite,coincide
-332_p161,,remite,
+332_p161,,remite,coincide
 332_p166,,remite,coincide
 332_p170,conformidad,conformidad,coincide
 332_p193,conformidad,conformidad,coincide
@@ -2451,7 +2451,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 332_p1957,oido,oido,
 332_p1960,oido,oido,
 332_p1963,oido,oido,
-332_p2033,,remite,
+332_p2033,,remite,coincide
 332_p2043,conformidad,conformidad,coincide
 332_p2068,oido,oido,
 332_p2088,,,
@@ -2485,7 +2485,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 332_p2414,oido,oido,
 332_p2418,,menciona,
 332_p2425,oido,oido,
-332_p2435,,remite,
+332_p2435,,remite,coincide
 332_p2441,,,
 332_p2446,oido,oido,
 332_p2454,oido,oido,se_aparta
@@ -2614,7 +2614,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p508,oido,oido,coincide
 333_p519,oido,oido,
 333_p527,conformidad,conformidad,coincide
-333_p530,,remite,
+333_p530,,remite,coincide
 333_p535,oido,oido,
 333_p538,oido,oido,
 333_p561,,,
@@ -2630,7 +2630,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p633,conformidad,conformidad,coincide
 333_p662,,remite,coincide
 333_p667,oido,oido,coincide
-333_p677,,remite,
+333_p677,,remite,coincide
 333_p680,conformidad,conformidad,coincide
 333_p690,oido,oido,coincide
 333_p699,oido,oido,coincide
@@ -2718,7 +2718,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p1619,,,
 333_p1623,,,
 333_p1639,oido,oido,
-333_p1643,oido,oido,
+333_p1643,oido,oido,se_aparta
 333_p1650,,remite,coincide
 333_p1657,oido,oido,
 333_p1671,,,
@@ -2728,7 +2728,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p1723,conformidad,conformidad,
 333_p1729,conformidad,remite_dispositivo,
 333_p1732,oido,oido,
-333_p1735,oido,oido,
+333_p1735,oido,oido,coincide
 333_p1759,oido,oido,coincide
 333_p1765,,remite,coincide
 333_p1770,,,
@@ -2770,7 +2770,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p2061,,remite_parcial,coincide
 333_p2065,,,
 333_p2073,conformidad,remite,coincide
-333_p2079,oido,oido,
+333_p2079,oido,oido,se_aparta
 333_p2125,,remite,coincide
 333_p2136,,,
 333_p2141,oido,oido,se_aparta
@@ -2801,7 +2801,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 333_p2426,conformidad,conformidad,coincide
 333_p2435,,remite,
 333_p2439,conformidad,conformidad,coincide
-333_p2445,oido,oido,
+333_p2445,oido,oido,coincide
 334_p5,,,
 334_p9,,remite,coincide
 334_p13,conformidad,conformidad,
@@ -2859,7 +2859,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 334_p471,conformidad,remite_dispositivo,
 334_p474,,,
 334_p476,,remite,
-334_p485,conformidad,remite_parcial,
+334_p485,conformidad,remite_parcial,coincide
 334_p490,oido,oido,se_aparta
 334_p502,conformidad,remite_parcial,coincide
 334_p509,oido,oido,coincide
@@ -2889,7 +2889,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 334_p763,,,
 334_p768,oido,oido,coincide
 334_p778,oido,oido,se_aparta
-334_p784,conformidad,conformidad,
+334_p784,conformidad,conformidad,coincide
 334_p796,conformidad,conformidad,
 334_p799,conformidad,remite_parcial,
 334_p829,conformidad,conformidad,se_aparta
@@ -2915,14 +2915,14 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 334_p970,conformidad,conformidad,coincide
 334_p972,conformidad,remite,coincide
 334_p983,,remite,coincide
-334_p988,,remite,
+334_p988,,remite,coincide
 334_p996,conformidad,conformidad,
 334_p1002,,remite,
 334_p1010,conformidad,remite,coincide
 334_p1018,,,
 334_p1027,conformidad,remite,
 334_p1033,,,
-334_p1036,,remite,
+334_p1036,,remite,coincide
 334_p1041,,,
 334_p1043,,,
 334_p1047,,,
@@ -4436,7 +4436,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 343_p536,inoficioso,inoficioso,
 343_p538,,remite,coincide
 343_p547,oido,oido,
-343_p560,oido,oido,
+343_p560,oido,oido,coincide
 343_p576,,,
 343_p580,conformidad,remite,coincide
 343_p593,conformidad,conformidad,
