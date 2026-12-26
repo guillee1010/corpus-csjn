@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H247 (2026-12-26)
+
+- `parser.py` v47.15→48.0 (MAJOR, columna nueva en `csjn_casos_votos.csv`; B179 y D13 opción b, decisión del operador). `remision_en_texto` es la frase en que un juez se remite a su voto o disidencia dentro del voto común (67 filas). Las otras 20 columnas y los otros nueve CSV no cambian.
+- `output/validacion/lectura_b179_h247.csv`, nueva: la lectura de los casos conocidos, fuera de la cadena.
+- `CODEBOOK.md` 5.17→5.18, README, README de validación y registro de variables. D13 tomada, B215 nueva.
+
 ## H246 (2026-12-26)
 
 - `parser.py` v47.14→47.15 (MINOR, mismo schema; B210 y D16 opción a, decisión del operador después del PoC). `texto_voto` se publica completo (antes, los primeros 5.000 caracteres). `_fin_ultimo_voto`, nueva: el último voto separado y `wc_votos` terminan donde empieza la zona `epilogo`; `wc_mayoria` deja afuera el epílogo en los fallos sin votos aparte. `RE_EPILOGO_MARKER`: "Causa:" exige la mayúscula. `extraer_epilogos.py` 0.4→0.5 con la misma regla.

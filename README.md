@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.15
+- **Versión del parser:** v48.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.165
 - **Zonas de texto:** 138.761
 - **Zonas editoriales:** 152
 - **Normas citadas:** 14.773
-- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H246 sobre el dataset de parser v47.15; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H247 sobre el dataset de parser v48.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.15` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `48.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -109,7 +109,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `unanime` 3.536 (61,6 %) · `disidencia` 1129 (19,7 %) · `segun_su_voto` 765 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 0 (+ 171 sumarios).
 
-`posicion` (votos): `mayoria` 24.294 · `según su voto` 1.589 · `en disidencia` 2.026 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Las posiciones que un juez expresa solo dentro del voto común no se codifican (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.294 · `según su voto` 1.589 · `en disidencia` 2.026 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -127,7 +127,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.15)
+│   │   ├── parser.py                  ← parser principal (v48.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)

@@ -1,0 +1,79 @@
+caso_id_canonico,juez,posicion_en_texto,coincide,lectura,motivo,sesion
+329_p318,Maqueda,,no_corresponde,completa,"La remisión es de los jueces en Martínez Areco, 328:3741, citado en el considerando 4.",H224
+329_p318,Petracchi,,no_corresponde,completa,"La remisión es de los jueces en Martínez Areco, 328:3741, citado en el considerando 4.",H224
+329_p318,Zaffaroni,,no_corresponde,completa,"La remisión es de los jueces en Martínez Areco, 328:3741, citado en el considerando 4.",H224
+329_p1928,Lorenzetti,según su voto,si,precedente_no_leido,"Voto de Belluscio en Cordón, 326:4030. Zaffaroni y Argibay firman “en disidencia” y él no.",H247
+329_p1930,Argibay,,no_corresponde,completa,"La remisión está en Halper, transcripto en nota dentro de Puente (familia B186).",H244
+329_p1930,Lorenzetti,,no_corresponde,completa,"La remisión está en Halper, transcripto en nota dentro de Puente (familia B186).",H244
+329_p1930,Zaffaroni,,no_corresponde,completa,"La remisión está en Halper, transcripto en nota dentro de Puente (familia B186).",H244
+329_p3129,Petracchi,según su voto,si,precedente_por_resumen,"Martínez Areco, 328:3741, su voto. Se remite a Casal y deja sin efecto la sentencia.",H247
+329_p3207,Argibay,en disidencia parcial,en_parte,completa,"Brochetta, 328:3975, disidencias. Confirmaban la movilidad de la ley 22.955 después de marzo de 1995, que la mayoría revoca. El fallo dice que comparten el resto.",H247
+329_p3207,Zaffaroni,en disidencia parcial,en_parte,completa,"Brochetta, 328:3975, disidencias. Confirmaban la movilidad de la ley 22.955 después de marzo de 1995, que la mayoría revoca. El fallo dice que comparten el resto.",H247
+329_p5336,Maqueda,según su voto,si,completa,"Blackie, 329:3065. Misma solución. No suscribe los considerandos sobre la falta de servicio en las cárceles.",H247
+330_p1718,Argibay,según su voto,si,precedente_por_resumen,"Unilever, 328:3340, disidencia. Confirmaba la incompetencia de la justicia federal. En Cartocor la mayoría confirma eso mismo.",H247
+330_p1947,Argibay,en disidencia parcial,en_parte,completa,"Brochetta, 328:3975, disidencia. Confirmaba la movilidad de la ley 22.955 después de marzo de 1995. No se aparta en el haber inicial.",H247
+330_p2414,Argibay,en disidencia,no,completa,"Rosza, 330:2361, disidencia conjunta. El régimen es válido. Confirmaban y pedían una ley al Congreso.",H247
+330_p2414,Zaffaroni,en disidencia,no,completa,"Rosza, 330:2361, disidencia conjunta. El régimen es válido. Confirmaban y pedían una ley al Congreso.",H247
+330_p3680,Fayt,según su voto,si,completa,"Piriz, 330:331, su voto. Misma solución que Massa, con la salvedad de que el depositante puede reclamar los daños por otra vía.",H247
+330_p3843,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+330_p4071,Highton de Nolasco,en disidencia,no,completa,"EMM, 330:971, disidencia. El depósito judicial está alcanzado. Se pesifica a 1,40 más CER e intereses.",H247
+330_p4703,Argibay,en disidencia,no,completa,"Grillo, 330:2902, disidencia. La cosa juzgada lo impide. Desestimaba la queja.",H247
+330_p4875,Lorenzetti,según su voto,si,precedente_no_leido,Voto de Petracchi y Highton en Amarilla.,H247
+331_p89,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+331_p144,Maqueda,en disidencia,no,completa,"Daus, 329:2886, disidencia. La acción estaba caduca. Confirmaba.",H247
+331_p549,Highton de Nolasco,en disidencia,no,completa,"Bussi, 330:3160, dos disidencias. Es facultad de la Cámara según el art. 64 CN. Revocaban. Highton y Petracchi lo hacen por remisión al dictamen del Procurador, que no leí.",H247
+331_p549,Maqueda,en disidencia,no,completa,"Bussi, 330:3160, dos disidencias. Es facultad de la Cámara según el art. 64 CN. Revocaban. Highton y Petracchi lo hacen por remisión al dictamen del Procurador, que no leí.",H247
+331_p549,Petracchi,en disidencia,no,completa,"Bussi, 330:3160, dos disidencias. Es facultad de la Cámara según el art. 64 CN. Revocaban. Highton y Petracchi lo hacen por remisión al dictamen del Procurador, que no leí.",H247
+331_p843,Lorenzetti,en disidencia,no,completa,Acompaña en que no hay cosa juzgada. En el fondo va a su disidencia en Longobardi y manda pagar en dólares.,H247
+331_p843,Petracchi,según su voto,si,completa,La cosa juzgada la rechaza por el art. 280. Acompaña en el fondo.,H247
+331_p1105,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+331_p1399,Argibay,según su voto,si,completa,"Abero, 329:4857. Misma solución. Solo quita la cita de precedentes.",H247
+331_p2491,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+331_p2844,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+331_p2898,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+332_p111,Highton de Nolasco,,si,completa,"Firma todo el voto común. Deja a salvo su opinión sobre la legitimación del Defensor del Pueblo, que acá no se discute.",H247
+332_p363,Fayt,en disidencia,no,completa,"Longobardi, 330:5345, dos disidencias. También revocaban, pero mandaban pagar los dólares o los pesos para comprarlos.",H247
+332_p363,Lorenzetti,en disidencia,no,completa,"Longobardi, 330:5345, dos disidencias. También revocaban, pero mandaban pagar los dólares o los pesos para comprarlos.",H247
+332_p370,Argibay,sin determinar,no_se_sabe,completa,"Longobardi, tres disidencias. Todos rechazaban la quita sobre el capital, pero acá el acreedor no apeló y no se podía empeorar a la deudora. Es probable que confirmaran igual.",H247
+332_p370,Fayt,sin determinar,no_se_sabe,completa,"Longobardi, tres disidencias. Todos rechazaban la quita sobre el capital, pero acá el acreedor no apeló y no se podía empeorar a la deudora. Es probable que confirmaran igual.",H247
+332_p370,Lorenzetti,sin determinar,no_se_sabe,completa,"Longobardi, tres disidencias. Todos rechazaban la quita sobre el capital, pero acá el acreedor no apeló y no se podía empeorar a la deudora. Es probable que confirmaran igual.",H247
+332_p523,Argibay,en disidencia,no,completa,Rechazaban todo el recurso por el art. 280.,H247
+332_p523,Highton de Nolasco,según su voto,si,completa,Acompañan y agregan el art. 280 para los demás agravios.,H247
+332_p523,Lorenzetti,en disidencia,no,completa,Rechazaban todo el recurso por el art. 280.,H247
+332_p523,Petracchi,según su voto,si,completa,Acompañan y agregan el art. 280 para los demás agravios.,H247
+332_p591,Argibay,en disidencia parcial,en_parte,completa,"Grillo, disidencia. No abría esa opción porque había cosa juzgada. Coincide en que la sentencia de Cámara queda en pie.",H247
+332_p797,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+332_p873,Fayt,en disidencia,no,completa,"Longobardi, igual que en el anterior.",H247
+332_p873,Lorenzetti,en disidencia,no,completa,"Longobardi, igual que en el anterior.",H247
+332_p1082,Argibay,en disidencia,no,completa,"Longobardi, disidencia, y Benedetti, 331:2006, según su voto. El esfuerzo compartido no permite una quita sobre el capital. En Benedetti ordenaba cumplir en las condiciones pactadas.",H247
+332_p1082,Fayt,en disidencia,no,completa,"Longobardi, igual que en el anterior.",H247
+332_p1082,Lorenzetti,en disidencia,no,completa,"Longobardi, igual que en el anterior.",H247
+332_p2108,Maqueda,en disidencia parcial,en_parte,precedente_por_resumen,"Filcrosa, 326:3899, disidencia. Admitían la prescripción de diez años y confirmaban. Se remiten solo en ese punto y acompañan en el resto.",H247
+332_p2108,Petracchi,en disidencia parcial,en_parte,precedente_por_resumen,"Filcrosa, 326:3899, disidencia. Admitían la prescripción de diez años y confirmaban. Se remiten solo en ese punto y acompañan en el resto.",H247
+332_p2783,Argibay,en disidencia,no,completa,"Iglesias, 330:3149, dos disidencias. Desestimaban la queja.",H247
+332_p2783,Maqueda,en disidencia,no,completa,"Iglesias, 330:3149, dos disidencias. Desestimaban la queja.",H247
+333_p914,Petracchi,según su voto,si,completa,"Lado Domínguez, 330:2795, según su voto. Llega a la solución de Rinaldi sin adherir a todos sus fundamentos.",H247
+333_p1217,Argibay,según su voto,si,completa,"ADC, 333:1212. Mismo resultado con otros fundamentos.",H247
+333_p1217,Maqueda,según su voto,si,completa,"ADC, 333:1212. Mismo resultado con otros fundamentos.",H247
+337_p1403,Fayt,según su voto,si,precedente_no_leido,"Rodríguez Pereyra, 335:2333, su voto. Control de constitucionalidad de oficio.",H247
+341_p961,Highton de Nolasco,según su voto,si,completa,"Sosa, 340:2021. Misma solución.",H247
+341_p1063,Highton de Nolasco,en disidencia parcial,en_parte,precedente_no_leido,"Acompañan en la ley. Computaban los intereses, según Serenar, 328:1730.",H247
+341_p1063,Lorenzetti,en disidencia parcial,en_parte,precedente_no_leido,"Acompañan en la ley. Computaban los intereses, según Serenar, 328:1730.",H247
+341_p1063,Maqueda,en disidencia parcial,en_parte,completa,Aplicaba la ley 27.423. Acompaña en los intereses.,H247
+342_p1170,Highton de Nolasco,en disidencia parcial,en_parte,completa,"Aplicaban la disidencia de Highton y Zaffaroni en Cargill, 335:1036. Acompañan en el resto.",H247
+342_p1170,Maqueda,en disidencia parcial,en_parte,completa,"Aplicaban la disidencia de Highton y Zaffaroni en Cargill, 335:1036. Acompañan en el resto.",H247
+342_p1170,Rosenkrantz,en disidencia parcial,en_parte,completa,Se aparta solo en la tasa de interés. Fijaba la pasiva promedio del BCRA.,H247
+343_p536,Lorenzetti,según su voto,si,completa,"Nieto, 334:988. Misma solución. Agrega la validez de la resolución 25.429/97.",H247
+343_p536,Rosenkrantz,según su voto,si,completa,"Díaz, 341:648. Misma solución, con fundamento más largo.",H247
+343_p1923,Highton de Nolasco,en disidencia,no,completa,"Lo dirimía la Cámara Federal de Mar del Plata. Si decide la Corte, va a su disidencia de 331:756, a favor del juez del concurso.",H247
+343_p1923,Lorenzetti,en disidencia parcial,en_parte,completa,Acompaña en que decide la Corte. En el juzgado va a su disidencia de 331:756.,H247
+343_p1923,Rosenkrantz,en disidencia parcial,en_parte,completa,Lo dirimía la Cámara Federal. Acompaña en el juzgado competente.,H247
+346_p432,Rosenkrantz,según su voto,si,precedente_no_leido,"Molfino Hermanos c/ Mendoza (CSJ 890/2011, 17/12/2020), su voto.",H247
+346_p532,Rosenkrantz,en disidencia,no,completa,"Blanco, 341:1924, disidencia. El índice lo fija la Administración. Mandaba usar el de las resoluciones 6/2016 y 56/2018.",H247
+347_p178,Rosatti,según su voto,si,completa,"343:345, su voto. Control de constitucionalidad de oficio.",H247
+347_p1434,Lorenzetti,según su voto,si,completa,"Perret, 347:178, considerando 5 de su disidencia parcial con Rosenkrantz. Límites del control de oficio.",H247
+347_p1434,Rosatti,según su voto,si,completa,"343:345, su voto, considerandos 3 y 4. Control de constitucionalidad de oficio.",H247
+348_p1435,Alcalá (conjuez),en disidencia parcial,en_parte,completa,Acompaña en los intereses. Mandaba cancelar el crédito en dinero y no en bonos.,H247
+348_p1435,Catalano (conjuez),en disidencia parcial,en_parte,completa,"Mandaba pagar en dinero. En los intereses remite al dictamen, que no leí.",H247
+348_p1435,Rosatti,en disidencia,no,completa,Rechazaba los dos agravios por el art. 280. No revocaba nada.,H247
+349_p251,Lorenzetti,según su voto,si,completa,"Remite a “su voto” en Vidal, 344:3156, pero ahí figura en el voto común y no encontré uno aparte.",H247

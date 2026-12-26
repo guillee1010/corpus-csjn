@@ -67,6 +67,7 @@ csjn_casos_votos.csv,tipo_voto_sep,csjn_casos_votos.csv,votos_con_texto
 csjn_casos_votos.csv,fragmenta_ratio,csjn_casos_votos.csv,votos_con_texto
 csjn_casos_votos.csv,punto_divergencia,csjn_casos_votos.csv,votos_con_texto
 csjn_casos_votos.csv,voto_firmantes,csjn_casos_votos.csv,votos_con_texto
+csjn_casos_votos.csv,remision_en_texto,csjn_casos_votos.csv,votos
 csjn_casos_votos.csv,outcome,csjn_casos.csv,fallos
 csjn_casos_votos.csv,voting_pattern,csjn_casos.csv,fallos
 csjn_casos_votos.csv,is_originaria,csjn_casos.csv,fallos

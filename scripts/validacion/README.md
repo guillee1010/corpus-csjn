@@ -147,6 +147,11 @@ Relectura de la anterior sobre la v47.2. Una fila por juez y, en los fallos deci
 (disiente, disiente_en_parte, concurre, sin_determinar), mayoría de la cuestión, `posicion_publicada`, línea del tomo en base 0
 (como `linea_inicio`), texto, lo que registra sjconsulta donde se tiene y la clase de H224. No cambia `posiciones`.
 
+### `output/validacion/lectura_b179_h247.csv` *(dato curado, H247)*
+Una fila por juez, 78 en 47 fallos, con la posición que surge de comparar lo que el fallo ordena con lo que el juez resolvía en el precedente.
+`coincide` (si, no, en_parte, no_se_sabe, no_corresponde), `lectura` (qué se leyó) y `motivo`. Las 7 filas sin posición son frases leídas que
+no lo son. No la lee ningún script. Corrige a `adjudicacion_b179_h244.csv` donde difieren.
+
 ### `output/validacion/lectura_b198_h244.csv` *(dato curado, H244)*
 Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
 leídas en el tomo. Por fila: header y su línea, calificador de la firma y su línea (base 0), `posicion_publicada`, quién tiene

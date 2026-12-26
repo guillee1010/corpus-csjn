@@ -1,16 +1,16 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.12",
-  "generated_at": "2026-12-26T05:16:55.491722+00:00",
+  "generated_at": "2026-12-26T06:54:51.130255+00:00",
   "git": {
-    "commit": "6ce9e70e2b6b35200eefa1193e55b885e7305a04",
+    "commit": "ff5bd6c948a49ef6cafde9bca98a03657251e0cd",
     "dirty": true
   },
   "pipeline_scripts": {
     "detectar_paginas.py": "1.03",
     "construir_catalogo.py": "1.06",
     "cruzar_catalogo_y_mapa.py": "1.1",
-    "parser.py": "47.15",
+    "parser.py": "48.0",
     "parser_editorial.py": "1.0",
     "derivar_materia.py": "4.1",
     "derivar_recursos.py": "0.6",
@@ -356,7 +356,7 @@
     "csjn_casos.csv": {
       "path": "output/parser/csjn_casos.csv",
       "generated_by": "parser.py",
-      "generator_version": "47.15",
+      "generator_version": "48.0",
       "sha256": "5878af37d8179fe27e9a64adb66af392fb7ec8bbebf2200e0042769dad012827",
       "n_rows": 5894,
       "n_bytes": 4383834
@@ -364,7 +364,7 @@
     "csjn_casos_textos.csv": {
       "path": "output/parser/csjn_casos_textos.csv",
       "generated_by": "parser.py",
-      "generator_version": "47.15",
+      "generator_version": "48.0",
       "sha256": "c56489410e9939068dd25ae8a3509672ec71588b5a0de43d200c0874300c04c8",
       "n_rows": 5894,
       "n_bytes": 65641383
@@ -372,15 +372,15 @@
     "csjn_casos_votos.csv": {
       "path": "output/parser/csjn_casos_votos.csv",
       "generated_by": "parser.py",
-      "generator_version": "47.15",
-      "sha256": "8c2d24fb265cc9f9cabd999da8f5a143e7ae057aebcfe5aa7ac4f3a0f3443c0c",
+      "generator_version": "48.0",
+      "sha256": "de85c712732a847b2365b4f784f3c2bf05e07fd99987b4724e23d45ea0269e91",
       "n_rows": 28165,
-      "n_bytes": 27325985
+      "n_bytes": 27361825
     },
     "csjn_casos_zonas.csv": {
       "path": "output/parser/csjn_casos_zonas.csv",
       "generated_by": "parser.py",
-      "generator_version": "47.15",
+      "generator_version": "48.0",
       "sha256": "f20ccb910a7bc8008a244dfaa511c9943617a689fdbcda9089b49719e02f8339",
       "n_rows": 138761,
       "n_bytes": 5467714
@@ -388,7 +388,7 @@
     "csjn_casos_editorial.csv": {
       "path": "output/parser/csjn_casos_editorial.csv",
       "generated_by": "parser.py",
-      "generator_version": "47.15",
+      "generator_version": "48.0",
       "sha256": "30a6da652e3a9d2a0030192cd32a8f3f00dde8fcf57abb2cc5bffbda8e56ab8b",
       "n_rows": 152,
       "n_bytes": 8552
