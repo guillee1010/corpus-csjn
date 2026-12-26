@@ -22006,3 +22006,7 @@ El corte de 2010 es del sistema de carga y no de la publicidad de la circulació
 - **Pendiente:** leer las 9 fechas que difieren; medir `materia` contra la secretaría.
 
 **Commits:** uno, con script, archivo y documentación.
+
+### H249-03 — Respaldo diario
+
+Pedido del operador: un zip por sesión en Google Drive. Lo que se había desaconsejado era tener el repo dentro de una carpeta sincronizada, porque Drive bloquea y pisa `.git`; un zip terminado no tiene ese problema. `scripts/auxiliares/respaldar.py` v0.1 hace un zip del proyecto por corrida (conserva siete) y copia comprimidas las descargas crudas, unos 16,7 GB sin versionar, solo cuando son nuevas. Afuera quedan `.git`, `.env` y el archivo funcionarial. Probado en el clon: el zip reproduce todos los archivos versionados.
