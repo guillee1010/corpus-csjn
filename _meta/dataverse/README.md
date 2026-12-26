@@ -14,19 +14,20 @@ The full variable dictionary, coded values, validation and known limitations are
 | Folder | Files | What it is |
 |---|---|---|
 | `dataverse/` | 4 | This README, the CODEBOOK, `MAPA.md` (pipeline dependency graph and run order) and `requirements.txt` (Python dependencies). |
-| `output/parser/` | 11 | **The dataset.** Ten CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
+| `output/parser/` | 12 | **The dataset.** Eleven CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
 | `output/validacion/` | 9 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
 | `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |
-| `scripts/pipeline/` | 16 | The pipeline code. |
+| `scripts/pipeline/` | 17 | The pipeline code. |
 
-### The ten CSV files
+### The eleven CSV files
 
 | File | Rows | Unit |
 |---|---|---|
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
+| `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
 | `csjn_casos_votos.csv` | 28,165 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
@@ -67,7 +68,7 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 
 ## Reproducing the dataset
 
-These steps rebuild the ten CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
+These steps rebuild the eleven CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
 
 Download the whole dataset keeping its folder structure, with the CSV files in **original format** (Harvard Dataverse converts CSV files to its tabular format on upload). Run every command from the root folder of the dataset, which is the folder that contains `corpus/`, `scripts/`, `output/` and `dataverse/`. Run them in the order given. Each command is a single line. If your interpreter is called `python3`, use that name instead of `python`.
 
@@ -131,25 +132,31 @@ python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv 
 python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --out output/parser/csjn_casos_recursos.csv
 ```
 
-**Step 11. Check.** Computes the SHA-256 of the ten rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
+**Step 11. Dictamen.** It uses the recourse file from step 10.
+
+```
+python scripts/pipeline/derivar_dictamen.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --output output/parser/csjn_casos_dictamen.csv
+```
+
+**Step 12. Check.** Computes the SHA-256 of the eleven rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
 
 ```
 python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('SAME     ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DIFFERENT',k) for k,v in sorted(m.items())]"
 ```
 
-It must print ten lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
+It must print eleven lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 12. Full verification.** It compares the 68 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the ten CSV files.
+**Step 13. Full verification.** It compares the 69 sealed files with the seal. They are the 46 `corpus/*.md` files, the five vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the eleven CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 68 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 69 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
 
 Three things to keep in mind.
 
-- Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The ten CSV files are the same either way.
+- Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The eleven CSV files are the same either way.
 - If a file ends up on your disk with Windows line endings (for instance, rewritten by another tool), `--verify` reports it as different and says that it has Windows line endings.
 - The orchestrator `correr_pipeline.py` is the project's maintenance tool. It needs the regression check and the frozen golden copy, which live in the GitHub repository (`scripts/tests/`) and are not part of this package, so it does not run here. Use the commands above.
 

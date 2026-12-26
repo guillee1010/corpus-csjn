@@ -16,6 +16,7 @@ output/parser/csjn_casos_materia.csv
 output/parser/csjn_casos_normas.csv
 output/parser/csjn_casos_partes.csv
 output/parser/csjn_casos_recursos.csv
+output/parser/csjn_casos_dictamen.csv
 output/parser/csjn_casos_textos.csv
 output/parser/csjn_casos_votos.csv
 output/parser/csjn_casos_zonas.csv
@@ -101,6 +102,7 @@ scripts/pipeline/cruzar_catalogo_y_mapa.py
 scripts/pipeline/derivar_materia.py
 scripts/pipeline/derivar_partes.py
 scripts/pipeline/derivar_recursos.py
+scripts/pipeline/derivar_dictamen.py
 scripts/pipeline/detectar_paginas.py
 scripts/pipeline/extraer_epilogos.py
 scripts/pipeline/extraer_normas.py

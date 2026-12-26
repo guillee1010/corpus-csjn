@@ -115,3 +115,7 @@ csjn_casos_epilogo.csv,epilogo_status,csjn_casos_epilogo.csv,fallos
 csjn_casos_epilogo.csv,n_seg,csjn_casos_epilogo.csv,fallos
 csjn_casos_epilogo.csv,wc,csjn_casos_epilogo.csv,fallos
 csjn_casos_epilogo.csv,epilogo_text,csjn_casos_epilogo.csv,fallos
+csjn_casos_dictamen.csv,caso_id_canonico,csjn_casos_dictamen.csv,casos
+csjn_casos_dictamen.csv,dictamen_dispositivo,csjn_casos_dictamen.csv,fallos
+csjn_casos_dictamen.csv,uso_dictamen,csjn_casos_dictamen.csv,fallos
+csjn_casos_dictamen.csv,resultado_vs_dictamen,csjn_casos_dictamen.csv,fallos
