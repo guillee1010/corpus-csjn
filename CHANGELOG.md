@@ -8,7 +8,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `clasificador_disposicion.py` 1.20→1.21: "deben continuar su trámite ante" es competencia (3 fallos), y la impugnación de una liquidación no es fondo.
 - Ocho CSV cambian. `admisibilidad` en 190, `es_revision_fondo` en 36, normas 15.142→15.177, votos 28.165→28.167.
 - `kappa_via_sjconsulta.py` 0.2→0.3, eje `is_originaria` (κ 0,971; antes 0,810). `acuerdo_rechazos.py` 1.3→1.4. `kappa_resultados_parte.csv` regenerado.
-- `derivar_materia.py` 5.1→6.0 (MAJOR; D33) y `vocab_originarias.csv`, nuevo: las causas originarias llevan materia. 693 de 780. `materia_capa` pierde el valor `originaria`. `generar_manifiesto.py` 1.15→1.16, 73 artefactos. `CODEBOOK.md` 12.0→13.0.
+- `derivar_materia.py` 5.1→6.1 (MAJOR; D33) y `vocab_originarias.csv`, nuevo: las causas originarias llevan materia. 693 de 780. `materia_capa` pierde el valor `originaria`. Valor nuevo `procedimiento` en `materia`, 126 fallos que solo resuelven una cuestión del proceso; `materia_fuente` dice cuál. `generar_manifiesto.py` 1.15→1.16, 73 artefactos. `CODEBOOK.md` 12.0→13.0.
 
 ## H250 (2026-12-26)
 

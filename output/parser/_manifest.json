@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.16",
-  "generated_at": "2026-12-26T22:14:32.779304+00:00",
+  "generated_at": "2026-12-26T22:32:53.537143+00:00",
   "git": {
-    "commit": "becfe43e0d3840f3d62a87b1ecac79f126aa3dda",
+    "commit": "b26b8b6ae11e6e4743f83bd7404fc226abfda43b",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,7 +12,7 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "51.0",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "6.0",
+    "derivar_materia.py": "6.1",
     "derivar_recursos.py": "1.1",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
@@ -424,10 +424,10 @@
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "6.0",
-      "sha256": "b28f45d7fd34ce746089b43e76677c0b74bb10771dc68291db0fe58741f192b2",
+      "generator_version": "6.1",
+      "sha256": "85f4a671aba5aa9fdcb9162a42875d5ae8ef44b519c4b6a34c378248afd2b7e9",
       "n_rows": 5894,
-      "n_bytes": 337915
+      "n_bytes": 340681
     },
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",

@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.177
 - **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H251 sobre el dataset de parser v51.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `51.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.0` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `51.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -98,9 +98,9 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Materia (inferida)
 
-`derivar_materia` (lectura del tribunal de origen, del texto, de las voces y del dictamen; las causas originarias incluidas desde H251). 15 valores:
+`derivar_materia` (lectura del tribunal de origen, del texto, de las voces y del dictamen; las causas originarias incluidas desde H251). 16 valores, uno de ellos `procedimiento`, que no es un tema y marca los fallos que solo resuelven una cuestión del proceso (`materia_fuente` dice cuál, por ejemplo `procedimiento:caducidad`):
 
-`civil_comercial` 1.179 · `contencioso_administrativo` 999 · `penal` 1.077 · `laboral` 522 · `previsional` 396 · `tributario` 583 · `ambiental` 142 · `constitucional` 52 · `electoral` 58 · `consumo` 68 · `salud` 105 · `cambiario` 8 · `lesa_humanidad` 4 · `penal_tributario` 2 · `penal_cambiario` 3 · vacío 696 (11,8 %; `sin_clasificar` 525, `no_aplica` 157).
+`civil_comercial` 1.179 · `contencioso_administrativo` 999 · `penal` 1.077 · `laboral` 522 · `previsional` 396 · `tributario` 583 · `ambiental` 142 · `constitucional` 52 · `electoral` 58 · `consumo` 68 · `salud` 105 · `procedimiento` 126 · `cambiario` 8 · `lesa_humanidad` 4 · `penal_tributario` 2 · `penal_cambiario` 3 · vacío 570 (9,7 %; `sin_clasificar` 399, `no_aplica` 157).
 
 ### Partes (recurrente / recurrido)
 
@@ -144,7 +144,7 @@ corpus-csjn/
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
-│   │   ├── derivar_materia.py         ← materia inferida (v6.0)
+│   │   ├── derivar_materia.py         ← materia inferida (v6.1)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
