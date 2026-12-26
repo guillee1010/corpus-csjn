@@ -717,7 +717,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 329_p4279,nulidad_concesion,si,no_aplica,recurso_extraordinario,no,no,sin_marcador,,0
 329_p4282,no_fondo,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,0
 329_p4284,no_revision_procesal,no,no_aplica,,no,no,inadmite,INADMISIBLE_REMITE_DICTAMEN,1
-329_p4289,deja_sin_efecto,si,recurrente_gana,,no,si,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
+329_p4289,deja_sin_efecto,si,recurrente_gana,,no,si,inadmite,INADMISIBLE_REMITE_DICTAMEN,1
 329_p4306,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 329_p4309,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,si,si,admite,,1
 329_p4334,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0
@@ -2136,7 +2136,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 331_p2366,revoca,no,recurrente_gana,recurso_ordinario,si,si,admite,,1
 331_p2376,no_revision_procesal,no,no_aplica,,no,no,inadmite,ART_280,0
 331_p2382,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0
-331_p2406,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
+331_p2406,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,inadmite,INADMISIBLE_REMITE_DICTAMEN,1
 331_p2449,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0
 331_p2453,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0
 331_p2462,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
@@ -2549,7 +2549,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 332_p2898,no_fondo,no,no_aplica,,no,no,no_aplica,,0
 333_p5,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1
 333_p9,no_revision_demanda,no,no_aplica,,no,si,no_aplica,,0
-333_p16,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1
+333_p16,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,inadmite,INADMISIBLE_REMITE_DICTAMEN,1
 333_p24,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0
 333_p31,no_revision_demanda,no,no_aplica,,no,si,no_aplica,,0
 333_p39,no_revision_demanda,no,no_aplica,,no,si,no_aplica,,0

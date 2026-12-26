@@ -3433,7 +3433,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p721,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 339_p725,contencioso_administrativo,lectura_texto,provincia:ca
 339_p727,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-339_p728,,sin_clasificar,sin_ancla
+339_p728,consumo,lectura_dictamen,dictamen:kw+norma:24240(2)
 339_p737,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 339_p740,previsional,lectura_texto,norma:24463+objeto+parte(3)
 339_p751,,sin_clasificar,sin_ancla
