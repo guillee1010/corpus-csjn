@@ -4,6 +4,8 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `clasificador_causa.py` 0.6→0.7 y `derivar_recursos.py` 0.9→1.0 (M27): cuando la Corte rechaza remitiendo al dictamen, la causa se lee en el dictamen. Cambian 141 fallos en `causa_inadmisibilidad`, solo en `csjn_casos_recursos.csv`; `INADMISIBLE_REMITE_DICTAMEN` baja de 152 a 11. Columna nueva `causa_fuente` (`fallo` 714, `dictamen` 138). `CODEBOOK.md` 10.0→11.0.
+- `scripts/validacion/lectura_dictamenes_rechazo.csv`, nuevo, y `acuerdo_rechazos.py` 1.0→1.1: la lectura de los 152 dictámenes y de 86 más a ciegas.
 - `clasificador_admision.py` 0.2→0.3, `clasificador_causa.py` 0.5→0.6 y `derivar_recursos.py` 0.8→0.9 (M27, cierra B134). Un rechazo cuenta como `inadmite` solo si lo rechazado es un recurso o una queja. Cambian 324 fallos en `admisibilidad`; `inadmite` baja de 1.136 a 852. 16 causas nuevas y el residual sin causa baja de 484 a 12. Solo cambia `csjn_casos_recursos.csv`. `CODEBOOK.md` 9.1→10.0.
 - `scripts/validacion/lectura_rechazos_484.csv` y `acuerdo_rechazos.py`, nuevos: la lectura de los 484 y su acuerdo con el corpus.
 - `derivar_materia.py` 5.0→5.1, `vocab_objeto.csv` y `vocab_terminos.csv` (M80): la carátula resuelve los empates y los términos jurídicos son el último recurso. Cambian 134 fallos, solo en `csjn_casos_materia.csv`; los sin materia bajan de 572 a 439. `generar_manifiesto.py` 1.14→1.15, 72 artefactos. `CODEBOOK.md` 9.0→9.1.
