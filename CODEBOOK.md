@@ -29,7 +29,7 @@ The dataset was constructed automatically by a Python pipeline from OCR-digitize
 
 ## 2. File Descriptions
 
-The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, row counts and generator version of each file). All files are UTF-8 encoded with comma separators and are keyed on `caso_id_canonico` where a case-level key applies. Counts as of parser v49.4.
+The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, row counts and generator version of each file). All files are UTF-8 encoded with comma separators and are keyed on `caso_id_canonico` where a case-level key applies. Counts as of parser v50.0.
 
 ### Primary files
 
@@ -47,7 +47,7 @@ The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, r
 | `csjn_casos_textos.csv` | Case | 5,894 | 5 | Full-text fields extracted per case: `considerando_text`, `por_ello_text`, `firma_raw`, `dictamen_text`. Keyed 1:1 by `caso_id_canonico`. |
 | `csjn_casos_materia.csv` | Case | 5,894 | 4 | Subject-matter (*materia*) sidecar, keyed 1:1. Under active development; see §7 and §8. |
 | `csjn_casos_partes.csv` | Case | 5,894 | 8 | Appellant (*recurrente*) and respondent (*recurrido*) with their procedural role, derived from the editorial epilogue and the caption. See §7. |
-| `csjn_casos_normas.csv` | Case × statute × scope | 15,075 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,179 cases with at least one. See §7. |
+| `csjn_casos_normas.csv` | Case × statute × scope | 15,142 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,181 cases with at least one. See §7. |
 | `csjn_casos_voces.csv` | Case × heading | 12,293 | 4 | Headings (*voces*) of the editorial summaries printed before each ruling, as assigned by the Court's *Secretaría de Jurisprudencia*. See §7. |
 | `csjn_casos_dictamen.csv` | Case | 5,894 | 4 | How the ruling uses the opinion of the Procuración General (*dictamen*): what the operative clause says, whether the Court adopts its reasons, and whether the result follows it. See §7 and §8. |
 | `csjn_casos_epilogo.csv` | Ruling | 5,737 | 7 | Raw text of the editorial epilogue after the signature (appeal and filing notes, counsel, court of origin), input of `csjn_casos_partes.csv`. See §7. |
@@ -84,7 +84,7 @@ The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, r
 | `tribunal_origen` | string | Name of the lower court whose decision is being reviewed. Null for original-jurisdiction cases and entries where detection failed (157 null; 1,814 rows carry the text `SIN_TRIBUNAL_ORIGEN`). Free text; not normalized. |
 | `tribunal_origen_status` | string | Detection status for the lower court. See [Coded Values](#tribunal_origen_status). |
 | `is_originaria` | integer (0/1) | Whether the case falls under the Court's original jurisdiction (*competencia originaria*, Art. 117 of the Constitution). 601 cases. |
-| `es_queja` | integer (0/1) | Whether the case arises from a *recurso de queja* (complaint appeal filed after a denied extraordinary appeal). 2,332 cases. Also published, denormalized, in `csjn_casos_recursos.csv`. |
+| `es_queja` | integer (0/1) | Whether the case arises from a *recurso de queja* (complaint appeal filed after a denied extraordinary appeal). 2,351 cases. Also published, denormalized, in `csjn_casos_recursos.csv`. |
 | `queja_resultado` | string | Outcome of the *queja*, where applicable. See [Coded Values](#queja_resultado). Null for non-queja cases and quejas with no recorded result. |
 | `tipo_cuestion_federal` | string | Type of federal question raised in the extraordinary appeal. See [Coded Values](#tipo_cuestion_federal). Null where none was detected. |
 
@@ -100,7 +100,7 @@ The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, r
 | `n_votos_svoto` | integer | Number of *según su voto* (concurring with separate reasoning) votes. Counts vote headers, not judges (sum over the file: 1,305). |
 | `n_disidencias` | integer | Number of dissenting votes. Counts vote headers, not judges (sum over the file: 1,590; judges in dissent: 2,282). |
 | `is_full_bench` | integer (0/1) | 1 when every titular justice in office on the date of the ruling signed it. The periods come from `_meta/jueces/jueces_csjn.csv` (oath and last day in office, each with its source; M47). *Conjueces* do not count, a vacancy lowers the number required, and a new justice counts from the first *acuerdo* after the oath (an *acuerdo* is a date on which the corpus has rulings). A ruling without a date takes the composition of the dated rulings before and after it in the same volume when both agree. Empty when the composition cannot be known, when no signature was read (`n_jueces` = 0), when a titular signs outside the period in the table (a misread signer or a wrong date), or when the entry is listed in `_meta/jueces/is_full_bench_vacio.csv` (a precedent transcribed inside another ruling, B186, or a signature read from another ruling or from the operative part, B206 and B205). Since parser v46.1 (H243, decision D30); before that it was `n_titulares == 5`. Values: `1` 2,465 · `0` 3,257 · empty 15 (rulings). An absent justice is not explained: abstention, recusal and leave look the same. See `titulares_ausentes` and Known Limitations (B156). |
-| `is_merit_decision` | integer (0/1) | Whether the ruling addresses the merits of the case (as opposed to procedural dismissals). 3,023 cases. |
+| `is_merit_decision` | integer (0/1) | Whether the ruling addresses the merits of the case (as opposed to procedural dismissals). 3,043 cases. |
 | `dictamen_presente` | boolean | Whether the ruling includes an embedded *dictamen* from the Procurador General or Fiscal. `True` 3,548 · `False` 2,189 · `0` 157 (editorial entries). Up to parser v49.0, 94 rulings that print more than one *dictamen* read `False` and counted those words as the Court's (B217). |
 
 ### Word counts
@@ -142,20 +142,20 @@ The **recourse-and-disposition layer** introduced in the M26 refactor (parser v2
 | Variable | Type | Description |
 |---|---|---|
 | `caso_id_canonico` | string | Foreign key to `csjn_casos.csv`. |
-| `admisibilidad` | string | The **access decision**: whether the Court admitted the recourse. See [Coded Values](#admisibilidad). Values: `admite` 2,996 · `sin_marcador` 1,471 · `inadmite` 842 · `no_aplica` 585. |
+| `admisibilidad` | string | The **access decision**: whether the Court admitted the recourse. See [Coded Values](#admisibilidad). Values: `admite` 3,005 · `sin_marcador` 1,464 · `inadmite` 840 · `no_aplica` 585. |
 | `disposicion` | string | The **merit verb** (≈ SCDB *caseDisposition*): how the Court disposed of the case on review. See [Coded Values](#disposicion). |
-| `es_revision_fondo` | string (si/no) | Whether the ruling reviews the merits (*fondo*) as opposed to deciding on procedural/access grounds only. `no` 2,871 · `si` 3,023. Gates the domain of `parte_ganadora`. |
+| `es_revision_fondo` | string (si/no) | Whether the ruling reviews the merits (*fondo*) as opposed to deciding on procedural/access grounds only. `no` 2,851 · `si` 3,043. Gates the domain of `parte_ganadora`. |
 | `parte_ganadora` | string | **Party-winning** (SCDB *partyWinning* convention): whether the *recurrente* obtained a favorable disposition. Petitioner-centric and binary. See [Coded Values](#parte_ganadora). |
-| `reenvia` | string (si/no) | Whether the Court **remands** to the lower court (*reenvía*) rather than resolving the controversy itself. `no` 4,495 · `si` 1,399. **Reliability pending (B130); κ not yet reportable** — see Reliability. |
-| `via_recurso` | string | Procedural avenue of access, read in the ruling and, when it does not say it, in the editorial epilogue, the caption and `es_queja`. See [Coded Values](#via_recurso). `recurso_extraordinario` 3,679 · `recurso_ordinario` 390 · `salto_de_instancia` 11 · null 1,814. |
-| `multi_recurso` | string (si/no) | Whether the case resolves more than one recourse jointly. `no` 5,529 · `si` 365. |
+| `reenvia` | string (si/no) | Whether the Court **remands** to the lower court (*reenvía*) rather than resolving the controversy itself. `no` 4,075 · `si` 1,819. **Reliability pending (B130); κ not yet reportable** — see Reliability. |
+| `via_recurso` | string | Procedural avenue of access, read in the ruling and, when it does not say it, in the editorial epilogue, the caption and `es_queja`. See [Coded Values](#via_recurso). `recurso_extraordinario` 3,680 · `recurso_ordinario` 390 · `salto_de_instancia` 11 · null 1,813. |
+| `multi_recurso` | string (si/no) | Whether the case resolves more than one recourse jointly. `no` 5,528 · `si` 366. |
 | `causa_inadmisibilidad` | string | Specific ground for inadmissibility. Non-null **iff** `admisibilidad = inadmite` (the invariant below). See [Coded Values](#causa_inadmisibilidad). |
 | `es_queja` | integer (0/1) | Whether the case arises from a *queja* (denormalized from `csjn_casos.csv`). |
 | `acceso_mixto` | string (si/no) | For a *queja*: whether the ruling also resolves an extraordinary appeal granted by the lower court. Null if not a *queja*. See [Coded Values](#acceso_mixto). |
 | `via_fuente` | string | Where `via_recurso` comes from. See [Coded Values](#via_fuente). Null when there is no avenue. |
 | `causa_fuente` | string | Whether `causa_inadmisibilidad` was read in the ruling or in the *dictamen* it refers to. See [Coded Values](#causa_fuente). Null when there is no ground. |
 
-> **Invariant (verified on disk).** `causa_inadmisibilidad ≠ "" ⟺ admisibilidad = "inadmite"`. Exactly **842 = 842**: every inadmissibility decision carries a ground, and no admitted case does. `causa_inadmisibilidad` is the **reason** for declining access; `admisibilidad` is the **access decision**; `disposicion` is the **merit verb**. Analyses of inadmissibility grounds should use `causa_inadmisibilidad`; analyses of the access decision should use `admisibilidad`.
+> **Invariant (verified on disk).** `causa_inadmisibilidad ≠ "" ⟺ admisibilidad = "inadmite"`. Exactly **840 = 840**: every inadmissibility decision carries a ground, and no admitted case does. `causa_inadmisibilidad` is the **reason** for declining access; `admisibilidad` is the **access decision**; `disposicion` is the **merit verb**. Analyses of inadmissibility grounds should use `causa_inadmisibilidad`; analyses of the access decision should use `admisibilidad`.
 
 ---
 
@@ -167,7 +167,7 @@ Full-text fields, one row per case, keyed 1:1 by `caso_id_canonico`.
 |---|---|---|
 | `caso_id_canonico` | string | Foreign key to `csjn_casos.csv`. |
 | `considerando_text` | string | Full text of the *considerando* section (legal reasoning of the majority). |
-| `por_ello_text` | string | Full text of the *por ello* clause (the dispositional section where the Court states its operative decision). Since parser v49.0 (H248, B215) a numbered clause is published with all its points, up to the signature; earlier versions stopped at the end of the first sentence, so 308 rulings had only the beginning. When point I decides the case, `outcome` and `disposicion` describe that point; when it is only a preliminary step (admitting the appeal, declaring one claim moot), they describe the rest. |
+| `por_ello_text` | string | Full text of the *por ello* clause (the dispositional section where the Court states its operative decision), up to the signature. Since parser v50.0 (H250, B218) this also holds when the clause is not numbered; earlier versions stopped at the first period or after six lines, so 2,247 rulings had only the beginning and whatever the Court decided afterwards was missing. In a few volumes a footnote that transcribes a *dictamen* sits in the middle of the clause; those rulings keep the short text. Since parser v49.0 (H248, B215) a numbered clause is published with all its points, up to the signature; earlier versions stopped at the end of the first sentence, so 308 rulings had only the beginning. When point I decides the case, `outcome` and `disposicion` describe that point; when it is only a preliminary step (admitting the appeal, declaring one claim moot), they describe the rest. |
 | `firma_raw` | string | Raw text of the signature block as extracted from the source. |
 | `dictamen_text` | string | Full text of the opinion of the Procuración General (*dictamen*) embedded in the ruling, empty if none. |
 
@@ -319,9 +319,9 @@ The access decision in the recourse layer. **This axis is a synthesis** of the d
 
 | Value | N | Description |
 |---|---|---|
-| `admite` | 2,996 | The Court admitted the recourse (access granted; merits or competence reached). |
-| `sin_marcador` | 1,471 | No decision on access to an appeal: conflicts of jurisdiction, interlocutory matters (reconsideration, exemption from the deposit, recusal, nullity, fees), suspension of the proceedings, complaints for delay, or no marker in the text. |
-| `inadmite` | 842 | The Court declined to admit the recourse. The object of the rejection must be an appeal or a *queja*. Carries a `causa_inadmisibilidad` (the invariant). |
+| `admite` | 3,005 | The Court admitted the recourse (access granted; merits or competence reached). |
+| `sin_marcador` | 1,464 | No decision on access to an appeal: conflicts of jurisdiction, interlocutory matters (reconsideration, exemption from the deposit, recusal, nullity, fees), suspension of the proceedings, complaints for delay, or no marker in the text. |
+| `inadmite` | 840 | The Court declined to admit the recourse. The object of the rejection must be an appeal or a *queja*. Carries a `causa_inadmisibilidad` (the invariant). |
 | `no_aplica` | 585 | Access axis does not apply (e.g. original jurisdiction, editorial entries). |
 
 ### `disposicion` {#disposicion}
@@ -330,24 +330,24 @@ The merit verb (≈ SCDB *caseDisposition*). Distribution across 5,894 cases:
 
 | Value | N | Description |
 |---|---|---|
-| `no_fondo` | 1,710 | No merit disposition (resolved on access/procedural grounds). |
-| `deja_sin_efecto` | 1,384 | Prior decision set aside (*deja sin efecto*). |
-| `revoca` | 930 | Lower court decision reversed (*revoca*). |
-| `no_revision_competencia` | 604 | No merit review; jurisdictional-competence resolution. |
-| `confirma` | 552 | Lower court decision affirmed. |
-| `no_revision_procesal` | 421 | No merit review; procedural resolution. |
-| `no_revision_demanda` | 182 | No merit review; resolution at the demand/claim stage. |
-| `nulidad` | 57 | Lower court decision annulled. |
-| `nulidad_concesion` | 41 | Annulment of the grant of the appeal (*nulidad de la concesión*). |
-| `grant_remand_implicito` | 9 | Implicit grant-and-remand disposition. |
+| `no_fondo` | 1,711 | No merit disposition (resolved on access/procedural grounds). |
+| `deja_sin_efecto` | 1,390 | Prior decision set aside (*deja sin efecto*). |
+| `revoca` | 942 | Lower court decision reversed (*revoca*). |
+| `no_revision_competencia` | 609 | No merit review; jurisdictional-competence resolution. |
+| `confirma` | 554 | Lower court decision affirmed. |
+| `no_revision_procesal` | 394 | No merit review; procedural resolution. |
+| `no_revision_demanda` | 184 | No merit review; resolution at the demand/claim stage. |
+| `nulidad` | 53 | Lower court decision annulled. |
+| `nulidad_concesion` | 43 | Annulment of the grant of the appeal (*nulidad de la concesión*). |
+| `grant_remand_implicito` | 10 | Implicit grant-and-remand disposition. |
 | `modifica` | 4 | Decision modified. |
 
 ### `es_revision_fondo` {#es_revision_fondo}
 
 | Value | N | Description |
 |---|---|---|
-| `no` | 2,871 | The ruling does not review the merits. |
-| `si` | 3,023 | The ruling reviews the merits. |
+| `no` | 2,851 | The ruling does not review the merits. |
+| `si` | 3,043 | The ruling reviews the merits. |
 
 ### `parte_ganadora` {#parte_ganadora}
 
@@ -355,9 +355,9 @@ Party-winning under the SCDB *partyWinning* convention: **binary and petitioner-
 
 | Value | N | Description |
 |---|---|---|
-| `no_aplica` | 2,958 | Axis undefined (no merit review, or no identifiable petitioner outcome). |
-| `recurrente_gana` | 2,384 | The *recurrente* obtained a favorable disposition. Following SCDB, partial victories (`disposicion = modifica`) and reversal-and-remand are coded as wins: any favorable element to the *recurrente* is a win. |
-| `recurrente_pierde` | 552 | The *recurrente* did not prevail. |
+| `no_aplica` | 2,941 | Axis undefined (no merit review, or no identifiable petitioner outcome). |
+| `recurrente_gana` | 2,399 | The *recurrente* obtained a favorable disposition. Following SCDB, partial victories (`disposicion = modifica`) and reversal-and-remand are coded as wins: any favorable element to the *recurrente* is a win. |
+| `recurrente_pierde` | 554 | The *recurrente* did not prevail. |
 
 > **Derivation and limitation.** `parte_ganadora` is derived from `disposicion` by a fixed rule (revoca / deja_sin_efecto / nulidad / modifica / grant_remand → `recurrente_gana`; confirma → `recurrente_pierde`). For `modifica`, the win coding is guaranteed by the prohibition of *reformatio in pejus* — a petitioner cannot be left worse off by its own appeal — so a modification it obtained is favorable or neutral, never adverse. The rule assigns relative to a single *recurrente* of reference; in the rare case of genuinely reciprocal appeals (both parties appeal: `multi_recurso = si`) this reference may not match the party an analyst would pick. This imprecision is transversal to all disposition verbs, not specific to `modifica`. The granularity of *who* wins among identified parties (petitioner vs. respondent) is out of scope here and belongs to the prospective party-typing layer (§10).
 
@@ -365,29 +365,29 @@ Party-winning under the SCDB *partyWinning* convention: **binary and petitioner-
 
 | Value | N | Description |
 |---|---|---|
-| `no` | 4,495 | The Court resolves the controversy itself (no remand). |
-| `si` | 1,399 | The Court remands to the lower court (*reenvía*). |
+| `no` | 4,075 | The Court resolves the controversy itself (no remand). |
+| `si` | 1,819 | The Court remands to the lower court (*reenvía*). |
 
-> Reliability is **not yet reportable** for this axis (κ = 0.408 on a provisional gold; B130 paused pending manual recoding of the 42-case reversal universe). Use with caution.
+> Reliability is **not yet reportable** for this axis (κ = 0.778 on a provisional gold, which has only 6 negatives; B130 pending manual recoding). Before CODEBOOK 12.0 the axis missed 427 remands, because the order that sends the case back was cut off (B218). Sending the file back without saying what for does not count as a remand, except after setting aside or annulling. Use with caution.
 
 ### `via_recurso` {#via_recurso}
 
 | Value | N | Description |
 |---|---|---|
-| `recurso_extraordinario` | 3,679 | Access via the federal extraordinary appeal (REX, Art. 14 Law 48). Includes the *queja* with no other indication. |
+| `recurso_extraordinario` | 3,680 | Access via the federal extraordinary appeal (REX, Art. 14 Law 48). Includes the *queja* with no other indication. |
 | `recurso_ordinario` | 390 | Access via the ordinary appeal to the Court. Includes extradition (Art. 33 Law 24,767). |
 | `salto_de_instancia` | 11 | Extraordinary appeal *per saltum* (Art. 257 bis CPCCN). Only when the operative clause or the editorial epilogue names it; mentions in the body are not used, because the 12 found there refer to another case or stage. |
-| *(null)* | 1,814 | Avenue not detected / not applicable. |
+| *(null)* | 1,813 | Avenue not detected / not applicable. |
 
 ### `via_fuente` {#via_fuente}
 
 | Value | N | Description |
 |---|---|---|
-| `fallo` | 3,729 | Read in the ruling (operative clause or, failing that, *considerandos*). |
-| `queja` | 253 | **Assumed, not read.** The ruling is a *queja* and does not say of which appeal; it is taken as a denied extraordinary appeal. SJ agrees in 218 of the 220 it codes. |
-| `epilogo` | 85 | Read in the editorial epilogue ("Recurso ordinario interpuesto por …"). |
+| `fallo` | 3,730 | Read in the ruling (operative clause or, failing that, *considerandos*). |
+| `queja` | 254 | **Assumed, not read.** The ruling is a *queja* and does not say of which appeal; it is taken as a denied extraordinary appeal. SJ agrees in 218 of the 220 it codes. |
+| `epilogo` | 84 | Read in the editorial epilogue ("Recurso ordinario interpuesto por …"). |
 | `extradicion` | 13 | By law: extradition reaches the Court by ordinary appeal (Art. 33 Law 24,767). |
-| *(null)* | 1,814 | No avenue. |
+| *(null)* | 1,813 | No avenue. |
 
 To use only what was read, keep `fallo` and `epilogo`.
 
@@ -395,9 +395,9 @@ To use only what was read, keep `fallo` and `epilogo`.
 
 | Value | N | Description |
 |---|---|---|
-| `si` | 110 | The ruling resolves a *queja* and also an extraordinary appeal that the lower court had granted (in part, or to another party). |
-| `no` | 2,222 | *Queja* only. |
-| *(null)* | 3,562 | Not a *queja*. |
+| `si` | 118 | The ruling resolves a *queja* and also an extraordinary appeal that the lower court had granted (in part, or to another party). |
+| `no` | 2,233 | *Queja* only. |
+| *(null)* | 3,543 | Not a *queja*. |
 
 SJ codes these rulings as a granted extraordinary appeal in 88 of the 99 for which it records a type.
 
@@ -405,8 +405,8 @@ SJ codes these rulings as a granted extraordinary appeal in 88 of the 99 for whi
 
 | Value | N | Description |
 |---|---|---|
-| `no` | 5,529 | A single recourse is resolved. |
-| `si` | 365 | More than one recourse is resolved jointly. |
+| `no` | 5,528 | A single recourse is resolved. |
+| `si` | 366 | More than one recourse is resolved jointly. |
 
 ### `causa_inadmisibilidad` {#causa_inadmisibilidad}
 
@@ -414,35 +414,35 @@ Specific ground for inadmissibility. Derived in the recourse layer (`clasificado
 
 | Value | N | Description |
 |---|---|---|
-| `ART_280` | 227 | Rejected under Art. 280 CPCCN (discretionary certiorari). |
-| `SIN_CUESTION_FEDERAL` | 109 | No sufficient federal question: matters of fact, procedure, ordinary or local law, no direct relation to the federal provisions invoked, arbitrariness not shown, or, in the impeachment of judges, no violation of due process shown. |
-| `CUESTION_ABSTRACTA` | 100 | Rejected because the question became moot. Restricted to genuine mootness: cases that also decide the merits are recorded as `admite`. |
-| `FALTA_SENTENCIA_DEFINITIVA` | 86 | Rejected for absence of a final judgment (a prerequisite for the REX), including incomplete judgments. |
-| `FALTA_FUNDAMENTACION_AUTONOMA` | 56 | The appeal lacks the required autonomous grounds or does not rebut those of the judgment (Art. 15, Law 48). |
-| `ACORDADA_4_2007` | 36 | Rejected for non-compliance with the formal requirements of *Acordada* 4/2007. |
-| `QUEJA_IMPROCEDENTE` | 25 | The *queja* is not the proper avenue: no extraordinary appeal was filed and denied, or it challenges some other decision. |
-| `FUERA_DE_TERMINO` | 25 | Appeal filed out of time. |
-| `RECURSO_ORDINARIO_SIN_REQUISITOS` | 21 | Ordinary appeal (Art. 24.6, Decree-Law 1285/58) without its requirements: minimum amount, interest of the Nation, or a final judgment under its stricter standard. |
+| `ART_280` | 220 | Rejected under Art. 280 CPCCN (discretionary certiorari). |
+| `SIN_CUESTION_FEDERAL` | 119 | No sufficient federal question: matters of fact, procedure, ordinary or local law, no direct relation to the federal provisions invoked, arbitrariness not shown, or, in the impeachment of judges, no violation of due process shown. |
+| `CUESTION_ABSTRACTA` | 98 | Rejected because the question became moot. Restricted to genuine mootness: cases that also decide the merits are recorded as `admite`. |
+| `FALTA_SENTENCIA_DEFINITIVA` | 85 | Rejected for absence of a final judgment (a prerequisite for the REX), including incomplete judgments. |
+| `FALTA_FUNDAMENTACION_AUTONOMA` | 60 | The appeal lacks the required autonomous grounds or does not rebut those of the judgment (Art. 15, Law 48). |
+| `ACORDADA_4_2007` | 25 | Rejected for non-compliance with the formal requirements of *Acordada* 4/2007. |
+| `QUEJA_IMPROCEDENTE` | 26 | The *queja* is not the proper avenue: no extraordinary appeal was filed and denied, or it challenges some other decision. |
+| `FUERA_DE_TERMINO` | 26 | Appeal filed out of time. |
+| `RECURSO_ORDINARIO_SIN_REQUISITOS` | 22 | Ordinary appeal (Art. 24.6, Decree-Law 1285/58) without its requirements: minimum amount, interest of the Nation, or a final judgment under its stricter standard. |
 | `RECURSO_ORDINARIO_DESIERTO` | 16 | Ordinary appeal declared abandoned because the brief contains no concrete criticism of the judgment (Art. 280, second paragraph, CPCCN, unrelated to certiorari). |
 | `CADUCIDAD_INSTANCIA` | 15 | Dismissed for lapse of instance (treatise §2.6). |
 | `DEPOSITO_PREVIO` | 14 | Rejected in connection with the prior-deposit requirement (Art. 286 CPCCN), including late deposits and lapsed deferrals. |
 | `DESISTIMIENTO` | 12 | Withdrawal — predominantly default on the deposit requirement (art. 286 CPCCN), not voluntary termination (treatise §2.1.11). |
-| `CUESTION_FEDERAL_NO_INTRODUCIDA` | 12 | The federal question was not raised in time or was not maintained. |
+| `CUESTION_FEDERAL_NO_INTRODUCIDA` | 13 | The federal question was not raised in time or was not maintained. |
 | `FALTA_FIRMA_O_PERSONERIA` | 11 | The filing is not signed by the party, or whoever signs it does not prove representation in time. |
-| `INTERPOSICION_INCORRECTA` | 11 | Filed before the wrong court: a REX not filed before the court that issued the judgment (treatise §1.2.2), or a *queja* not filed directly before the Supreme Court. |
+| `INTERPOSICION_INCORRECTA` | 12 | Filed before the wrong court: a REX not filed before the court that issued the judgment (treatise §1.2.2), or a *queja* not filed directly before the Supreme Court. |
 | `PAGO_SIN_RESERVA` | 11 | Tacit waiver: the appellant paid or complied without reservation. |
-| `INADMISIBLE_SIN_CAUSAL_EXPLICITA` | 10 | Residual. The ruling does state a reason, but the detectors do not recognize it. It must not be read as a rejection without reasons. |
+| `INADMISIBLE_SIN_CAUSAL_EXPLICITA` | 9 | Residual. The ruling does state a reason, but the detectors do not recognize it. It must not be read as a rejection without reasons. |
 | `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` | 9 | The judgment does not come from the highest court of the case. |
 | `FALTA_GRAVAMEN` | 7 | The grievance is not the appellant's own, does not exist or is conjectural. |
 | `SALTO_DE_INSTANCIA_SIN_REQUISITOS` | 6 | *Per saltum* appeal without its requirements (Art. 257 bis CPCCN). |
 | `RECURRENTE_PROFUGO` | 5 | The appellant is a fugitive. |
 | `RECURSO_CONDICIONADO` | 4 | Filed conditionally, subsidiarily to another appeal, or by adhesion to another party's. |
-| `CASO_NO_JUSTICIABLE` | 4 | No case or controversy, or a non-justiciable question. |
+| `CASO_NO_JUSTICIABLE` | 5 | No case or controversy, or a non-justiciable question. |
 | `INADMISIBLE_REMITE_DICTAMEN` | 3 | The Court refers to the Procurador General's *dictamen* and no ground for rejection was read there. |
 | `REMITE_PRECEDENTE` | 3 | Resolved by reference to a precedent. |
 | `LAUDO_IRRECURRIBLE` | 2 | Arbitral award whose review the parties had waived. |
 | `SUPERINTENDENCIA` | 2 | Administrative (*superintendencia*) decision, not a case under Art. 14, Law 48. |
-| *(null)* | 5,052 | `admisibilidad ≠ inadmite` (not applicable). |
+| *(null)* | 5,054 | `admisibilidad ≠ inadmite` (not applicable). |
 
 > **Change in CODEBOOK 10.0.** Until 9.1 the residual `INADMISIBLE_SIN_CAUSAL_EXPLICITA` had 484 cases and was described as "discretionary/silent". All 484 were read (operative part of every one, closing reasoning of those that reject an appeal, and in full the 27 doubtful ones). Only 245 reject an appeal, and all 245 state a reason or refer to a *dictamen* or precedent that does. The other 239 were interlocutory matters, merits decisions or original-jurisdiction rulings wrongly counted as `inadmite`. The reading is in `scripts/validacion/lectura_rechazos_484.csv` and `acuerdo_rechazos.py` compares it with the published values. `RESOLUCION_NO_RECURRIBLE` no longer has cases: they were motions for reconsideration of the Court's own rulings, not appeals.
 
@@ -450,13 +450,15 @@ Specific ground for inadmissibility. Derived in the recourse layer (`clasificado
 
 | Value | N | Description |
 |---|---|---|
-| `fallo` | 711 | The Court states the ground itself. |
-| `dictamen` | 131 | The Court refers to the *dictamen* and the ground was read there. |
-| *(null)* | 5,052 | No ground (`admisibilidad ≠ inadmite`). |
+| `fallo` | 710 | The Court states the ground itself. |
+| `dictamen` | 130 | The Court refers to the *dictamen* and the ground was read there. |
+| *(null)* | 5,054 | No ground (`admisibilidad ≠ inadmite`). |
 
-Referring to the *dictamen* is a way of grounding the rejection, not a ground. Until 10.0 these rulings were all coded `INADMISIBLE_REMITE_DICTAMEN` (152). The ground read in the *dictamen* is less certain than the one the Court states, because a *dictamen* often adds up several. The 152 were read: the published value is the main ground in 141 and one of those the *dictamen* gives in 145. On 86 other *dictámenes*, read before seeing the output of the program, it gave the main ground in 56 and one of the grounds in 70, so future volumes will need checking. `SIN_CUESTION_FEDERAL` and `FALTA_FUNDAMENTACION_AUTONOMA` are the pair most often confused. To use only what the Court states, keep `causa_fuente = fallo`.
+Referring to the *dictamen* is a way of grounding the rejection, not a ground. Until 10.0 these rulings were all coded `INADMISIBLE_REMITE_DICTAMEN` (152). The ground read in the *dictamen* is less certain than the one the Court states, because a *dictamen* often adds up several. The 152 were read: the published value is the main ground in 140 and one of those the *dictamen* gives in 144. On 86 other *dictámenes*, read before seeing the output of the program, it gave the main ground in 56 and one of the grounds in 70, so future volumes will need checking. `SIN_CUESTION_FEDERAL` and `FALTA_FUNDAMENTACION_AUTONOMA` are the pair most often confused. To use only what the Court states, keep `causa_fuente = fallo`.
 
-> **Two uses of "se desestima" (11.1).** The Court uses the same verb to reject an appeal that does not meet its requirements and to turn down an appellant who is wrong on the question raised, which leaves the judgment appealed from standing. The verb does not tell them apart: of the 152 rejections that refer to a *dictamen*, "mal concedido" and "inadmisible" always mean the former, but "desestima" and "rechaza" are used for both. The reasons do. Ten rulings, seven of them by reference to a *dictamen*, answer the question. They are coded `admite`: eight as `disposicion = confirma`, with `es_revision_fondo = si` and `recurrente_pierde`, and two as `no_revision_competencia`. In those eight, "confirma" is the effect and not the word of the Court; `outcome` keeps the literal reading (`desestima`, `rechaza`, `improcedente`). When the Court itself writes that the appeal is inadmissible, its word is kept (331_p2545).
+> **Two uses of "se desestima" (11.1).** The Court uses the same verb to reject an appeal that does not meet its requirements and to turn down an appellant who is wrong on the question raised, which leaves the judgment appealed from standing. The verb does not tell them apart: of the 152 rejections that refer to a *dictamen*, "mal concedido" and "inadmisible" always mean the former, but "desestima" and "rechaza" are used for both. The reasons do. Eleven rulings answer the question, seven of them by reference to a *dictamen* and one (337_p637) by reference to precedents. They are coded `admite`: nine as `disposicion = confirma`, with `es_revision_fondo = si` and `recurrente_pierde`, and two as `no_revision_competencia`. In those nine, "confirma" is the effect and not the word of the Court; `outcome` keeps the literal reading (`desestima`, `rechaza`, `improcedente`). When the Court itself writes that the appeal is inadmissible, its word is kept (331_p2545).
+
+> **How much of this was read (12.0).** Every `inadmite` that existed before 12.0 has now been read. Of the 457 that had not been, 429 were right, 7 were not inadmissibilities and 21 had the wrong ground. The rules now give the reading in 454; the other three (329_p753, 329_p1859, 338_p706) remain wrong. The formulaic ones were read whole, the long ones at the beginning, the end and the operative clause, and further when in doubt. Two of the 181 dismissals coded `sin_marcador` were wrong and are corrected. The reading was done by Claude and is in `scripts/validacion/lectura_rechazos_resto.csv`.
 
 ### `outcome` (LEGACY — frozen) {#outcome}
 
@@ -464,19 +466,19 @@ Referring to the *dictamen* is a way of grounding the rejection, not a ground. U
 
 | Value | N | | Value | N |
 |---|---|---|---|---|
-| `hace_lugar` | 1,419 | | `nulidad_concesion` | 31 |
-| `competencia` | 953 | | `sin_dispositivo` | 20 |
-| `desestima` | 829 | | `inadmisible_280` | 24 |
-| `procedente` | 775 | | `inadmisible` | 23 |
-| `otro` | 328 | | `improcedente` | 23 |
-| `confirma` | 356 | | `caducidad` | 15 |
-| `revoca` | 360 | | `desierto` | 12 |
+| `hace_lugar` | 1,420 | | `nulidad_concesion` | 31 |
+| `competencia` | 955 | | `sin_dispositivo` | 20 |
+| `desestima` | 822 | | `inadmisible_280` | 24 |
+| `procedente` | 772 | | `inadmisible` | 23 |
+| `otro` | 317 | | `improcedente` | 23 |
+| `confirma` | 359 | | `caducidad` | 15 |
+| `revoca` | 368 | | `desierto` | 12 |
 | `rechaza` | 284 | | `desistimiento` | 10 |
 | *(null)* | 157 | | `cautelar` | 5 |
 | `abstracto` | 119 | | `inadmisible_acordada_4` | 5 |
-| `deja_sin_efecto` | 84 | | | |
+| `deja_sin_efecto` | 91 | | | |
 | `nulidad` | 43 | | | |
-| `mal_concedido` | 38 | | | |
+| `mal_concedido` | 37 | | | |
 
 ### `tipo_cuestion_federal` {#tipo_cuestion_federal}
 
@@ -493,13 +495,13 @@ Outcome of the *recurso de queja*, where `es_queja = 1`.
 
 | Value | N | | Value | N |
 |---|---|---|---|---|
-| *(null)* | 3,745 | | `abstracta` | 17 |
-| `hace_lugar` | 1,235 | | `suspendida` | 16 |
-| `desestima` | 532 | | `desistida` | 10 |
-| `procedente` | 184 | | `inadmisible` | 1 |
-| `admisible` | 102 | | `nula` | 1 |
-| `agreguese` | 30 | | | |
-| `rechaza` | 20 | | | |
+| *(null)* | 3,707 | | `abstracta` | 17 |
+| `hace_lugar` | 1,236 | | `suspendida` | 16 |
+| `desestima` | 510 | | `desistida` | 10 |
+| `procedente` | 206 | | `inadmisible` | 1 |
+| `admisible` | 103 | | `nula` | 1 |
+| `agreguese` | 70 | | | |
+| `rechaza` | 15 | | | |
 
 ### `voting_pattern` {#voting_pattern}
 
@@ -512,7 +514,7 @@ Outcome of the *recurso de queja*, where `es_queja = 1`.
 | *(null)* | 157 | Not available (editorial entries). |
 | `sin_firma` | 0 | No judicial signatures could be extracted. |
 
-Counts as of parser v49.4. The pattern is derived from the signature block (and, since v43.3, from vote headers; see `posicion`). Positions a judge states only inside the common opinion (e.g., "la jueza X se remite a su disidencia en…") do not change the pattern; see `remision_en_texto` and Known Limitations.
+Counts as of parser v50.0. The pattern is derived from the signature block (and, since v43.3, from vote headers; see `posicion`). Positions a judge states only inside the common opinion (e.g., "la jueza X se remite a su disidencia en…") do not change the pattern; see `remision_en_texto` and Known Limitations.
 
 ### `tipo_entrada` {#tipo_entrada}
 
@@ -531,7 +533,7 @@ Counts as of parser v49.4. The pattern is derived from the signature block (and,
 | `en disidencia` | 2,026 | Judge dissented from the majority disposition. |
 | `en disidencia parcial` | 256 | Judge dissented in part, as marked in the signature block "(en disidencia parcial)". A vote header "Disidencia parcial" does not override a printed "(en disidencia)" by rule; where the two disagree, each position was read in the volume (B198, H244). Since parser v47.3 the 14 positions the volume corrects (13 between full and partial dissent, 1 printed "según su voto" under a dissent header) are published as the volume reads them, from `_meta/jueces/correcciones_posiciones.csv`; the other 15 disagreements stay as printed, each with its reading in `output/validacion/b198_conocidas.csv`. Counts as a dissent for `voting_pattern`. Since parser v43.0 (H225, B177). |
 
-Source of the position: the qualifier printed in the signature block. Since parser v43.3 (H226, B180 (b)), when the signature carries no qualifier for a judge who heads a separate vote or dissent in the text, the position stated by that header is published instead (never overriding a printed qualifier). Since parser v47.3 (H244-22, B198) the table `_meta/jueces/correcciones_posiciones.csv` overrides the printed qualifier in 14 positions read in the volume; it keeps the printed position (`posicion_firma`) beside the published one (`posicion_tomo`), so the parser's own reading can always be rebuilt, and the agreement with sjconsulta (§9.1) is computed on that reading, not on the corrected one. Counts as of parser v49.4 (28,044 rows at parser v44.0; 11 positions in 10 rulings moved from `mayoria` at v43.3; 2 more at v45.0, when co-signers of a joint vote became visible to the header rule: 330_p4399 and 344_p2441).
+Source of the position: the qualifier printed in the signature block. Since parser v43.3 (H226, B180 (b)), when the signature carries no qualifier for a judge who heads a separate vote or dissent in the text, the position stated by that header is published instead (never overriding a printed qualifier). Since parser v47.3 (H244-22, B198) the table `_meta/jueces/correcciones_posiciones.csv` overrides the printed qualifier in 14 positions read in the volume; it keeps the printed position (`posicion_firma`) beside the published one (`posicion_tomo`), so the parser's own reading can always be rebuilt, and the agreement with sjconsulta (§9.1) is computed on that reading, not on the corrected one. Counts as of parser v50.0 (28,044 rows at parser v44.0; 11 positions in 10 rulings moved from `mayoria` at v43.3; 2 more at v45.0, when co-signers of a joint vote became visible to the header rule: 330_p4399 and 344_p2441).
 
 ### `tipo_voto_sep` (in `csjn_casos_votos.csv`) {#tipo_voto_sep}
 
@@ -561,7 +563,7 @@ Classification of separate votes by their structural relationship to the majorit
 | `apertura` | 5,827 | Opening section: case caption, date, initial procedural framing. |
 | `voto_separado` | 3,425 | Separate opinion (concurrence or dissent) by an individual judge. |
 
-Counts as of parser v49.4. `linea_ini` and `linea_fin` are offsets relative to the case block: the absolute line in the source file is `linea_inicio` + offset + 1.
+Counts as of parser v50.0. `linea_ini` and `linea_fin` are offsets relative to the case block: the absolute line in the source file is `linea_inicio` + offset + 1.
 
 ### `tribunal_origen_status` {#tribunal_origen_status}
 
@@ -612,10 +614,10 @@ What the operative clause says about the opinion of the Procuración.
 
 | Value | N | Description |
 |---|---|---|
-| `conformidad` | 1,916 | The Court decides in agreement with the opinion (*de conformidad con lo dictaminado* and variants). |
-| `oido` | 1,144 | The clause only states that the Procuración was heard (*oído el señor Procurador*, *habiendo dictaminado*). |
+| `conformidad` | 1,918 | The Court decides in agreement with the opinion (*de conformidad con lo dictaminado* and variants). |
+| `oido` | 1,148 | The clause only states that the Procuración was heard (*oído el señor Procurador*, *habiendo dictaminado*). |
 | `inoficioso` | 29 | The clause states that an opinion is unnecessary. |
-| *(null)* | 2,805 | The clause does not mention it, or editorial entry. |
+| *(null)* | 2,799 | The clause does not mention it, or editorial entry. |
 
 ### `uso_dictamen` (in `csjn_casos_dictamen.csv`) {#uso_dictamen}
 
@@ -626,11 +628,11 @@ How the majority uses the opinion.
 | `remite` | 1,200 | Adopts the reasons of the opinion and adds little of its own (150 words or fewer). |
 | `remite_parcial` | 385 | Adopts them on some point: excludes passages, names sections, or adds its own reasons. |
 | `remite_dispositivo` | 509 | No reasons of its own; the operative clause decides in agreement with the opinion. |
-| `conformidad` | 588 | Decides in agreement and gives its own reasons. |
-| `oido` | 1,077 | Only states that the Procuración was heard. |
+| `conformidad` | 589 | Decides in agreement and gives its own reasons. |
+| `oido` | 1,081 | Only states that the Procuración was heard. |
 | `inoficioso` | 28 | States that an opinion is unnecessary. |
 | `menciona` | 26 | Refers to it only for the facts, disagrees, or cites an opinion given in another case. |
-| *(null)* | 2,081 | None of the above, or editorial entry. |
+| *(null)* | 2,076 | None of the above, or editorial entry. |
 
 ### `resultado_vs_dictamen` (in `csjn_casos_dictamen.csv`) {#resultado_vs_dictamen}
 
@@ -638,9 +640,9 @@ The result the opinion asked for (for or against the appellant), compared with t
 
 | Value | N | Description |
 |---|---|---|
-| `coincide` | 1,655 | Same direction. |
-| `se_aparta` | 372 | Opposite direction. |
-| *(null)* | 3,867 | Not comparable: no printed opinion, a mixed request, or a decision with no direction (jurisdictional conflicts, among others). |
+| `coincide` | 1,657 | Same direction. |
+| `se_aparta` | 375 | Opposite direction. |
+| *(null)* | 3,862 | Not comparable: no printed opinion, a mixed request, or a decision with no direction (jurisdictional conflicts, among others). |
 
 ### `materia`, `materia_capa`, `materia_fuente` (in `csjn_casos_materia.csv`) {#materia}
 
@@ -694,11 +696,11 @@ The M26 recourse-layer axes were validated against a hand-coded gold standard by
 | `via_recurso` | 135 | 0.985 | **0.946** | [0.858, 1.000] | almost perfect |
 | `disposicion` | 138 | 0.949 | **0.922** | [0.858, 0.976] | almost perfect |
 | `parte_ganadora` | 133 | 0.940 | **0.804** | [0.654, 0.923] | almost perfect |
-| `reenvia` | 74 | 0.851 | 0.457 | [0.183, 0.701] | moderate — **not reportable** |
+| `reenvia` | 74 | 0.959 | 0.778 | [0.468, 1.000] | substantial — **not reportable** |
 
-Recomputed in H250 (parser v49.4). Four more `es_revision_fondo` disagreements appeared since v47.0 (329_p4178, 343_p412, 343_p595, 349_p95). In the first three the coding sheet showed the wrong text, because the parser of that time cut the operative clause short or took that of a ruling transcribed inside it, and the clause now published does decide the merits. In 349_p95 the sheet showed the full clause, which declares one extradition request moot and reverses the other on the merits; it was coded "no". The gold file is not changed. Recomputed in H224 against the then current `csjn_casos_recursos.csv` (gold `golds/planilla_M20_57GOLD_parte_limpia.xlsx`; output `output/validacion/kappa_resultados_parte.csv`). The previous published values (0.940 / 0.943 / 0.912 / 0.784 / 0.408) predate the unification of the merit gate (H178). The gold was coded before the decision to count original-jurisdiction rulings decided on the merits as merit decisions, following the SCDB (B136, H169): 8 of the 15 `es_revision_fondo` disagreements counted at parser v47.0 are such rulings (`disposicion = no_revision_demanda`), coded "no" in the gold and "si" by the pipeline. This is a difference of criterion, not a parser error. `parte_ganadora` and `reenvia` have no SJ counterpart, so for them this table remains the only reliability estimate. The sample was drawn among the rulings (M19: a simple random sample with a fixed seed over parser v18.15; entries that were not rulings were dropped), and `kappa_confiabilidad.py` (v0.2) applies the same rule with the current parser: it counts only gold rows that are `tipo_entrada = fallo` in `csjn_casos.csv`. Since parser v47.0 two of the 300, 345_p154 and 346_p1241, are summaries with no printed ruling (B206). Both entered the sample because earlier parser versions attached them to the end of the previous ruling, and the coding sheet showed that ruling's operative clause; the coder flagged the first one as a summary in the notes and coded both. The gold file is unchanged. Counted over all 300 with parser v47.0, the values are 0.893 / 0.943 (n = 131) / 0.902 / 0.784 / 0.432; with parser v46.1 both rows counted as agreements and the 298-row values are the same as above (H244).
+Recomputed in H250 (parser v50.0). `reenvia` rises from 0.457 to 0.778 (63 to 71 of 74): the remand order comes at the end of the operative clause, which the parser used to cut (B218). The rule was changed by reading the corpus, not the gold. Four more `es_revision_fondo` disagreements appeared since v47.0 (329_p4178, 343_p412, 343_p595, 349_p95). In the first three the coding sheet showed the wrong text, because the parser of that time cut the operative clause short or took that of a ruling transcribed inside it, and the clause now published does decide the merits. In 349_p95 the sheet showed the full clause, which declares one extradition request moot and reverses the other on the merits; it was coded "no". The gold file is not changed. Recomputed in H224 against the then current `csjn_casos_recursos.csv` (gold `golds/planilla_M20_57GOLD_parte_limpia.xlsx`; output `output/validacion/kappa_resultados_parte.csv`). The previous published values (0.940 / 0.943 / 0.912 / 0.784 / 0.408) predate the unification of the merit gate (H178). The gold was coded before the decision to count original-jurisdiction rulings decided on the merits as merit decisions, following the SCDB (B136, H169): 8 of the 15 `es_revision_fondo` disagreements counted at parser v47.0 are such rulings (`disposicion = no_revision_demanda`), coded "no" in the gold and "si" by the pipeline. This is a difference of criterion, not a parser error. `parte_ganadora` and `reenvia` have no SJ counterpart, so for them this table remains the only reliability estimate. The sample was drawn among the rulings (M19: a simple random sample with a fixed seed over parser v18.15; entries that were not rulings were dropped), and `kappa_confiabilidad.py` (v0.2) applies the same rule with the current parser: it counts only gold rows that are `tipo_entrada = fallo` in `csjn_casos.csv`. Since parser v47.0 two of the 300, 345_p154 and 346_p1241, are summaries with no printed ruling (B206). Both entered the sample because earlier parser versions attached them to the end of the previous ruling, and the coding sheet showed that ruling's operative clause; the coder flagged the first one as a summary in the notes and coded both. The gold file is unchanged. Counted over all 300 with parser v47.0, the values are 0.893 / 0.943 (n = 131) / 0.902 / 0.784 / 0.432; with parser v46.1 both rows counted as agreements and the 298-row values are the same as above (H244).
 
-> **Notes.** (a) `admisibilidad` is a synthesis of the disposition/access signals (≈99.9% relabel-consistent), not an independent detector, so it carries no standalone κ. (b) `parte_ganadora` is binary on both sides: the pipeline derives `recurrente_gana`/`recurrente_pierde` with no `parcial` value (`modifica → gana`), and the gold's original three-value coding (gana / parcial / pierde) was collapsed to the same binary scheme; the three-value gold is retained in the repository so the collapse is auditable. The κ remains capped below 1.0 by seven residual role-inversions preserved as genuine disagreements. (c) `reenvia` κ is moderate and **not reportable**: the reversal universe requires manual recoding (B130, in progress) before a reliable estimate over the full reversal set can be published.
+> **Notes.** (a) `admisibilidad` is a synthesis of the disposition/access signals (≈99.9% relabel-consistent), not an independent detector, so it carries no standalone κ. (b) `parte_ganadora` is binary on both sides: the pipeline derives `recurrente_gana`/`recurrente_pierde` with no `parcial` value (`modifica → gana`), and the gold's original three-value coding (gana / parcial / pierde) was collapsed to the same binary scheme; the three-value gold is retained in the repository so the collapse is auditable. The κ remains capped below 1.0 by seven residual role-inversions preserved as genuine disagreements. (c) `reenvia` κ is **not reportable** although it is substantial: the reversal universe requires manual recoding (B130, in progress) before a reliable estimate over the full reversal set can be published.
 
 ### 9.1 External validation against the Court's summaries database (sjconsulta)
 
@@ -757,7 +759,7 @@ For analysts familiar with the U.S. Supreme Court Database, the recourse-layer a
 ### Data quality
 
 1. **Legacy `outcome` residual (`otro`: 350).** The frozen `outcome` field retains an unclassified residual. This field is superseded by the §4 axes and is not the recommended basis for outcome analysis.
-2. **`reenvia` reliability pending (B130).** κ for the remand axis is not yet reportable; manual recoding of the reversal universe is in progress. Treat `reenvia` as provisional.
+2. **`reenvia` reliability pending (B130).** κ for the remand axis (0.778) is not yet reportable, because the gold has only 6 negatives. Figures computed before CODEBOOK 12.0 missed 427 remands (B218); manual recoding of the reversal universe is in progress. Treat `reenvia` as provisional.
 3. **Party identity/type not derived.** `parte_ganadora` records whether the *recurrente* won, but the dataset does not yet identify the parties (actor/demandado) or their type (individual, business, state, etc.). This precludes a `decisionDirection`-style analysis (which party type the Court favors). The raw material is present (captions, party index); the derivation is a planned layer (see §10 and the technical-debt register).
 4. **Missing signatures (`sin_firma`: 0 rulings, 0.0%).** None since parser v47.6; when it appears, it comes from OCR artifacts or non-standard formatting.
 5. **Missing dispositional clause (`sin_dispositivo` in legacy `outcome`: 0 cases).** No extractable *por ello* clause. Since B090 was closed, a fifth tier finds the decision when it sits inside the *considerando* or opens with "Por lo tanto", and no ruling is left without one.
@@ -792,7 +794,7 @@ The dataset is produced by a staged Python pipeline (`scripts/pipeline/`; depend
 1. **`construir_catalogo.py`** — Parses the volume indexes to produce a catalog of expected cases (`catalogo.csv`, `secciones_indices.csv`), with a curated errata supplement (`_meta/catalogo_suplemento_editorial.csv`).
 2. **`detectar_paginas.py`** — Reads the OCR-digitized markdown source files and builds a page map (`mapa_paginas.csv`). It requires the catalog of step 1, which it uses to infer the headers of pages that open a section; without the catalog it exits with an error.
 3. **`cruzar_catalogo_y_mapa.py`** — Cross-references catalog and page map to produce a localization table (`fallos_localizados.csv`).
-4. **`parser.py`** (v49.4) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions (with the corrections of `_meta/jueces/correcciones_posiciones.csv`), and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
+4. **`parser.py`** (v50.0) — The main extraction engine. Detects case openings, extracts caption, date, judges (`_meta/jueces/jueces_csjn.csv`), voting positions (with the corrections of `_meta/jueces/correcciones_posiciones.csv`), and the full text of each structural zone. Produces `csjn_casos.csv`, `csjn_casos_votos.csv`, `csjn_casos_zonas.csv`, `csjn_casos_textos.csv` and `csjn_casos_editorial.csv` (with `parser_editorial.py`).
 5. **`extraer_epilogos.py`** and **`extraer_normas.py`** — Epilogue text and cited statutes (`csjn_casos_epilogo.csv`, `csjn_casos_normas.csv`).
 6. **Derivers** — `derivar_recursos.py` plus the M26 classifiers (`clasificador_disposicion.py`, `clasificador_via.py`, `clasificador_admision.py`, `clasificador_causa.py`) produce `csjn_casos_recursos.csv`; `derivar_dictamen.py` (which reads it) produces `csjn_casos_dictamen.csv`; `derivar_partes.py` produces `csjn_casos_partes.csv`; `extraer_voces.py` produces `csjn_casos_voces.csv`; `derivar_materia.py` (which reads it, with the vocabularies in `_meta/vocab_materia/`) produces `csjn_casos_materia.csv`.
 7. **`generar_manifiesto.py`** — Seals the outputs, inputs, corpus and vocabularies in `_manifest.json`. It does not seal if one of those files has Windows line endings (see “Line endings of the sealed files” below).
@@ -815,7 +817,7 @@ A manifest sealed by a `generar_manifiesto.py` earlier than v1.10 (the field `ma
 
 ### Versioning
 
-Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.json`. This dataset was produced with **parser.py v49.4**. The full version history and bug registry are in the repository's `BITACORA.md` (session journal), `CHANGELOG.md` and `DEUDA_TECNICA.md` (open technical-debt and bug tracker, with an index of closed entries) and `DEUDA_CERRADA.md` (closed entries).
+Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.json`. This dataset was produced with **parser.py v50.0**. The full version history and bug registry are in the repository's `BITACORA.md` (session journal), `CHANGELOG.md` and `DEUDA_TECNICA.md` (open technical-debt and bug tracker, with an index of closed entries) and `DEUDA_CERRADA.md` (closed entries).
 
 ---
 
@@ -848,4 +850,4 @@ Pipeline scripts carry embedded `__version__` strings, recorded in `_manifest.js
 
 ---
 
-*Codebook version: 11.1 — corpus-csjn parser v49.4 (H250). Version 11.1 (H250): no change in the schema; ten rulings that dismiss an appeal after answering the question it raises leave `inadmite` (852 to 842): eight become merits decisions (`is_merit_decision`, `es_revision_fondo`) and two are competence (M27), §4 and §8. Version 11.0 (H250): schema change, new column `causa_fuente` in `csjn_casos_recursos.csv`; the ground of the rulings that refer to the *dictamen* is now read there: 141 rulings change `causa_inadmisibilidad` and `INADMISIBLE_REMITE_DICTAMEN` falls from 152 to 11 (M27), §4 and §8. Version 10.0 (H250): no new columns, but `admisibilidad` and `causa_inadmisibilidad` change meaning (M27), §4 and §8. A rejection counts as `inadmite` only when what is rejected is an appeal or a *queja*: 324 rulings change, 300 of them leave `inadmite`, which falls from 1,136 to 852. `causa_inadmisibilidad` gains 16 values and its residual falls from 484 to 12. Version 9.1 (H250): no change in the schema; the caption also settles ties and legal terms are used as a last resort: 134 rulings gain or change `materia` and unclassified rulings fall from 572 to 439 (M80). Version 9.0 (H250): schema change, new column `via_fuente` in `csjn_casos_recursos.csv` (M23); no other value changes. Version 8.0 (H250): schema change, new column `acceso_mixto` in `csjn_casos_recursos.csv` and new value `salto_de_instancia` in `via_recurso`; 356 rulings gain or change their avenue and 11 become *quejas* (M23), §4, §8 and §9. Version 7.0 (H250): schema change, new file `csjn_casos_voces.csv` (M86) and new value `lectura_voz` in `materia_capa`, §2, §7 and §8; the headings fill or correct `materia` in 296 rulings. Version 6.2 (H250): no change in the schema; caption indicators learned from the *secretaría* correct or fill `materia` in 253 rulings, and unclassified rulings fall from 1,030 to 830 (M80). Version 6.1 (H250): no change in the schema; corrects `materia` in 173 rulings (health-care, tax, provincial pensions and unclassified criminal cases) and §8 adds the check against the *secretaría* (M80). Version 6.0 (H250): schema change, new file `csjn_casos_dictamen.csv` (M81, decision D11), §2, §7, §8 and §9.1; the other ten files do not change. Version 5.22 (H250): no change in the schema; parser v49.2 leaves the publisher's summaries printed before the ruling out of `wc_mayoria` and `word_count` (B024): 3,941 entries change, and the median `wc_mayoria` per ruling drops from 706 to 436. No other column changes. Version 5.21 (H250): no change in the schema; parser v49.1 also reads the heading of the *dictamen* in the plural ("Dictámenes de la Procuración General"), so 94 rulings that print more than one gain `dictamen_text` and lose those words from `wc_mayoria` and `word_count` (B217). Votes, signatures, outcomes and dispositions do not change. Version 5.20 (H249): no change in the ten sealed files; §9.2 documents the companion file `csjn_casos_sjconsulta.csv` (D29). Version 5.19 (H248): no change in the schema; parser v49.0 publishes the numbered operative clauses in full (B215, 308 rulings), and with them `is_merit_decision` changes in 17 rulings (16 now review the merits), `outcome` in 10 and `disposicion` in 71, most of them from `no_fondo` to `no_revision_procesal`. Version 5.18 (H247): new column `remision_en_texto` at the end of `csjn_casos_votos.csv` (B179); no other value changes. Version 5.17 (H246): no change in the schema; parser v47.15 publishes `texto_voto` in full (B210), ends the last separate vote where the editorial epilogue begins, and leaves the epilogue out of `wc_voto`, `wc_votos`, `wc_mayoria` and `word_count`. `csjn_casos_normas.csv` gains 806 rows of the `voto` scope and loses 16 that came from the epilogue or the next case; `tipo_voto_sep` changes in 34 rows, because the epilogue inflated the length of short votes. "causa:" in lower case no longer opens an epilogue (330_p5345). Positions, outcomes, recourse, parties and subject matter do not change. Version 5.16 (H244-32): no change in the schema; parser v47.14 reads the operative clause of 30 rulings of volume 343 whose first numbered point only enables non-working days and hours, so the decision of the second point sets `outcome` (B211); stops 35 entries of volumes 337 to 347 before the mixed-case caption and the summaries of the next case (B212); and no longer reads "resultando inoficioso que dictamine el señor Procurador General" as a moot question, so 26 rulings that decide the merits leave `abstracto` (B213). Version 5.15 (H244-31): no change in the data schema; `_meta/jueces/jueces_csjn.csv` gains the column `patron_encabezado`, name variants that parser v47.13 reads only in the header of a separate vote or dissent ("Carlos Rosenkrantz", "Ricardo L. Lorenzetti", "Elena Highton de Nolasco" without the initial, "Raúl E. Zaffaroni", nine *conjueces* without the middle name) (B188). The signature does not use them, because outside the header they read parties and text as signatures. 20 rulings change only in `csjn_casos_votos.csv` and `csjn_casos_normas.csv`: 20 votes gain their text and 12 joint votes list the co-signer in `voto_firmantes`. Version 5.14 (H244-30): no change in the schema; parser v47.12 reads the date of 61 of the 64 rulings that had none (B034): when the first opening of the block is the heading "SENTENCIA DE LA CORTE SUPREMA" of a summary, the date is sought under the later openings, then up to 40 lines after the last one, and "Buenos Aires,5" is read without the space. 340_p169 replaces the date of the *dictamen* with its own. Version 5.13 (H244-29): no change in the schema; parser v47.11 finds the operative clause of short rulings that state the decision inside the *considerando* or open it with "Por lo tanto" (B090): a fifth tier runs only when the other four found none, so it displaces no operative clause; `sin_dispositivo` drops from 15 to 0. The `caducidad` pattern also reads *perención* and no longer reads the warning "evitar que se declare la caducidad". Version 5.12 (H244-28): no change in the schema; parser v47.10 starts a ruling at its own opening when the page printed the caption, the opening and the first *considerando* before the page header and the rest of the caption, the summary and the date after it; that displaced summary is zoned as `sumario` and kept out of the *considerando*. Three rulings recover their opening, two of them also their first *considerando*; no date changes. Version 5.11 (H244-27): no change in the schema; parser v47.9 keeps inside the ruling a separate vote or dissent printed after the majority signature, and starts an entry at its own caption when the caption follows right after the end of the previous ruling (B206); eight rulings gain a vote or dissent and seven entries now start at their printed caption. Version 5.10 (H244-26): no change in the schema; parser v47.8 recovers eleven printed rulings that were cut before their own `FALLO DE LA CORTE SUPREMA` and published as `sumario_editorial` (B207): when an entry has no opening of its own, its end moves to the signature of the next opening, unless the caption of the next case comes first (rulings 5,726 → 5,737). Version 5.9 (H244-25): no change in the schema; parser v47.7 reads a judge's name when the OCR prints a comma instead of the period after an initial ("E, RAÚL ZAFFARONI"); one ruling gains a justice (329_p324). Version 5.8 (H244-24): no change in the schema; parser v47.6 searches for the end of a ruling only after the end of the previous one (B207), retries one page further when the index gives the next case the wrong page, and sends entries without a signature or an opening of the Court to `sumario_editorial` (B164); two rulings recover their signature, three printed rulings stop being summaries and an editorial article leaves the rulings (rulings 5,724 → 5,726). Version 5.7 (H244-23): no change in the schema; parser v47.5 gives seven rulings cut short by the note that transcribes a cited precedent (B186) their own operative clause, signature, votes and footer, and the seven precedents the index lists as entries of their own lose them (14 entries change; 330_p222 becomes a ruling, 5,723 → 5,724; rulings without a signature 9 → 3). Version 5.6 (H244-22): no change in the schema; parser v47.3 publishes 14 positions in 10 rulings as the volume reads them (B198), from a table that keeps the printed position beside the corrected one; the seal adds the three tables in `_meta/jueces/` (68 files); the agreement with sjconsulta stays the parser's. Version 5.5 (H244-18): no change in the schema or the data; §11 item 14 gives the B179 counts of the H244 re-read. Version 5.4 (H244-16): no change in the schema; parser v47.2 reads dates whose day carries an ordinal (`1º de julio de 2008`), so 67 rulings gain a date (B034) and rulings without a date drop from 133 to 66; `csjn_casos_normas.csv` documents the 5,000-character cut of `texto_voto` (B210). Version 5.3 (H244-15): no change in the schema; parser v47.1 starts four rulings at their own caption when the printed caption differs from the index (B209: 330_p69, 329_p4862, 331_p1592 and 334_p1193 recover their opening, two of them their date), and stops without writing any CSV when a volume is missing, empty or fails (B208); counts updated. Version 5.2 (H244): no change in the schema; parser v47.0 fixes the shifted start of 28 entries (B206): nine entries without a printed ruling become summaries (5,723 rulings), six rulings read their own signature and twelve lose the end of the previous ruling; counts updated, §3 and §11 items 13, 17 and 20. Version 5.1 (H243): no change in the schema; five rulings whose signature was read from another ruling or from the operative part leave `is_full_bench` and `titulares_ausentes` empty (B206, B205), §3 and §11 item 17. Version 5.0 (H243): schema change, new column `titulares_ausentes` in `csjn_casos.csv`, and `is_full_bench` measured against the justices in office on each date (B156, M47, decision D30); §3 and §11 item 17. Version 4.3 (H242): no change in the data; §11 item 7 no longer gives rescanning the printed volumes as the planned solution for volumes 335–336. Version 4.2 (H237): no change in the data; §12 adds how line endings are kept out of the seal and what the manifest records about the code. Version 4.1 (H236): no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*
+*Codebook version: 12.0 — corpus-csjn parser v50.0 (H250). Version 12.0 (H250): no new columns, but `por_ello_text` now reaches the signature in every ruling (B218, 2,247 texts) and `reenvia` changes in 434 rulings, 427 of them from `no` to `si`. 24 rulings change `es_revision_fondo`, `queja_resultado` changes in 100 and `disposicion` in 67. The 638 rejections not read before were read: 25 change `admisibilidad` or `causa_inadmisibilidad` (M27), §4, §8, §9 and §11. Version 11.1 (H250): no change in the schema; ten rulings that dismiss an appeal after answering the question it raises leave `inadmite` (852 to 842): eight become merits decisions (`is_merit_decision`, `es_revision_fondo`) and two are competence (M27), §4 and §8. Version 11.0 (H250): schema change, new column `causa_fuente` in `csjn_casos_recursos.csv`; the ground of the rulings that refer to the *dictamen* is now read there: 141 rulings change `causa_inadmisibilidad` and `INADMISIBLE_REMITE_DICTAMEN` falls from 152 to 11 (M27), §4 and §8. Version 10.0 (H250): no new columns, but `admisibilidad` and `causa_inadmisibilidad` change meaning (M27), §4 and §8. A rejection counts as `inadmite` only when what is rejected is an appeal or a *queja*: 324 rulings change, 300 of them leave `inadmite`, which falls from 1,136 to 852. `causa_inadmisibilidad` gains 16 values and its residual falls from 484 to 12. Version 9.1 (H250): no change in the schema; the caption also settles ties and legal terms are used as a last resort: 134 rulings gain or change `materia` and unclassified rulings fall from 572 to 439 (M80). Version 9.0 (H250): schema change, new column `via_fuente` in `csjn_casos_recursos.csv` (M23); no other value changes. Version 8.0 (H250): schema change, new column `acceso_mixto` in `csjn_casos_recursos.csv` and new value `salto_de_instancia` in `via_recurso`; 356 rulings gain or change their avenue and 11 become *quejas* (M23), §4, §8 and §9. Version 7.0 (H250): schema change, new file `csjn_casos_voces.csv` (M86) and new value `lectura_voz` in `materia_capa`, §2, §7 and §8; the headings fill or correct `materia` in 296 rulings. Version 6.2 (H250): no change in the schema; caption indicators learned from the *secretaría* correct or fill `materia` in 253 rulings, and unclassified rulings fall from 1,030 to 830 (M80). Version 6.1 (H250): no change in the schema; corrects `materia` in 173 rulings (health-care, tax, provincial pensions and unclassified criminal cases) and §8 adds the check against the *secretaría* (M80). Version 6.0 (H250): schema change, new file `csjn_casos_dictamen.csv` (M81, decision D11), §2, §7, §8 and §9.1; the other ten files do not change. Version 5.22 (H250): no change in the schema; parser v49.2 leaves the publisher's summaries printed before the ruling out of `wc_mayoria` and `word_count` (B024): 3,941 entries change, and the median `wc_mayoria` per ruling drops from 706 to 436. No other column changes. Version 5.21 (H250): no change in the schema; parser v49.1 also reads the heading of the *dictamen* in the plural ("Dictámenes de la Procuración General"), so 94 rulings that print more than one gain `dictamen_text` and lose those words from `wc_mayoria` and `word_count` (B217). Votes, signatures, outcomes and dispositions do not change. Version 5.20 (H249): no change in the ten sealed files; §9.2 documents the companion file `csjn_casos_sjconsulta.csv` (D29). Version 5.19 (H248): no change in the schema; parser v49.0 publishes the numbered operative clauses in full (B215, 308 rulings), and with them `is_merit_decision` changes in 17 rulings (16 now review the merits), `outcome` in 10 and `disposicion` in 71, most of them from `no_fondo` to `no_revision_procesal`. Version 5.18 (H247): new column `remision_en_texto` at the end of `csjn_casos_votos.csv` (B179); no other value changes. Version 5.17 (H246): no change in the schema; parser v47.15 publishes `texto_voto` in full (B210), ends the last separate vote where the editorial epilogue begins, and leaves the epilogue out of `wc_voto`, `wc_votos`, `wc_mayoria` and `word_count`. `csjn_casos_normas.csv` gains 806 rows of the `voto` scope and loses 16 that came from the epilogue or the next case; `tipo_voto_sep` changes in 34 rows, because the epilogue inflated the length of short votes. "causa:" in lower case no longer opens an epilogue (330_p5345). Positions, outcomes, recourse, parties and subject matter do not change. Version 5.16 (H244-32): no change in the schema; parser v47.14 reads the operative clause of 30 rulings of volume 343 whose first numbered point only enables non-working days and hours, so the decision of the second point sets `outcome` (B211); stops 35 entries of volumes 337 to 347 before the mixed-case caption and the summaries of the next case (B212); and no longer reads "resultando inoficioso que dictamine el señor Procurador General" as a moot question, so 26 rulings that decide the merits leave `abstracto` (B213). Version 5.15 (H244-31): no change in the data schema; `_meta/jueces/jueces_csjn.csv` gains the column `patron_encabezado`, name variants that parser v47.13 reads only in the header of a separate vote or dissent ("Carlos Rosenkrantz", "Ricardo L. Lorenzetti", "Elena Highton de Nolasco" without the initial, "Raúl E. Zaffaroni", nine *conjueces* without the middle name) (B188). The signature does not use them, because outside the header they read parties and text as signatures. 20 rulings change only in `csjn_casos_votos.csv` and `csjn_casos_normas.csv`: 20 votes gain their text and 12 joint votes list the co-signer in `voto_firmantes`. Version 5.14 (H244-30): no change in the schema; parser v47.12 reads the date of 61 of the 64 rulings that had none (B034): when the first opening of the block is the heading "SENTENCIA DE LA CORTE SUPREMA" of a summary, the date is sought under the later openings, then up to 40 lines after the last one, and "Buenos Aires,5" is read without the space. 340_p169 replaces the date of the *dictamen* with its own. Version 5.13 (H244-29): no change in the schema; parser v47.11 finds the operative clause of short rulings that state the decision inside the *considerando* or open it with "Por lo tanto" (B090): a fifth tier runs only when the other four found none, so it displaces no operative clause; `sin_dispositivo` drops from 15 to 0. The `caducidad` pattern also reads *perención* and no longer reads the warning "evitar que se declare la caducidad". Version 5.12 (H244-28): no change in the schema; parser v47.10 starts a ruling at its own opening when the page printed the caption, the opening and the first *considerando* before the page header and the rest of the caption, the summary and the date after it; that displaced summary is zoned as `sumario` and kept out of the *considerando*. Three rulings recover their opening, two of them also their first *considerando*; no date changes. Version 5.11 (H244-27): no change in the schema; parser v47.9 keeps inside the ruling a separate vote or dissent printed after the majority signature, and starts an entry at its own caption when the caption follows right after the end of the previous ruling (B206); eight rulings gain a vote or dissent and seven entries now start at their printed caption. Version 5.10 (H244-26): no change in the schema; parser v47.8 recovers eleven printed rulings that were cut before their own `FALLO DE LA CORTE SUPREMA` and published as `sumario_editorial` (B207): when an entry has no opening of its own, its end moves to the signature of the next opening, unless the caption of the next case comes first (rulings 5,726 → 5,737). Version 5.9 (H244-25): no change in the schema; parser v47.7 reads a judge's name when the OCR prints a comma instead of the period after an initial ("E, RAÚL ZAFFARONI"); one ruling gains a justice (329_p324). Version 5.8 (H244-24): no change in the schema; parser v47.6 searches for the end of a ruling only after the end of the previous one (B207), retries one page further when the index gives the next case the wrong page, and sends entries without a signature or an opening of the Court to `sumario_editorial` (B164); two rulings recover their signature, three printed rulings stop being summaries and an editorial article leaves the rulings (rulings 5,724 → 5,726). Version 5.7 (H244-23): no change in the schema; parser v47.5 gives seven rulings cut short by the note that transcribes a cited precedent (B186) their own operative clause, signature, votes and footer, and the seven precedents the index lists as entries of their own lose them (14 entries change; 330_p222 becomes a ruling, 5,723 → 5,724; rulings without a signature 9 → 3). Version 5.6 (H244-22): no change in the schema; parser v47.3 publishes 14 positions in 10 rulings as the volume reads them (B198), from a table that keeps the printed position beside the corrected one; the seal adds the three tables in `_meta/jueces/` (68 files); the agreement with sjconsulta stays the parser's. Version 5.5 (H244-18): no change in the schema or the data; §11 item 14 gives the B179 counts of the H244 re-read. Version 5.4 (H244-16): no change in the schema; parser v47.2 reads dates whose day carries an ordinal (`1º de julio de 2008`), so 67 rulings gain a date (B034) and rulings without a date drop from 133 to 66; `csjn_casos_normas.csv` documents the 5,000-character cut of `texto_voto` (B210). Version 5.3 (H244-15): no change in the schema; parser v47.1 starts four rulings at their own caption when the printed caption differs from the index (B209: 330_p69, 329_p4862, 331_p1592 and 334_p1193 recover their opening, two of them their date), and stops without writing any CSV when a volume is missing, empty or fails (B208); counts updated. Version 5.2 (H244): no change in the schema; parser v47.0 fixes the shifted start of 28 entries (B206): nine entries without a printed ruling become summaries (5,723 rulings), six rulings read their own signature and twelve lose the end of the previous ruling; counts updated, §3 and §11 items 13, 17 and 20. Version 5.1 (H243): no change in the schema; five rulings whose signature was read from another ruling or from the operative part leave `is_full_bench` and `titulares_ausentes` empty (B206, B205), §3 and §11 item 17. Version 5.0 (H243): schema change, new column `titulares_ausentes` in `csjn_casos.csv`, and `is_full_bench` measured against the justices in office on each date (B156, M47, decision D30); §3 and §11 item 17. Version 4.3 (H242): no change in the data; §11 item 7 no longer gives rescanning the printed volumes as the planned solution for volumes 335–336. Version 4.2 (H237): no change in the data; §12 adds how line endings are kept out of the seal and what the manifest records about the code. Version 4.1 (H236): no change in the data; §12 fixes the run order of the first three stages and points to the exact commands, and §11 item 7 describes how volumes 335–336 are left out. Version 4.0 (H229): schema change, new column `voto_firmantes` in `csjn_casos_votos.csv`.*

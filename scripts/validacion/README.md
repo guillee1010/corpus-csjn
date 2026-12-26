@@ -226,4 +226,5 @@ Compara `admisibilidad` y `causa_inadmisibilidad` con `lectura_rechazos_484.csv`
 que no tenían causa, y muestra el sentido que cargó la Corte en sjconsulta para cada valor. El acuerdo con la
 lectura mide ajuste y no generalización, porque las reglas se escribieron con ella a la vista. Desde la 1.1 mide también
 la causa leída en el dictamen contra `lectura_dictamenes_rechazo.csv` (152 rechazos que remiten al dictamen y 86
-dictámenes de otros fallos leídos a ciegas, en tres muestras). No escribe archivos.
+dictámenes de otros fallos leídos a ciegas, en tres muestras). Desde la 1.3 mide los 638 que faltaba leer
+(`lectura_rechazos_resto.csv`). No escribe archivos.

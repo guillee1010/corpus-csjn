@@ -4,6 +4,9 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `parser.py` 49.4→50.0 y `clasificador_disposicion.py` 1.19→1.20 (MAJOR, mismo schema; B218). `por_ello_text` llega hasta la firma en todos los fallos; 2.247 textos estaban cortados. `reenvia` cambia en 434 fallos, 427 de no a sí. `disposicion` cambia en 67, `es_revision_fondo` en 24, `queja_resultado` en 100, `outcome` en 25. Normas 15.075→15.142. Sin cambio en materia, partes, voces ni epílogo.
+- `clasificador_causa.py` 0.8→0.9 y `clasificador_admision.py` 0.3→0.4 (M27): correcciones salidas de leer los 638 rechazos que faltaban. `inadmite` 842→840. `CODEBOOK.md` 11.1→12.0.
+- `scripts/validacion/lectura_rechazos_resto.csv`, nuevo, y `acuerdo_rechazos.py` 1.2→1.3. `kappa_resultados_parte.csv` regenerado: `reenvia` κ 0,457→0,778.
 - `clasificador_causa.py` 0.7→0.8, `derivar_recursos.py` 1.0→1.1 y `parser.py` 49.3→49.4 (M27): 10 rechazos en que la Corte contesta la cuestión dejan de ser `inadmite`. 8 pasan a fondo (`confirma`, `recurrente_pierde`) y 2 a competencia. Cambian `csjn_casos_recursos.csv`, `is_merit_decision` en `csjn_casos.csv` y `csjn_casos_votos.csv`, y 2 filas de `csjn_casos_dictamen.csv`. `inadmite` baja de 852 a 842. Mejora dónde empieza la opinión del dictamen y se corrigen 2 causas. `CODEBOOK.md` 11.0→11.1.
 - `clasificador_causa.py` 0.6→0.7 y `derivar_recursos.py` 0.9→1.0 (M27): cuando la Corte rechaza remitiendo al dictamen, la causa se lee en el dictamen. Cambian 141 fallos en `causa_inadmisibilidad`, solo en `csjn_casos_recursos.csv`; `INADMISIBLE_REMITE_DICTAMEN` baja de 152 a 11. Columna nueva `causa_fuente` (`fallo` 714, `dictamen` 138). `CODEBOOK.md` 10.0→11.0.
 - `scripts/validacion/lectura_dictamenes_rechazo.csv`, nuevo, y `acuerdo_rechazos.py` 1.0→1.1: la lectura de los 152 dictámenes y de 86 más a ciegas.

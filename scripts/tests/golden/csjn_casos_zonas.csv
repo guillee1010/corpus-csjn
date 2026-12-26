@@ -125206,8 +125206,8 @@ caso_id_canonico,tomo,zona,segmento,linea_ini,linea_fin,n_lineas,wc
 346_p1117,346,header_pagina,14,541,543,3,7
 346_p1117,346,cuerpo,14,544,580,37,413
 346_p1117,346,header_pagina,15,581,583,3,7
-346_p1117,346,cuerpo,15,584,589,6,71
-346_p1117,346,dispositivo,1,590,605,16,182
+346_p1117,346,cuerpo,15,584,595,12,140
+346_p1117,346,dispositivo,1,596,605,10,113
 346_p1117,346,firma,1,606,607,2,9
 346_p1117,346,epilogo,1,608,620,13,120
 346_p1117,346,header_pagina,16,621,623,3,7

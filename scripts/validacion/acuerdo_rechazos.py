@@ -18,6 +18,12 @@ es a ciegas. El resultado a ciegas, con la regla de cada momento, fue 24 de 32, 
 en el motivo principal, y 30, 27 y 13 en alguno de los motivos (BITACORA H250-14). Un dictamen puede
 sumar motivos, por eso hay dos cuentas.
 
+El cuarto cuadro cubre lo que faltaba leer: los 457 `inadmite` que nunca se habían leído, porque el programa
+ya les ponía causa, y los 181 "se rechaza" o "se desestima" que quedaban en `sin_marcador`
+(`lectura_rechazos_resto.csv`). Los de fórmula se leyeron enteros. De los largos se leyó el comienzo, el
+final y la parte resolutiva, y enteros o por tramos los que dejaban duda. `estaba_bien` dice si el corpus
+acertaba antes de esa lectura.
+
 Uso:  python scripts/validacion/acuerdo_rechazos.py
 """
 import csv
@@ -25,7 +31,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "1.2"  # H250 (M27): los que contestan la cuestión ya no son inadmite. 1.1: H250 (M27): la causa leída en el dictamen
+__version__ = "1.3"  # H250 (B218, M27): los 638 que faltaba leer. 1.2: H250 (M27): los que contestan la cuestión ya no son inadmite. 1.1: H250 (M27): la causa leída en el dictamen
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "pipeline"))
 from clasificador_causa import causa_del_dictamen  # noqa: E402
@@ -72,6 +78,14 @@ def main():
             principal += programa == r["causa_leida"]
             alguno += programa in (r["causa_leida"], r["otro_motivo"])
         print(f"  {muestra}: motivo principal {principal} de {len(casos)}, alguno de los motivos {alguno}")
+
+    lectura = leer("scripts/validacion/lectura_rechazos_resto.csv")
+    print("\nlos rechazos que faltaba leer")
+    for grupo in ("inadmite", "sin_marcador"):
+        casos = {c: r for c, r in lectura.items() if r["grupo"] == grupo}
+        antes = sum(r["estaba_bien"] == "si" for r in casos.values())
+        mal = [c for c, r in casos.items() if (corpus[c]["admisibilidad"], corpus[c]["causa_inadmisibilidad"]) != (r["admisibilidad_leida"], r["causa_leida"])]
+        print(f"  {grupo}: bien antes de leerlos {antes} de {len(casos)}, ahora {len(casos) - len(mal)}", *([f"(no: {', '.join(mal)})"] if mal else []))
 
 
 if __name__ == "__main__":

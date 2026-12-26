@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 151 archivos en `deuda/` (92 abiertas, 11 diseñadas, 30 parciales, 7 en validación, 11 diferidas).
+- Deuda abierta: 152 archivos en `deuda/` (92 abiertas, 11 diseñadas, 30 parciales, 8 en validación, 11 diferidas).
 - Sin verificar: 45 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (47)
+### Tocan la tesis (48)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -128,12 +128,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
 | [B217](deuda/B217.md) | El título “Dictámenes de la Procuración General”, en plural, no se reconoce y el dictamen se cuenta como texto de la Corte | en_validacion | `dictamen_presente`, `dictamen_text`, `wc_dictamen`, `wc_mayoria`, `word_count` | 94 fallos sin dictamen y 187.478 palabras del Procurador atribuidas a la Corte (v49.0, H250) |  |  |
+| [B218](deuda/B218.md) | La parte resolutiva sin numerar se corta en el primer punto o a los seis renglones | en_validacion | `por_ello_text`, `reenvia`, `disposicion`, `es_revision_fondo`, `is_merit_decision`, `outcome`, `queja_resultado`, `es_queja`, `admisibilidad` | 2.247 textos cortados; 427 reenvíos perdidos; 24 fallos con el fondo mal marcado (v49.4, H250) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
 | [M23](deuda/M23.md) | Vía del recurso, acceso mixto y salto de instancia | en_validacion | `via_recurso`, `via_fuente`, `es_queja`, `acceso_mixto` | 1.814 de 5.894 entradas sin vía; κ 0,933 contra sjconsulta (n 3.836) (v49.3, H250) |  |  |
 | [M26](deuda/M26.md) | Refactor admisión/mérito: de-interleave de `outcome` en dos canales canónicos | parcial, sin verificar desde H142 | `admisibilidad`, `disposicion` | sin medir |  |  |
-| [M27](deuda/M27.md) | Vocabulario canónico de `causa_inadmisibilidad` sobre la taxonomía de la Secretaría de Jurisprudencia | parcial | `admisibilidad`, `disposicion`, `es_revision_fondo`, `causa_inadmisibilidad`, `causa_fuente` | 10 de 842 rechazos en el residual (eran 484 de 1.136) y 3 que remiten al dictamen sin causa leída (eran 152) (v49.4, H250) |  |  |
+| [M27](deuda/M27.md) | Vocabulario canónico de `causa_inadmisibilidad` sobre la taxonomía de la Secretaría de Jurisprudencia | parcial | `admisibilidad`, `disposicion`, `es_revision_fondo`, `causa_inadmisibilidad`, `causa_fuente` | 9 de 840 rechazos en el residual (eran 484 de 1.136) y 3 que remiten al dictamen sin causa leída (eran 152) (v50.0, H250) |  |  |
 | [M47](deuda/M47.md) | Períodos de jueces en `_meta/jueces/jueces_csjn.csv` (habilita validador de cardinalidad + full_bench period-aware) | parcial |  | 17 de 17 titulares con período y fuente; 0 de 93 conjueces (v45.0, H243) |  |  |
 | [M48](deuda/M48.md) | Backlog headroom de derivers post-B147-1A (auditoría H191 Unidad B) | abierta | `materia` | sin medir |  |  |
 | [M50](deuda/M50.md) | Semántica de `word_count`/`wc_mayoria`/`wc_voto`: la zona firma entra al conteo | abierta | `word_count`, `wc_mayoria`, `wc_voto` | sin medir | D18 |  |
@@ -250,7 +251,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B130](deuda/B130.md) | Gold de `reenvía`: clase negativa ruidosa (codificación) → κ no reportable | abierta | `reenvia` | sin medir |  |  |
+| [B130](deuda/B130.md) | Gold de `reenvía`: clase negativa ruidosa (codificación) → κ no reportable | abierta | `reenvia` | κ 0,778 con 74 casos, solo 6 negativos (v50.0, H250) |  |  |
 | [M17](deuda/M17.md) | Revalidar validaciones de cola previas sobre tomos con volúmenes solapados | parcial, sin verificar desde H095 |  | sin medir |  |  |
 | [M76](deuda/M76.md) | SJ registra siete fallos con una página distinta de la del corpus y el cruce los pierde | abierta |  | 7 fallos (H230) |  |  |
 | [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | abierta |  | 3 scripts (H245) |  |  |
