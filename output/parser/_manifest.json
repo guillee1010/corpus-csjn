@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.13",
-  "generated_at": "2026-12-26T10:53:04.549255+00:00",
+  "generated_at": "2026-12-26T11:12:50.846711+00:00",
   "git": {
-    "commit": "cfdc3490440d5203656814ae38861312d0754f09",
+    "commit": "1dcdfde432daee3ebcf93c1919208e11211ca974",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,7 +12,7 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "49.2",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "4.2",
+    "derivar_materia.py": "4.3",
     "derivar_recursos.py": "0.6",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
@@ -261,7 +261,7 @@
   },
   "vocabularios": {
     "n_files": 5,
-    "digest": "16f6361c85bca985c9f1dedbab6fc104a5212765aa7c69f88f7ee62c93755814",
+    "digest": "1c3a16cc0320581eb3a31434c85b152bc6f78c356f6416ee18549edf8639ee45",
     "files": {
       "indice_normas.csv": {
         "path": "_meta/vocab_materia/indice_normas.csv",
@@ -283,9 +283,9 @@
       },
       "vocab_objeto.csv": {
         "path": "_meta/vocab_materia/vocab_objeto.csv",
-        "sha256": "25799ec2cf90ce08e50192eac4a0bdbda2ba4462c733da902b61d686ea8a8a17",
-        "n_rows": 19,
-        "n_bytes": 3279
+        "sha256": "a7add3168b6258d8d63dbce1b4f295470cde7e13c10b0841dd04835163525d4a",
+        "n_rows": 32,
+        "n_bytes": 6533
       },
       "vocab_coocurrencia.csv": {
         "path": "_meta/vocab_materia/vocab_coocurrencia.csv",
@@ -397,10 +397,10 @@
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "4.2",
-      "sha256": "b8283817020894acf19a61b4a6a66193813bd500d242b1ff50465c813c3e92f6",
+      "generator_version": "4.3",
+      "sha256": "611c07999114412e4283fb04daca2959f64e26814e3a3c8ade0bfa24f4d176a1",
       "n_rows": 5894,
-      "n_bytes": 319478
+      "n_bytes": 323330
     },
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",

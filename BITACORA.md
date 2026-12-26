@@ -22069,3 +22069,9 @@ Nota de herramienta: al sumar un CSV nuevo, `--regolden` no vuelve a sellar, por
 La secretaría sirve de control de `materia` y no de reemplazo. El operador pidió mirar en qué erran las secretarías de acuerdo más bajo. La lectura de los 337 desacuerdos separó el reparto de trabajo de los errores y dio dos correcciones que no estaban en la propuesta, la fiscal y la de las cajas de jubilaciones. La regla penal reabría algo que H115 había descartado; medida por partes, quedaron solo los delitos nombrados, las infracciones al Código Penal y el defensor oficial. Cambian 173 fallos. Detalle en M80.
 
 Estado final: parser v49.2, derivar_materia 4.2, CODEBOOK 6.1. Sigue la vía contra el tipo de recurso (M23).
+
+### H250-07 — Indicadores de materia aprendidos de la secretaría
+
+El operador observó que faltaban buenos indicadores y que la secretaría permitía encontrarlos leyendo los mal encasillados. Se aprendieron en la mitad de los fallos y se probaron en la otra. Fijó además que lo penal tributario y lo penal aduanero son penal. Cambian 253 fallos y los sin clasificar bajan a 830. En los tomos 329 a 333 la carátula trae casi siempre solo el nombre de la parte; ahí el camino es el texto del fallo, probado y sin aplicar. Detalle en M80.
+
+Estado final: parser v49.2, derivar_materia 4.3, CODEBOOK 6.2.

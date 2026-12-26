@@ -4,6 +4,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `derivar_materia.py` 4.2→4.3 y `vocab_objeto.csv` (M80). Indicadores de carátula aprendidos de la secretaría de sjconsulta. Cambian 253 fallos, solo en `csjn_casos_materia.csv`; los sin clasificar bajan de 1.030 a 830. `CODEBOOK.md` 6.1→6.2.
 - `derivar_materia.py` 4.1→4.2 y `_meta/vocab_materia/` (M80). Correcciones medidas contra la secretaría de sjconsulta: 48 fallos a `salud`, 32 a `tributario`, 10 a `previsional` y 82 sin clasificar a `penal`. Cambian 173 fallos, solo en `csjn_casos_materia.csv`. `CODEBOOK.md` 6.0→6.1.
 - `derivar_dictamen.py` v1.0 (nuevo) y `output/parser/csjn_casos_dictamen.csv` (nuevo, 5.894 filas, 4 columnas; M81, D11): qué dice el dispositivo sobre el dictamen, cómo lo usa la mayoría y si el resultado lo sigue. `correr_pipeline.py` 1.5, `check_regresion.py` 2.1 y `generar_manifiesto.py` 1.13 lo suman a la cadena, al golden y al sello, que pasa a 69 artefactos. Los otros diez CSV no cambian. `CODEBOOK.md` 5.22→6.0.
 - `parser.py` v49.1→49.2 (mismo schema; B024, OK del operador después del PoC). `wc_mayoria` y `word_count` dejan de contar los sumarios del editor impresos antes de la sentencia: 3.941 entradas, mediana 706→436. Las cifras de extensión anteriores no sirven para comparar años. Ninguna otra columna cambia. `CODEBOOK.md` 5.21→5.22.
