@@ -71,7 +71,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.13"  # H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
+__version__ = "1.14"  # H250: suma extraer_voces.py, csjn_casos_voces.csv y vocab_voces.csv (M86). 1.13: H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
 
 # csjn_casos.csv tiene campos de texto grandes (considerando_text). Subimos el
 # límite de campo de csv a un valor amplio pero seguro en Windows (sys.maxsize
@@ -101,6 +101,7 @@ PIPELINE_SCRIPTS = [
     "derivar_dictamen.py",   # M81 (H250): uso del dictamen (consume recursos)
     "extraer_epilogos.py",   # M29: extrae la zona epílogo del .md (insumo de partes)
     "derivar_partes.py",     # M29: deriva recurrente/recurrido + rol del epílogo
+    "extraer_voces.py",      # M86 (H250): voces de los sumarios (insumo de materia)
     "extraer_normas.py",     # M59 (H209): sidecar caso x norma x ambito (insumo de materia)
     # capa-deriver: módulos fuente-única que importa derivar_recursos. Su lógica no
     # cuelga de la versión del deriver, así que se sellan aparte (gap de provenance
@@ -112,8 +113,8 @@ PIPELINE_SCRIPTS = [
 ]
 
 # ── Capa C: artefactos del pipeline. (ruta relativa a output/, generador) ────
-# inputs = intermedios de la cadena; outputs = los once CSV canónicos finales
-# (9->10 en H209: +csjn_casos_normas.csv, M59; 10->11 en H250: +csjn_casos_dictamen.csv, M81).
+# inputs = intermedios de la cadena; outputs = los doce CSV canónicos finales
+# (9->10 en H209: +csjn_casos_normas.csv, M59; 10->11 en H250: +csjn_casos_dictamen.csv, M81; 11->12 en H250: +csjn_casos_voces.csv, M86).
 # Allow-list explícita a propósito (no glob): excluye BASELINE/_manifest.json,
 # y si falta un canónico el script grita en vez de manifestar parcial en silencio.
 # El corpus crudo NO va acá: se deriva de source_file (ver fuentes_corpus()).
@@ -129,6 +130,7 @@ OUTPUTS = [
     ("parser/csjn_casos_votos.csv",             "parser.py"),
     ("parser/csjn_casos_zonas.csv",             "parser.py"),
     ("parser/csjn_casos_editorial.csv",         "parser.py"),
+    ("parser/csjn_casos_voces.csv",             "extraer_voces.py"), # M86 (H250)
     ("parser/csjn_casos_materia.csv",           "derivar_materia.py"),
     ("parser/csjn_casos_recursos.csv",          "derivar_recursos.py"),
     ("parser/csjn_casos_epilogo.csv",           "extraer_epilogos.py"),
@@ -149,6 +151,7 @@ VOCABULARIOS = [
     "vocab_partes.csv",
     "vocab_objeto.csv",
     "vocab_coocurrencia.csv",
+    "vocab_voces.csv",       # M86 (H250)
 ]
 
 # ── Capa C'': tablas de jueces que lee parser.py (H244-22) ─────────────────

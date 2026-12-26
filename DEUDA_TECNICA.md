@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 151 archivos en `deuda/` (95 abiertas, 11 diseñadas, 29 parciales, 5 en validación, 11 diferidas).
+- Deuda abierta: 152 archivos en `deuda/` (95 abiertas, 11 diseñadas, 29 parciales, 6 en validación, 11 diferidas).
 - Sin verificar: 46 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (44)
+### Tocan la tesis (45)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -145,8 +145,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 20 filas en 14 fallos en el candado por juez (parser 47.3; eran 36 en 25) (v47.3, H244-22) |  |  |
 | [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  |  |
 | [M71](deuda/M71.md) | Control de palabras: la suma de `wc_voto` de los votos distintos de un fallo tiene que dar `wc_votos` | abierta | `wc_voto`, `wc_votos` | cierra en 2.194 de 2.201 fallos con votos separados (v47.13); no cierran 7, en la línea de base del candado (v47.2, H244) |  |  |
-| [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 830 fallos sin materia de 5.136 clasificables (v49.2, H250) | D17 |  |
+| [M80](deuda/M80.md) | Materia (y su proyección a la secretaría de origen) | parcial | `materia`, `materia_capa`, `materia_fuente` | 572 fallos sin materia de 5.136 clasificables (v49.2, H250) | D17 |  |
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | en_validacion | `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen`, `dictamen_presente`, `dictamen_text` | 2.094 fallos que remiten al dictamen de 5.737; 96 % de acierto contra las dos fuentes de control (v49.2, H250) |  |  |
+| [M86](deuda/M86.md) | Voces de los sumarios impresos: archivo propio y uso en la materia | en_validacion | `voz`, `detalle`, `orden`, `materia`, `materia_capa`, `materia_fuente` | 12.293 voces de 5.375 fallos de 5.737 (v49.2, H250) |  |  |
 
 ### Bloquean republicar y no tocan la tesis (2)
 
@@ -307,7 +308,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (20)
+### Códigos y nombres que ahora están dentro de otra deuda (21)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -333,3 +334,4 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | parse_parte — frente consolidado | [M29](deuda/M29.md) |
 | post-B010 | [M82](deuda/M82.md) |
 | Referencia: taxonomía oficial CSJN (Anuario Estadístico 2025) | [M64](deuda/M64.md) |
+| voces de los sumarios | [M86](deuda/M86.md) |

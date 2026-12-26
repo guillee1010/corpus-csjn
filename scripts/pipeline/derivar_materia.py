@@ -71,7 +71,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-__version__ = "4.3"  # H250 (M80): indicadores de carátula aprendidos y medidos contra la secretaría de sjconsulta (consumo, salud, penal tributario y aduanero, extradición, universidades, familia y otros); solo cambian vocab_objeto.csv y REFINA_DESDE. 4.2: H250 (M80): correcciones medidas contra la secretaría de sjconsulta. Tiers nuevos en vocab_objeto.csv, refina (salud, fiscal y cajas previsionales sobre la carátula) y residual (penal, solo sin_ancla); ley 24.901 pasa a salud. 4.1: H211 (M58 paso 2): TIER DICTAMEN (MINOR: recall acotado y medido, precedente H172/H181; ejecuta la reserva lectura_dictamen de M49) — clasificar_dictamen corre SOLO sobre el residuo sin_ancla de clasificar_capa2 (conflicto_capa2 NO entra: la evidencia H208 es del pool sin_ancla; desempate por dictamen = unidad futura). Canales norma+kw solamente (partes/objeto/provincia leen la caratula del caso propio, ya agotada). Gates dictados por la estructura del error H208 (spot-check 35 ~80%): norma = ancla fuerte 13/13 TP; kw sin norma exige >=2 votos (kw solitaria = los 4 FP, afuera por construccion); empate en la cima = None (sin co-ocurrencia: H115 calibrada sobre texto del caso propio). Insumos: dictamen_text (textos.csv, parser >= 38.0, REQUIRED) + sidecar normas ambito=dictamen AND tipo=ley (doble filtro propio, espejo del de considerando; requiere extraer_normas >= 1.1). materia_fuente con procedencia: dictamen:norma:24240(1) / dictamen:kw+norma:NUM(n) / dictamen:kw(n). CANDADO M1: diff contra el sellado H211 = SOLO altas ("",sin_clasificar,sin_ancla) -> (mat,lectura_dictamen,dictamen:*); rinde esperado ~215 (H208, vocabulario vigente); adjudicar muestra ANTES de re-sello. Reporte: lectura_dictamen en cobertura (cuenta como clasificada) + tabla de materias del tier. // H210 (M49): RENAME SEMANTICO de materia_capa (MAJOR: valores publicados) — capa1->lectura_tribunal · capa1_refinado->lectura_tribunal_refinada · capa2->lectura_texto · pendiente_capa2->sin_clasificar; terminales intactas (originaria/sui_generis/residual/no_aplica); lectura_dictamen RESERVADO M58; materia_fuente INTACTA (incl. prefijo historico conflicto_capa2:); mapeo 1:1 = MAPEO_M49 (fuente unica — lo importa verificar_m49.py); nomenclatura interna TIER 1/3 -> router de partes / motor de co-ocurrencia (solo comentarios). Candado: CSV identico salvo materia_capa mapeada 1:1 (cross-tab exacta contra MAPEO_M49, cero pares fuera). // H209 (M59 paso 1): REFACTOR BYTE-IDENTICO — el canal norma de clasificar_capa2 deja de correr RE_LEY sobre el considerando y consume el sidecar csjn_casos_normas.csv (etapa previa extraer_normas.py; filtro ambito=considerando AND tipo=ley, doble filtro explicito para que ampliaciones futuras del sidecar no entren en silencio). RE_LEY movida a extraer_normas.py (unico consumidor historico). Candado: csjn_casos_materia.csv byte-identico (sha sellado H207), patron M52/H198. CLI nueva --normas. // 3.2 H115 TIER 3 motor de co-ocurrencia: vocab_coocurrencia.csv (reglas dato (A,B)->materia con excluye y ambito por senal); desambiguar_co_ocurrencia desempata conflicto_capa2 y rescata sin_ancla ANTES del trigger CA. Reglas: tributario_disfrazado, corralito_emergencia(->CA, gt14/14), accion_civil_accidente, indemniz_despido, danos_transito, salud_amparo. Relabel originaria (pendiente_capa3 -> 'originaria', categoria terminal; cobertura sobre universo clasificable=fallos-originaria). Familia->civil_comercial via objeto-anclas. // 3.1 H114 REFINAMIENTO CAPA1: override CA->tributario por autoridad fiscal. // 3.0 H114: TIER 1 router de partes -> CA + anclas. // 2.1 H113: capa objeto. // 2.0: capa 2 vocabularios ADITIVA. // H112: capa 1.
+__version__ = "5.0"  # H250 (M86): capa nueva lectura_voz, que lee las voces de los sumarios (csjn_casos_voces.csv, vocab_voces.csv). Clasifica lo que queda sin materia y corrige cuatro pares medidos contra la secretaría (VOZ_CORRIGE). 4.3: H250 (M80): indicadores de carátula aprendidos y medidos contra la secretaría de sjconsulta (consumo, salud, penal tributario y aduanero, extradición, universidades, familia y otros); solo cambian vocab_objeto.csv y REFINA_DESDE. 4.2: H250 (M80): correcciones medidas contra la secretaría de sjconsulta. Tiers nuevos en vocab_objeto.csv, refina (salud, fiscal y cajas previsionales sobre la carátula) y residual (penal, solo sin_ancla); ley 24.901 pasa a salud. 4.1: H211 (M58 paso 2): TIER DICTAMEN (MINOR: recall acotado y medido, precedente H172/H181; ejecuta la reserva lectura_dictamen de M49) — clasificar_dictamen corre SOLO sobre el residuo sin_ancla de clasificar_capa2 (conflicto_capa2 NO entra: la evidencia H208 es del pool sin_ancla; desempate por dictamen = unidad futura). Canales norma+kw solamente (partes/objeto/provincia leen la caratula del caso propio, ya agotada). Gates dictados por la estructura del error H208 (spot-check 35 ~80%): norma = ancla fuerte 13/13 TP; kw sin norma exige >=2 votos (kw solitaria = los 4 FP, afuera por construccion); empate en la cima = None (sin co-ocurrencia: H115 calibrada sobre texto del caso propio). Insumos: dictamen_text (textos.csv, parser >= 38.0, REQUIRED) + sidecar normas ambito=dictamen AND tipo=ley (doble filtro propio, espejo del de considerando; requiere extraer_normas >= 1.1). materia_fuente con procedencia: dictamen:norma:24240(1) / dictamen:kw+norma:NUM(n) / dictamen:kw(n). CANDADO M1: diff contra el sellado H211 = SOLO altas ("",sin_clasificar,sin_ancla) -> (mat,lectura_dictamen,dictamen:*); rinde esperado ~215 (H208, vocabulario vigente); adjudicar muestra ANTES de re-sello. Reporte: lectura_dictamen en cobertura (cuenta como clasificada) + tabla de materias del tier. // H210 (M49): RENAME SEMANTICO de materia_capa (MAJOR: valores publicados) — capa1->lectura_tribunal · capa1_refinado->lectura_tribunal_refinada · capa2->lectura_texto · pendiente_capa2->sin_clasificar; terminales intactas (originaria/sui_generis/residual/no_aplica); lectura_dictamen RESERVADO M58; materia_fuente INTACTA (incl. prefijo historico conflicto_capa2:); mapeo 1:1 = MAPEO_M49 (fuente unica — lo importa verificar_m49.py); nomenclatura interna TIER 1/3 -> router de partes / motor de co-ocurrencia (solo comentarios). Candado: CSV identico salvo materia_capa mapeada 1:1 (cross-tab exacta contra MAPEO_M49, cero pares fuera). // H209 (M59 paso 1): REFACTOR BYTE-IDENTICO — el canal norma de clasificar_capa2 deja de correr RE_LEY sobre el considerando y consume el sidecar csjn_casos_normas.csv (etapa previa extraer_normas.py; filtro ambito=considerando AND tipo=ley, doble filtro explicito para que ampliaciones futuras del sidecar no entren en silencio). RE_LEY movida a extraer_normas.py (unico consumidor historico). Candado: csjn_casos_materia.csv byte-identico (sha sellado H207), patron M52/H198. CLI nueva --normas. // 3.2 H115 TIER 3 motor de co-ocurrencia: vocab_coocurrencia.csv (reglas dato (A,B)->materia con excluye y ambito por senal); desambiguar_co_ocurrencia desempata conflicto_capa2 y rescata sin_ancla ANTES del trigger CA. Reglas: tributario_disfrazado, corralito_emergencia(->CA, gt14/14), accion_civil_accidente, indemniz_despido, danos_transito, salud_amparo. Relabel originaria (pendiente_capa3 -> 'originaria', categoria terminal; cobertura sobre universo clasificable=fallos-originaria). Familia->civil_comercial via objeto-anclas. // 3.1 H114 REFINAMIENTO CAPA1: override CA->tributario por autoridad fiscal. // 3.0 H114: TIER 1 router de partes -> CA + anclas. // 2.1 H113: capa objeto. // 2.0: capa 2 vocabularios ADITIVA. // H112: capa 1.
 
 # csjn_casos_textos.csv tiene considerando_text completo (post-split #1). Subir
 # el limite de campo csv a un valor amplio pero seguro en Windows.
@@ -117,6 +117,7 @@ MAPEO_M49 = {
 # del tier dictamen (prioridad minima: corre SOLO sobre el residuo sin_ancla
 # de clasificar_capa2; ningun caso ya clasificado puede cambiar, candado M1).
 CAPA_DICTAMEN = "lectura_dictamen"
+CAPA_VOZ = "lectura_voz"   # H250 (M86): voces de los sumarios impresos en el tomo
 
 
 def _norm(s: str) -> str:
@@ -295,6 +296,7 @@ def cargar_vocabularios(vocab_dir: Path) -> dict:
     coocur.sort(key=lambda d: d["prioridad"])
     return {"indice": indice, "kw": kw, "partes": partes, "objeto": objeto,
             "refina": _tier("refina"), "residual": _tier("residual"),
+            "voces": [(r["voz"], _norm(r["detalle"]), r["materia"]) for r in _leer_csv(vocab_dir / "vocab_voces.csv")],
             "triggers": triggers, "desambig": desambig, "coocur": coocur,
             # subconjunto de parte-anclas que mapean a tributario: insumo del
             # refinamiento capa1 (autoridades fiscales AFIP/DGI/DGA/ARBA/AGIP/DGR).
@@ -370,6 +372,36 @@ def refinar_por_caratula(materia: str, capa: str, fuente: str, caratula: str, no
         for rx, mat in vocab["residual"]:
             if rx.search(c):
                 return (mat, CAPA_TEXTO, "caratula:residual")
+    return (materia, capa, fuente)
+
+
+# ============================================================================
+# VOCES DE LOS SUMARIOS (H250, M86)
+# ============================================================================
+# Pares en los que la voz le gana a la materia inferida, porque ahí la secretaría
+# le dio la razón a la voz: {materia que dice la voz: {materias que corrige}}.
+VOZ_CORRIGE = {
+    "tributario":                {"contencioso_administrativo"},
+    "electoral":                 {"contencioso_administrativo"},
+    "salud":                     {"laboral"},
+    "contencioso_administrativo": {"penal"},
+}
+
+
+def leer_voz(voces: list[tuple[str, str]], tabla: list[tuple[str, str, str]]) -> tuple[str, int]:
+    """(materia, cuántas voces la dicen). Solo si todas las voces de la tabla coinciden."""
+    votos = Counter(mat for voz, detalle, mat in tabla
+                    if any(v == voz and detalle in d for v, d in voces))
+    return votos.most_common(1)[0] if len(votos) == 1 else ("", 0)
+
+
+def refinar_por_voz(materia: str, capa: str, fuente: str, voces: list[tuple[str, str]],
+                    vocab: dict) -> tuple[str, str, str]:
+    if capa not in (CAPA_TRIBUNAL, CAPA_TRIBUNAL_REFINADA, CAPA_TEXTO, CAPA_DICTAMEN, SIN_CLASIFICAR):
+        return (materia, capa, fuente)
+    mat, n = leer_voz(voces, vocab["voces"])
+    if mat and (capa == SIN_CLASIFICAR or materia in VOZ_CORRIGE.get(mat, ())):
+        return (mat, CAPA_VOZ, f"voz({n})")
     return (materia, capa, fuente)
 
 
@@ -504,7 +536,7 @@ def clasificar_dictamen(dictamen: str, vocab: dict, normas: set[str]
 # ============================================================================
 # Orquestacion
 # ============================================================================
-def derivar(input_path: Path, textos_path: Path, normas_path: Path,
+def derivar(input_path: Path, textos_path: Path, normas_path: Path, voces_path: Path,
             output_path: Path, vocab_dir: Path) -> dict:
     if not input_path.exists():
         sys.exit(f"[FATAL] no existe el input: {input_path}")
@@ -550,6 +582,12 @@ def derivar(input_path: Path, textos_path: Path, normas_path: Path,
                 # M58 paso 2 (H211): insumo del tier dictamen, doble filtro propio.
                 normas_dict.setdefault(r["caso_id_canonico"], set()).add(r["norma"])
 
+    if not voces_path.exists():
+        sys.exit(f"[FATAL] no existe el archivo de voces: {voces_path} (correr antes extraer_voces.py)")
+    voces: dict[str, list[tuple[str, str]]] = {}
+    for r in _leer_csv(voces_path):
+        voces.setdefault(r["caso_id_canonico"], []).append((r["voz"], _norm(r["detalle"])))
+
     vocab = cargar_vocabularios(vocab_dir)
 
     salida = []
@@ -588,6 +626,7 @@ def derivar(input_path: Path, textos_path: Path, normas_path: Path,
 
         materia, capa, fuente = refinar_por_caratula(
             materia, capa, fuente, caratula, normas_cons.get(cid, _vacio), vocab)
+        materia, capa, fuente = refinar_por_voz(materia, capa, fuente, voces.get(cid, []), vocab)
 
         salida.append({
             "caso_id_canonico": cid,
@@ -630,18 +669,18 @@ def _reporte(stats: dict, fallos: int) -> None:
     print(f"  originaria (terminal, fuera del denominador): {originaria}")
     print(f"  universo clasificable (fallos - originaria): {clasificable}")
     clasificadas = (cov.get(CAPA_TRIBUNAL, 0) + cov.get(CAPA_TRIBUNAL_REFINADA, 0)
-                    + cov.get(CAPA_TEXTO, 0) + cov.get(CAPA_DICTAMEN, 0))
+                    + cov.get(CAPA_TEXTO, 0) + cov.get(CAPA_DICTAMEN, 0) + cov.get(CAPA_VOZ, 0))
     if clasificable:
         print(f"  COBERTURA: {clasificadas}/{clasificable} = "
               f"{100*clasificadas/clasificable:.1f}%")
     print("\n  === cobertura (capas) ===")
-    orden = [CAPA_TRIBUNAL, CAPA_TRIBUNAL_REFINADA, CAPA_TEXTO, CAPA_DICTAMEN,
+    orden = [CAPA_TRIBUNAL, CAPA_TRIBUNAL_REFINADA, CAPA_TEXTO, CAPA_DICTAMEN, CAPA_VOZ,
              SIN_CLASIFICAR,
              "originaria", "sui_generis", "residual", "no_aplica"]
     for k in orden:
         v = cov.get(k, 0)
         base = clasificable if k in (CAPA_TRIBUNAL, CAPA_TRIBUNAL_REFINADA, CAPA_TEXTO,
-                                     CAPA_DICTAMEN, SIN_CLASIFICAR) else fallos
+                                     CAPA_DICTAMEN, CAPA_VOZ, SIN_CLASIFICAR) else fallos
         if k == "no_aplica":
             base = stats["n"]
         pct = f"({100*v/base:5.1f}%)" if base else ""
@@ -669,13 +708,15 @@ def main(argv: list[str] | None = None) -> int:
                     help=f"sidecar de textos, considerando (default: {DEFAULT_TEXTOS})")
     ap.add_argument("--normas", type=Path, default=DEFAULT_NORMAS,
                     help=f"sidecar de normas citadas, M59 (default: {DEFAULT_NORMAS})")
+    ap.add_argument("--voces", type=Path, default=DEFAULT_NORMAS.with_name("csjn_casos_voces.csv"),
+                    help="voces de los sumarios, M86 (sale de extraer_voces.py)")
     ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
                     help=f"sidecar de salida (default: {DEFAULT_OUTPUT})")
     ap.add_argument("--vocab-dir", type=Path, default=VOCAB_DIR_DEFAULT,
                     help=f"vocabularios controlados (default: {VOCAB_DIR_DEFAULT})")
     args = ap.parse_args(argv)
 
-    stats = derivar(args.input, args.textos, args.normas, args.output,
+    stats = derivar(args.input, args.textos, args.normas, args.voces, args.output,
                     args.vocab_dir)
     fallos = stats["n"] - stats["cobertura"].get("no_aplica", 0)
     _reporte(stats, fallos)

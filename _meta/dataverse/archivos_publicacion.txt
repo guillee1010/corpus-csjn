@@ -13,6 +13,7 @@ output/parser/csjn_casos.csv
 output/parser/csjn_casos_editorial.csv
 output/parser/csjn_casos_epilogo.csv
 output/parser/csjn_casos_materia.csv
+output/parser/csjn_casos_voces.csv
 output/parser/csjn_casos_normas.csv
 output/parser/csjn_casos_partes.csv
 output/parser/csjn_casos_recursos.csv
@@ -88,6 +89,7 @@ _meta/jueces/is_full_bench_vacio.csv
 _meta/jueces/jueces_csjn.csv
 _meta/vocab_materia/indice_normas.csv
 _meta/vocab_materia/vocab_coocurrencia.csv
+_meta/vocab_materia/vocab_voces.csv
 _meta/vocab_materia/vocab_keywords.csv
 _meta/vocab_materia/vocab_objeto.csv
 _meta/vocab_materia/vocab_partes.csv
@@ -103,6 +105,7 @@ scripts/pipeline/derivar_materia.py
 scripts/pipeline/derivar_partes.py
 scripts/pipeline/derivar_recursos.py
 scripts/pipeline/derivar_dictamen.py
+scripts/pipeline/extraer_voces.py
 scripts/pipeline/detectar_paginas.py
 scripts/pipeline/extraer_epilogos.py
 scripts/pipeline/extraer_normas.py

@@ -22075,3 +22075,9 @@ Estado final: parser v49.2, derivar_materia 4.2, CODEBOOK 6.1. Sigue la vía con
 El operador observó que faltaban buenos indicadores y que la secretaría permitía encontrarlos leyendo los mal encasillados. Se aprendieron en la mitad de los fallos y se probaron en la otra. Fijó además que lo penal tributario y lo penal aduanero son penal. Cambian 253 fallos y los sin clasificar bajan a 830. En los tomos 329 a 333 la carátula trae casi siempre solo el nombre de la parte; ahí el camino es el texto del fallo, probado y sin aplicar. Detalle en M80.
 
 Estado final: parser v49.2, derivar_materia 4.3, CODEBOOK 6.2.
+
+### H250-08 — Voces de los sumarios, doce CSV
+
+Buscando indicadores para los fallos sin materia aparecieron las voces que la Secretaría de Jurisprudencia imprime sobre cada sumario. Están en el 94 % de los fallos y no se usaban. El operador propuso cruzarlas con la secretaría, y ese cruce armó la tabla de voces por materia. Se descartó un modelo entrenado con el texto porque no se puede explicar y porque su mejor señal penal era la firma del dictamen. Cambian 296 fallos y los sin materia bajan de 830 a 572. Los años 2006 a 2009, sin secretaría, tienen ahora un control externo, con 85 % de coincidencia. Detalle en M86.
+
+Estado final: parser v49.2, derivar_materia 5.0, extraer_voces 1.0, doce CSV, CODEBOOK 7.0, manifiesto de 71 artefactos.

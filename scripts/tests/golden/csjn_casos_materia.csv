@@ -13,8 +13,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p59,,originaria,originaria
 329_p78,,originaria,originaria
 329_p80,,sin_clasificar,sin_ancla
-329_p83,,sin_clasificar,sin_ancla
-329_p85,,sin_clasificar,sin_ancla
+329_p83,penal,lectura_voz,voz(1)
+329_p85,penal,lectura_voz,voz(1)
 329_p88,previsional,lectura_tribunal,regla:seguridad social
 329_p94,tributario,lectura_texto,norma:11683+objeto(2)
 329_p117,penal,lectura_tribunal,regla:oral en lo criminal
@@ -42,7 +42,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p218,,originaria,originaria
 329_p222,contencioso_administrativo,lectura_texto,provincia:ca
 329_p224,,originaria,originaria
-329_p229,,sin_clasificar,sin_ancla
+329_p229,penal,lectura_voz,voz(1)
 329_p231,penal,lectura_texto,kw(1)
 329_p234,laboral,lectura_texto,norma:23551(1)
 329_p237,previsional,lectura_texto,norma:24241+parte(2)
@@ -100,7 +100,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p553,,originaria,originaria
 329_p560,,originaria,originaria
 329_p565,civil_comercial,lectura_texto,kw(1)
-329_p568,,sin_clasificar,sin_ancla
+329_p568,penal,lectura_voz,voz(1)
 329_p570,tributario,lectura_texto,kw(1)
 329_p573,previsional,lectura_tribunal,regla:seguridad social
 329_p576,previsional,lectura_tribunal,regla:seguridad social
@@ -114,7 +114,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p624,tributario,lectura_tribunal_refinada,refinamiento:caratula
 329_p629,contencioso_administrativo,lectura_texto,provincia:ca
 329_p634,laboral,lectura_dictamen,dictamen:kw+norma:20744+norma:23551(3)
-329_p639,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+329_p639,tributario,lectura_voz,voz(1)
 329_p646,civil_comercial,lectura_texto,objeto(1)
 329_p669,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 329_p679,,sin_clasificar,sin_ancla
@@ -143,8 +143,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p809,,originaria,originaria
 329_p833,,originaria,originaria
 329_p838,contencioso_administrativo,lectura_texto,provincia:ca
-329_p840,,sin_clasificar,sin_ancla
-329_p845,,sin_clasificar,sin_ancla
+329_p840,penal,lectura_voz,voz(2)
+329_p845,penal,lectura_voz,voz(1)
 329_p847,,sin_clasificar,sin_ancla
 329_p851,,originaria,originaria
 329_p857,,sin_clasificar,sin_ancla
@@ -188,7 +188,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1035,,sin_clasificar,sin_ancla
 329_p1040,laboral,lectura_texto,caratula:residual
 329_p1045,constitucional,lectura_texto,objeto(1)
-329_p1049,,sin_clasificar,sin_ancla
+329_p1049,civil_comercial,lectura_voz,voz(1)
 329_p1053,penal,lectura_tribunal,regla:penal economico
 329_p1066,contencioso_administrativo,lectura_texto,caratula:residual
 329_p1092,previsional,lectura_tribunal,regla:seguridad social
@@ -198,9 +198,9 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1219,penal,lectura_tribunal,regla:casacion penal
 329_p1224,contencioso_administrativo,lectura_texto,provincia:ca
 329_p1226,contencioso_administrativo,lectura_texto,provincia:ca
-329_p1236,,sin_clasificar,sin_ancla
+329_p1236,civil_comercial,lectura_voz,voz(1)
 329_p1241,,sin_clasificar,sin_ancla
-329_p1243,,sin_clasificar,sin_ancla
+329_p1243,civil_comercial,lectura_voz,voz(1)
 329_p1245,penal,lectura_tribunal_refinada,refinamiento:caratula
 329_p1301,laboral,lectura_tribunal,regla:\bdel trabajo\b
 329_p1303,,sin_clasificar,sin_ancla
@@ -215,18 +215,18 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1328,,sin_clasificar,sin_ancla
 329_p1330,,originaria,originaria
 329_p1332,penal,lectura_texto,kw(1)
-329_p1336,,sin_clasificar,sin_ancla
-329_p1338,,sin_clasificar,sin_ancla
-329_p1341,,sin_clasificar,sin_ancla
+329_p1336,penal,lectura_voz,voz(1)
+329_p1338,penal,lectura_voz,voz(1)
+329_p1341,penal,lectura_voz,voz(1)
 329_p1343,penal,lectura_texto,kw(1)
 329_p1348,tributario,lectura_texto,parte(1)
 329_p1350,tributario,lectura_texto,objeto+parte(2)
 329_p1375,,sin_clasificar,sin_ancla
 329_p1377,,sin_clasificar,sin_ancla
 329_p1380,contencioso_administrativo,lectura_texto,provincia:ca
-329_p1383,,sin_clasificar,sin_ancla
+329_p1383,penal,lectura_voz,voz(1)
 329_p1385,,originaria,originaria
-329_p1389,,sin_clasificar,sin_ancla
+329_p1389,previsional,lectura_voz,voz(1)
 329_p1391,contencioso_administrativo,lectura_texto,provincia:ca
 329_p1397,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p1399,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -262,7 +262,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1626,,sin_clasificar,sin_ancla
 329_p1628,,sin_clasificar,sin_ancla
 329_p1631,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-329_p1638,,sin_clasificar,sin_ancla
+329_p1638,salud,lectura_voz,voz(1)
 329_p1655,,sin_clasificar,sin_ancla
 329_p1661,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p1669,,sin_clasificar,sin_ancla
@@ -278,14 +278,14 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1703,contencioso_administrativo,lectura_texto,norma:21499(1)
 329_p1714,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 329_p1715,civil_comercial,lectura_tribunal,regla:civil y comercial federal
-329_p1723,,sin_clasificar,sin_ancla
+329_p1723,contencioso_administrativo,lectura_voz,voz(1)
 329_p1756,penal,lectura_texto,kw(1)
 329_p1758,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p1762,cambiario,lectura_texto,parte(1)
 329_p1767,cambiario,lectura_texto,parte(1)
 329_p1779,penal,lectura_tribunal,regla:casacion penal
 329_p1787,tributario,lectura_texto,parte(1)
-329_p1794,,sin_clasificar,sin_ancla
+329_p1794,penal,lectura_voz,voz(1)
 329_p1805,contencioso_administrativo,lectura_texto,provincia:ca
 329_p1812,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 329_p1821,penal,lectura_texto,caratula:residual
@@ -303,14 +303,14 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p1875,,originaria,originaria
 329_p1881,,originaria,originaria
 329_p1898,,originaria,originaria
-329_p1905,,sin_clasificar,sin_ancla
-329_p1908,,sin_clasificar,sin_ancla
+329_p1905,penal,lectura_voz,voz(2)
+329_p1908,penal,lectura_voz,voz(1)
 329_p1910,,originaria,originaria
-329_p1912,,sin_clasificar,sin_ancla
-329_p1915,,sin_clasificar,sin_ancla
-329_p1917,,sin_clasificar,sin_ancla
-329_p1921,,sin_clasificar,sin_ancla
-329_p1924,,sin_clasificar,sin_ancla
+329_p1912,penal,lectura_voz,voz(1)
+329_p1915,penal,lectura_voz,voz(1)
+329_p1917,penal,lectura_voz,voz(1)
+329_p1921,penal,lectura_voz,voz(1)
+329_p1924,penal,lectura_voz,voz(1)
 329_p1928,previsional,lectura_tribunal,regla:seguridad social
 329_p1930,previsional,lectura_texto,norma:22955+parte(2)
 329_p1933,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
@@ -346,11 +346,11 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2115,,originaria,originaria
 329_p2121,,originaria,originaria
 329_p2125,contencioso_administrativo,lectura_texto,provincia:ca
-329_p2130,,sin_clasificar,sin_ancla
+329_p2130,penal,lectura_voz,voz(2)
 329_p2133,,sin_clasificar,sin_ancla
-329_p2136,,sin_clasificar,sin_ancla
+329_p2136,penal,lectura_voz,voz(1)
 329_p2139,penal,lectura_texto,kw(1)
-329_p2142,,sin_clasificar,sin_ancla
+329_p2142,penal,lectura_voz,voz(1)
 329_p2144,,sin_clasificar,sin_ancla
 329_p2146,previsional,lectura_tribunal,regla:seguridad social
 329_p2149,previsional,lectura_tribunal,regla:seguridad social
@@ -379,11 +379,11 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2231,,originaria,originaria
 329_p2240,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2244,,sin_clasificar,sin_ancla
-329_p2248,,sin_clasificar,sin_ancla
+329_p2248,penal,lectura_voz,voz(1)
 329_p2251,previsional,lectura_texto,parte(1)
-329_p2253,,sin_clasificar,sin_ancla
+329_p2253,laboral,lectura_voz,voz(1)
 329_p2256,penal,lectura_dictamen,dictamen:kw+norma:23737(2)
-329_p2258,,sin_clasificar,sin_ancla
+329_p2258,penal,lectura_voz,voz(1)
 329_p2261,previsional,lectura_tribunal,regla:seguridad social
 329_p2263,penal,lectura_texto,caratula:residual
 329_p2265,penal,lectura_tribunal,regla:casacion penal
@@ -395,8 +395,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2312,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2314,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2316,,originaria,originaria
-329_p2342,,sin_clasificar,sin_ancla
-329_p2344,,sin_clasificar,sin_ancla
+329_p2342,penal,lectura_voz,voz(1)
+329_p2344,penal,lectura_voz,voz(1)
 329_p2347,previsional,lectura_tribunal,regla:seguridad social
 329_p2351,previsional,lectura_tribunal,regla:seguridad social
 329_p2355,previsional,lectura_texto,parte(1)
@@ -425,7 +425,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2511,tributario,lectura_tribunal_refinada,refinamiento:caratula
 329_p2523,penal,lectura_texto,norma:24767(1)
 329_p2532,,sin_clasificar,sin_ancla
-329_p2539,,sin_clasificar,sin_ancla
+329_p2539,consumo,lectura_voz,voz(1)
 329_p2547,,sin_clasificar,sin_ancla
 329_p2552,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2563,contencioso_administrativo,lectura_texto,provincia:ca
@@ -448,7 +448,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2649,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p2655,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p2659,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-329_p2667,,sin_clasificar,sin_ancla
+329_p2667,laboral,lectura_voz,voz(1)
 329_p2672,,sin_clasificar,sin_ancla
 329_p2674,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p2680,,originaria,originaria
@@ -469,19 +469,19 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2761,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2764,,originaria,originaria
 329_p2779,tributario,lectura_texto,kw(1)
-329_p2781,,sin_clasificar,sin_ancla
-329_p2784,,sin_clasificar,sin_ancla
+329_p2781,penal,lectura_voz,voz(1)
+329_p2784,civil_comercial,lectura_voz,voz(1)
 329_p2787,contencioso_administrativo,lectura_texto,provincia:ca
 329_p2790,,sin_clasificar,sin_ancla
-329_p2793,,sin_clasificar,sin_ancla
+329_p2793,penal,lectura_voz,voz(2)
 329_p2796,,sin_clasificar,sin_ancla
-329_p2800,,sin_clasificar,sin_ancla
+329_p2800,civil_comercial,lectura_voz,voz(1)
 329_p2802,,sin_clasificar,sin_ancla
-329_p2805,,sin_clasificar,sin_ancla
-329_p2808,,sin_clasificar,sin_ancla
+329_p2805,civil_comercial,lectura_voz,voz(1)
+329_p2808,penal,lectura_voz,voz(1)
 329_p2810,,sin_clasificar,sin_ancla
 329_p2815,penal,lectura_texto,kw(1)
-329_p2817,,sin_clasificar,sin_ancla
+329_p2817,penal,lectura_voz,voz(1)
 329_p2819,,sin_clasificar,sin_ancla
 329_p2823,,sin_clasificar,sin_ancla
 329_p2825,previsional,lectura_tribunal,regla:seguridad social
@@ -507,8 +507,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2910,penal,lectura_tribunal,regla:criminal y correccional
 329_p2911,,originaria,originaria
 329_p2916,contencioso_administrativo,lectura_texto,provincia:ca
-329_p2920,,sin_clasificar,sin_ancla
-329_p2922,,sin_clasificar,sin_ancla
+329_p2920,penal,lectura_voz,voz(1)
+329_p2922,civil_comercial,lectura_voz,voz(1)
 329_p2925,,originaria,originaria
 329_p2929,previsional,lectura_tribunal,regla:seguridad social
 329_p2937,previsional,lectura_tribunal,regla:seguridad social
@@ -520,12 +520,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2949,,originaria,originaria
 329_p2965,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p2967,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
-329_p2975,contencioso_administrativo,lectura_texto,provincia:ca
+329_p2975,tributario,lectura_voz,voz(1)
 329_p2985,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p2986,contencioso_administrativo,lectura_texto,caratula:residual
 329_p3006,penal,lectura_texto,kw+objeto(2)
 329_p3019,laboral,lectura_tribunal,regla:\bdel trabajo\b
-329_p3021,penal,lectura_texto,caratula:residual
+329_p3021,contencioso_administrativo,lectura_voz,voz(1)
 329_p3027,,sin_clasificar,sin_ancla
 329_p3034,penal,lectura_texto,objeto(1)
 329_p3046,penal,lectura_texto,objeto(1)
@@ -535,8 +535,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3059,,originaria,originaria
 329_p3065,,originaria,originaria
 329_p3074,,originaria,originaria
-329_p3082,,sin_clasificar,sin_ancla
-329_p3087,,sin_clasificar,sin_ancla
+329_p3082,penal,lectura_voz,voz(1)
+329_p3087,penal,lectura_voz,voz(1)
 329_p3089,previsional,lectura_tribunal,regla:seguridad social
 329_p3100,previsional,lectura_tribunal,regla:seguridad social
 329_p3103,,sin_clasificar,sin_ancla
@@ -556,8 +556,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3176,,originaria,originaria
 329_p3184,contencioso_administrativo,lectura_texto,provincia:ca
 329_p3190,,originaria,originaria
-329_p3196,,sin_clasificar,sin_ancla
-329_p3198,,sin_clasificar,sin_ancla
+329_p3196,penal,lectura_voz,voz(1)
+329_p3198,penal,lectura_voz,voz(1)
 329_p3201,,sin_clasificar,sin_ancla
 329_p3203,previsional,lectura_tribunal,regla:seguridad social
 329_p3207,previsional,lectura_tribunal,regla:seguridad social
@@ -574,9 +574,9 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3403,,originaria,originaria
 329_p3444,,originaria,originaria
 329_p3445,ambiental,lectura_texto,kw+norma:25675(2)
-329_p3450,,sin_clasificar,sin_ancla
-329_p3452,,sin_clasificar,sin_ancla
-329_p3455,,sin_clasificar,sin_ancla
+329_p3450,penal,lectura_voz,voz(1)
+329_p3452,penal,lectura_voz,voz(1)
+329_p3455,penal,lectura_voz,voz(1)
 329_p3457,previsional,lectura_tribunal,regla:seguridad social
 329_p3459,contencioso_administrativo,lectura_texto,provincia:ca
 329_p3464,,sin_clasificar,sin_ancla
@@ -586,13 +586,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3488,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p3493,ambiental,lectura_texto,kw+norma:25675(2)
 329_p3517,contencioso_administrativo,lectura_texto,provincia:ca
-329_p3519,,sin_clasificar,sin_ancla
+329_p3519,penal,lectura_voz,voz(2)
 329_p3522,,sin_clasificar,sin_ancla
-329_p3525,,sin_clasificar,sin_ancla
+329_p3525,penal,lectura_voz,voz(1)
 329_p3528,ambiental,lectura_texto,kw+norma:25675(2)
 329_p3537,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 329_p3542,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
-329_p3546,contencioso_administrativo,lectura_texto,objeto(1)
+329_p3546,tributario,lectura_voz,voz(1)
 329_p3559,laboral,lectura_texto,caratula:residual
 329_p3564,,no_aplica,tipo_entrada=sumario_editorial
 329_p3568,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -620,7 +620,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3806,,originaria,originaria
 329_p3834,,originaria,originaria
 329_p3839,,sin_clasificar,sin_ancla
-329_p3843,,sin_clasificar,sin_ancla
+329_p3843,civil_comercial,lectura_voz,voz(1)
 329_p3846,,sin_clasificar,sin_ancla
 329_p3848,previsional,lectura_tribunal,regla:seguridad social
 329_p3851,previsional,lectura_tribunal,regla:seguridad social
@@ -633,28 +633,28 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p3884,tributario,lectura_texto,kw+norma:11683(2)
 329_p3890,,originaria,originaria
 329_p3894,,originaria,originaria
-329_p3905,,sin_clasificar,sin_ancla
+329_p3905,penal,lectura_voz,voz(1)
 329_p3908,civil_comercial,lectura_texto,kw+norma:24522(2)
 329_p3910,civil_comercial,lectura_texto,kw+norma:24522(2)
 329_p3912,,sin_clasificar,sin_ancla
 329_p3914,previsional,lectura_texto,parte(1)
 329_p3917,,sin_clasificar,sin_ancla
-329_p3925,,sin_clasificar,sin_ancla
+329_p3925,civil_comercial,lectura_voz,voz(1)
 329_p3928,,sin_clasificar,sin_ancla
 329_p3931,civil_comercial,lectura_texto,kw+norma:24522(2)
-329_p3932,,sin_clasificar,sin_ancla
-329_p3935,,sin_clasificar,sin_ancla
-329_p3936,,sin_clasificar,sin_ancla
+329_p3932,penal,lectura_voz,voz(1)
+329_p3935,penal,lectura_voz,voz(1)
+329_p3936,penal,lectura_voz,voz(2)
 329_p3940,ambiental,lectura_texto,norma:24051(1)
-329_p3942,,sin_clasificar,sin_ancla
-329_p3945,,sin_clasificar,sin_ancla
+329_p3942,penal,lectura_voz,voz(1)
+329_p3945,penal,lectura_voz,voz(1)
 329_p3948,penal,lectura_texto,kw(1)
-329_p3951,,sin_clasificar,sin_ancla
-329_p3954,,sin_clasificar,sin_ancla
+329_p3951,penal,lectura_voz,voz(1)
+329_p3954,penal,lectura_voz,voz(1)
 329_p3956,previsional,lectura_tribunal,regla:seguridad social
 329_p3966,civil_comercial,lectura_texto,objeto(1)
 329_p3979,,sin_clasificar,sin_ancla
-329_p3986,,sin_clasificar,sin_ancla
+329_p3986,contencioso_administrativo,lectura_voz,voz(1)
 329_p4007,tributario,lectura_texto,coocur:tributario_disfrazado(desempate)
 329_p4020,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p4026,,sin_clasificar,sin_ancla
@@ -689,14 +689,14 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p4172,,originaria,originaria
 329_p4176,,originaria,originaria
 329_p4178,,originaria,originaria
-329_p4181,,sin_clasificar,sin_ancla
+329_p4181,civil_comercial,lectura_voz,voz(1)
 329_p4184,,sin_clasificar,sin_ancla
 329_p4187,tributario,lectura_texto,parte(1)
-329_p4190,,sin_clasificar,sin_ancla
+329_p4190,penal,lectura_voz,voz(2)
 329_p4194,,sin_clasificar,sin_ancla
-329_p4196,,sin_clasificar,sin_ancla
+329_p4196,penal,lectura_voz,voz(1)
 329_p4199,penal,lectura_texto,kw(1)
-329_p4201,,sin_clasificar,sin_ancla
+329_p4201,penal,lectura_voz,voz(1)
 329_p4203,previsional,lectura_tribunal,regla:seguridad social
 329_p4206,previsional,lectura_tribunal,regla:seguridad social
 329_p4213,contencioso_administrativo,lectura_texto,provincia:ca
@@ -720,17 +720,17 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p4289,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p4306,,sin_clasificar,sin_ancla
 329_p4309,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-329_p4334,,sin_clasificar,sin_ancla
-329_p4337,,sin_clasificar,sin_ancla
+329_p4334,penal,lectura_voz,voz(1)
+329_p4337,penal,lectura_voz,voz(1)
 329_p4339,penal,lectura_texto,kw(1)
-329_p4342,,sin_clasificar,sin_ancla
-329_p4345,,sin_clasificar,sin_ancla
+329_p4342,penal,lectura_voz,voz(1)
+329_p4345,penal,lectura_voz,voz(1)
 329_p4347,,sin_clasificar,sin_ancla
 329_p4349,previsional,lectura_tribunal,regla:seguridad social
 329_p4352,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p4355,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 329_p4356,,sin_clasificar,sin_ancla
-329_p4360,,sin_clasificar,sin_ancla
+329_p4360,laboral,lectura_voz,voz(1)
 329_p4369,,sin_clasificar,sin_ancla
 329_p4370,contencioso_administrativo,lectura_texto,provincia:ca
 329_p4372,contencioso_administrativo,lectura_texto,provincia:ca
@@ -763,10 +763,10 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p4476,,originaria,originaria
 329_p4478,,sin_clasificar,sin_ancla
 329_p4481,,sin_clasificar,sin_ancla
-329_p4484,,sin_clasificar,sin_ancla
-329_p4486,,sin_clasificar,sin_ancla
-329_p4490,,sin_clasificar,sin_ancla
-329_p4493,,sin_clasificar,sin_ancla
+329_p4484,penal,lectura_voz,voz(1)
+329_p4486,penal,lectura_voz,voz(1)
+329_p4490,penal,lectura_voz,voz(1)
+329_p4493,penal,lectura_voz,voz(1)
 329_p4496,,sin_clasificar,sin_ancla
 329_p4500,,sin_clasificar,sin_ancla
 329_p4503,previsional,lectura_tribunal,regla:seguridad social
@@ -820,7 +820,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p4845,contencioso_administrativo,lectura_texto,provincia:ca
 329_p4848,,sin_clasificar,sin_ancla
 329_p4851,,originaria,originaria
-329_p4855,,sin_clasificar,sin_ancla
+329_p4855,civil_comercial,lectura_voz,voz(1)
 329_p4857,previsional,lectura_tribunal,regla:seguridad social
 329_p4860,previsional,lectura_tribunal,regla:seguridad social
 329_p4862,previsional,lectura_tribunal,regla:seguridad social
@@ -838,9 +838,9 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p4931,penal,lectura_texto,objeto(1)
 329_p4944,,originaria,originaria
 329_p4979,contencioso_administrativo,lectura_texto,provincia:ca
-329_p4981,,sin_clasificar,sin_ancla
+329_p4981,previsional,lectura_voz,voz(1)
 329_p4983,,sin_clasificar,sin_ancla
-329_p4986,,sin_clasificar,sin_ancla
+329_p4986,penal,lectura_voz,voz(1)
 329_p4988,,sin_clasificar,sin_ancla
 329_p4990,,sin_clasificar,sin_ancla
 329_p4993,civil_comercial,lectura_texto,norma:17418(1)
@@ -879,11 +879,11 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5160,,originaria,originaria
 329_p5169,,originaria,originaria
 329_p5172,contencioso_administrativo,lectura_texto,provincia:ca
-329_p5175,contencioso_administrativo,lectura_texto,norma:23349(1)
+329_p5175,tributario,lectura_voz,voz(2)
 329_p5178,,originaria,originaria
 329_p5184,contencioso_administrativo,lectura_texto,provincia:ca
 329_p5187,civil_comercial,lectura_texto,kw(1)
-329_p5190,,sin_clasificar,sin_ancla
+329_p5190,laboral,lectura_voz,voz(1)
 329_p5192,penal,lectura_texto,kw(1)
 329_p5195,previsional,lectura_tribunal,regla:seguridad social
 329_p5198,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -904,15 +904,15 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5332,,sin_clasificar,sin_ancla
 329_p5333,,originaria,originaria
 329_p5336,,originaria,originaria
-329_p5343,contencioso_administrativo,lectura_texto,provincia:ca
+329_p5343,tributario,lectura_voz,voz(1)
 329_p5346,,originaria,originaria
 329_p5352,,originaria,originaria
 329_p5354,civil_comercial,lectura_texto,kw+norma:24522(2)
-329_p5358,,sin_clasificar,sin_ancla
+329_p5358,penal,lectura_voz,voz(2)
 329_p5361,consumo,lectura_texto,kw(1)
-329_p5364,,sin_clasificar,sin_ancla
+329_p5364,penal,lectura_voz,voz(1)
 329_p5366,previsional,lectura_tribunal,regla:seguridad social
-329_p5368,,sin_clasificar,sin_ancla
+329_p5368,contencioso_administrativo,lectura_voz,voz(1)
 329_p5375,,sin_clasificar,sin_ancla
 329_p5377,,sin_clasificar,sin_ancla
 329_p5382,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -931,7 +931,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5502,tributario,lectura_texto,norma:11683(1)
 329_p5505,civil_comercial,lectura_texto,norma:24522(1)
 329_p5510,penal,lectura_texto,kw(1)
-329_p5512,,sin_clasificar,sin_ancla
+329_p5512,penal,lectura_voz,voz(1)
 329_p5514,previsional,lectura_tribunal,regla:seguridad social
 329_p5518,previsional,lectura_tribunal,regla:seguridad social
 329_p5520,contencioso_administrativo,lectura_texto,objeto(1)
@@ -940,9 +940,9 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5531,contencioso_administrativo,lectura_texto,provincia:ca
 329_p5534,previsional,lectura_tribunal,regla:seguridad social
 329_p5543,,originaria,originaria
-329_p5550,,sin_clasificar,sin_ancla
-329_p5552,,sin_clasificar,sin_ancla
-329_p5555,,sin_clasificar,sin_ancla
+329_p5550,penal,lectura_voz,voz(1)
+329_p5552,penal,lectura_voz,voz(1)
+329_p5555,tributario,lectura_voz,voz(1)
 329_p5556,penal,lectura_tribunal,regla:oral en lo criminal
 329_p5567,contencioso_administrativo,lectura_dictamen,dictamen:norma:25871(1)
 329_p5575,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
@@ -969,27 +969,27 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5666,,originaria,originaria
 329_p5670,,originaria,originaria
 329_p5675,,originaria,originaria
-329_p5681,,sin_clasificar,sin_ancla
-329_p5683,,sin_clasificar,sin_ancla
+329_p5681,penal,lectura_voz,voz(1)
+329_p5683,penal,lectura_voz,voz(1)
 329_p5686,penal,lectura_texto,kw+norma:23737(2)
-329_p5689,,sin_clasificar,sin_ancla
+329_p5689,penal,lectura_voz,voz(1)
 329_p5691,,sin_clasificar,sin_ancla
-329_p5694,,sin_clasificar,sin_ancla
+329_p5694,penal,lectura_voz,voz(2)
 329_p5697,,sin_clasificar,sin_ancla
-329_p5699,,sin_clasificar,sin_ancla
+329_p5699,penal,lectura_voz,voz(1)
 329_p5702,ambiental,lectura_texto,norma:25675(1)
-329_p5705,,sin_clasificar,sin_ancla
-329_p5707,,sin_clasificar,sin_ancla
+329_p5705,penal,lectura_voz,voz(1)
+329_p5707,penal,lectura_voz,voz(1)
 329_p5709,,sin_clasificar,sin_ancla
-329_p5711,,sin_clasificar,sin_ancla
-329_p5713,,sin_clasificar,sin_ancla
-329_p5716,,sin_clasificar,sin_ancla
-329_p5718,,sin_clasificar,sin_ancla
+329_p5711,penal,lectura_voz,voz(1)
+329_p5713,penal,lectura_voz,voz(1)
+329_p5716,penal,lectura_voz,voz(1)
+329_p5718,penal,lectura_voz,voz(1)
 329_p5720,penal,lectura_texto,kw(1)
-329_p5722,,sin_clasificar,sin_ancla
+329_p5722,penal,lectura_voz,voz(1)
 329_p5724,penal,lectura_texto,kw(1)
 329_p5726,civil_comercial,lectura_texto,kw+norma:24522(2)
-329_p5728,,sin_clasificar,sin_ancla
+329_p5728,penal,lectura_voz,voz(1)
 329_p5731,previsional,lectura_tribunal,regla:seguridad social
 329_p5734,previsional,lectura_tribunal,regla:seguridad social
 329_p5737,previsional,lectura_tribunal,regla:seguridad social
@@ -1009,12 +1009,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p5814,,originaria,originaria
 329_p5826,contencioso_administrativo,lectura_texto,provincia:ca
 329_p5829,,originaria,originaria
-329_p5836,,sin_clasificar,sin_ancla
+329_p5836,penal,lectura_voz,voz(1)
 329_p5837,penal,lectura_texto,kw+norma:23737(2)
 329_p5839,penal,lectura_texto,norma:23737(1)
-329_p5842,,sin_clasificar,sin_ancla
+329_p5842,penal,lectura_voz,voz(1)
 329_p5844,,sin_clasificar,sin_ancla
-329_p5846,,sin_clasificar,sin_ancla
+329_p5846,penal,lectura_voz,voz(1)
 329_p5848,penal,lectura_texto,kw(1)
 329_p5851,,sin_clasificar,sin_ancla
 329_p5853,,sin_clasificar,sin_ancla
@@ -1050,13 +1050,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p6033,,originaria,originaria
 329_p6038,contencioso_administrativo,lectura_texto,provincia:ca
 329_p6042,,sin_clasificar,sin_ancla
-329_p6044,,sin_clasificar,sin_ancla
+329_p6044,penal,lectura_voz,voz(1)
 329_p6047,penal,lectura_texto,norma:23737(1)
-329_p6050,,sin_clasificar,sin_ancla
+329_p6050,penal,lectura_voz,voz(2)
 329_p6053,,sin_clasificar,sin_ancla
-329_p6056,,sin_clasificar,sin_ancla
+329_p6056,penal,lectura_voz,voz(1)
 329_p6058,penal,lectura_texto,kw(1)
-329_p6060,,sin_clasificar,sin_ancla
+329_p6060,penal,lectura_voz,voz(2)
 329_p6064,previsional,lectura_tribunal,regla:seguridad social
 329_p6068,previsional,lectura_tribunal,regla:seguridad social
 329_p6071,previsional,lectura_tribunal,regla:seguridad social
@@ -1064,16 +1064,16 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p6076,previsional,lectura_tribunal,regla:seguridad social
 329_p6081,previsional,lectura_texto,refinamiento:caratula
 329_p6087,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-330_p5,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+330_p5,tributario,lectura_voz,voz(1)
 330_p16,,sin_clasificar,sin_ancla
 330_p22,ambiental,lectura_texto,norma:25675(1)
 330_p24,,sin_clasificar,sin_ancla
 330_p26,civil_comercial,lectura_texto,kw(1)
 330_p29,,sin_clasificar,sin_ancla
-330_p32,,sin_clasificar,sin_ancla
-330_p36,,sin_clasificar,sin_ancla
-330_p38,,sin_clasificar,sin_ancla
-330_p41,,sin_clasificar,sin_ancla
+330_p32,penal,lectura_voz,voz(2)
+330_p36,penal,lectura_voz,voz(1)
+330_p38,penal,lectura_voz,voz(1)
+330_p41,penal,lectura_voz,voz(1)
 330_p45,previsional,lectura_texto,norma:24463+norma:26153+parte(3)
 330_p47,,sin_clasificar,sin_ancla
 330_p48,,sin_clasificar,sin_ancla
@@ -1099,7 +1099,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p130,previsional,lectura_tribunal,regla:seguridad social
 330_p132,,sin_clasificar,sin_ancla
 330_p133,consumo,lectura_dictamen,dictamen:kw+norma:24240(2)
-330_p138,,sin_clasificar,sin_ancla
+330_p138,contencioso_administrativo,lectura_voz,voz(1)
 330_p147,civil_comercial,lectura_texto,objeto(1)
 330_p152,,sin_clasificar,sin_ancla
 330_p159,civil_comercial,lectura_texto,kw+objeto(2)
@@ -1110,18 +1110,18 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p178,,originaria,originaria
 330_p182,contencioso_administrativo,lectura_texto,provincia:ca
 330_p185,penal,lectura_texto,norma:23737(1)
-330_p187,,sin_clasificar,sin_ancla
-330_p191,,sin_clasificar,sin_ancla
-330_p194,,sin_clasificar,sin_ancla
-330_p198,,sin_clasificar,sin_ancla
+330_p187,penal,lectura_voz,voz(1)
+330_p191,civil_comercial,lectura_voz,voz(1)
+330_p194,penal,lectura_voz,voz(1)
+330_p198,civil_comercial,lectura_voz,voz(1)
 330_p200,,sin_clasificar,sin_ancla
-330_p202,,sin_clasificar,sin_ancla
-330_p205,,sin_clasificar,sin_ancla
-330_p208,,sin_clasificar,sin_ancla
-330_p210,,sin_clasificar,sin_ancla
-330_p213,,sin_clasificar,sin_ancla
+330_p202,penal,lectura_voz,voz(1)
+330_p205,penal,lectura_voz,voz(1)
+330_p208,penal,lectura_voz,voz(1)
+330_p210,penal,lectura_voz,voz(2)
+330_p213,penal,lectura_voz,voz(1)
 330_p215,,sin_clasificar,sin_ancla
-330_p217,,sin_clasificar,sin_ancla
+330_p217,penal,lectura_voz,voz(1)
 330_p220,previsional,lectura_tribunal,regla:seguridad social
 330_p222,previsional,lectura_tribunal,regla:seguridad social
 330_p224,,sin_clasificar,sin_ancla
@@ -1182,20 +1182,20 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p623,,sin_clasificar,sin_ancla
 330_p625,,sin_clasificar,sin_ancla
 330_p628,,sin_clasificar,sin_ancla
-330_p631,,sin_clasificar,sin_ancla
-330_p633,,sin_clasificar,sin_ancla
-330_p635,,sin_clasificar,sin_ancla
+330_p631,penal,lectura_voz,voz(1)
+330_p633,penal,lectura_voz,voz(1)
+330_p635,penal,lectura_voz,voz(1)
 330_p638,penal,lectura_texto,kw(1)
 330_p640,contencioso_administrativo,lectura_texto,provincia:ca
 330_p642,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 330_p685,laboral,lectura_texto,kw+norma:24557+objeto(3)
 330_p692,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
-330_p694,,sin_clasificar,sin_ancla
+330_p694,contencioso_administrativo,lectura_voz,voz(1)
 330_p702,contencioso_administrativo,lectura_texto,provincia:ca
 330_p704,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 330_p713,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-330_p717,,sin_clasificar,sin_ancla
-330_p725,,sin_clasificar,sin_ancla
+330_p717,contencioso_administrativo,lectura_voz,voz(1)
+330_p725,contencioso_administrativo,lectura_voz,voz(1)
 330_p743,,originaria,originaria
 330_p745,,originaria,originaria
 330_p747,contencioso_administrativo,lectura_texto,provincia:ca
@@ -1236,7 +1236,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1049,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1055,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1060,penal,lectura_tribunal,regla:criminal y correccional
-330_p1066,,sin_clasificar,sin_ancla
+330_p1066,penal,lectura_voz,voz(1)
 330_p1072,penal,lectura_tribunal,regla:casacion penal
 330_p1076,,sin_clasificar,sin_ancla
 330_p1083,,sin_clasificar,sin_ancla
@@ -1249,15 +1249,15 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1114,,originaria,originaria
 330_p1135,,originaria,originaria
 330_p1158,,originaria,originaria
-330_p1167,,sin_clasificar,sin_ancla
+330_p1167,penal,lectura_voz,voz(1)
 330_p1169,,sin_clasificar,sin_ancla
 330_p1172,penal,lectura_texto,norma:23737(1)
-330_p1175,,sin_clasificar,sin_ancla
+330_p1175,penal,lectura_voz,voz(1)
 330_p1179,,sin_clasificar,sin_ancla
 330_p1181,penal_tributario,lectura_dictamen,dictamen:norma:24769(1)
-330_p1183,,sin_clasificar,sin_ancla
+330_p1183,civil_comercial,lectura_voz,voz(1)
 330_p1186,penal,lectura_texto,kw(1)
-330_p1189,,sin_clasificar,sin_ancla
+330_p1189,civil_comercial,lectura_voz,voz(1)
 330_p1191,previsional,lectura_tribunal,regla:seguridad social
 330_p1195,,sin_clasificar,sin_ancla
 330_p1205,,sin_clasificar,sin_ancla
@@ -1277,7 +1277,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1276,contencioso_administrativo,lectura_texto,provincia:ca
 330_p1279,,originaria,originaria
 330_p1286,,sin_clasificar,sin_ancla
-330_p1289,,sin_clasificar,sin_ancla
+330_p1289,penal,lectura_voz,voz(1)
 330_p1291,,sin_clasificar,sin_ancla
 330_p1300,civil_comercial,lectura_texto,kw+norma:24522(2)
 330_p1303,,sin_clasificar,sin_ancla
@@ -1304,7 +1304,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1422,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1427,tributario,lectura_texto,norma:10397(1)
 330_p1436,electoral,lectura_tribunal,regla:electoral
-330_p1447,,sin_clasificar,sin_ancla
+330_p1447,civil_comercial,lectura_voz,voz(1)
 330_p1451,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1457,penal,lectura_tribunal,regla:casacion penal
 330_p1465,penal,lectura_tribunal,regla:casacion penal
@@ -1336,10 +1336,10 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1601,,originaria,originaria
 330_p1603,contencioso_administrativo,lectura_texto,provincia:ca
 330_p1606,,originaria,originaria
-330_p1608,,sin_clasificar,sin_ancla
-330_p1610,,sin_clasificar,sin_ancla
+330_p1608,penal,lectura_voz,voz(1)
+330_p1610,contencioso_administrativo,lectura_voz,voz(1)
 330_p1618,penal,lectura_texto,norma:23737(1)
-330_p1620,,sin_clasificar,sin_ancla
+330_p1620,civil_comercial,lectura_voz,voz(1)
 330_p1623,,sin_clasificar,sin_ancla
 330_p1626,civil_comercial,lectura_texto,kw+norma:24522(2)
 330_p1629,previsional,lectura_tribunal,regla:seguridad social
@@ -1349,7 +1349,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1643,,sin_clasificar,sin_ancla
 330_p1644,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1649,contencioso_administrativo,lectura_texto,objeto(1)
-330_p1671,,sin_clasificar,sin_ancla
+330_p1671,civil_comercial,lectura_voz,voz(1)
 330_p1703,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p1708,laboral,lectura_texto,caratula:residual
 330_p1718,contencioso_administrativo,lectura_texto,provincia:ca
@@ -1370,12 +1370,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1807,,originaria,originaria
 330_p1814,,originaria,originaria
 330_p1817,contencioso_administrativo,lectura_texto,provincia:ca
-330_p1820,,sin_clasificar,sin_ancla
+330_p1820,penal,lectura_voz,voz(1)
 330_p1823,ambiental,lectura_texto,norma:24051(1)
-330_p1827,,sin_clasificar,sin_ancla
+330_p1827,civil_comercial,lectura_voz,voz(1)
 330_p1829,penal,lectura_texto,kw(1)
-330_p1832,,sin_clasificar,sin_ancla
-330_p1836,,sin_clasificar,sin_ancla
+330_p1832,penal,lectura_voz,voz(2)
+330_p1836,penal,lectura_voz,voz(1)
 330_p1838,previsional,lectura_tribunal,regla:seguridad social
 330_p1844,,sin_clasificar,sin_ancla
 330_p1849,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -1391,7 +1391,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p1918,,originaria,originaria
 330_p1925,,originaria,originaria
 330_p1927,,originaria,originaria
-330_p1943,,sin_clasificar,sin_ancla
+330_p1943,penal,lectura_voz,voz(1)
 330_p1945,,sin_clasificar,sin_ancla
 330_p1947,previsional,lectura_tribunal,regla:seguridad social
 330_p1950,,sin_clasificar,sin_ancla
@@ -1417,7 +1417,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p2093,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 330_p2101,contencioso_administrativo,lectura_texto,provincia:ca
 330_p2112,civil_comercial,lectura_texto,objeto(1)
-330_p2115,,sin_clasificar,sin_ancla
+330_p2115,consumo,lectura_voz,voz(1)
 330_p2122,tributario,lectura_texto,parte(1)
 330_p2131,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 330_p2134,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
@@ -1428,7 +1428,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p2180,laboral,lectura_tribunal,regla:\bdel trabajo\b
 330_p2186,tributario,lectura_texto,parte(1)
 330_p2192,contencioso_administrativo,lectura_texto,provincia:ca
-330_p2206,,sin_clasificar,sin_ancla
+330_p2206,contencioso_administrativo,lectura_voz,voz(1)
 330_p2215,,residual,Tribunal Arbitral de Obras Públicas
 330_p2222,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 330_p2231,penal,lectura_texto,caratula:residual
@@ -1449,7 +1449,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p2327,,sin_clasificar,sin_ancla
 330_p2334,contencioso_administrativo,lectura_texto,provincia:ca
 330_p2341,,sin_clasificar,sin_ancla
-330_p2342,,sin_clasificar,sin_ancla
+330_p2342,penal,lectura_voz,voz(1)
 330_p2345,,sin_clasificar,sin_ancla
 330_p2347,contencioso_administrativo,lectura_texto,provincia:ca
 330_p2351,contencioso_administrativo,lectura_texto,provincia:ca
@@ -1480,7 +1480,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p2575,contencioso_administrativo,lectura_texto,provincia:ca
 330_p2584,contencioso_administrativo,lectura_texto,provincia:ca
 330_p2590,laboral,lectura_tribunal,regla:\bdel trabajo\b
-330_p2599,penal,lectura_tribunal,regla:penal economico
+330_p2599,contencioso_administrativo,lectura_voz,voz(1)
 330_p2610,,originaria,originaria
 330_p2617,,originaria,originaria
 330_p2626,penal,lectura_texto,kw(1)
@@ -1526,7 +1526,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p2952,,sin_clasificar,sin_ancla
 330_p2954,penal,lectura_dictamen,dictamen:norma:23737(1)
 330_p2957,contencioso_administrativo,lectura_texto,provincia:ca
-330_p2961,,sin_clasificar,sin_ancla
+330_p2961,civil_comercial,lectura_voz,voz(1)
 330_p2964,previsional,lectura_tribunal,regla:seguridad social
 330_p2968,previsional,lectura_tribunal,regla:seguridad social
 330_p2970,previsional,lectura_tribunal,regla:seguridad social
@@ -1548,7 +1548,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p3098,constitucional,lectura_texto,objeto(1)
 330_p3109,,originaria,originaria
 330_p3126,,originaria,originaria
-330_p3141,,sin_clasificar,sin_ancla
+330_p3141,penal,lectura_voz,voz(1)
 330_p3145,previsional,lectura_tribunal,regla:seguridad social
 330_p3149,previsional,lectura_texto,refinamiento:caratula
 330_p3160,electoral,lectura_tribunal,regla:electoral
@@ -1586,15 +1586,15 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p3589,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 330_p3593,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 330_p3609,,originaria,originaria
-330_p3623,,sin_clasificar,sin_ancla
-330_p3627,,sin_clasificar,sin_ancla
+330_p3623,penal,lectura_voz,voz(1)
+330_p3627,penal,lectura_voz,voz(1)
 330_p3630,previsional,lectura_tribunal,regla:seguridad social
 330_p3635,contencioso_administrativo,lectura_dictamen,dictamen:norma:21499(1)
 330_p3640,penal,lectura_tribunal,regla:penal economico
 330_p3652,contencioso_administrativo,lectura_texto,provincia:ca
 330_p3657,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 330_p3659,contencioso_administrativo,lectura_texto,provincia:ca
-330_p3663,,sin_clasificar,sin_ancla
+330_p3663,ambiental,lectura_voz,voz(1)
 330_p3673,penal,lectura_tribunal,regla:criminal y correccional
 330_p3680,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 330_p3685,civil_comercial,lectura_texto,objeto(1)
@@ -1618,7 +1618,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p3888,,originaria,originaria
 330_p3893,consumo,lectura_texto,refinamiento:caratula
 330_p3899,,originaria,originaria
-330_p3904,,sin_clasificar,sin_ancla
+330_p3904,penal,lectura_voz,voz(1)
 330_p3906,penal,lectura_texto,norma:23737(1)
 330_p3908,,originaria,originaria
 330_p3977,penal,lectura_tribunal_refinada,refinamiento:caratula
@@ -1631,7 +1631,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p4033,penal,lectura_texto,objeto(1)
 330_p4040,penal,lectura_tribunal,regla:penal economico
 330_p4045,contencioso_administrativo,lectura_texto,provincia:ca
-330_p4049,contencioso_administrativo,lectura_texto,provincia:ca
+330_p4049,tributario,lectura_voz,voz(1)
 330_p4055,,originaria,originaria
 330_p4062,,originaria,originaria
 330_p4064,,originaria,originaria
@@ -1660,7 +1660,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p4234,,originaria,originaria
 330_p4252,contencioso_administrativo,lectura_texto,provincia:ca
 330_p4256,contencioso_administrativo,lectura_texto,provincia:ca
-330_p4260,,sin_clasificar,sin_ancla
+330_p4260,penal,lectura_voz,voz(1)
 330_p4263,previsional,lectura_tribunal,regla:seguridad social
 330_p4313,penal,lectura_tribunal,regla:criminal y correccional
 330_p4322,consumo,lectura_dictamen,dictamen:kw+norma:24240(2)
@@ -1709,7 +1709,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p4530,previsional,lectura_tribunal,regla:seguridad social
 330_p4534,,sin_clasificar,sin_ancla
 330_p4539,penal,lectura_tribunal,regla:criminal y correccional
-330_p4544,,sin_clasificar,sin_ancla
+330_p4544,penal,lectura_voz,voz(1)
 330_p4549,penal,lectura_texto,caratula:residual
 330_p4554,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 330_p4564,,originaria,originaria
@@ -1740,7 +1740,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 330_p4735,,sin_clasificar,sin_ancla
 330_p4749,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 330_p4770,contencioso_administrativo,lectura_texto,provincia:ca
-330_p4780,,sin_clasificar,sin_ancla
+330_p4780,penal,lectura_voz,voz(1)
 330_p4782,previsional,lectura_tribunal,regla:seguridad social
 330_p4786,previsional,lectura_tribunal,regla:seguridad social
 330_p4788,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
@@ -1832,8 +1832,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p58,ambiental,lectura_texto,norma:24051(1)
 331_p60,,sin_clasificar,sin_ancla
 331_p62,civil_comercial,lectura_texto,norma:11723(1)
-331_p64,,sin_clasificar,sin_ancla
-331_p66,,sin_clasificar,sin_ancla
+331_p64,penal,lectura_voz,voz(1)
+331_p66,penal,lectura_voz,voz(1)
 331_p68,,sin_clasificar,sin_ancla
 331_p72,previsional,lectura_tribunal,regla:seguridad social
 331_p76,previsional,lectura_tribunal,regla:seguridad social
@@ -1860,14 +1860,14 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p194,,originaria,originaria
 331_p202,,originaria,originaria
 331_p211,penal,lectura_texto,kw(1)
-331_p230,,sin_clasificar,sin_ancla
+331_p230,penal,lectura_voz,voz(1)
 331_p232,previsional,lectura_tribunal,regla:seguridad social
 331_p238,previsional,lectura_texto,norma:18037+norma:24463+objeto+parte(4)
 331_p240,previsional,lectura_texto,norma:24241+norma:24463+norma:26153+objeto+parte(5)
 331_p241,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p250,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p262,consumo,lectura_dictamen,dictamen:kw+norma:24240(2)
-331_p266,,sin_clasificar,sin_ancla
+331_p266,laboral,lectura_voz,voz(1)
 331_p281,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p287,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p293,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
@@ -1878,7 +1878,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p337,,originaria,originaria
 331_p352,contencioso_administrativo,lectura_texto,provincia:ca
 331_p355,contencioso_administrativo,lectura_texto,provincia:ca
-331_p357,,sin_clasificar,sin_ancla
+331_p357,civil_comercial,lectura_voz,voz(1)
 331_p360,,sin_clasificar,sin_ancla
 331_p364,,originaria,originaria
 331_p368,previsional,lectura_tribunal,regla:seguridad social
@@ -1897,7 +1897,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p430,previsional,lectura_tribunal,regla:seguridad social
 331_p432,previsional,lectura_tribunal,regla:seguridad social
 331_p434,penal,lectura_texto,caratula:residual
-331_p436,,sin_clasificar,sin_ancla
+331_p436,penal,lectura_voz,voz(1)
 331_p439,penal,lectura_texto,norma:24767(1)
 331_p446,penal,lectura_texto,objeto(1)
 331_p453,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -1943,27 +1943,27 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p793,,originaria,originaria
 331_p804,previsional,lectura_tribunal,regla:seguridad social
 331_p809,previsional,lectura_texto,objeto+parte(2)
-331_p810,,sin_clasificar,sin_ancla
+331_p810,contencioso_administrativo,lectura_voz,voz(1)
 331_p819,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 331_p831,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 331_p843,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 331_p846,contencioso_administrativo,lectura_texto,provincia:ca
 331_p851,,sin_clasificar,sin_ancla
 331_p854,,sin_clasificar,sin_ancla
-331_p856,,sin_clasificar,sin_ancla
+331_p856,penal,lectura_voz,voz(1)
 331_p858,penal,lectura_tribunal,regla:casacion penal
 331_p866,electoral,lectura_tribunal,regla:electoral
 331_p881,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p886,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 331_p901,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-331_p916,,sin_clasificar,sin_ancla
+331_p916,penal,lectura_voz,voz(1)
 331_p923,,sin_clasificar,sin_ancla
 331_p926,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 331_p933,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 331_p941,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 331_p964,civil_comercial,lectura_texto,objeto(1)
 331_p973,laboral,lectura_tribunal,regla:\bdel trabajo\b
-331_p978,,sin_clasificar,sin_ancla
+331_p978,contencioso_administrativo,lectura_voz,voz(1)
 331_p989,,sin_clasificar,sin_ancla
 331_p994,,originaria,originaria
 331_p1004,,sin_clasificar,sin_ancla
@@ -1989,7 +1989,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1212,previsional,lectura_tribunal,regla:seguridad social
 331_p1215,previsional,lectura_tribunal,regla:seguridad social
 331_p1224,penal,lectura_texto,norma:23737(1)
-331_p1227,,sin_clasificar,sin_ancla
+331_p1227,penal,lectura_voz,voz(3)
 331_p1231,ambiental,lectura_texto,norma:24051(1)
 331_p1234,,originaria,originaria
 331_p1243,,originaria,originaria
@@ -2002,13 +2002,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1302,,originaria,originaria
 331_p1312,,originaria,originaria
 331_p1329,previsional,lectura_texto,norma:18037+norma:24463+norma:26153+objeto+parte(5)
-331_p1332,,sin_clasificar,sin_ancla
-331_p1336,,sin_clasificar,sin_ancla
-331_p1344,,sin_clasificar,sin_ancla
+331_p1332,penal,lectura_voz,voz(1)
+331_p1336,civil_comercial,lectura_voz,voz(1)
+331_p1344,civil_comercial,lectura_voz,voz(1)
 331_p1352,penal,lectura_texto,objeto(1)
 331_p1364,,originaria,originaria
 331_p1369,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-331_p1382,,sin_clasificar,sin_ancla
+331_p1382,contencioso_administrativo,lectura_voz,voz(1)
 331_p1387,contencioso_administrativo,lectura_texto,provincia:ca
 331_p1397,,sin_clasificar,sin_ancla
 331_p1399,previsional,lectura_tribunal,regla:seguridad social
@@ -2024,7 +2024,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1468,,originaria,originaria
 331_p1478,previsional,lectura_tribunal,regla:seguridad social
 331_p1481,previsional,lectura_tribunal,regla:seguridad social
-331_p1486,,sin_clasificar,sin_ancla
+331_p1486,penal,lectura_voz,voz(1)
 331_p1488,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p1496,previsional,lectura_tribunal,regla:seguridad social
 331_p1500,,originaria,originaria
@@ -2061,7 +2061,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1730,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p1744,penal,lectura_texto,objeto(1)
 331_p1750,,originaria,originaria
-331_p1755,penal,lectura_texto,norma:24660(1)
+331_p1755,contencioso_administrativo,lectura_voz,voz(1)
 331_p1765,tributario,lectura_texto,refinamiento:caratula
 331_p1771,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p1784,penal,lectura_texto,kw(1)
@@ -2074,7 +2074,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1869,civil_comercial,lectura_texto,objeto(1)
 331_p1873,previsional,lectura_tribunal,regla:seguridad social
 331_p1890,,sin_clasificar,sin_ancla
-331_p1900,,sin_clasificar,sin_ancla
+331_p1900,civil_comercial,lectura_voz,voz(1)
 331_p1906,,sin_clasificar,sin_ancla
 331_p1910,,sin_clasificar,sin_ancla
 331_p1917,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -2096,7 +2096,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p2129,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 331_p2135,contencioso_administrativo,lectura_texto,provincia:ca
 331_p2149,laboral,lectura_tribunal,regla:\bdel trabajo\b
-331_p2156,,sin_clasificar,sin_ancla
+331_p2156,contencioso_administrativo,lectura_voz,voz(1)
 331_p2163,previsional,lectura_tribunal,regla:seguridad social
 331_p2166,previsional,lectura_texto,norma:24463+objeto+parte(3)
 331_p2169,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -2137,7 +2137,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p2376,penal,lectura_tribunal,regla:criminal y correccional
 331_p2382,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p2406,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-331_p2449,,sin_clasificar,sin_ancla
+331_p2449,penal,lectura_voz,voz(1)
 331_p2453,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p2462,penal,lectura_tribunal,regla:casacion penal
 331_p2466,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -2167,7 +2167,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p2603,civil_comercial,lectura_texto,objeto(1)
 331_p2608,previsional,lectura_tribunal,regla:seguridad social
 331_p2614,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-331_p2621,,sin_clasificar,sin_ancla
+331_p2621,salud,lectura_voz,voz(1)
 331_p2628,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 331_p2633,tributario,lectura_texto,caratula:residual
 331_p2638,,originaria,originaria
@@ -2176,7 +2176,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p2656,tributario,lectura_texto,norma:11683(1)
 331_p2663,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 331_p2672,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-331_p2685,contencioso_administrativo,lectura_texto,objeto(1)
+331_p2685,tributario,lectura_voz,voz(1)
 331_p2691,penal,lectura_tribunal,regla:casacion penal
 331_p2715,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p2720,penal,lectura_texto,norma:23737(1)
@@ -2224,9 +2224,9 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p102,consumo,lectura_texto,kw(1)
 332_p105,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 332_p111,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-332_p155,,sin_clasificar,sin_ancla
+332_p155,contencioso_administrativo,lectura_voz,voz(1)
 332_p161,,sin_clasificar,sin_ancla
-332_p166,,sin_clasificar,sin_ancla
+332_p166,contencioso_administrativo,lectura_voz,voz(1)
 332_p170,laboral,lectura_tribunal,regla:\bdel trabajo\b
 332_p193,laboral,lectura_texto,kw+norma:24557(3)
 332_p208,civil_comercial,lectura_texto,objeto(1)
@@ -2240,7 +2240,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p274,,sin_clasificar,sin_ancla
 332_p276,laboral,lectura_texto,norma:24557(1)
 332_p279,,sin_clasificar,sin_ancla
-332_p281,,sin_clasificar,sin_ancla
+332_p281,penal,lectura_voz,voz(1)
 332_p284,,sin_clasificar,sin_ancla
 332_p287,,sin_clasificar,sin_ancla
 332_p291,previsional,lectura_tribunal,regla:seguridad social
@@ -2310,12 +2310,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p797,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 332_p800,,originaria,originaria
 332_p807,,sin_clasificar,sin_ancla
-332_p810,,sin_clasificar,sin_ancla
+332_p810,penal,lectura_voz,voz(1)
 332_p813,previsional,lectura_tribunal,regla:seguridad social
 332_p818,penal,lectura_tribunal,regla:casacion penal
 332_p820,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 332_p826,tributario,lectura_texto,objeto(1)
-332_p830,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+332_p830,tributario,lectura_voz,voz(2)
 332_p837,laboral,lectura_tribunal,regla:\bdel trabajo\b
 332_p846,,sin_clasificar,sin_ancla
 332_p850,previsional,lectura_tribunal,regla:seguridad social
@@ -2331,7 +2331,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p885,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 332_p892,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 332_p897,,originaria,originaria
-332_p900,,sin_clasificar,sin_ancla
+332_p900,laboral,lectura_voz,voz(1)
 332_p903,,sin_clasificar,sin_ancla
 332_p908,penal,lectura_texto,kw(1)
 332_p911,civil_comercial,lectura_texto,norma:24522(1)
@@ -2365,7 +2365,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p1109,tributario,lectura_texto,kw+parte(2)
 332_p1115,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 332_p1118,,sin_clasificar,sin_ancla
-332_p1124,,sin_clasificar,sin_ancla
+332_p1124,contencioso_administrativo,lectura_voz,voz(1)
 332_p1136,contencioso_administrativo,lectura_texto,provincia:ca
 332_p1140,,sin_clasificar,sin_ancla
 332_p1143,,sin_clasificar,sin_ancla
@@ -2382,7 +2382,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p1276,laboral,lectura_tribunal,regla:\bdel trabajo\b
 332_p1280,,originaria,originaria
 332_p1288,consumo,lectura_dictamen,dictamen:kw+norma:24240(2)
-332_p1290,,sin_clasificar,sin_ancla
+332_p1290,penal,lectura_voz,voz(1)
 332_p1293,,sin_clasificar,sin_ancla
 332_p1298,previsional,lectura_tribunal,regla:seguridad social
 332_p1304,previsional,lectura_tribunal,regla:seguridad social
@@ -2404,7 +2404,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p1422,,originaria,originaria
 332_p1430,,originaria,originaria
 332_p1433,,originaria,originaria
-332_p1445,,sin_clasificar,sin_ancla
+332_p1445,penal,lectura_voz,voz(1)
 332_p1447,,originaria,originaria
 332_p1453,penal,lectura_dictamen,dictamen:norma:23737(1)
 332_p1457,penal,lectura_texto,kw(1)
@@ -2443,7 +2443,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p1769,penal,lectura_tribunal,regla:criminal y correccional
 332_p1823,consumo,lectura_texto,norma:24240(1)
 332_p1835,penal,lectura_tribunal,regla:criminal y correccional
-332_p1910,,sin_clasificar,sin_ancla
+332_p1910,penal,lectura_voz,voz(1)
 332_p1914,previsional,lectura_tribunal,regla:seguridad social
 332_p1928,previsional,lectura_tribunal,regla:seguridad social
 332_p1933,previsional,lectura_tribunal,regla:seguridad social
@@ -2476,7 +2476,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p2265,,originaria,originaria
 332_p2280,tributario,lectura_texto,norma:11683+objeto+parte(3)
 332_p2288,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-332_p2295,,sin_clasificar,sin_ancla
+332_p2295,contencioso_administrativo,lectura_voz,voz(1)
 332_p2302,laboral,lectura_texto,objeto(1)
 332_p2307,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 332_p2328,civil_comercial,lectura_texto,objeto(1)
@@ -2495,7 +2495,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p2487,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 332_p2497,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 332_p2502,contencioso_administrativo,lectura_texto,provincia:ca
-332_p2504,penal,lectura_texto,kw+norma:23737(2)
+332_p2504,contencioso_administrativo,lectura_voz,voz(1)
 332_p2522,contencioso_administrativo,lectura_texto,provincia:ca
 332_p2529,tributario,lectura_texto,norma:20628+parte(2)
 332_p2539,penal,lectura_texto,objeto(1)
@@ -2535,13 +2535,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 332_p2806,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 332_p2813,,sin_clasificar,sin_ancla
 332_p2815,laboral,lectura_tribunal,regla:\bdel trabajo\b
-332_p2828,,sin_clasificar,sin_ancla
+332_p2828,laboral,lectura_voz,voz(1)
 332_p2835,,originaria,originaria
 332_p2838,,originaria,originaria
 332_p2842,,originaria,originaria
 332_p2865,,sin_clasificar,sin_ancla
 332_p2868,previsional,lectura_tribunal,regla:seguridad social
-332_p2872,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+332_p2872,tributario,lectura_voz,voz(1)
 332_p2878,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 332_p2884,tributario,lectura_texto,parte(1)
 332_p2891,,originaria,originaria
@@ -2572,7 +2572,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p155,tributario,lectura_texto,norma:11683+objeto+parte(3)
 333_p161,tributario,lectura_texto,norma:11683+parte(2)
 333_p171,,sin_clasificar,sin_ancla
-333_p181,penal,lectura_texto,caratula:residual
+333_p181,contencioso_administrativo,lectura_voz,voz(1)
 333_p203,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 333_p215,,originaria,originaria
 333_p225,,sin_clasificar,sin_ancla
@@ -2585,7 +2585,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p280,,sin_clasificar,sin_ancla
 333_p287,laboral,lectura_dictamen,dictamen:norma:23551(1)
 333_p290,civil_comercial,lectura_texto,kw(1)
-333_p294,,sin_clasificar,sin_ancla
+333_p294,penal,lectura_voz,voz(1)
 333_p296,consumo,lectura_dictamen,dictamen:norma:24240(1)
 333_p300,tributario,lectura_texto,kw+parte(2)
 333_p311,laboral,lectura_texto,objeto(1)
@@ -2609,7 +2609,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p462,penal,lectura_texto,objeto(1)
 333_p479,,originaria,originaria
 333_p487,,originaria,originaria
-333_p498,,sin_clasificar,sin_ancla
+333_p498,civil_comercial,lectura_voz,voz(1)
 333_p503,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 333_p508,tributario,lectura_tribunal_refinada,refinamiento:caratula
 333_p519,penal,lectura_tribunal,regla:criminal y correccional
@@ -2623,7 +2623,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p570,ambiental,lectura_texto,kw+norma:25675(2)
 333_p584,penal,lectura_texto,caratula:residual
 333_p589,,sin_clasificar,sin_ancla
-333_p596,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+333_p596,electoral,lectura_voz,voz(1)
 333_p600,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 333_p604,civil_comercial,lectura_texto,caratula:residual
 333_p631,tributario,lectura_texto,parte(1)
@@ -2644,7 +2644,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p762,,sin_clasificar,sin_ancla
 333_p765,,sin_clasificar,sin_ancla
 333_p769,civil_comercial,lectura_dictamen,dictamen:kw+norma:24522(2)
-333_p772,,sin_clasificar,conflicto_capa2:civil_comercial/laboral
+333_p772,laboral,lectura_voz,voz(1)
 333_p777,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 333_p792,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 333_p796,penal,lectura_tribunal,regla:casacion penal
@@ -2662,7 +2662,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p924,contencioso_administrativo,lectura_texto,provincia:ca
 333_p927,penal,lectura_tribunal,regla:criminal y correccional
 333_p935,tributario,lectura_texto,kw+norma:11683+objeto+parte(4)
-333_p993,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+333_p993,tributario,lectura_voz,voz(1)
 333_p1017,civil_comercial,lectura_texto,objeto(1)
 333_p1023,,sin_clasificar,sin_ancla
 333_p1053,penal,lectura_tribunal,regla:casacion penal
@@ -2673,7 +2673,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p1133,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 333_p1140,,sin_clasificar,sin_ancla
 333_p1143,penal,lectura_tribunal,regla:casacion penal
-333_p1147,,sin_clasificar,sin_ancla
+333_p1147,contencioso_administrativo,lectura_voz,voz(1)
 333_p1152,civil_comercial,lectura_texto,objeto(1)
 333_p1156,previsional,lectura_tribunal,regla:seguridad social
 333_p1163,penal,lectura_tribunal,regla:criminal y correccional
@@ -2726,7 +2726,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p1687,penal,lectura_texto,kw+objeto(2)
 333_p1710,,originaria,originaria
 333_p1723,laboral,lectura_tribunal,regla:\bdel trabajo\b
-333_p1729,,sin_clasificar,sin_ancla
+333_p1729,penal,lectura_voz,voz(1)
 333_p1732,,sin_clasificar,sin_ancla
 333_p1735,,sin_clasificar,sin_ancla
 333_p1759,civil_comercial,lectura_texto,objeto(1)
@@ -2737,12 +2737,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p1789,penal,lectura_texto,objeto(1)
 333_p1805,penal,lectura_texto,norma:23737(1)
 333_p1808,ambiental,lectura_dictamen,dictamen:kw+norma:25675(2)
-333_p1812,,sin_clasificar,sin_ancla
+333_p1812,penal,lectura_voz,voz(1)
 333_p1817,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 333_p1820,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 333_p1828,laboral,lectura_tribunal,regla:\bdel trabajo\b
 333_p1841,tributario,lectura_texto,norma:20628+parte(2)
-333_p1849,,sin_clasificar,sin_ancla
+333_p1849,ambiental,lectura_voz,voz(1)
 333_p1857,civil_comercial,lectura_texto,caratula:residual
 333_p1863,laboral,lectura_tribunal,regla:\bdel trabajo\b
 333_p1869,penal,lectura_tribunal,regla:criminal y correccional
@@ -2780,7 +2780,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 333_p2184,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 333_p2193,tributario,lectura_texto,parte(1)
 333_p2197,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-333_p2200,,sin_clasificar,sin_ancla
+333_p2200,civil_comercial,lectura_voz,voz(1)
 333_p2208,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 333_p2218,penal,lectura_tribunal,regla:casacion penal
 333_p2222,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
@@ -2842,7 +2842,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p349,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 334_p357,tributario,lectura_texto,parte(1)
 334_p362,penal,lectura_tribunal,regla:criminal y correccional
-334_p365,,sin_clasificar,sin_ancla
+334_p365,civil_comercial,lectura_voz,voz(1)
 334_p376,,originaria,originaria
 334_p396,tributario,lectura_texto,parte(1)
 334_p398,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -2855,7 +2855,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p454,previsional,lectura_tribunal,regla:seguridad social
 334_p458,tributario,lectura_texto,parte(1)
 334_p463,,sin_clasificar,sin_ancla
-334_p468,,sin_clasificar,sin_ancla
+334_p468,penal,lectura_voz,voz(1)
 334_p471,,sin_clasificar,sin_ancla
 334_p474,constitucional,lectura_texto,objeto(1)
 334_p476,ambiental,lectura_dictamen,dictamen:kw+norma:25675(2)
@@ -2898,13 +2898,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p847,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 334_p852,,sin_clasificar,sin_ancla
 334_p858,laboral,lectura_dictamen,dictamen:kw(2)
-334_p864,,sin_clasificar,sin_ancla
+334_p864,civil_comercial,lectura_voz,voz(1)
 334_p871,penal,lectura_texto,caratula:residual
 334_p875,tributario,lectura_texto,parte(1)
 334_p885,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 334_p891,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 334_p896,civil_comercial,lectura_texto,kw(1)
-334_p900,,sin_clasificar,sin_ancla
+334_p900,penal,lectura_voz,voz(1)
 334_p902,,originaria,originaria
 334_p913,civil_comercial,lectura_texto,caratula:residual
 334_p934,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -2962,7 +2962,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p1346,,originaria,originaria
 334_p1361,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 334_p1372,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-334_p1382,,sin_clasificar,sin_ancla
+334_p1382,penal,lectura_voz,voz(1)
 334_p1387,laboral,lectura_tribunal,regla:\bdel trabajo\b
 334_p1406,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 334_p1412,contencioso_administrativo,lectura_texto,caratula:residual
@@ -2976,7 +2976,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 334_p1489,penal,lectura_tribunal,regla:casacion penal
 334_p1504,penal,lectura_texto,kw(1)
 334_p1580,,originaria,originaria
-334_p1609,penal,lectura_tribunal,regla:penal economico
+334_p1609,contencioso_administrativo,lectura_voz,voz(1)
 334_p1614,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 334_p1622,laboral,lectura_tribunal,regla:\bdel trabajo\b
 334_p1626,,originaria,originaria
@@ -3078,7 +3078,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 337_p813,,originaria,originaria
 337_p822,,originaria,originaria
 337_p843,ambiental,lectura_texto,norma:25675(1)
-337_p850,,sin_clasificar,sin_ancla
+337_p850,civil_comercial,lectura_voz,voz(1)
 337_p858,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 337_p877,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 337_p901,penal,lectura_tribunal,regla:casacion penal
@@ -3100,7 +3100,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 337_p1108,contencioso_administrativo,lectura_texto,provincia:ca
 337_p1117,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 337_p1136,laboral,lectura_tribunal,regla:\bdel trabajo\b
-337_p1142,,sin_clasificar,conflicto_capa2:cambiario/laboral
+337_p1142,laboral,lectura_voz,voz(1)
 337_p1152,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 337_p1174,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 337_p1217,penal,lectura_tribunal_refinada,refinamiento:caratula
@@ -3133,7 +3133,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 337_p1521,previsional,lectura_tribunal,regla:seguridad social
 337_p1530,penal,lectura_tribunal,regla:casacion penal
 337_p1540,constitucional,lectura_texto,objeto(1)
-337_p1548,laboral,lectura_tribunal,regla:\bdel trabajo\b
+337_p1548,salud,lectura_voz,voz(1)
 337_p1555,laboral,lectura_texto,kw+norma:20744+norma:24557(3)
 337_p1564,previsional,lectura_tribunal,regla:seguridad social
 337_p1581,previsional,lectura_tribunal,regla:seguridad social
@@ -3154,7 +3154,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 338_p155,,sin_clasificar,sin_ancla
 338_p161,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 338_p169,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-338_p176,penal,lectura_tribunal,regla:penal economico
+338_p176,contencioso_administrativo,lectura_voz,voz(1)
 338_p193,,sin_clasificar,sin_ancla
 338_p195,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 338_p203,tributario,lectura_texto,kw+norma:23548(2)
@@ -3199,7 +3199,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 338_p515,,originaria,originaria
 338_p525,previsional,lectura_tribunal,regla:seguridad social
 338_p530,contencioso_administrativo,lectura_texto,objeto(1)
-338_p534,,sin_clasificar,conflicto_capa2:civil_comercial/laboral
+338_p534,laboral,lectura_voz,voz(1)
 338_p539,constitucional,lectura_texto,objeto(1)
 338_p552,civil_comercial,lectura_texto,caratula:residual
 338_p556,civil_comercial,lectura_texto,objeto(1)
@@ -3313,7 +3313,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p92,,sin_clasificar,sin_ancla
 339_p94,penal,lectura_texto,norma:24767+objeto(2)
 339_p108,contencioso_administrativo,lectura_texto,provincia:ca
-339_p111,,sin_clasificar,conflicto_capa2:ambiental/penal
+339_p111,ambiental,lectura_voz,voz(1)
 339_p115,contencioso_administrativo,lectura_texto,caratula:residual
 339_p126,,sin_clasificar,conflicto_capa2:cambiario/civil_comercial
 339_p127,penal,lectura_tribunal,regla:casacion penal
@@ -3322,7 +3322,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p160,tributario,lectura_texto,kw(1)
 339_p168,tributario,lectura_texto,kw(1)
 339_p173,tributario,lectura_texto,kw(1)
-339_p179,,sin_clasificar,sin_ancla
+339_p179,penal,lectura_voz,voz(1)
 339_p180,penal,lectura_texto,caratula:residual
 339_p181,constitucional,lectura_texto,objeto(1)
 339_p183,,sin_clasificar,sin_ancla
@@ -3468,7 +3468,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p901,,sin_clasificar,sin_ancla
 339_p906,penal,lectura_texto,kw+norma:24767+objeto(3)
 339_p919,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-339_p921,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+339_p921,tributario,lectura_voz,voz(1)
 339_p927,contencioso_administrativo,lectura_texto,provincia:ca
 339_p930,previsional,lectura_tribunal,regla:seguridad social
 339_p933,civil_comercial,lectura_texto,caratula:residual
@@ -3477,7 +3477,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1041,previsional,lectura_tribunal,regla:seguridad social
 339_p1044,penal,lectura_tribunal,regla:casacion penal
 339_p1045,previsional,lectura_tribunal,regla:seguridad social
-339_p1048,,sin_clasificar,sin_ancla
+339_p1048,contencioso_administrativo,lectura_voz,voz(1)
 339_p1058,previsional,lectura_dictamen,dictamen:norma:17562(1)
 339_p1066,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 339_p1077,consumo,lectura_texto,kw(1)
@@ -3497,7 +3497,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1215,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 339_p1218,,sin_clasificar,sin_ancla
 339_p1219,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-339_p1223,contencioso_administrativo,lectura_texto,provincia:ca
+339_p1223,electoral,lectura_voz,voz(1)
 339_p1254,contencioso_administrativo,lectura_texto,provincia:ca
 339_p1261,civil_comercial,lectura_texto,objeto(1)
 339_p1264,civil_comercial,lectura_texto,objeto(1)
@@ -3547,7 +3547,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1453,contencioso_administrativo,lectura_texto,provincia:ca
 339_p1459,penal,lectura_texto,caratula:residual
 339_p1461,,originaria,originaria
-339_p1463,,sin_clasificar,sin_ancla
+339_p1463,contencioso_administrativo,lectura_voz,voz(1)
 339_p1478,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 339_p1483,contencioso_administrativo,lectura_texto,objeto(1)
 339_p1489,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -3562,7 +3562,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1562,civil_comercial,lectura_texto,objeto(1)
 339_p1565,penal,lectura_texto,objeto(1)
 339_p1567,laboral,lectura_tribunal,regla:\bdel trabajo\b
-339_p1571,,sin_clasificar,sin_ancla
+339_p1571,civil_comercial,lectura_voz,voz(1)
 339_p1576,,sin_clasificar,sin_ancla
 339_p1577,penal,lectura_texto,caratula:residual
 339_p1579,penal,lectura_texto,caratula:residual
@@ -3577,7 +3577,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1605,laboral,lectura_tribunal,regla:\bdel trabajo\b
 339_p1607,laboral,lectura_tribunal,regla:\bdel trabajo\b
 339_p1608,laboral,lectura_texto,caratula:residual
-339_p1615,,sin_clasificar,sin_ancla
+339_p1615,tributario,lectura_voz,voz(1)
 339_p1621,laboral,lectura_texto,objeto+parte(2)
 339_p1622,penal,lectura_tribunal,regla:criminal y correccional
 339_p1628,contencioso_administrativo,lectura_texto,provincia:ca
@@ -3594,7 +3594,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1671,penal,lectura_texto,caratula:residual
 339_p1674,laboral,lectura_tribunal,regla:\bdel trabajo\b
 339_p1678,penal,lectura_texto,caratula:residual
-339_p1680,,sin_clasificar,sin_ancla
+339_p1680,penal,lectura_voz,voz(1)
 339_p1683,,sin_clasificar,sin_ancla
 339_p1689,consumo,lectura_tribunal_refinada,refinamiento:caratula
 339_p1691,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
@@ -3617,11 +3617,11 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 339_p1751,civil_comercial,lectura_texto,objeto(1)
 339_p1754,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 339_p1760,,sin_clasificar,sin_ancla
-339_p1763,,sin_clasificar,sin_ancla
-339_p1787,,sin_clasificar,sin_ancla
+339_p1763,civil_comercial,lectura_voz,voz(2)
+339_p1787,ambiental,lectura_voz,voz(1)
 339_p1791,penal,lectura_texto,caratula:residual
 339_p1793,civil_comercial,lectura_texto,objeto(1)
-339_p1795,,sin_clasificar,conflicto_capa2:ambiental/civil_comercial
+339_p1795,ambiental,lectura_voz,voz(1)
 339_p1801,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 339_p1804,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 339_p1808,previsional,lectura_tribunal,regla:seguridad social
@@ -3646,7 +3646,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 340_p44,civil_comercial,lectura_texto,caratula:residual
 340_p47,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 340_p72,civil_comercial,lectura_tribunal,regla:civil y comercial federal
-340_p76,,sin_clasificar,conflicto_capa2:laboral/previsional/tributario
+340_p76,contencioso_administrativo,lectura_voz,voz(1)
 340_p82,civil_comercial,lectura_texto,objeto(1)
 340_p85,tributario,lectura_texto,kw+parte(2)
 340_p88,consumo,lectura_texto,norma:24240(1)
@@ -3737,13 +3737,13 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 340_p691,contencioso_administrativo,lectura_texto,objeto(1)
 340_p693,,sin_clasificar,sin_ancla
 340_p695,penal,lectura_texto,objeto(1)
-340_p697,,sin_clasificar,sin_ancla
+340_p697,penal,lectura_voz,voz(1)
 340_p699,penal,lectura_texto,kw(1)
 340_p702,penal,lectura_texto,caratula:residual
 340_p705,penal,lectura_texto,kw(1)
 340_p708,penal,lectura_texto,objeto(1)
 340_p711,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-340_p722,,sin_clasificar,sin_ancla
+340_p722,salud,lectura_voz,voz(1)
 340_p724,penal,lectura_texto,caratula:residual
 340_p725,consumo,lectura_tribunal_refinada,refinamiento:caratula
 340_p729,,originaria,originaria
@@ -3792,8 +3792,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 340_p902,laboral,lectura_tribunal,regla:\bdel trabajo\b
 340_p905,consumo,lectura_texto,kw+norma:24240(2)
 340_p910,laboral,lectura_tribunal,regla:\bdel trabajo\b
-340_p914,contencioso_administrativo,lectura_texto,provincia:ca
-340_p951,penal,lectura_tribunal,regla:penal economico
+340_p914,electoral,lectura_voz,voz(1)
+340_p951,contencioso_administrativo,lectura_voz,voz(2)
 340_p979,contencioso_administrativo,lectura_texto,objeto(1)
 340_p982,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 340_p983,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
@@ -3871,7 +3871,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 340_p1557,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 340_p1570,,originaria,originaria
 340_p1581,,sin_clasificar,sin_ancla
-340_p1594,,sin_clasificar,conflicto_capa2:ambiental/civil_comercial
+340_p1594,ambiental,lectura_voz,voz(1)
 340_p1600,salud,lectura_tribunal_refinada,refinamiento:caratula
 340_p1606,,sin_clasificar,sin_ancla
 340_p1614,,originaria,originaria
@@ -3893,7 +3893,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 340_p1884,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 340_p1913,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 340_p1918,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-340_p1921,laboral,lectura_dictamen,dictamen:norma:23551(1)
+340_p1921,salud,lectura_voz,voz(1)
 340_p1927,,sin_clasificar,sin_ancla
 340_p1940,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 340_p1965,,sin_clasificar,sin_ancla
@@ -3921,7 +3921,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 341_p98,laboral,lectura_texto,coocur:indemniz_despido(desempate)
 341_p101,tributario,lectura_texto,norma:11683(1)
 341_p122,,sin_clasificar,sin_ancla
-341_p124,,sin_clasificar,sin_ancla
+341_p124,civil_comercial,lectura_voz,voz(1)
 341_p127,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 341_p129,penal,lectura_texto,caratula:residual
 341_p146,consumo,lectura_tribunal_refinada,refinamiento:caratula
@@ -4020,7 +4020,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 341_p745,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 341_p762,previsional,lectura_tribunal,regla:seguridad social
 341_p764,,sin_clasificar,sin_ancla
-341_p770,,sin_clasificar,sin_ancla
+341_p770,tributario,lectura_voz,voz(1)
 341_p774,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 341_p865,penal,lectura_texto,caratula:residual
 341_p868,penal,lectura_texto,objeto(1)
@@ -4029,7 +4029,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 341_p878,previsional,lectura_tribunal,regla:seguridad social
 341_p883,penal,lectura_texto,objeto(1)
 341_p892,contencioso_administrativo,lectura_texto,provincia:ca
-341_p898,,sin_clasificar,sin_ancla
+341_p898,contencioso_administrativo,lectura_voz,voz(1)
 341_p912,electoral,lectura_tribunal,regla:electoral
 341_p914,,sin_clasificar,sin_ancla
 341_p915,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
@@ -4137,18 +4137,18 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 341_p1844,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 341_p1846,laboral,lectura_tribunal,regla:\bdel trabajo\b
 341_p1854,,originaria,originaria
-341_p1869,contencioso_administrativo,lectura_texto,provincia:ca
+341_p1869,electoral,lectura_voz,voz(3)
 341_p1924,previsional,lectura_tribunal,regla:seguridad social
 341_p1965,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 341_p1971,laboral,lectura_tribunal,regla:\bdel trabajo\b
-341_p1975,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+341_p1975,tributario,lectura_voz,voz(1)
 341_p1983,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 341_p1988,penal,lectura_tribunal,regla:casacion penal
 341_p1998,consumo,lectura_tribunal_refinada,refinamiento:caratula
 341_p2006,previsional,lectura_tribunal,regla:seguridad social
 341_p2010,contencioso_administrativo,lectura_texto,objeto(1)
 341_p2015,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-341_p2019,,sin_clasificar,sin_ancla
+341_p2019,civil_comercial,lectura_voz,voz(1)
 341_p2027,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 342_p1,,originaria,originaria
 342_p35,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
@@ -4165,7 +4165,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p93,,sin_clasificar,sin_ancla
 342_p98,,originaria,originaria
 342_p99,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-342_p122,,sin_clasificar,sin_ancla
+342_p122,penal,lectura_voz,voz(1)
 342_p126,,originaria,originaria
 342_p142,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 342_p148,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -4216,7 +4216,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p737,,sin_clasificar,sin_ancla
 342_p738,previsional,lectura_texto,refinamiento:caratula
 342_p741,contencioso_administrativo,lectura_texto,objeto(1)
-342_p744,,sin_clasificar,sin_ancla
+342_p744,contencioso_administrativo,lectura_voz,voz(1)
 342_p757,civil_comercial,lectura_texto,objeto(1)
 342_p761,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p812,,originaria,originaria
@@ -4232,7 +4232,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p881,,sin_clasificar,conflicto_capa2:contencioso_administrativo/tributario
 342_p884,penal,lectura_tribunal,regla:criminal y correccional
 342_p899,,sin_clasificar,sin_ancla
-342_p903,,sin_clasificar,sin_ancla
+342_p903,contencioso_administrativo,lectura_voz,voz(2)
 342_p917,,originaria,originaria
 342_p969,contencioso_administrativo,lectura_texto,provincia:ca
 342_p971,,originaria,originaria
@@ -4242,7 +4242,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p1011,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 342_p1017,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p1023,civil_comercial,lectura_tribunal,regla:civil y comercial federal
-342_p1028,,sin_clasificar,sin_ancla
+342_p1028,penal,lectura_voz,voz(1)
 342_p1031,civil_comercial,lectura_texto,caratula:residual
 342_p1039,tributario,lectura_texto,kw+norma:10397(2)
 342_p1041,contencioso_administrativo,lectura_texto,provincia:ca
@@ -4320,7 +4320,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p1652,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p1659,laboral,lectura_texto,objeto(1)
 342_p1660,penal,lectura_tribunal,regla:casacion penal
-342_p1665,,sin_clasificar,conflicto_capa2:civil_comercial/penal
+342_p1665,civil_comercial,lectura_voz,voz(3)
 342_p1735,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 342_p1747,contencioso_administrativo,lectura_texto,provincia:ca
 342_p1753,laboral,lectura_texto,coocur:indemniz_despido(desempate)
@@ -4344,7 +4344,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p2075,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p2079,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p2083,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-342_p2100,contencioso_administrativo,lectura_texto,objeto(1)
+342_p2100,tributario,lectura_voz,voz(1)
 342_p2106,civil_comercial,lectura_dictamen,dictamen:kw+norma:24522(2)
 342_p2115,laboral,lectura_tribunal,regla:\bdel trabajo\b
 342_p2125,tributario,lectura_texto,norma:11683+parte(2)
@@ -4360,7 +4360,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 342_p2251,civil_comercial,lectura_texto,kw+norma:24522(2)
 342_p2256,,originaria,originaria
 342_p2295,civil_comercial,lectura_texto,kw(1)
-342_p2298,penal,lectura_texto,caratula:residual
+342_p2298,contencioso_administrativo,lectura_voz,voz(1)
 342_p2312,civil_comercial,lectura_texto,objeto(1)
 342_p2313,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 342_p2317,civil_comercial,lectura_texto,objeto(1)
@@ -4387,7 +4387,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p63,penal,lectura_texto,norma:24767+objeto(2)
 343_p80,laboral,lectura_tribunal,regla:\bdel trabajo\b
 343_p86,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-343_p103,,sin_clasificar,sin_ancla
+343_p103,penal,lectura_voz,voz(2)
 343_p110,civil_comercial,lectura_texto,objeto(1)
 343_p113,penal,lectura_texto,refinamiento:caratula
 343_p116,contencioso_administrativo,lectura_texto,provincia:ca
@@ -4411,7 +4411,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p264,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 343_p283,,originaria,originaria
 343_p300,penal,lectura_texto,caratula:residual
-343_p305,,sin_clasificar,conflicto_capa2:civil_comercial/penal
+343_p305,penal,lectura_voz,voz(1)
 343_p319,,originaria,originaria
 343_p334,contencioso_administrativo,lectura_texto,provincia:ca
 343_p341,laboral,lectura_texto,kw(1)
@@ -4442,12 +4442,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p593,penal,lectura_texto,caratula:residual
 343_p595,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 343_p603,ambiental,lectura_texto,kw+norma:25675(2)
-343_p625,,sin_clasificar,sin_ancla
+343_p625,penal,lectura_voz,voz(2)
 343_p637,consumo,lectura_texto,refinamiento:caratula
 343_p646,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 343_p648,contencioso_administrativo,lectura_texto,provincia:ca
 343_p656,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-343_p681,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+343_p681,tributario,lectura_voz,voz(2)
 343_p702,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 343_p711,,originaria,originaria
 343_p720,contencioso_administrativo,lectura_texto,provincia:ca
@@ -4490,7 +4490,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p1019,civil_comercial,lectura_texto,objeto(1)
 343_p1023,contencioso_administrativo,lectura_texto,provincia:ca
 343_p1024,laboral,lectura_texto,coocur:indemniz_despido
-343_p1031,,sin_clasificar,conflicto_capa2:contencioso_administrativo/tributario
+343_p1031,contencioso_administrativo,lectura_voz,voz(1)
 343_p1037,laboral,lectura_tribunal,regla:\bdel trabajo\b
 343_p1075,penal,lectura_texto,norma:24767+objeto(2)
 343_p1086,contencioso_administrativo,lectura_texto,provincia:ca
@@ -4536,8 +4536,8 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p1434,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 343_p1444,civil_comercial,lectura_texto,kw+norma:24522(2)
 343_p1447,contencioso_administrativo,lectura_texto,objeto(1)
-343_p1457,,sin_clasificar,sin_ancla
-343_p1591,laboral,lectura_dictamen,dictamen:kw+norma:20744(2)
+343_p1457,contencioso_administrativo,lectura_voz,voz(2)
+343_p1591,salud,lectura_voz,voz(1)
 343_p1599,penal,lectura_texto,refinamiento:caratula
 343_p1605,,sin_clasificar,sin_ancla
 343_p1611,ambiental,lectura_texto,kw+norma:25675(2)
@@ -4574,7 +4574,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 343_p1841,laboral,lectura_tribunal,regla:\bdel trabajo\b
 343_p1853,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 343_p1854,civil_comercial,lectura_texto,objeto(1)
-343_p1859,,sin_clasificar,sin_ancla
+343_p1859,ambiental,lectura_voz,voz(1)
 343_p1869,laboral,lectura_tribunal,regla:\bdel trabajo\b
 343_p1871,previsional,lectura_tribunal,regla:seguridad social
 343_p1894,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -4645,7 +4645,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p355,,originaria,originaria
 344_p362,penal,lectura_tribunal,regla:casacion penal
 344_p373,,originaria,originaria
-344_p378,,sin_clasificar,sin_ancla
+344_p378,penal,lectura_voz,voz(1)
 344_p386,civil_comercial,lectura_texto,objeto(1)
 344_p391,penal,lectura_tribunal,regla:casacion penal
 344_p402,penal,lectura_tribunal,regla:casacion penal
@@ -4745,7 +4745,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p1362,penal,lectura_tribunal,regla:criminal y correccional
 344_p1374,penal,lectura_tribunal,regla:criminal y correccional
 344_p1388,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-344_p1411,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
+344_p1411,tributario,lectura_voz,voz(1)
 344_p1435,contencioso_administrativo,lectura_texto,objeto(1)
 344_p1438,,sin_clasificar,sin_ancla
 344_p1442,civil_comercial,lectura_texto,objeto(1)
@@ -4774,12 +4774,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p1744,salud,lectura_texto,refinamiento:caratula
 344_p1757,civil_comercial,lectura_texto,objeto(1)
 344_p1763,,originaria,originaria
-344_p1769,,sin_clasificar,sin_ancla
+344_p1769,tributario,lectura_voz,voz(1)
 344_p1783,civil_comercial,lectura_texto,objeto(1)
 344_p1785,civil_comercial,lectura_texto,objeto(1)
 344_p1788,previsional,lectura_texto,norma:24241+norma:24463+parte(3)
 344_p1810,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
-344_p1828,,sin_clasificar,sin_ancla
+344_p1828,penal,lectura_voz,voz(1)
 344_p1831,contencioso_administrativo,lectura_texto,provincia:ca
 344_p1835,contencioso_administrativo,lectura_texto,provincia:ca
 344_p1843,electoral,lectura_tribunal,regla:electoral
@@ -4796,7 +4796,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p1920,,originaria,originaria
 344_p1928,,originaria,originaria
 344_p1930,penal,lectura_texto,kw(1)
-344_p1936,,sin_clasificar,sin_ancla
+344_p1936,contencioso_administrativo,lectura_voz,voz(1)
 344_p1952,penal,lectura_texto,kw+objeto(2)
 344_p2002,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 344_p2011,penal,lectura_tribunal,regla:casacion penal
@@ -4814,7 +4814,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p2109,civil_comercial,lectura_texto,caratula:residual
 344_p2113,civil_comercial,lectura_texto,caratula:residual
 344_p2115,contencioso_administrativo,lectura_texto,objeto(1)
-344_p2123,,sin_clasificar,conflicto_capa2:contencioso_administrativo/tributario
+344_p2123,tributario,lectura_voz,voz(1)
 344_p2172,laboral,lectura_texto,coocur:indemniz_despido(desempate)
 344_p2175,tributario,lectura_tribunal_refinada,refinamiento:caratula
 344_p2251,consumo,lectura_tribunal_refinada,refinamiento:caratula
@@ -4830,7 +4830,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p2428,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 344_p2430,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 344_p2441,contencioso_administrativo,lectura_texto,caratula:residual
-344_p2459,,sin_clasificar,sin_ancla
+344_p2459,penal,lectura_voz,voz(1)
 344_p2465,,originaria,originaria
 344_p2469,penal,lectura_tribunal,regla:casacion penal
 344_p2471,civil_comercial,lectura_texto,objeto(1)
@@ -4846,12 +4846,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p2591,contencioso_administrativo,lectura_texto,caratula:residual
 344_p2601,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 344_p2629,civil_comercial,lectura_texto,kw(1)
-344_p2639,,sin_clasificar,sin_ancla
+344_p2639,penal,lectura_voz,voz(1)
 344_p2644,tributario,lectura_texto,kw(1)
 344_p2647,civil_comercial,lectura_texto,caratula:residual
 344_p2659,penal,lectura_tribunal,regla:casacion penal
 344_p2665,penal,lectura_texto,refinamiento:caratula
-344_p2669,,sin_clasificar,sin_ancla
+344_p2669,civil_comercial,lectura_voz,voz(1)
 344_p2690,previsional,lectura_tribunal,regla:seguridad social
 344_p2728,tributario,lectura_texto,norma:23548(1)
 344_p2752,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
@@ -4859,7 +4859,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p2779,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 344_p2791,penal,lectura_texto,objeto(1)
 344_p2811,contencioso_administrativo,lectura_texto,provincia:ca
-344_p2830,,sin_clasificar,sin_ancla
+344_p2830,tributario,lectura_voz,voz(1)
 344_p2835,consumo,lectura_tribunal_refinada,refinamiento:caratula
 344_p2849,salud,lectura_tribunal_refinada,refinamiento:caratula
 344_p2858,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -4922,7 +4922,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 344_p3695,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 344_p3700,laboral,lectura_tribunal,regla:\bdel trabajo\b
 344_p3706,,sin_clasificar,sin_ancla
-344_p3711,,sin_clasificar,conflicto_capa2:civil_comercial/tributario
+344_p3711,tributario,lectura_voz,voz(1)
 344_p3720,penal,lectura_texto,kw(1)
 344_p3725,,originaria,originaria
 344_p3741,,originaria,originaria
@@ -4997,7 +4997,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 345_p331,penal,lectura_tribunal,regla:criminal y correccional
 345_p337,,no_aplica,tipo_entrada=sumario_editorial
 345_p338,penal,lectura_tribunal,regla:casacion penal
-345_p348,,sin_clasificar,sin_ancla
+345_p348,penal,lectura_voz,voz(1)
 345_p358,civil_comercial,lectura_texto,objeto(1)
 345_p378,,no_aplica,tipo_entrada=sumario_con_link
 345_p379,,no_aplica,tipo_entrada=sumario_con_link
@@ -5006,7 +5006,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 345_p382,,sin_clasificar,sin_ancla
 345_p383,,no_aplica,tipo_entrada=sumario_con_link
 345_p384,laboral,lectura_tribunal,regla:\bdel trabajo\b
-345_p386,penal,lectura_tribunal,regla:casacion penal
+345_p386,contencioso_administrativo,lectura_voz,voz(1)
 345_p400,,no_aplica,tipo_entrada=sumario_con_link
 345_p401,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 345_p416,,no_aplica,tipo_entrada=sumario_con_link
@@ -5159,7 +5159,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 346_p48,,originaria,originaria
 346_p56,,no_aplica,tipo_entrada=sumario_con_link
 346_p57,penal,lectura_tribunal,regla:casacion penal
-346_p58,,sin_clasificar,sin_ancla
+346_p58,penal,lectura_voz,voz(1)
 346_p73,,no_aplica,tipo_entrada=sumario_editorial
 346_p74,,no_aplica,tipo_entrada=sumario_con_link
 346_p75,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
@@ -5212,12 +5212,12 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 346_p431,,no_aplica,tipo_entrada=sumario_con_link
 346_p432,,originaria,originaria
 346_p439,laboral,lectura_texto,kw+norma:24557+parte(3)
-346_p441,contencioso_administrativo,lectura_texto,provincia:ca
+346_p441,tributario,lectura_voz,voz(1)
 346_p461,,originaria,originaria
 346_p467,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 346_p476,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 346_p484,laboral,lectura_tribunal,regla:\bdel trabajo\b
-346_p489,contencioso_administrativo,lectura_texto,provincia:ca
+346_p489,electoral,lectura_voz,voz(1)
 346_p491,salud,lectura_tribunal_refinada,refinamiento:caratula
 346_p494,,originaria,originaria
 346_p497,,originaria,originaria
@@ -5290,7 +5290,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 346_p1070,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 346_p1075,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 346_p1081,,no_aplica,tipo_entrada=sumario_editorial
-346_p1082,,sin_clasificar,sin_ancla
+346_p1082,contencioso_administrativo,lectura_voz,voz(1)
 346_p1086,,no_aplica,tipo_entrada=sumario_con_link
 346_p1087,,no_aplica,tipo_entrada=sumario_editorial
 346_p1089,,originaria,originaria
@@ -5319,7 +5319,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 346_p1257,,sin_clasificar,conflicto_capa2:civil_comercial/lesa_humanidad
 346_p1272,,originaria,originaria
 346_p1279,,no_aplica,tipo_entrada=sumario_con_link
-346_p1280,,sin_clasificar,sin_ancla
+346_p1280,civil_comercial,lectura_voz,voz(1)
 346_p1295,,no_aplica,tipo_entrada=sumario_con_link
 346_p1296,,sin_clasificar,sin_ancla
 346_p1304,civil_comercial,lectura_tribunal,regla:civil y comercial federal
@@ -5386,7 +5386,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p273,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 347_p291,penal,lectura_tribunal,regla:criminal y correccional
 347_p302,penal,lectura_tribunal,regla:criminal y correccional
-347_p311,,sin_clasificar,sin_ancla
+347_p311,penal,lectura_voz,voz(1)
 347_p316,ambiental,lectura_texto,kw(1)
 347_p320,,no_aplica,tipo_entrada=sumario_con_link
 347_p321,tributario,lectura_texto,coocur:tributario_disfrazado(desempate)
@@ -5402,7 +5402,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p367,,no_aplica,tipo_entrada=sumario_con_link
 347_p368,,originaria,originaria
 347_p375,tributario,lectura_texto,objeto(1)
-347_p379,contencioso_administrativo,lectura_texto,provincia:ca
+347_p379,tributario,lectura_voz,voz(1)
 347_p391,laboral,lectura_texto,objeto(1)
 347_p392,penal,lectura_texto,objeto(1)
 347_p400,tributario,lectura_texto,kw(1)
@@ -5414,7 +5414,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p441,civil_comercial,lectura_texto,objeto(1)
 347_p459,tributario,lectura_texto,parte(1)
 347_p462,,sin_clasificar,sin_ancla
-347_p468,,sin_clasificar,sin_ancla
+347_p468,contencioso_administrativo,lectura_voz,voz(2)
 347_p472,laboral,lectura_tribunal,regla:\bdel trabajo\b
 347_p474,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 347_p496,civil_comercial,lectura_texto,objeto(1)
@@ -5439,7 +5439,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p629,,sin_clasificar,sin_ancla
 347_p631,,no_aplica,tipo_entrada=sumario_con_link
 347_p632,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-347_p640,,sin_clasificar,sin_ancla
+347_p640,contencioso_administrativo,lectura_voz,voz(1)
 347_p652,,no_aplica,tipo_entrada=sumario_con_link
 347_p653,constitucional,lectura_texto,objeto(1)
 347_p673,civil_comercial,lectura_texto,objeto(1)
@@ -5457,7 +5457,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p785,penal,lectura_tribunal,regla:casacion penal
 347_p790,penal,lectura_tribunal,regla:casacion penal
 347_p802,,sin_clasificar,sin_ancla
-347_p811,contencioso_administrativo,lectura_texto,provincia:ca
+347_p811,tributario,lectura_voz,voz(1)
 347_p818,laboral,lectura_texto,objeto(1)
 347_p823,,no_aplica,tipo_entrada=sumario_con_link
 347_p824,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
@@ -5467,11 +5467,11 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p863,penal,lectura_tribunal,regla:casacion penal
 347_p876,laboral,lectura_tribunal,regla:\bdel trabajo\b
 347_p880,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
-347_p893,,sin_clasificar,sin_ancla
+347_p893,penal,lectura_voz,voz(1)
 347_p903,contencioso_administrativo,lectura_texto,objeto(1)
-347_p905,,sin_clasificar,sin_ancla
+347_p905,penal,lectura_voz,voz(1)
 347_p917,contencioso_administrativo,lectura_texto,caratula:residual
-347_p924,,sin_clasificar,sin_ancla
+347_p924,civil_comercial,lectura_voz,voz(1)
 347_p936,penal,lectura_tribunal,regla:casacion penal
 347_p943,previsional,lectura_tribunal,regla:seguridad social
 347_p947,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -5504,7 +5504,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p1210,tributario,lectura_texto,norma:11683+parte(2)
 347_p1215,civil_comercial,lectura_texto,caratula:residual
 347_p1218,salud,lectura_texto,norma:24901(1)
-347_p1223,,sin_clasificar,conflicto_capa2:civil_comercial/tributario
+347_p1223,tributario,lectura_voz,voz(1)
 347_p1230,salud,lectura_texto,norma:24901(1)
 347_p1234,civil_comercial,lectura_texto,objeto(1)
 347_p1248,laboral,lectura_tribunal,regla:\bdel trabajo\b
@@ -5537,7 +5537,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p1463,laboral,lectura_tribunal,regla:\bdel trabajo\b
 347_p1471,,sin_clasificar,sin_ancla
 347_p1476,tributario,lectura_texto,parte(1)
-347_p1492,,sin_clasificar,sin_ancla
+347_p1492,penal,lectura_voz,voz(1)
 347_p1495,,originaria,originaria
 347_p1527,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 347_p1586,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
@@ -5551,7 +5551,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p1709,laboral,lectura_tribunal,regla:\bdel trabajo\b
 347_p1726,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 347_p1737,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
-347_p1757,,sin_clasificar,sin_ancla
+347_p1757,civil_comercial,lectura_voz,voz(1)
 347_p1762,,no_aplica,tipo_entrada=sumario_con_link
 347_p1763,,no_aplica,tipo_entrada=sumario_con_link
 347_p1770,penal,lectura_tribunal,regla:criminal y correccional
@@ -5571,7 +5571,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 347_p1891,civil_comercial,lectura_tribunal,regla:civil y comercial federal
 347_p1932,constitucional,lectura_texto,objeto(1)
 347_p1944,penal,lectura_texto,caratula:residual
-347_p1963,,sin_clasificar,sin_ancla
+347_p1963,contencioso_administrativo,lectura_voz,voz(1)
 347_p1990,contencioso_administrativo,lectura_texto,objeto(1)
 347_p1996,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 347_p2001,penal,lectura_texto,caratula:residual
@@ -5636,7 +5636,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 348_p260,,no_aplica,tipo_entrada=sumario_con_link
 348_p261,,no_aplica,tipo_entrada=sumario_editorial
 348_p262,penal,lectura_tribunal,regla:casacion penal
-348_p267,contencioso_administrativo,lectura_texto,provincia:ca
+348_p267,tributario,lectura_voz,voz(1)
 348_p274,,no_aplica,tipo_entrada=sumario_con_link
 348_p275,,no_aplica,tipo_entrada=sumario_con_link
 348_p276,tributario,lectura_dictamen,dictamen:norma:23548(1)
@@ -5682,7 +5682,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 348_p532,,sin_clasificar,sin_ancla
 348_p533,,no_aplica,tipo_entrada=sumario_con_link
 348_p534,tributario,lectura_texto,kw+norma:23548(2)
-348_p563,,sin_clasificar,conflicto_capa2:penal/tributario
+348_p563,tributario,lectura_voz,voz(1)
 348_p569,tributario,lectura_texto,refinamiento:caratula
 348_p576,tributario,lectura_texto,parte(1)
 348_p589,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
@@ -5769,7 +5769,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 348_p1262,laboral,lectura_tribunal,regla:\bdel trabajo\b
 348_p1265,civil_comercial,lectura_tribunal,regla:\ben lo civil\b
 348_p1266,tributario,lectura_texto,parte(1)
-348_p1269,,sin_clasificar,sin_ancla
+348_p1269,penal,lectura_voz,voz(2)
 348_p1277,tributario,lectura_texto,parte(1)
 348_p1286,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
 348_p1316,tributario,lectura_tribunal_refinada,refinamiento:fiscal(\bafip\b|\bdgi\b|d)
