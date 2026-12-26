@@ -517,7 +517,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 329_p2944,,sin_clasificar,sin_ancla
 329_p2946,,sin_clasificar,sin_ancla
 329_p2948,penal,lectura_tribunal,regla:criminal y correccional
-329_p2949,contencioso_administrativo,lectura_texto,provincia:ca
+329_p2949,,originaria,originaria
 329_p2965,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p2967,civil_comercial,lectura_tribunal,regla:\ben lo comercial\b
 329_p2975,contencioso_administrativo,lectura_texto,provincia:ca
@@ -5622,7 +5622,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 348_p95,constitucional,lectura_texto,objeto(1)
 348_p100,contencioso_administrativo,lectura_tribunal,regla:contencioso administrativo
 348_p101,tributario,lectura_texto,norma:11683+parte(2)
-348_p108,contencioso_administrativo,lectura_texto,provincia:ca
+348_p108,,originaria,originaria
 348_p113,penal,lectura_texto,kw+norma:23737(2)
 348_p165,laboral,lectura_tribunal,regla:\bdel trabajo\b
 348_p169,,sin_clasificar,sin_ancla

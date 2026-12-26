@@ -17,7 +17,7 @@ v1.01 — norm() ahora des-hifena el soft-hyphen (\u00ad) de fin de línea del O
         REQUIERE regenerar la clave (build_m20) y re-sellar antes de cerrar.
 """
 import re
-__version__ = "1.18"
+__version__ = "1.19"
 
 # v1.18 (B143-extensión — H181, unidad C). El pe completo de Pereyra 348_p1352
 # (destapado por M21 Fase 3, parser v25.0) muestra «se deja sin efecto todo lo
@@ -345,7 +345,18 @@ RE_DISP_INOFICIOSO = re.compile(
     r"declara\w*\s+abstract\w+\s+la\s+cuesti[oó]n", re.I)
 
 def disposicion(pe):
-    """(label, reenvia_bool) a partir del por_ello_text."""
+    """(label, reenvia_bool) a partir del por_ello_text. En un dispositivo numerado
+    (v1.19, B215) manda el punto 1 si ya resuelve el fondo (337_p492: I confirma,
+    II deja sin efecto otra parte); si no, el texto entero."""
+    label, remand = _disposicion(pe)
+    punto1, resto = separar_punto1(pe)
+    if resto:
+        label1 = _disposicion(punto1)[0]
+        if label1 in _FONDO:
+            label = label1
+    return label, remand
+
+def _disposicion(pe):
     pe = norm(pe)
     remand = bool(RE_REMAND.search(pe))
     if RE_NULIDAD_CONCESION.search(pe):           # B131: nulidad/deja del auto de concesión = vía, no fondo
@@ -445,7 +456,38 @@ def es_de_fondo(considerando, por_ello):
         return not bool(RE_FONDO_INADM.search(co))   # asimetría
     return False
 
+# ── v1.19 (B215, H248): dispositivo numerado ────────────────────────────────
+# Desde el parser 49.0 por_ello_text trae todos los puntos de la parte resolutiva.
+# RE_PUNTO1/RE_PUNTO2 reconocen "I.", "1)", "1°)", "I.–", "1.-" seguidos de
+# mayúscula. Un número que viene de una cita ("fs. 1. Notifíquese") no abre lista.
+RE_PUNTO1 = re.compile(r"(?:^|(?<=[\s:;,]))(?:1|I)\s?(?:[°º]\s?\)?|\)|\.\s?[-–]?|[-–])\s*[-–]?\s*(?=[A-ZÁÉÍÓÚ])")
+RE_PUNTO2 = re.compile(r"(?:^|(?<=[\s:;,.]))(?:2|II)\s?(?:[°º]\s?\)?|\)|\.\s?[-–]?|[-–])\s*[-–]?\s*(?=[A-ZÁÉÍÓÚ])")
+RE_PUNTO_CITA = re.compile(r"\b(?:fs|fojas?|puntos?|considerandos?|arts?|inc|N)\.?\s*[°º]?\s*$", re.I)
+
+def separar_punto1(texto):
+    """(hasta el punto 1 inclusive, encabezado + puntos siguientes) de un
+    dispositivo numerado, o (texto, "") si no lo es."""
+    m = next((m for m in RE_PUNTO1.finditer(texto) if not RE_PUNTO_CITA.search(texto[:m.start()])), None)
+    n = m and RE_PUNTO2.search(texto, m.end())
+    if not n:
+        return texto, ""
+    return texto[:n.start()].rstrip(), texto[:m.start()] + texto[n.end():]
+
 def es_revision_fondo(disp, por_ello, is_originaria, considerando=""):
+    """GATE de revisión de fondo sobre todos los puntos (v1.19). Un dispositivo
+    numerado resuelve el fondo si lo hace leído entero, en su punto 1 o en el resto: un punto 2
+    que declara inoficioso otro recurso no borra lo que decidió el 1 (330_p261)."""
+    if _es_revision_fondo(disp, por_ello, is_originaria, considerando) == "si":
+        return "si"
+    punto1, resto = separar_punto1(por_ello)
+    if not resto:
+        return "no"
+    # y al revés: un punto 1 que declara inoficioso un planteo no borra que el
+    # resto revoque (349_p95, 347_p1787).
+    return "si" if any(_es_revision_fondo(disposicion(t)[0], t, is_originaria, considerando) == "si"
+                       for t in (punto1, resto)) else "no"
+
+def _es_revision_fondo(disp, por_ello, is_originaria, considerando=""):
     """GATE de revisión de fondo (isMerit) — M26 rewiring + B136 (H169).
 
     Deriva de caseDisposition (disp) ∈ fondo, MENOS los guards dispositivos B119

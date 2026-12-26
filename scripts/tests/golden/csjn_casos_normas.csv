@@ -269,6 +269,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p743,ley,23984,considerando,1
 329_p743,ley,24050,considerando,1
 329_p743,ley,24767,considerando,2
+329_p743,ley,24767,dispositivo,1
 329_p743,ley,24767,dictamen,1
 329_p753,ley,25344,considerando,1
 329_p759,ley,12008,considerando,1
@@ -279,6 +280,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p772,ley,5545,considerando,1
 329_p776,ley,22285,considerando,1
 329_p776,ley,4090,considerando,1
+329_p776,ley,4090,dispositivo,1
 329_p776,ley,22285,dictamen,2
 329_p776,ley,4131,dictamen,1
 329_p783,ley,1285,dictamen,1
@@ -778,6 +780,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p2316,ley,1893,considerando,2
 329_p2316,ley,24463,considerando,1
 329_p2316,ley,25675,considerando,4
+329_p2316,ley,25675,dispositivo,2
 329_p2316,ley,25675,voto,3
 329_p2316,ley,25675,dictamen,2
 329_p2316,ley,25688,dictamen,1
@@ -971,6 +974,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p2847,ley,2194,voto,2
 329_p2856,ley,16986,dictamen,1
 329_p2864,ley,1893,considerando,3
+329_p2874,ley,1285,dispositivo,1
 329_p2876,ley,21526,considerando,1
 329_p2876,ley,24144,considerando,1
 329_p2876,ley,24485,considerando,1
@@ -1068,6 +1072,10 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p3168,ley,19349,considerando,2
 329_p3168,ley,21965,considerando,1
 329_p3168,ley,24059,considerando,2
+329_p3168,ley,21165,dispositivo,1
+329_p3168,ley,21839,dispositivo,1
+329_p3168,ley,24432,dispositivo,1
+329_p3168,ley,7887,dispositivo,1
 329_p3190,ley,1285,considerando,1
 329_p3190,ley,1285,dictamen,1
 329_p3201,ley,13998,considerando,1
@@ -1556,6 +1564,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p4584,ley,25561,voto,1
 329_p4584,ley,4055,voto,1
 329_p4584,ley,25561,dictamen,1
+329_p4592,ley,1181,dispositivo,1
 329_p4592,ley,21839,dispositivo,1
 329_p4592,ley,24432,dispositivo,1
 329_p4593,ley,11683,voto,1
@@ -1908,6 +1917,9 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 329_p5543,ley,1285,considerando,1
 329_p5543,ley,18683,dictamen,1
 329_p5543,ley,23660,dictamen,1
+329_p5555,ley,1181,dispositivo,1
+329_p5555,ley,21839,dispositivo,1
+329_p5555,ley,24432,dispositivo,1
 329_p5567,ley,22439,caratula,3
 329_p5567,ley,22439,dictamen,11
 329_p5567,ley,24393,dictamen,2
@@ -3515,6 +3527,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 330_p3977,ley,24767,considerando,1
 330_p3977,ley,25095,considerando,1
 330_p3977,ley,25304,considerando,2
+330_p3977,ley,25304,dispositivo,1
 330_p3994,ley,1285,considerando,1
 330_p3994,ley,23349,considerando,1
 330_p3994,ley,24037,considerando,1
@@ -3576,6 +3589,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 330_p4129,ley,25344,dictamen,4
 330_p4129,ley,25725,dictamen,1
 330_p4134,ley,23302,considerando,1
+330_p4134,ley,25344,dispositivo,1
 330_p4144,ley,22351,considerando,1
 330_p4144,ley,16986,voto,2
 330_p4144,ley,16986,dictamen,2
@@ -3677,6 +3691,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 330_p4511,ley,20840,voto,1
 330_p4511,ley,19550,dictamen,1
 330_p4523,ley,23898,considerando,1
+330_p4526,ley,23898,dispositivo,1
 330_p4528,ley,24463,considerando,1
 330_p4530,ley,24241,dictamen,2
 330_p4544,ley,24144,dictamen,1
@@ -3811,6 +3826,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 330_p4936,ley,25725,dictamen,6
 330_p4953,ley,21526,considerando,1
 330_p4953,ley,5800,considerando,1
+330_p4953,ley,5800,dispositivo,1
 330_p4953,ley,21526,dictamen,1
 330_p4960,ley,25675,voto,2
 330_p4960,ley,25831,voto,1
@@ -4409,6 +4425,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 331_p1243,ley,1893,considerando,1
 331_p1243,ley,25675,considerando,6
 331_p1243,ley,25688,considerando,1
+331_p1243,ley,25675,dispositivo,1
 331_p1243,ley,1285,dictamen,1
 331_p1243,ley,16986,dictamen,1
 331_p1243,ley,25675,dictamen,3
@@ -4572,6 +4589,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 331_p1605,ley,13569,dictamen,1
 331_p1605,ley,19279,dictamen,1
 331_p1611,ley,8293,considerando,1
+331_p1611,ley,8293,dispositivo,1
 331_p1611,ley,8293,voto,1
 331_p1620,ley,18037,considerando,1
 331_p1620,ley,24463,considerando,1
@@ -5041,6 +5059,9 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 331_p2878,ley,22021,considerando,5
 331_p2878,ley,22702,considerando,3
 331_p2878,ley,25725,considerando,1
+331_p2878,ley,22021,dispositivo,1
+331_p2878,ley,22702,dispositivo,1
+331_p2878,ley,25344,dispositivo,1
 331_p2878,ley,22021,dictamen,3
 331_p2878,ley,22702,dictamen,1
 331_p2889,ley,19655,considerando,1
@@ -5051,10 +5072,14 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 331_p2898,ley,26167,considerando,1
 331_p2907,ley,22351,considerando,1
 331_p2907,ley,4467,considerando,1
+331_p2907,ley,4467,dispositivo,1
 331_p2907,ley,22351,dictamen,1
 331_p2913,ley,15336,dictamen,1
 331_p2919,ley,4459,considerando,1
+331_p2919,ley,4459,dispositivo,1
 331_p2925,ley,25675,considerando,1
+331_p2925,ley,25344,dispositivo,1
+331_p2925,ley,26331,dispositivo,1
 331_p2925,ley,1285,dictamen,1
 331_p2925,ley,16986,dictamen,2
 331_p2925,ley,25675,dictamen,1
@@ -6049,6 +6074,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 332_p2769,ley,16968,dictamen,1
 332_p2769,ley,16986,dictamen,1
 332_p2769,ley,25561,dictamen,2
+332_p2776,ley,25344,dispositivo,1
 332_p2779,ley,24463,considerando,1
 332_p2779,ley,24463,voto,1
 332_p2783,ley,8024,considerando,9
@@ -6084,6 +6110,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 332_p2815,ley,4055,voto,3
 332_p2828,ley,21839,dictamen,1
 332_p2835,ley,24642,considerando,1
+332_p2835,ley,25344,dispositivo,1
 332_p2835,ley,25344,voto,1
 332_p2835,ley,1285,dictamen,1
 332_p2835,ley,23551,dictamen,1
@@ -6123,6 +6150,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 333_p39,ley,17139,voto,1
 333_p60,ley,26020,considerando,2
 333_p60,ley,4468,considerando,2
+333_p60,ley,4468,dispositivo,1
 333_p60,ley,24076,dictamen,1
 333_p60,ley,26020,dictamen,1
 333_p60,ley,4468,dictamen,1
@@ -8011,6 +8039,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 337_p1234,ley,26198,dictamen,1
 337_p1234,ley,26546,dictamen,5
 337_p1234,ley,26728,dictamen,2
+337_p1245,ley,12212,dispositivo,1
+337_p1245,ley,12703,dispositivo,1
 337_p1263,ley,23548,considerando,2
 337_p1263,ley,8034,considerando,1
 337_p1263,ley,8149,considerando,1
@@ -8717,6 +8747,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 338_p1389,ley,25570,considerando,5
 338_p1389,ley,25967,considerando,1
 338_p1389,ley,23349,dispositivo,1
+338_p1389,ley,23548,dispositivo,1
 338_p1389,ley,12038,dictamen,1
 338_p1389,ley,23548,dictamen,8
 338_p1389,ley,24130,dictamen,3
@@ -8785,6 +8816,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 339_p61,ley,24241,considerando,6
 339_p61,ley,26417,considerando,3
 339_p61,ley,26425,considerando,2
+339_p61,ley,26417,dispositivo,1
 339_p61,ley,16986,dictamen,2
 339_p61,ley,19485,dictamen,2
 339_p61,ley,20091,dictamen,1
@@ -9098,6 +9130,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 339_p906,ley,26082,dictamen,2
 339_p919,ley,24441,caratula,2
 339_p919,ley,26167,dispositivo,1
+339_p927,ley,25561,dispositivo,1
 339_p930,ley,13018,considerando,2
 339_p930,ley,20416,considerando,3
 339_p1027,ley,1285,dictamen,1
@@ -9150,6 +9183,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 339_p1188,ley,21708,dictamen,1
 339_p1188,ley,24240,dictamen,1
 339_p1193,ley,1285,considerando,1
+339_p1193,ley,27148,dispositivo,1
 339_p1195,ley,1285,dictamen,1
 339_p1195,ley,17418,dictamen,1
 339_p1203,ley,23898,considerando,1
@@ -9607,6 +9641,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 340_p799,ley,15262,dictamen,1
 340_p802,ley,1285,considerando,2
 340_p802,ley,23187,considerando,1
+340_p802,ley,21839,dispositivo,1
+340_p802,ley,24432,dispositivo,1
 340_p802,ley,9686,dictamen,1
 340_p812,ley,1285,dictamen,1
 340_p812,ley,21708,dictamen,1
@@ -10082,6 +10118,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 341_p581,ley,24073,considerando,1
 341_p581,ley,25561,considerando,1
 341_p592,ley,22415,caratula,1
+341_p597,ley,25675,dispositivo,1
 341_p600,ley,24660,dictamen,1
 341_p605,ley,1285,dictamen,1
 341_p605,ley,25675,dictamen,1
@@ -10264,6 +10301,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 341_p1063,ley,21839,considerando,3
 341_p1063,ley,24432,considerando,1
 341_p1063,ley,27423,considerando,3
+341_p1063,ley,21839,dispositivo,1
+341_p1063,ley,24432,dispositivo,1
 341_p1063,ley,27423,dispositivo,1
 341_p1067,ley,16986,caratula,2
 341_p1067,ley,16986,voto,1
@@ -10674,6 +10713,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 342_p411,ley,27360,considerando,1
 342_p411,ley,27430,considerando,1
 342_p411,ley,20628,dispositivo,1
+342_p411,ley,27346,dispositivo,1
 342_p411,ley,20628,voto,1
 342_p411,ley,24241,voto,4
 342_p411,ley,24463,voto,1
@@ -11294,6 +11334,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p576,ley,25344,considerando,1
 343_p595,ley,17418,dictamen,2
 343_p603,ley,25675,considerando,1
+343_p603,ley,25675,dispositivo,1
 343_p625,ley,2297,dictamen,1
 343_p637,ley,24076,voto,2
 343_p648,ley,15385,dictamen,2
@@ -11331,6 +11372,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p726,ley,26562,considerando,3
 343_p726,ley,26815,considerando,1
 343_p726,ley,27520,considerando,1
+343_p726,ley,16986,dispositivo,1
+343_p726,ley,26562,dispositivo,1
 343_p740,ley,22351,dictamen,1
 343_p749,ley,11820,voto,5
 343_p749,ley,13154,voto,1
@@ -11747,6 +11790,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 343_p2067,ley,1285,dictamen,1
 343_p2067,ley,17319,dictamen,1
 343_p2080,ley,27469,considerando,1
+343_p2080,ley,25344,dispositivo,1
 343_p2080,ley,1285,dictamen,1
 343_p2080,ley,16986,dictamen,2
 343_p2087,ley,10412,considerando,2
@@ -11863,6 +11907,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p174,ley,33598,considerando,1
 344_p174,ley,3586,considerando,1
 344_p174,ley,5889,considerando,1
+344_p174,ley,16986,dispositivo,1
+344_p174,ley,25344,dispositivo,1
 344_p174,ley,1285,dictamen,1
 344_p174,ley,16986,dictamen,1
 344_p174,ley,17319,dictamen,2
@@ -12005,6 +12051,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p603,ley,22847,dictamen,4
 344_p645,ley,23898,dispositivo,1
 344_p645,ley,19550,dictamen,2
+344_p653,ley,25344,dispositivo,1
 344_p653,ley,1285,dictamen,1
 344_p653,ley,14467,dictamen,1
 344_p660,ley,1285,considerando,1
@@ -12272,6 +12319,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p1685,ley,24241,dictamen,2
 344_p1685,ley,24892,dictamen,1
 344_p1695,ley,24347,dictamen,1
+344_p1701,ley,25344,dispositivo,1
 344_p1703,ley,17122,considerando,1
 344_p1703,ley,19983,considerando,1
 344_p1703,ley,21976,considerando,5
@@ -12766,7 +12814,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p3476,ley,2580,considerando,1
 344_p3476,ley,2662,considerando,2
 344_p3476,ley,3466,considerando,3
-344_p3476,ley,2492,dispositivo,1
+344_p3476,ley,2492,dispositivo,2
+344_p3476,ley,3466,dispositivo,1
 344_p3476,ley,21449,voto,1
 344_p3476,ley,21836,voto,1
 344_p3476,ley,2316,voto,27
@@ -12841,6 +12890,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p3725,ley,9603,considerando,1
 344_p3725,ley,9757,considerando,1
 344_p3725,ley,9868,considerando,1
+344_p3725,ley,16986,dispositivo,1
 344_p3741,ley,16986,caratula,1
 344_p3741,ley,16986,considerando,1
 344_p3741,ley,24071,considerando,1
@@ -12905,6 +12955,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 345_p197,ley,24939,considerando,4
 345_p197,ley,26080,considerando,3
 345_p197,ley,26855,considerando,1
+345_p197,ley,24937,dispositivo,1
+345_p197,ley,24939,dispositivo,1
 345_p217,ley,16986,caratula,1
 345_p220,ley,21839,considerando,2
 345_p220,ley,24432,considerando,1
@@ -13242,6 +13294,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 345_p1498,ley,26854,considerando,2
 345_p1498,ley,27606,considerando,16
 345_p1498,ley,23548,dispositivo,1
+345_p1498,ley,27606,dispositivo,1
 345_p1519,ley,19359,caratula,2
 345_p1519,ley,19359,dictamen,11
 345_p1519,ley,24144,dictamen,2
@@ -13553,6 +13606,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 346_p1089,ley,24375,considerando,1
 346_p1089,ley,26160,considerando,2
 346_p1108,ley,25688,considerando,1
+346_p1108,ley,16986,dispositivo,1
+346_p1108,ley,25344,dispositivo,1
 346_p1108,ley,1285,dictamen,1
 346_p1108,ley,16986,dictamen,1
 346_p1108,ley,25675,dictamen,2
@@ -13615,6 +13670,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 346_p1248,ley,27078,dictamen,1
 346_p1257,ley,19550,considerando,1
 346_p1257,ley,23302,considerando,1
+346_p1272,ley,16986,dispositivo,1
 346_p1272,ley,1285,dictamen,1
 346_p1272,ley,16986,dictamen,1
 346_p1272,ley,22344,dictamen,1
@@ -14529,6 +14585,8 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 348_p1231,ley,1589,voto,4
 348_p1242,ley,1285,considerando,1
 348_p1242,ley,16986,considerando,1
+348_p1242,ley,16986,dispositivo,1
+348_p1242,ley,25344,dispositivo,1
 348_p1255,ley,24767,considerando,1
 348_p1255,ley,26082,considerando,1
 348_p1266,ley,23898,considerando,1
@@ -14658,6 +14716,7 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 348_p1714,ley,18345,considerando,1
 348_p1714,ley,23187,considerando,1
 348_p1721,ley,27431,considerando,1
+348_p1721,ley,25344,dispositivo,1
 348_p1721,ley,20628,dictamen,1
 348_p1721,ley,27431,dictamen,1
 348_p1738,ley,23898,considerando,2

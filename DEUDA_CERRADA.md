@@ -210,6 +210,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B211 — El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B210 — `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto — CERRADO H246 · cierre H246 · DEUDA_CERRADA.md
+- B215 — El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso — CERRADO H248 · cierre H248 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3438,6 +3439,51 @@ Ninguno registrado.
 **Estado de verificación:** `confirmado_cuantificado`.
 **H246, arreglada en la v47.15 (decisión del operador, D16 opción a).** `texto_voto` se publica completo. Medido de nuevo sobre la v47.14: 1.341 filas cortadas en 814 fallos. Sin el corte entran 825 filas al ámbito `voto`, pero 19 venían del epílogo o del caso siguiente, que el último voto arrastraba en 1.920 fallos. Con el voto cortado en el epílogo entran 806 en 323 fallos (536 no citadas en otro ámbito, 231 fallos) y salen 16 que ya estaban. Residual en B214.
 **Referencias cruzadas:** M59 (extractor de normas), B171 (usa la cabeza de `texto_voto`), B193 (votos conjuntos). H244.
+
+### B215 — El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso — CERRADO H248
+
+Cerrada en H248 con `generar_tablero_deuda.py cerrar`. Motivo: parser 49.0: la parte resolutiva numerada se publica entera (308 fallos); outcome 10 y fondo 17; residuales en B216
+
+Encabezado del archivo `deuda/B215.md` al cierre:
+
+- codigo: B215
+- titulo: "El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso"
+- estado: abierta
+- componente: parser
+- variables: [outcome, is_merit_decision]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "2 fallos vistos (330_p2361 y 330_p2414), los dos con outcome procedente; superficie sin medir"
+- magnitud_parser: v48.0
+- magnitud_sesion: H247
+- sesiones: [H247]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B215 — El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso
+
+**Componente:** parser (`resolver_dispositivo`, `_b211_extender_numerado`).
+**Origen:** H247, al leer los fallos de B179.
+**Diagnóstico:** en Rosza (330_p2361) y Cherquis (330_p2414) `por_ello_text` termina en "1. Declarar procedente el recurso extraordinario." Los puntos siguientes, donde el fallo revoca en parte y se pronuncia sobre el régimen de subrogancias, quedan afuera y `outcome` es `procedente`.
+**Relación con B211:** es la misma clase. B211 sigue leyendo cuando el punto 1 "no decide nada" (habilitar días y horas) y acá el punto 1 parece decidir.
+**Siguiente paso:** medir cuántos dispositivos numerados terminan en un punto 1 que solo admite el recurso o la queja. PoC antes de tocar, porque mueve `outcome`.
+**Estado de verificación:** `confirmado` en los dos fallos, sin cuantificar.
+**Referencias cruzadas:** B211, B179. H247.
+
+**ARREGLO H248 (parser v49.0, clasificador_disposicion v1.19, OK del operador después del PoC).** La superficie era mayor: 308 fallos perdían algún punto, no solo los cortados en el 1.
+- Texto. `_b215_dispositivo_entero` lee todos los puntos hasta la firma.
+- `outcome`. No se recalcula sobre el texto entero, porque toma puntos accesorios (338_p1356, "III. Rechazar la excepción", y Santa Fe gana). `_b215_outcome` cambia solo si el punto 1 es un paso previo o declara inoficioso un planteo. 10 fallos: 329_p5023, 330_p1814, 330_p2361, 330_p2414, 334_p1047, 337_p850, 345_p298, 347_p1787, 348_p782 y 349_p95.
+- Fondo. Un dispositivo numerado resuelve el fondo si lo hace leído entero, en su punto 1 o en el resto. 16 pasan a sí y 1 a no (348_p108, rechazo in limine e incompetencia).
+- `disposicion`. Manda el punto 1 si ya resuelve el fondo (337_p492, I confirma y II deja sin efecto otra parte).
+- Control externo. De los 16 que pasan a resolver el fondo, sjconsulta tiene `sentido` en 12 y en los 12 coincide. Con la misma tabla, el acuerdo de fondo pasa de 97,0 % a 97,3 % (κ 0,933 a 0,939) y el de disposición de 94,5 % a 94,8 % (κ 0,925 a 0,928).
+- Queda en B216 lo que no es corte: fórmulas que `classify_outcome` no lee.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
