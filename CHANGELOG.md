@@ -4,6 +4,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `derivar_materia.py` 5.0→5.1, `vocab_objeto.csv` y `vocab_terminos.csv` (M80): la carátula resuelve los empates y los términos jurídicos son el último recurso. Cambian 134 fallos, solo en `csjn_casos_materia.csv`; los sin materia bajan de 572 a 439. `generar_manifiesto.py` 1.14→1.15, 72 artefactos. `CODEBOOK.md` 9.0→9.1.
 - `clasificador_via.py` 0.2→0.3 y `derivar_recursos.py` 0.7→0.8 (M23): columna `via_fuente`, de dónde sale cada vía. Ningún otro valor cambia. `CODEBOOK.md` 8.0→9.0.
 - `clasificador_via.py` 0.1→0.2 y `derivar_recursos.py` 0.6→0.7 (M23, D24): la vía se completa con el epílogo, la carátula y la queja; valor nuevo `salto_de_instancia` (11). Cambian 356 fallos. Columna nueva `acceso_mixto` (110 quejas).
 - `parser.py` 49.2→49.3 (M23): 11 fallos pasan a `es_queja = 1`. `correr_pipeline.py` 1.6→1.7.

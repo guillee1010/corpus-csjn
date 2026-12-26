@@ -91,6 +91,7 @@ _meta/jueces/jueces_csjn.csv
 _meta/vocab_materia/indice_normas.csv
 _meta/vocab_materia/vocab_coocurrencia.csv
 _meta/vocab_materia/vocab_voces.csv
+_meta/vocab_materia/vocab_terminos.csv
 _meta/vocab_materia/vocab_keywords.csv
 _meta/vocab_materia/vocab_objeto.csv
 _meta/vocab_materia/vocab_partes.csv

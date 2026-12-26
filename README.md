@@ -40,9 +40,9 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Zonas de texto:** 138.768
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.075
-- **Manifiesto:** `_manifest.json` sella 71 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 72 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.0` · derivar_recursos `0.8` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.14` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `0.8` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -93,7 +93,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 1.026 · `contencioso_administrativo` 960 · `penal` 971 · `laboral` 499 · `previsional` 363 · `tributario` 420 · `ambiental` 66 · `constitucional` 30 · `electoral` 39 · `consumo` 66 · `salud` 96 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.344 (22,8 %; `sin_clasificar` 572, `no_aplica` 157).
+`civil_comercial` 1.063 · `contencioso_administrativo` 963 · `penal` 1.048 · `laboral` 507 · `previsional` 363 · `tributario` 426 · `ambiental` 68 · `constitucional` 30 · `electoral` 39 · `consumo` 66 · `salud` 96 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.211 (20,5 %; `sin_clasificar` 439, `no_aplica` 157).
 
 ### Partes (recurrente / recurrido)
 
@@ -137,7 +137,7 @@ corpus-csjn/
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
-│   │   ├── derivar_materia.py         ← materia inferida (v5.0)
+│   │   ├── derivar_materia.py         ← materia inferida (v5.1)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.8)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
@@ -145,7 +145,7 @@ corpus-csjn/
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.14)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.15)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
@@ -303,13 +303,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir doce renglones y los doce tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 13. Verificación completa.** Compara contra el sello los 71 archivos que guarda. Son los 46 `.md` del corpus, los seis vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, los cuatro archivos intermedios de los pasos 2 a 4 y los doce CSV.
+**Paso 13. Verificación completa.** Compara contra el sello los 72 archivos que guarda. Son los 46 `.md` del corpus, los siete vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, los cuatro archivos intermedios de los pasos 2 a 4 y los doce CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 71 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 72 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 

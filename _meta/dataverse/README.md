@@ -151,13 +151,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print twelve lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 71 sealed files with the seal. They are the 46 `corpus/*.md` files, the six vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the twelve CSV files.
+**Step 13. Full verification.** It compares the 72 sealed files with the seal. They are the 46 `corpus/*.md` files, the seven vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the twelve CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 71 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 72 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
 
 Three things to keep in mind.
 
@@ -174,7 +174,7 @@ The full list is in CODEBOOK §11. The main ones are:
 - `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,259 of 2,304 rulings, computed at parser v47.0 (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
-- `materia` is incomplete (22.8% of entries unclassified) and its taxonomy is not final.
+- `materia` is incomplete (20.5% of entries unclassified) and its taxonomy is not final.
 - The appeal type is missing for part of the rulings (see Validation).
 - Text comes from OCR; residual OCR errors exist.
 
