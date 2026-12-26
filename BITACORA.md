@@ -22089,3 +22089,13 @@ La vía fallaba por vacíos y no por errores. Se completó con el epílogo del t
 Al volver a medir el κ del gold, el de revisión de fondo dio 0,873 en vez de 0,899. Los 4 casos nuevos son aciertos del parser sobre un gold codificado con el dispositivo cortado. Detalle en M23.
 
 Estado final: parser v49.3, derivar_recursos 0.7, clasificador_via 0.2, CODEBOOK 8.0, doce CSV, manifiesto de 71 artefactos.
+
+### H250-10 — Corrección sobre los cuatro casos del gold
+
+H250-09 dice que los 4 desacuerdos nuevos de revisión de fondo vienen de un dispositivo cortado. Vale para tres. En 349_p95 la planilla mostraba el dispositivo entero y la diferencia es de lectura. Verificado sobre `golds/planilla_M20_57GOLD_parte_limpia.xlsx`, a raíz de una pregunta del operador. El gold no se modificó.
+
+### H250-11 — De dónde sale cada vía
+
+A raíz de una objeción del operador (si la vía se completaba con sjconsulta, medirla contra sjconsulta era trampa) se verificó que el pipeline no la lee y se agregó `via_fuente`. De las 5.737 vías posibles, 3.729 se leen en el fallo, 85 en el epílogo, 13 salen de la ley de extradición, 253 se suponen por ser queja y el resto no tiene. Antes se corrió en un clon limpio la cadena completa de `e59c3c3` (12 CSV idénticos al golden, 71 artefactos) y los 15 candados, todos en PASS.
+
+Estado final: parser v49.3, derivar_recursos 0.8, clasificador_via 0.3, CODEBOOK 9.0.

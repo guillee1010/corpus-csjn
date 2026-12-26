@@ -131,7 +131,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
-| [M23](deuda/M23.md) | Vía del recurso, acceso mixto y salto de instancia | en_validacion | `via_recurso`, `es_queja`, `acceso_mixto` | 1.814 de 5.894 entradas sin vía; κ 0,933 contra sjconsulta (n 3.836) (v49.3, H250) |  |  |
+| [M23](deuda/M23.md) | Vía del recurso, acceso mixto y salto de instancia | en_validacion | `via_recurso`, `via_fuente`, `es_queja`, `acceso_mixto` | 1.814 de 5.894 entradas sin vía; κ 0,933 contra sjconsulta (n 3.836) (v49.3, H250) |  |  |
 | [M26](deuda/M26.md) | Refactor admisión/mérito: de-interleave de `outcome` en dos canales canónicos | parcial, sin verificar desde H142 | `admisibilidad`, `disposicion` | sin medir |  |  |
 | [M47](deuda/M47.md) | Períodos de jueces en `_meta/jueces/jueces_csjn.csv` (habilita validador de cardinalidad + full_bench period-aware) | parcial |  | 17 de 17 titulares con período y fuente; 0 de 93 conjueces (v45.0, H243) |  |  |
 | [M48](deuda/M48.md) | Backlog headroom de derivers post-B147-1A (auditoría H191 Unidad B) | abierta | `materia` | sin medir |  |  |
