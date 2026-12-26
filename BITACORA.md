@@ -22063,3 +22063,9 @@ Acierto de 96 % contra dos fuentes que el script no lee. Detalle en M81.
 Estado final: parser v49.2, once CSV, CODEBOOK 6.0, `_manifest.json` con 69 artefactos. M81 en validación. Siguen materia contra secretaría (M80) y vía contra tipo de recurso (M23).
 
 Nota de herramienta: al sumar un CSV nuevo, `--regolden` no vuelve a sellar, porque la verificación previa solo mira los archivos que el sello ya conoce y da [CLEAN]. Se selló a mano con `generar_manifiesto.py`.
+
+### H250-06 — Materia contra secretaría
+
+La secretaría sirve de control de `materia` y no de reemplazo. El operador pidió mirar en qué erran las secretarías de acuerdo más bajo. La lectura de los 337 desacuerdos separó el reparto de trabajo de los errores y dio dos correcciones que no estaban en la propuesta, la fiscal y la de las cajas de jubilaciones. La regla penal reabría algo que H115 había descartado; medida por partes, quedaron solo los delitos nombrados, las infracciones al Código Penal y el defensor oficial. Cambian 173 fallos. Detalle en M80.
+
+Estado final: parser v49.2, derivar_materia 4.2, CODEBOOK 6.1. Sigue la vía contra el tipo de recurso (M23).

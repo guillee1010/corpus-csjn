@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.13",
-  "generated_at": "2026-12-26T10:21:51.521497+00:00",
+  "generated_at": "2026-12-26T10:53:04.549255+00:00",
   "git": {
-    "commit": "e4e00d3f5c8da0b5d5da07134244126178a43ab4",
+    "commit": "cfdc3490440d5203656814ae38861312d0754f09",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,7 +12,7 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "49.2",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "4.1",
+    "derivar_materia.py": "4.2",
     "derivar_recursos.py": "0.6",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
@@ -261,13 +261,13 @@
   },
   "vocabularios": {
     "n_files": 5,
-    "digest": "a8f74668f07c7552f9e612e204ac6c4ef6f8653b0fdfc97a4a97504c83a3429c",
+    "digest": "16f6361c85bca985c9f1dedbab6fc104a5212765aa7c69f88f7ee62c93755814",
     "files": {
       "indice_normas.csv": {
         "path": "_meta/vocab_materia/indice_normas.csv",
-        "sha256": "93a6c27f8525d233448441a81570ec0bdd95d192f7c5c463e97565e15fb6777f",
+        "sha256": "2a02bd00680510e8d5d549067c95ba0b189d65dbfbec3faeb138aa045b3c0c07",
         "n_rows": 37,
-        "n_bytes": 3889
+        "n_bytes": 3952
       },
       "vocab_keywords.csv": {
         "path": "_meta/vocab_materia/vocab_keywords.csv",
@@ -283,9 +283,9 @@
       },
       "vocab_objeto.csv": {
         "path": "_meta/vocab_materia/vocab_objeto.csv",
-        "sha256": "ca9189c725455663f4bb39af1d32e38e06acb89be93c1dcf09d133b8b42ec005",
-        "n_rows": 15,
-        "n_bytes": 2061
+        "sha256": "25799ec2cf90ce08e50192eac4a0bdbda2ba4462c733da902b61d686ea8a8a17",
+        "n_rows": 19,
+        "n_bytes": 3279
       },
       "vocab_coocurrencia.csv": {
         "path": "_meta/vocab_materia/vocab_coocurrencia.csv",
@@ -397,10 +397,10 @@
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "4.1",
-      "sha256": "b6190dd306a00f94950896c3a2cc4dfa889e1ffe4e650f8a2fb0fd6b33d14c62",
+      "generator_version": "4.2",
+      "sha256": "b8283817020894acf19a61b4a6a66193813bd500d242b1ff50465c813c3e92f6",
       "n_rows": 5894,
-      "n_bytes": 319106
+      "n_bytes": 319478
     },
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",

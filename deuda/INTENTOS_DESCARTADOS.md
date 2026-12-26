@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 87.
+Intentos registrados: 89.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -95,3 +95,5 @@ Intentos registrados: 87.
 | [M80](M80.md) | abierta | H115 | Ancla tenencia suelta para familia | Se fuga a penal por tenencia de armas | Entrada de este archivo; BITACORA H115 (H115-02) |
 | [M80](M80.md) | abierta | H115 | Anclas de objeto hacia penal (extradición, delitos nominados, denuncia o averiguación suelta) | Quedan bajo el piso de precisión (86%, 87% y 62% contra un piso de 90 a 95%). Lever diferido, evaluado y no aplicado | Entrada de este archivo |
 | [M80](M80.md) | abierta | H116 | Versión temporal del campo secretaria (organigrama indexado en el tiempo) | Descartada por costo. secretaria queda derivada de materia con la foto actual del organigrama | Entrada de este archivo; BITACORA H116 (H116-01) |
+| [M80](M80.md) | abierta | H250 | Completar `materia` con la secretaría de sjconsulta donde falta | Descartado. La secretaría reparte trabajo y la materia describe el tema; mezclarlas quita el control | Entrada de este archivo |
+| [M80](M80.md) | abierta | H250 | Reglas de carátula para los sin clasificar de laboral y tributario | Aciertan 21 % y 38 % contra la secretaría. La de civil acierta 85 % y suma 39 fallos: tampoco se aplicó | Entrada de este archivo |
