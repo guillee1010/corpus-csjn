@@ -12,7 +12,7 @@ El corpus está disponible como dataset académico de acceso libre:
 
 > **Rubinetti, Guillermo (2026).** *corpus-csjn: A Structured Dataset of Argentine Supreme Court Rulings, Volumes 329–349 (2006–2026).* Harvard Dataverse. <https://doi.org/10.7910/DVN/TJTVKW>
 
-Licencia: CC-BY 4.0.
+Licencia: CC-BY 4.0 para los datos y MIT para el código (ver [Licencias](#licencias)).
 
 ## Consulta en línea (beta)
 
@@ -123,6 +123,8 @@ corpus-csjn/
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
+├── LICENSE                            ← licencia del código (MIT)
+├── LICENSE-DATA                       ← licencia de los datos y la documentación (CC-BY 4.0)
 ├── requirements.txt                   ← dependencias de Python (pandas para la cadena; numpy y openpyxl para la validación)
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
@@ -313,6 +315,17 @@ Dos aclaraciones.
 - **Validación incremental**: snapshots antes de cada cambio, diff post-cambio, spot-check sobre casos recuperados. Un fix por vez. Golden + `check_regresion` + `_manifest.json` sellan el estado.
 - **Versionado por `__version__`**: cada script canónico tiene versión interna. Minor sube en .01 por fix; major sube solo con cambio de arquitectura. Git versiona los archivos de datos (sin sufijos de versión en nombres de archivo).
 - **Principio REE**: Robusto, Escalable, Elegante. No asumir, verificar con datos; nunca declarar limpio sin demostrarlo en disco.
+
+## Licencias
+
+- **Código** (los scripts y los workflows, en cualquier carpeta). Licencia MIT, en [`LICENSE`](LICENSE). Permite usar, copiar, modificar y redistribuir el código, también con fines comerciales, si se conserva el aviso de autoría y el texto de la licencia. Se entrega sin garantía. El texto va en inglés porque es la versión que rige.
+- **Datos y documentación** (los CSV, las tablas y los documentos del proyecto). Licencia Creative Commons Atribución 4.0 Internacional (CC-BY 4.0), en [`LICENSE-DATA`](LICENSE-DATA), con la traducción oficial al español. Se pueden usar, modificar y redistribuir si se cita la fuente y se indica qué se cambió.
+
+Estas licencias alcanzan lo que aporta el proyecto. El texto de las sentencias es documento público oficial. Los sumarios impresos en los tomos son obra de la Secretaría de Jurisprudencia de la Corte y pueden tener derechos propios. Están en `corpus/` para que el dataset se pueda reproducir y el proyecto no reclama autoría sobre ellos (CODEBOOK §13).
+
+## Cómo contribuir
+
+La [guía para contribuir](.github/CONTRIBUTING.md) explica cómo avisar de un error en los datos y cómo mandar un cambio. Rigen el [código de conducta](.github/CODE_OF_CONDUCT.md) y la [política de seguridad](.github/SECURITY.md).
 
 ## Referencias del proyecto a la tesis
 
