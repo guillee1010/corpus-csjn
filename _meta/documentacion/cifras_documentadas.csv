@@ -26,7 +26,7 @@ R24,README.md,`is_originaria = 1`: ,porcentaje,is_originaria,1,2,,casos,,,"M78 (
 R25,README.md,Distribución sobre los ,universo,casos,,,,,,,
 R26,README.md,`no_fondo` ,distribucion,disposicion,,,,casos,,,el texto nombra la base: “sobre los 5.894 casos”
 R27,README.md,`admisibilidad`: ,distribucion,admisibilidad,,,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
-R28,README.md,`INADMISIBLE_SIN_CAUSAL_EXPLICITA` ,distribucion,causa_inadmisibilidad,,,,,,,
+R28,README.md,`ART_280` ,distribucion,causa_inadmisibilidad,,,,,,,
 R29,README.md,admisibilidad = inadmite` (,conteo,admisibilidad,inadmite,1,,,,,
 R30,README.md,admisibilidad = inadmite` (,porcentaje,admisibilidad,inadmite,2,,casos,,,"M78 (a): el README nombra la base, las 5.894 entradas (fallos y sumarios); sobre los fallos la cifra es otra"
 R31,README.md,admisibilidad = inadmite` (,universo,casos,,3,,,,,

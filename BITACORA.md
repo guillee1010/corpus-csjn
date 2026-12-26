@@ -22105,3 +22105,17 @@ Estado final: parser v49.3, derivar_recursos 0.8, clasificador_via 0.3, CODEBOOK
 Leyendo los 572 sin materia aparecieron carátulas claras perdidas por un empate entre dos señales. La carátula ahora desempata. Los términos jurídicos del fallo quedan como último recurso para penal y civil. El operador propuso sacar los temas de las voces y extrapolar; medido, los que quedan solo tienen voces procesales, pero las voces sirvieron de control independiente de los términos, con 449 de 462. Cambian 134 fallos y quedan 439 sin materia. De ellos, 330 no resuelven el fondo y, por criterio del operador, no son un faltante; los 109 que sí lo resuelven quedan por leer. Detalle en M80.
 
 Estado final: parser v49.3, derivar_materia 5.1, CODEBOOK 9.1, manifiesto de 72 artefactos.
+
+### H250-13 — Los rechazos sin causa
+
+Salió de una objeción del operador sobre los fallos sin materia: un 280 o una falta de depósito no dicen nada del tema. Al mirar las causas de inadmisibilidad, 484 de 1.136 figuraban sin causa expresa y el CODEBOOK las llamaba "discretionary/silent". El operador fue nombrando causas que faltaban y se leyeron los 484.
+
+La lectura corrigió dos cosas. Una, del corpus: 239 no rechazaban ningún recurso, porque el programa contaba cualquier "se desestima". Otra, de H150-03, que había dado el residual por irreducible: a los 245 que sí rechazan no les falta la razón. En el camino se descartó un primer conteo por frases, hecho en esta misma sesión, que acertaba la causa en 15 de 47.
+
+Antes de fusionar, el operador pidió leer enteros los 27 dudosos. Cambió la lectura de 10 fallos, casi todos hacia el rechazo, porque el texto completo mostraba falta de fundamentación donde el final parecía resolver el fondo.
+
+Cambian 324 fallos en admisibilidad. `inadmite` baja de 1.136 a 852 y el residual de 484 a 12. Se cierra B134. Detalle, validación y lo que falta en M27.
+
+Consecuencia para el uso del dato: ningún cálculo anterior a CODEBOOK 10.0 sobre la proporción de rechazos o de rechazos sin fundamento es válido.
+
+Estado final: parser v49.3, derivar_recursos 0.9, clasificador_admision 0.3, clasificador_causa 0.6, CODEBOOK 10.0, doce CSV, manifiesto de 72 artefactos.

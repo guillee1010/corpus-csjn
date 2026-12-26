@@ -28,8 +28,8 @@ leer el script para el detalle.)*
 |---|---|---|
 | `clasificador_disposicion.py` | 1.15 | `disposicion` (+ `reenvia`) |
 | `clasificador_via.py` | 0.1 | `via_recurso` |
-| `clasificador_admision.py` | 0.2 | `admisibilidad` |
-| `clasificador_causa.py` | 0.5 | `causa_inadmisibilidad` |
+| `clasificador_admision.py` | 0.3 | `admisibilidad` |
+| `clasificador_causa.py` | 0.6 | `causa_inadmisibilidad` |
 
 ## Herramientas / otros
 
