@@ -22018,3 +22018,7 @@ Al revisar si el respaldo podía correr junto con la descarga apareció un mes d
 `respaldar.py` 0.2 comprime las descargas en zstd con ventana de 128 MB, que sí ve esas repeticiones, y agrega `--recuperar`. Probado en el clon con Python 3.14 sobre un archivo de prueba de 1.080 MB con PDF repetidos: 27 MB y recuperación idéntica. Los crudos no se tocan.
 
 Para el doctorado queda anotado que esos PDF son los fallos y no solo los sumarios. Falta medir qué años los traen y si tienen texto o son imagen, y cruzarlo con la base de Fallos completos (D31).
+
+### H249-05 — Primera corrida del respaldo
+
+La 0.1 corrió en el disco del operador y terminó en `[FAIL] … quedó incompleto` después del zip del proyecto, sin llegar a las descargas. El zip se bajó de Drive y se verificó: 206 MB, 3.511 archivos, ninguno dañado, los 662 versionados iguales al commit, sin `.env` ni archivo funcionarial. El que falló fue el control de tamaño. La explicación más probable es que Drive informa tarde el tamaño de lo recién copiado. La 0.3 vuelve a mirarlo hasta un minuto y, si no coincide, dice los dos números.

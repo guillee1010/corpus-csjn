@@ -25,7 +25,7 @@ minutos queda para la próxima.
 Uso, desde la raíz del repo:
   python scripts/auxiliares/respaldar.py --destino "G:\\My Drive\\Respaldos corpus-csjn" [--conservar 7]
 """
-__version__ = "0.2"  # H249: descargas en zstd de ventana larga (la 0.1 las hacía zip y no aprovechaba los PDF repetidos); --recuperar
+__version__ = "0.3"  # H249: Drive informa tarde el tamaño de lo recién copiado, se le da hasta un minuto (la 0.2 daba por incompleto un zip sano). 0.2: descargas en zstd de ventana larga (la 0.1 las hacía zip y no aprovechaba los PDF repetidos); --recuperar
 import argparse, hashlib, os, re, shutil, sys, tempfile, time, zipfile
 from datetime import datetime
 from pathlib import Path
@@ -43,6 +43,7 @@ CARPETAS_FUERA = {".git", "__pycache__", ".tmp.driveupload", ".tmp.drivedownload
 ARCHIVOS_FUERA = {".env", "casos_sjconsulta_funcionarial.csv"}
 RECIENTE = 600  # segundos
 TROZO = 8 << 20
+ESPERA = 60  # segundos que se le dan a Drive para informar el tamaño de lo copiado
 FORMA = re.compile(r"corpus-csjn_\d{4}-\d{2}-\d{2}_\d{4}\.zip")
 
 
@@ -53,6 +54,19 @@ def archivos(base, omitir=()):
         for n in sorted(nombres):
             if n not in ARCHIVOS_FUERA:
                 yield rel / n
+
+
+def copiar(local, destino):
+    """Copia y comprueba el tamaño. Google Drive puede tardar en informarlo, así que se vuelve a mirar."""
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(local, destino)
+    tam, limite = local.stat().st_size, time.monotonic() + ESPERA
+    while (visto := destino.stat().st_size) != tam:
+        if time.monotonic() > limite:
+            raise OSError(f"la copia quedó en {visto} bytes de {tam}")
+        time.sleep(1)
+    local.unlink()
+    return tam
 
 
 def comprimir(rutas, destino, tmp):
@@ -70,13 +84,7 @@ def comprimir(rutas, destino, tmp):
         malo = z.testzip()
     if malo:
         raise SystemExit(f"[FAIL] el zip salió dañado en {malo}; no se copió")
-    tam = local.stat().st_size
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(local, destino)
-    if destino.stat().st_size != tam:
-        raise SystemExit(f"[FAIL] {destino} quedó incompleto")
-    local.unlink()
-    return n, tam, fallidos
+    return n, copiar(local, destino), fallidos
 
 
 def huella(f):
@@ -96,13 +104,7 @@ def comprimir_cruda(origen, destino, tmp):
     with open(origen, "rb") as e, zstd.open(local, "rb") as s:
         if huella(e) != huella(s):
             raise OSError("no se recupera idéntico (¿cambió mientras se copiaba?)")
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(local, destino)
-    tam = local.stat().st_size
-    if destino.stat().st_size != tam:
-        raise OSError("la copia quedó incompleta")
-    local.unlink()
-    return tam
+    return copiar(local, destino)
 
 
 def recuperar(ruta):
@@ -137,7 +139,10 @@ def main():
     fallidos = []
     with tempfile.TemporaryDirectory(prefix="respaldo_corpus_") as tmp:
         z = dest / "trabajo" / f"corpus-csjn_{datetime.now():%Y-%m-%d_%H%M}.zip"
-        n, tam, f = comprimir(archivos(RAIZ, CRUDAS), z, tmp)
+        try:
+            n, tam, f = comprimir(archivos(RAIZ, CRUDAS), z, tmp)
+        except OSError as e:
+            raise SystemExit(f"[FAIL] {z}: {e}")
         fallidos += f
         print(f"Trabajo: {n} archivos, {tam / 1e6:.0f} MB, {z.name}")
 
