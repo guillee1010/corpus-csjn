@@ -22099,3 +22099,9 @@ H250-09 dice que los 4 desacuerdos nuevos de revisión de fondo vienen de un dis
 A raíz de una objeción del operador (si la vía se completaba con sjconsulta, medirla contra sjconsulta era trampa) se verificó que el pipeline no la lee y se agregó `via_fuente`. De las 5.737 vías posibles, 3.729 se leen en el fallo, 85 en el epílogo, 13 salen de la ley de extradición, 253 se suponen por ser queja y el resto no tiene. Antes se corrió en un clon limpio la cadena completa de `e59c3c3` (12 CSV idénticos al golden, 71 artefactos) y los 15 candados, todos en PASS.
 
 Estado final: parser v49.3, derivar_recursos 0.8, clasificador_via 0.3, CODEBOOK 9.0.
+
+### H250-12 — Empates y términos jurídicos en la materia
+
+Leyendo los 572 sin materia aparecieron carátulas claras perdidas por un empate entre dos señales. La carátula ahora desempata. Los términos jurídicos del fallo quedan como último recurso para penal y civil. El operador propuso sacar los temas de las voces y extrapolar; medido, los que quedan solo tienen voces procesales, pero las voces sirvieron de control independiente de los términos, con 449 de 462. Cambian 134 fallos y quedan 439 sin materia. De ellos, 330 no resuelven el fondo y, por criterio del operador, no son un faltante; los 109 que sí lo resuelven quedan por leer. Detalle en M80.
+
+Estado final: parser v49.3, derivar_materia 5.1, CODEBOOK 9.1, manifiesto de 72 artefactos.

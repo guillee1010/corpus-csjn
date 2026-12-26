@@ -1,0 +1,64 @@
+materia,patron
+penal,juzgado de garantias|juez de garantias|garantias n
+penal,casacion penal
+penal,imputad[oa]s?\b
+penal,\bdelitos?\b
+penal,querella(nte)?\b
+penal,codigo penal
+penal,procesal penal
+penal,\bcondena(do|da|dos)? a (la )?pena|pena de prision|prision perpetua|anos de prision
+penal,pro reo
+penal,defensa oficial|defensor(a)? oficial
+penal,8\.2\.h|14\.5 del pacto
+penal,tribunal oral|criminal y correccional|instruccion n
+penal,procesamiento|sobreseimiento|excarcelacion|prision preventiva
+penal,accion penal|proceso penal
+civil_comercial,restitucion internacional|sustraccion internacional|interes superior del nino
+civil_comercial,codigo civil
+civil_comercial,ejecucion hipotecaria|25\.?798|26\.?167|mutuo hipotecario
+civil_comercial,real malicia|derecho al honor|dano moral
+civil_comercial,concurso preventivo|ley de concursos|24\.?522|\bquiebra|verificacion de credito
+civil_comercial,juzgado (nacional )?(de primera instancia )?en lo (civil|comercial)|camara nacional de apelaciones en lo (civil|comercial)(?! y comercial federal)|juzgado (de primera instancia )?(en lo )?civil y comercial|\bde familia\b
+civil_comercial,locacion|compraventa|boleto de|escritura(cion)? (publica|traslativa)|reivindica|prescripcion adquisitiva
+civil_comercial,\bpagare|\bcheques?\b|cuenta corriente bancaria
+civil_comercial,alimentos|divorcio|filiacion|adopcion|tenencia del menor|regimen de visitas
+civil_comercial,\basegurador[oa]?\b|contrato de seguro|poliza
+contencioso_administrativo,autonomia universitaria|24\.?521|consejo superior de la universidad|universidad nacional
+contencioso_administrativo,25\.?871|migraciones
+contencioso_administrativo,19\.?549|procedimientos? administrativos?
+contencioso_administrativo,empleo publico|estabilidad del empleado|agentes? de la administracion|cesantia|sumario administrativo
+contencioso_administrativo,jurado de enjuiciamiento|juicio politico|consejo de la magistratura
+contencioso_administrativo,licitacion|contrato administrativo|obra publica|concesionari[oa]
+contencioso_administrativo,expropia
+contencioso_administrativo,potestad(es)? (reglamentaria|disciplinaria|sancionatoria|discrecional)|poder de policia
+contencioso_administrativo,responsabilidad (extracontractual )?del estado|falta de servicio
+contencioso_administrativo,personal militar|19\.?101|21\.?965|fuerzas armadas|policia federal|gendarmeria|prefectura
+contencioso_administrativo,24\.?043|24\.?411|estado de sitio
+contencioso_administrativo,25\.?561|1570/01|214/02|corralito|depositos? (en dolares|bancarios?)|pesificacion
+laboral,contrato de trabajo|\blct\b|20\.?744
+laboral,despido|indemnizacion por antiguedad
+laboral,24\.?557|riesgos del trabajo|accidentes? de trabajo|incapacidad laboral
+laboral,camara nacional de apelaciones del trabajo|juzgado (nacional )?(de primera instancia )?del trabajo|tribunal del trabajo|sala (laboral|del trabajo)
+laboral,sindica(l|to)|23\.?551|tutela sindical
+laboral,convenio colectivo|convencion colectiva
+laboral,\btrabajador
+laboral,empleador
+tributario,11\.?683|determinacion de oficio|tribunal fiscal
+tributario,impuesto (a|al|sobre|de)|\biva\b
+tributario,contribuyente|hecho imponible|base imponible
+tributario,\bafip\b|administracion federal de ingresos|\bdgi\b|direccion general impositiva
+tributario,codigo aduanero|22\.?415|aduana|derechos de (exportacion|importacion)
+tributario,ingresos brutos|\btasas? (municipal|por|de)|coparticipacion
+tributario,ejecucion fiscal|obligacion tributaria|gravamen
+previsional,24\.?463|18\.?037|18\.?038|24\.?241
+previsional,camara federal de la seguridad social
+previsional,\banses\b|administracion nacional de la seguridad social|organismo previsional|caja de jubilaciones
+previsional,jubila(cion|torio|do)|haber(es)? (inicial|previsional)|retiro por invalidez|pension(es)?\b
+previsional,badaro|movilidad de los haberes|movilidad jubilatoria
+previsional,aportes previsionales|servicios con aportes
+salud,obra social|medicina prepaga|afiliad[oa]
+salud,24\.?901|discapacidad
+salud,cobertura (integral|medica|del 100)
+salud,tratamiento medico|medicament|protesis|internacion
+salud,derecho a la salud|programa medico obligatorio|\bpmo\b
+salud,23\.?660|23\.?661|26\.?682
