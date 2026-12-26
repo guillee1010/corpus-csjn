@@ -21886,3 +21886,34 @@ Constancias de método (asistente): propuso el índice impreso como referencia s
 - Deuda: M66, M84, B098, B099 y B171 editadas. Ninguna abierta ni cerrada.
 
 **Commits:** 1 (los scripts, sus pruebas y este cierre).
+
+## H246 — Votos completos y epílogo fuera de los votos y de los conteos (2026-12-26)
+
+**Objetivo:** sacar el corte de 5.000 caracteres de `texto_voto` (B210) y el epílogo que se lleva el último voto. El operador lo eligió primero por su ganancia para el doctorado, mientras corre en su disco la descarga histórica de sjconsulta.
+
+### H246-01 — El PoC
+
+La cadena entera con seis variantes, sobre copias y sin tocar el repo. A, el parser 47.14 (igual al repo byte por byte). B, sin el corte. C, B y el último voto cortado en el epílogo. D, C y el epílogo fuera de `wc_mayoria`. E y F, C y D con el marcador "Causa:" corregido.
+
+- El corte no pesaba igual en todos los jueces. Se publicaba el 42 % del texto de los votos, 34 % en Rosatti y 55 % en Argibay.
+- El último voto llevaba el epílogo en 1.920 fallos, 53 palabras de mediana. En 857 votos inflaba el largo un 50 % o más. En 329_p1350 el voto de Argibay contaba 5.982 palabras y tiene 62.
+- **Falso epílogo atajado por el PoC.** En 330_p5345 un renglón del voto de Argibay empieza con "causa: hacer lugar" y el zonificador lo tomaba por epílogo. La variante C le sacaba 3.485 palabras propias. Exigir la mayúscula cambia solo ese fallo.
+- Se leyeron en el tomo los 11 fallos con texto después de la última firma y sin epílogo. En 7 es texto ajeno (B214, nueva).
+
+### H246-02 — Decisión del operador
+
+Entre cuatro opciones (A, solo los votos completos; B, además el epílogo fuera de los votos; C, además fuera de la mayoría; D, esperar) eligió la C, después de pedir qué se gana, qué se pierde y qué empeora. Lo que empeora: los largos no se comparan con versiones anteriores, 14 filas pasan de tipo D a indeterminado, 340_p437 pierde 10 palabras propias, el archivo de votos se duplica y Excel corta 99 celdas.
+
+### H246-03 — Implementación
+
+Parser 47.15 y `extraer_epilogos.py` 0.5. Los diez CSV salen byte por byte iguales a la variante F.
+
+Constancia de método (asistente): antes de leer los 11 fallos presentó 347_p1495 como el peor caso de texto ajeno, con unas 2.400 palabras. La lectura mostró que ese texto es del fallo.
+
+### H246 — Estado final
+
+- Parser v47.15. Golden y manifest regenerados en el clon de trabajo. CODEBOOK 5.17.
+- Deuda: B210 cerrada, B214 nueva, M50 editada. D16 tomada; D18 sigue abierta.
+- Pendiente del operador: candados y κ contra sjconsulta en su disco. No debería moverse, porque ninguna posición ni fecha cambió.
+
+**Commits:** 1 (parser, salidas, golden, sello y documentación).

@@ -209,6 +209,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B188 — `detectar_juez_en_voto_header` no tolera variantes de nombre de titulares ni conjueces fuera de la tabla — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B211 — El dispositivo numerado se lee solo hasta su primer punto y el outcome no ve los siguientes — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
+- B210 — `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto — CERRADO H246 · cierre H246 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3399,6 +3400,44 @@ Ninguno registrado.
 **Estado del fix:** cerrado en el parser 47.14 (H244-32, OK del operador, que pidió leer los 26 antes de implementar). `RE_B213_INOFICIOSO_DICTAMEN` enmascara la frase en el Paso 0b de `classify_outcome`. Flip-set: exactamente los 26, abstracto → procedente 16, revoca 6, confirma 2, hace_lugar 1, nulidad 1 (343_p536 incluido, que llega por B211). `queja_resultado` e `is_merit_decision` ya los daban bien y no cambian.
 **Estado de verificación:** `confirmado_cuantificado`.
 **Referencias cruzadas:** B211, B119. H244.
+
+### B210 — `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto — CERRADO H246
+
+Cerrada en H246 con `generar_tablero_deuda.py cerrar`. Motivo: arreglada en parser 47.15: texto_voto completo; residual en B214
+
+Encabezado del archivo `deuda/B210.md` al cierre:
+
+- codigo: B210
+- titulo: "`texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto"
+- estado: abierta
+- componente: parser
+- variables: [texto_voto, norma, n_menciones]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "828 filas de normas del ámbito voto en 332 casos (559 normas que el caso no cita en otro ámbito, 244 casos) y 516 filas con menos menciones; 1.338 votos cortados"
+- magnitud_parser: v47.1
+- magnitud_sesion: H244
+- sesiones: [H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B210 — El corte de 5.000 caracteres de `texto_voto` le esconde normas a `extraer_normas`
+
+**Origen:** H244-16. Punto de la auditoría externa del operador (H244-13), medido a pedido suyo.
+**Causa raíz:** `parser.py` escribe `"texto_voto": texto_voto[:5000]` en `csjn_casos_votos.csv`. `extraer_normas.py` arma el ámbito `voto` de `csjn_casos_normas.csv` con ese texto, así que no ve lo que el voto dice después del carácter 5.000.
+**Medición (v47.1, solo lectura, fuera de la cadena):** se corrió la cadena entera con el corte y sin él. Solo cambia el ámbito `voto` de `csjn_casos_normas.csv`. Faltan 828 filas en 332 casos y 516 filas cuentan menos menciones de las que tienen. De las 828, hay 559 normas en 244 casos que el caso no cita en ningún otro ámbito. 1.338 de los 3.806 votos con texto pasan los 5.000 caracteres, en 817 casos. `csjn_casos_materia.csv` y los demás CSV no cambian, porque `derivar_materia` solo lee los ámbitos considerando y dictamen.
+**Verificado en el tomo:** 329_p473, ley 24.028 en el voto de Argibay (carácter 15.693 de 35.624, `LibroVol329.1.md`). 329_p646, ley 24.449 en el voto de Lorenzetti (carácter 7.867).
+**Opciones:** (a) sacar el corte. `csjn_casos_votos.csv` pasa de 14 a 28 MB y el texto de 1.338 votos se alarga. (b) dejar el corte en la columna publicada y que `extraer_normas` lea el voto completo por otra vía. Decisión pendiente del operador.
+**Estado de verificación:** `confirmado_cuantificado`.
+**H246, arreglada en la v47.15 (decisión del operador, D16 opción a).** `texto_voto` se publica completo. Medido de nuevo sobre la v47.14: 1.341 filas cortadas en 814 fallos. Sin el corte entran 825 filas al ámbito `voto`, pero 19 venían del epílogo o del caso siguiente, que el último voto arrastraba en 1.920 fallos. Con el voto cortado en el epílogo entran 806 en 323 fallos (536 no citadas en otro ámbito, 231 fallos) y salen 16 que ya estaban. Residual en B214.
+**Referencias cruzadas:** M59 (extractor de normas), B171 (usa la cabeza de `texto_voto`), B193 (votos conjuntos). H244.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184
