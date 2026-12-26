@@ -18,7 +18,7 @@ numero,nombre,materia,tier,pureza_train,n_train,fuente,nota
 17418,Seguros,civil_comercial,ancla,0.88,16,poc+guillermo,comercial (Guillermo)
 25798,(completar),civil_comercial,ancla,1.00,26,poc,completar nombre
 26167,(completar),civil_comercial,ancla,1.00,26,poc,completar nombre
-24901,Prestaciones para personas con discapacidad,civil_comercial,ancla,1.00,17,poc,verificar materia/nombre
+24901,Prestaciones para personas con discapacidad,salud,ancla,,17,H250,es salud: 16 de 16 fallos con secretaria en las que llevan salud; antes civil_comercial por el fuero
 26994,Codigo Civil y Comercial de la Nacion,EXCLUIDA,excluida,0.90,10,guillermo,codigo de fondo transversal (civil/comercial/laboral/otras); NO ancla. El 90% en train era artefacto del fuero especializado (n=10)
 25820,(completar),civil_comercial,ancla,0.85,13,poc,completar nombre
 24043,Reparacion detenidos PEN / estado de sitio,contencioso_administrativo,ancla,1.00,23,poc,verificar nombre
