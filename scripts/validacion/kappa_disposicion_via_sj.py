@@ -11,7 +11,7 @@ Uso:
 Escribe output/validacion/kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y
 output/validacion/kappa_disposicion_via_sj_matriz.csv (matriz de confusión por eje).
 """
-__version__ = "0.2"  # H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
+__version__ = "0.3"  # H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
 import argparse, csv, random
 from collections import Counter
 from pathlib import Path
@@ -42,7 +42,8 @@ DISP_SJ = {
     "HACE LUGAR A  LA DEMANDA": "demanda", "HACE LUGAR A LA DEMANDA": "demanda",
     "HACE LUGAR PARCIALMENTE A LA DEMANDA": "demanda", "RECHAZA LA DEMANDA": "demanda",
 }
-VIA_CORPUS = {"recurso_extraordinario": "extraordinario", "recurso_ordinario": "ordinario", "": "otra_o_ninguna"}
+VIA_CORPUS = {"recurso_extraordinario": "extraordinario", "recurso_ordinario": "ordinario",
+              "salto_de_instancia": "extraordinario", "": "otra_o_ninguna"}
 VIA_SJ = {
     "RECURSO EXTRAORDINARIO FEDERAL": "extraordinario", "RECURSO DE QUEJA": "extraordinario",
     "RECURSO EXTRAORDINARIO POR SALTO DE INSTANCIA": "extraordinario",

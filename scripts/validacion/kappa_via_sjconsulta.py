@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""κ de la vía del recurso y de la queja contra el tipo de recurso que carga sjconsulta (H250, M23).
+
+Lee solo archivos versionados, así que se puede repetir sobre un clon:
+    output/parser/csjn_casos_recursos.csv             via_recurso, es_queja
+    output/externos/csjn_casos_sjconsulta.csv         recurso_tipo_sj (D29)
+Escribe output/validacion/kappa_via_sjconsulta.csv.
+
+`recurso_tipo_sj` describe el EXPEDIENTE; el corpus describe la DECISIÓN. Una reposición dentro
+de una queja es queja para sjconsulta y no para el corpus, así que el κ de es_queja es un piso.
+Competencia y originaria no son un recurso: su vía esperada es vacía. Los tipos que no están en
+VIA (CIRCULACION DEL EXPEDIENTE, PRESENTACIONES VARIAS y otros) quedan fuera y se informan.
+
+Uso:  python scripts/validacion/kappa_via_sjconsulta.py [--boot 2000]
+"""
+import argparse
+import csv
+import random
+from collections import Counter
+from pathlib import Path
+
+__version__ = "0.1"
+
+RAIZ = Path(__file__).resolve().parents[2]
+VIA = {
+    "RECURSO EXTRAORDINARIO": "recurso_extraordinario",
+    "QUEJA RECURSO EXTRAORDINARIO DENEGADO": "recurso_extraordinario",
+    "RECURSO ORDINARIO": "recurso_ordinario",
+    "QUEJA RECURSO ORDINARIO DENEGADO": "recurso_ordinario",
+    "RECURSO DE SALTO DE INSTANCIA": "salto_de_instancia",
+    "COMPETENCIA": "", "DECLINACIÓN DE COMPETENCIA": "", "ORIGINARIO": "",
+}
+# RECURSO DE HECHO es queja, pero no dice de qué recurso: entra en es_queja y no en via_recurso.
+QUEJA = {"QUEJA RECURSO EXTRAORDINARIO DENEGADO", "QUEJA RECURSO ORDINARIO DENEGADO", "RECURSO DE HECHO"}
+
+
+def leer(ruta):
+    with (RAIZ / ruta).open(encoding="utf-8", newline="") as f:
+        return {r["caso_id_canonico"]: r for r in csv.DictReader(f)}
+
+
+def kappa(pares):
+    n = len(pares)
+    po = sum(a == b for a, b in pares) / n
+    x, y = Counter(a for a, _ in pares), Counter(b for _, b in pares)
+    pe = sum(x[k] * y[k] for k in x) / n / n
+    return po, (po - pe) / (1 - pe)
+
+
+def intervalo(pares, boot):
+    rnd = random.Random(250)
+    ks = sorted(kappa(rnd.choices(pares, k=len(pares)))[1] for _ in range(boot))
+    return ks[int(.025 * boot)], ks[int(.975 * boot) - 1]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--boot", type=int, default=2000)
+    a = ap.parse_args()
+    rec, sj = leer("output/parser/csjn_casos_recursos.csv"), leer("output/externos/csjn_casos_sjconsulta.csv")
+    tipo = {c: r["recurso_tipo_sj"] for c, r in sj.items() if r["recurso_tipo_sj"]}
+    ejes = {
+        "via_recurso": [(rec[c]["via_recurso"], VIA[t]) for c, t in tipo.items() if t in VIA],
+        "es_queja": [(rec[c]["es_queja"] == "1", t in QUEJA) for c, t in tipo.items() if t in VIA or t in QUEJA],
+    }
+    filas = []
+    for eje, pares in ejes.items():
+        po, k = kappa(pares)
+        lo, hi = intervalo(pares, a.boot)
+        filas.append({"eje": eje, "n": len(pares), "acuerdo": f"{po:.4f}", "kappa": f"{k:.4f}",
+                      "ic95_inf": f"{lo:.4f}", "ic95_sup": f"{hi:.4f}"})
+        print(filas[-1])
+    print("fuera de la tabla:", dict(Counter(t for t in tipo.values() if t not in VIA and t not in QUEJA)))
+    with (RAIZ / "output/validacion/kappa_via_sjconsulta.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, list(filas[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(filas)
+
+
+if __name__ == "__main__":
+    main()

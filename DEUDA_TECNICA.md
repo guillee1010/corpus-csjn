@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 152 archivos en `deuda/` (95 abiertas, 11 diseñadas, 29 parciales, 6 en validación, 11 diferidas).
+- Deuda abierta: 152 archivos en `deuda/` (94 abiertas, 11 diseñadas, 29 parciales, 7 en validación, 11 diferidas).
 - Sin verificar: 46 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (45)
+### Tocan la tesis (46)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -131,6 +131,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
+| [M23](deuda/M23.md) | Vía del recurso, acceso mixto y salto de instancia | en_validacion | `via_recurso`, `es_queja`, `acceso_mixto` | 1.814 de 5.894 entradas sin vía; κ 0,933 contra sjconsulta (n 3.836) (v49.3, H250) |  |  |
 | [M26](deuda/M26.md) | Refactor admisión/mérito: de-interleave de `outcome` en dos canales canónicos | parcial, sin verificar desde H142 | `admisibilidad`, `disposicion` | sin medir |  |  |
 | [M47](deuda/M47.md) | Períodos de jueces en `_meta/jueces/jueces_csjn.csv` (habilita validador de cardinalidad + full_bench period-aware) | parcial |  | 17 de 17 titulares con período y fuente; 0 de 93 conjueces (v45.0, H243) |  |  |
 | [M48](deuda/M48.md) | Backlog headroom de derivers post-B147-1A (auditoría H191 Unidad B) | abierta | `materia` | sin medir |  |  |
@@ -156,7 +157,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (105)
+### El resto, por componente (104)
 
 #### parser (52)
 
@@ -215,14 +216,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
 | [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | abierta | `is_originaria` | 90 originarios solo en sjconsulta, 81 sin la palabra en el texto; 26 solo en el corpus; sobre 3.407, κ 0,791 (v49.0, H248) |  |  |
 
-#### derivers (12)
+#### derivers (11)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B134](deuda/B134.md) | `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada | abierta | `admisibilidad` | 14 originarias clasificadas inadmite (v45.0, H230) |  |  |
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
-| [M23](deuda/M23.md) | Vía recursiva: ¿feature de dispositivo o fin analítico? + per saltum diferido | abierta | `via_recurso` | sin medir | D24 |  |
 | [M27](deuda/M27.md) | Vocabulario canónico de `causa_inadmisibilidad` sobre la taxonomía de la Secretaría de Jurisprudencia | abierta, sin verificar desde H147 | `causa_inadmisibilidad` | sin medir |  |  |
 | [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 1.223 filas sin_zona y 585 sin_marcador_recurso en partes_fuente (v45.0, H233) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |

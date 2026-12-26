@@ -4,6 +4,9 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `clasificador_via.py` 0.1→0.2 y `derivar_recursos.py` 0.6→0.7 (M23, D24): la vía se completa con el epílogo, la carátula y la queja; valor nuevo `salto_de_instancia` (11). Cambian 356 fallos. Columna nueva `acceso_mixto` (110 quejas).
+- `parser.py` 49.2→49.3 (M23): 11 fallos pasan a `es_queja = 1`. `correr_pipeline.py` 1.6→1.7.
+- `scripts/validacion/kappa_via_sjconsulta.py`, nuevo: κ de vía (0,933) y queja (0,891) sobre archivos versionados. `kappa_resultados_parte.csv` regenerado. `CODEBOOK.md` 7.0→8.0.
 - `extraer_voces.py` 1.0 y `csjn_casos_voces.csv` (M86), nuevos: 12.293 voces de los sumarios impresos, 5.375 fallos. El dataset pasa a doce CSV y el manifiesto a 71 artefactos.
 - `derivar_materia.py` 4.3→5.0 y `vocab_voces.csv` (M86). Capa nueva `lectura_voz`. Cambian 296 fallos y los sin materia bajan de 830 a 572.
 - `correr_pipeline.py` 1.5→1.6, `generar_manifiesto.py` 1.13→1.14, `check_regresion.py` 2.1→2.2: doce CSV. `CODEBOOK.md` 6.2→7.0.

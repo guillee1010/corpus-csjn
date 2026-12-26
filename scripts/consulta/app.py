@@ -78,7 +78,8 @@ def cargar():
     casos["materia"] = casos["materia"].replace("", "(sin materia)").fillna("(sin materia)")
     casos["via"] = casos.apply(
         lambda r: "originaria" if r["is_originaria"] == "1" else
-        {"recurso_extraordinario": "recurso extraordinario", "recurso_ordinario": "recurso ordinario"}
+        {"recurso_extraordinario": "recurso extraordinario", "recurso_ordinario": "recurso ordinario",
+         "salto_de_instancia": "salto de instancia"}
         .get(r["via_recurso"], "otra o sin dato"), axis=1)
     deuda = {n: pd.read_csv(io.BytesIO(_leer(a, c)), dtype=str, keep_default_na=False)
              for n, a, c in [("vacio", "is_full_bench_vacio.csv", "_meta/jueces"),

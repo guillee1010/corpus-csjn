@@ -1,6 +1,6 @@
 variable,n,acuerdo,kappa,ic95_lo,ic95_hi,lectura,deg_pct
-es_revision_fondo,298,0.95,0.899,0.846,0.946,casi perfecto,0.0
-via_recurso,131,0.985,0.943,0.849,1.0,casi perfecto,0.0
+es_revision_fondo,298,0.936,0.873,0.814,0.926,casi perfecto,0.0
+via_recurso,135,0.985,0.946,0.858,1.0,casi perfecto,0.0
 disposicion,138,0.949,0.922,0.858,0.976,casi perfecto,0.0
 parte_ganadora,133,0.94,0.804,0.654,0.923,casi perfecto,0.0
 reenvia,74,0.851,0.457,0.183,0.701,moderado,0.0

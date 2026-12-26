@@ -26,23 +26,23 @@ Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publ
 - **Eje de mérito (SCDB-equivalente):** `is_merit_decision` — si la Corte revisó el fondo — derivado del gate del clasificador como fuente única, con `is_originaria` como rama propia.
 - **Eje de disposición:** `disposicion` (multiclass fino: revoca, confirma, deja sin efecto, nulidad, no-fondo, no-revisión, etc.).
 - **Eje de admisibilidad / gatekeeping:** `admisibilidad` (admite / inadmite / no aplica) y `causa_inadmisibilidad` (vocabulario controlado: por qué la Corte no entra al fondo).
-- **Vía y queja:** `via_recurso` (extraordinario / ordinario), `es_queja`, `queja_resultado`.
+- **Vía y queja:** `via_recurso` (extraordinario / ordinario / salto de instancia), `es_queja`, `acceso_mixto`, `queja_resultado`.
 - **Cuestión federal, materia, partes:** `tipo_cuestion_federal`; `materia` inferida; recurrente/recurrido y sus roles; tribunal de origen; fecha; y zonas de texto (dictamen, considerandos, parte dispositiva, firma).
 
 El objetivo metodológico es producir el equivalente argentino del [Supreme Court Database (SCDB)](http://scdb.wustl.edu/) para análisis cuantitativo de patrones de decisión de la CSJN.
 
 ## Estado actual
 
-- **Versión del parser:** v49.2
+- **Versión del parser:** v49.3
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.165
 - **Zonas de texto:** 138.768
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.075
-- **Manifiesto:** `_manifest.json` sella 71 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 71 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.0` · derivar_recursos `0.6` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.14` · correr_pipeline `1.6`.
+Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.0` · derivar_recursos `0.7` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.2` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.14` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -54,8 +54,8 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Posición de cada juez, modo estricto | 10.368 posiciones | 99,6 % | **0,985** |
 | Mérito (fondo / no fondo) | 2.999 | 97,3 % | **0,939** |
 | Disposición | 3.140 | 94,8 % | **0,928** |
-| Queja | 2.562 | 93,7 % | **0,868** |
-| Vía del recurso | 2.562 | 91,8 % | 0,619 |
+| Queja | 4.914 | 94,6 % | **0,891** |
+| Vía del recurso | 3.836 | 96,5 % | **0,933** |
 
 El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.483 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,457, este último no reportable; CODEBOOK §9).
 
@@ -86,8 +86,8 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Vía y queja
 
-`via_recurso`: `recurso_extraordinario` 3.405 (57,8 %) · `recurso_ordinario` 328 (5,6 %) · vacío 2161.
-`es_queja = 1`: 2.321 (39,4 %). `queja_resultado` (sobre las quejas): `hace_lugar` 1.235 · `desestima` 532 · `procedente` 184 · `admisible` 102 · `agreguese` 30 · resto ≤ 19 · vacío 172.
+`via_recurso`: `recurso_extraordinario` 3.679 (62,4 %) · `recurso_ordinario` 390 (6,6 %) · `salto_de_instancia` 11 (0,2 %) · vacío 1814.
+`es_queja = 1`: 2.332 (39,6 %). `queja_resultado` (sobre las quejas): `hace_lugar` 1.235 · `desestima` 532 · `procedente` 184 · `admisible` 102 · `agreguese` 30 · resto ≤ 19 · vacío 183.
 
 ### Materia (inferida)
 
@@ -128,8 +128,8 @@ corpus-csjn/
 ├── requirements.txt                   ← dependencias de Python (pandas para la cadena; numpy y openpyxl para la validación)
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
-│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.6)
-│   │   ├── parser.py                  ← parser principal (v49.2)
+│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.7)
+│   │   ├── parser.py                  ← parser principal (v49.3)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -138,17 +138,18 @@ corpus-csjn/
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v5.0)
-│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.6)
+│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.7)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.19, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
-│   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.1, librería)
+│   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.2, librería)
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.14)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
+│   │   ├── kappa_via_sjconsulta.py    ← κ de vía y queja contra SJ, solo con archivos versionados
 │   │   ├── kappa_disposicion_via_sj.py ← κ de disposición, mérito, vía y queja contra SJ
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
 │   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente
@@ -216,7 +217,7 @@ corpus/*.md
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.6; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (once desde H250, los cinco del parser y los seis de los derivers), y `check_regresion.py` (v2.2) corre la cadena entera en una carpeta temporal y los compara celda por celda. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las diez etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
+El orquestador **`correr_pipeline.py`** (v1.7; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (once desde H250, los cinco del parser y los seis de los derivers), y `check_regresion.py` (v2.2) corre la cadena entera en una carpeta temporal y los compara celda por celda. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las diez etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
 
 ## Cómo reproducir el dataset
 
@@ -285,7 +286,7 @@ python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv 
 **Paso 10. Recursos.**
 
 ```
-python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --out output/parser/csjn_casos_recursos.csv
+python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --epilogo output/parser/csjn_casos_epilogo.csv --out output/parser/csjn_casos_recursos.csv
 ```
 
 **Paso 11. Dictamen.** Usa el archivo de recursos del paso 10.
