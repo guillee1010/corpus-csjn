@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (44)
+### Tocan la tesis (43)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -127,7 +127,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
 | [B204](deuda/B204.md) | Titular leído como firmante fuera de su período: conjuez con el nombre de un titular y abogado del epílogo | abierta | `jueces_conocidos`, `n_titulares`, `n_jueces` | 2 casos leídos (329_p1092, 348_p1553) (v45.0, H243) |  |  |
-| [B215](deuda/B215.md) | El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso | abierta | `outcome`, `is_merit_decision` | 2 fallos vistos (330_p2361 y 330_p2414), los dos con outcome procedente; superficie sin medir (v48.0, H247) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | κ del parser contra el gold n300 en 5 variables; gate 0,813 [0,741–0,873] fuera de muestra (H140) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | diseñada | `disposicion`, `reenvia`, `parte_ganadora` | disposición 0,857, reenvía 0,773 y parte ganadora 0,788 sobre n=300 (H120) |  |  |
@@ -155,9 +154,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (104)
+### El resto, por componente (105)
 
-#### parser (51)
+#### parser (52)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -205,6 +204,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
 | [B212](deuda/B212.md) | El fin de un fallo pasa a la carátula y los sumarios del caso siguiente cuando la pista es la apertura del siguiente | parcial | `linea_fin_real`, `tipo_cuestion_federal`, `norma` | parser 47.14: 35 entradas corregidas; quedan 11 (5 carátulas casi en minúsculas y 6 con un renglón de carátula de iniciales) (v47.11, H244) |  |  |
 | [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 7 fallos con texto ajeno después de la última firma, de 19 a 207 palabras, y 1 falso epílogo de 10 palabras (340_p437) (v47.15, H246) |  |  |
+| [B216](deuda/B216.md) | Fórmulas de decisión que classify_outcome no lee en dispositivos numerados | abierta | `outcome`, `por_ello_text`, `queja_resultado` | 4 fallos vistos; superficie sin medir (v49.0, H248) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |

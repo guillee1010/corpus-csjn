@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H248 (2026-12-26)
+
+- `parser.py` v48.0→49.0 y `clasificador_disposicion.py` 1.18→1.19 (MAJOR, mismo schema; B215, OK del operador después del PoC). `por_ello_text` trae todos los puntos de la parte resolutiva numerada (308 fallos). `outcome` cambia en 10 fallos e `is_merit_decision` en 17 (16 pasan a resolver el fondo).
+- Derivados: `disposicion` 71 fallos (59 de `no_fondo` a `no_revision_procesal`), `reenvia` 15, `parte_ganadora` 11, `admisibilidad` 10; `is_originaria` 2, con su materia; normas 14.773→14.832, ámbito dispositivo. Zonas, editorial, epílogo y partes sin cambio.
+- `kappa_disposicion_via_sj.csv` y su matriz recalculados en el disco del operador: disposición 0,916→0,928, fondo 0,919→0,939, vía 0,608→0,619. La cifra anterior era de la v45.0; sobre la v48.0 daban 0,925 y 0,933.
+- `CODEBOOK.md` 5.18→5.19, README y README de Dataverse con las cifras al día; golden y `_manifest.json` regenerados. B215 cerrada, B216 nueva.
+
 ## H247 (2026-12-26)
 
 - `parser.py` v47.15→48.0 (MAJOR, columna nueva en `csjn_casos_votos.csv`; B179 y D13 opción b, decisión del operador). `remision_en_texto` es la frase en que un juez se remite a su voto o disidencia dentro del voto común (67 filas). Las otras 20 columnas y los otros nueve CSV no cambian.

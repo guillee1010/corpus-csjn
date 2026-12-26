@@ -21945,3 +21945,27 @@ La fórmula encontró 7 fallos que faltaban. Constancia de método (asistente): 
 - Parser v48.0, CODEBOOK 5.18. Golden y manifest regenerados en el clon de trabajo.
 - D13 tomada. D15 (c) con recomendación, sin decisión. B215 nueva: el dispositivo numerado se corta en el punto 1 en 330_p2361 y 330_p2414.
 - Pendiente del operador: candados en su disco.
+
+---
+
+## H248 — La parte resolutiva numerada, entera (2026-12-26)
+
+**Objetivo:** B215. En "I. … II. … III. …" el parser guardaba solo el comienzo.
+
+### H248-01 — El PoC
+
+Corrida entera sobre copias. 308 fallos perdían algún punto. Lo más importante no era el texto sino el fondo: cuando el punto 1 desestima un recurso y el 2 hace lugar a otro, el fallo figuraba como que no resolvía el fondo.
+
+Recalcular `outcome` sobre el texto entero empeora, porque toma puntos accesorios como el rechazo de una cautelar. Se descartó. El operador aprobó tres reglas: texto entero siempre; resultado solo si el punto 1 es un paso previo; fondo solo de no a sí.
+
+### H248-02 — El sentido de sjconsulta como control
+
+Idea del operador, usar lo que la Secretaría cargó en `sentido`. De los 16 fallos que pasan a resolver el fondo lo tiene en 12 y en los 12 coincide. También mostró que en 337_p492 y 344_p2791, que confirman una parte y revocan otra, convenía dejar la disposición del punto 1.
+
+348_p108 va al revés de la tercera regla, de sí a no: rechaza in limine y declara la incompetencia, y sjconsulta tampoco lo tiene como fondo.
+
+### H248 — Estado final
+
+- Parser v49.0, CODEBOOK 5.19. Golden y manifest regenerados en el clon de trabajo.
+- B215 cerrada, B216 nueva (cuatro fallos con otra causa).
+- Pendiente del operador: ver la rama y correr los candados en su disco.
