@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 151 archivos en `deuda/` (95 abiertas, 12 diseñadas, 30 parciales, 3 en validación, 11 diferidas).
+- Deuda abierta: 151 archivos en `deuda/` (95 abiertas, 12 diseñadas, 29 parciales, 4 en validación, 11 diferidas).
 - Sin verificar: 46 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -103,7 +103,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | parcial, sin verificar desde H062 | `wc_mayoria` | estimado 16 % de las palabras de los 3.536 fallos sin votos separados (v49.1, H250) |  |  |
+| [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | en_validacion, sin verificar desde H062 | `wc_mayoria` | 1.325.063 palabras de sumarios en 3.941 entradas, 18,5 % de wc_mayoria (v49.1, H250) |  |  |
 | [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |

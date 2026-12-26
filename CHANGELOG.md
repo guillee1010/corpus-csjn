@@ -4,6 +4,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `parser.py` v49.1→49.2 (mismo schema; B024, OK del operador después del PoC). `wc_mayoria` y `word_count` dejan de contar los sumarios del editor impresos antes de la sentencia: 3.941 entradas, mediana 706→436. Las cifras de extensión anteriores no sirven para comparar años. Ninguna otra columna cambia. `CODEBOOK.md` 5.21→5.22.
 - `parser.py` v49.0→49.1 (mismo schema; B217, OK del operador después del PoC). Lee el título "Dictámenes de la Procuración General", en plural. 94 fallos recuperan su dictamen y dejan de contarlo como texto de la Corte. `causa_inadmisibilidad` cambia en 3, `materia` en 1, epílogo en 2; normas 14.832→15.075, ámbito dictamen. Sin cambio en votos, firmas, `outcome` ni disposición.
 - `CODEBOOK.md` 5.20→5.21, README y README de Dataverse con las cifras al día; golden y `_manifest.json` regenerados.
 
