@@ -58,6 +58,9 @@ que remite, y dice en cuál la leyó. Queda INADMISIBLE_REMITE_DICTAMEN solo cua
 da un motivo de rechazo (abre el recurso y contesta la cuestión de fondo) o el programa no lo
 reconoce. Los dictámenes suelen sumar motivos: se toma el primero que la tabla encuentra.
 
+Cambios H250 (M27, v0.8). `rechazo_que_contesta` reconoce los "se desestima" en que la Corte trata la
+cuestión y el recurrente pierde. No son inadmisibilidades. Los usan derivar_recursos y el parser.
+
 Cascada (dispositivo/explícito antes que considerando/inferencia; espejo B109):
   caducidad → desistimiento → abstracta → 280 → ac4 → SD → FUND → DEPOSITO →
   FUERA → NO_RECURRIBLE → REMITE_DICTAMEN(co) → REMITE_DICTAMEN(disp,H151) → INTERPOSICION_INCORRECTA → SIN_CAUSAL.
@@ -68,7 +71,7 @@ NO modificar sin re-validar contra el gold/A/B.
 """
 import re
 
-__version__ = "0.7"  # H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
+__version__ = "0.8"  # H250 (M27): rechazo_que_contesta separa los dos usos de "se desestima"; la opinión del dictamen empieza en el capítulo II si ahí ya opina. 0.7: H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
 
 # disposiciones de FONDO (verbo de mérito) — espejo de clasificador_disposicion._FONDO.
 # Se replica como literal para no acoplar el import a la firma; si _FONDO cambia allá,
@@ -470,19 +473,25 @@ def _reconoce(causa, patron, texto):
 
 def _opinion(dictamen):
     """Tramo donde el Procurador opina. Antes cuenta el caso, y ahí el motivo puede ser el del tribunal apelado."""
-    m = _RE_CAPITULO_III.search(dictamen)
-    if m and len(dictamen) - m.end() > 500:
-        return dictamen[m.end():]
-    m = _RE_CAPITULO_II.search(dictamen)
-    ini = m.end() if m and len(dictamen) - m.end() > 300 else int(len(dictamen) * .3)
+    ii, iii = _RE_CAPITULO_II.search(dictamen), _RE_CAPITULO_III.search(dictamen)
+    # el II ya es la opinión si empieza opinando, o si el III es solo el cierre
+    if ii and (_RE_OPINA.search(dictamen[ii.end():ii.end() + 90]) or (iii and len(dictamen) - iii.end() <= 500)):
+        return dictamen[ii.end():]
+    if iii and len(dictamen) - iii.end() > 500:
+        return dictamen[iii.end():]
+    ini = ii.end() if ii and len(dictamen) - ii.end() > 300 else int(len(dictamen) * .3)
     m = _RE_OPINA.search(dictamen, ini)
     return dictamen[m.start() if m else ini:]
 
 
+def _opinion_limpia(dictamen_text):
+    t = _RE_PUNTO.sub(lambda m: m.group(1).replace(".", ""), _opinion(_prep(dictamen_text)))
+    return _RE_CIERRE.sub("", t)
+
+
 def causa_del_dictamen(dictamen_text):
     """Motivo por el que el dictamen aconseja rechazar. "" si abre el recurso o no se lo reconoce."""
-    t = _RE_PUNTO.sub(lambda m: m.group(1).replace(".", ""), _opinion(_prep(dictamen_text)))
-    t = _RE_CIERRE.sub("", t)
+    t = _opinion_limpia(dictamen_text)
     if _RE_CONFIRMAR.search(t[-260:]) and not _RE_RECHAZAR.search(t[-320:]):
         return ""
     for causa, patron in _CAUSAS_DICTAMEN:
@@ -502,3 +511,50 @@ def causa_y_fuente(admisibilidad, disposicion, considerando_text, por_ello_text,
     if propia:
         return propia, "fallo"
     return causa_del_dictamen(dictamen_text) or causa, "dictamen"
+
+
+# ── El otro "se desestima": la Corte contesta y el recurrente pierde (v0.8, H250) ──
+# Con el mismo verbo la Corte hace dos cosas. Rechaza el recurso porque no reúne los requisitos, y no
+# contesta nada, o lo rechaza porque el recurrente no tiene razón, y la sentencia apelada queda en pie.
+# El verbo no los distingue. Los distingue la razón, que está en el fallo o en el dictamen.
+_RE_DESESTIMA_RECURSO = _c(
+    r"(?:desest\w+|rechaz\w+|improcedentes?)\b[^.;]{0,60}(?:\bquejas?\b|recursos?\s+extraordinarios?|recursos?\s+de\s+hecho|presentaci[oó]n\s+directa|"
+    r"resuelve:?\s+rechazar)|resuelve:?\s+rechazar\s+el\s+recurso")
+_RE_PALABRA_DE_RECHAZO = _c(
+    r"\binadmisib|mal\s+concedid|bien\s+denegad|\bdesiert|inoficios|\babstract|desistid|caducidad|"
+    r"recurso\s+(?:ordinario|de\s+(?:reposici[oó]n|revocatoria|aclaratoria))")
+_RE_RECURSO_INADMISIBLE = _c(r"(?:recurso|queja|remedio|apelaci[oó]n)[^.]{0,120}(?:es|resulta|deviene)\s+(?:formalmente\s+)?(?:inadmisible|improcedente)|insustancial")
+_RE_REMITE_AL_DICTAMEN = _c(
+    r"(?:dictam|procurador)[^.]{0,260}(?:comparte|hace\s+suy|hacen\s+suy|remit|adecuad)|(?:comparte|hace\s+suy|hacen\s+suy|remit|adecuad)[^.]{0,260}(?:dictam|procurador)")
+_RE_ADMITE_Y_TRATA = _c(
+    r"(?:recurso|remedio|apelaci[oó]n)[^.;]{0,60}(?<!no )\b(?:es|resulta)\s+formalmente\s+(?:admisible|procedente)")
+# la Corte contesta sin decir que el recurso es admisible
+_RE_CORTE_CONTESTA = _c(
+    r"lo\s+expuesto\s+lleva\s+a\s+concluir\s+que|no\s+advierte\s+la\s+presencia\s+de\s+norma\s+alguna")
+_RE_FUERO_NEGADO = _c(r"excepci[oó]n[^.]{0,140}(?:denegatoria|denegaci[oó]n)\s+del\s+fuero\s+federal")
+_RE_DICTAMEN_CONTESTA = _c(
+    r"asist(?:e|i[oó])\s+raz[oó]n\s+a|regla\s+de\s+interpretaci[oó]n\s+de\s+las\s+leyes|"
+    r"confirmar?(?:se)?\s+(?:la|el)\s+(?:sentencia|pronunciamiento|fallo|decisi)")
+
+
+def _dictamen_contesta(dictamen_text):
+    """"fondo" o "competencia" si el dictamen aconseja rechazar porque el recurrente no tiene razón."""
+    if causa_del_dictamen(dictamen_text):
+        return ""                               # da un motivo de rechazo
+    t = _opinion_limpia(dictamen_text)
+    if _RE_FUERO_NEGADO.search(t):
+        return "competencia"
+    abre = dict(_CAUSAS_DICTAMEN)[_ABRE_EL_RECURSO].search(t)
+    return "fondo" if abre or _RE_DICTAMEN_CONTESTA.search(t) else ""
+
+
+def rechazo_que_contesta(considerando_text, por_ello_text, dictamen_text=""):
+    """"fondo", "competencia" o "". Si la Corte escribe que el recurso es inadmisible, vale su palabra."""
+    co, pe = _prep(considerando_text), _prep(por_ello_text)
+    if not _RE_DESESTIMA_RECURSO.search(pe) or _RE_PALABRA_DE_RECHAZO.search(pe) or _RE_RECURSO_INADMISIBLE.search(co):
+        return ""
+    if _RE_REMITE_AL_DICTAMEN.search(co) and len(co) < 1500:
+        return _dictamen_contesta(dictamen_text)
+    if _RE_ADMITE_Y_TRATA.search(co) or _RE_CORTE_CONTESTA.search(co):
+        return "fondo"
+    return ""

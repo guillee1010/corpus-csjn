@@ -16,7 +16,7 @@ La tubería viva que produce el dataset (`output/parser/`). Cada script lleva su
 | `extraer_epilogos.py` | 0.3 | `csjn_casos` + `_zonas` + `corpus/` | `csjn_casos_epilogo.csv` — texto crudo de la zona epílogo (M29) |
 | `derivar_partes.py` | 0.17 | `csjn_casos` + `_epilogo` | `csjn_casos_partes.csv` — recurrente/recurrido + rol (M29) |
 | `derivar_materia.py` | 3.2 | `csjn_casos` + `_textos` + `_meta/vocab_materia/` | `csjn_casos_materia.csv` |
-| `derivar_recursos.py` | 1.0 | `csjn_casos` + `_textos` | `csjn_casos_recursos.csv` — ejes M26; orquesta los `clasificador_*` |
+| `derivar_recursos.py` | 1.1 | `csjn_casos` + `_textos` | `csjn_casos_recursos.csv` — ejes M26; orquesta los `clasificador_*` |
 
 ## Clasificadores (submódulos de `derivar_recursos`)
 
@@ -29,7 +29,7 @@ leer el script para el detalle.)*
 | `clasificador_disposicion.py` | 1.15 | `disposicion` (+ `reenvia`) |
 | `clasificador_via.py` | 0.1 | `via_recurso` |
 | `clasificador_admision.py` | 0.3 | `admisibilidad` |
-| `clasificador_causa.py` | 0.7 | `causa_inadmisibilidad`, `causa_fuente` |
+| `clasificador_causa.py` | 0.8 | `causa_inadmisibilidad`, `causa_fuente` y qué rechazos contestan la cuestión |
 
 ## Herramientas / otros
 

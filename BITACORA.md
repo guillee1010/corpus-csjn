@@ -22129,3 +22129,13 @@ Se leyeron y se probó si un programa podía llegar a lo mismo. La primera prueb
 En 10 fallos el dictamen admite el recurso y contesta la cuestión, y la Corte lo desestima remitiendo a él. Quedan marcados en M27 y sin causa.
 
 Estado final: parser v49.3, derivar_recursos 1.0, clasificador_causa 0.7, CODEBOOK 11.0, doce CSV, manifiesto de 72 artefactos.
+
+### H250-15 — Los dos "se desestima"
+
+H250-14 dejó 10 fallos en que el dictamen admite el recurso y contesta la cuestión. El operador preguntó qué es lo que se desestima ahí, y planteó el caso de una sentencia favorable al jubilado cuyo recurso se desestima adhiriendo al dictamen, y el de una incompetencia. Leídos enteros, los dos casos existen. Lo que se desestima es el recurso del que perdió antes, y la sentencia queda en pie. Uno de los 10 (348_p1786) estaba mal leído y se corrigió.
+
+Decidió que no son inadmisibilidades, sino fondo o competencia, y pidió ver si algo los diferencia del rechazo común. El verbo no los diferencia y la razón sí. Buscando con ese criterio en todo el corpus aparecieron tres más en que contesta la Corte misma, entre ellos 338_p949, que es exactamente el ejemplo del operador.
+
+Cambian 10 fallos, 8 a fondo y 2 a competencia. `inadmite` baja a 842 y los fallos de fondo suben a 3.023.
+
+Estado final: parser v49.4, derivar_recursos 1.1, clasificador_causa 0.8, CODEBOOK 11.1, doce CSV, manifiesto de 72 artefactos.

@@ -152,7 +152,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 330_p3771,sin_marcador,,INCIDENCIA,
 330_p4040,sin_marcador,,SUSPENDE_EL_TRAMITE,
 330_p4101,inadmite,REMITE_PRECEDENTE,,
-330_p4195,inadmite,REMITE_PRECEDENTE,,
+330_p4195,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
 330_p4211,inadmite,SIN_CUESTION_FEDERAL,,
 330_p4322,inadmite,ART_280,,
 330_p4422,inadmite,SIN_CUESTION_FEDERAL,,
