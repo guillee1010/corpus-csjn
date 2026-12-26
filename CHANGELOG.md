@@ -2,6 +2,14 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H246 (2026-12-26)
+
+- `parser.py` v47.14→47.15 (MINOR, mismo schema; B210 y D16 opción a, decisión del operador después del PoC). `texto_voto` se publica completo (antes, los primeros 5.000 caracteres). `_fin_ultimo_voto`, nueva: el último voto separado y `wc_votos` terminan donde empieza la zona `epilogo`; `wc_mayoria` deja afuera el epílogo en los fallos sin votos aparte. `RE_EPILOGO_MARKER`: "Causa:" exige la mayúscula. `extraer_epilogos.py` 0.4→0.5 con la misma regla.
+- Los diez CSV son byte por byte iguales a los del PoC. Casos: `word_count` cambia en 4.337 fallos, `wc_votos` en 1.920 y `wc_mayoria` en 2.417. Votos: 1.341 filas dejan de estar cortadas y `tipo_voto_sep` cambia en 34. Normas 13.983→14.773 (806 altas y 16 bajas, ámbito voto). Zonas 138.762→138.761 y epílogo, solo 330_p5345. Textos, editorial, partes, materia y recursos sin cambio, y ninguna posición ni `outcome`. `csjn_casos_votos.csv` pasa de 13,8 a 27,3 MB.
+- Los conteos de palabras no son comparables con los de versiones anteriores.
+- `output/validacion/kappa_sjconsulta.csv`, `_matriz`, `_cobertura` y `sjconsulta_manifest.csv` regenerados en el disco del operador sobre la rama con la 47.15: solo cambian los encabezados. El κ queda igual (0,9891 [0,9837; 0,9935]).
+- `CODEBOOK.md` 5.16→5.17 (definición de `word_count`, `wc_mayoria`, `wc_votos` y `texto_voto`; aviso sobre el límite de celda de Excel), README y README de Dataverse con las cifras al día; golden y `_manifest.json` regenerados. B210 cerrada, B214 nueva, constancia en M50, D16 tomada.
+
 ## H244 (2026-12-20)
 
 - `parser.py` v46.1→47.0 (MAJOR, cambia el universo de fallos; mismo schema): B206, decisión del operador H244. En `procesar_archivo`, si el caso anterior del mismo archivo ya extendió su `linea_fin_real` hasta este caso, el título de este no se encuentra (ancla `catalogo` o `vistos`) y la línea siguiente a ese fin parece carátula (`_es_caratula_v2`), la delimitación se repite una vez arrancando en esa línea. Antes el fallo arrancaba en el encabezado de página, se quedaba con la firma del anterior y, si no tenía fallo impreso, contaba como fallo.

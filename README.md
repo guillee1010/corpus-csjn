@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v47.14
+- **Versión del parser:** v47.15
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.165
-- **Zonas de texto:** 138.762
+- **Zonas de texto:** 138.761
 - **Zonas editoriales:** 152
-- **Normas citadas:** 13.983
-- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H244-32 sobre el dataset de parser v47.14; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 14.773
+- **Manifiesto:** `_manifest.json` sella 68 artefactos `[CLEAN]` (sello H246 sobre el dataset de parser v47.15; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `47.14` · extraer_epilogos `0.4` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
+Versiones de la cadena: parser `47.15` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.1` · derivar_recursos `0.6` · clasificador_disposicion `1.18` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.12` · correr_pipeline `1.4`.
 
 ### Validación
 
@@ -127,12 +127,12 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.4)
-│   │   ├── parser.py                  ← parser principal (v47.14)
+│   │   ├── parser.py                  ← parser principal (v47.15)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
 │   │   ├── cruzar_catalogo_y_mapa.py  ← localizador (etapa de localización)
-│   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.4)
+│   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v4.1)
@@ -171,10 +171,10 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.165)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.762)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.761)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (13.983, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (14.773, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
 │   │   └── csjn_casos_recursos.csv    ← disposición/admisibilidad/causa/vía (deriver)
