@@ -15,7 +15,8 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 | `csjn_casos_partes.csv` | 5.894 | Recurrente / recurrido + rol (deriver, M29) |
 | `csjn_casos_materia.csv` | 5.894 | Materia inferida (deriver: capa 1 tribunal→fuero + capa 2 sobre considerando) |
 | `csjn_casos_recursos.csv` | 5.894 | Ejes M26 (deriver): `disposicion`, `admisibilidad`, `causa_inadmisibilidad`, `via_recurso`, `es_revision_fondo`, `reenvia`, `parte_ganadora` |
-| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (68 artefactos) |
+| `csjn_casos_dictamen.csv` | 5.894 | Uso del dictamen (deriver): `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen` |
+| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (69 artefactos) |
 
 ## Cómo se producen (`_manifest.json`, schema v4)
 
@@ -30,7 +31,8 @@ csjn_casos (+ derivers)
   ├─ extraer_epilogos 0.4                          → csjn_casos_epilogo
   ├─ derivar_partes 0.18   (+ epilogo)             → csjn_casos_partes
   ├─ derivar_materia 4.1   (+ _textos, vocab)      → csjn_casos_materia
-  └─ derivar_recursos 0.6  (+ clasificador_*)      → csjn_casos_recursos
+  ├─ derivar_recursos 0.6  (+ clasificador_*)      → csjn_casos_recursos
+  └─ derivar_dictamen 1.0  (usa recursos)          → csjn_casos_dictamen
 ```
 
 `parser_editorial.py` es librería importada por `parser.py` (sin `__main__`); su CSV

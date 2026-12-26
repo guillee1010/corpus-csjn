@@ -38,6 +38,7 @@ derivar_partes.py    [casos, epilogo]              → csjn_casos_partes.csv
 extraer_normas.py    [casos, textos, votos]        → csjn_casos_normas.csv   (M59, H209)
 derivar_materia.py   [casos, textos, normas, vocabularios*] → csjn_casos_materia.csv
 derivar_recursos.py  [casos, textos] + clasif.(lib) → csjn_casos_recursos.csv
+derivar_dictamen.py  [casos, textos, recursos]     → csjn_casos_dictamen.csv (M81, H250)
 
 ⚠ parser_editorial.py  [catalogo]                  → (sin salida propia; librería, ver nota abajo)
 
@@ -64,11 +65,12 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 4. `parser.py`                  — localizados + mapa + corpus → los 5 CSV del parser
 5. `extraer_epilogos.py`        — casos + zonas → `csjn_casos_epilogo.csv`
 6. derivers (todos dependen de `parser.py`; desde H209 **materia depende además
-   de extraer_normas** — el resto son independientes entre sí):
+   de extraer_normas** y, desde H250, **dictamen de recursos** — el resto son independientes entre sí):
    - `derivar_partes.py`    — casos + epilogo → `csjn_casos_partes.csv`
    - `extraer_normas.py`    — casos + textos + votos → `csjn_casos_normas.csv` (M59)
    - `derivar_materia.py`   — casos + textos + **normas** → `csjn_casos_materia.csv`
    - `derivar_recursos.py`  — casos + textos → `csjn_casos_recursos.csv`
+   - `derivar_dictamen.py`  — casos + textos + **recursos** → `csjn_casos_dictamen.csv` (M81)
 7. `generar_manifiesto.py`      — relee todo y sella `_manifest.json` (último paso)
 
 `parser_editorial.py` → ver nota ⚠.
@@ -78,25 +80,25 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.4 desde H238), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.5 desde H238), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
-python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate (diez CSV contra el golden) → verificación del manifest (no sella)
-python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → materia → recursos)
+python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate (once CSV contra el golden) → verificación del manifest (no sella)
+python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → materia → recursos → dictamen)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
-python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (diez CSV) + assert + re-sello
+python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (once CSV) + assert + re-sello
 ```
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
-(`scripts/tests/check_regresion.py` v2.0, H238: corre el parser y los cinco derivers en una
-carpeta temporal, con los mismos comandos del orquestador, y compara los diez CSV contra
+(`scripts/tests/check_regresion.py` v2.1, H250: corre el parser y los seis derivers en una
+carpeta temporal, con los mismos comandos del orquestador, y compara los once CSV contra
 el golden; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
 que un cambio del parser; si cambia un encabezado, las columnas que ya existían se comparan
 celda por celda y las nuevas se informan aparte) · assert **golden == producción**
-(sha256, los diez CSV: 5 del parser y 5 de los derivers) en toda corrida · verificación del manifest en toda corrida
+(sha256, los once CSV: 5 del parser y 6 de los derivers) en toda corrida · verificación del manifest en toda corrida
 (desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
 con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre
@@ -107,8 +109,8 @@ la corrida con el golden y el sello ya hechos, en la corrida normal solo informa
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.12) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 68 trae fin de línea de
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.13) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 69 trae fin de línea de
 Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
@@ -136,6 +138,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `extraer_normas.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv` (+ `_norm` importado de `derivar_materia`) | `csjn_casos_normas.csv` | etapa (M59, H209) |
 | `derivar_materia.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_normas.csv`, `_meta/vocab_materia/` (5 tablas) | `csjn_casos_materia.csv` | etapa |
 | `derivar_recursos.py` | `csjn_casos.csv`, `csjn_casos_textos.csv` + clasificadores | `csjn_casos_recursos.csv` | etapa |
+| `derivar_dictamen.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv` | `csjn_casos_dictamen.csv` | etapa (M81, H250) |
 | `parser_editorial.py` | `catalogo.csv` | — (librería; el CSV `csjn_editorial_indice_partes.csv` fue eliminado, M35) | librería del parser |
 | `generar_manifiesto.py` | toda la cadena | `_manifest.json` | sello |
 

@@ -22053,3 +22053,13 @@ Al revisar los conteos apareció que la zona sumario aporta un 16 % estimado de 
 El operador preguntó por qué la extensión medía distinto entre años, si sjconsulta no tiene conteo de palabras. La diferencia era del parser: en los tomos viejos marcaba los sumarios del editor como `sumario` y los contaba, y en los nuevos como resto del caso anterior y los descontaba. PoC sobre una copia, OK del operador y parser 49.2. La mediana por fallo baja de 706 a 436, y en el tomo 329 de 551 a 216. El operador no usó todavía estas cifras en ningún texto. Detalle en B024.
 
 Estado final: parser v49.2, CODEBOOK 5.22, golden y manifest regenerados. B024 en validación. Siguen las dos columnas del dictamen (M81), materia contra secretaría (M80) y vía contra tipo de recurso (M23).
+
+### H250-05 — La capa dictamen
+
+Archivo nuevo en la cadena, con tres columnas. Dos salieron de observaciones del operador: el dispositivo alcanza cuando el fallo no tiene fundamentos propios, y "oído" quiere decir que la Corte no siguió el dictamen. Lo segundo contradecía lo que se le había dicho antes, así que se midió: 60 % de los "oído" comparables resuelve en sentido contrario a lo pedido, contra 2 % de los que remiten o van de conformidad. Se agregó `resultado_vs_dictamen` porque en el 40 % restante el resultado va en el mismo sentido.
+
+Acierto de 96 % contra dos fuentes que el script no lee. Detalle en M81.
+
+Estado final: parser v49.2, once CSV, CODEBOOK 6.0, `_manifest.json` con 69 artefactos. M81 en validación. Siguen materia contra secretaría (M80) y vía contra tipo de recurso (M23).
+
+Nota de herramienta: al sumar un CSV nuevo, `--regolden` no vuelve a sellar, porque la verificación previa solo mira los archivos que el sello ya conoce y da [CLEAN]. Se selló a mano con `generar_manifiesto.py`.
