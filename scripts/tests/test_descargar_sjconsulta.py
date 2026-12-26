@@ -261,6 +261,9 @@ def test_main_de_punta_a_punta_sin_red(tmp_path, monkeypatch, capsys):
         if mes == 5: raise json.JSONDecodeError("truncada", "", 0)
         return limpiar_pagina([crudo(anio * 100 + mes), crudo(anio * 100 + mes + 50, exp_completo=False)])
     monkeypatch.setattr(cx, "descargar", falsa)
+    monkeypatch.setattr(ds, "sin_mes", lambda anio: False)
+    def sin_datos(*a, **k): raise json.JSONDecodeError("truncada", "", 0)      # mayo tampoco sale por día
+    monkeypatch.setattr(cx, "bajar", sin_datos)
     monkeypatch.setattr(sys, "argv", ["x", "2025", "2025", "--cache", str(tmp_path / "n"), "--viejo", str(tmp_path / "no_existe")])
     assert ds.main() == 0
     salida = capsys.readouterr().out
@@ -290,3 +293,7 @@ def test_inventario_lista_campos_sin_valores(tmp_path, capsys):
     assert "sumario.analisisDocumental.votosAnalisisDocumental n=2 {'list': 2} largo max 2" in texto
     for v in (APE, NOM, COD, "EXCUSACION", "ROSATTI", "Texto del sumario", "CARATULA INTERNA"): assert v not in texto
     assert APE not in capsys.readouterr().out
+
+
+def test_los_meses_que_faltan_se_listan_por_tramos():
+    assert ds.en_tramos(["186712", "186801", "186802", "200503"]) == ["186712 a 186802", "200503"] and ds.en_tramos([]) == []

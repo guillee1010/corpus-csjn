@@ -251,7 +251,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B130](deuda/B130.md) | Gold de `reenvía`: clase negativa ruidosa (codificación) → κ no reportable | abierta | `reenvia` | sin medir |  |  |
 | [M17](deuda/M17.md) | Revalidar validaciones de cola previas sobre tomos con volúmenes solapados | parcial, sin verificar desde H095 |  | sin medir |  |  |
 | [M76](deuda/M76.md) | SJ registra siete fallos con una página distinta de la del corpus y el cruce los pierde | abierta |  | 7 fallos (H230) |  |  |
-| [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | abierta |  | 2 scripts (H241) |  |  |
+| [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | abierta |  | 3 scripts (H245) |  |  |
 | [M85](deuda/M85.md) | El candado de documentación no ve un archivo de validación generado con un parser anterior | abierta |  | 4 archivos de output/validacion con 43 cifras citadas; 2 sin versión del parser en el archivo (v47.3, H244-22) |  |  |
 
 #### orquestador (5)

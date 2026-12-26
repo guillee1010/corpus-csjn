@@ -25,9 +25,9 @@ guardan CUIL (nombreUsuario) ni mail. Uso: análisis de la tesis; anonimizar en 
 Endpoint no documentado: puede cambiar sin aviso.
 Historia: H221 sj_mes/sj_anio v0.1-v0.2 en scripts/diagnostico/H221/ (scratch).
 """
-__version__ = "0.8"  # H244-22: posiciones_del_parser() deshace las correcciones de B198 (_meta/jueces/correcciones_posiciones.csv), así el cruce y los κ contra SJ miden al parser y no a la tabla (pedido del operador) // 0.7 H241: cargar_mes acepta `indent` (None graba el JSON compacto; por defecto 1, como siempre) // 0.6 H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
+__version__ = "0.9"  # la descarga se separa en buscar, pagina y bajar (rango de fechas cualquiera, y modo tolerante que saltea el registro que el sitio no puede entregar); un tramo con menos sumarios que los declarados es un error y no se graba; un rechazo del sitio (Rechazo) corta sin reintentar; los archivos se graban enteros o no se graban. Mismos registros y mismo formato que la 0.8 // 0.8 H244-22: posiciones_del_parser() deshace las correcciones de B198 (_meta/jueces/correcciones_posiciones.csv), así el cruce y los κ contra SJ miden al parser y no a la tabla (pedido del operador) // 0.7 H241: cargar_mes acepta `indent` (None graba el JSON compacto; por defecto 1, como siempre) // 0.6 H241: descargar y cargar_mes aceptan un limpiador por página, un sufijo y una carpeta (los usa descargar_sjconsulta.py); con los valores por defecto hacen lo mismo que la 0.5, sin cambio de lógica ni de salidas // 0.5 H235 (M72, D6 a): norm_juez compara los apellidos sin guion ("GARCIA-MANSILLA" de SJ = "GARCIA MANSILLA" del corpus; norm no cambia) y colisiones_pagina cuenta los fallos de SJ por tomo y página (la definición de unir_sjconsulta.py) // 0.4 H221: importable (argparse dentro de main) para kappa_sjconsulta.py; sin cambio de lógica ni de salidas // 0.3 H221 (cierre): capa funcionarial (código/nombre/cargo/fechas de carga, sin CUIL ni mail) + cache _v03 + reintento por semanas y por página // 0.2 H221: promovido desde diagnostico/H221/sj_anio_v02.py (regla 340_p257 + reintento por quincenas)
 import argparse
-import csv, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import csv, http.client, http.cookiejar, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from calendar import monthrange
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -156,36 +156,84 @@ def limpiar(r):
                          for v in a.get("votosAnalisisDocumental") or []],
             "funcionarial": funcionarial(r)}
 
+class Rechazo(Exception):
+    """El sitio no quiere contestar (401, 403, 429 o captcha). No se reintenta: hay que frenar."""
+
+FALLAS = (ValueError, OSError, http.client.HTTPException)   # JSON truncado, error HTTP, conexión cortada
+SALTOS = 50   # en modo tolerante, posiciones que se prueban después de una que falla
+
+def falla_del_sitio(e):
+    """True si el sitio contestó, pero mal (error 5xx o respuesta truncada). False si lo que falló es la conexión."""
+    if isinstance(e, urllib.error.HTTPError): return e.code >= 500
+    return isinstance(e, (ValueError, http.client.IncompleteRead))
+
+def _leer(op, pedido, timeout, errores="strict"):
+    try: return op.open(pedido, timeout=timeout).read().decode("utf-8", errores)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 429): raise Rechazo(f"el sitio rechazó el pedido (HTTP {e.code})") from e
+        raise
+
+def buscar(desde, hasta):
+    """Abre una sesión y busca los sumarios entre dos fechas (dd/mm/aaaa). Devuelve (sesión, total declarado)."""
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    op.addheaders = [("User-Agent", UA)]
+    _leer(op, f"{B}/consultaSumarios/consulta.html", 20, "replace"); time.sleep(PAUSA)
+    d = urllib.parse.urlencode({"filter.fullText": "", "filter.autos": "", "filter.fechaExacta": "",
+                                "filter.fechaDesde": desde, "filter.fechaHasta": hasta}).encode()
+    pedido = urllib.request.Request(f"{B}/consultaSumarios/buscar.html", data=d, headers={
+        "Content-Type": "application/x-www-form-urlencoded", "Referer": f"{B}/consultaSumarios/consulta.html"})
+    html = _leer(op, pedido, 60, "replace")
+    m = re.search(r'totalResultados\s*=\s*"(\d+)"', html)
+    if m: return op, int(m.group(1))
+    if "captcha" in html.lower(): raise Rechazo("el sitio pide un captcha")
+    raise RuntimeError(f"{desde} a {hasta}: sin totalResultados")
+
+def pagina(op, inicio, intentos=3):
+    """Los registros crudos desde esa posición de la última búsqueda de la sesión."""
+    for intento in range(intentos):   # v0.3: reintento por página (respuestas truncadas, 05/2023)
+        time.sleep(PAUSA * (1 + 2 * intento))
+        try:
+            return json.loads(_leer(op, urllib.request.Request(
+                f"{B}/consultaSumarios/paginarSumarios.html?startIndex={inicio}",
+                headers={"X-Requested-With": "XMLHttpRequest"}), 60))
+        except FALLAS:
+            if intento == intentos - 1: raise
+
+def bajar(desde, hasta, limpiar_pagina=None, tolerante=False):
+    """Todos los sumarios entre dos fechas (dd/mm/aaaa). Devuelve (registros, total declarado).
+
+    Por defecto entrega todo o falla. Con tolerante=True, si el sitio no puede entregar una posición prueba con las
+    siguientes: se pierde el registro roto y a lo sumo los que lo preceden en su página, y sigue con el resto. Cuántos
+    faltan es el total declarado menos los registros devueltos."""
+    op, total = buscar(desde, hasta)
+    regs, vistos, i, fallidas = [], set(), 0, 0
+    while i < total:
+        try: p = pagina(op, i, 1 if fallidas else 3)
+        except FALLAS as e:
+            if not tolerante or not falla_del_sitio(e): raise
+            fallidas += 1; i += 1
+            if fallidas > SALTOS: break
+            continue
+        if not p: break
+        fallidas = 0; i += len(p)
+        for x in (limpiar_pagina(p) if limpiar_pagina else [limpiar(x) for x in p]):
+            if x["id_sumario"] not in vistos: vistos.add(x["id_sumario"]); regs.append(x)
+    if len(regs) < total and not tolerante:
+        raise RuntimeError(f"{desde} a {hasta}: incompleto, el sitio declara {total} y entregó {len(regs)}")
+    return regs, total
+
 def descargar(anio, mes, d1=1, d2=None, limpiar_pagina=None):
     """limpiar_pagina (v0.6): función que recibe la página cruda (lista de registros) y devuelve los registros
     limpios, en el mismo orden y cantidad. Sin ella se aplica limpiar() a cada registro, como hasta la 0.5."""
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-    op.addheaders = [("User-Agent", UA)]
-    op.open(f"{B}/consultaSumarios/consulta.html", timeout=20).read(); time.sleep(PAUSA)
-    d = urllib.parse.urlencode({"filter.fullText": "", "filter.autos": "", "filter.fechaExacta": "",
-        "filter.fechaDesde": f"{d1:02d}/{mes:02d}/{anio}",
-        "filter.fechaHasta": f"{(d2 or monthrange(anio, mes)[1]):02d}/{mes:02d}/{anio}"}).encode()
-    html = op.open(urllib.request.Request(f"{B}/consultaSumarios/buscar.html", data=d, headers={
-        "Content-Type": "application/x-www-form-urlencoded",
-        "Referer": f"{B}/consultaSumarios/consulta.html"}), timeout=60).read().decode("utf-8", "replace")
-    m = re.search(r'totalResultados\s*=\s*"(\d+)"', html)
-    if not m: raise RuntimeError(f"{mes:02d}/{anio}: sin totalResultados")
-    total, regs = int(m.group(1)), []
-    while len(regs) < total:
-        p = None
-        for intento in range(3):   # v0.3: reintento por página (respuestas truncadas, 05/2023)
-            time.sleep(PAUSA * (1 + 2 * intento))
-            try:
-                p = json.loads(op.open(urllib.request.Request(
-                    f"{B}/consultaSumarios/paginarSumarios.html?startIndex={len(regs)}",
-                    headers={"X-Requested-With": "XMLHttpRequest"}), timeout=60).read().decode("utf-8"))
-                break
-            except (json.JSONDecodeError, TimeoutError, urllib.error.URLError):
-                if intento == 2: raise
-        if not p: break
-        regs += limpiar_pagina(p) if limpiar_pagina else [limpiar(x) for x in p]
+    regs, total = bajar(f"{d1:02d}/{mes:02d}/{anio}", f"{(d2 or monthrange(anio, mes)[1]):02d}/{mes:02d}/{anio}", limpiar_pagina)
     print(f"  {mes:02d}/{anio} [{d1}-{d2 or 'fin'}]: total declarado {total} · descargados {len(regs)}")
     return regs
+
+def grabar(ruta, regs, indent=1):
+    """Graba el archivo entero o nada: un corte en el medio no deja un JSON a medias."""
+    tmp = ruta.with_suffix(".tmp")
+    tmp.write_text(json.dumps(regs, ensure_ascii=False, indent=indent), encoding="utf-8")
+    tmp.replace(ruta)
 
 def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None, indent=1):
     cache = (carpeta or AQUI) / f"sj_{anio}{mes:02d}_{sufijo}.json"
@@ -205,11 +253,12 @@ def cargar_mes(anio, mes, limpiar_pagina=None, sufijo="v03", carpeta=None, inden
                     if r["id_sumario"] not in vistos:
                         vistos.add(r["id_sumario"]); acum.append(r)
             regs = acum; break
+        except Rechazo: raise
         except Exception as e:
             ultimo = e
             print(f"  {mes:02d}/{anio}: falló por {nombre} ({e!r})")
     if regs is None: raise ultimo
-    cache.write_text(json.dumps(regs, ensure_ascii=False, indent=indent), encoding="utf-8")
+    grabar(cache, regs, indent)
     return regs
 
 def pos_sj(votos):

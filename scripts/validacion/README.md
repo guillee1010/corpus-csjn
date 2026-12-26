@@ -51,6 +51,9 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
 - Reusa la descarga de `cruce_sjconsulta.py` (v0.7: `descargar` y `cargar_mes` aceptan un limpiador por página, un
   sufijo, una carpeta y `indent`; sin esos argumentos hacen lo mismo que antes). Retoma solo: no vuelve a pedir un mes
   que ya tiene su `sj_AAAAMM_crudo.json`.
+- v0.4 (H245): `2004 1863` va de lo más nuevo a lo más viejo; el mes que el sitio no entrega se rescata día por día, con
+  lo perdido en `faltantes.csv`; un tramo incompleto es un error; los años sin día ni mes se piden una sola vez
+  (`sj_AAAA00_crudo.json`); frena ante un rechazo o tres períodos seguidos sin bajar.
 - v0.2 (decisión del operador, 8/12/2026): guarda el registro tal como lo manda el sitio, completo, incluida la capa
   funcionarial (código, apellido, nombre, cargo, estado y fechas de quien cargó cada elemento). El sitio puede cambiar
   o cerrarse, y un dato que no se tomó ya no se recupera.
@@ -82,6 +85,19 @@ python scripts\validacion\descargar_sjconsulta.py --solo-chequeo
 python scripts\validacion\descargar_sjconsulta.py --inventario
 python scripts\analisis\tabla_fallos_sjconsulta.py
 ```
+
+### `votos_sjconsulta.py` *(M66, B098, B099)*
+Votos por juez de los tomos 335 y 336, cuyas firmas son imágenes, tomados del análisis de cada fallo en sjconsulta.
+Escribe en `scripts/diagnostico/sjconsulta_335_336/`, gitignoreada y **solo local**. No toca los CSV canónicos.
+
+- `--plan` (sin conexión) dice qué se va a pedir. `--prueba` pide 5 fallos con dos controles conocidos. `--bajar` pide
+  los que falten y retoma. `--tabla` (sin conexión) arma la tabla, la cobertura contra el índice impreso y una muestra
+  de 20 fallos para leer contra la firma.
+- Usa las exclusiones de datos personales y el candado de `descargar_sjconsulta.py`.
+- Frena si el sitio rechaza, pide un captcha o deja de contestar 3 fallos seguidos.
+- Estos votos no entran en el κ contra sjconsulta: es la misma fuente.
+- `votos_tomo_335_336.py` contrasta esa tabla con lo que el tomo tiene escrito (encabezados de voto, atribuciones al pie
+  de los sumarios y notas). No se conecta al sitio ni corrige; deja `contraste_tomo.csv` y `contraste_tomo.txt`.
 
 ### `kappa_sjconsulta.py` *(H221, M66)*
 Hace auditable la validación externa de votos. Recalcula desde el cache de `cruce_sjconsulta.py`

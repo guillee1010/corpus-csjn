@@ -6,12 +6,22 @@ paginado, pausa de 1,5 s y reintentos mes → quincenas → semanas); lo que cam
 
 Uso, desde la raíz del repo (la carpeta de salida la crea el script):
   python scripts/validacion/descargar_sjconsulta.py 2006 2026      baja lo que falte y después chequea
+  python scripts/validacion/descargar_sjconsulta.py 2005 1863      lo mismo, de lo más nuevo a lo más viejo
   python scripts/validacion/descargar_sjconsulta.py --solo-chequeo  no hace pedidos al sitio
   python scripts/validacion/descargar_sjconsulta.py --inventario    lista los campos que hay en la carpeta
                                                                     (solo nombres, tipos y cantidades)
 Opciones: --cache DIR (default scripts/diagnostico/sjconsulta_v04/, gitignoreado) · --viejo DIR (cache v03
 con el que se compara; default scripts/diagnostico/sjconsulta/) · --sin-comparar.
 Retoma solo: un mes que ya tiene su archivo sj_AAAAMM_crudo.json no se vuelve a pedir.
+
+Meses que el sitio no entrega (v0.4): si falla el mes entero, por quincenas y por semanas, se pide día por día y dentro
+del día se saltea el registro roto. Lo que se perdió queda en faltantes.csv, con el día y la cantidad. Para volver a
+intentarlo se borra el archivo de ese mes y se corre de nuevo.
+Años sin día ni mes (v0.4): muchos fallos viejos tienen por fecha solo el año y el sitio los devuelve en cualquier mes
+que se pida. Antes de un año nuevo se comparan el total del año y el de junio; si junio trae el 30 % o más, el año se
+pide una sola vez y queda en sj_AAAA00_crudo.json. Un fallo puede aparecer en más de un archivo: al leer se unen por
+id_sumario.
+Cuándo frena: si el sitio rechaza o pide un captcha, o si tres períodos seguidos no se pudieron bajar.
 
 Qué se guarda (decisión del operador, 8/12/2026: "que baje todo"; el sitio puede cambiar o cerrarse y un
 dato que no se tomó ya no se recupera): el registro tal como lo manda el sitio, completo, incluida la capa
@@ -43,8 +53,9 @@ en los comunes (responde si el contenido del sitio cambió desde la descarga de 
 Sin verificar (hipótesis, se miden con el chequeo): que `analisisDocumental.expediente` sea el `id` del
 expediente que trae el recibo; que las carátulas coincidan entre sí. Endpoint no documentado.
 """
-__version__ = "0.3"  # H241: el chequeo A2 cuenta solo los valores con forma de dirección de mail (la descarga completa dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con arroba adelante, p. ej. "@REGIMEN IMPOSITIVO"); --inventario lista los campos de la carpeta sin valores. La regla de qué se guarda no cambia // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
-import argparse, glob, json, re, sys
+__version__ = "0.4"  # sentido inverso (2005 1863); rescate por día del mes que el sitio no entrega entero, con lo perdido anotado en faltantes.csv; los años con fechas sin día ni mes se piden una sola vez (sj_AAAA00); frena ante un rechazo o tres períodos seguidos sin bajar (pide cruce_sjconsulta 0.9). La regla de qué se guarda no cambia // 0.3 H241: el chequeo A2 cuenta solo los valores con forma de dirección de mail (la descarga completa dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con arroba adelante, p. ej. "@REGIMEN IMPOSITIVO"); --inventario lista los campos de la carpeta sin valores. La regla de qué se guarda no cambia // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
+import argparse, csv, glob, json, re, sys, time
+from calendar import monthrange
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -196,16 +207,90 @@ def aplanar(reg):
                        "tipo_codigo": _d(rx.get("tipoRecurso")).get("codigo")},
         "an_origen": reg.get("an_origen")}
 
+MAX_SEGUIDOS = 3
+PARTE_SIN_MES = 0.30   # parte del año que tiene que traer junio para pedir el año de una vez
+
+def anotar_faltante(cache, periodo, dia, declarados, guardados, error):
+    ruta = Path(cache) / "faltantes.csv"
+    nuevo = not ruta.exists()
+    with ruta.open("a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo: w.writerow(["periodo", "dia", "declarados", "guardados", "error", "anotado"])
+        w.writerow([periodo, dia, declarados, guardados, error, date.today().isoformat()])
+
+def rescatar_mes(anio, mes, cache):
+    """Un mes que el sitio no entrega entero: lo pide día por día, salteando el registro roto, y anota lo perdido."""
+    regs, vistos, sin = [], set(), []
+    dias = monthrange(anio, mes)[1]
+    for dia in range(1, dias + 1):
+        f = f"{dia:02d}/{mes:02d}/{anio}"
+        try: del_dia, total = cx.bajar(f, f, limpiar_pagina, tolerante=True)
+        except cx.FALLAS as e:
+            if not cx.falla_del_sitio(e): raise          # se cayó la conexión: no se graba un mes a medias
+            sin.append((dia, "sin dato", 0, repr(e))); continue
+        if len(del_dia) < total: sin.append((dia, total, len(del_dia), "registros que el sitio no entrega"))
+        for x in del_dia:
+            if x["id_sumario"] not in vistos: vistos.add(x["id_sumario"]); regs.append(x)
+    if sum(s[1] == "sin dato" for s in sin) == dias: raise RuntimeError("el sitio no entregó ningún día del mes")
+    cx.grabar(Path(cache) / f"sj_{anio}{mes:02d}_{SUFIJO}.json", regs, None)
+    for s in sin: anotar_faltante(cache, f"{anio}{mes:02d}", *s)
+    print(f"  {mes:02d}/{anio}: rescatado por día · {len(regs)} sumarios · días con pérdida: {[s[0] for s in sin]}")
+    return regs
+
+def sin_mes(anio):
+    """True si el sitio devuelve buena parte del año en cualquier mes, porque esos fallos no tienen día ni mes."""
+    _, del_anio = cx.buscar(f"01/01/{anio}", f"31/12/{anio}"); time.sleep(cx.PAUSA)
+    if not del_anio: return True                         # año sin sumarios: alcanza con un pedido
+    _, junio = cx.buscar(f"01/06/{anio}", f"30/06/{anio}"); time.sleep(cx.PAUSA)
+    return junio >= PARTE_SIN_MES * del_anio
+
+def bajar_anio(anio, cache):
+    """El año entero en un solo archivo, sj_AAAA00."""
+    ruta = Path(cache) / f"sj_{anio}00_{SUFIJO}.json"
+    try: regs, total = cx.bajar(f"01/01/{anio}", f"31/12/{anio}", limpiar_pagina)
+    except cx.Rechazo: raise
+    except (*cx.FALLAS, RuntimeError) as e:
+        print(f"  {anio}: falló entero ({e!r}); se saltea lo que el sitio no entregue")
+        regs, total = cx.bajar(f"01/01/{anio}", f"31/12/{anio}", limpiar_pagina, tolerante=True)
+        if total and not regs: raise RuntimeError("el sitio no entregó ningún sumario del año") from e
+        if len(regs) < total: anotar_faltante(cache, f"{anio}00", "", total, len(regs), "registros que el sitio no entrega")
+    cx.grabar(ruta, regs, None)
+    print(f"  {anio} [año entero, fechas sin día ni mes]: total declarado {total} · descargados {len(regs)}")
+    return regs
+
+def periodos(desde, hasta):
+    """(año, mes) del primero al último año, hacia adelante o hacia atrás, sin los meses que todavía no llegaron."""
+    hoy, paso = date.today(), 1 if desde <= hasta else -1
+    return [(a, m) for a in range(desde, hasta + paso, paso) for m in range(1, 13)[::paso] if (a, m) <= (hoy.year, hoy.month)]
+
 def descargar_rango(desde, hasta, cache):
-    hoy, fallidos, n = date.today(), [], 0
-    for anio in range(desde, hasta + 1):
-        for mes in range(1, 13):
-            if (anio, mes) > (hoy.year, hoy.month): break
-            try:
-                n += len(cx.cargar_mes(anio, mes, limpiar_pagina=limpiar_pagina, sufijo=SUFIJO, carpeta=cache, indent=None))
+    cache = Path(cache)
+    fallidos, n, seguidos, enteros, mirados = [], 0, 0, set(), set()
+    for anio, mes in periodos(desde, hasta):
+        if anio in enteros: continue
+        etiqueta = f"{mes:02d}/{anio}"
+        try:
+            anual = cache / f"sj_{anio}00_{SUFIJO}.json"
+            if anual.exists():
+                enteros.add(anio); n += len(_json(anual)); print(f"  {anio}: cache {anual.name}"); continue
+            if anio not in mirados:
+                if not list(cache.glob(f"sj_{anio}??_{SUFIJO}.json")) and sin_mes(anio):
+                    etiqueta = str(anio); enteros.add(anio); n += len(bajar_anio(anio, cache)); seguidos = 0; continue
+                mirados.add(anio)
+            try: regs = cx.cargar_mes(anio, mes, limpiar_pagina=limpiar_pagina, sufijo=SUFIJO, carpeta=cache, indent=None)
+            except cx.Rechazo: raise
             except Exception as e:
-                fallidos.append(f"{mes:02d}/{anio}")
-                print(f"  {mes:02d}/{anio}: NO SE GRABÓ ({e!r})")
+                if not cx.falla_del_sitio(e) and "incompleto" not in str(e): raise
+                regs = rescatar_mes(anio, mes, cache)
+            n += len(regs); seguidos = 0
+        except cx.Rechazo as e:
+            fallidos.append(etiqueta)
+            print(f"\nFRENO en {etiqueta}: {e}. Lo bajado queda. No sigas y avisá."); break
+        except Exception as e:
+            fallidos.append(etiqueta); seguidos += 1
+            print(f"  {etiqueta}: NO SE GRABÓ ({e!r})")
+            if seguidos >= MAX_SEGUIDOS:
+                print(f"\nFRENO: {seguidos} períodos seguidos sin bajar. Lo bajado queda. No sigas y avisá."); break
     print(f"\nDescarga {desde}-{hasta}: {n} sumarios en la carpeta · meses sin grabar: {len(fallidos)} {fallidos}")
     if QUITADAS: print(f"Claves que no se guardaron (nombre: veces): {dict(QUITADAS)}")
     return fallidos
@@ -258,6 +343,15 @@ IGUALES = ("tomo", "pagina", "fecha", "expediente", "texto", "voces", "an_secret
 
 def _votos(r): return [(v.get("tipo"), tuple(v.get("ministros") or [])) for v in r.get("an_votos") or []]
 
+def en_tramos(meses):
+    """["186712", "186801", …] como tramos seguidos: ["186712 a 199412", "200503"]."""
+    n = lambda m: int(m[:4]) * 12 + int(m[4:])
+    tramos = []
+    for m in meses:
+        if tramos and n(m) == n(tramos[-1][1]) + 1: tramos[-1][1] = m
+        else: tramos.append([m, m])
+    return [a if a == b else f"{a} a {b}" for a, b in tramos]
+
 def chequear(cache, viejo_dir=None):
     """Arma el informe recorriendo la carpeta mes por mes. Solo cantidades y nombres de campos; ningún valor."""
     L = []
@@ -271,12 +365,13 @@ def chequear(cache, viejo_dir=None):
     viejo = _archivos(viejo_dir, "v03") if viejo_dir and Path(viejo_dir).is_dir() else {}
 
     claves, mail, arroba, cuil, car = Counter(), Counter(), Counter(), Counter(), Counter()
-    n_sum, fallos = 0, {}
+    n_sum, fallos, ids = 0, {}, set()
     vacios = defaultdict(lambda: [0, set()])
     tot, dif_campo, meses_dif = Counter(), Counter(), []
     for mes in sorted(nuevo):
         regs = _json(nuevo[mes]); n_sum += len(regs)
         planos = {}
+        ids.update(reg.get("id_sumario") for reg in regs)
         for reg in regs:
             claves.update(claves_quitar(reg))
             for ruta, t in _textos(reg.get("crudo")):
@@ -325,10 +420,15 @@ def chequear(cache, viejo_dir=None):
     # --- B. cobertura
     p("\nB. Cobertura de la carpeta nueva")
     p(f"  meses {len(nuevo)} ({min(nuevo)} a {max(nuevo)}) · sumarios {n_sum} · fallos {len(fallos)}")
+    if len(ids) < n_sum: p(f"  sumarios distintos: {len(ids)} (el resto está en más de un archivo; se unen por id_sumario)")
     y0, m0, y1, m1 = int(min(nuevo)[:4]), int(min(nuevo)[4:]), int(max(nuevo)[:4]), int(max(nuevo)[4:])
     faltan = [f"{y}{m:02d}" for y in range(y0, y1 + 1) for m in range(1, 13)
-              if (y0, m0) <= (y, m) <= (y1, m1) and f"{y}{m:02d}" not in nuevo]
-    p(f"  meses que faltan entre el primero y el último: {len(faltan)} {faltan}")
+              if (y0, m0) <= (y, m) <= (y1, m1) and f"{y}{m:02d}" not in nuevo and f"{y}00" not in nuevo]
+    ruta_f = Path(cache) / "faltantes.csv"
+    if ruta_f.exists():
+        with ruta_f.open(encoding="utf-8", newline="") as fh: perdidos = list(csv.DictReader(fh))
+        p(f"  días o años con sumarios que el sitio no entregó (faltantes.csv): {len(perdidos)} {sorted({x['periodo'] for x in perdidos})}")
+    p(f"  meses que faltan entre el primero y el último: {len(faltan)} {en_tramos(faltan)}")
     p(f"  carátulas contra caratulaWeb, por sumario: {dict(sorted(car.items()))}")
     con_an = [f for f in fallos.values() if f[1]]
     p(f"  fallos con análisis {len(con_an)} · con cámara de origen {sum(f[2] for f in con_an)} · con votos {sum(f[3] for f in con_an)}"
