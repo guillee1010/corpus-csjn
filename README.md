@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.075
 - **Manifiesto:** `_manifest.json` sella 72 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `0.8` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `0.9` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.3` · clasificador_causa `0.6` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -76,13 +76,15 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 2.922 (49,6 %) · `sin_marcador` 1261 (21,4 %) · `inadmite` 1.136 (19,3 %) · `no_aplica` 575 (9,8 %).
+`admisibilidad`: `admite` 2.984 (50,6 %) · `sin_marcador` 1472 (25,0 %) · `inadmite` 853 (14,5 %) · `no_aplica` 585 (9,9 %).
 
-`causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (13 valores):
+`causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
-`INADMISIBLE_SIN_CAUSAL_EXPLICITA` 484 (gate sin causal nominada) · `ART_280` 231 · `INADMISIBLE_REMITE_DICTAMEN` 175 · `CUESTION_ABSTRACTA` 91 · `ACORDADA_4_2007` 50 · `FALTA_SENTENCIA_DEFINITIVA` 43 · `CADUCIDAD_INSTANCIA` 13 · `RESOLUCION_NO_RECURRIBLE` 12 · `FALTA_FUNDAMENTACION_AUTONOMA` 12 · `DESISTIMIENTO` 10 · `FUERA_DE_TERMINO` 11 · `INTERPOSICION_INCORRECTA` 2 · `DEPOSITO_PREVIO` 2.
+`ART_280` 226 · `INADMISIBLE_REMITE_DICTAMEN` 152 · `CUESTION_ABSTRACTA` 96 · `FALTA_SENTENCIA_DEFINITIVA` 53 · `SIN_CUESTION_FEDERAL` 41 · `ACORDADA_4_2007` 36 · `FALTA_FUNDAMENTACION_AUTONOMA` 34 · `QUEJA_IMPROCEDENTE` 24 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 21 · `FUERA_DE_TERMINO` 21 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 19 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `FALTA_FIRMA_O_PERSONERIA` 12 · `DESISTIMIENTO` 11 · `INTERPOSICION_INCORRECTA` 10 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 8 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 8 · `PAGO_SIN_RESERVA` 7 · `RECURRENTE_PROFUGO` 5 · `REMITE_PRECEDENTE` 5 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 5 · `RECURSO_CONDICIONADO` 4 · `FALTA_GRAVAMEN` 3 · `CASO_NO_JUSTICIABLE` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
 
-Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**1.136** casos, 19,3 %; se cumple en los 5.894).
+`INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 239 que rechazaban un recurso dan una razón y los otros 245 no eran rechazos de un recurso.
+
+Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**853** casos, 14,5 %; se cumple en los 5.894).
 
 ### Vía y queja
 
@@ -138,12 +140,12 @@ corpus-csjn/
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v5.1)
-│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.8)
+│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.9)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.19, librería)
-│   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
-│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
+│   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.3, librería)
+│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.6, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.15)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)

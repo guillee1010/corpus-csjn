@@ -211,6 +211,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B213 — "Resultando inoficioso que dictamine el señor Procurador General" se clasificaba como abstracto — CERRADO H244 · cierre H244 · DEUDA_CERRADA.md
 - B210 — `texto_voto` guarda los primeros 5.000 caracteres y `extraer_normas` pierde las normas citadas después en el voto — CERRADO H246 · cierre H246 · DEUDA_CERRADA.md
 - B215 — El dispositivo numerado se corta en el punto 1 cuando ese punto solo admite el recurso — CERRADO H248 · cierre H248 · DEUDA_CERRADA.md
+- B134 — `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada — CERRADO H250 · cierre H250 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3484,6 +3485,48 @@ Ninguno registrado.
 - `disposicion`. Manda el punto 1 si ya resuelve el fondo (337_p492, I confirma y II deja sin efecto otra parte).
 - Control externo. De los 16 que pasan a resolver el fondo, sjconsulta tiene `sentido` en 12 y en los 12 coincide. Con la misma tabla, el acuerdo de fondo pasa de 97,0 % a 97,3 % (κ 0,933 a 0,939) y el de disposición de 94,5 % a 94,8 % (κ 0,925 a 0,928).
 - Queda en B216 lo que no es corte: fórmulas que `classify_outcome` no lee.
+
+### B134 — `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada — CERRADO H250
+
+Cerrada en H250 con `generar_tablero_deuda.py cerrar`. Motivo: clasificador_admision 0.3 mira qué se rechaza; los originarios van a no_aplica
+
+Encabezado del archivo `deuda/B134.md` al cierre:
+
+- codigo: B134
+- titulo: "`clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada"
+- estado: abierta
+- componente: derivers
+- variables: [admisibilidad]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "14 originarias clasificadas inadmite"
+- magnitud_parser: v45.0
+- magnitud_sesion: H230
+- sesiones: [H149, H230]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** En el tablero viejo figuraba como nueva (H149), con la medición de H230.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B134 — `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada
+
+**Componente:** deriver (`clasificador_admision.py`, eje admisibilidad).
+**Origen / fuente del diagnóstico:** H149 (auditoría del cajón `INADMISIBLE_SIN_CAUSAL_EXPLICITA`, gatillada por Guillermo: "son muchos los sin causa").
+**Causa raíz:** en la cascada de `admisibilidad()`, la rama `is_originaria → no_aplica` (paso 4) va DESPUÉS del gate REX (paso 2, `outcome ∈ R_INADMITE`). Una originaria con `outcome="desestima"` (∈ R_INADMITE) se captura como `inadmite` antes de llegar a su rama. Doctrinal: en competencia originaria (art. 117) NO hay gate de admisibilidad — la Corte resuelve la acción en su instancia; "desestima" ahí es resolución, no rechazo de un REX → debe ser `no_aplica`.
+**Diagnóstico / evidencia (5890):** 11 `is_originaria=1` en el cajón SIN_CAUSAL, 14 en todo `inadmite` (H230, v45.0; H149 midió 13). Los 13 de H149: `queja_resultado` vacío, `es_queja=0`, `outcome=desestima` → entran por el gate REX, no por queja. 9 limpios (via vacía, disposicion no_fondo/no_revision_*); 2 contradictorios (`331_p1432`, `348_p439`: `via_recurso=recurso_extraordinario`, que choca con originaria → o is_originaria es FP o la vía lo es).
+**Estado de verificación:** `confirmado_cuantificado` (sobre 5890, en disco H149).
+**Validador propuesto:** banco de los 13 + sample de is_originaria; eyeball de los 2 contradictorios sobre texto real.
+**Estado del fix:** no diseñado. Reordenar precedencia (`is_originaria` pre-empta el gate outcome) **solo tras validar la calidad de is_originaria** — no flipear a ciegas (los 2 contradictorios avisan posibles FP). Magnitud chica (14, H230) — NO explica el cajón 473 (eso es M27 + diseño `no_revision_*`).
+**Referencias cruzadas:** H149, M27, cajón SIN_CAUSAL, `clasificador_admision`. Sin ID histórico.
+
+**H250, fix aplicado.** `clasificador_admision` 0.3 (M27) mira qué se rechaza antes de decidir. Los juicios originarios sin recurso rechazado van a `no_aplica` y dejaron de entrar por `outcome = desestima`. Pasan 10. Quedan 3 con `is_originaria = 1` e `inadmite` (338_p724, 347_p2025, 349_p163), y en los tres la Corte rechaza de verdad un recurso: el error está en `is_originaria`, que sigue en M82.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

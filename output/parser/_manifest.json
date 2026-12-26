@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.15",
-  "generated_at": "2026-12-26T16:03:59.211554+00:00",
+  "generated_at": "2026-12-26T17:01:57.846588+00:00",
   "git": {
-    "commit": "db3297cf73e9899e0f8d0d4b3e3beef292274bbf",
+    "commit": "006dda26ae3de9046fb6894dba983360809ab96c",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -13,7 +13,7 @@
     "parser.py": "49.3",
     "parser_editorial.py": "1.0",
     "derivar_materia.py": "5.1",
-    "derivar_recursos.py": "0.8",
+    "derivar_recursos.py": "0.9",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
@@ -21,8 +21,8 @@
     "extraer_normas.py": "1.2",
     "clasificador_disposicion.py": "1.19",
     "clasificador_via.py": "0.3",
-    "clasificador_admision.py": "0.2",
-    "clasificador_causa.py": "0.5"
+    "clasificador_admision.py": "0.3",
+    "clasificador_causa.py": "0.6"
   },
   "corpus": {
     "n_files": 46,
@@ -426,10 +426,10 @@
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",
       "generated_by": "derivar_recursos.py",
-      "generator_version": "0.8",
-      "sha256": "ebf94e98d1275d8e47171b9000de4a17ec7f5b2326761d5ca5e40e816fcee70e",
+      "generator_version": "0.9",
+      "sha256": "f8bb845a20ac1e7aa589ee78fa95fb6971f3e80439bd5b55ab5fad003b5cc901",
       "n_rows": 5894,
-      "n_bytes": 492310
+      "n_bytes": 482384
     },
     "csjn_casos_epilogo.csv": {
       "path": "output/parser/csjn_casos_epilogo.csv",

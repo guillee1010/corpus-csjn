@@ -45,6 +45,13 @@ Cambios H151 (bucket 1 del cajón SIN_CAUSAL — recall-gap remite-dictamen):
     auto-corrige cuando B135 le flipee la admisibilidad. Extiende el detector
     EXISTENTE, no agrega valor. Eyeball del banco completo (Guillermo).
 
+Cambios H250 (M27, v0.6). Leídos los 484 rechazos que quedaban como SIN_CAUSAL, en ninguno de
+los que rechazan un recurso falta la razón: faltaba el detector. `_causas_del_residual` agrega
+los requisitos de admisibilidad del tratado y los de la queja y el recurso ordinario. Va al
+final de la cascada y solo vacía el residual, nunca reemplaza una causa ya asignada. Corrige a
+H150-03, que había dado el residual por irreducible: medía frases sueltas sobre todo el
+residual, y la mitad de ese residual no eran rechazos de un recurso (ver clasificador_admision 0.3).
+
 Cascada (dispositivo/explícito antes que considerando/inferencia; espejo B109):
   caducidad → desistimiento → abstracta → 280 → ac4 → SD → FUND → DEPOSITO →
   FUERA → NO_RECURRIBLE → REMITE_DICTAMEN(co) → REMITE_DICTAMEN(disp,H151) → INTERPOSICION_INCORRECTA → SIN_CAUSAL.
@@ -55,7 +62,7 @@ NO modificar sin re-validar contra el gold/A/B.
 """
 import re
 
-__version__ = "0.5"
+__version__ = "0.6"  # H250 (M27): causas del tratado que quedaban en el residual
 
 # disposiciones de FONDO (verbo de mérito) — espejo de clasificador_disposicion._FONDO.
 # Se replica como literal para no acoplar el import a la firma; si _FONDO cambia allá,
@@ -206,6 +213,99 @@ RE_INTERP_INCORRECTA = re.compile(
 # vencido el plazo del art. 257), no foro equivocado. El hecho del foro ≠ el ground.
 
 
+# ── Requisitos que quedaban en el residual (v0.6, H250) ───────────────────────
+def _c(p):
+    return re.compile(p, re.I)
+
+# Orden: primero los defectos de la presentación (firma, tribunal, plazo, depósito), que cortan
+# el examen; después los del recurso; al final, la falta de cuestión federal y las remisiones.
+_RESIDUAL_CONSIDERANDO = (
+    ("INADMISIBLE_REMITE_DICTAMEN", _c(
+        r"(?:comparte|hace\s+suy[oa]s?)\b[^.]{0,120}(?:fundamentos|consideraciones|conclusiones)[^.]{0,120}(?:dictamen|procurador)|"
+        r"encuentran\s+adecuada\s+respuesta\s+en\s+el\s+dictamen")),
+    # enjuiciamiento de magistrados: fórmula fija, va antes porque el fallo repasa otras reglas
+    ("SIN_CUESTION_FEDERAL", _c(r"no\s+hay\s+materia\s+federal|s[oó]lo\s+cuando\s+se\s+acredita\s+la\s+violaci[oó]n\s+del\s+debido\s+proceso")),
+    ("RECURRENTE_PROFUGO", _c(r"\bpr[oó]fug[oa]\b[^.]{0,120}(?:obsta|jurisprudencia)")),
+    ("FALTA_FIRMA_O_PERSONERIA", _c(
+        r"firmad\w+\s+[uú]nicamente\s+por\s+el\s+letrado|solo\s+cuenta\s+con\s+la\s+firma\s+del\s+letrado|"
+        r"acto\s+jur[ií]dico\s+inexistente|requisito\s+esencial,?\s+como\s+es\s+la\s+firma|"
+        r"ratifica\w+\s+(?:de\s+)?la\s+gesti[oó]n|como\s+gestora?\s+procesal|designe\s+nuevo\s+apoderado")),
+    ("PAGO_SIN_RESERVA", _c(r"(?:renuncia|desistimiento)\s+(?:o\s+desistimiento\s+)?t[aá]cit[oa]\s+de(?:l|\s+su)\s+recurso")),
+    ("INTERPOSICION_INCORRECTA", _c(
+        r"inv[aá]lida\s+la\s+presentaci[oó]n\s+del\s+escrito\s+que\s+se\s+haga\s+ante\s+los\s+tribunales|"
+        r"tal\s+defecto\s+no\s+se\s+suple\s+con\s+la\s+ulterior|susceptible\s+de\s+ser\s+deducido\s+por\s+medio\s+postal")),
+    ("QUEJA_IMPROCEDENTE", _c(
+        r"\b(?:queja|recurso\s+(?:directo|de\s+queja|de\s+hecho))\b[^.]{0,260}(?:medio\s+de\s+impugnaci[oó]n\s+s[oó]lo|"
+        r"tal\s+recurso\s+no\s+ha\s+sido\s+interpuesto|no\s+medi[oó]\s+una\s+denegatoria)|"
+        r"recurso\s+no\s+ha\s+sido\s+interpuesto|no\s+constituye\s+v[ií]a\s+h[aá]bil\s+para\s+que\s+la\s+corte|"
+        r"interpuesto\s+y\s+denegado\s+una\s+apelaci[oó]n|debi[oó]\s+interponer\s+directamente\s+el\s+recurso\s+de\s+queja|"
+        r"recurso\s+de\s+apelaci[oó]n\s+al\s+que\s+se\s+vincula\s+esta\s+queja\s+no\s+re[uú]ne\s+ese\s+car[aá]cter")),
+    ("DEPOSITO_PREVIO", _c(
+        r"boleta\s+bancaria\s+no\s+corresponde\s+atribuir|dep[oó]sito[^.]{0,80}acompa[ñn]ad[oa]\s+extempor|"
+        r"no\s+haberse\s+(?:efectuado|acreditado)\s+en\s+t[eé]rmino|incumplimiento\s+de\s+una\s+exigencia\s+enteramente\s+previsible|"
+        r"(?:requerimiento\s+de\s+la\s+previsi[oó]n\s+presupuestaria|acordada\s+47/91)[^.]{0,200}(?:no\s+es\s+id[oó]nea|caducidad|quinto\s+d[ií]a)|"
+        r"(?:no\s+cumpli[oó]\s+con\s+el|dejar\s+de\s+lado\s+la\s+exigencia\s+del)\s+dep[oó]sito|caducidad\s+autom[aá]tica\s+del\s+acogimiento")),
+    ("FUERA_DE_TERMINO", _c(
+        r"(?:recurso|remedio|queja|apelaci[oó]n)[^.]{0,220}(?:extempor[aá]ne\w+|(?:vencid|fenecid)\w+\s+el\s+(?:plazo|t[eé]rmino)|fuera\s+(?:de|del)\s+(?:plazo|t[eé]rmino))|"
+        r"plazo[^.]{0,200}(?:hab[ií]a\s+(?:vencido|expirado)|perentorio\s+y\s+no\s+se\s+interrumpe)")),
+    ("SALTO_DE_INSTANCIA_SIN_REQUISITOS", _c(r"(?:recurso\s+(?:extraordinario\s+)?por\s+salto\s+de\s+instancia|art[^ ]*\s+257\s+bis)")),
+    ("RECURSO_CONDICIONADO", _c(
+        r"(?:recurso|remedio|apelaci[oó]n)[^.]{0,160}(?:en\s+forma\s+condicionada|condicionado\s+a|modo\s+subsidiario)|"
+        r"inadmisible\s+la\s+adhesi[oó]n|v[aá]lida\s+la\s+adhesi[oó]n")),
+    ("CUESTION_FEDERAL_NO_INTRODUCIDA", _c(
+        r"(?:no\s+ha\w*\s+sido\s+(?:oportunamente\s+)?(?:introducid|invocad|interpuest|plantead)\w+\s*(?:oportunamente\s+)?en\s+el\s+(?:curso\s+del\s+)?proceso)|"
+        r"no\s+fueron\s+mantenidas\s+durante|fruto\s+de\s+una\s+reflexi[oó]n\s+tard[ií]a|no\s+expres[oó]\s+agravios\s+sobre")),
+    ("SUPERINTENDENCIA", _c(r"actuaciones\s+de\s+superintendencia\s+que\s+no\s+constituyen")),
+    ("LAUDO_IRRECURRIBLE", _c(r"renunciado\s+expresamente\s+a\s+interponer\s+recursos\s+judiciales")),
+    ("FALTA_SENTENCIA_DEFINITIVA", _c(
+        r"no\s+(?:es|son|resulta\s+ser|reviste|constituyen?|configuran?|se\s+dirigen?\s+contra)[^.]{0,60}(?:sentencia\s+definitiva|definitiv[oa]s?\b)|"
+        r"sentencias\s+incompletas|resolu(?:ci[oó]n\s+de|ver)\s+la\s+causa\s+por\s+partes|fraccionamiento\s+de\s+su\s+jurisdicci[oó]n|falta\s+de\s+sentencia\s+definitiva|"
+        r"carece\s+de\s+(?:la\s+mencionada\s+calidad|car[aá]cter\s+de\s+sentencia\s+definitiva)|improcedente\s+—por\s+prematuro—")),
+    ("SUPERIOR_TRIBUNAL_DE_LA_CAUSA", _c(
+        r"no\s+se\s+dirige\s+contra\s+la\s+sentencia\s+(?:dictada\s+por\s+el|del)\s+(?:tribunal\s+superior|superior\s+tribunal)|"
+        r"pronunciamiento\s+final\s+dictado\s+por\s+el\s+superior\s+tribunal|car[aá]cter\s+de\s+tribunal\s+intermedio|"
+        r"recurso\s+pertinente\s+ante\s+el\s+tribunal\s+intermedio|radicaci[oó]n\s+de\s+los\s+autos\s+en\s+el\s+tribunal\s+casatorio")),
+    ("FALTA_GRAVAMEN", _c(r"afectar\s+en\s+forma\s+personal|no\s+se\s+advierte\s+el\s+gravamen|resultan\s+meramente\s+conjeturales")),
+    ("FALTA_FUNDAMENTACION_AUTONOMA", _c(
+        r"no\s+(?:refuta|rebat[ei]|controvierte)n?\s+(?:todos|los\s+(?:motivos|argumentos|fundamentos))|no\s+ha\s+sido\s+adecuadamente\s+rebatid|carece\s+de\s+(?:la\s+debida\s+)?fundamentaci[oó]n\s+suficiente|"
+        r"no\s+satisfacen?\s+(?:el|los)\s+(?:requisitos?|recaudos?)\s+(?:legal\s+previsto|de\s+fundamentaci[oó]n)|cr[ií]tica\s+(?:prolija|concreta\s+y\s+razonada)")),
+    ("CASO_NO_JUSTICIABLE", _c(r"no\s+constituye\s+una\s+cuesti[oó]n\s+justiciable|declaraci[oó]n\s+general\s+y\s+directa\s+de\s+inconstitucionalidad")),
+    ("SIN_CUESTION_FEDERAL", _c(
+        r"no\s+hay\s+materia\s+federal|autoridad\s+ejercida\s+en\s+nombre\s+de\s+la\s+naci[oó]n|resoluci[oó]n\s+contraria\s+al\s+derecho\s+federal\s+invocado|(?:no\s+guardan|carecen\s+de)\s+relaci[oó]n\s+directa|no\s+se\s+advierte\s+un\s+caso\s+de\s+arbitrariedad|"
+        r"n[ií]tida,\s+inequ[ií]voca\s+y\s+concluyente|fundamentos\s+de\s+hecho\s+y\s+de\s+derecho\s+no\s+federal|"
+        r"cuestiones\s+de\s+(?:hecho|derecho)[^.]{0,80}(?:com[uú]n|procesal|no\s+federal|local)|equivocaci[oó]n\s+(?:del\s+pronunciamiento\s+)?[^.]{0,30}tan\s+grosera|"
+        r"hecho\s+y\s+prueba\s+y\s+de\s+derecho\s+procesal|conducen\s+al\s+examen\s+de\s+los\s+hechos|no\s+tiene\s+el\s+car[aá]cter\s+que\s+le\s+atribuy[oó]\s+el\s+a\s+quo|derecho\s+p[uú]blico\s+local|interpretaci[oó]n\s+de\s+normas\s+locales|sin\s+incurrir\s+en\s+arbitrariedad|resuelta\s+sin\s+arbitrariedad|vicios\s+de\s+fundamento\s+que\s+susciten\s+cuesti[oó]n\s+federal")),
+    ("REMITE_PRECEDENTE", _c(
+        r"(?:sustancial(?:mente)?\s+an[aá]log\w+|a\s+cuyos?\s+(?:fundamentos|conclusiones)[^.]{0,60}(?:cabe|corresponde)\s+remitir|"
+        r"ya\s+(?:fueron\s+resueltas|han\s+sido\s+examinadas)\b[^.]{0,60}(?:tribunal|corte)|consolidado\s+una\s+jurisprudencia)")),
+)
+_PAGO = dict(_RESIDUAL_CONSIDERANDO)["PAGO_SIN_RESERVA"]
+_RE_ORDINARIO = _c(r"recursos?\s+ordinarios?(?:\s+(?:de\s+apelaci[oó]n|interpuesto|deducido|planteado))?")
+_RE_ORDINARIO_DENEGADO = _c(r"recurso\s+ordinario\s+de\s+apelaci[oó]n\b[^.]{0,120}\bdenega\w+[^.]{0,80}(?:queja|presentaci[oó]n)")
+_RE_ABREVIATURA = _c(r"\b(arts?|incs?|fs|conf|confr|vta|ap)\.")
+
+
+def _causas_del_residual(co, pe):
+    """Causa de un rechazo que la cascada anterior no reconoció. "" si tampoco se la encuentra acá."""
+    co, pe = _RE_ABREVIATURA.sub(r"\1", co), _RE_ABREVIATURA.sub(r"\1", pe)   # el punto de "art." no cierra la oración
+    ordinario = _RE_ORDINARIO.search(pe) or _RE_ORDINARIO_DENEGADO.search(co) or (
+        not re.search(r"recurso\s+extraordinario|remedio\s+federal", co, re.I) and _RE_ORDINARIO.search(co))
+    if ordinario:
+        return "RECURSO_ORDINARIO_SIN_REQUISITOS"
+    if re.search(r"ti[eé]nese\s+por\s+desistid", pe, re.I):
+        return "PAGO_SIN_RESERVA" if _PAGO.search(co) else "DESISTIMIENTO"
+    if re.search(r"perenci[oó]n\s+de\s+la\s+instancia", pe, re.I):
+        return "CADUCIDAD_INSTANCIA"
+    if re.search(r"280\s+del\s+c[oó]digo\s+(?:procesal|citado)|280\s+del\s+texto\s+legal", co + " " + pe, re.I):
+        return "ART_280"
+    for causa, patron in _RESIDUAL_CONSIDERANDO:
+        if patron.search(co):
+            return causa
+    if re.search(r"inoficioso\s+un\s+pronunciamiento|se\s+ha\s+tornado\s+(?:inoficioso|abstract)|perdido\s+actualidad\s+el\s+agravio|circunstancias\s+existentes\s+al\s+momento\s+de\s+(?:la\s+decisi[oó]n|decidir)", co, re.I):
+        return "CUESTION_ABSTRACTA"
+    return ""
+
+
 def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
                           por_ello_text, dictamen_presente="", outcome=""):
     """Causa de inadmisibilidad. Gate = admisibilidad=="inadmite". "" si no es inadmite.
@@ -230,6 +330,11 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
     # del considerando es antecedente, no holding (testigos 329_p4446/344_p2011/345_p423).
     if disposicion not in _DISP_FONDO and (outcome == "abstracto" or RE_MOOT.search(pe)):
         return "CUESTION_ABSTRACTA"
+
+    # v0.6: el recurso ordinario desierto cita el art. 280, párrafo segundo (memorial), que no es el
+    # certiorari del recurso extraordinario
+    if re.search(r"\bdesiert\w+", pe, re.I):
+        return "RECURSO_ORDINARIO_DESIERTO"
 
     # 2. fórmulas del CONSIDERANDO (280/ac4)
     if RE_280_CONSIDERANDO.search(co) or RE_280_LIBRE.search(co):
@@ -272,4 +377,7 @@ def causa_inadmisibilidad(admisibilidad, disposicion, considerando_text,
     # v0.5): solo drena SIN_CAUSAL, nunca preempta una causal etiquetada.
     if RE_INTERP_INCORRECTA.search(txt):
         return "INTERPOSICION_INCORRECTA"
+    residual = _causas_del_residual(co, pe)
+    if residual:
+        return residual
     return "INADMISIBLE_SIN_CAUSAL_EXPLICITA"

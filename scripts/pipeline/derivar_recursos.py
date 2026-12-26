@@ -65,7 +65,7 @@ from clasificador_via import via_recurso, completar_via, acceso_mixto, __version
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
 from clasificador_causa import causa_inadmisibilidad, __version__ as CAUSA_VER
 
-__version__ = "0.8"  # H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "0.9"  # H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
@@ -111,10 +111,10 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     # admisibilidad (M26 Fase 2 v0.4): eje PURO de acceso {admite/inadmite/no_aplica/sin_marcador}
     # (clasificador_admision). La vía (queja/REX/ordinario) es transversal (es_queja/via_recurso),
     # NO se fusiona en el valor. HM-01 = cruce admisibilidad × es_queja.
-    out["admisibilidad"] = [admisibilidad(q, o, d, orig == "1", pe)
-        for q, o, d, orig, pe in zip(
+    out["admisibilidad"] = [admisibilidad(q, o, d, orig == "1", pe, co)
+        for q, o, d, orig, pe, co in zip(
             df["queja_resultado"], df["outcome"], out["disposicion"],
-            df["is_originaria"], df["por_ello_text"])]
+            df["is_originaria"], df["por_ello_text"], df["considerando_text"])]
 
     # causa_inadmisibilidad (M26 paso 3 v0.5): RE-CABLEADA del parser al deriver.
     # GATE = admisibilidad=="inadmite" (eje puro), ya NO `outcome`. Detectores textuales

@@ -220,3 +220,8 @@ v0.2 (H235): aplica a los dos brazos las reglas de `kappa_sjconsulta.py` v0.2 (l
 `casos_sjconsulta.csv`); la columna del brazo B en el archivo de cambios pasa de `corpus_v433` a `corpus_vigente`,
 con la versión del parser en el renglón de comentario.
 Salidas `output/validacion/kappa_sjconsulta_posiciones.csv` y `kappa_sjconsulta_posiciones_cambios.csv`.
+
+### `acuerdo_rechazos.py` *(H250, M27)*
+Compara `admisibilidad` y `causa_inadmisibilidad` con `lectura_rechazos_484.csv`, la lectura de los 484 rechazos
+que no tenían causa, y muestra el sentido que cargó la Corte en sjconsulta para cada valor. El acuerdo con la
+lectura mide ajuste y no generalización, porque las reglas se escribieron con ella a la vista. No escribe archivos.
