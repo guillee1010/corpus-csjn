@@ -6,7 +6,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 - `scripts/analisis/datos_sjconsulta_por_fallo.py` v0.1 (nuevo) y `output/externos/csjn_casos_sjconsulta.csv` (nuevo, 5.737 filas, 6 columnas; D29): lo que la Secretaría de Jurisprudencia carga de cada fallo. Fuera de la cadena y del sello; los diez CSV no cambian.
 - `CODEBOOK.md` 5.19→5.20 (§9.2).
-- `scripts/auxiliares/respaldar.py` v0.1 (nuevo): copia comprimida del proyecto en otro disco. No toca el dataset.
+- `scripts/auxiliares/respaldar.py` v0.2 (nuevo): copia comprimida del proyecto en otro disco. No toca el dataset. La 0.2 comprime las descargas en zstd de ventana larga.
 
 ## H248 (2026-12-26)
 
