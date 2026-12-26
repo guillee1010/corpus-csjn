@@ -21837,3 +21837,52 @@ El operador pidió la versión en el título antes de "(beta)". La app toma la d
 ### H244-38 — Consulta: fuente con GitHub y Dataverse
 
 Pedido del operador: la app debe citar como fuente el repo y el dataset. `app.py` 0.5 lo hace arriba, con links al repo y al DOI de Harvard Dataverse. La línea anterior decía que la V6 era la versión citable, y la V6 sigue en revisión; ahora dice que la app lee el repo, que va por delante del dataset publicado.
+
+## H245 — Votos de los tomos 335 y 336 desde sjconsulta y descarga de sumarios sin pérdidas silenciosas (2026-12-25)
+
+**Objetivo:** recuperar de sjconsulta, en una tabla aparte, los votos de los tomos 335 y 336, cuyas firmas son imágenes (B098, B099, H242). Sesión de validación (M66): no se tocó el parser ni ningún CSV canónico.
+
+### H245-01 — El pedido y la lista de fallos
+
+El operador encontró, probando en Chrome, que `fallos/abrirAnalisis.html?idAnalisis=N` devuelve los votos que el listado trae vacíos. `scripts/validacion/votos_sjconsulta.py` (nuevo) usa ese pedido con la pausa, las exclusiones de datos personales y el candado de `descargar_sjconsulta.py`.
+
+La v0.1 tomaba el índice impreso como lista de referencia. El plan, corrido en el disco del operador sin conexión, dio 255 de 255 en el 335 y seis diferencias en el 336. Leídas en el cuerpo del tomo, el sitio tiene razón en las seis (detalle en B099). Decisión del operador: la página de referencia es la del sitio y el índice queda como control. Los 81 fallos de 2012 y 2013 sin página en el sitio no están en los índices y no se pidieron.
+
+### H245-02 — Descarga, tabla y controles
+
+Prueba con 5 fallos, los dos casos de control iguales a los leídos en el sitio. Descarga completa de 397 fallos sin errores. 389 con votos (335: 247 de 255; 336: 142 de 142), 2.087 filas, todos los nombres reconocidos, CONJUECES en 3 fallos, ninguna abstención.
+
+- La respuesta trae en 71 fallos los votos de dos maneras y en 5 se contradice.
+- `scripts/validacion/votos_tomo_335_336.py` (nuevo) contrasta la tabla con los tres rastros escritos que el OCR sí lee. De 285 votos aparte, 273 coinciden, 4 no y 8 no se pueden ver; un quinto error es de una jueza puesta en la mayoría. Decisión del operador: columna `tomo_dice` al lado de `posicion`, sin corregir lo que da el sitio.
+- Lectura del operador de 20 fallos contra la firma: 19 coinciden. El otro es 336:1263, donde Zaffaroni vota en disidencia y el sitio dice disidencia parcial, señalado por el contraste con el tomo y confirmado por el operador en una segunda lectura. La composición de la mayoría coincide en los 20.
+
+Los datos quedan en `scripts/diagnostico/sjconsulta_335_336/`, sin versionar (D29).
+
+### H245-03 — La descarga de sumarios
+
+El operador pidió bajar los sumarios históricos de lo más nuevo a lo más viejo y, al ver que 03/2005 no se grababa, que el script lo resolviera porque puede no haber una segunda pasada. `cruce_sjconsulta.py` pasa de la 0.8 a la 0.9 y `descargar_sjconsulta.py` de la 0.3 a la 0.4.
+
+- Orden inverso con los años al revés (`2004 1863`).
+- El mes que falla entero, por quincenas y por semanas se pide día por día, y dentro del día se saltea el registro roto. Lo perdido va a `faltantes.csv`. 03/2005 dio 299 sumarios y uno perdido, del día 22.
+- Un tramo con menos sumarios que los declarados es un error. Hasta la 0.8 se grababa como completo.
+- Los fallos de 1863 a 1867 casi no tienen día ni mes y el sitio los devuelve en cualquier mes del año. Si junio trae el 30 % o más del año, el año se pide una sola vez (`sj_AAAA00_crudo.json`). Sin verificar en el sitio: la regla se probó con el servidor de prueba.
+- Los archivos se graban enteros o no se graban, y la descarga frena ante un rechazo, un captcha o tres períodos seguidos sin bajar.
+- El chequeo lista los meses faltantes por tramos.
+
+Corrida real de 2005: 3.404 sumarios en 12 meses, ninguna clave de CUIL, mail o cuenta. De los datos que pasó el operador, 1995 tiene 2.400 sumarios y 2.337 traen los nombres de los jueces en el campo `votos` (mayoría 2.337, voto 721, disidencia 1.227, abstención 1.633). La descarga de 2004 a 1863 queda para correr en su disco.
+
+### H245-04 — Decisiones y método
+
+- D31, tomada en parte: la base de Fallos completos se baja después de los sumarios, con una medición previa. D32, abierta: qué hacer con los votos del 335 y el 336. D29 y D11 siguen abiertas; en B171 queda la observación del operador sobre la adhesión al dictamen por voto.
+- Criterio del operador: no se usan paquetes de terceros (MCP) para consultar el sitio. Están hechos para la práctica profesional y pueden descartar datos que un estudio empírico necesita. En esta sesión se bajó `csjn-mcp` 0.3.0 solo para leer sus direcciones, no se instaló ni se ejecutó, y no cubre los fallos completos.
+
+Constancias de método (asistente): propuso el índice impreso como referencia sin contrastarlo con el cuerpo; dio primero un comando suelto para el orden inverso en vez de cambiar el script, y el operador pidió hacerlo bien; la lista de meses faltantes sin agrupar pareció un error al operador.
+
+### H245 — Estado final
+
+- Outputs canónicos, golden y manifest: sin cambios (parser v47.14). Sin entrada en el CHANGELOG y sin cambios en el CODEBOOK ni en el README.
+- Scripts: `votos_sjconsulta.py` 0.3 y `votos_tomo_335_336.py` 0.2 (nuevos); `cruce_sjconsulta.py` 0.8 → 0.9; `descargar_sjconsulta.py` 0.3 → 0.4. Pruebas nuevas: `test_votos_sjconsulta.py`, `test_votos_tomo_335_336.py` y `test_descarga_sitio_falso.py`.
+- En el disco del operador, sin versionar: `scripts/diagnostico/sjconsulta_335_336/` (397 respuestas, tabla, cobertura, contraste y planilla leída) y `scripts/diagnostico/sjconsulta_historico/`.
+- Deuda: M66, M84, B098, B099 y B171 editadas. Ninguna abierta ni cerrada.
+
+**Commits:** 1 (los scripts, sus pruebas y este cierre).
