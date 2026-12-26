@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.075
 - **Manifiesto:** `_manifest.json` sella 69 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.2` · derivar_recursos `0.6` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.13` · correr_pipeline `1.5`.
+Versiones de la cadena: parser `49.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · derivar_materia `4.3` · derivar_recursos `0.6` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.1` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.13` · correr_pipeline `1.5`.
 
 ### Validación
 
@@ -93,7 +93,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
 
-`civil_comercial` 958 · `contencioso_administrativo` 906 · `penal` 766 · `laboral` 480 · `previsional` 365 · `tributario` 388 · `ambiental` 59 · `constitucional` 30 · `electoral` 29 · `consumo` 30 · `salud` 67 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.802 (30,6 %; `sin_clasificar` 1.030, `no_aplica` 157).
+`civil_comercial` 988 · `contencioso_administrativo` 944 · `penal` 825 · `laboral` 492 · `previsional` 361 · `tributario` 391 · `ambiental` 59 · `constitucional` 30 · `electoral` 34 · `consumo` 64 · `salud` 90 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.602 (27,2 %; `sin_clasificar` 830, `no_aplica` 157).
 
 ### Partes (recurrente / recurrido)
 
@@ -135,7 +135,7 @@ corpus-csjn/
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
-│   │   ├── derivar_materia.py         ← materia inferida (v4.2)
+│   │   ├── derivar_materia.py         ← materia inferida (v4.3)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.6)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.19, librería)
