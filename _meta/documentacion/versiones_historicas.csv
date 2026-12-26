@@ -40,7 +40,7 @@ _meta/dataverse/README.md,parser,47.0,computed at parser v47.0 (CODEBOOK,texto d
 _meta/dataverse/README.md,parser,47.0,Version 6.0 is produced with parser v47.0,texto de la V6 publicada
 CODEBOOK.md,parser,47.1,parser v47.1 starts four rulings,historia de la versión 5.3 del CODEBOOK
 CODEBOOK.md,parser,47.2,parser v47.2 reads dates whose day carries,historia de la versión 5.4 del CODEBOOK
-CODEBOOK.md,parser,47.3,Since parser v47.3 the 14 positions the volume,desde qué versión se aplican las correcciones de B198 (H244-22)
+CODEBOOK.md,parser,47.3,Since parser v47.3 the 14 positions where header,desde qué versión se aplican las correcciones de B198 (H244-22)
 CODEBOOK.md,parser,47.3,"Since parser v47.3 (H244-22, B198)",desde qué versión se aplican las correcciones de B198 (H244-22)
 CODEBOOK.md,parser,47.3,since parser v47.3 the scripts undo the 14,desde qué versión el κ deshace las correcciones de B198 (H244-22)
 CODEBOOK.md,parser,47.3,parser v47.3 publishes 14 positions in 10,historia de la versión 5.6 del CODEBOOK
@@ -76,3 +76,4 @@ CODEBOOK.md,parser,49.2,"no change in the schema; parser v49.2 leaves",historia 
 CODEBOOK.md,parser,50.0,up to parser v50.0 there were 601,is_originaria antes de M82 (H251)
 CODEBOOK.md,parser,50.0,"Since parser v50.0 (H250, B218)",por_ello_text hasta la firma (H250)
 CODEBOOK.md,parser,50.0,In H250 (parser v50.0),recálculo del gold en H250
+CODEBOOK.md,parser,51.0,Recomputed in H251 (parser v51.0),recálculo del gold en H251

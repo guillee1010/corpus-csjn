@@ -152,6 +152,12 @@ Una fila por juez, 78 en 47 fallos, con la posición que surge de comparar lo qu
 `coincide` (si, no, en_parte, no_se_sabe, no_corresponde), `lectura` (qué se leyó) y `motivo`. Las 7 filas sin posición son frases leídas que
 no lo son. No la lee ningún script. Corrige a `adjudicacion_b179_h244.csv` donde difieren.
 
+### `output/validacion/votos_embebidos.csv` *(dato curado, H252)*
+El inventario de los votos dichos dentro del voto común: una fila por juez, 99 en 59 fallos. Junta las dos tablas anteriores con lo que
+apareció al leer toda oración del voto común que nombra a un firmante. `forma` (`remision`, `por_punto`, `funda_aparte`, `deja_a_salvo`,
+`uno_por_uno`), `punto`, `frase`, `posicion_en_texto` (la leída), `coincide`, `posicion_publicada`, `por_mayoria`, `motivo` y `sesion`.
+`check_votos_embebidos.py` avisa si el dataset trae una remisión o un `por_mayoria` que no está en la tabla. Correrlo al sumar un tomo.
+
 ### `output/validacion/lectura_b198_h244.csv` *(dato curado, H244)*
 Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
 leídas en el tomo. Por fila: header y su línea, calificador de la firma y su línea (base 0), `posicion_publicada`, quién tiene

@@ -13,3 +13,12 @@ caso_id_canonico,juez,posicion_firma,posicion_tomo,archivo,linea_tomo_base0,moti
 333_p2435,Fayt,en disidencia,en disidencia parcial,LibroVol333.3.md,21693,header 'Disidencia parcial'; mismo dispositivo salvo las costas de la instancia extraordinaria,B198,H244
 340_p1433,Rosenkrantz,en disidencia,en disidencia parcial,LibroVol340_2.md,17634,header 'Disidencia parcial'; coincide en declarar inoficioso el pronunciamiento,B198,H244
 329_p94,Lorenzetti,según su voto,en disidencia,LibroVol329.1.md,4225,"header 'Disidencia'; su dispositivo (línea 4296) declara mal concedido el recurso ordinario, como la disidencia de Petracchi, contra la mayoría que lo declara procedente",B198,H244
+330_p1718,Argibay,en disidencia,según su voto,LibroVol330.2.md,15181,"fallo por mayoría donde se remite a su disidencia de Fallos: 328:3340, que confirmaba lo mismo que confirma la mayoría; el sumario del tomo la rotula 'Voto de la Dra. Carmen M. Argibay'",B025,H252
+330_p1947,Argibay,en disidencia,en disidencia parcial,LibroVol330.2.md,23874,"fallo por mayoría donde se remite a su disidencia en Brochetta; se aparta en la movilidad y acompaña en el haber inicial",B025,H252
+332_p1082,Argibay,mayoria,en disidencia,LibroVol332.2.md,6391,"fallo por mayoría donde remite a los fundamentos de su disidencia en Longobardi y de su voto en Benedetti, sin nombrar la disidencia; no admite la quita sobre el capital",B025,H252
+331_p2745,Fayt,mayoria,según su voto,LibroVol331.3.md,29616,"cada juez vota por separado ('dijo:') y el Tribunal resuelve como consecuencia de la votación; su voto coincide con lo resuelto; el sumario del tomo lo rotula 'Voto'",B025,H252
+331_p2745,Maqueda,mayoria,según su voto,LibroVol331.3.md,29645,"igual que Fayt",B025,H252
+331_p2745,Lorenzetti,mayoria,según su voto,LibroVol331.3.md,29676,"igual que Fayt, salvo las costas del recurso de la actora",B025,H252
+331_p2745,Petracchi,mayoria,en disidencia parcial,LibroVol331.3.md,29721,"voto conjunto con Zaffaroni; rechaza el recurso de la Policía Federal que el Tribunal admite; el sumario del tomo lo rotula 'Voto', manda el dispositivo",B025,H252
+331_p2745,Zaffaroni,mayoria,en disidencia parcial,LibroVol331.3.md,29721,"voto conjunto con Petracchi",B025,H252
+331_p2745,Highton de Nolasco,mayoria,en disidencia parcial,LibroVol331.3.md,29751,"aplica la consolidación también a la indemnización; el sumario del tomo la rotula 'Disidencia parcial'",B025,H252

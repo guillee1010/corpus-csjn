@@ -22191,3 +22191,52 @@ Las otras 87 no dicen de qué tratan. El operador pidió rotularlas como procedi
 - **Versiones:** parser 51.0, clasificador_disposicion 1.21, derivar_materia 6.1, generar_manifiesto 1.16, kappa_via_sjconsulta 0.3, acuerdo_rechazos 1.4, CODEBOOK 13.0, manifiesto de 73 artefactos.
 
 **Commits:** 3 (los errores chicos; la materia de las originarias; el valor `procedimiento`).
+
+## H252 — Los falsos unánimes (2026-12-26)
+
+**Objetivo:** volver a medir los falsos unánimes (B025), que en H068 eran 72, y corregir los que queden. El operador eligió empezar por ahí el segundo punto de la lista de pendientes, los votos.
+
+### H252-01 — La medición
+
+Sobre 3.535 unánimes se buscó un encabezado de voto o disidencia, un calificativo en la firma, una segunda firma, un sumario atribuido a un voto y la fórmula "por mayoría". En los fallos con voto separado y sumario impreso, la atribución del sumario aparece en 1.336 de 1.618. Los candidatos se leyeron en el tomo. Quedan dos errores del programa. 329_p3148 tomó como firma los jueces de una disidencia citada. En 331_p2745 los seis jueces votan uno por uno ("dijo:") y el Tribunal resuelve como consecuencia de la votación. En la primera lectura este último se pasó por alto, y apareció en la búsqueda de H252-04.
+
+El mecanismo original de B025, quedarse con la firma del fallo anterior, ya no aparece en ningún unánime. En todos la firma está después de la apertura propia.
+
+Otros 16 fallos tienen todas las firmas sin aclaración y la parte resolutiva dice "por mayoría".
+
+### H252-02 — La firma tomada del texto (B169)
+
+En una firma, al primer juez lo sigue una raya, un punto o su calificador. Medido en todas las firmas publicadas, solo seis arrancan de otra forma, y las seis son listas de jueces en prosa. El parser las saltea si después hay otra. Además de 329_p3148 se corrigen 329_p3649 y 329_p4446 (figuraban jueces excusados), 329_p5317 (un conjuez nombrado en el texto) y 339_p270 (faltaba Lorenzetti). En 348_p1751 los jueces no cambian.
+
+### H252-03 — Los fallos "por mayoría" (B025)
+
+Primero se agregó el valor `por_mayoria` para los 16. El operador observó que si es por mayoría tiene que haber una disidencia en el texto. La hay en 15, dicha dentro del voto común, según la lectura de H247. Preguntó si cargarla era manual, y se escribió como regla. Quien se remite a una disidencia en un fallo resuelto por mayoría queda en disidencia. Precisa D13, que sigue igual para los fallos que no dicen "por mayoría".
+
+La regla ubica 17 posiciones en 10 fallos. Tres excepciones van a la tabla de correcciones. En 330_p1718 Argibay llega al mismo resultado, en 330_p1947 se aparta solo en parte y en 332_p1082 remite a los fundamentos sin nombrar la disidencia.
+
+Quedan 6 en `por_mayoria`: 331_p843, 332_p523, 341_p1063, 342_p1170, 343_p1923 y 348_p1435. El voto común dice qué jueces deciden cada punto, y un juez puede apartarse en uno y acompañar en otro. Se había probado un valor `por_cuestiones` para estos. El operador lo descartó porque votar por cuestiones es otra cosa, y se va a conversar aparte.
+
+### H252-04 — Los votos embebidos
+
+El operador señaló que estos votos se pierden y que son una forma de voto en particular, y pidió anotarlos. Quedan en `output/validacion/votos_embebidos.csv`, una fila por juez, con la frase, la forma, la posición leída y la publicada. Junta la lectura de H247, la tabla por puntos de H244 y lo que apareció ahora al revisar toda oración del voto común que nombra a un firmante. Son 99 posiciones en 59 fallos: 61 remisiones, 23 por punto, 8 en que un juez funda aparte, 6 de 331_p2745 y 1 que deja a salvo su opinión. Trece fallos no estaban en la lectura anterior. `check_votos_embebidos.py` avisa si un tomo nuevo trae uno sin leer.
+
+Veinte de esos fallos siguen como `unanime`, y en cuatro un juez disiente en todo o en parte sin que el fallo diga "por mayoría" (329_p3207, 330_p4703, 331_p144 y 332_p2783). No se tocan por D13.
+
+331_p2745 es el único fallo del corpus votado juez por juez. Sus posiciones van a la tabla de correcciones según el dispositivo de cada voto. Petracchi y Zaffaroni quedan en disidencia parcial porque rechazan un recurso que el Tribunal admite, aunque el sumario los rotula "Voto".
+
+### H252-05 — Anotado para otra corrida
+
+- El depósito como causa de inadmisibilidad en los fallos que hoy llevan `procedimiento:deposito` (M27). El operador lo considera menor.
+- Entradas con un segundo fallo de otra causa adentro (B192). 329_p2221, 329_p3917 y 329_p5493 traen dos fallos que empiezan en la misma página, y el segundo no tiene fila propia.
+- En 329_p6087, 330_p1309 y 330_p4263 los votos de las acordadas que siguen al último fallo del tomo suman en `wc_votos` (B186, forma i).
+
+### H252 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Sin firma 0. Votos 28.170 filas.
+- **Patrón de votación:** `unanime` 3.535 → 3.517, `disidencia` 1.129 → 1.138, `segun_su_voto` 766 → 767, `mixed` 307 → 309, `por_mayoria` 6.
+- **Posiciones:** `mayoria` 24.295 → 24.267, `en disidencia` 2.026 → 2.046, `según su voto` 1.590 → 1.597, `en disidencia parcial` 256 → 260.
+- **Cambios:** `csjn_casos.csv` en 23 fallos, `csjn_casos_textos.csv` en 6 (`firma_raw`). Los demás CSV, salvo votos, no cambian.
+- **Mayoría absoluta (M67):** 305 de 2.220 no unánimes no la reúnen (13,7 %).
+- **Versiones:** parser 52.0, CODEBOOK 14.0, manifiesto de 73 artefactos.
+
+**Commits:** 2 (la nota del depósito en M27; los falsos unánimes).

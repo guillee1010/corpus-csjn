@@ -2,6 +2,14 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H252 (2026-12-26)
+
+- `parser.py` 51.0→52.0 (MAJOR, mismo schema). En los fallos que todos firman sin aclaración y se resuelven "por mayoría", quien se remite a una disidencia en el voto común queda en disidencia; si no se sabe quién quedó afuera, `voting_pattern` lleva el valor nuevo `por_mayoria` (B025, cerrada). 16 fallos: 9 a `disidencia`, 1 a `segun_su_voto`, 6 a `por_mayoria`.
+- `parser.py`: una lista de jueces citada en el texto ya no se toma como firma si hay otra después (B169, cerrada). 6 fallos; 329_p3148 pasa de unánime a `mixed`.
+- `correcciones_posiciones.csv`: 9 filas más. Tres son excepciones de la regla (330_p1718, 330_p1947, 332_p1082) y seis son de 331_p2745, donde los jueces votan uno por uno y figuraba unánime.
+- `output/validacion/votos_embebidos.csv` y `check_votos_embebidos.py` 0.1, nuevos: los votos dichos dentro del voto común, 99 posiciones en 59 fallos (B179).
+- Unánimes 3.535→3.517. Votos 28.167→28.170. Cambian `csjn_casos.csv` (23 fallos), `csjn_casos_votos.csv` y `firma_raw` en 6 textos. `m67_mayoria_absoluta.csv` regenerado. `CODEBOOK.md` 13.0→14.0.
+
 ## H251 (2026-12-26)
 
 - `parser.py` 50.0→51.0 (MAJOR, mismo schema). `is_originaria` suma una señal por la carátula y deja de marcar los fallos que deciden un recurso: 194 entran, 15 salen, 601→780 (M82). El dictamen impreso sin título se reconoce por su cierre: 27 fallos (B163, cerrada). `outcome` lee dos fórmulas más: 9 fallos (B216, cerrada).
