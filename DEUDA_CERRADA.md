@@ -214,6 +214,8 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B134 — `clasificador_admision`: originarias leak a `inadmite` por precedencia de cascada — CERRADO H250 · cierre H250 · DEUDA_CERRADA.md
 - B163 — 334_p109: dictamen genuino zonificado como `sumario` (título no línea-inicial en el OCR) — CERRADO H251 · cierre H251 · DEUDA_CERRADA.md
 - B216 — Fórmulas de decisión que classify_outcome no lee en dispositivos numerados — CERRADO H251 · cierre H251 · DEUDA_CERRADA.md
+- B025 — Falsos `unanime` — CERRADO H252 · cierre H252 · DEUDA_CERRADA.md
+- B169 — Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) — CERRADO H252 · cierre H252 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3672,6 +3674,203 @@ Ninguno registrado.
 **Medición en todo el corpus.** "Mal concedido" quedaba en `otro` en 5 fallos (330_p940, 330_p2284, 330_p4170, 331_p2223, 343_p560), por el plural o el infinitivo. "Deben continuar su trámite ante" es una decisión de competencia en 3 (343_p463, 344_p386, 346_p1201). El corte en el nombre del presidente está solo en 347_p520. 331_p2406 ya estaba bien desde B218.
 **Fix aplicado (parser 51.0, clasificador_disposicion 1.21).** Las dos fórmulas, y una línea que nombra al presidente de la Corte no es firma. Una versión más amplia, por el tratamiento "Doctor Don", se descartó porque cortaba el voto de 329_p3021.
 **Validación.** Cambian esos 9 fallos. 347_p520 recupera su decisión y sus tres jueces; antes figuraba Rosatti, que se había excusado, como único firmante.
+
+### B025 — Falsos `unanime` — CERRADO H252
+
+Cerrada en H252 con `generar_tablero_deuda.py cerrar`. Motivo: Vuelta a medir: el mecanismo original da 0; dos errores corregidos y los 16 fallos por mayoría dejan de ser unánimes (parser v52.0)
+
+Encabezado del archivo `deuda/B025.md` al cierre:
+
+- codigo: B025
+- titulo: "Falsos `unanime`"
+- estado: abierta
+- componente: parser
+- variables: [voting_pattern]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "72 falsos unánimes"
+- magnitud_parser:
+- magnitud_sesion: H068
+- sesiones: [H022, H024, H055, H062, H068, H069]
+- decision_pendiente:
+- sin_verificar_desde: H069
+- alias: []
+
+> **Triage H233.** re-medido en H068 (414 a 72); acoplado a B045. Sin medición sobre la versión actual.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B025 — Falsos `unanime` — re-medido H068 (414→72)
+
+**Componente:** parser (síntoma); causa raíz a nivel catálogo (B045)
++ fallback de `detectar_fin_real` (parser.py 1225-1231).
+**Origen / fuente del diagnóstico:** XXI-f del forense. Hipótesis
+original sobre `parse_firma` (parser.py línea 449). H024 verifica
+mecanismo contra `.md` crudo en caso testigo y refina causa raíz.
+**Causa raíz (refinada H024):** composición de tres factores:
+
+1. **B045 (frontera catalográfica mal puesta):** el catálogo trunca
+   el caso N al final del bloque, antes de su dispositiva y firma.
+   La firma real del caso queda en el bloque del caso N+1.
+2. **B022 (arrastre del previo al inicio):** el bloque del caso N+1
+   arrastra el cierre del caso N — incluyendo su firma colegiada.
+   Tipicamente variante V1b.
+3. **Fallback de `detectar_fin_real` (parser.py 1225-1231):** las
+   pistas 1, 2, 3 fallan (no hay carátula siguiente dentro del bloque,
+   no hay header de sumario en mitad inferior, no hay marcador de
+   apertura después del fin dentro del rango limite_adelante). Cae
+   a `buscar_atras(linea_es_firma_de_juez, lfc, li)`. Como la firma
+   real del caso N+1 fue truncada por B045, no la encuentra al
+   retroceder; encuentra primero la firma del caso N arrastrada en
+   el inicio del bloque. Cierra ahí.
+
+El caso resultante tiene:
+- Cuerpo procesado: sólo las primeras líneas del bloque (= arrastre
+  del previo).
+- Firma capturada: la firma del caso anterior.
+- `voting_pattern = unanime` espurio (porque la firma del previo
+  suele ser colegiada plana sin disidencias ni votos).
+- Cuerpo real del caso queda como catch_all (no procesado).
+
+**Diagnóstico / evidencia:**
+- **Cardinalidad:** 414 casos con `voting_pattern=unanime` en cruce
+  del Bloque B (XXI, 3-4/5/2026). Estimación pre-fix §3.6.a. Post
+  fix §3.6.a (B001 resuelto) el número puede haberse reducido —
+  pendiente re-medición.
+- **Caso testigo verificado (H024):** `343_p2243` (Salvatierra y Otros
+  s/ Daño agravado). Bloque `LibroVol343-3.md` líneas 30534-31027
+  (494 líneas, gap +485 — el más extremo de la muestra H022).
+  Verificación con regex y lectura dirigida del código:
+  - L8-L9 (= líneas absolutas 30541-30542) contienen firma colegiada
+    Rosenkrantz/Maqueda/Lorenzetti/Rosatti del caso anterior "Gente
+    Grossa S.R.L." sobre publicación satírica (= B022 V1b al inicio).
+  - L17-L18 (= líneas absolutas 30549-30550) contienen carátula real
+    del Salvatierra.
+  - El bloque del catálogo cierra en línea 31027 al medio del
+    considerando 4° del Salvatierra. No hay "Por ello", no hay
+    dispositiva, no hay firma del Salvatierra dentro del bloque
+    (= B045 al final).
+  - `detectar_fin_real` cae al fallback en línea 1226 y captura la
+    firma del Gente Grossa de L8-L9. Caso registrado con
+    `voting_pattern=unanime` y firma "Rosenkrantz/Maqueda/Lorenzetti/
+    Rosatti" en lugar de la firma real del Salvatierra (que está
+    más allá de 31027, junto con la dispositiva).
+
+**Estado de verificación:** `confirmado_mecanismo`. Sube desde
+`sospecha_cardinal` (XXI-f). Mecanismo verificado byte por byte en
+un caso testigo + causa raíz identificada en código + cardinalidad
+estimada en 414 casos (pendiente re-medición post §3.6.a).
+**Validador propuesto:**
+1. Re-medir post §3.6.a contra CSV vivo del 14/5
+   (`output/parser/csjn_casos.csv`). Filtrar
+   `voting_pattern=unanime` + `wc_mayoria` muy bajo (proxy de cuerpo
+   procesado mínimo, consistente con captura sólo del arrastre).
+2. Sample dirigido de N=5 contra `.md` para verificar que los casos
+   filtrados tienen B045 (truncamiento al final) + B022 (firma del
+   previo al inicio). Plan.
+
+**Estado del fix:** no diseñado. Acoplado a B045 (causa raíz). Si se
+fixea B045 a nivel catálogo, B025 desaparece por construcción (el
+fallback de `detectar_fin_real` no se activaría porque la firma real
+del caso estaría dentro del bloque).
+**Referencias cruzadas:** XXI-f. H022 §3.1 (mecanismo M1). H024
+(verificación con `343_p2243` y refinamiento de causa raíz). B045
+(causa raíz). B022 (mecanismo intermedio). Sin §X.Y en PIPELINE.
+Sin ID histórico.
+
+**Nota H062:** la cardinalidad 414 es dato pre-fix (sesión XXI, 3-4/5).
+Desde entonces se aplicaron B001 (cruzador), B069 (Pista 1 atrás
+eliminada), B074 (guard posicional), A001 (firma inversa), B055 (firma
+truncada), H055 (residuo_caso_anterior). El número real post-fixes es
+desconocido y probablemente mucho menor. Re-medición prioritaria.
+
+**Re-medición H068 (2026-05-24).** Pool unanime = 3508.
+`pista_fin = firma_actual` (mecanismo B025): **72 casos** (2.1% del pool,
+era ~11.8%). Análisis por dos señales cruzadas:
+
+- **Cat A (14, falsos seguros):** `status_localizacion` contiene
+  `ancla_catalogo` + `considerando_text` empieza con header de tomo
+  (arrastre puro, sin apertura ni considerando propio). Caso testigo
+  `343_p2243` acá.
+- **Cat B (6, ambiguos):** `ancla_catalogo` pero con "Considerando:"
+  legítimo. Podrían ser per curiam cortos con firma_actual correcta.
+  2 tienen `wc_mayoria = 7` (sospechoso pero texto coherente).
+- **Cat C (9, prob. legítimos):** localización `ok`, considerando normal.
+  Firma_actual fue fallback correcto.
+
+Discriminadores: `ancla_catalogo` sobrerrepresentado 8x (65.5% en B025
+vs 8.3% corpus). Tasa unanime corregida: 61.5-61.7% (vs 61.9% sin
+corregir). Δ = 0.2-0.4pp.
+
+Cardinalidad actualizada: **14-20 falsos** (piso cat A, techo A+B),
+down from 414.
+
+**Corrección parcial H069:** fix bidireccional en fallback firma_actual
+(B045 H069) corrige 3 falsos unanime en el re-run: unanime→disidencia (1),
+unanime→segun_su_voto (2). + 1 sin_firma→unanime. unanime: 3508→3505.
+Cardinalidad residual estimada: **11-17 falsos** (los restantes cat A
+que no cambiaron de vp porque el caso era genuinamente unanime con firma
+arrastrada — firma diferente pero mismo patrón de votación).
+
+**CIERRE H252 (parser v52.0).** Vuelto a medir sobre 3.535 unánimes, con búsqueda de encabezados de voto, calificativos en la firma, segunda firma, atribución de los sumarios y la fórmula "por mayoría", y lectura en el tomo.
+
+- El mecanismo original (la firma del fallo anterior) da 0. En todos los unánimes la firma elegida está después de la apertura propia, incluido el testigo 343_p2243.
+- 329_p3148 tomaba como firma una lista de jueces citada. Corregido con B169.
+- 331_p2745 se vota juez por juez ("dijo:"), único en el corpus. Posiciones en `_meta/jueces/correcciones_posiciones.csv`.
+- 16 fallos con todas las firmas limpias se resuelven "por mayoría". Quien se remite a una disidencia queda en disidencia; donde no se puede ubicar por regla, el patrón es `por_mayoria` (6 fallos).
+
+Unánimes 3.535 → 3.517.
+
+### B169 — Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) — CERRADO H252
+
+Cerrada en H252 con `generar_tablero_deuda.py cerrar`. Motivo: Una lista de jueces citada ya no se toma como firma si hay otra después: seis fallos (parser v52.0)
+
+Encabezado del archivo `deuda/B169.md` al cierre:
+
+- codigo: B169
+- titulo: "Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c))"
+- estado: abierta
+- componente: parser
+- variables: [n_jueces]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "3 casos con panel equivocado aceptados como costo; el resto sin medir"
+- magnitud_parser: v36.0
+- magnitud_sesion: H206
+- sesiones: [H205, H206, H217, H244]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Adjudicada en H206; el discriminador quedó diferido. **Control sobre el código o los datos (v45.0).** 339_p270 sigue en el candado de quórum (menos de 3 jueces).
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B169 — Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) — ADJUDICADA H206: clase = 3, costo sostenido, fix diferido
+
+**Componente:** parser (zonificador Pasada 1 `firma_linea` / `linea_es_firma_de_juez` sobre prosa; consumo nuevo en `panel_cprima`).
+**Origen / fuente del diagnóstico:** H205 (adjudicación del flip-set de la réplica B166 (c): los 3 casos donde el fix EMPEORA comparten mecánica).
+**Causa raíz:** líneas de PROSA con enumeración de jueces (cita de precedente con panel, recusación/excusación, «ha perdido virtualidad… inoficioso») pasan `linea_es_firma_de_juez` — el residuo-prosa B148 corre por línea y la línea individual parece firma — → zona firma espuria TEMPRANA en el bloque → c′ (primera zona post-apertura que parsea panel) la elige antes que la firma real.
+**Diagnóstico / evidencia:** `confirmado_cuantificado` sobre el flip-set H205 — 3 casos con valor conocido-equivocado publicado en v36.0: 339_p270 nj3→2 (prosa de recusación 2.175 chars; «Luis Lorenzetti» wrapeado sin RICARDO no matchea el patrón) · 329_p3148 nj9→3 (cita «(voto de los jueces Moliné O'Connor, Belluscio…)») · 329_p4446 nj7→9 (infla Zaffaroni/Fayt desde prosa de excusación). Costos ACEPTADOS con constancia en el ciclo H205 (31 TP vs 3): baseline `poc_b166_c_replica_out.csv`. 339_p270 quedó visible en el pool M55 post-H205 (la alta única adjudicada).
+**Validador propuesto:** superficie corpus-wide de zonas firma cuyo `collect_firma_lines(zona_ini)` devuelve raw largo con cola de prosa (los 3 malos: 428/866/2.175 chars vs firmas reales compactas) ANTES de diseñar el discriminador — dimensionar cuánto más hay de la clase fuera de estos 3.
+**Estado del fix:** no diseñado. Candidatos: (a) discriminador sobre el RAW colectado (no la línea — la línea ya pasó B148), p.ej. exigencia de forma-de-firma en el arranque del raw; (b) endurecer la zonificación de firma_linea sobre prosa (riesgo FN, medir primero). NO parche ad-hoc por caso.
+**Referencias cruzadas:** B166 (c) (consumidor que la expone), B148 (guards que la dejan pasar), B160/B168 (familia colector), M55 (339_p270 en el pool). H205. Sin ID histórico.
+
+**SUPERFICIE H206 (adjudicada — COSTO SOSTENIDO, fix DIFERIDO):** `superficie_b169.py` v0.2 (H206/, read-only, canónicos como insumo + parser importado como fuente única; candados E0t-tiling 0 · E0c pick-script == `panel_cprima` real 0 · **E2 corpus-wide: pick c′ == `b_firma_raw` del baseline H205 en TODO caso, 0**; baseline `superficie_b169_out.csv`, 9.752 runs). **Clase sobre PICKS = exactamente los 3 costos conocidos, 0 miembros nuevos**: picks con señal (chars≥300 ∧ frac_lower4≥0,30 ∧ sin dup) = 5, y los 2 no-anclas se adjudican con lo ya sellado (348_p1751 = clase-A curada H205, firma real de 3 + cola «en los términos…» → familia colector B160/B168, la zona es genuina; 329_p5317 = enumeración de conjueces sobreviviente por-diseño B148, TP del flip-set). Franja corta 150-299 barrida: 6, todas firmas legítimas cargadas de «según su voto» (piso de frac de firma-con-calificadores, no prosa). Escenario «clase chica, no amerita fix» del PROMPT_H206 confirmado: el discriminador queda diferido SIN unidad propia; los 3 costos siguen con constancia y 339_p270 visible en el pool M55. **DESTAPE (dato del prerequisito para C/M57):** runs de zona firma NO-pick = 4.063 → **1.243 califican panel** (nj≥2 ∨ calificador, medido con funciones del parser) · 807 con raw≥300 chars · ~86% de esos 807 con head clase header-de-voto-wrapeado + «Considerando:» (clasificación heurística del instrumento, SIN adjudicar caso a caso) — pool latente INERTE hoy (c′ ya pickeó una zona anterior) pero letal para cualquier consumidor nuevo de bordes de zona firma (opción C «frená donde termina la zona firma», consumidores M57). H206.
+
+**RATIFICADA H217 (decisión del operador — U3 del PROMPT_H217, read-only):** costo sostenido, discriminador sigue diferido y acoplado a C/M57. Dato fresco de la ratificación: los 3 vigentes e idénticos bajo v40.0/v41.0 (339_p270 nj=2 · 329_p3148 nj=3 · 329_p4446 nj=9 — verificados al abrir la sesión; ni el dedup ni el peek tocan la mecánica por construcción); 339_p270 estable en el pool M55 (30) por cuarta corrida consecutiva del gate — ruido conocido del radar, 0 crecimiento de la clase desde H206.
+
+**Constancia H244:** 339_p270 se había anotado en H243 como B206 (firma ajena). Leído en el tomo, es esta deuda: el parser lee como firma el considerando 2°, donde la parte recusa a Lorenzetti, Highton y Maqueda (LibroVol339.1.md L9970-9971); la firma propia (L10014-10015) está en su rango. Sigue en `_meta/jueces/is_full_bench_vacio.csv`, con el motivo corregido. Valor real de `is_full_bench`: 1.
+
+**CIERRE H252 (parser v52.0).** `_arranca_en_prosa` en `panel_cprima`. En una firma, al primer juez lo sigue una raya, un punto o su calificador; en una lista citada lo sigue una coma, una "y" u otra palabra. Medido sobre las 5.737 firmas publicadas, solo seis arrancan de otra forma y las seis son prosa. El parser las usa solo si no hay otra candidata después. Se corrigen los tres costos aceptados (329_p3148, 329_p4446, 339_p270) y además 329_p3649, 329_p5317 y el texto de la firma de 348_p1751. Ninguna otra firma cambia.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

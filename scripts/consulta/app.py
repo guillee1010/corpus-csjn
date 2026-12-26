@@ -355,7 +355,7 @@ def main():
                     "con la de tres o cuatro jueces).",
                     "Integración es el conjunto de titulares en funciones a la fecha del fallo; "
                     "solo se arma cuando el dataset lo puede saber. Unánime: todos firman el voto de "
-                    "la mayoría sin calificador. Sin mayoría absoluta: el voto que encabeza no reúne a "
+                    "la mayoría sin calificador y el fallo no dice que se decide por mayoría. Sin mayoría absoluta: el voto que encabeza no reúne a "
                     "más de la mitad de los firmantes (tabla M67).")
         filas = []
         for i, g in sel[sel["integracion_rotulo"] != "sin dato"].groupby("integracion_rotulo"):

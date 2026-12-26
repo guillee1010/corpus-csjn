@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (89 abiertas, 11 diseñadas, 31 parciales, 8 en validación, 11 diferidas).
-- Sin verificar: 45 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 148 archivos en `deuda/` (87 abiertas, 11 diseñadas, 31 parciales, 8 en validación, 11 diferidas).
+- Sin verificar: 44 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -99,12 +99,11 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (48)
+### Tocan la tesis (46)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | en_validacion, sin verificar desde H062 | `wc_mayoria` | 1.325.063 palabras de sumarios en 3.941 entradas, 18,5 % de wc_mayoria (v49.1, H250) |  |  |
-| [B025](deuda/B025.md) | Falsos `unanime` | abierta, sin verificar desde H069 | `voting_pattern` | 72 falsos unánimes (H068) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
 | [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
 | [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta, sin verificar desde H100 | `por_ello_text`, `outcome` | sin medir |  |  |
@@ -118,10 +117,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B161](deuda/B161.md) | Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) | abierta | `dictamen_presente`, `wc_dictamen` | 6 casos por marcador, 1 leído entero (H196) |  |  |
 | [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome` | (b1)-B: 7 casos, 4 con daño (v37.0, H207) |  |  |
 | [B168](deuda/B168.md) | Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS | parcial | `n_jueces`, `posiciones` | 1 caso residual (329_p5741) (v41.0, H217) |  |  |
-| [B169](deuda/B169.md) | Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) | abierta | `n_jueces` | 3 casos con panel equivocado aceptados como costo; el resto sin medir (v36.0, H206) |  |  |
 | [B170](deuda/B170.md) | `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio | abierta | `texto_voto` | 647 coincidencias sospechosas en 612 casos; el índice de votos se mueve en 496 (cota superior, sin adjudicar) (v42.1, H220) |  |  |
 | [B171](deuda/B171.md) | Tipología de votos Tipo A: `RE_TIPO_A_REMISION_DICTAMEN` subcuenta remisiones al dictamen | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 92 filas en 61 votos candidatos a tipo A no contados; a nivel mayoría, 1.136 fallos por fórmula (v45.0, H230) |  |  |
-| [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | parcial | `posiciones` | 71 posiciones en 44 fallos, todas mayoría en la firma; 20 fallos con alguna disidencia en el texto (piso) (v48.0, H247) |  |  |
+| [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | parcial | `posiciones` | 99 posiciones en 59 fallos; 20 de esos fallos se publican unánimes y en 4 un juez disiente en todo o en parte (v52.0, H252) |  |  |
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | parcial | `n_jueces`, `posiciones` | parser 47.4 y 47.5: 7 fallos anfitriones cortados por la nota (ii) recuperan firma, dispositivo y pie (330_p222 incluido); quedan las acordadas (i), los fallos transcriptos (iii) y 330_p2794 (v47.5, H244-23) |  |  |
 | [B189](deuda/B189.md) | Firma espuria tomada del resolutivo (nombre del juez en el punto 1 de una excusación) | abierta | `n_jueces`, `posiciones`, `jueces`, `jueces_conocidos`, `n_titulares` | 1 caso (347_p520), publicado con 1 juez (v45.0, H233) |  |  |
 | [B198](deuda/B198.md) | El tomo se contradice entre el header del voto y la firma del fallo: sin fuente de desempate | parcial | `posiciones` | parser 47.3: 14 posiciones en 10 fallos corregidas por tabla (13 de parcial y 329_p94); 15 desacuerdos header/firma declarados con su lectura (4 de la firma, 4 ambiguas, 4 de B186, 3 cruzadas donde manda la firma); desde 47.4 los 4 de B186 son 1 (329_p3568); quedan 330_p4399 y 330_p4936 (v47.3, H244) |  |  |
