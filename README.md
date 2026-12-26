@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v50.0
+- **Versión del parser:** v51.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
-- **Votos individuales:** 28.165
-- **Zonas de texto:** 138.768
+- **Votos individuales:** 28.167
+- **Zonas de texto:** 138.781
 - **Zonas editoriales:** 152
-- **Normas citadas:** 15.142
-- **Manifiesto:** `_manifest.json` sella 72 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v50.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 15.177
+- **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H251 sobre el dataset de parser v51.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `50.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.20` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.15` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `51.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -56,6 +56,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Disposición | 3.140 | 94,8 % | **0,928** |
 | Queja | 4.914 | 94,6 % | **0,891** |
 | Vía del recurso | 3.836 | 96,5 % | **0,933** |
+| Competencia originaria | 5.086 | 99,4 % | **0,971** |
 
 El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.483 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
@@ -65,22 +66,22 @@ Tras el cierre de M39 (paso 3, H178), `is_merit_decision` se deriva del gate del
 
 Las cifras de esta sección y las de admisibilidad, vía y queja, materia y partes se cuentan sobre las 5.894 entradas, fallos y sumarios. Los 171 sumarios llevan `0`, `sin_marcador`, `no_aplica` o vacío en estas variables (M78), así que sobre los 5.737 fallos los porcentajes son otros.
 
-`is_merit_decision = 1`: **3.043** (51,6 %) · `= 0`: 2.851 (48,4 %), idéntico a `es_revision_fondo = si`: 3.043.
-`is_originaria = 1`: **601** (10,2 %).
+`is_merit_decision = 1`: **3.075** (52,2 %) · `= 0`: 2.819 (47,8 %), idéntico a `es_revision_fondo = si`: 3.075.
+`is_originaria = 1`: **780** (13,2 %).
 
 ### Disposición (`disposicion`), eje de mérito canónico
 
 Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobre los 5.894 casos (11 valores):
 
-`no_fondo` 1.711 · `deja_sin_efecto` 1.390 · `revoca` 942 · `no_revision_competencia` 609 · `confirma` 554 · `no_revision_procesal` 394 · `no_revision_demanda` 184 · `nulidad` 53 · `nulidad_concesion` 43 · `grant_remand_implicito` 10 · `modifica` 4.
+`no_fondo` 1.708 · `deja_sin_efecto` 1.390 · `revoca` 942 · `no_revision_competencia` 612 · `confirma` 554 · `no_revision_procesal` 394 · `no_revision_demanda` 184 · `nulidad` 53 · `nulidad_concesion` 43 · `grant_remand_implicito` 10 · `modifica` 4.
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 3.005 (51,0 %) · `sin_marcador` 1.464 (24,8 %) · `inadmite` 840 (14,3 %) · `no_aplica` 585 (9,9 %).
+`admisibilidad`: `admite` 3.003 (51,0 %) · `sin_marcador` 1.285 (21,8 %) · `inadmite` 831 (14,1 %) · `no_aplica` 775 (13,1 %).
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
-`ART_280` 220 · `SIN_CUESTION_FEDERAL` 119 · `CUESTION_ABSTRACTA` 98 · `FALTA_SENTENCIA_DEFINITIVA` 85 · `FALTA_FUNDAMENTACION_AUTONOMA` 60 · `FUERA_DE_TERMINO` 26 · `QUEJA_IMPROCEDENTE` 26 · `ACORDADA_4_2007` 25 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 22 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 13 · `INTERPOSICION_INCORRECTA` 12 · `DESISTIMIENTO` 12 · `PAGO_SIN_RESERVA` 11 · `FALTA_FIRMA_O_PERSONERIA` 11 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 9 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 9 · `FALTA_GRAVAMEN` 7 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `CASO_NO_JUSTICIABLE` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 3 · `INADMISIBLE_REMITE_DICTAMEN` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
+`ART_280` 220 · `SIN_CUESTION_FEDERAL` 119 · `CUESTION_ABSTRACTA` 89 · `FALTA_SENTENCIA_DEFINITIVA` 85 · `FALTA_FUNDAMENTACION_AUTONOMA` 60 · `FUERA_DE_TERMINO` 26 · `QUEJA_IMPROCEDENTE` 26 · `ACORDADA_4_2007` 25 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 22 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 13 · `INTERPOSICION_INCORRECTA` 12 · `DESISTIMIENTO` 12 · `PAGO_SIN_RESERVA` 11 · `FALTA_FIRMA_O_PERSONERIA` 11 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 9 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 9 · `FALTA_GRAVAMEN` 7 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `CASO_NO_JUSTICIABLE` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 3 · `INADMISIBLE_REMITE_DICTAMEN` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
 
 `INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 245 que rechazaban un recurso dan una razón o remiten a un dictamen o precedente que la da. Los otros 239 no eran rechazos de un recurso.
 
@@ -88,7 +89,7 @@ Cuando la Corte remite al dictamen, la causa se lee en el dictamen y `causa_fuen
 
 No todo "se desestima" es una inadmisibilidad. En 11 fallos la Corte contesta la cuestión, por sí o remitiendo al dictamen o a un precedente, y el recurrente pierde. Desde H250 están como `admite`, 9 con `disposicion = confirma` y 2 como competencia.
 
-Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**840** casos, 14,3 %; se cumple en los 5.894).
+Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**831** casos, 14,1 %; se cumple en los 5.894).
 
 ### Vía y queja
 
@@ -97,9 +98,9 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Materia (inferida)
 
-`derivar_materia` (lectura del tribunal de origen, del texto y del dictamen, más originarias). 15 valores:
+`derivar_materia` (lectura del tribunal de origen, del texto, de las voces y del dictamen; las causas originarias incluidas desde H251). 16 valores, uno de ellos `procedimiento`, que no es un tema y marca los fallos que solo resuelven una cuestión del proceso (`materia_fuente` dice cuál, por ejemplo `procedimiento:caducidad`):
 
-`civil_comercial` 1.063 · `contencioso_administrativo` 963 · `penal` 1.048 · `laboral` 507 · `previsional` 363 · `tributario` 426 · `ambiental` 68 · `constitucional` 30 · `electoral` 39 · `consumo` 66 · `salud` 96 · `cambiario` 7 · `lesa_humanidad` 3 · `penal_tributario` 2 · `penal_cambiario` 2 · vacío 1.211 (20,5 %; `sin_clasificar` 439, `no_aplica` 157).
+`civil_comercial` 1.179 · `contencioso_administrativo` 999 · `penal` 1.077 · `laboral` 522 · `previsional` 396 · `tributario` 583 · `ambiental` 142 · `constitucional` 52 · `electoral` 58 · `consumo` 68 · `salud` 105 · `procedimiento` 126 · `cambiario` 8 · `lesa_humanidad` 4 · `penal_tributario` 2 · `penal_cambiario` 3 · vacío 570 (9,7 %; `sin_clasificar` 399, `no_aplica` 157).
 
 ### Partes (recurrente / recurrido)
 
@@ -109,13 +110,13 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `outcome` es el campo plano heredado, **congelado como legacy** tras el refactor M26 (los ejes canónicos son `disposicion` + `admisibilidad` + `causa_inadmisibilidad`). Se conserva por continuidad. Distribución (22 valores):
 
-`hace_lugar` 1420 · `competencia` 955 · `desestima` 822 · `procedente` 772 · `confirma` 359 · `otro` 317 · `revoca` 368 · `rechaza` 284 · `abstracto` 119 · `deja_sin_efecto` 91 · `nulidad` 43 · `mal_concedido` 37 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 0 · `caducidad` 17 · `desierto` 12 · `desistimiento` 10 · `cautelar` 6 · `inadmisible_acordada_4` 4.
+`hace_lugar` 1420 · `competencia` 958 · `desestima` 822 · `procedente` 772 · `confirma` 359 · `otro` 308 · `revoca` 368 · `rechaza` 285 · `abstracto` 119 · `deja_sin_efecto` 91 · `nulidad` 43 · `mal_concedido` 42 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 0 · `caducidad` 17 · `desierto` 12 · `desistimiento` 10 · `cautelar` 6 · `inadmisible_acordada_4` 4.
 
 ### Voting pattern y posiciones
 
-`unanime` 3.536 (61,6 %) · `disidencia` 1129 (19,7 %) · `segun_su_voto` 765 (13,3 %) · `mixed` 307 (5,4 %) · `sin_firma` 0 (+ 171 sumarios).
+`unanime` 3.535 (61,6 %) · `disidencia` 1129 (19,7 %) · `segun_su_voto` 766 (13,4 %) · `mixed` 307 (5,4 %) · `sin_firma` 0 (+ 171 sumarios).
 
-`posicion` (votos): `mayoria` 24.294 · `según su voto` 1.589 · `en disidencia` 2.026 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.295 · `según su voto` 1.590 · `en disidencia` 2.026 · `en disidencia parcial` 256. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -135,7 +136,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.7)
-│   │   ├── parser.py                  ← parser principal (v50.0)
+│   │   ├── parser.py                  ← parser principal (v51.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -143,19 +144,19 @@ corpus-csjn/
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
-│   │   ├── derivar_materia.py         ← materia inferida (v5.1)
+│   │   ├── derivar_materia.py         ← materia inferida (v6.1)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
-│   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.20, librería)
+│   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.21, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.9, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.15)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.16)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
-│   │   ├── kappa_via_sjconsulta.py    ← κ de vía y queja contra SJ, solo con archivos versionados
+│   │   ├── kappa_via_sjconsulta.py    ← κ de vía, queja y originaria contra SJ, solo con archivos versionados
 │   │   ├── kappa_disposicion_via_sj.py ← κ de disposición, mérito, vía y queja contra SJ
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
 │   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente
@@ -181,11 +182,11 @@ corpus-csjn/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
-│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.165)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.768)
+│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.167)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.781)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.142, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.177, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_voces.csv       ← voces de los sumarios impresos en el tomo
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)
@@ -309,13 +310,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir doce renglones y los doce tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 13. Verificación completa.** Compara contra el sello los 72 archivos que guarda. Son los 46 `.md` del corpus, los siete vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, los cuatro archivos intermedios de los pasos 2 a 4 y los doce CSV.
+**Paso 13. Verificación completa.** Compara contra el sello los 73 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, los cuatro archivos intermedios de los pasos 2 a 4 y los doce CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 72 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 73 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 

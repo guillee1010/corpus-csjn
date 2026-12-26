@@ -28,11 +28,11 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
-| `csjn_casos_votos.csv` | 28,165 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
+| `csjn_casos_votos.csv` | 28,167 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 15,142 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 15,177 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
 | `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |
@@ -52,6 +52,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | Disposition | 3,140 | 94.8% | **0.928** |
 | *Queja* (yes / no) | 4,914 | 94.6% | **0.891** |
 | Appeal type | 3,836 | 96.5% | **0.933** |
+| Original jurisdiction | 5,086 | 99.4% | **0.971** |
 
 The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,483 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,534 of 1,791 (85.7%); from 2022 to 2026, 722 of 806 (89.6%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.778, the latter not reportable). Details in CODEBOOK §9.
 
@@ -151,13 +152,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print twelve lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 72 sealed files with the seal. They are the 46 `corpus/*.md` files, the seven vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the twelve CSV files.
+**Step 13. Full verification.** It compares the 73 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the twelve CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 72 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 73 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
 
 Three things to keep in mind.
 
@@ -174,7 +175,7 @@ The full list is in CODEBOOK §11. The main ones are:
 - `is_full_bench` compares the signatures with the titular justices in office on the date of each ruling, and `titulares_ausentes` names those who did not sign. They are as good as the date and the signer list, and the printed volume does not tell abstention from recusal or leave. Against sjconsulta's per-justice coding, the set of absent titular justices is the same in 2,259 of 2,304 rulings, computed at parser v47.0 (CODEBOOK §3 and §11, item 17).
 - A separate vote signed jointly by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote (CODEBOOK §6).
 - Positions that a justice states only inside the common opinion (for example "se remite a su disidencia" in a precedent) are not coded; a lower-bound review finds 56 such positions in 38 rulings.
-- `materia` is incomplete (20.5% of entries unclassified) and its taxonomy is not final.
+- `materia` is incomplete (9.7% of entries unclassified) and its taxonomy is not final.
 - The appeal type is missing for part of the rulings (see Validation).
 - Text comes from OCR; residual OCR errors exist.
 

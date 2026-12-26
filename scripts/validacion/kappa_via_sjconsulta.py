@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""κ de la vía del recurso y de la queja contra el tipo de recurso que carga sjconsulta (H250, M23).
+"""κ de la vía, la queja y la competencia originaria contra lo que carga sjconsulta (H250, M23; H251, M82).
 
 Lee solo archivos versionados, así que se puede repetir sobre un clon:
     output/parser/csjn_casos_recursos.csv             via_recurso, es_queja
-    output/externos/csjn_casos_sjconsulta.csv         recurso_tipo_sj (D29)
+    output/parser/csjn_casos.csv                      is_originaria
+    output/externos/csjn_casos_sjconsulta.csv         recurso_tipo_sj, competencia_sj (D29)
 Escribe output/validacion/kappa_via_sjconsulta.csv.
 
 `recurso_tipo_sj` describe el EXPEDIENTE; el corpus describe la DECISIÓN. Una reposición dentro
 de una queja es queja para sjconsulta y no para el corpus, así que el κ de es_queja es un piso.
 Competencia y originaria no son un recurso: su vía esperada es vacía. Los tipos que no están en
 VIA (CIRCULACION DEL EXPEDIENTE, PRESENTACIONES VARIAS y otros) quedan fuera y se informan.
+
+Un fallo es originario para sjconsulta si lo dice la competencia (originaria o dirimente) o el tipo de
+recurso. Queda fuera si no trae ninguno de los dos, o si solo trae CIRCULACION DEL EXPEDIENTE o ACLARATORIA.
 
 Uso:  python scripts/validacion/kappa_via_sjconsulta.py [--boot 2000]
 """
@@ -19,8 +23,9 @@ import random
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.2"  # H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
+__version__ = "0.3"  # H251 (M82): eje is_originaria. 0.2: H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
 
+csv.field_size_limit(10**9)
 RAIZ = Path(__file__).resolve().parents[2]
 VIA = {
     "RECURSO EXTRAORDINARIO": "recurso_extraordinario",
@@ -37,6 +42,15 @@ QUEJA = {"QUEJA RECURSO EXTRAORDINARIO DENEGADO", "QUEJA RECURSO ORDINARIO DENEG
 def leer(ruta):
     with (RAIZ / ruta).open(encoding="utf-8", newline="") as f:
         return {r["caso_id_canonico"]: r for r in csv.DictReader(f)}
+
+
+def originaria_sj(fila):
+    competencia, tipo = fila["competencia_sj"].upper(), fila["recurso_tipo_sj"].upper()
+    if "ORIGINARI" in competencia or "DIRIMENTE" in competencia or tipo == "ORIGINARIO":
+        return True
+    if competencia or tipo not in ("", "CIRCULACION DEL EXPEDIENTE", "ACLARATORIA"):
+        return False
+    return None
 
 
 def kappa(pares):
@@ -59,11 +73,14 @@ def main():
     a = ap.parse_args()
     rec, sj = leer("output/parser/csjn_casos_recursos.csv"), leer("output/externos/csjn_casos_sjconsulta.csv")
     tipo = {c: r["recurso_tipo_sj"] for c, r in sj.items() if r["recurso_tipo_sj"]}
+    casos = {c: r for c, r in leer("output/parser/csjn_casos.csv").items() if r["tipo_entrada"] == "fallo"}
+    orig = {c: originaria_sj(r) for c, r in sj.items() if c in casos}
     ejes = {
         "via_recurso": [(rec[c]["via_recurso"], VIA[t]) for c, t in tipo.items() if t in VIA],
         "via_sin_supuestas": [(rec[c]["via_recurso"], VIA[t]) for c, t in tipo.items()
                               if t in VIA and rec[c]["via_fuente"] != "queja"],
         "es_queja": [(rec[c]["es_queja"] == "1", t in QUEJA) for c, t in tipo.items() if t in VIA or t in QUEJA],
+        "is_originaria": [(casos[c]["is_originaria"] == "1", v) for c, v in orig.items() if v is not None],
     }
     filas = []
     for eje, pares in ejes.items():

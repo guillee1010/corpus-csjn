@@ -22151,3 +22151,43 @@ Efecto: `reenvia` sí pasa de 1.399 a 1.819, los fallos de fondo de 3.023 a 3.04
 Consecuencia para el uso del dato: ninguna proporción de reenvío calculada antes de CODEBOOK 12.0 es válida.
 
 Estado final: parser v50.0, clasificador_disposicion 1.20, clasificador_admision 0.4, clasificador_causa 0.9, CODEBOOK 12.0, doce CSV, manifiesto de 72 artefactos.
+
+## H251 — Los errores chicos (2026-12-26)
+
+**Objetivo:** cerrar la tanda de errores ya identificados. Nueve fechas, los originarios sin marcar, los dictámenes que el parser no reconocía y las fórmulas de decisión de B216. El operador eligió empezar por ahí.
+
+### H251-01 — Las fechas
+
+Las nueve fechas que difieren de la ficha de la Corte se leyeron en el tomo. En las nueve el tomo imprime la del corpus. No se cambió nada (M66).
+
+### H251-02 — Los originarios
+
+El plan de H249 era no tocar el parser, porque en la mayoría el texto no dice "originaria". La regla nueva no busca la palabra. Mira la carátula, que no se mencione un recurso ni un tribunal inferior y que la Corte resuelva de primera mano. Marca 194 fallos. La ficha de la Corte confirma 145 y no contradice ninguno; los otros 49 no tienen ficha y se leyeron. También salen 15 que habían llegado por recurso. `is_originaria` pasa de 601 a 780 y el κ contra la ficha de 0,810 a 0,971, que no es independiente porque la ficha se usó para probar la regla (M82).
+
+Al marcarlos apareció que "rechazar la impugnación" contaba como fondo también cuando lo impugnado era una liquidación. Corregido en el clasificador.
+
+Consecuencia: las originarias no llevaban materia, así que 194 fallos la perdían. Se resolvió en H251-05.
+
+### H251-03 — Los dictámenes sin título
+
+Eran 28 y no 18. En 26 el tomo no imprimió el título. Se reconocen por el cierre, con lugar, fecha y firma del procurador. Se recuperan 26 y se completa uno que tenía 43 palabras. Se cierra B163.
+
+### H251-04 — Las fórmulas de B216
+
+Medidas en todo el corpus, cambian 9 fallos. En 347_p520 figuraba como único firmante el juez que se había excusado. La primera versión de esa regla rompía el voto de 329_p3021; la comparación lo mostró y se acotó. Se cierra B216.
+
+### H251-05 — La materia de las originarias
+
+Antes de fusionar, el operador decidió D33. Las originarias tienen tema, y originario es el trámite. Con las reglas de siempre, 348 de las 780 caían en contencioso administrativo solo por tener una provincia en la carátula. Se leyó un extracto de todas y se les dio un vocabulario propio. 693 tienen materia. Una muestra de 70 al azar, clasificada a ciegas, coincidió en 67.
+
+Las otras 87 no dicen de qué tratan. El operador pidió rotularlas como procedimiento y no como mero trámite, porque una caducidad no lo es. Leídas, 63 resuelven una cuestión del proceso y llevan el valor nuevo `procedimiento`, con el detalle de cuál en `materia_fuente` (`procedimiento:caducidad`); 24 deciden la competencia o el reclamo y quedan vacías. La misma regla se aplica al resto del corpus, donde rotula 63 fallos que no tenían materia. Es lo único que cambia fuera de las originarias. Detalle en M80.
+
+### H251 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Sin firma 0. Votos 28.167 filas.
+- **Cambios:** `csjn_casos.csv` en 245 fallos, `csjn_casos_recursos.csv` en 205, `csjn_casos_materia.csv` en 797, `csjn_casos_textos.csv` en 28, `csjn_casos_dictamen.csv` en 17, normas 15.142 → 15.177, zonas 138.768 → 138.781. Sin cambio en partes, epílogo, voces ni editorial.
+- **Valores:** fondo 3.043 → 3.075, `inadmite` 840 → 831, `sin_marcador` 1.464 → 1.285, `no_aplica` 585 → 775. Quién gana no cambia.
+- **Gold manual:** `es_revision_fondo` κ 0,873 → 0,859, por dos originarias nuevas que el gold codifica `no` con el criterio anterior a B136. Los otros ejes, igual.
+- **Versiones:** parser 51.0, clasificador_disposicion 1.21, derivar_materia 6.1, generar_manifiesto 1.16, kappa_via_sjconsulta 0.3, acuerdo_rechazos 1.4, CODEBOOK 13.0, manifiesto de 73 artefactos.
+
+**Commits:** 3 (los errores chicos; la materia de las originarias; el valor `procedimiento`).

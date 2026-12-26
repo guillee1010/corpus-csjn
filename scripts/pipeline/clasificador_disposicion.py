@@ -17,7 +17,7 @@ v1.01 — norm() ahora des-hifena el soft-hyphen (\u00ad) de fin de línea del O
         REQUIERE regenerar la clave (build_m20) y re-sellar antes de cerrar.
 """
 import re
-__version__ = "1.20"
+__version__ = "1.21"
 
 # v1.18 (B143-extensión — H181, unidad C). El pe completo de Pereyra 348_p1352
 # (destapado por M21 Fase 3, parser v25.0) muestra «se deja sin efecto todo lo
@@ -310,7 +310,8 @@ RE_REMAND = re.compile(
     r"vuelvan?\s+(?:los\s+autos|las\s+actuaciones|la\s+causa|el\s+expediente)(?!\s+a\s+esta\s+Corte)[^.]{0,120}?"
     r"\b(?:para\s+que|a\s+fin\s+de|a\s+(?:los\s+)?efectos\s+de|a\s+los\s+fines\s+de)\b|"
     r"dict\w+\s+(?:un[ao]?\s+)?nuev[ao]s?\b|nuev[ao]s?\s+(?:pronunciamiento|fallo|sentencia)s?\b", re.I)
-RE_COMPET = re.compile(r"\bresulta\s+competente\b|\bdeclara\s+(?:la\s+)?(?:in)?competencia\b|\bdeber[áa]\s+entender\b|\bdeclara\s+competente\b", re.I)
+RE_COMPET = re.compile(r"\bresulta\s+competente\b|\bdeclara\s+(?:la\s+)?(?:in)?competencia\b|\bdeber[áa]\s+entender\b|\bdeclara\s+competente\b"
+    r"|\b(?:causa|actuaciones|autos)\s+deben?\s+continuar\s+su\s+tr[aá]mite\s+(?:ante|en\s+sede)\b", re.I)  # v1.21, B216 (H251)
 RE_DEMANDA = re.compile(r"\b(?:hac\w+\s+lugar|rechaz\w+|admit\w+|desestim\w+)\b[^.;]{0,30}\b(?:demanda|acci[oó]n|pretensi[oó]n)\b", re.I)
 RE_PROCESAL = re.compile(r"\bcaducidad\b|\breposici[oó]n\b|\baclaratoria\b|\bhonorarios\b|\bcitaci[oó]n\b|\bterceros?\b|"
                          r"\bsuspensi[oó]n\b|\brecusaci[oó]n\b|\bexcusaci[oó]n\b|\bcautelar\b|\bbeneficio\s+de\s+litigar\b|"
@@ -448,6 +449,15 @@ RE_B139B_RECHAZA_DEM = re.compile(r"rechaz\w+\s+la\s+demanda", re.I)
 RE_DSE_ACTUADO = re.compile(
     r"dej\w+\s+sin\s+efecto[^.;]{0,120}todo\s+lo\s+actuado", re.I)
 
+# v1.21 (M82, H251): la impugnación que resuelve el fondo es la que va contra un acto ("contra la
+# resolución 158/99"). La que se hace a una liquidación ("la impugnación formulada a fs. 225") es de trámite.
+RE_IMPUGNA_ACTO = re.compile(r"^[^.;]{0,120}\bcontra\b", re.I)
+
+
+def _impugna_liquidacion(m, pe):
+    return m.group(0).lower().endswith(("impugnación", "impugnacion")) and not RE_IMPUGNA_ACTO.search(pe[m.end():])
+
+
 def es_de_fondo(considerando, por_ello):
     """¿La originaria resolvió el FONDO de la demanda? (isMerit de la originaria).
 
@@ -463,10 +473,14 @@ def es_de_fondo(considerando, por_ello):
             continue                      # 'no hacer lugar' = no grant
         if RE_FONDO_EXCEP.search(m.group(0)):
             continue                      # 'hacer lugar a la excepción...' = procesal
+        if _impugna_liquidacion(m, pe):
+            continue
         return True
     for m in RE_FONDO_REJECT_DEM.finditer(pe):
         if RE_FONDO_EXCEP.search(m.group(0)):
             continue                      # 'desestimar la excepción de falta de acción' = procesal
+        if _impugna_liquidacion(m, pe):
+            continue
         if RE_FONDO_IN_LIMINE.search(m.group(0)):
             continue                      # v1.11: rechazo in limine = umbral (B141/330_p3777), no fondo
         return not bool(RE_FONDO_INADM.search(co))   # asimetría

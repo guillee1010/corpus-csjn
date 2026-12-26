@@ -31,7 +31,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "1.3"  # H250 (B218, M27): los 638 que faltaba leer. 1.2: H250 (M27): los que contestan la cuestión ya no son inadmite. 1.1: H250 (M27): la causa leída en el dictamen
+__version__ = "1.4"  # H251 (M82): en una originaria no_aplica está bien. 1.3: H250 (B218, M27): los 638 que faltaba leer. 1.2: H250 (M27): los que contestan la cuestión ya no son inadmite. 1.1: H250 (M27): la causa leída en el dictamen
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "pipeline"))
 from clasificador_causa import causa_del_dictamen  # noqa: E402
@@ -50,7 +50,9 @@ def main():
     corpus = leer("output/parser/csjn_casos_recursos.csv")
     sj = leer("output/externos/csjn_casos_sjconsulta.csv")
 
-    igual = sum(corpus[c]["admisibilidad"] == r["admisibilidad_leida"] for c, r in lectura.items())
+    originaria = {c: r["is_originaria"] == "1" for c, r in leer("output/parser/csjn_casos.csv").items()}
+    igual = sum(corpus[c]["admisibilidad"] == r["admisibilidad_leida"] or (originaria[c] and corpus[c]["admisibilidad"] == "no_aplica")
+                 for c, r in lectura.items())
     print(f"admisibilidad: {igual} de {len(lectura)}")
     rechazos = {c: r for c, r in lectura.items() if r["causa_leida"]}
     igual = sum(corpus[c]["causa_inadmisibilidad"] == r["causa_leida"] for c, r in rechazos.items())
@@ -84,7 +86,10 @@ def main():
     for grupo in ("inadmite", "sin_marcador"):
         casos = {c: r for c, r in lectura.items() if r["grupo"] == grupo}
         antes = sum(r["estaba_bien"] == "si" for r in casos.values())
-        mal = [c for c, r in casos.items() if (corpus[c]["admisibilidad"], corpus[c]["causa_inadmisibilidad"]) != (r["admisibilidad_leida"], r["causa_leida"])]
+        # en una originaria no hay recurso que admitir: desde H251 (M82) no_aplica también está bien
+        mal = [c for c, r in casos.items()
+               if (corpus[c]["admisibilidad"], corpus[c]["causa_inadmisibilidad"]) != (r["admisibilidad_leida"], r["causa_leida"])
+               and not (originaria[c] and corpus[c]["admisibilidad"] == "no_aplica")]
         print(f"  {grupo}: bien antes de leerlos {antes} de {len(casos)}, ahora {len(casos) - len(mal)}", *([f"(no: {', '.join(mal)})"] if mal else []))
 
 

@@ -8,7 +8,7 @@ script ni adivinar el orden.
 y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
-de normas citadas, insumo de `derivar_materia` v5.1.
+de normas citadas, insumo de `derivar_materia` v6.1.
 **Actualizado H244 (dic-2026):** entradas que el mapa no nombraba, leídas en el código
 (`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
 `_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
@@ -54,7 +54,7 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
   (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0). `parser.py` las lee
   al importarse, sin argumento. Si falta alguna, frena.
 - vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
-  `vocab_objeto`, `vocab_coocurrencia`, `vocab_voces`, `vocab_terminos`), con `--vocab-dir`.
+  `vocab_objeto`, `vocab_coocurrencia`, `vocab_voces`, `vocab_terminos`, `vocab_originarias`), con `--vocab-dir`.
 
 ---
 
@@ -110,8 +110,8 @@ la corrida con el golden y el sello ya hechos, en la corrida normal solo informa
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.15) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 72 trae fin de línea de
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.16) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 73 trae fin de línea de
 Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
