@@ -22010,3 +22010,11 @@ El corte de 2010 es del sistema de carga y no de la publicidad de la circulació
 ### H249-03 — Respaldo diario
 
 Pedido del operador: un zip por sesión en Google Drive. Lo que se había desaconsejado era tener el repo dentro de una carpeta sincronizada, porque Drive bloquea y pisa `.git`; un zip terminado no tiene ese problema. `scripts/auxiliares/respaldar.py` v0.1 hace un zip del proyecto por corrida (conserva siete) y copia comprimidas las descargas crudas, unos 16,7 GB sin versionar, solo cuando son nuevas. Afuera quedan `.git`, `.env` y el archivo funcionarial. Probado en el clon: el zip reproduce todos los archivos versionados.
+
+### H249-04 — Los PDF dentro de la descarga histórica
+
+Al revisar si el respaldo podía correr junto con la descarga apareció un mes de 2 GB (06/1987, 326 sumarios). El campo `documentoSumario.pdf` trae el PDF del fallo en base64, repetido en cada sumario del mismo fallo. En diez meses de 1865 a 1995 hay 2.610 copias (3.612 MB) de 449 PDF distintos (158 MB). La carpeta histórica llevaba 12,8 GB en 283 archivos.
+
+`respaldar.py` 0.2 comprime las descargas en zstd con ventana de 128 MB, que sí ve esas repeticiones, y agrega `--recuperar`. Probado en el clon con Python 3.14 sobre un archivo de prueba de 1.080 MB con PDF repetidos: 27 MB y recuperación idéntica. Los crudos no se tocan.
+
+Para el doctorado queda anotado que esos PDF son los fallos y no solo los sumarios. Falta medir qué años los traen y si tienen texto o son imagen, y cruzarlo con la base de Fallos completos (D31).
