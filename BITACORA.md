@@ -21969,3 +21969,15 @@ Idea del operador, usar lo que la Secretaría cargó en `sentido`. De los 16 fal
 - Parser v49.0, CODEBOOK 5.19. Golden y manifest regenerados en el clon de trabajo.
 - B215 cerrada, B216 nueva (cuatro fallos con otra causa).
 - Pendiente del operador: ver la rama y correr los candados en su disco.
+
+### H248-03 — Los campos de sjconsulta que no se usaban, y cierre
+
+Adenda posterior a la fusión de H248. El operador preguntó si sjconsulta trae originaria. La trae, en `competencia`, y no se había comparado nunca. Medido en su disco, solo lectura, sobre 3.407 fallos: κ 0,791, con 90 originarios de SJ que el corpus no reconoce y 26 al revés. Ningún fallo leído todavía. Va en M82.
+
+Pedido del operador: todos los campos importan porque validan variables que siguen al SCDB. La tabla de equivalencias y el orden quedan en M66. Se midió también la cuestión federal: κ 0,505 sobre arbitrariedad. Una primera cuenta había dado 0,328 porque dejaba afuera los "mixto"; se descartó.
+
+No cambió ningún script ni CSV. Sigue el parser v49.0.
+
+**Próxima sesión:** leer los 116 fallos de M82 y llevar un PoC. Decisiones sin tomar: D11, D12, D14, D15, D17, D18, D20 a D27, D29 y D32; D31 en parte.
+
+**Pendiente del operador:** `git pull` y los candados en su disco, que quedó en H247.
