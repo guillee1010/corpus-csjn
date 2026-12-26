@@ -5,7 +5,7 @@
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
 - Deuda abierta: 150 archivos en `deuda/` (96 abiertas, 11 diseñadas, 30 parciales, 2 en validación, 11 diferidas).
-- Sin verificar: 47 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Sin verificar: 46 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -211,7 +211,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M44](deuda/M44.md) | Vista normalizada por línea para la Pasada 1 del zonificador (geometría preservada) | abierta |  | sin medir |  |  |
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
-| [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | abierta, sin verificar desde H174 | `is_originaria` | 2 de los 3 candidatos de H174 siguen con is_originaria 0 (v45.0, H233) |  |  |
+| [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | abierta | `is_originaria` | 90 fallos que sjconsulta da como originarios y el corpus no, y 26 al revés, sobre 3.407; κ 0,791 (v49.0, H248) |  |  |
 
 #### derivers (12)
 
