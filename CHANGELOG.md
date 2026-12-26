@@ -4,6 +4,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `clasificador_causa.py` 0.7→0.8, `derivar_recursos.py` 1.0→1.1 y `parser.py` 49.3→49.4 (M27): 10 rechazos en que la Corte contesta la cuestión dejan de ser `inadmite`. 8 pasan a fondo (`confirma`, `recurrente_pierde`) y 2 a competencia. Cambian `csjn_casos_recursos.csv`, `is_merit_decision` en `csjn_casos.csv` y `csjn_casos_votos.csv`, y 2 filas de `csjn_casos_dictamen.csv`. `inadmite` baja de 852 a 842. Mejora dónde empieza la opinión del dictamen y se corrigen 2 causas. `CODEBOOK.md` 11.0→11.1.
 - `clasificador_causa.py` 0.6→0.7 y `derivar_recursos.py` 0.9→1.0 (M27): cuando la Corte rechaza remitiendo al dictamen, la causa se lee en el dictamen. Cambian 141 fallos en `causa_inadmisibilidad`, solo en `csjn_casos_recursos.csv`; `INADMISIBLE_REMITE_DICTAMEN` baja de 152 a 11. Columna nueva `causa_fuente` (`fallo` 714, `dictamen` 138). `CODEBOOK.md` 10.0→11.0.
 - `scripts/validacion/lectura_dictamenes_rechazo.csv`, nuevo, y `acuerdo_rechazos.py` 1.0→1.1: la lectura de los 152 dictámenes y de 86 más a ciegas.
 - `clasificador_admision.py` 0.2→0.3, `clasificador_causa.py` 0.5→0.6 y `derivar_recursos.py` 0.8→0.9 (M27, cierra B134). Un rechazo cuenta como `inadmite` solo si lo rechazado es un recurso o una queja. Cambian 324 fallos en `admisibilidad`; `inadmite` baja de 1.136 a 852. 16 causas nuevas y el residual sin causa baja de 484 a 12. Solo cambia `csjn_casos_recursos.csv`. `CODEBOOK.md` 9.1→10.0.

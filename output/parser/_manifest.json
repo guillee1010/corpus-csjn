@@ -1,19 +1,19 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.15",
-  "generated_at": "2026-12-26T17:35:07.498090+00:00",
+  "generated_at": "2026-12-26T18:09:33.632997+00:00",
   "git": {
-    "commit": "d197b4aca34496fe72c3223ba474407a08c387d7",
+    "commit": "44e3adc143e829106b83ba6ed57e74c433355110",
     "dirty": true
   },
   "pipeline_scripts": {
     "detectar_paginas.py": "1.03",
     "construir_catalogo.py": "1.06",
     "cruzar_catalogo_y_mapa.py": "1.1",
-    "parser.py": "49.3",
+    "parser.py": "49.4",
     "parser_editorial.py": "1.0",
     "derivar_materia.py": "5.1",
-    "derivar_recursos.py": "1.0",
+    "derivar_recursos.py": "1.1",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
@@ -22,7 +22,7 @@
     "clasificador_disposicion.py": "1.19",
     "clasificador_via.py": "0.3",
     "clasificador_admision.py": "0.3",
-    "clasificador_causa.py": "0.7"
+    "clasificador_causa.py": "0.8"
   },
   "corpus": {
     "n_files": 46,
@@ -370,15 +370,15 @@
     "csjn_casos.csv": {
       "path": "output/parser/csjn_casos.csv",
       "generated_by": "parser.py",
-      "generator_version": "49.3",
-      "sha256": "ddb56e7a8724c07e61d1c1e01a657f7e3afea9539072f81e9ae6bd2fa92cb005",
+      "generator_version": "49.4",
+      "sha256": "ebcb90e1ba96c5893f3964e1a0e3cc24c5a63bcff122807d7b6f159eeb2ef524",
       "n_rows": 5894,
       "n_bytes": 4383214
     },
     "csjn_casos_textos.csv": {
       "path": "output/parser/csjn_casos_textos.csv",
       "generated_by": "parser.py",
-      "generator_version": "49.3",
+      "generator_version": "49.4",
       "sha256": "27dce91f1a4d0a6c56836c719c2292981011bc4d28284eac16c79cf9bce2ffe7",
       "n_rows": 5894,
       "n_bytes": 67245409
@@ -386,15 +386,15 @@
     "csjn_casos_votos.csv": {
       "path": "output/parser/csjn_casos_votos.csv",
       "generated_by": "parser.py",
-      "generator_version": "49.3",
-      "sha256": "3f829419b129690c6c67c00f7e15e5a06e23ad64c381fab09e9f6e93fe46b439",
+      "generator_version": "49.4",
+      "sha256": "09857a1020842439547aaddd0e38b363d53f1c08962f825b6175140ecd9de6b9",
       "n_rows": 28165,
       "n_bytes": 27358743
     },
     "csjn_casos_zonas.csv": {
       "path": "output/parser/csjn_casos_zonas.csv",
       "generated_by": "parser.py",
-      "generator_version": "49.3",
+      "generator_version": "49.4",
       "sha256": "b72420be7ce89aea4e304b961c95c378830d2fa050841af44627aa5b97d9bb18",
       "n_rows": 138768,
       "n_bytes": 5465887
@@ -402,7 +402,7 @@
     "csjn_casos_editorial.csv": {
       "path": "output/parser/csjn_casos_editorial.csv",
       "generated_by": "parser.py",
-      "generator_version": "49.3",
+      "generator_version": "49.4",
       "sha256": "30a6da652e3a9d2a0030192cd32a8f3f00dde8fcf57abb2cc5bffbda8e56ab8b",
       "n_rows": 152,
       "n_bytes": 8552
@@ -426,10 +426,10 @@
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",
       "generated_by": "derivar_recursos.py",
-      "generator_version": "1.0",
-      "sha256": "2787c92a66be25bb791ec5cd7fd0524d4d081596b98a2dadb395b252ad2daff0",
+      "generator_version": "1.1",
+      "sha256": "b98ddbb410c4120c967b776d0521151f27ca2a3fa77674d1eb81cf09252cb002",
       "n_rows": 5894,
-      "n_bytes": 492240
+      "n_bytes": 491970
     },
     "csjn_casos_epilogo.csv": {
       "path": "output/parser/csjn_casos_epilogo.csv",
@@ -459,9 +459,9 @@
       "path": "output/parser/csjn_casos_dictamen.csv",
       "generated_by": "derivar_dictamen.py",
       "generator_version": "1.0",
-      "sha256": "557a3a6a395d4b3d4dfaf21f93eb651f940c61c08b2113cdc6e143704c53be15",
+      "sha256": "cb04c2aa5942d250079ce374af36a5f50572bd779768f6ec5cfa9b5d4b411f45",
       "n_rows": 5894,
-      "n_bytes": 149558
+      "n_bytes": 149542
     }
   }
 }

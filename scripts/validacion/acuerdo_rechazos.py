@@ -25,7 +25,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "1.1"  # H250 (M27): la causa leída en el dictamen
+__version__ = "1.2"  # H250 (M27): los que contestan la cuestión ya no son inadmite. 1.1: H250 (M27): la causa leída en el dictamen
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "pipeline"))
 from clasificador_causa import causa_del_dictamen  # noqa: E402
@@ -66,7 +66,7 @@ def main():
         principal = alguno = 0
         for c, r in casos.items():
             if muestra == "remite":
-                programa = corpus[c]["causa_inadmisibilidad"].replace("INADMISIBLE_REMITE_DICTAMEN", "ABRE_EL_RECURSO")
+                programa = corpus[c]["causa_inadmisibilidad"].replace("INADMISIBLE_REMITE_DICTAMEN", "") or "ABRE_EL_RECURSO"
             else:
                 programa = causa_del_dictamen(textos[c]["dictamen_text"]) or "ABRE_EL_RECURSO"
             principal += programa == r["causa_leida"]

@@ -188,7 +188,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 329_p1035,,,
 329_p1040,,remite,coincide
 329_p1045,conformidad,remite,coincide
-329_p1049,conformidad,remite,coincide
+329_p1049,conformidad,remite,
 329_p1053,oido,oido,
 329_p1066,conformidad,remite_parcial,coincide
 329_p1092,oido,oido,
@@ -1026,7 +1026,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 329_p5879,,,se_aparta
 329_p5890,,,
 329_p5892,,remite,coincide
-329_p5896,conformidad,remite,coincide
+329_p5896,conformidad,remite,
 329_p5900,,,
 329_p5902,,,
 329_p5903,oido,oido,coincide

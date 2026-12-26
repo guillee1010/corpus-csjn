@@ -63,9 +63,9 @@ sys.path.insert(0, str(HERE))
 from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revision_fondo, __version__ as CLF_VER
 from clasificador_via import via_recurso, completar_via, acceso_mixto, __version__ as VIA_VER
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
-from clasificador_causa import causa_y_fuente, __version__ as CAUSA_VER
+from clasificador_causa import causa_y_fuente, rechazo_que_contesta, __version__ as CAUSA_VER
 
-__version__ = "1.0"  # H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "1.1"  # H250 (M27): los rechazos que contestan la cuestión salen de inadmite. 1.0: H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
@@ -116,6 +116,19 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
         for q, o, d, orig, pe, co in zip(
             df["queja_resultado"], df["outcome"], out["disposicion"],
             df["is_originaria"], df["por_ello_text"], df["considerando_text"])]
+
+    # v1.1: "se desestima" también se usa cuando la Corte contesta y el recurrente pierde. La
+    # sentencia apelada queda en pie: es confirma, o competencia si eso es lo que se decidió.
+    contesta = [
+        rechazo_que_contesta(co, pe, dt) if d == "no_fondo" and o != "1" else ""
+        for d, o, co, pe, dt in zip(out["disposicion"], df["is_originaria"],
+                                    df["considerando_text"], df["por_ello_text"], df["dictamen_text"])]
+    for i, que in enumerate(contesta):
+        if que:
+            out.loc[i, "admisibilidad"] = "admite"
+            out.loc[i, "disposicion"] = "confirma" if que == "fondo" else "no_revision_competencia"
+            out.loc[i, "es_revision_fondo"] = "si" if que == "fondo" else "no"
+            out.loc[i, "parte_ganadora"] = parte_ganadora_regla(out.loc[i, "disposicion"])
 
     # causa_inadmisibilidad (M26 paso 3 v0.5): RE-CABLEADA del parser al deriver.
     # GATE = admisibilidad=="inadmite" (eje puro), ya NO `outcome`. Detectores textuales
