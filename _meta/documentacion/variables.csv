@@ -119,3 +119,7 @@ csjn_casos_dictamen.csv,caso_id_canonico,csjn_casos_dictamen.csv,casos
 csjn_casos_dictamen.csv,dictamen_dispositivo,csjn_casos_dictamen.csv,fallos
 csjn_casos_dictamen.csv,uso_dictamen,csjn_casos_dictamen.csv,fallos
 csjn_casos_dictamen.csv,resultado_vs_dictamen,csjn_casos_dictamen.csv,fallos
+csjn_casos_voces.csv,caso_id_canonico,csjn_casos_voces.csv,voces
+csjn_casos_voces.csv,orden,csjn_casos_voces.csv,voces
+csjn_casos_voces.csv,voz,csjn_casos_voces.csv,voces
+csjn_casos_voces.csv,detalle,csjn_casos_voces.csv,voces

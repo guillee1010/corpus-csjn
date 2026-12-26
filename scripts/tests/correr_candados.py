@@ -80,7 +80,7 @@ def candados(out):
         ("b206", "ningún fallo con la firma del fallo anterior",
          ["scripts/validacion/medir_b206.py", "--outputs", "output/parser", "--corpus", "corpus",
           "--out", str(out / "b206.csv"), "--esperar", "0"]),
-        ("regresion", "corre la cadena entera y compara los once CSV con el golden (lento)",
+        ("regresion", "corre la cadena entera y compara los doce CSV con el golden (lento)",
          ["scripts/tests/check_regresion.py"]),
     ]
 

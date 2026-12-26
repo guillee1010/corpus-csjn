@@ -101,6 +101,7 @@ UNIVERSOS = {
     "zonas":           ("csjn_casos_zonas.csv", "", None),
     "editorial":       ("csjn_casos_editorial.csv", "", None),
     "normas":          ("csjn_casos_normas.csv", "", None),
+    "voces":           ("csjn_casos_voces.csv", "", None),
 }
 
 TIPOS = {   # validadores de los tipos que usa el CODEBOOK; un valor vacío siempre se acepta

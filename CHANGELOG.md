@@ -4,6 +4,9 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H250 (2026-12-26)
 
+- `extraer_voces.py` 1.0 y `csjn_casos_voces.csv` (M86), nuevos: 12.293 voces de los sumarios impresos, 5.375 fallos. El dataset pasa a doce CSV y el manifiesto a 71 artefactos.
+- `derivar_materia.py` 4.3→5.0 y `vocab_voces.csv` (M86). Capa nueva `lectura_voz`. Cambian 296 fallos y los sin materia bajan de 830 a 572.
+- `correr_pipeline.py` 1.5→1.6, `generar_manifiesto.py` 1.13→1.14, `check_regresion.py` 2.1→2.2: doce CSV. `CODEBOOK.md` 6.2→7.0.
 - `derivar_materia.py` 4.2→4.3 y `vocab_objeto.csv` (M80). Indicadores de carátula aprendidos de la secretaría de sjconsulta. Cambian 253 fallos, solo en `csjn_casos_materia.csv`; los sin clasificar bajan de 1.030 a 830. `CODEBOOK.md` 6.1→6.2.
 - `derivar_materia.py` 4.1→4.2 y `_meta/vocab_materia/` (M80). Correcciones medidas contra la secretaría de sjconsulta: 48 fallos a `salud`, 32 a `tributario`, 10 a `previsional` y 82 sin clasificar a `penal`. Cambian 173 fallos, solo en `csjn_casos_materia.csv`. `CODEBOOK.md` 6.0→6.1.
 - `derivar_dictamen.py` v1.0 (nuevo) y `output/parser/csjn_casos_dictamen.csv` (nuevo, 5.894 filas, 4 columnas; M81, D11): qué dice el dispositivo sobre el dictamen, cómo lo usa la mayoría y si el resultado lo sigue. `correr_pipeline.py` 1.5, `check_regresion.py` 2.1 y `generar_manifiesto.py` 1.13 lo suman a la cadena, al golden y al sello, que pasa a 69 artefactos. Los otros diez CSV no cambian. `CODEBOOK.md` 5.22→6.0.

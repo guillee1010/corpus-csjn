@@ -1,0 +1,184 @@
+voz,detalle,materia,n_fallos,acierto_secretaria
+MEDIO AMBIENTE,,ambiental,73,37 de 38
+DAÑO AMBIENTAL,,ambiental,22,9 de 9
+CUENCA HIDRICA,,ambiental,5,4 de 4
+RESIDUOS PELIGROSOS,,ambiental,5,3 de 4
+CONTAMINACION AMBIENTAL,,ambiental,3,2 de 2
+JURISDICCION Y COMPETENCIA,cuestiones civiles y comerciales,civil_comercial,47,
+INTERES SUPERIOR DEL NIÑO,,civil_comercial,22,16 de 19
+RESTITUCION INTERNACIONAL DE MENORES,,civil_comercial,22,18 de 19
+LIBERTAD DE EXPRESION,,civil_comercial,21,16 de 17
+CODIGO CIVIL Y COMERCIAL DE LA NACION,,civil_comercial,19,14 de 16
+CONTRATO DE SEGURO,,civil_comercial,16,9 de 11
+CONCURSO PREVENTIVO,,civil_comercial,14,6 de 6
+QUIEBRA,,civil_comercial,14,6 de 10
+ADOPCION,,civil_comercial,9,7 de 7
+LIBERTAD DE PRENSA,,civil_comercial,9,6 de 6
+REAL MALICIA,,civil_comercial,9,6 de 6
+DERECHO AL HONOR,,civil_comercial,7,7 de 7
+SEGURO,,civil_comercial,6,2 de 3
+ALIMENTOS,,civil_comercial,5,3 de 4
+EJECUCION HIPOTECARIA,,civil_comercial,5,1 de 1
+MOTORES DE BUSQUEDA,,civil_comercial,5,5 de 5
+SUCESION,,civil_comercial,5,3 de 3
+CAPACIDAD RESTRINGIDA,,civil_comercial,4,4 de 4
+CONCURSOS,,civil_comercial,4,
+DERECHO A LA IMAGEN,,civil_comercial,4,4 de 4
+DERECHO A LA INTIMIDAD,,civil_comercial,4,3 de 4
+FILIACION,,civil_comercial,4,3 de 4
+GUARDA DE MENORES,,civil_comercial,4,3 de 3
+MALA PRAXIS,,civil_comercial,4,4 de 4
+PRESCRIPCION ADQUISITIVA,,civil_comercial,4,1 de 3
+ACUERDO PREVENTIVO EXTRAJUDICIAL,,civil_comercial,2,1 de 1
+DERECHO AL OLVIDO,,civil_comercial,2,2 de 2
+HIPOTECA,,civil_comercial,2,1 de 1
+TENENCIA DE HIJOS,,civil_comercial,2,1 de 1
+LOCACION,,civil_comercial,1,
+DEFENSA DE CONSUMIDORES Y USUARIOS,,consumo,14,9 de 14
+DEFENSA DEL CONSUMIDOR,,consumo,9,1 de 3
+DERECHOS DEL CONSUMIDOR,,consumo,2,
+CONTRATO DE CONSUMO,,consumo,1,1 de 1
+MIGRACIONES,,contencioso_administrativo,28,27 de 27
+ACTOS ADMINISTRATIVOS,,contencioso_administrativo,25,10 de 12
+UNIVERSIDAD,,contencioso_administrativo,18,8 de 8
+EMPLEO PUBLICO,,contencioso_administrativo,17,11 de 15
+ENJUICIAMIENTO DE MAGISTRADOS PROVINCIALES,,contencioso_administrativo,15,9 de 9
+ENJUICIAMIENTO DE MAGISTRADOS JUDICIALES,,contencioso_administrativo,14,7 de 7
+EXPROPIACION,,contencioso_administrativo,14,6 de 7
+DEFENSA DE LA COMPETENCIA,,contencioso_administrativo,12,5 de 5
+EXPULSION DE EXTRANJEROS,,contencioso_administrativo,12,12 de 12
+POLICIA FEDERAL,,contencioso_administrativo,10,9 de 9
+PROCEDIMIENTO ADMINISTRATIVO,,contencioso_administrativo,10,6 de 6
+CONTRATOS ADMINISTRATIVOS,,contencioso_administrativo,9,
+NULIDAD DE ACTOS ADMINISTRATIVOS,,contencioso_administrativo,8,4 de 4
+RESPONSABILIDAD DEL ESTADO POR FALTA DE SERVICIO,,contencioso_administrativo,7,5 de 5
+CONCURSOS UNIVERSITARIOS,,contencioso_administrativo,6,3 de 3
+CONSEJO DE LA MAGISTRATURA,,contencioso_administrativo,6,6 de 6
+TARIFAS,,contencioso_administrativo,6,4 de 4
+AUTONOMIA UNIVERSITARIA,,contencioso_administrativo,5,4 de 5
+ADICIONAL NO REMUNERATIVO,,contencioso_administrativo,4,3 de 3
+FACULTADES DISCIPLINARIAS,,contencioso_administrativo,4,3 de 3
+PROFESOR UNIVERSITARIO,,contencioso_administrativo,4,3 de 3
+COMISION NACIONAL DE DEFENSA DE LA COMPETENCIA,,contencioso_administrativo,3,3 de 3
+CIUDADANIA Y NATURALIZACION,,contencioso_administrativo,2,2 de 2
+EMPLEADOS MUNICIPALES,,contencioso_administrativo,2,1 de 1
+LICITACION PUBLICA,,contencioso_administrativo,2,
+ELECCIONES,,electoral,23,10 de 11
+PARTIDOS POLITICOS,,electoral,9,3 de 3
+DERECHO ELECTORAL,,electoral,3,1 de 1
+ACCIDENTES DEL TRABAJO,,laboral,53,43 de 44
+CONTRATO DE TRABAJO,,laboral,36,19 de 20
+RIESGOS DEL TRABAJO,,laboral,31,11 de 11
+DESPIDO,,laboral,24,18 de 18
+ASEGURADORA DE RIESGOS DEL TRABAJO,,laboral,11,7 de 8
+SINDICATO,,laboral,10,9 de 9
+PROGRAMA DE PROPIEDAD PARTICIPADA,,laboral,9,3 de 3
+DESPIDO DISCRIMINATORIO,,laboral,6,6 de 6
+LIBERTAD SINDICAL,,laboral,6,5 de 6
+JURISDICCION Y COMPETENCIA,cuestiones laborales,laboral,5,
+RELACION DE DEPENDENCIA,,laboral,5,5 de 5
+COMISION MEDICA,,laboral,4,4 de 4
+ENFERMEDADES PROFESIONALES,,laboral,4,4 de 4
+INCAPACIDAD LABORAL,,laboral,4,3 de 4
+TUTELA SINDICAL,,laboral,4,4 de 4
+DESPIDO INDIRECTO,,laboral,2,1 de 1
+ENFERMEDAD ACCIDENTE,,laboral,2,2 de 2
+EXTINCION DEL CONTRATO DE TRABAJO,,laboral,2,2 de 2
+SALARIO,,laboral,2,
+DERECHO DE HUELGA,,laboral,1,1 de 1
+JORNADA DE TRABAJO,,laboral,1,1 de 1
+EXTRADICION,,penal,121,64 de 64
+JURISDICCION Y COMPETENCIA,cuestiones penales,penal,61,
+JURISDICCION Y COMPETENCIA,causas penales,penal,61,
+JURISDICCION Y COMPETENCIA,lugar del delito,penal,59,
+RECURSO DE CASACION,,penal,37,19 de 19
+DELITOS DE LESA HUMANIDAD,,penal,25,17 de 18
+PENA,,penal,21,7 de 7
+PRESCRIPCION DE LA ACCION PENAL,,penal,17,15 de 17
+ESTAFA,,penal,16,10 de 10
+PROCEDIMIENTO DE EXTRADICION,,penal,13,13 de 13
+DOBLE INSTANCIA,,penal,12,11 de 12
+LEY PENAL MAS BENIGNA,,penal,10,2 de 2
+PRISION DOMICILIARIA,,penal,10,10 de 10
+SENTENCIA CONDENATORIA,,penal,10,9 de 9
+REINCIDENCIA,,penal,9,4 de 4
+GARANTIA DE PLAZO RAZONABLE,,penal,8,8 de 8
+DEFRAUDACION,,penal,7,5 de 5
+UNIFICACION DE PENAS,,penal,7,3 de 3
+VIOLENCIA DE GENERO,,penal,7,7 de 7
+PRISION PREVENTIVA,,penal,6,3 de 3
+SOBRESEIMIENTO,,penal,6,5 de 6
+TENENCIA DE ESTUPEFACIENTES,,penal,6,3 de 4
+DELITOS CONTRA LA INTEGRIDAD SEXUAL,,penal,5,5 de 5
+ENCUBRIMIENTO,,penal,5,4 de 4
+ESTUPEFACIENTES,,penal,5,2 de 2
+JUICIO CRIMINAL,,penal,5,2 de 2
+NON BIS IN IDEM,,penal,5,1 de 1
+TRATA DE PERSONAS,,penal,5,4 de 4
+ABUSO SEXUAL,,penal,4,4 de 4
+EXCARCELACION,,penal,4,1 de 1
+IN DUBIO PRO REO,,penal,4,4 de 4
+PRIVACION ILEGAL DE LA LIBERTAD,,penal,4,3 de 3
+PROCEDIMIENTO PENAL,,penal,4,3 de 3
+ARRESTO DOMICILIARIO,,penal,3,3 de 3
+EJECUCION DE LA PENA,,penal,3,3 de 3
+FALSIFICACION DE DOCUMENTOS,,penal,3,2 de 2
+HOMICIDIO,,penal,3,3 de 3
+PRISION PERPETUA,,penal,3,3 de 3
+PROFUGO,,penal,3,3 de 3
+REBELDIA,,penal,3,3 de 3
+SUSPENSION DEL JUICIO A PRUEBA,,penal,3,3 de 3
+ACCION PENAL,,penal,2,
+CONCURSO DE DELITOS,,penal,2,2 de 2
+CONTRABANDO,,penal,2,2 de 2
+DELITO,,penal,2,1 de 1
+DOBLE PERSECUCION PENAL,,penal,2,1 de 1
+FALSIFICACION DE INSTRUMENTOS PUBLICOS,,penal,2,2 de 2
+PORNOGRAFIA,,penal,2,2 de 2
+ROBO,,penal,2,
+USURPACION,,penal,2,1 de 2
+ABSOLUCION DEL ACUSADO,,penal,1,1 de 1
+AUTO DE PROCESAMIENTO,,penal,1,1 de 1
+CALUMNIAS,,penal,1,
+DELITOS,,penal,1,
+ENRIQUECIMIENTO ILICITO,,penal,1,
+EVASION FISCAL,,penal,1,
+FALSA DENUNCIA,,penal,1,
+INFANTICIDIO,,penal,1,
+JUICIO ORAL,,penal,1,
+PROBATION,,penal,1,
+QUERELLANTE,,penal,1,1 de 1
+SECUESTRO EXTORSIVO,,penal,1,
+JUBILACION Y PENSION,,previsional,105,17 de 20
+JUBILACION POR INVALIDEZ,,previsional,20,6 de 6
+REAJUSTE JUBILATORIO,,previsional,8,4 de 4
+JURISDICCION Y COMPETENCIA,cuestiones previsionales,previsional,5,
+DERECHO A LA SALUD,,salud,43,26 de 33
+OBRAS SOCIALES,,salud,31,19 de 23
+MEDICINA PREPAGA,,salud,17,12 de 13
+FERTILIZACION ASISTIDA,,salud,3,1 de 3
+IMPUESTO A LAS GANANCIAS,,tributario,61,41 de 42
+IMPUESTO AL VALOR AGREGADO,,tributario,38,20 de 20
+IMPUESTO,,tributario,36,12 de 12
+IMPUESTO DE SELLOS,,tributario,20,5 de 5
+ADUANA,,tributario,18,4 de 5
+EJECUCION FISCAL,,tributario,17,5 de 6
+IMPUESTO SOBRE LOS INGRESOS BRUTOS,,tributario,12,3 de 3
+TASAS,,tributario,10,6 de 6
+DERECHOS DE EXPORTACION,,tributario,7,5 de 6
+INFRACCIONES ADUANERAS,,tributario,6,4 de 5
+PROCEDIMIENTO TRIBUTARIO,,tributario,6,4 de 4
+CONDONACION DE MULTAS,,tributario,5,4 de 4
+CREDITO FISCAL,,tributario,5,5 de 5
+IMPUESTOS INTERNOS,,tributario,5,3 de 3
+SECRETO FISCAL,,tributario,5,4 de 4
+CODIGO ADUANERO,,tributario,4,4 de 4
+EXENCION IMPOSITIVA,,tributario,4,3 de 3
+JUICIO DE APREMIO,,tributario,4,4 de 4
+AGENTES DE RETENCION,,tributario,3,3 de 3
+REPETICION DE IMPUESTOS,,tributario,3,2 de 2
+IMPUESTO A LA GANANCIA MINIMA PRESUNTA,,tributario,2,1 de 1
+IMPUESTO A LOS BIENES PERSONALES,,tributario,2,2 de 2
+IMPUESTOS Y CONTRIBUCIONES,,tributario,2,1 de 1
+DERECHOS DE IMPORTACION,,tributario,1,1 de 1
+DOMICILIO FISCAL,,tributario,1,1 de 1

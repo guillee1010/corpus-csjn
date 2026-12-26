@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
-  "manifest_generator_version": "1.13",
-  "generated_at": "2026-12-26T11:12:50.846711+00:00",
+  "manifest_generator_version": "1.14",
+  "generated_at": "2026-12-26T11:39:54.013964+00:00",
   "git": {
-    "commit": "1dcdfde432daee3ebcf93c1919208e11211ca974",
+    "commit": "09bbe7b5fc199c6f85c9e2eaee5109e04e4e10a8",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,11 +12,12 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "49.2",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "4.3",
+    "derivar_materia.py": "5.0",
     "derivar_recursos.py": "0.6",
     "derivar_dictamen.py": "1.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
+    "extraer_voces.py": "1.0",
     "extraer_normas.py": "1.2",
     "clasificador_disposicion.py": "1.19",
     "clasificador_via.py": "0.1",
@@ -260,8 +261,8 @@
     }
   },
   "vocabularios": {
-    "n_files": 5,
-    "digest": "1c3a16cc0320581eb3a31434c85b152bc6f78c356f6416ee18549edf8639ee45",
+    "n_files": 6,
+    "digest": "956d00990b53834633bce36cd7092719d8aa906ec8d349e86890bec969ad0c20",
     "files": {
       "indice_normas.csv": {
         "path": "_meta/vocab_materia/indice_normas.csv",
@@ -292,6 +293,12 @@
         "sha256": "08b54b4195f5f97a470f23c0a6f13b73b3892be4cdf7146e691a855abbf841b3",
         "n_rows": 6,
         "n_bytes": 2511
+      },
+      "vocab_voces.csv": {
+        "path": "_meta/vocab_materia/vocab_voces.csv",
+        "sha256": "9c0bb624a816d4edfc05172b142f8f3e6e9008b7eeec2671d61134e4c43ff3df",
+        "n_rows": 183,
+        "n_bytes": 7835
       }
     }
   },
@@ -394,13 +401,21 @@
       "n_rows": 152,
       "n_bytes": 8552
     },
+    "csjn_casos_voces.csv": {
+      "path": "output/parser/csjn_casos_voces.csv",
+      "generated_by": "extraer_voces.py",
+      "generator_version": "1.0",
+      "sha256": "30893c4c88be69cfbe482ae56c162fbb4c64a1f9428751cdc8e42b837b053ae4",
+      "n_rows": 12293,
+      "n_bytes": 725876
+    },
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "4.3",
-      "sha256": "611c07999114412e4283fb04daca2959f64e26814e3a3c8ade0bfa24f4d176a1",
+      "generator_version": "5.0",
+      "sha256": "721da3961313a6d8a02a65adeb8cd5e493bd29896a2e7595029b7127c70d84cd",
       "n_rows": 5894,
-      "n_bytes": 323330
+      "n_bytes": 322920
     },
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",

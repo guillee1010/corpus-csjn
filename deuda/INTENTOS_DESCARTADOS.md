@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 90.
+Intentos registrados: 92.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -98,3 +98,5 @@ Intentos registrados: 90.
 | [M80](M80.md) | abierta | H250 | Completar `materia` con la secretaría de sjconsulta donde falta | Descartado. La secretaría reparte trabajo y la materia describe el tema; mezclarlas quita el control | Entrada de este archivo |
 | [M80](M80.md) | abierta | H250 | Reglas de carátula para los sin clasificar de laboral y tributario | Aciertan 21 % y 38 % contra la secretaría. La de civil acierta 85 % y suma 39 fallos: tampoco se aplicó | Entrada de este archivo |
 | [M80](M80.md) | abierta | H250 | Reglas de carátula "c/ Estado Nacional" o ministerio, fuerzas de seguridad y "s/ ordinario" para los sin clasificar | Aciertan 63 %, 78 % y 86 % contra la secretaría, bajo el piso de 90 % | Entrada de este archivo |
+| [M86](M86.md) | abierta | H250 | Modelo entrenado con el texto del fallo y del dictamen para los sin materia | Acertaba 94 % con confianza de 0,6 o más, pero no es explicable y tomaba como señal penal la firma de Eduardo Casal en el dictamen | Entrada de este archivo |
+| [M86](M86.md) | abierta | H250 | Voz "INTERNET" como civil | Mandaba a civil causas penales por delitos informáticos (2 de 2 con secretaría) | Entrada de este archivo |
