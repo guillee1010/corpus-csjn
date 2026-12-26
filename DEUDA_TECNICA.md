@@ -211,7 +211,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M44](deuda/M44.md) | Vista normalizada por línea para la Pasada 1 del zonificador (geometría preservada) | abierta |  | sin medir |  |  |
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
-| [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | abierta | `is_originaria` | 90 fallos que sjconsulta da como originarios y el corpus no, y 26 al revés, sobre 3.407; κ 0,791 (v49.0, H248) |  |  |
+| [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | abierta | `is_originaria` | 90 originarios solo en sjconsulta, 81 sin la palabra en el texto; 26 solo en el corpus; sobre 3.407, κ 0,791 (v49.0, H248) |  |  |
 
 #### derivers (12)
 

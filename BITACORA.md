@@ -21981,3 +21981,28 @@ No cambió ningún script ni CSV. Sigue el parser v49.0.
 **Próxima sesión:** leer los 116 fallos de M82 y llevar un PoC. Decisiones sin tomar: D11, D12, D14, D15, D17, D18, D20 a D27, D29 y D32; D31 en parte.
 
 **Pendiente del operador:** `git pull` y los candados en su disco, que quedó en H247.
+
+---
+
+## H249 — La secretaría de cada fallo (2026-12-26)
+
+**Objetivo:** M82 y D29. Entender los originarios que el corpus no reconoce y publicar lo que sjconsulta carga de cada fallo.
+
+### H249-01 — Los 90 originarios
+
+El plan de H248-03 era leer 116 fallos y ajustar el parser. El operador observó que podían ser trámites, que el parser no puede ver y el codificador conoce por la secretaría. 81 de los 90 no dicen la palabra en el texto y 82 figuran en Juicios Originarios o Ambientales. No se toca el parser. Detalle en M82.
+
+### H249-02 — Archivo por fallo
+
+D29 tomada por el operador: la secretaría es pública y está publicada, y donde falta queda vacía. `output/externos/csjn_casos_sjconsulta.csv`, 5.737 fallos, con secretaría en 2.928. Va aparte de los diez CSV porque no sale del texto. No se completan los años anteriores a octubre de 2010 por deducción desde la materia, idea ya descartada en H116.
+
+El corte de 2010 es del sistema de carga y no de la publicidad de la circulación (operador). Los fallos anteriores se cargaron en bloque en junio de 2012.
+
+### H249 — Estado final
+
+- Parser v49.0, los diez CSV y el sello sin cambio. CODEBOOK 5.20.
+- D29 tomada. M82 y M66 actualizadas.
+- **Próxima sesión:** dictamen (B171, D11). Empezar por los 24 fallos en que sjconsulta carga una remisión y el parser no ve dictamen.
+- **Pendiente:** leer las 9 fechas que difieren; medir `materia` contra la secretaría.
+
+**Commits:** uno, con script, archivo y documentación.
