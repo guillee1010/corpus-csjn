@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H249 (2026-12-26)
+
+- `scripts/analisis/datos_sjconsulta_por_fallo.py` v0.1 (nuevo) y `output/externos/csjn_casos_sjconsulta.csv` (nuevo, 5.737 filas, 6 columnas; D29): lo que la Secretaría de Jurisprudencia carga de cada fallo. Fuera de la cadena y del sello; los diez CSV no cambian.
+- `CODEBOOK.md` 5.19→5.20 (§9.2).
+
 ## H248 (2026-12-26)
 
 - `parser.py` v48.0→49.0 y `clasificador_disposicion.py` 1.18→1.19 (MAJOR, mismo schema; B215, OK del operador después del PoC). `por_ello_text` trae todos los puntos de la parte resolutiva numerada (308 fallos). `outcome` cambia en 10 fallos e `is_merit_decision` en 17 (16 pasan a resolver el fondo).
