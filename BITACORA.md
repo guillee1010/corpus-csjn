@@ -21919,3 +21919,29 @@ Constancia de método (asistente): antes de leer los 11 fallos presentó 347_p14
 **Commits:** 1 (parser, salidas, golden, sello y documentación).
 
 **Corrida del operador sobre la rama (26/12/2026, parser 47.15):** 15 PASS. κ contra sjconsulta 0,9891 [0,9837; 0,9935], 2.491 fallos y 10.356 posiciones, igual que con la 47.14, y la cobertura también. Los cuatro CSV de validación cambian solo en el encabezado y se suben copiados de su disco. El brazo de posiciones (`kappa_sjconsulta_posiciones.py`) no se corrió.
+
+---
+
+## H247 — El voto dicho dentro del voto común (2026-12-26)
+
+**Objetivo:** decidir D13 (B179). Hay fallos en que un juez firma el voto común y en el texto se remite a su voto o a su disidencia en un precedente.
+
+### H247-01 — La lectura
+
+El operador pidió leer los dos fallos en cada caso, porque la disidencia puede coincidir o no en el resultado. Se leyeron los 38 de H244.
+
+- El verbo no alcanza. En Longobardi (330:5345) los disidentes también revocan, pero mandan pagar los dólares y la mayoría manda compartir el esfuerzo.
+- Cartocor (330:1718), lectura del operador: Argibay se remite a su disidencia y concurre. En Unilever (328:3340) sostenía la incompetencia federal, que es lo que la mayoría confirma en Cartocor.
+- "Por mayoría" o "la mayoría del Tribunal" aparece en 15 de los 19 fallos en que alguno de estos jueces se aparta, y en 2 de los 18 en que coinciden. Acompaña al desacuerdo y no lo prueba.
+
+### H247-02 — Decisión
+
+El operador señaló que el parser puede encontrar la frase y no puede saber si es una disidencia, y que con poder encontrarlos alcanza. Queda una columna, `remision_en_texto`. Se había armado otra con la posición leída y un candado; se descartaron.
+
+La fórmula encontró 7 fallos que faltaban. Constancia de método (asistente): 332_p2108 estaba en la superficie desde H224 y se había descartado porque la firma ya traía otras posiciones; nadie miró a Petracchi y Maqueda.
+
+### H247 — Estado final
+
+- Parser v48.0, CODEBOOK 5.18. Golden y manifest regenerados en el clon de trabajo.
+- D13 tomada. D15 (c) con recomendación, sin decisión. B215 nueva: el dispositivo numerado se corta en el punto 1 en 330_p2361 y 330_p2414.
+- Pendiente del operador: candados en su disco.

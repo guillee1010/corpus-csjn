@@ -39,7 +39,6 @@ _meta/dataverse/README.md,parser,47.0,Figures computed at parser v47.0 (H244),te
 _meta/dataverse/README.md,parser,47.0,computed at parser v47.0 (CODEBOOK,texto de la V6 publicada
 _meta/dataverse/README.md,parser,47.0,Version 6.0 is produced with parser v47.0,texto de la V6 publicada
 CODEBOOK.md,parser,47.1,parser v47.1 starts four rulings,historia de la versión 5.3 del CODEBOOK
-CODEBOOK.md,parser,47.2,Re-read on parser v47.2 (H244),relectura de B179 hecha con la v47.2 (H244-18)
 CODEBOOK.md,parser,47.2,parser v47.2 reads dates whose day carries,historia de la versión 5.4 del CODEBOOK
 CODEBOOK.md,parser,47.3,Since parser v47.3 the 14 positions the volume,desde qué versión se aplican las correcciones de B198 (H244-22)
 CODEBOOK.md,parser,47.3,"Since parser v47.3 (H244-22, B198)",desde qué versión se aplican las correcciones de B198 (H244-22)
@@ -59,3 +58,8 @@ CODEBOOK.md,parser,47.13,since parser v47.13 (B188),§11 item 19 (B188)
 CODEBOOK.md,parser,47.14,parser v47.14 reads the operative,historia de la versión 5.16 del CODEBOOK
 CODEBOOK.md,parser,47.14,to the end of the ruling up to parser v47.14,wc_votos hasta la 47.14 (H246)
 CODEBOOK.md,parser,47.14,complete since parser v47.15; up to v47.14,ámbito voto de normas hasta la 47.14 (H246)
+CODEBOOK.md,parser,47.15,"and, since parser v47.15 (H246)",word_count sin epílogo (H246)
+CODEBOOK.md,parser,47.15,"ictamen* and, since parser v47.15,",wc_mayoria sin epílogo (H246)
+CODEBOOK.md,parser,47.15,in full since parser v47.15 (H246),texto_voto completo (H246)
+CODEBOOK.md,parser,47.15,complete since parser v47.15;,ámbito voto de normas (H246)
+CODEBOOK.md,parser,47.15,the schema; parser v47.15 publishes,historia de la versión 5.17 del CODEBOOK
