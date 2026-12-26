@@ -22047,3 +22047,9 @@ Al revisar los conteos apareció que la zona sumario aporta un 16 % estimado de 
 - B217 en validación, D11 tomada, M81 diseñada.
 - **Sigue:** la extensión (B024), las dos columnas del dictamen (M81), materia contra secretaría (M80) y vía contra tipo de recurso (M23).
 - Pendiente del operador: candados en su disco.
+
+### H250-04 — La extensión sin los sumarios
+
+El operador preguntó por qué la extensión medía distinto entre años, si sjconsulta no tiene conteo de palabras. La diferencia era del parser: en los tomos viejos marcaba los sumarios del editor como `sumario` y los contaba, y en los nuevos como resto del caso anterior y los descontaba. PoC sobre una copia, OK del operador y parser 49.2. La mediana por fallo baja de 706 a 436, y en el tomo 329 de 551 a 216. El operador no usó todavía estas cifras en ningún texto. Detalle en B024.
+
+Estado final: parser v49.2, CODEBOOK 5.22, golden y manifest regenerados. B024 en validación. Siguen las dos columnas del dictamen (M81), materia contra secretaría (M80) y vía contra tipo de recurso (M23).

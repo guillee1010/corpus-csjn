@@ -69,3 +69,5 @@ CODEBOOK.md,parser,49.0,"Since parser v49.0 (H248, B215)",por_ello_text con todo
 CODEBOOK.md,parser,49.0,and parser v49.0 (H248) for the other rows,§9.1 κ calculados en H248
 CODEBOOK.md,parser,49.0,the schema; parser v49.0 publishes,historia de la versión 5.19 del CODEBOOK
 CODEBOOK.md,parser,49.0,"Up to parser v49.0, 94 rulings",dictamen_presente (H250)
+CODEBOOK.md,parser,49.1,**Counts up to parser v49.1 also,word_count con sumarios (H250)
+CODEBOOK.md,parser,49.1,the schema; parser v49.1 also reads,historia de la versión 5.21 del CODEBOOK
