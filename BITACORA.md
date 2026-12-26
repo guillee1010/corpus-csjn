@@ -21917,3 +21917,5 @@ Constancia de método (asistente): antes de leer los 11 fallos presentó 347_p14
 - Pendiente del operador: candados y κ contra sjconsulta en su disco. No debería moverse, porque ninguna posición ni fecha cambió.
 
 **Commits:** 1 (parser, salidas, golden, sello y documentación).
+
+**Corrida del operador sobre la rama (26/12/2026, parser 47.15):** 15 PASS. κ contra sjconsulta 0,9891 [0,9837; 0,9935], 2.491 fallos y 10.356 posiciones, igual que con la 47.14, y la cobertura también. Los cuatro CSV de validación cambian solo en el encabezado y se suben copiados de su disco. El brazo de posiciones (`kappa_sjconsulta_posiciones.py`) no se corrió.

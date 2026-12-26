@@ -1,4 +1,4 @@
-# generado 2026-12-21T06:15Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.3 · cruce_sjconsulta v0.8 · boot 2000 seed 42
+# generado 2026-12-26T05:27Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.3 · cruce_sjconsulta v0.9 · boot 2000 seed 42
 periodo,fallos_corpus,comparado,sj_sin_votos,conjueces,misma_pagina,corpus_sin_posiciones,sin_par_en_sj,prop_comparados
 2006-2014,3123,234,2293,2,0,0,594,0.0749
 2015-2021,1791,1534,230,8,0,0,19,0.8565
