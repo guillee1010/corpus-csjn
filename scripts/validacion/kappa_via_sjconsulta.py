@@ -19,7 +19,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.1"
+__version__ = "0.2"  # H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
 
 RAIZ = Path(__file__).resolve().parents[2]
 VIA = {
@@ -61,6 +61,8 @@ def main():
     tipo = {c: r["recurso_tipo_sj"] for c, r in sj.items() if r["recurso_tipo_sj"]}
     ejes = {
         "via_recurso": [(rec[c]["via_recurso"], VIA[t]) for c, t in tipo.items() if t in VIA],
+        "via_sin_supuestas": [(rec[c]["via_recurso"], VIA[t]) for c, t in tipo.items()
+                              if t in VIA and rec[c]["via_fuente"] != "queja"],
         "es_queja": [(rec[c]["es_queja"] == "1", t in QUEJA) for c, t in tipo.items() if t in VIA or t in QUEJA],
     }
     filas = []

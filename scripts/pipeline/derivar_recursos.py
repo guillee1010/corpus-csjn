@@ -65,7 +65,7 @@ from clasificador_via import via_recurso, completar_via, acceso_mixto, __version
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
 from clasificador_causa import causa_inadmisibilidad, __version__ as CAUSA_VER
 
-__version__ = "0.7"  # H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "0.8"  # H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
@@ -94,11 +94,12 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     # vía recursiva (v0.2): dispositivo + considerando, primacía del ordinario
     v = df.apply(lambda r: via_recurso(r["por_ello_text"], r["considerando_text"]), axis=1)
     # v0.7: los vacíos se completan con el epílogo, la carátula y es_queja (clasificador_via 0.2)
-    out["via_recurso"] = [
-        completar_via(t[0], pe, ep, f"{cu} {ci}", q == "1", o == "1") if tipo == "fallo" else t[0]
+    completas = [
+        completar_via(t[0], pe, ep, f"{cu} {ci}", q == "1", o == "1") if tipo == "fallo" else (t[0], "")
         for t, pe, ep, cu, ci, q, o, tipo in zip(
             v, df["por_ello_text"], df["epilogo_text"], df["case_name_cuerpo"], df["case_name_indice"],
             df["es_queja"], df["is_originaria"], df["tipo_entrada"])]
+    out["via_recurso"] = [via for via, _ in completas]
     out["multi_recurso"] = v.map(lambda t: "si" if t[1] else "no")
 
     # es_revision_fondo (M26 v0.3 + B136 H169): GATE derivado de caseDisposition + guards;
@@ -129,6 +130,7 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     out["es_queja"] = df.get("es_queja", "")
     out["acceso_mixto"] = [acceso_mixto(q == "1", pe, ep)
                            for q, pe, ep in zip(df["es_queja"], df["por_ello_text"], df["epilogo_text"])]
+    out["via_fuente"] = [fuente for _, fuente in completas]
     return out
 
 def main():

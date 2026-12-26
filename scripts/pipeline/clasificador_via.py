@@ -29,7 +29,7 @@ completar_via() y acceso_mixto(); via_recurso(), que lee el fallo, no cambió.
 import re
 from clasificador_disposicion import norm   # normalizador compartido (\xad-aware v1.01)
 
-__version__ = "0.2"  # H250 (M23, D24): completar_via() llena los vacíos y separa el salto de instancia; acceso_mixto(). Medido contra el tipo de recurso de sjconsulta. 0.1: H120
+__version__ = "0.3"  # H250 (M23): completar_via() devuelve también de dónde salió la vía. 0.2: H250 (M23, D24): completar_via() llena los vacíos y separa el salto de instancia; acceso_mixto(). Medido contra el tipo de recurso de sjconsulta. 0.1: H120
 
 RE_ORD_AP = re.compile(r"recursos?\s+ordinarios?\s+de\s+apelaci[oó]n", re.I)  # frase canónica
 RE_EXT    = re.compile(r"recursos?\s+extraordinarios?", re.I)
@@ -68,21 +68,30 @@ RE_PE_CONC  = re.compile(r"recursos?\s+extraordinarios?\s+concedid|mal\s+concedi
 
 
 def completar_via(via, por_ello, epilogo, caratula, es_queja, es_originaria):
-    """Vía publicada: la que se lee en el fallo, y si falta, la que surge de otra fuente.
+    """(vía publicada, de dónde salió). La que se lee en el fallo y, si falta, la de otra fuente.
+
+    fuente: `fallo` y `epilogo` son lecturas del tomo; `extradicion` sale de la ley; `queja`
+    es un supuesto; `` si no hay vía.
 
     El salto de instancia es una forma del extraordinario (art. 257 bis CPCCN) con valor
     propio. La extradición llega siempre por recurso ordinario (ley 24.767, art. 33). La
     queja sin otra seña es por extraordinario denegado: la de un ordinario se nombra."""
     ep = norm(epilogo)
-    if RE_SALTO.search(ep) or RE_SALTO.search(norm(por_ello)):
-        return "salto_de_instancia"
+    if RE_SALTO.search(norm(por_ello)):
+        return "salto_de_instancia", "fallo"
+    if RE_SALTO.search(ep):
+        return "salto_de_instancia", "epilogo"
     if via or es_originaria:
-        return via
-    if RE_EXTRAD.search(norm(caratula)) or RE_EP_ORD.search(ep):
-        return "recurso_ordinario"
-    if es_queja or RE_EP_EXT.search(ep):
-        return "recurso_extraordinario"
-    return ""
+        return via, "fallo" if via else ""
+    if RE_EP_ORD.search(ep):
+        return "recurso_ordinario", "epilogo"
+    if RE_EXTRAD.search(norm(caratula)):
+        return "recurso_ordinario", "extradicion"
+    if RE_EP_EXT.search(ep):
+        return "recurso_extraordinario", "epilogo"
+    if es_queja:
+        return "recurso_extraordinario", "queja"
+    return "", ""
 
 
 def acceso_mixto(es_queja, por_ello, epilogo):

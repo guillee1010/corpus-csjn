@@ -26,7 +26,7 @@ Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publ
 - **Eje de mérito (SCDB-equivalente):** `is_merit_decision` — si la Corte revisó el fondo — derivado del gate del clasificador como fuente única, con `is_originaria` como rama propia.
 - **Eje de disposición:** `disposicion` (multiclass fino: revoca, confirma, deja sin efecto, nulidad, no-fondo, no-revisión, etc.).
 - **Eje de admisibilidad / gatekeeping:** `admisibilidad` (admite / inadmite / no aplica) y `causa_inadmisibilidad` (vocabulario controlado: por qué la Corte no entra al fondo).
-- **Vía y queja:** `via_recurso` (extraordinario / ordinario / salto de instancia), `es_queja`, `acceso_mixto`, `queja_resultado`.
+- **Vía y queja:** `via_recurso` (extraordinario / ordinario / salto de instancia), `via_fuente` (de dónde sale), `es_queja`, `acceso_mixto`, `queja_resultado`.
 - **Cuestión federal, materia, partes:** `tipo_cuestion_federal`; `materia` inferida; recurrente/recurrido y sus roles; tribunal de origen; fecha; y zonas de texto (dictamen, considerandos, parte dispositiva, firma).
 
 El objetivo metodológico es producir el equivalente argentino del [Supreme Court Database (SCDB)](http://scdb.wustl.edu/) para análisis cuantitativo de patrones de decisión de la CSJN.
@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.075
 - **Manifiesto:** `_manifest.json` sella 71 artefactos `[CLEAN]` (sello H250 sobre el dataset de parser v49.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.0` · derivar_recursos `0.7` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.2` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.14` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `49.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `5.0` · derivar_recursos `0.8` · derivar_dictamen `1.0` · clasificador_disposicion `1.19` · clasificador_via `0.3` · clasificador_admision `0.2` · clasificador_causa `0.5` · generar_manifiesto `1.14` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -138,13 +138,13 @@ corpus-csjn/
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
 │   │   ├── derivar_materia.py         ← materia inferida (v5.0)
-│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.7)
+│   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v0.8)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.19, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.2, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.5, librería)
-│   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.2, librería)
+│   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.14)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
