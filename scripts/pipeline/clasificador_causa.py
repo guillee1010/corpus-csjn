@@ -224,13 +224,14 @@ _RESIDUAL_CONSIDERANDO = (
         r"(?:comparte|hace\s+suy[oa]s?)\b[^.]{0,120}(?:fundamentos|consideraciones|conclusiones)[^.]{0,120}(?:dictamen|procurador)|"
         r"encuentran\s+adecuada\s+respuesta\s+en\s+el\s+dictamen")),
     # enjuiciamiento de magistrados: fórmula fija, va antes porque el fallo repasa otras reglas
-    ("SIN_CUESTION_FEDERAL", _c(r"no\s+hay\s+materia\s+federal|s[oó]lo\s+cuando\s+se\s+acredita\s+la\s+violaci[oó]n\s+del\s+debido\s+proceso")),
+    ("SIN_CUESTION_FEDERAL", _c(r"no\s+hay\s+materia\s+federal|vicios\s+de\s+fundamento\s+que\s+susciten\s+cuesti[oó]n\s+federal|s[oó]lo\s+cuando\s+se\s+acredita\s+la\s+violaci[oó]n\s+del\s+debido\s+proceso")),
     ("RECURRENTE_PROFUGO", _c(r"\bpr[oó]fug[oa]\b[^.]{0,120}(?:obsta|jurisprudencia)")),
     ("FALTA_FIRMA_O_PERSONERIA", _c(
         r"firmad\w+\s+[uú]nicamente\s+por\s+el\s+letrado|solo\s+cuenta\s+con\s+la\s+firma\s+del\s+letrado|"
         r"acto\s+jur[ií]dico\s+inexistente|requisito\s+esencial,?\s+como\s+es\s+la\s+firma|"
-        r"ratifica\w+\s+(?:de\s+)?la\s+gesti[oó]n|como\s+gestora?\s+procesal|designe\s+nuevo\s+apoderado")),
-    ("PAGO_SIN_RESERVA", _c(r"(?:renuncia|desistimiento)\s+(?:o\s+desistimiento\s+)?t[aá]cit[oa]\s+de(?:l|\s+su)\s+recurso")),
+        r"ratifica\w+\s+(?:de\s+)?la\s+gesti[oó]n|como\s+gestora?\s+procesal")),
+    ("DESISTIMIENTO", _c(r"tener\s+por\s+desistida\s+la\s+presente\s+queja")),
+    ("PAGO_SIN_RESERVA", _c(r"t[aá]citamente\s+desistida|(?:renuncia|desistimiento)\s+(?:o\s+desistimiento\s+)?t[aá]cit[oa]\s+de(?:l|\s+su)\s+recurso")),
     ("INTERPOSICION_INCORRECTA", _c(
         r"inv[aá]lida\s+la\s+presentaci[oó]n\s+del\s+escrito\s+que\s+se\s+haga\s+ante\s+los\s+tribunales|"
         r"tal\s+defecto\s+no\s+se\s+suple\s+con\s+la\s+ulterior|susceptible\s+de\s+ser\s+deducido\s+por\s+medio\s+postal")),
@@ -246,7 +247,7 @@ _RESIDUAL_CONSIDERANDO = (
         r"(?:requerimiento\s+de\s+la\s+previsi[oó]n\s+presupuestaria|acordada\s+47/91)[^.]{0,200}(?:no\s+es\s+id[oó]nea|caducidad|quinto\s+d[ií]a)|"
         r"(?:no\s+cumpli[oó]\s+con\s+el|dejar\s+de\s+lado\s+la\s+exigencia\s+del)\s+dep[oó]sito|caducidad\s+autom[aá]tica\s+del\s+acogimiento")),
     ("FUERA_DE_TERMINO", _c(
-        r"(?:recurso|remedio|queja|apelaci[oó]n)[^.]{0,220}(?:extempor[aá]ne\w+|(?:vencid|fenecid)\w+\s+el\s+(?:plazo|t[eé]rmino)|fuera\s+(?:de|del)\s+(?:plazo|t[eé]rmino))|"
+        r"inadmisible\s+por\s+extempor[aá]ne|(?:recurso|remedio|queja|apelaci[oó]n)[^.]{0,220}(?:extempor[aá]ne\w+|(?:vencid|fenecid)\w+\s+el\s+(?:plazo|t[eé]rmino)|fuera\s+(?:de|del)\s+(?:plazo|t[eé]rmino))|"
         r"plazo[^.]{0,200}(?:hab[ií]a\s+(?:vencido|expirado)|perentorio\s+y\s+no\s+se\s+interrumpe)")),
     ("SALTO_DE_INSTANCIA_SIN_REQUISITOS", _c(r"(?:recurso\s+(?:extraordinario\s+)?por\s+salto\s+de\s+instancia|art[^ ]*\s+257\s+bis)")),
     ("RECURSO_CONDICIONADO", _c(
@@ -262,17 +263,19 @@ _RESIDUAL_CONSIDERANDO = (
         r"sentencias\s+incompletas|resolu(?:ci[oó]n\s+de|ver)\s+la\s+causa\s+por\s+partes|fraccionamiento\s+de\s+su\s+jurisdicci[oó]n|falta\s+de\s+sentencia\s+definitiva|"
         r"carece\s+de\s+(?:la\s+mencionada\s+calidad|car[aá]cter\s+de\s+sentencia\s+definitiva)|improcedente\s+—por\s+prematuro—")),
     ("SUPERIOR_TRIBUNAL_DE_LA_CAUSA", _c(
-        r"no\s+se\s+dirige\s+contra\s+la\s+sentencia\s+(?:dictada\s+por\s+el|del)\s+(?:tribunal\s+superior|superior\s+tribunal)|"
+        r"recaudo\s+formal\s+de\s+superior\s+tribunal|no\s+se\s+dirige\s+contra\s+la\s+sentencia\s+(?:dictada\s+por\s+el|del)\s+(?:tribunal\s+superior|superior\s+tribunal)|"
         r"pronunciamiento\s+final\s+dictado\s+por\s+el\s+superior\s+tribunal|car[aá]cter\s+de\s+tribunal\s+intermedio|"
         r"recurso\s+pertinente\s+ante\s+el\s+tribunal\s+intermedio|radicaci[oó]n\s+de\s+los\s+autos\s+en\s+el\s+tribunal\s+casatorio")),
     ("FALTA_GRAVAMEN", _c(r"afectar\s+en\s+forma\s+personal|no\s+se\s+advierte\s+el\s+gravamen|resultan\s+meramente\s+conjeturales")),
     ("FALTA_FUNDAMENTACION_AUTONOMA", _c(
-        r"no\s+(?:refuta|rebat[ei]|controvierte)n?\s+(?:todos|los\s+(?:motivos|argumentos|fundamentos))|no\s+ha\s+sido\s+adecuadamente\s+rebatid|carece\s+de\s+(?:la\s+debida\s+)?fundamentaci[oó]n\s+suficiente|"
+        r"no\s+(?:refut[aó]|rebat[ei]|controvierte)n?\s+(?:todos|los\s+(?:motivos|argumentos|fundamentos)|el\s+fundamento)|omitido\s+refutar|"
+        r"debe\s+rebatir\s+todos\s+y\s+cada\s+uno|exigencia\s+de\s+precisar\s+y\s+demostrar|omisi[oó]n\s+argumentativa|requisitos\s+m[ií]nimos\s+de\s+desarrollo\s+argumentativo|no\s+ha\s+sido\s+adecuadamente\s+rebatid|carece\s+de\s+(?:la\s+debida\s+)?fundamentaci[oó]n\s+suficiente|"
         r"no\s+satisfacen?\s+(?:el|los)\s+(?:requisitos?|recaudos?)\s+(?:legal\s+previsto|de\s+fundamentaci[oó]n)|cr[ií]tica\s+(?:prolija|concreta\s+y\s+razonada)")),
     ("CASO_NO_JUSTICIABLE", _c(r"no\s+constituye\s+una\s+cuesti[oó]n\s+justiciable|declaraci[oó]n\s+general\s+y\s+directa\s+de\s+inconstitucionalidad")),
     ("SIN_CUESTION_FEDERAL", _c(
         r"no\s+hay\s+materia\s+federal|autoridad\s+ejercida\s+en\s+nombre\s+de\s+la\s+naci[oó]n|resoluci[oó]n\s+contraria\s+al\s+derecho\s+federal\s+invocado|(?:no\s+guardan|carecen\s+de)\s+relaci[oó]n\s+directa|no\s+se\s+advierte\s+un\s+caso\s+de\s+arbitrariedad|"
         r"n[ií]tida,\s+inequ[ií]voca\s+y\s+concluyente|fundamentos\s+de\s+hecho\s+y\s+de\s+derecho\s+no\s+federal|"
+        r"cuesti[oó]n\s+de\s+[ií]ndole\s+procesal|sin\s+que\s+se\s+observen\s+razones\s+que\s+tornen\s+arbitraria|"
         r"cuestiones\s+de\s+(?:hecho|derecho)[^.]{0,80}(?:com[uú]n|procesal|no\s+federal|local)|equivocaci[oó]n\s+(?:del\s+pronunciamiento\s+)?[^.]{0,30}tan\s+grosera|"
         r"hecho\s+y\s+prueba\s+y\s+de\s+derecho\s+procesal|conducen\s+al\s+examen\s+de\s+los\s+hechos|no\s+tiene\s+el\s+car[aá]cter\s+que\s+le\s+atribuy[oó]\s+el\s+a\s+quo|derecho\s+p[uú]blico\s+local|interpretaci[oó]n\s+de\s+normas\s+locales|sin\s+incurrir\s+en\s+arbitrariedad|resuelta\s+sin\s+arbitrariedad|vicios\s+de\s+fundamento\s+que\s+susciten\s+cuesti[oó]n\s+federal")),
     ("REMITE_PRECEDENTE", _c(

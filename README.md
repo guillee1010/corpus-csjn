@@ -76,15 +76,15 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 2.984 (50,6 %) · `sin_marcador` 1472 (25,0 %) · `inadmite` 853 (14,5 %) · `no_aplica` 585 (9,9 %).
+`admisibilidad`: `admite` 2.986 (50,7 %) · `sin_marcador` 1471 (25,0 %) · `inadmite` 852 (14,5 %) · `no_aplica` 585 (9,9 %).
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
-`ART_280` 226 · `INADMISIBLE_REMITE_DICTAMEN` 152 · `CUESTION_ABSTRACTA` 96 · `FALTA_SENTENCIA_DEFINITIVA` 53 · `SIN_CUESTION_FEDERAL` 41 · `ACORDADA_4_2007` 36 · `FALTA_FUNDAMENTACION_AUTONOMA` 34 · `QUEJA_IMPROCEDENTE` 24 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 21 · `FUERA_DE_TERMINO` 21 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 19 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `FALTA_FIRMA_O_PERSONERIA` 12 · `DESISTIMIENTO` 11 · `INTERPOSICION_INCORRECTA` 10 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 8 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 8 · `PAGO_SIN_RESERVA` 7 · `RECURRENTE_PROFUGO` 5 · `REMITE_PRECEDENTE` 5 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 5 · `RECURSO_CONDICIONADO` 4 · `FALTA_GRAVAMEN` 3 · `CASO_NO_JUSTICIABLE` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
+`ART_280` 226 · `INADMISIBLE_REMITE_DICTAMEN` 152 · `CUESTION_ABSTRACTA` 95 · `FALTA_SENTENCIA_DEFINITIVA` 52 · `SIN_CUESTION_FEDERAL` 43 · `FALTA_FUNDAMENTACION_AUTONOMA` 39 · `ACORDADA_4_2007` 36 · `QUEJA_IMPROCEDENTE` 24 · `FUERA_DE_TERMINO` 22 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 20 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 12 · `DESISTIMIENTO` 12 · `FALTA_FIRMA_O_PERSONERIA` 11 · `INTERPOSICION_INCORRECTA` 10 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 8 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 8 · `PAGO_SIN_RESERVA` 8 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 4 · `FALTA_GRAVAMEN` 3 · `CASO_NO_JUSTICIABLE` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
 
-`INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 239 que rechazaban un recurso dan una razón y los otros 245 no eran rechazos de un recurso.
+`INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 245 que rechazaban un recurso dan una razón o remiten a un dictamen o precedente que la da. Los otros 239 no eran rechazos de un recurso.
 
-Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**853** casos, 14,5 %; se cumple en los 5.894).
+Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite` (**852** casos, 14,5 %; se cumple en los 5.894).
 
 ### Vía y queja
 

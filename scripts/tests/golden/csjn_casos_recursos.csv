@@ -1415,7 +1415,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 330_p2081,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0,,fallo
 330_p2090,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 330_p2093,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
-330_p2101,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0,,fallo
+330_p2101,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,0,,fallo
 330_p2112,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0,,fallo
 330_p2115,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 330_p2122,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
@@ -2312,7 +2312,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 332_p807,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
 332_p810,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
 332_p813,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
-332_p818,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_SENTENCIA_DEFINITIVA,1,no,fallo
+332_p818,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,SIN_CUESTION_FEDERAL,1,no,fallo
 332_p820,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 332_p826,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 332_p830,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,1,no,fallo
@@ -2847,7 +2847,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 334_p396,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 334_p398,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 334_p405,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
-334_p417,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1,no,fallo
+334_p417,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,PAGO_SIN_RESERVA,1,no,fallo
 334_p419,no_fondo,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,1,no,fallo
 334_p427,revoca,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,queja
 334_p434,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
@@ -3023,7 +3023,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 337_p133,confirma,no,recurrente_pierde,recurso_ordinario,no,si,admite,,0,,fallo
 337_p149,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 337_p154,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,1,no,fallo
-337_p166,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,REMITE_PRECEDENTE,0,,fallo
+337_p166,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,0,,fallo
 337_p179,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 337_p191,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 337_p196,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
@@ -3215,7 +3215,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 338_p699,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 338_p706,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,CUESTION_ABSTRACTA,1,no,fallo
 338_p711,nulidad_concesion,no,no_aplica,recurso_extraordinario,si,no,sin_marcador,,0,,fallo
-338_p714,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1,no,fallo
+338_p714,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,SIN_CUESTION_FEDERAL,1,no,fallo
 338_p716,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 338_p724,no_fondo,no,no_aplica,recurso_ordinario,si,si,inadmite,RECURSO_ORDINARIO_DESIERTO,0,,fallo
 338_p748,no_revision_competencia,no,no_aplica,,no,no,no_aplica,,0,,
@@ -3652,7 +3652,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 340_p88,nulidad,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 340_p93,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 340_p95,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
-340_p98,no_fondo,no,no_aplica,salto_de_instancia,no,no,sin_marcador,,0,,epilogo
+340_p98,no_fondo,no,no_aplica,salto_de_instancia,no,no,inadmite,SALTO_DE_INSTANCIA_SIN_REQUISITOS,0,,epilogo
 340_p101,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 340_p103,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 340_p113,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,ART_280,1,no,fallo
@@ -3745,7 +3745,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 340_p711,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 340_p722,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 340_p724,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
-340_p725,confirma,no,recurrente_pierde,recurso_extraordinario,no,no,inadmite,CUESTION_ABSTRACTA,1,si,fallo
+340_p725,confirma,no,recurrente_pierde,recurso_extraordinario,no,no,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,1,si,fallo
 340_p729,no_revision_competencia,no,no_aplica,,no,no,no_aplica,,0,,
 340_p732,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
 340_p734,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
@@ -3934,7 +3934,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 341_p215,nulidad_concesion,no,no_aplica,recurso_extraordinario,si,no,sin_marcador,,0,,fallo
 341_p218,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 341_p221,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,CUESTION_ABSTRACTA,0,,fallo
-341_p223,no_fondo,no,no_aplica,recurso_ordinario,si,no,inadmite,RECURSO_ORDINARIO_SIN_REQUISITOS,0,,fallo
+341_p223,no_fondo,no,no_aplica,recurso_ordinario,si,no,admite,,0,,fallo
 341_p235,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_REMITE_DICTAMEN,1,no,queja
 341_p242,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
 341_p247,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,si,si,admite,,0,,fallo
@@ -4319,7 +4319,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 342_p1644,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 342_p1652,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,si,si,admite,,1,no,fallo
 342_p1659,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,sin_marcador,,0,,fallo
-342_p1660,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0,,fallo
+342_p1660,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,SIN_CUESTION_FEDERAL,0,,fallo
 342_p1665,nulidad,no,recurrente_gana,recurso_extraordinario,no,no,admite,,1,no,fallo
 342_p1735,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 342_p1747,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,si,no,admite,,1,si,fallo
@@ -4515,7 +4515,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 343_p1246,no_fondo,no,no_aplica,salto_de_instancia,no,no,inadmite,SALTO_DE_INSTANCIA_SIN_REQUISITOS,0,,fallo
 343_p1247,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 343_p1254,no_revision_procesal,no,no_aplica,,no,no,inadmite,CADUCIDAD_INSTANCIA,0,,
-343_p1259,no_revision_demanda,no,no_aplica,recurso_extraordinario,no,si,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0,,fallo
+343_p1259,no_revision_demanda,no,no_aplica,recurso_extraordinario,no,si,admite,,0,,fallo
 343_p1277,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_REMITE_DICTAMEN,1,no,queja
 343_p1281,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 343_p1307,confirma,no,recurrente_pierde,recurso_ordinario,no,si,admite,,0,,epilogo
@@ -4579,7 +4579,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 343_p1871,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,CUESTION_ABSTRACTA,1,no,fallo
 343_p1894,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,1,no,fallo
 343_p1910,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo
-343_p1914,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,SIN_CUESTION_FEDERAL,0,,fallo
+343_p1914,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,0,,fallo
 343_p1923,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,
 343_p1929,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,SIN_CUESTION_FEDERAL,0,,fallo
 343_p1932,confirma,no,recurrente_pierde,recurso_ordinario,no,si,admite,,0,,epilogo
@@ -4768,7 +4768,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 344_p1685,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 344_p1695,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 344_p1701,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
-344_p1703,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,1,no,fallo
+344_p1703,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,1,no,fallo
 344_p1711,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 344_p1716,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,si,si,admite,,1,no,fallo
 344_p1744,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
@@ -5158,7 +5158,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 346_p47,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 346_p48,no_fondo,no,no_aplica,,no,no,no_aplica,,0,,
 346_p56,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
-346_p57,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,FALTA_FIRMA_O_PERSONERIA,1,no,queja
+346_p57,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,DESISTIMIENTO,1,no,queja
 346_p58,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 346_p73,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
 346_p74,no_fondo,no,no_aplica,,no,no,sin_marcador,,0,,
@@ -5532,7 +5532,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 347_p1386,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 347_p1396,no_fondo,no,no_aplica,recurso_extraordinario,si,no,inadmite,ART_280,1,no,fallo
 347_p1403,revoca,no,recurrente_gana,recurso_extraordinario,si,si,admite,,1,si,fallo
-347_p1434,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_SIN_CAUSAL_EXPLICITA,0,,fallo
+347_p1434,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,0,,fallo
 347_p1446,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 347_p1463,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 347_p1471,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
@@ -5746,7 +5746,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 348_p1097,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,ART_280,0,,fallo
 348_p1104,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 348_p1109,no_revision_procesal,no,no_aplica,recurso_extraordinario,si,no,inadmite,ART_280,0,,fallo
-348_p1130,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,0,,fallo
+348_p1130,no_revision_procesal,no,no_aplica,recurso_extraordinario,no,no,inadmite,FUERA_DE_TERMINO,0,,fallo
 348_p1133,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,INADMISIBLE_REMITE_DICTAMEN,1,no,queja
 348_p1149,revoca,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo
 348_p1152,nulidad,si,recurrente_gana,recurso_extraordinario,no,no,admite,,1,no,fallo

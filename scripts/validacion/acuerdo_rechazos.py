@@ -3,8 +3,8 @@
 
 `lectura_rechazos_484.csv` guarda qué decide cada uno de los 484 fallos que hasta
 clasificador_causa 0.5 salían como INADMISIBLE_SIN_CAUSAL_EXPLICITA. Se leyó la parte resolutiva
-de todos y el tramo final del razonamiento de los que rechazan un recurso (los dudosos, con más
-texto; están marcados en `duda`). La lectura la hizo Claude y el operador fijó el criterio.
+de todos y el tramo final del razonamiento de los que rechazan un recurso (los 27 dudosos,
+enteros; en `duda` quedan los 4 que rechazan en la parte resolutiva y resuelven en los considerandos). La lectura la hizo Claude y el operador fijó el criterio.
 
 Los detectores se escribieron mirando esta misma lectura, así que el acuerdo mide ajuste y NO
 generalización. El control independiente es el segundo cuadro: el sentido de la decisión que carga

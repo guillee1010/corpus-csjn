@@ -17,7 +17,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 329_p19,inadmite,RECURSO_CONDICIONADO,,
 329_p1933,inadmite,RECURSO_ORDINARIO_DESIERTO,,
 329_p1974,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
-329_p2005,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Dice “inadmisible” pero trata la prescripción
+329_p2005,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Dice “inadmisible” y resuelve la cuestión de la prescripción
 329_p2043,sin_marcador,,INCIDENCIA,
 329_p2060,inadmite,SIN_CUESTION_FEDERAL,,
 329_p2063,inadmite,INTERPOSICION_INCORRECTA,,
@@ -38,9 +38,9 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 329_p2719,no_aplica,,INSTANCIA_ORIGINARIA,
 329_p2726,no_aplica,,INSTANCIA_ORIGINARIA,
 329_p2731,sin_marcador,,INCIDENCIA,
-329_p2908,inadmite,SIN_CUESTION_FEDERAL,,Descarta la negligencia por falta de prueba. Podría ser fondo
+329_p2908,inadmite,SIN_CUESTION_FEDERAL,,
 329_p2910,sin_marcador,,NO_ES_UN_RECURSO,
-329_p3027,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,También refuta lo dicho sobre el recurso local
+329_p3027,inadmite,SIN_CUESTION_FEDERAL,,
 329_p3053,inadmite,DEPOSITO_PREVIO,,
 329_p3121,inadmite,RECURRENTE_PROFUGO,,
 329_p3184,no_aplica,,INSTANCIA_ORIGINARIA,
@@ -126,7 +126,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 330_p182,sin_marcador,,INCIDENCIA,
 330_p1893,inadmite,RECURSO_ORDINARIO_SIN_REQUISITOS,,
 330_p1925,sin_marcador,,INCIDENCIA,
-330_p2101,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Dice “improcedente” pero trata los agravios
+330_p2101,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 330_p2321,inadmite,SUPERINTENDENCIA,,
 330_p2444,sin_marcador,,INCIDENCIA,
 330_p2590,inadmite,CUESTION_FEDERAL_NO_INTRODUCIDA,,
@@ -137,7 +137,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 330_p2794,inadmite,CADUCIDAD_INSTANCIA,,
 330_p287,inadmite,SIN_CUESTION_FEDERAL,,
 330_p2900,sin_marcador,,INCIDENCIA,
-330_p2999,inadmite,FUERA_DE_TERMINO,,"Rechaza por prematuro, no por tardío"
+330_p2999,inadmite,FUERA_DE_TERMINO,,
 330_p3109,no_aplica,,INSTANCIA_ORIGINARIA,
 330_p335,sin_marcador,,INCIDENCIA,
 330_p345,inadmite,SIN_CUESTION_FEDERAL,,
@@ -177,7 +177,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 330_p789,sin_marcador,,COMPETENCIA,
 330_p826,inadmite,FALTA_SENTENCIA_DEFINITIVA,,
 330_p948,inadmite,RECURSO_ORDINARIO_SIN_REQUISITOS,,
-331_p104,inadmite,FALTA_SENTENCIA_DEFINITIVA,,También falta el tribunal que decide la causa
+331_p104,inadmite,FALTA_SENTENCIA_DEFINITIVA,,
 331_p1255,admite,,HIZO_LUGAR,
 331_p1293,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 331_p1364,no_aplica,,INSTANCIA_ORIGINARIA,
@@ -195,7 +195,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 331_p419,sin_marcador,,INCIDENCIA,
 331_p422,inadmite,LAUDO_IRRECURRIBLE,,
 331_p597,inadmite,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,,
-331_p809,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,"Podría ser fondo, porque aplica “Badaro”"
+331_p809,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 331_p810,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 331_p93,sin_marcador,,INCIDENCIA,
 331_p994,no_aplica,,INSTANCIA_ORIGINARIA,
@@ -206,7 +206,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 332_p582,sin_marcador,,INCIDENCIA,
 332_p700,sin_marcador,,SUSPENDE_EL_TRAMITE,
 332_p709,inadmite,SIN_CUESTION_FEDERAL,,
-332_p818,inadmite,SIN_CUESTION_FEDERAL,,Cuestión procesal. Podría ser sentencia definitiva
+332_p818,inadmite,SIN_CUESTION_FEDERAL,,
 333_p1088,no_aplica,,INSTANCIA_ORIGINARIA,
 333_p1212,inadmite,CASO_NO_JUSTICIABLE,,
 333_p1217,inadmite,REMITE_PRECEDENTE,,
@@ -215,7 +215,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 333_p1885,inadmite,FALTA_SENTENCIA_DEFINITIVA,,
 333_p2040,inadmite,ART_280,,
 333_p327,sin_marcador,,INCIDENCIA,
-333_p690,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Desestima la queja tratando el derecho a la cobertura
+333_p690,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Desestima la queja y resuelve la cobertura
 333_p82,inadmite,RECURSO_ORDINARIO_DESIERTO,,
 333_p828,admite,,HIZO_LUGAR,
 333_p866,inadmite,SIN_CUESTION_FEDERAL,,
@@ -228,30 +228,30 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 334_p1768,admite,,HIZO_LUGAR,
 334_p1882,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 334_p259,inadmite,FALTA_SENTENCIA_DEFINITIVA,,
-334_p417,inadmite,PAGO_SIN_RESERVA,,Pagó después de deducir la queja
+334_p417,inadmite,PAGO_SIN_RESERVA,,
 334_p552,admite,,HIZO_LUGAR,
 334_p842,inadmite,RECURSO_ORDINARIO_DESIERTO,,
 334_p896,inadmite,FUERA_DE_TERMINO,,
 337_p1013,inadmite,RECURSO_ORDINARIO_SIN_REQUISITOS,,
 337_p1323,admite,,HIZO_LUGAR,
-337_p166,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
+337_p166,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 337_p590,inadmite,SIN_CUESTION_FEDERAL,,
 337_p740,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
 338_p1156,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
 338_p1442,sin_marcador,,SUSPENDE_EL_TRAMITE,
 338_p1575,sin_marcador,,INCIDENCIA,
 338_p176,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
-338_p249,inadmite,SIN_CUESTION_FEDERAL,,Fallo largo. Podría ser fondo
+338_p249,inadmite,SIN_CUESTION_FEDERAL,,
 338_p280,inadmite,SIN_CUESTION_FEDERAL,,
 338_p340,inadmite,SALTO_DE_INSTANCIA_SIN_REQUISITOS,,
 338_p505,inadmite,RECURSO_ORDINARIO_DESIERTO,,
 338_p508,sin_marcador,,INCIDENCIA,
 338_p651,sin_marcador,,RETARDO_O_DENEGACION_DE_JUSTICIA,
-338_p714,inadmite,SIN_CUESTION_FEDERAL,,Trata la inmunidad de los jueces. Podría ser fondo
+338_p714,inadmite,SIN_CUESTION_FEDERAL,,
 338_p763,inadmite,QUEJA_IMPROCEDENTE,,
 338_p765,inadmite,FALTA_FIRMA_O_PERSONERIA,,
 338_p799,inadmite,RECURSO_ORDINARIO_SIN_REQUISITOS,,
-338_p949,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Rechaza porque el organismo no tiene legitimación
+338_p949,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Desestima el recurso porque el organismo no tiene legitimación
 339_p1044,inadmite,QUEJA_IMPROCEDENTE,,
 339_p1192,sin_marcador,,INCIDENCIA,
 339_p1203,sin_marcador,,INCIDENCIA,
@@ -264,7 +264,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 339_p1311,sin_marcador,,INCIDENCIA,
 339_p1328,inadmite,QUEJA_IMPROCEDENTE,,
 339_p1341,sin_marcador,,INCIDENCIA,
-339_p1400,inadmite,SIN_CUESTION_FEDERAL,,Dice que no hubo apartamiento del fallo anterior. Podría ser fondo
+339_p1400,inadmite,SIN_CUESTION_FEDERAL,,
 339_p1417,sin_marcador,,INCIDENCIA,
 339_p1591,sin_marcador,,RETARDO_O_DENEGACION_DE_JUSTICIA,
 339_p1592,sin_marcador,,INCIDENCIA,
@@ -308,7 +308,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 340_p1388,inadmite,RECURSO_CONDICIONADO,,
 340_p1395,inadmite,DEPOSITO_PREVIO,,
 340_p1671,sin_marcador,,INCIDENCIA,
-340_p1756,inadmite,FALTA_SENTENCIA_DEFINITIVA,,Ordena medidas además de rechazar
+340_p1756,inadmite,SIN_CUESTION_FEDERAL,,
 340_p1913,inadmite,SIN_CUESTION_FEDERAL,,
 340_p1927,inadmite,SIN_CUESTION_FEDERAL,,
 340_p1965,sin_marcador,,INCIDENCIA,
@@ -318,10 +318,10 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 340_p607,inadmite,FUERA_DE_TERMINO,,
 340_p611,sin_marcador,,INCIDENCIA,
 340_p658,sin_marcador,,INCIDENCIA,
-340_p725,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,Recurso insuficiente por no impugnar la decisión posterior
+340_p725,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 340_p900,inadmite,INTERPOSICION_INCORRECTA,,
 340_p914,inadmite,SIN_CUESTION_FEDERAL,,
-340_p98,inadmite,QUEJA_IMPROCEDENTE,,También invoca el salto de instancia
+340_p98,inadmite,SALTO_DE_INSTANCIA_SIN_REQUISITOS,,
 341_p1095,sin_marcador,,INCIDENCIA,
 341_p1189,sin_marcador,,INCIDENCIA,
 341_p1191,sin_marcador,,INCIDENCIA,
@@ -350,14 +350,14 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 342_p1001,inadmite,CUESTION_FEDERAL_NO_INTRODUCIDA,,
 342_p1047,sin_marcador,,INCIDENCIA,
 342_p1170,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
-342_p1343,inadmite,SIN_CUESTION_FEDERAL,,También critica el auto de concesión. Podría ser fundamentación
+342_p1343,inadmite,SIN_CUESTION_FEDERAL,,
 342_p1490,inadmite,INTERPOSICION_INCORRECTA,,
 342_p1506,inadmite,QUEJA_IMPROCEDENTE,,
 342_p1509,sin_marcador,,INCIDENCIA,
 342_p1510,inadmite,DEPOSITO_PREVIO,,
 342_p1618,sin_marcador,,INCIDENCIA,
 342_p1659,sin_marcador,,INCIDENCIA,
-342_p1660,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Dice “inadmisible” pero trata la doble instancia
+342_p1660,inadmite,SIN_CUESTION_FEDERAL,,
 342_p1767,sin_marcador,,INCIDENCIA,
 342_p1900,inadmite,PAGO_SIN_RESERVA,,
 342_p2230,inadmite,FALTA_FIRMA_O_PERSONERIA,,
@@ -384,7 +384,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 343_p139,inadmite,QUEJA_IMPROCEDENTE,,
 343_p166,sin_marcador,,INCIDENCIA,
 343_p1823,sin_marcador,,INCIDENCIA,
-343_p1914,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Mezcla fundamentación y fondo
+343_p1914,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 343_p1929,inadmite,SIN_CUESTION_FEDERAL,,
 343_p2280,admite,,HIZO_LUGAR,
 343_p25,sin_marcador,,INCIDENCIA,
@@ -397,14 +397,14 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 344_p1050,sin_marcador,,INCIDENCIA,
 344_p1270,inadmite,SIN_CUESTION_FEDERAL,,
 344_p161,inadmite,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,,
-344_p1703,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,Podría ser fondo
+344_p1703,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 344_p1936,inadmite,SIN_CUESTION_FEDERAL,,
 344_p2015,inadmite,RECURSO_CONDICIONADO,,
 344_p2383,inadmite,FALTA_FIRMA_O_PERSONERIA,,
 344_p2402,inadmite,QUEJA_IMPROCEDENTE,,
 344_p2441,inadmite,SIN_CUESTION_FEDERAL,,
 344_p2573,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
-344_p2779,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,Trata parte de los agravios. Podría ser fondo
+344_p2779,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 344_p3095,inadmite,SIN_CUESTION_FEDERAL,,
 344_p3431,sin_marcador,,SUSPENDE_EL_TRAMITE,
 344_p4,inadmite,DEPOSITO_PREVIO,,
@@ -441,21 +441,21 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 346_p257,sin_marcador,,INCIDENCIA,
 346_p44,no_aplica,,INSTANCIA_ORIGINARIA,
 346_p502,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
-346_p57,inadmite,FALTA_FIRMA_O_PERSONERIA,,Desistida por no nombrar nuevo apoderado
+346_p57,inadmite,DESISTIMIENTO,,
 346_p695,inadmite,QUEJA_IMPROCEDENTE,,
 346_p866,sin_marcador,,INCIDENCIA,
 346_p885,inadmite,QUEJA_IMPROCEDENTE,,
 347_p1001,inadmite,CUESTION_ABSTRACTA,,
 347_p1061,inadmite,SIN_CUESTION_FEDERAL,,
-347_p1084,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,Cada juez votó por separado y hay varios agravios
+347_p1084,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,El texto del tomo está cortado y la mayoría surge de los votos
 347_p1184,inadmite,FALTA_FIRMA_O_PERSONERIA,,
 347_p1248,sin_marcador,,INCIDENCIA,
 347_p1385,inadmite,QUEJA_IMPROCEDENTE,,
-347_p1434,admite,,HIZO_LUGAR,"Desestima, pero declara inválida una norma y devuelve la causa"
-347_p1770,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,Podría ser fondo
+347_p1434,inadmite,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,,
+347_p1770,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 347_p2001,inadmite,SUPERINTENDENCIA,,
 347_p2044,no_aplica,,INSTANCIA_ORIGINARIA,
-347_p2160,admite,,CONFIRMA_O_RESUELVE_EL_FONDO,
+347_p2160,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 347_p2241,sin_marcador,,INCIDENCIA,
 347_p352,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 347_p357,inadmite,SALTO_DE_INSTANCIA_SIN_REQUISITOS,,
@@ -465,7 +465,7 @@ caso_id_canonico,admisibilidad_leida,causa_leida,tipo_de_decision,duda
 347_p856,sin_marcador,,SUSPENDE_EL_TRAMITE,
 347_p880,inadmite,FALTA_FUNDAMENTACION_AUTONOMA,,
 347_p917,inadmite,ART_280,,
-348_p1130,inadmite,FUERA_DE_TERMINO,,También dice que falta el superior tribunal
+348_p1130,inadmite,FUERA_DE_TERMINO,,
 348_p1225,inadmite,FALTA_FIRMA_O_PERSONERIA,,
 348_p1227,inadmite,FUERA_DE_TERMINO,,
 348_p1266,sin_marcador,,INCIDENCIA,

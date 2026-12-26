@@ -20,7 +20,7 @@ no como valores compuestos (admite_queja/admite_rex). Verificado en disco (H146)
 
 v0.3 (H250, M27). Hasta 0.2 cualquier "se desestima" contaba como rechazo del recurso, y
 "agréguese la queja al principal" (la fórmula de cuando la queja se admite) también. Leídos los
-484 rechazos que no tenían causa, solo 239 rechazaban un recurso. Desde 0.3 las señales de
+484 rechazos que no tenían causa, solo 245 rechazaban un recurso. Desde 0.3 las señales de
 rechazo del parser (queja_resultado, outcome) son candidatas y `_decision_rechazo` mira en el
 dispositivo cuál es el objeto:
   - admite el recurso o revoca / deja sin efecto / confirma la sentencia -> admite;
@@ -120,7 +120,7 @@ _RE_CONSID_NO_RECURSO = re.compile(r"no\s+constituyen?\b[^.]{0,60}acci[oó]n\s+o
 _RE_PRESENTACION = re.compile(r"(?:desestima|rechaza)\w*\s+(?:la|las)\s+presentaci[oó]n", re.I)
 _RE_CONSID_PRESENTACION = re.compile(
     r"queja\s+(?:prevista|reglada|contemplada)\s+(?:por|en)|presentaci[oó]n\s+directa[^.]{0,60}carece\s+de|"
-    r"recurso\s+de\s+queja\s+no\s+es\s+susceptible", re.I)
+    r"recurso\s+de\s+queja\s+no\s+es\s+susceptible|por\s+salto\s+de\s+instancia\s+que\s+se\s+promueve", re.I)
 _RE_ANULA_QUEJA = re.compile(r"nulo\s+(?:todo\s+)?lo\s+actuado[^.]*queja", re.I)
 
 
@@ -133,10 +133,15 @@ def _decision_rechazo(por_ello, considerando, is_originaria):
         return "admite"
     if _RE_TOCA_SENTENCIA.search(p) and not _RE_REPONE.search(p) and not re.search(r"abstract|inoficios", p, re.I):
         return "admite"
+    # "se desestima el recurso y se rechaza la demanda" (art. 16, segunda parte, ley 48) resuelve el pleito
+    if not is_originaria and re.search(r"recurso[^.;]*\by\s+se\s+rechaza\w*\s+la\s+demanda", p, re.I):
+        return "admite"
     for rechazo in _RE_RECHAZA_RECURSO.finditer(p):
         objeto = rechazo.group(0)
         if not _RE_REPOSICION.search(objeto) and not _RE_OTRO_OBJETO.search(objeto):
             return "inadmite"
+    if re.search(r"pedido\s+de\s+extradici[oó]n|improcedente\s+la\s+extradici[oó]n", p, re.I):
+        return "admite"
     if (_RE_FORMULA_RECHAZO.search(p) and not _RE_FORMULA_EXCL.search(p)
             and re.search(r"recurso|queja|instancia|concedid", p, re.I)):
         return "inadmite"
@@ -144,8 +149,6 @@ def _decision_rechazo(por_ello, considerando, is_originaria):
         return "inadmite"
     if is_originaria:
         return "no_aplica"
-    if re.search(r"pedido\s+de\s+extradici[oó]n|improcedente\s+la\s+extradici[oó]n", p, re.I):
-        return "admite"
     if _RE_PRONOMBRE.search(p) and not _RE_REPOSICION.search(p) and not _RE_ESTESE.search(p):
         if _RE_CONSID_RECURSO.search(c) and not _RE_CONSID_NO_RECURSO.search(c):
             return "inadmite"
