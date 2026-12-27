@@ -24,9 +24,11 @@ Columnas de kappa_sjconsulta.csv (v0.2; el año es el de la fecha de SJ):
   (hasta la v0.1, conjuntos_distintos = sin_posiciones_corpus + panel_distinto)
 
 Uso:
-  python scripts/validacion/kappa_sjconsulta.py [--cache DIR] [--boot 2000] [--seed 42]
+  python scripts/validacion/kappa_sjconsulta.py [--cache DIR] [--boot 2000] [--seed 42] [--salida DIR]
+--salida (v0.4) escribe los cuatro archivos en otra carpeta y deja sin tocar los de output/validacion/. La usa
+sjconsulta_sin_funcionarios.py para comparar el κ del cache completo con el de la copia sin funcionarios.
 """
-__version__ = "0.3"  # H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+__version__ = "0.4"  # M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
 import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -69,6 +71,7 @@ def main():
     ap.add_argument("--cache", default=str(cx.CACHE_DEFAULT))
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--salida", default=str(OUT), help="carpeta donde se escriben los archivos (por defecto output/validacion/)")
     ap.add_argument("--dataset", action="store_true",
                     help="κ del dataset: compara la salida con las correcciones de B198 aplicadas (por defecto, κ del parser)")
     a = ap.parse_args()
@@ -176,12 +179,13 @@ def main():
                           "prop_comparados": round(cob[per]["comparado"] / t, 4) if t else ""})
         print(f"  {per:21s} {t:5d} · " + " · ".join(f"{m} {cob[per][m]}" for m in MOTIVOS) + (f" · {100 * cob[per]['comparado'] / t:.1f}%" if t else ""))
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    salida = Path(a.salida)   # v0.4
+    salida.mkdir(parents=True, exist_ok=True)
     def esc(nombre, rows, meta=None):
         if a.dataset:   # v0.3: el κ del dataset va en archivos propios; los publicados son del parser
             if nombre == "sjconsulta_manifest.csv": return
             nombre = nombre.replace("kappa_sjconsulta", "kappa_dataset_sjconsulta")
-        with (OUT / nombre).open("w", encoding="utf-8", newline="") as fh:
+        with (salida / nombre).open("w", encoding="utf-8", newline="") as fh:
             if meta: fh.write(f"# {meta}\n")
             w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     gen = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
@@ -190,7 +194,7 @@ def main():
     esc("kappa_sjconsulta_matriz.csv", matriz, meta)
     esc("kappa_sjconsulta_cobertura.csv", filas_cob, meta)
     esc("sjconsulta_manifest.csv", man, f"generado {gen} · {len(archivos)} archivos de {cache.name}/ (datos locales, no versionados)")
-    print(f"\nEscritos en {OUT}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv · sjconsulta_manifest.csv")
+    print(f"\nEscritos en {salida}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv · sjconsulta_manifest.csv")
 
 if __name__ == "__main__":
     main()
