@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H260 (2026-12-27)
+
+- `derivar_inconstitucionalidad.py` 1.1→2.0: `csjn_casos_inconstitucionalidad.csv` pasa de 5.894 a 157 filas. Tiene solo los fallos en que la Corte declara (116) o confirma (38→41) la inconstitucionalidad de una norma. Salen `revoca` y `rechaza` (M87). Entran 331_p916, 332_p1914 y 334_p763. Los otros doce CSV no cambian.
+- `lecturas_inconstitucionalidad.csv` 87→59 filas y `lecturas_tipo_de_norma.csv` 54→34. `kappa_inconstitucionalidad.py` 0.1→0.2, κ 0,908→0,898. `CODEBOOK.md` 19.0→20.0.
+
 ## H259 (2026-12-27)
 
 - `derivar_inconstitucionalidad.py` 1.0→1.1: columna nueva `inconst_norma` (ley, decreto, resolución, ordenanza, convenio, constitución provincial, omisión), M87. `lecturas_tipo_de_norma.csv`, nuevo, 54 fallos leídos. Las demás columnas y los otros doce CSV no cambian.

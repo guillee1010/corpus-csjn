@@ -17,7 +17,7 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 | `csjn_casos_materia.csv` | 5.894 | Materia inferida (deriver: capa 1 tribunal→fuero + capa 2 sobre considerando) |
 | `csjn_casos_recursos.csv` | 5.894 | Ejes M26 (deriver): `disposicion`, `admisibilidad`, `causa_inadmisibilidad`, `via_recurso`, `es_revision_fondo`, `reenvia`, `parte_ganadora` |
 | `csjn_casos_dictamen.csv` | 5.894 | Uso del dictamen (deriver): `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen` |
-| `csjn_casos_inconstitucionalidad.csv` | 5.894 | Normas declaradas inconstitucionales (deriver): `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_norma`, `inconst_frase` |
+| `csjn_casos_inconstitucionalidad.csv` | 157 | Solo los fallos en que la Corte declara o confirma la inconstitucionalidad de una norma (deriver): `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_norma`, `inconst_frase` |
 | `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (76 artefactos) |
 
 ## Cómo se producen (`_manifest.json`, schema v6)
@@ -36,7 +36,7 @@ csjn_casos (+ derivers)
   ├─ derivar_materia 6.1    (+ _textos, _normas, _voces, vocab)     → csjn_casos_materia
   ├─ derivar_recursos 1.1  (+ epilogo, clasificador_*)      → csjn_casos_recursos
   ├─ derivar_dictamen 1.0  (usa recursos)          → csjn_casos_dictamen
-  └─ derivar_inconstitucionalidad 1.1  (usa recursos, localizacion, corpus) → csjn_casos_inconstitucionalidad
+  └─ derivar_inconstitucionalidad 2.0  (usa recursos, localizacion, corpus) → csjn_casos_inconstitucionalidad
 ```
 
 `parser_editorial.py` es librería importada por `parser.py` (sin `__main__`); su CSV

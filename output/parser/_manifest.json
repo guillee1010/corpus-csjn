@@ -1,9 +1,9 @@
 {
   "schema_version": 6,
   "manifest_generator_version": "1.18",
-  "generated_at": "2026-12-27T05:22:42.420844+00:00",
+  "generated_at": "2026-12-27T05:47:49.511186+00:00",
   "git": {
-    "commit": "fe9d02f2973cab1fb0743b725ea1405d94ab29de",
+    "commit": "645c8b02ef2c358d6d6c15dc4667ada7aef776ac",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -15,7 +15,7 @@
     "derivar_materia.py": "6.1",
     "derivar_recursos.py": "1.1",
     "derivar_dictamen.py": "1.0",
-    "derivar_inconstitucionalidad.py": "1.1",
+    "derivar_inconstitucionalidad.py": "2.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
     "extraer_voces.py": "1.0",
@@ -341,19 +341,19 @@
   },
   "tablas_lecturas": {
     "n_files": 2,
-    "digest": "962dc137bf10a120fda12407ccf508fdf7604d13ea23680f76a8e254728145eb",
+    "digest": "610248c819aa6a604c9da5a4c427a5ae05b711302c211af38ef59e6bd082805e",
     "files": {
       "lecturas_inconstitucionalidad.csv": {
         "path": "_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv",
-        "sha256": "e50b5d233d11f64595edac9754fccaf7b7410f650d83e1def447c22751dfc71d",
-        "n_rows": 87,
-        "n_bytes": 21795
+        "sha256": "deabbab56f76d0499bdaceba4c44a23fd4406342eda319fbae5ddb0a36be3082",
+        "n_rows": 59,
+        "n_bytes": 14779
       },
       "lecturas_tipo_de_norma.csv": {
         "path": "_meta/inconstitucionalidad/lecturas_tipo_de_norma.csv",
-        "sha256": "6f87d23b0386ef2a8429e92a66fd7e48205ec427988becbad8067912712ed01b",
-        "n_rows": 54,
-        "n_bytes": 3668
+        "sha256": "51d467e728805877dda1297593738ca127d7c6ef5837639d7d02034cb8ef53ce",
+        "n_rows": 34,
+        "n_bytes": 2413
       }
     }
   },
@@ -491,10 +491,10 @@
     "csjn_casos_inconstitucionalidad.csv": {
       "path": "output/parser/csjn_casos_inconstitucionalidad.csv",
       "generated_by": "derivar_inconstitucionalidad.py",
-      "generator_version": "1.1",
-      "sha256": "8c0aeba63955e57e2843e9916958de9da9be84a6dea1d159f74191d01877667b",
-      "n_rows": 5894,
-      "n_bytes": 158620
+      "generator_version": "2.0",
+      "sha256": "25454bf2b49a770320b5b80ef12ac1182826ec3997fd56b8cdec10a23c2eefe0",
+      "n_rows": 157,
+      "n_bytes": 45047
     }
   }
 }

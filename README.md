@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.177
 - **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H259 sobre el dataset de parser v55.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `1.1` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.8`.
+Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.8`.
 
 ### Validación
 
@@ -57,7 +57,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Queja | 4.914 | 94,6 % | **0,891** |
 | Vía del recurso | 3.836 | 96,5 % | **0,933** |
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
-| Norma declarada inconstitucional | 5.245 | 99,5 % | **0,908** |
+| Norma declarada inconstitucional | 5.245 | 99,4 % | **0,898** |
 
 El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.483 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
@@ -99,11 +99,11 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Inconstitucionalidad
 
-`derivar_inconstitucionalidad` dice qué hace la Corte con la constitucionalidad de una norma, y guarda dónde está dicho, de quién es la norma, qué norma es (ley, decreto, resolución, ordenanza) y la frase. Incluye los fallos que remiten a un precedente o al dictamen, por el sumario que imprime el tomo. Una parte sale de la lectura de los fallos (`_meta/inconstitucionalidad/`; CODEBOOK §7).
+`csjn_casos_inconstitucionalidad.csv` tiene solo los fallos en que la Corte declara inconstitucional una norma o confirma la sentencia que la había declarado, 157, uno por fila. El fallo que está es un 1 y el que no está es un 0. Guarda dónde está dicho, de quién es la norma, qué norma es (ley, decreto, resolución, ordenanza) y la frase. No entra el que rechaza la apelación sin decidir sobre la constitucionalidad. Incluye los fallos que remiten a un precedente o al dictamen, por el sumario que imprime el tomo. Una parte sale de la lectura de los fallos (`_meta/inconstitucionalidad/`; CODEBOOK §7).
 
-`inconstitucionalidad`: `declara` 116 · `confirma` 38 · `revoca` 81 · `rechaza` 22 · vacío 5.637.
+`inconstitucionalidad`: `declara` 116 · `confirma` 41.
 
-`inconst_norma`: `ley` 128 · `decreto` 45 · `resolucion` 29 · `ley|decreto` 19 · `ley|resolucion` 10 · `ordenanza` 7 · `decreto|resolucion` 5 · `convenio` 3 · `constitucion` 2 · `ley|decreto|resolucion` 2 · `constitucion|ley` 1 · `omision` 1 · vacío 5.642.
+`inconst_norma`: `ley` 78 · `decreto` 27 · `resolucion` 18 · `ley|decreto` 8 · `ley|resolucion` 7 · `ordenanza` 6 · `decreto|resolucion` 3 · `constitucion` 2 · `convenio` 2 · `constitucion|ley` 1 · `ley|decreto|resolucion` 1 · `omision` 1 · vacío 3.
 
 ### Materia (inferida)
 
@@ -157,7 +157,7 @@ corpus-csjn/
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
-│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v1.1)
+│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v2.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.21, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.9, librería)

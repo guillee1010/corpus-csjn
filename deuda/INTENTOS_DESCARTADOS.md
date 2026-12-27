@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 101.
+Intentos registrados: 102.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -109,3 +109,4 @@ Intentos registrados: 101.
 | [M86](M86.md) | abierta | H250 | Voz "INTERNET" como civil | Mandaba a civil causas penales por delitos informáticos (2 de 2 con secretaría) | Entrada de este archivo |
 | [M87](M87.md) | abierta | H258 | Regla sola, sin tabla de lecturas | Acierta 191 de los 235 fallos leídos y marca 36 de más | Entrada de este archivo |
 | [M87](M87.md) | abierta | H258 | Cargar la marca `inconstitucional` de sjconsulta | Sirve para medir y para encontrar qué leer, no para llenar el campo. Además le faltan 18 fallos y tiene 8 de más | Entrada de este archivo |
+| [M87](M87.md) | abierta | H260 | Una columna con el resultado sobre la norma (inválida, válida, no decide), probada con 38 fallos | El operador la descartó por complicada. El dato queda binario | BITACORA H260-01 |
