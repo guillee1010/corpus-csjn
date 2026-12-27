@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H261 (2026-12-27)
+
+- `scripts/auxiliares/pdf_to_md_v2.py`, nuevo en el repositorio y sin cambios respecto de la copia del 28/4/2026 que estaba en `archivo/`. Convierte los PDF de los tomos en los `.md` de `corpus/`.
+- `requirements.txt`: PyMuPDF 1.27.2.3, fijo, solo para la conversión. El parser, los derivers y los trece CSV no cambian.
+- `README.md`, `MAPA.md` y `CODEBOOK.md` 20.0→20.1 documentan la receta. `cifras_documentadas.csv` declara las tres versiones de PyMuPDF del CODEBOOK como no verificables (C97 a C99).
+
 ## H260 (2026-12-27)
 
 - `derivar_inconstitucionalidad.py` 1.1→2.0: `csjn_casos_inconstitucionalidad.csv` pasa de 5.894 a 157 filas. Tiene solo los fallos en que la Corte declara (116) o confirma (38→41) la inconstitucionalidad de una norma. Salen `revoca` y `rechaza` (M87). Entran 331_p916, 332_p1914 y 334_p763. Los otros doce CSV no cambian.

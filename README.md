@@ -177,7 +177,8 @@ corpus-csjn/
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
-│   │   └── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
+│   │   ├── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
+│   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los trece CSV (v2.3)
 │   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; salidas en output/_tmp_candados/ (v0.7)
@@ -244,6 +245,12 @@ El orquestador **`correr_pipeline.py`** (v1.8; v1.0 en H179) corre la cadena can
 Estos pasos regeneran los trece CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.1.2 (H236). La cadena completa tarda cerca de dos minutos.
 
 Todos los comandos se corren parados en la raíz del repositorio, que es la carpeta que contiene `corpus/`, `scripts/` y `output/`. Se corren en el orden en que están. Cada comando va en un solo renglón. Si en tu sistema el intérprete se llama `python3`, usá ese nombre en lugar de `python`.
+
+**Los `.md` de `corpus/`.** No hace falta regenerarlos para reproducir el dataset, porque están en el repositorio. Salieron de los PDF de la *Colección de Fallos* con `scripts/auxiliares/pdf_to_md_v2.py` y PyMuPDF 1.27.2.3, un volumen por vez. El script lee la capa de texto de cada página, pone primero la columna izquierda en las páginas de dos columnas y no hace OCR. Con esa receta los cuatro volúmenes del tomo 329 salen iguales a los del repositorio (H261). Con PyMuPDF 1.28 o posterior cambian entre 205 y 247 renglones por volumen y en el tomo 329 tres fallos quedan sin localizar, por eso la versión está fija en `requirements.txt`. En Windows el script escribe con fin de línea de Windows, así que para comparar con el repositorio hay que pasar el `.md` a fin de línea Unix.
+
+```
+python scripts/auxiliares/pdf_to_md_v2.py LibroVol329.1.pdf LibroVol329.1.md
+```
 
 **Paso 1. Dependencias.** La cadena usa la librería estándar de Python y pandas.
 
