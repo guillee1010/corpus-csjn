@@ -99,7 +99,7 @@ controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
   `cobertura_por_anio.csv` y `cobertura_por_anio_historico.csv` (por año: filas, sumarios y cuántas filas traen cada
   columna), `v03/` limpio con su `casos_sjconsulta.csv` y `kappa_limpio/`. Con `--copiar-crudos`, también la copia
   limpia de los crudos, que pesa casi lo mismo que los originales. La tabla y la cobertura desde 2006 son las que se
-  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262).
+  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262). Del histórico se publican las filas de 1971 a 2005 (`csjn_sjconsulta_fallos_historico.csv` y `csjn_sjconsulta_cobertura_historico.csv`, H263).
 - En `sjconsulta_revision/`: `informe_sin_funcionarios.txt`, `diferencias_original_limpia.csv` (cada valor que difiere
   entre la tabla original y la limpia; lo de funcionarios descripto, sin su valor), `sumarios_repetidos.csv` (los
   sumarios que están en más de un archivo y dónde) y `_parcial/`.

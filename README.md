@@ -46,7 +46,7 @@ Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_norma
 
 ### Validación
 
-La validación principal es un censo contra la base de sumarios de la Secretaría de Jurisprudencia de la Corte (sjconsulta), un codificador externo e independiente del pipeline (CODEBOOK §9.1). Lo que esa base carga de cada fallo (secretaría, competencia, tipo de recurso, sentido y remisión) está en `output/externos/csjn_casos_sjconsulta.csv`, fuera de los trece CSV sellados (CODEBOOK §9.2). La tabla de SJ por fallo desde 2006, sin los datos de quienes cargan la base, está en `output/externos/csjn_sjconsulta_fallos.csv`, con lo que trae cada año en `csjn_sjconsulta_cobertura.csv` (CODEBOOK §9.3).
+La validación principal es un censo contra la base de sumarios de la Secretaría de Jurisprudencia de la Corte (sjconsulta), un codificador externo e independiente del pipeline (CODEBOOK §9.1). Lo que esa base carga de cada fallo (secretaría, competencia, tipo de recurso, sentido y remisión) está en `output/externos/csjn_casos_sjconsulta.csv`, fuera de los trece CSV sellados (CODEBOOK §9.2). La tabla de SJ por fallo desde 2006, sin los datos de quienes cargan la base, está en `output/externos/csjn_sjconsulta_fallos.csv`, con lo que trae cada año en `csjn_sjconsulta_cobertura.csv`, y la de 1971 a 2005 en `csjn_sjconsulta_fallos_historico.csv` y `csjn_sjconsulta_cobertura_historico.csv` (CODEBOOK §9.3).
 
 | Variable | N | Acuerdo | κ |
 |---|---|---|---|
