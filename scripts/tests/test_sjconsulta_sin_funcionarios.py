@@ -54,7 +54,7 @@ def _correr(tmp_path, monkeypatch, *extra):
     v04, hist, v03 = _carpetas(tmp_path)
     destino = tmp_path / "out"
     monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino", str(destino),
-                                      "--boot", "5", *extra])
+                                      "--revision", str(tmp_path / "rev"), "--boot", "5", *extra])
     return sf.main(), destino, (v04, hist, v03)
 
 
@@ -66,16 +66,18 @@ def test_resultado_bien_y_salidas_iguales(tmp_path, monkeypatch, capsys):
     v04, hist, v03 = _carpetas(tmp_path)
     antes = _huellas((v04, hist, v03))
     destino = tmp_path / "out"
-    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino", str(destino), "--boot", "5"])
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino", str(destino),
+                                      "--revision", str(tmp_path / "rev"), "--boot", "5"])
     assert sf.main() == 0
     salida = capsys.readouterr().out
     assert "para mirar (persona_fuera_de_usuario u otro): 0" in salida
-    assert "4. tabla por fallo, filas distintas: 0 de 3" in salida
+    assert "4. tabla por fallo, filas distintas: 0 de 3" in salida and "diferencias que no son de funcionarios: 0" in salida
     assert "5. casos_sjconsulta.csv con el original y con el limpio: IGUAL" in salida
     assert "kappa_sjconsulta.csv IGUAL" in salida and "Resultado: BIEN" in salida
     assert _huellas((v04, hist, v03)) == antes                                   # no toca lo que lee
-    assert not (destino / "_comparacion").exists() and not (destino / "v03" / "casos_sjconsulta_funcionarial.csv").exists()
-    informe = (destino / "informe_sin_funcionarios.txt").read_text(encoding="utf-8")
+    assert not (tmp_path / "rev" / "_comparacion").exists() and not (destino / "v03" / "casos_sjconsulta_funcionarial.csv").exists()
+    assert not (destino / "_parcial").exists() and not (destino / "informe_sin_funcionarios.txt").exists()
+    informe = (tmp_path / "rev" / "informe_sin_funcionarios.txt").read_text(encoding="utf-8")
     assert "crudo.caratulaLex · caratula_interna: 3" in informe and "crudo.usuarioCreacion · usuario: 4" in informe
 
 
@@ -110,11 +112,16 @@ def test_avisa_si_sale_un_ministro_con_forma_de_persona(tmp_path, monkeypatch, c
     c.update(idFallo=902, pagina=300)
     c["analisisDocumental"]["recusExcus"] = [{"ministro": {"descripcion": "MAQUEDA", "apellido": "MAQUEDA"}, "tipo": "EXCUSACION"}]
     (v04 / "sj_202505_crudo.json").write_text(json.dumps(ds.limpiar_pagina([c]), ensure_ascii=False), encoding="utf-8")
-    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(v03), "--destino", str(tmp_path / "out"), "--sin-kappa"])
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(v03), "--destino", str(tmp_path / "out"),
+                                      "--revision", str(tmp_path / "rev"), "--sin-kappa"])
     assert sf.main() == 1
     salida = capsys.readouterr().out
     assert "crudo.analisisDocumental.recusExcus[].ministro" in salida      # se nombra la ruta para mirarla
-    assert "4. tabla por fallo, filas distintas: 1 de 3 {'recus_excus': 1}" in salida
+    assert "4. tabla por fallo, filas distintas: 1 de 3" in salida and "recus_excus (otro): 1" in salida
+    with (tmp_path / "rev" / "diferencias_original_limpia.csv").open(encoding="utf-8", newline="") as fh:
+        filas = list(csv.DictReader(fh))
+    assert {(f["fuente"], f["ruta"], f["clase"], f["original"], f["limpia"]) for f in filas} >= {
+        ("tabla", "recus_excus", "otro", "MAQUEDA", "")}
 
 
 def test_cobertura_por_anio(tmp_path, monkeypatch, capsys):
@@ -133,7 +140,7 @@ def test_retoma_desde_lo_grabado(tmp_path, monkeypatch, capsys):
     cambia, su resultado se rehace."""
     rc, destino, (v04, _, _) = _correr(tmp_path, monkeypatch, "--sin-kappa")
     primera = (destino / "fallos_sjconsulta.csv").read_bytes()
-    assert rc == 0 and len(list((destino / "_parcial").rglob("*.json"))) == 3
+    assert rc == 0 and len(list((tmp_path / "rev" / "_parcial").rglob("*.json"))) == 3
     capsys.readouterr()
     assert sf.main() == 0
     assert "archivos reusados de una corrida anterior 3" in capsys.readouterr().out
@@ -152,7 +159,7 @@ def test_tabla_por_archivo_igual_a_la_de_siempre(tmp_path, monkeypatch, capsys):
     c["sentenciaArbitraria"], c["fechaString"] = False, "11/03/2025"
     (v04 / "sj_202506_crudo.json").write_text(json.dumps(ds.limpiar_pagina([c]), ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(tmp_path / "v03"), "--destino",
-                                      str(tmp_path / "out"), "--sin-kappa"])
+                                      str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--sin-kappa"])
     assert sf.main() == 0
     capsys.readouterr()
     filas, _ = tf.armar(v04)
@@ -170,7 +177,7 @@ def test_pdf_en_base64_se_saltea_al_leer(tmp_path, monkeypatch, capsys):
     assert (n, peso) == (1, 160_000) and regs[0]["crudo"]["documentoSumario"]["pdf"] == "[omitido al leer: 160000 bytes]"
     assert sf.leer_crudo(hist / "sj_195100_crudo.json", True)[0][0]["crudo"]["documentoSumario"]["pdf"] == "QUJD" * 40_000
     monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino",
-                                      str(tmp_path / "out"), "--sin-kappa"])
+                                      str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--sin-kappa"])
     assert sf.main() == 0
     assert "PDF en base64 salteados al leer, en el original y en la copia por igual: 1 (0.00 GB)" in capsys.readouterr().out
 
@@ -183,3 +190,19 @@ def test_frena_si_el_destino_esta_dentro_de_lo_que_lee(tmp_path, monkeypatch):
     except SystemExit as e:
         assert "carpeta que se lee" in str(e)
     assert not (v04 / "salida").exists()
+
+
+def test_diferencia_de_funcionario_dentro_de_un_valor(tmp_path, monkeypatch, capsys):
+    """Un catálogo con su usuario dentro de una norma (el caso de normas_json en el disco del operador): la tabla
+    limpia difiere solo en esa clave, la clase es funcionario, el valor va descripto y el resultado es BIEN."""
+    v04, _, v03 = _carpetas(tmp_path)
+    c = crudo(6); c.update(idFallo=903, pagina=400)
+    c["analisisDocumental"]["referenciasNormativas"][0]["emisor"] = {"valor": "CONGRESO", "usuarioCreacion": COD}
+    (v04 / "sj_202507_crudo.json").write_text(json.dumps(ds.limpiar_pagina([c]), ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(v03), "--destino", str(tmp_path / "out"),
+                                      "--revision", str(tmp_path / "rev"), "--sin-kappa"])
+    assert sf.main() == 0
+    salida = capsys.readouterr().out
+    assert "normas_json[].emisor.usuarioCreacion (funcionario): 1" in salida
+    texto = (tmp_path / "rev" / "diferencias_original_limpia.csv").read_text(encoding="utf-8")
+    assert COD not in texto and "texto de 7 caracteres (letras y cifras)" in texto and "(no está en la versión limpia)" in texto
