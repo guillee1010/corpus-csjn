@@ -1,9 +1,9 @@
 {
   "schema_version": 6,
-  "manifest_generator_version": "1.17",
-  "generated_at": "2026-12-27T05:01:05.288917+00:00",
+  "manifest_generator_version": "1.18",
+  "generated_at": "2026-12-27T05:22:42.420844+00:00",
   "git": {
-    "commit": "629172ff0cdc5d4e749a71f91d56ca68a80899c4",
+    "commit": "fe9d02f2973cab1fb0743b725ea1405d94ab29de",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -15,7 +15,7 @@
     "derivar_materia.py": "6.1",
     "derivar_recursos.py": "1.1",
     "derivar_dictamen.py": "1.0",
-    "derivar_inconstitucionalidad.py": "1.0",
+    "derivar_inconstitucionalidad.py": "1.1",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
     "extraer_voces.py": "1.0",
@@ -340,14 +340,20 @@
     }
   },
   "tablas_lecturas": {
-    "n_files": 1,
-    "digest": "eb709bc8fd7431cd78feccbc21aa8137040c3ae074ba0c16bb3ade22d551a5ef",
+    "n_files": 2,
+    "digest": "962dc137bf10a120fda12407ccf508fdf7604d13ea23680f76a8e254728145eb",
     "files": {
       "lecturas_inconstitucionalidad.csv": {
         "path": "_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv",
         "sha256": "e50b5d233d11f64595edac9754fccaf7b7410f650d83e1def447c22751dfc71d",
         "n_rows": 87,
         "n_bytes": 21795
+      },
+      "lecturas_tipo_de_norma.csv": {
+        "path": "_meta/inconstitucionalidad/lecturas_tipo_de_norma.csv",
+        "sha256": "6f87d23b0386ef2a8429e92a66fd7e48205ec427988becbad8067912712ed01b",
+        "n_rows": 54,
+        "n_bytes": 3668
       }
     }
   },
@@ -485,10 +491,10 @@
     "csjn_casos_inconstitucionalidad.csv": {
       "path": "output/parser/csjn_casos_inconstitucionalidad.csv",
       "generated_by": "derivar_inconstitucionalidad.py",
-      "generator_version": "1.0",
-      "sha256": "33de63af0038743dc4aef0bc4fbcd059a1b83a5043655471217ce07e146dd210",
+      "generator_version": "1.1",
+      "sha256": "8c0aeba63955e57e2843e9916958de9da9be84a6dea1d159f74191d01877667b",
       "n_rows": 5894,
-      "n_bytes": 151106
+      "n_bytes": 158620
     }
   }
 }

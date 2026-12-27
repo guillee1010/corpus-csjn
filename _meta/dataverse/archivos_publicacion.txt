@@ -88,6 +88,7 @@ output/localizacion/fallos_localizados.csv
 output/mapa/mapa_paginas.csv
 _meta/catalogo_suplemento_editorial.csv
 _meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv
+_meta/inconstitucionalidad/lecturas_tipo_de_norma.csv
 _meta/jueces/correcciones_posiciones.csv
 _meta/jueces/is_full_bench_vacio.csv
 _meta/jueces/jueces_csjn.csv

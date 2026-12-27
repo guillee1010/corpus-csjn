@@ -195,3 +195,5 @@ C94,CODEBOOK.md,"9.1 External validation >> | `inconstitucionalidad` (a norm end
 C95,CODEBOOK.md,The two agree on ,fila_archivo,output/validacion/kappa_inconstitucionalidad.csv,eje=con_lecturas,,"ambos,solo_corpus,solo_sj",,,,
 C96,CODEBOOK.md,before the table of readings,fila_archivo,output/validacion/kappa_inconstitucionalidad.csv,eje=solo_regla,,kappa,,,,
 D36,_meta/dataverse/README.md,| Norm declared unconstitutional | ,fila_archivo,output/validacion/kappa_inconstitucionalidad.csv,eje=con_lecturas,,"n,acuerdo,kappa",,,,
+R64,README.md,`inconst_norma`: ,distribucion,inconst_norma,,,,casos,,,
+D37,_meta/dataverse/README.md,| `csjn_casos_inconstitucionalidad.csv` | ,universo,casos,,,,,,,

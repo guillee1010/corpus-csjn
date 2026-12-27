@@ -88,7 +88,7 @@ def test_sin_marcas_sella_y_verifica(sellado):
     assert {k: len(v) for k, v in rutas.items()} == {
         "corpus": 46, "vocabularios": 8, "inputs": 4, "outputs": 13}
     v = _generador(sellado, "--verify")
-    assert v.returncode == 0 and "[CLEAN] 75 artefactos" in v.stdout, v.stdout
+    assert v.returncode == 0 and "[CLEAN] 76 artefactos" in v.stdout, v.stdout
 
 
 @pytest.mark.parametrize("seccion", ["corpus", "vocabularios", "inputs", "outputs"])

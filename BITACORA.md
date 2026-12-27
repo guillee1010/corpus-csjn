@@ -22422,3 +22422,28 @@ Para un tomo nuevo, `derivar_inconstitucionalidad.py --revisar TOMO` lista lo qu
 - **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 1.0, correr_pipeline 1.8, generar_manifiesto 1.17, check_regresion 2.3, CODEBOOK 18.0, manifiesto de 75 artefactos.
 
 **Commits:** 1.
+
+## H259 — Tipo de norma declarada inconstitucional (2026-12-27)
+
+**Objetivo:** distinguir ley, decreto y resolución en `csjn_casos_inconstitucionalidad.csv` y corregir la equivalencia con el SCDB (M87), por decisión del operador.
+
+### H259-01 — Qué faltaba
+
+El operador preguntó si para el SCDB cuenta solo `declara`. Al revisar el codebook de *declarationUncon* se vio que excluye los reglamentos administrativos nacionales y que el CODEBOOK 18.0 no lo decía. El corpus tenía de quién es la norma y no qué norma es.
+
+### H259-02 — La columna
+
+`inconst_norma` se lee en la frase. Se revisaron los 257 fallos. En 54 la frase no nombra la norma o nombra una de varias, y se leyó el fallo o el dictamen. La corrida frena si la regla cambia y una fila deja de corresponder. Cinco quedan vacíos porque el fallo no identifica la norma.
+
+De 96 normas nacionales declaradas inconstitucionales, 55 incluyen una ley y 41 son decretos, resoluciones, convenios o una omisión. Solo las 55 serían "act of Congress" en el SCDB.
+
+El SCDB no tiene un valor para el planteo rechazado. Cae en "no declaration" con los fallos en que nadie lo planteó. En el corpus `rechaza` existe, pero mira solo la parte resolutiva; queda anotado en M87.
+
+### H259 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los otros doce CSV, sin cambio.
+- **CSV:** `csjn_casos_inconstitucionalidad.csv`, 5.894 filas, seis columnas. `ley` 128, `decreto` 45, `resolucion` 29, `ordenanza` 7, `convenio` 3, `constitucion` 2, `omision` 1, de más de un tipo 37.
+- **Deuda:** M87 sigue parcial.
+- **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 1.1, generar_manifiesto 1.18, CODEBOOK 19.0, manifiesto de 76 artefactos.
+
+**Commits:** 1.

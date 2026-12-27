@@ -146,7 +146,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | en_validacion | `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen`, `dictamen_presente`, `dictamen_text` | 2.094 fallos que remiten al dictamen de 5.737; 96 % de acierto contra las dos fuentes de control (v49.2, H250) |  |  |
 | [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | parcial | `is_originaria` | 22 originarios solo en sjconsulta y 10 solo en el corpus, sobre 5.086 fallos; κ 0,971 (era 0,810) (v51.0, H251) |  |  |
 | [M86](deuda/M86.md) | Voces de los sumarios impresos: archivo propio y uso en la materia | en_validacion | `voz`, `detalle`, `orden`, `materia`, `materia_capa`, `materia_fuente` | 12.293 voces de 5.375 fallos de 5.737 (v49.2, H250) |  |  |
-| [M87](deuda/M87.md) | Declaración de inconstitucionalidad por fallo | parcial | `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_frase` | 257 fallos con valor, 154 con una norma declarada inconstitucional (v55.1, H258) |  |  |
+| [M87](deuda/M87.md) | Declaración de inconstitucionalidad por fallo | parcial | `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_norma`, `inconst_frase` | 257 fallos con valor, 154 con una norma declarada inconstitucional (v55.1, H258) |  |  |
 
 ### Bloquean republicar y no tocan la tesis (2)
 

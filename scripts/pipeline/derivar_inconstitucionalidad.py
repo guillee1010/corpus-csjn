@@ -3,7 +3,7 @@
 """derivar_inconstitucionalidad.py — qué hace la Corte con la constitucionalidad de una norma (M87, H258)
 
 Lee csjn_casos.csv, csjn_casos_textos.csv, csjn_casos_recursos.csv, los sumarios impresos en el tomo y la tabla de
-lecturas. Escribe csjn_casos_inconstitucionalidad.csv, una fila por entrada, con cuatro columnas:
+lecturas. Escribe csjn_casos_inconstitucionalidad.csv, una fila por entrada, con cinco columnas:
 
   inconstitucionalidad   declara    la Corte declara inconstitucional una norma, para el caso o en general
                          confirma   confirma la sentencia que la había declarado inconstitucional
@@ -16,22 +16,27 @@ lecturas. Escribe csjn_casos_inconstitucionalidad.csv, una fila por entrada, con
                          doctrina del dictamen o del precedente al que la Corte remite ("El art. 39, inc. 1, de la Ley
                          de Riesgos del Trabajo es inconstitucional", 329_p473, que remite a "Aquino")
   inconst_nivel          de quién es la norma: nacional, provincial o municipal
+  inconst_norma          qué es la norma: constitucion (provincial), ley (también códigos y decretos-leyes), decreto,
+                         resolucion (también disposiciones, acordadas y reglamentos), ordenanza, convenio (colectivo o
+                         entre estados) u omision (la norma que falta dictar). Si son varias van separadas por "|".
+                         Vacío si el fallo no la identifica
   inconst_frase          la frase de donde sale, para poder controlarla
 
 El orden es parte resolutiva, considerandos, sumario y relato de la causa ("la cámara declaró la inconstitucionalidad
 de…", cuando la Corte después confirma o revoca). No cuenta lo que dice la parte, la cámara o una disidencia.
 
 Los fallos que la regla no lee bien están en _meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv, leídos en el
-tomo. Cada fila guarda qué daba la regla (`valor_regla`); si la regla cambia y ya no da eso, la corrida frena.
+tomo, y los que no dicen en la frase qué norma es, en lecturas_tipo_de_norma.csv. Cada fila guarda qué daba la regla
+(`valor_regla`, `norma_regla`); si la regla cambia y ya no da eso, la corrida frena.
 
 Uso: python scripts/pipeline/derivar_inconstitucionalidad.py [--casos CSV] [--textos CSV] [--recursos CSV]
-         [--localizados CSV] [--corpus DIR] [--lecturas CSV] [--output CSV]
+         [--localizados CSV] [--corpus DIR] [--lecturas CSV] [--normas-leidas CSV] [--output CSV]
 
 Con --revisar TOMO no escribe nada: lista los fallos de ese tomo que hay que leer antes de publicarlo, que son los que
 la regla marca y los que nombran una inconstitucionalidad en la parte resolutiva o en un sumario sin que la regla los
 tome. En un tomo nuevo la regla sola no alcanza (H258: acierta 191 de 235 y marca 36 de más).
 """
-__version__ = "1.0"  # H258 (M87)
+__version__ = "1.1"  # H259: columna inconst_norma. 1.0: H258 (M87)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
@@ -45,7 +50,7 @@ csv.field_size_limit(2**31 - 1)
 
 RAIZ = Path(__file__).resolve().parents[2]
 PARSER = RAIZ / "output" / "parser"
-COLUMNAS = ["caso_id_canonico", "inconstitucionalidad", "inconst_fuente", "inconst_nivel", "inconst_frase"]
+COLUMNAS = ["caso_id_canonico", "inconstitucionalidad", "inconst_fuente", "inconst_nivel", "inconst_norma", "inconst_frase"]
 ANULAN = ("revoca", "deja_sin_efecto", "nulidad", "modifica")
 RELATO = 3500      # caracteres iniciales de los considerandos donde se cuenta lo que decidió la cámara
 ANTES = 130        # caracteres previos donde se busca a quién se le atribuye la frase
@@ -227,6 +232,36 @@ def leer_nivel(frase, caso):
     return "provincial" if caso["is_originaria"] == "1" else "nacional"
 
 
+# ── Qué norma es ─────────────────────────────────────────────────────────────
+TIPOS = [(t, re.compile(p, re.I)) for t, p in (
+    ("constitucion", r"constituci[oó]n (?:de la provincia|provincial)"),
+    ("ley", r"\bley(?:es)?\b(?! (?:suprema|fundamental))|\bc[oó]digos?\b|\bL\.?C\.?T\b|\bL\.?R\.?T\b"),
+    ("decreto", r"\bdecretos?\b"),
+    ("resolucion", r"\bresoluci[oó]n(?:es)?\b|\bacordadas?\b|\bdisposici[oó]n (?:normativa|de la|\d)|\breglamento\b|\bRG \d"),
+    ("ordenanza", r"\bordenanzas?\b"))]
+RE_DECRETO_LEY = re.compile(r"\bdecretos?[- ]?ley(?:es)?\b", re.I)   # tiene rango de ley
+# desde acá la frase explica la norma y puede nombrar otras: "del decreto 472/14, reglamentario de la ley 26.773"
+RE_EXPLICA = re.compile(
+    r"[–(]| -|-que|\b(?:reglamentari[oa]s? de|que reglamenta|modificatori[oa]s?|modificad[oa]|sustitutiv[oa]|aprobad[oa]|ratificad[oa]"
+    r"|texto|t\.o\.|en cuanto|en la medida|pues|si bien|cuando|si|atribuciones|e hizo|por(?:que)?|al"
+    r"|y (?:dejar|revoc|confirm|disponer|orden|se |lo |hizo|ajust|anul|permiti|exhort)\w*)\b", re.I)
+
+
+def leer_norma(frase):
+    """Los tipos de norma que nombra la frase después de la señal o, si no hay ninguno, antes."""
+    frase = RE_DECRETO_LEY.sub("ley", frase)
+    m = re.search(INC, frase, re.I)
+    if not m:
+        return ""
+    corte = RE_EXPLICA.search(frase, m.end())
+    antes = re.split(r"[;.] (?=[A-ZÁÉÍÓÚ])", frase[:m.start()])[-1]
+    for t in (frase[m.end():corte.start() if corte else None], antes, frase):
+        tipos = [n for n, p in TIPOS if p.search(t)]
+        if tipos:
+            return "|".join(tipos)
+    return ""
+
+
 def regla(caso, textos, recursos, lista):
     """(valor, fuente, frase) según la regla, sin la tabla de lecturas."""
     disposicion = recursos["disposicion"]
@@ -258,6 +293,12 @@ def aplicar_lectura(cid, hallado, lectura):
     return lectura["valor_leido"], lectura["fuente_leida"], lectura["frase"]
 
 
+def aplicar_norma_leida(cid, norma, lectura):
+    if lectura["norma_regla"] != norma:
+        sys.exit(f"[FATAL] lecturas_tipo_de_norma.csv: {cid} espera '{lectura['norma_regla']}' de la regla y da '{norma}'")
+    return lectura["norma_leida"]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--casos", default=PARSER / "csjn_casos.csv")
@@ -266,6 +307,7 @@ def main():
     ap.add_argument("--localizados", default=RAIZ / "output" / "localizacion" / "fallos_localizados.csv")
     ap.add_argument("--corpus", type=Path, default=RAIZ / "corpus")
     ap.add_argument("--lecturas", default=RAIZ / "_meta" / "inconstitucionalidad" / "lecturas_inconstitucionalidad.csv")
+    ap.add_argument("--normas-leidas", default=RAIZ / "_meta" / "inconstitucionalidad" / "lecturas_tipo_de_norma.csv")
     ap.add_argument("--output", default=PARSER / "csjn_casos_inconstitucionalidad.csv")
     ap.add_argument("--revisar", metavar="TOMO", help="lista los fallos de ese tomo que hay que leer, sin escribir")
     a = ap.parse_args()
@@ -273,10 +315,11 @@ def main():
     recursos = {r["caso_id_canonico"]: r for r in leer(a.recursos)}
     lugar = {r["caso_id_canonico"]: r for r in leer(a.localizados) if r["linea_inicio"]}
     lecturas = {r["caso_id_canonico"]: r for r in leer(a.lecturas)}
+    normas = {r["caso_id_canonico"]: r for r in leer(a.normas_leidas)}
     tomos, filas, usadas = {}, [], set()
     for c in leer(a.casos):
         cid = c["caso_id_canonico"]
-        valor = fuente = frase = nivel = ""
+        valor = fuente = frase = nivel = norma = ""
         if a.revisar and c["tomo"] != a.revisar:
             continue
         r = lugar.get(cid)
@@ -296,17 +339,21 @@ def main():
                 valor, fuente, frase = aplicar_lectura(cid, (valor, fuente, frase), lecturas[cid])
                 nivel = lecturas[cid]["nivel_leido"]
                 usadas.add(cid)
-        filas.append(dict(zip(COLUMNAS, (cid, valor, fuente, nivel, frase))))
+            norma = leer_norma(frase)
+            if cid in normas and valor:
+                norma = aplicar_norma_leida(cid, norma, normas[cid])
+                usadas.add(cid)
+        filas.append(dict(zip(COLUMNAS, (cid, valor, fuente, nivel, norma, frase))))
     if a.revisar:
         return
-    if set(lecturas) - usadas:
-        sys.exit(f"[FATAL] lecturas_inconstitucionalidad.csv tiene fallos que no están: {sorted(set(lecturas) - usadas)}")
+    if sobran := (set(lecturas) | set(normas)) - usadas:
+        sys.exit(f"[FATAL] las tablas de lecturas tienen fallos que no están: {sorted(sobran)}")
     with open(a.output, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, COLUMNAS, lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
-    print(f"[derivar_inconstitucionalidad v{__version__}] {len(filas)} filas -> {Path(a.output).name} · {len(lecturas)} por lectura")
-    for col in COLUMNAS[1:4]:
+    print(f"[derivar_inconstitucionalidad v{__version__}] {len(filas)} filas -> {Path(a.output).name} · {len(lecturas)} por lectura · {len(normas)} con la norma leída")
+    for col in COLUMNAS[1:5]:
         print(f"  {col}: {dict(Counter(r[col] for r in filas).most_common())}")
 
 

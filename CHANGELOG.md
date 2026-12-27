@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H259 (2026-12-27)
+
+- `derivar_inconstitucionalidad.py` 1.0→1.1: columna nueva `inconst_norma` (ley, decreto, resolución, ordenanza, convenio, constitución provincial, omisión), M87. `lecturas_tipo_de_norma.csv`, nuevo, 54 fallos leídos. Las demás columnas y los otros doce CSV no cambian.
+- `CODEBOOK.md` 18.0→19.0: corrige la equivalencia con *declarationUncon* del SCDB. `generar_manifiesto.py` 1.17→1.18, 76 artefactos.
+
 ## H258 (2026-12-27)
 
 - `derivar_inconstitucionalidad.py` 1.0, nuevo (M87). Escribe `csjn_casos_inconstitucionalidad.csv`, el CSV número trece: qué hace la Corte con la constitucionalidad de una norma, dónde lo dice, de quién es la norma y la frase. `declara` 116, `confirma` 38, `revoca` 81, `rechaza` 22. Los otros doce CSV no cambian.

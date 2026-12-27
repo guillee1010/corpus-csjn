@@ -71,7 +71,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.17"  # H258: suma derivar_inconstitucionalidad.py, csjn_casos_inconstitucionalidad.csv y la sección tablas_lecturas (M87). 1.16: H251: suma vocab_originarias.csv (D33). 1.15: H250: suma vocab_terminos.csv (M80). 1.14: H250: suma extraer_voces.py, csjn_casos_voces.csv y vocab_voces.csv (M86). 1.13: H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
+__version__ = "1.18"  # H259: suma lecturas_tipo_de_norma.csv. 1.17: H258: suma derivar_inconstitucionalidad.py, csjn_casos_inconstitucionalidad.csv y la sección tablas_lecturas (M87). 1.16: H251: suma vocab_originarias.csv (D33). 1.15: H250: suma vocab_terminos.csv (M80). 1.14: H250: suma extraer_voces.py, csjn_casos_voces.csv y vocab_voces.csv (M86). 1.13: H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
 
 # csjn_casos.csv tiene campos de texto grandes (considerando_text). Subimos el
 # límite de campo de csv a un valor amplio pero seguro en Windows (sys.maxsize
@@ -170,9 +170,10 @@ TABLAS_JUECES = [
 ]
 
 # ── Capa C''': lecturas que aplica derivar_inconstitucionalidad.py (M87, H258) ─
-# Sin generador: fallos leídos en el tomo que la regla no lee bien.
+# Sin generador: fallos leídos en el tomo que la regla no lee bien, y qué norma es cuando la frase no lo dice.
 TABLAS_LECTURAS = [
     "lecturas_inconstitucionalidad.csv",
+    "lecturas_tipo_de_norma.csv",   # H259
 ]
 
 # CSV del que se derivan los archivos crudos del corpus (columna source_file).
