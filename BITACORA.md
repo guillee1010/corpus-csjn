@@ -22534,6 +22534,12 @@ La v0.6 ubicó los sumarios que aparecen en más de un archivo. Son 569, con 6.5
 
 Las fechas de carga del análisis dan todas 1976 o 1970, así que la conversión desde el sitio no da la fecha real. Quedan publicadas como vienen y el CODEBOOK lo advierte.
 
+### H262-04 — Las carátulas internas, medidas
+
+El operador objetó que `caratulaFallo` se sacara de la copia sin medir. Regla suya: no se saca ni se pone nada sin medir. `sjconsulta_sin_funcionarios.py` 0.7 a 0.9 suma `--medir-caratulas`, que compara cada carátula interna con la pública del objeto que la contiene (cuentas, sin textos), y `--ejemplos`, que muestra pares solo en pantalla. Desde 2006, contra la pública del mismo sumario: `expedienteSumario.caratula` es igual en 1.942 y vacía en 16; `caratulaLex` es igual en 22.792 (2.890 solo cambian en puntuación o acentos) y distinta en 4.963, 531 con menos iniciales; la `caratula` del análisis es igual en 23.320 y distinta en 4.429, 674 con menos iniciales; `caratulaFallo` es igual en 8.749, vacía en 18.871 y distinta en 135, 4 con menos iniciales. Las de los expedientes del recibo de entrada difieren en 132.435 de 138.551. Las de las citas y referencias son de otras causas y casi ninguna trae su pública. La tabla publicada no lleva ninguna carátula interna, por D28, y sí la pública (`autos` y `caratula_web`, 8.122 de 8.128 filas). Las carátulas solo cambian la copia de los JSON, que no se publica, así que el operador decidió no cambiar la regla de la copia. Se decide cuando se publiquen los JSON (M84). La versión final del script es la 0.9; las versiones del estado final de abajo se escribieron con la 0.6.
+
+Commits de la rama al cierre: 12, fusionados en uno.
+
 ### H262 — Estado final
 
 - **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.

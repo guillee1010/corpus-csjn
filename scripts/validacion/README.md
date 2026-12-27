@@ -115,6 +115,9 @@ controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
 - v0.4 a v0.6: dice campo por campo qué difiere entre la tabla original y la limpia (una diferencia que es solo de la
   capa funcionarial no cuenta como pérdida); parte la tabla y la cobertura en desde 2006 y el histórico; ubica los
   sumarios repetidos entre archivos. `--sin-kappa` saltea las corridas de `unir_sjconsulta.py` y del κ.
+- v0.7 a v0.9: `--medir-caratulas` cuenta, por ruta, cómo son las carátulas internas frente a la pública del objeto que
+  las contiene (vacía, igual, igual salvo puntuación, distinta con más, menos o las mismas iniciales) y escribe
+  `caratulas_internas.csv` en la carpeta de revisión, sin textos. `--ejemplos N` muestra N pares solo en pantalla.
 - Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
 
 ```powershell
