@@ -1,8 +1,8 @@
 """descargar_acordadas.py — baja todas las acordadas de la página de acordadas del sitio de la CSJN
 
 Fuente: https://www.csjn.gov.ar/decisiones/acordadas (sin captcha). La página arma el listado con un
-pedido interno: POST a /acordadas/data, en JSON, con el token de seguridad que la página trae en sus
-etiquetas meta (lo vio el operador en su disco el 27/12/2026). El 27/12/2026 el listado decía
+pedido interno: POST a /acordadas/data, en JSON, con el token de seguridad que el script de la página
+trae en una variable (lo vio el operador en su disco el 27/12/2026). El 27/12/2026 el listado decía
 4.694 acordadas en 235 páginas de 20. Cada fila trae fecha, número, resumen y un link
 /documentos/descargar?ID=nnnnnn.
 
@@ -38,10 +38,11 @@ que falta (estimado con lo que lleva).
 Cuándo frena: si el sitio rechaza (403 o 429) dos veces seguidas aun con sesión nueva, o si diez
 pedidos seguidos fallan. Lo que ya bajó queda.
 
-Sin verificar (lo mide --sondear): el formato de la respuesta del listado y en qué campo de cada fila
-viene el ID de descarga. Endpoint no documentado.
+Sin verificar (lo mide --sondear): el formato de la respuesta del listado. Según el script de la página,
+cada fila trae fechaCompleta, descripcionTipo, nroDoc, detalle y docId (el ID de descarga). Endpoint no
+documentado.
 """
-__version__ = "0.1"  # 27/12/2026: primera versión, pedido del operador (bajar todas las acordadas; avance a la vista; grabar por partes y retomar)
+__version__ = "0.2"  # 27/12/2026: el token y el nombre del header salen de las variables del script de la página (var token, var header), no de las meta; el campo del ID se encuentra también cuando el link se arma con una variable (linkDetalle + oObj.docId); un POST redirigido se trata como rechazo y renueva la sesión en vez de seguir la redirección hasta un 404 (la 0.1 falló así en el disco del operador). // 0.1 27/12/2026: primera versión, pedido del operador (bajar todas las acordadas; avance a la vista; grabar por partes y retomar)
 
 import argparse, csv, hashlib, html, http.cookiejar, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
@@ -67,6 +68,14 @@ class Rechazo(Exception):
     pass
 
 
+class SinRedireccionPost(urllib.request.HTTPRedirectHandler):
+    """Un POST redirigido es un rechazo (sin token o con la sesión vencida): se corta con el 302."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if req.get_method() == "POST":
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 # ── sesión ───────────────────────────────────────────────────────────────────
 
 class Sitio:
@@ -77,19 +86,20 @@ class Sitio:
 
     def nueva(self):
         """Abre la página como un navegador: cookies, token y campos del formulario."""
-        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
+                                              SinRedireccionPost())
         self.op.addheaders = [("User-Agent", UA), ("Accept-Language", "es-AR,es;q=0.9")]
         with self.op.open(self.base + PAGINA, timeout=60) as r:
             self.html = r.read().decode("utf-8", errors="replace")
         self.metas = metas(self.html)
-        self.header, self.token = csrf(self.metas)
+        self.header, self.token = csrf(self.metas, self.html)
         self.form = formulario(self.html)
         self.campo_id = campo_id_en_pagina(self.html)
         time.sleep(self.pausa)
 
     def listado(self, start, largo, draw):
         cuerpo = {"draw": draw, "start": start, "length": largo,
-                  "columns": [{"data": None, "name": "", "searchable": True, "orderable": False,
+                  "columns": [{"data": 0, "name": "", "searchable": True, "orderable": False,
                                "search": {"value": "", "regex": False}}],
                   "order": [], "search": {"value": "", "regex": False},
                   "formBusqueda": self.form}
@@ -121,8 +131,14 @@ def metas(pagina):
     return res
 
 
-def csrf(m):
-    """(nombre del header, token) desde las meta. Spring usa _csrf_header y _csrf."""
+def csrf(m, pagina=""):
+    """(nombre del header, token). La página de acordadas los trae como variables del script
+    (var token = "…"; var header = "X-CSRF-TOKEN";, visto el 27/12/2026); si no, se buscan en las meta
+    (_csrf_header y _csrf, lo usual en Spring)."""
+    jt = re.search(r"\bvar\s+token\s*=\s*[\"']([^\"']+)[\"']", pagina)
+    jh = re.search(r"\bvar\s+header\s*=\s*[\"']([^\"']+)[\"']", pagina)
+    if jt and jh:
+        return jh.group(1), jt.group(1)
     claves = {k: v for k, v in m.items() if "csrf" in k.lower()}
     header = next((v for k, v in claves.items() if "header" in k.lower()), None)
     token = next((v for k, v in claves.items() if "header" not in k.lower()), None)
@@ -148,12 +164,22 @@ def campo_id_en_pagina(pagina):
     """Si la página arma el link con algo como 'descargar?ID=' + row.campo, devuelve 'campo'."""
     m = re.search(r"descargar\?ID=['\"]?\s*\+\s*(?:\w+)((?:\.\w+|\[['\"]\w+['\"]\])+)", pagina)
     if not m:
+        # la página guarda el comienzo del link en una variable (var linkDetalle = "/documentos/descargar?ID=")
+        v = re.search(r"\bvar\s+(\w+)\s*=\s*[\"'][^\"']*descargar\?ID=[\"']", pagina)
+        if v:
+            m = re.search(r"\b" + v.group(1) + r"\s*\+\s*(?:\w+)((?:\.\w+|\[['\"]\w+['\"]\])+)", pagina)
+    if not m:
         return None
     return [p for p in re.split(r"[.\[\]'\"]+", m.group(1)) if p]
 
 
 def contexto_id(pagina, ancho=250):
     i = pagina.find("descargar?ID=")
+    v = re.search(r"\bvar\s+(\w+)\s*=\s*[\"'][^\"']*descargar\?ID=", pagina)
+    if v:
+        j = pagina.find(v.group(1) + "+", i + 1)
+        j = j if j >= 0 else pagina.find(v.group(1) + " +", i + 1)
+        i = j if j >= 0 else i
     return pagina[max(0, i - ancho): i + ancho] if i >= 0 else None
 
 
@@ -188,6 +214,10 @@ def anio_de_fila(fila):
     m = re.search(r"Acordada\s+\d+\s*/\s*(\d{4})", t, re.I)
     if m:
         return m.group(1)
+    if isinstance(fila, dict) and fila.get("nroDoc"):
+        m = re.search(r"/\s*(\d{4})\b", str(fila["nroDoc"]))
+        if m:
+            return m.group(1)
     if isinstance(fila, dict):
         for k, v in fila.items():
             if re.search(r"anio|año|fecha", k, re.I):
@@ -243,7 +273,7 @@ def pedir(sitio, f, *args):
         try:
             return f(*args)
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403, 419, 429):
+            if e.code in (301, 302, 303, 307, 308, 401, 403, 419, 429):
                 rechazos += 1
                 if rechazos >= 2:
                     raise Rechazo(f"el sitio rechaza ({e.code})")
@@ -439,7 +469,7 @@ def indice(sal, campo, total):
 
 def sondear(sitio, sal, por_pagina):
     print("SONDEO (una página del listado y un archivo; no muestra el token)\n")
-    print(f"meta con csrf: {sorted(k for k in sitio.metas if 'csrf' in k.lower())} · header: {sitio.header} · token: {'sí' if sitio.token else 'NO'}")
+    print(f"token de seguridad: {'sí' if sitio.token else 'NO'} · header: {sitio.header}")
     print(f"campos del formulario que se mandan: {sitio.form}")
     print(f"campo del ID según la página: {sitio.campo_id}")
     print(f"cómo arma la página el link:\n{contexto_id(sitio.html)}\n")
