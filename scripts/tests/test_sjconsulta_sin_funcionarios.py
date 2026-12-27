@@ -231,6 +231,12 @@ def test_mide_las_caratulas_que_se_sacan(tmp_path, monkeypatch, capsys):
     """(v0.7) --medir-caratulas cuenta cómo son las carátulas internas frente a la pública, sin escribir ningún texto."""
     assert sf.clase_caratula(None, "A., B. c/ C.") == "vacía"
     assert sf.clase_caratula("a.,  b. C/ c.", "A., B. c/ C.") == "igual a la pública"
+    assert sf.clase_caratula("A B c C", "A., B. c/ C.") == "igual salvo puntuación, espacios o acentos"
+    cuenta = sf.Counter()
+    sf.caratulas_en({"caratulaWeb": "P., J. c/ C.", "caratulaLex": "P., J. c/ C.",
+                     "citasRex": [{"sumario": {"caratulaWeb": "X c/ Y", "caratulaLex": "X c/ Y"}}]}, "", "P., J. c/ C.", cuenta, "v04")
+    assert cuenta[("v04", "caratulaLex", "igual a la pública (pública del sumario descargado)")] == 1
+    assert cuenta[("v04", "citasRex[].sumario.caratulaLex", "igual a la pública (pública del mismo objeto)")] == 1
     assert sf.clase_caratula("Pérez, Juan c/ C.", "P., J. c/ C.").startswith("distinta, menos iniciales")
     assert sf.clase_caratula("P., J. c/ C.", "Pérez, Juan c/ C.") == "distinta, más iniciales que la pública"
     v04, hist, v03 = _carpetas(tmp_path)
@@ -238,7 +244,7 @@ def test_mide_las_caratulas_que_se_sacan(tmp_path, monkeypatch, capsys):
                                       str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--medir-caratulas"])
     assert sf.main() == 0
     salida = capsys.readouterr().out
-    assert "v04 · caratulaLex · distinta, menos iniciales que la pública" in salida
+    assert "v04 · caratulaLex · distinta, menos iniciales que la pública" in salida and "(pública del sumario descargado)" in salida
     assert "analisisDocumental.caratula" in salida and "caratulaFallo · vacía" in salida
     assert "CARATULA INTERNA" not in salida and not (tmp_path / "out" / "fallos_sjconsulta.csv").exists()
     filas = list(csv.DictReader(open(tmp_path / "rev" / "caratulas_internas.csv", encoding="utf-8")))
