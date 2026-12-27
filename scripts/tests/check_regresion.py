@@ -46,7 +46,7 @@ import tempfile
 import argparse
 from pathlib import Path
 
-__version__ = "2.2"  # H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
+__version__ = "2.3"  # H258: trece CSV, los que declara correr_pipeline 1.8. 2.2: H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
 
 # ── Rutas (relativas a la raiz del repo) ─────────────────────────────────────
 # scripts/tests/check_regresion.py -> parents[2] = raiz del repo
@@ -65,7 +65,7 @@ import correr_pipeline as cadena  # noqa: E402
 # Va DESPUES del import de correr_pipeline, que fija un limite mas bajo.
 csv.field_size_limit(2**31 - 1)
 
-# Los doce CSV del golden, en el orden de la cadena: 5 del parser + 7 de derivers.
+# Los trece CSV del golden, en el orden de la cadena: 5 del parser + 8 de derivers.
 OUTPUTS_PARSER   = [p.name for p in cadena.PARSER_CSVS]
 OUTPUTS_DERIVERS = [p.name for p in cadena.DERIVER_CSVS]
 OUTPUTS = OUTPUTS_PARSER + OUTPUTS_DERIVERS
@@ -310,7 +310,7 @@ def check():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Harness de regresion de la cadena corpus-csjn")
     ap.add_argument("--make-golden", action="store_true",
-                    help="Regenera y congela los 12 CSV como golden (commitear)")
+                    help="Regenera y congela los 13 CSV como golden (commitear)")
     args = ap.parse_args()
     if args.make_golden:
         make_golden()

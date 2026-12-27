@@ -21,13 +21,14 @@ The full variable dictionary, coded values, validation and known limitations are
 | `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |
 | `scripts/pipeline/` | 18 | The pipeline code. |
 
-### The twelve CSV files
+### The thirteen CSV files
 
 | File | Rows | Unit |
 |---|---|---|
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
+| `csjn_casos_inconstitucionalidad.csv` | 5,894 | Case: whether a norm is declared unconstitutional, where the ruling says so, whose norm it is and the sentence. |
 | `csjn_casos_votos.csv` | 28,170 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
@@ -53,6 +54,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | *Queja* (yes / no) | 4,914 | 94.6% | **0.891** |
 | Appeal type | 3,836 | 96.5% | **0.933** |
 | Original jurisdiction | 5,086 | 99.4% | **0.971** |
+| Norm declared unconstitutional | 5,245 | 99.5% | **0.908** |
 
 The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,483 rulings and differs in 9. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,534 of 1,791 (85.7%); from 2022 to 2026, 722 of 806 (89.6%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v47.0 (H244). Since parser v45.0, parser v46.1 does not change positions, panels or outcomes, and parser v47.0 changes them only in the 16 entries of B206 (CODEBOOK §11, item 17). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.778, the latter not reportable). Details in CODEBOOK §9.
 
@@ -70,7 +72,7 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 
 ## Reproducing the dataset
 
-These steps rebuild the twelve CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
+These steps rebuild the thirteen CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
 
 Download the whole dataset keeping its folder structure, with the CSV files in **original format** (Harvard Dataverse converts CSV files to its tabular format on upload). Run every command from the root folder of the dataset, which is the folder that contains `corpus/`, `scripts/`, `output/` and `dataverse/`. Run them in the order given. Each command is a single line. If your interpreter is called `python3`, use that name instead of `python`.
 
@@ -138,31 +140,35 @@ python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv 
 python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --epilogo output/parser/csjn_casos_epilogo.csv --out output/parser/csjn_casos_recursos.csv
 ```
 
-**Step 11. Dictamen.** It uses the recourse file from step 10.
+**Step 11. Dictamen and unconstitutionality.** Both use the recourse file from step 10.
 
 ```
 python scripts/pipeline/derivar_dictamen.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --output output/parser/csjn_casos_dictamen.csv
 ```
 
-**Step 12. Check.** Computes the SHA-256 of the twelve rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
+```
+python scripts/pipeline/derivar_inconstitucionalidad.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --output output/parser/csjn_casos_inconstitucionalidad.csv
+```
+
+**Step 12. Check.** Computes the SHA-256 of the thirteen rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
 
 ```
 python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('SAME     ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DIFFERENT',k) for k,v in sorted(m.items())]"
 ```
 
-It must print twelve lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
+It must print thirteen lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 73 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the four intermediate files of steps 2 to 4 and the twelve CSV files.
+**Step 13. Full verification.** It compares the 75 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the table of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the thirteen CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 73 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 62 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 75 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 72 match.
 
 Three things to keep in mind.
 
-- Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The twelve CSV files are the same either way.
+- Volumes 335–336 are not distributed (see Known limitations). The published `catalogo.csv` and `fallos_localizados.csv` were built with those volumes on disk and carry 255 index entries of volume 335, none of which is localized or parsed. Rebuilt from this package, both files come out without those 255 rows (and `secciones_indices.csv` without 8). The thirteen CSV files are the same either way.
 - If a file ends up on your disk with Windows line endings (for instance, rewritten by another tool), `--verify` reports it as different and says that it has Windows line endings.
 - The orchestrator `correr_pipeline.py` is the project's maintenance tool. It needs the regression check and the frozen golden copy, which live in the GitHub repository (`scripts/tests/`) and are not part of this package, so it does not run here. Use the commands above.
 

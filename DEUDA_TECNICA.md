@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 145 archivos en `deuda/` (85 abiertas, 11 diseñadas, 30 parciales, 8 en validación, 11 diferidas).
+- Deuda abierta: 146 archivos en `deuda/` (85 abiertas, 11 diseñadas, 31 parciales, 8 en validación, 11 diferidas).
 - Sin verificar: 44 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (43)
+### Tocan la tesis (44)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -146,6 +146,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M81](deuda/M81.md) | Capa dictamen: deriver del uso del dictamen (remite, conformidad, oído, sin dictamen) | en_validacion | `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen`, `dictamen_presente`, `dictamen_text` | 2.094 fallos que remiten al dictamen de 5.737; 96 % de acierto contra las dos fuentes de control (v49.2, H250) |  |  |
 | [M82](deuda/M82.md) | Recalibrar is_originaria, inadmisible_280 y art. 4 sobre el considerando más preciso | parcial | `is_originaria` | 22 originarios solo en sjconsulta y 10 solo en el corpus, sobre 5.086 fallos; κ 0,971 (era 0,810) (v51.0, H251) |  |  |
 | [M86](deuda/M86.md) | Voces de los sumarios impresos: archivo propio y uso en la materia | en_validacion | `voz`, `detalle`, `orden`, `materia`, `materia_capa`, `materia_fuente` | 12.293 voces de 5.375 fallos de 5.737 (v49.2, H250) |  |  |
+| [M87](deuda/M87.md) | Declaración de inconstitucionalidad por fallo | parcial | `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_frase` | 257 fallos con valor, 154 con una norma declarada inconstitucional (v55.1, H258) |  |  |
 
 ### Bloquean republicar y no tocan la tesis (2)
 
@@ -301,7 +302,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (20)
+### Códigos y nombres que ahora están dentro de otra deuda (21)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -317,6 +318,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | capa dictamen | [M81](deuda/M81.md) |
 | Capa-fuente es_queja | [B110](deuda/B110.md) |
 | csjn_analisis_v4 | [M60](deuda/M60.md) |
+| declarationUncon | [M87](deuda/M87.md) |
 | extractor epílogo — sin_zona en cierre por firma | [M29](deuda/M29.md) |
 | Frente B | [M80](deuda/M80.md) |
 | Frente B — materia | [M80](deuda/M80.md) |

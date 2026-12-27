@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H258 (2026-12-27)
+
+- `derivar_inconstitucionalidad.py` 1.0, nuevo (M87). Escribe `csjn_casos_inconstitucionalidad.csv`, el CSV número trece: qué hace la Corte con la constitucionalidad de una norma, dónde lo dice, de quién es la norma y la frase. `declara` 116, `confirma` 38, `revoca` 81, `rechaza` 22. Los otros doce CSV no cambian.
+- `_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv`, nuevo: 87 fallos leídos que la regla no lee bien.
+- `correr_pipeline.py` 1.7→1.8, `generar_manifiesto.py` 1.16→1.17 (sección `tablas_lecturas`, 75 artefactos), `check_regresion.py` 2.2→2.3, `preparar_bundle_dataverse.py` 0.7→0.8.
+- `kappa_inconstitucionalidad.py` 0.1, nuevo: κ 0,908 contra sjconsulta, 0,759 con la regla sola. `CODEBOOK.md` 17.1→18.0.
+
 ## H257 (2026-12-27)
 
 - `parser.py` 55.0→55.1 (MINOR, mismo esquema y mismo código). `correcciones_posiciones.csv` suma 15 disidencias parciales (45→60) en los seis fallos que remiten a "Flagello" (331:1873), "votos concurrentes y disidencias" (B179).

@@ -8,18 +8,19 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 |---------|-----------|-------------|
 | `csjn_casos.csv` | 5.894 | Dataset a nivel caso (40 columnas): carátula (índice y cuerpo), fecha, tomo, `apertura_tipo`, `outcome` (legacy), `voting_pattern`, `is_merit_decision`, `is_originaria`, `es_queja`, `queja_resultado`, `tipo_cuestion_federal`, word counts por zona, jueces, posiciones, `tribunal_origen`, localización |
 | `csjn_casos_textos.csv` | 5.894 | Blobs de texto crudos por caso (`considerando_text`, `por_ello_text`, `firma_raw`), espejo 1:1, sin truncar |
-| `csjn_casos_votos.csv` | 28.080 | Dataset a nivel voto: un registro por juez por caso, con posición, `texto_voto`, `tipo_voto_sep`, `fragmenta_ratio`, `punto_divergencia` (`is_merit` denormalizado) |
-| `csjn_casos_zonas.csv` | 138.597 | Zonas de texto por caso: `zona` (dictamen, considerando, dispositiva, firma, voto, etc.), `segmento`, rangos de línea, word count |
+| `csjn_casos_votos.csv` | 28.170 | Dataset a nivel voto: un registro por juez por caso, con posición, `texto_voto`, `tipo_voto_sep`, `fragmenta_ratio`, `punto_divergencia` (`is_merit` denormalizado) |
+| `csjn_casos_zonas.csv` | 138.855 | Zonas de texto por caso: `zona` (dictamen, considerando, dispositiva, firma, voto, etc.), `segmento`, rangos de línea, word count |
 | `csjn_casos_editorial.csv` | 152 | Zonas editoriales por tomo: `subtipo`, rangos de línea y word count |
-| `csjn_casos_epilogo.csv` | 5.732 | Texto crudo de la zona epílogo por fallo (deriver, M29) |
+| `csjn_casos_epilogo.csv` | 5.737 | Texto crudo de la zona epílogo por fallo (deriver, M29) |
 | `csjn_casos_partes.csv` | 5.894 | Recurrente / recurrido + rol (deriver, M29) |
 | `csjn_casos_voces.csv` | 12.293 | Voces de los sumarios impresos en el tomo: `orden`, `voz`, `detalle` |
 | `csjn_casos_materia.csv` | 5.894 | Materia inferida (deriver: capa 1 tribunal→fuero + capa 2 sobre considerando) |
 | `csjn_casos_recursos.csv` | 5.894 | Ejes M26 (deriver): `disposicion`, `admisibilidad`, `causa_inadmisibilidad`, `via_recurso`, `es_revision_fondo`, `reenvia`, `parte_ganadora` |
 | `csjn_casos_dictamen.csv` | 5.894 | Uso del dictamen (deriver): `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen` |
-| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (72 artefactos) |
+| `csjn_casos_inconstitucionalidad.csv` | 5.894 | Normas declaradas inconstitucionales (deriver): `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_frase` |
+| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (75 artefactos) |
 
-## Cómo se producen (`_manifest.json`, schema v4)
+## Cómo se producen (`_manifest.json`, schema v6)
 
 ```
 corpus/ (46 vols, 329–349 excl. 335–336)
@@ -27,14 +28,15 @@ corpus/ (46 vols, 329–349 excl. 335–336)
   ├─ detectar_paginas      → output/mapa/mapa_paginas.csv            │ regenerables
   └─ cruzar_catalogo_y_mapa→ output/localizacion/fallos_localizados  ┘ (gitignored)
 corpus + localizacion
-  └─ parser.py 45.0        → csjn_casos · _textos · _votos · _zonas · _editorial
+  └─ parser.py 55.1        → csjn_casos · _textos · _votos · _zonas · _editorial
 csjn_casos (+ derivers)
-  ├─ extraer_epilogos 0.4                          → csjn_casos_epilogo
+  ├─ extraer_epilogos 0.5                          → csjn_casos_epilogo
   ├─ derivar_partes 0.18   (+ epilogo)             → csjn_casos_partes
   ├─ extraer_voces 1.0     (+ localizacion, corpus) → csjn_casos_voces
-  ├─ derivar_materia 5.1    (+ _textos, _normas, _voces, vocab)     → csjn_casos_materia
-  ├─ derivar_recursos 0.9  (+ epilogo, clasificador_*)      → csjn_casos_recursos
-  └─ derivar_dictamen 1.0  (usa recursos)          → csjn_casos_dictamen
+  ├─ derivar_materia 6.1    (+ _textos, _normas, _voces, vocab)     → csjn_casos_materia
+  ├─ derivar_recursos 1.1  (+ epilogo, clasificador_*)      → csjn_casos_recursos
+  ├─ derivar_dictamen 1.0  (usa recursos)          → csjn_casos_dictamen
+  └─ derivar_inconstitucionalidad 1.0  (usa recursos, localizacion, corpus) → csjn_casos_inconstitucionalidad
 ```
 
 `parser_editorial.py` es librería importada por `parser.py` (sin `__main__`); su CSV
