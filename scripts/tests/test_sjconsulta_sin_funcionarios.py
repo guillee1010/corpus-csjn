@@ -249,3 +249,15 @@ def test_mide_las_caratulas_que_se_sacan(tmp_path, monkeypatch, capsys):
     assert "CARATULA INTERNA" not in salida and not (tmp_path / "out" / "fallos_sjconsulta.csv").exists()
     filas = list(csv.DictReader(open(tmp_path / "rev" / "caratulas_internas.csv", encoding="utf-8")))
     assert filas and all("CARATULA" not in f["clase"] for f in filas)
+
+
+def test_ejemplos_solo_en_pantalla(tmp_path, monkeypatch, capsys):
+    """(v0.9) --ejemplos muestra pares en pantalla y no los escribe en ningún archivo."""
+    v04, hist, v03 = _carpetas(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(v03), "--destino", str(tmp_path / "out"),
+                                      "--revision", str(tmp_path / "rev"), "--medir-caratulas", "--ejemplos", "2"])
+    assert sf.main() == 0
+    salida = capsys.readouterr().out
+    assert "interna: CARATULA INTERNA" in salida and "caratulaLex · distinta" in salida
+    for f in (tmp_path / "rev").rglob("*"):
+        if f.is_file(): assert "CARATULA INTERNA" not in f.read_text(encoding="utf-8")

@@ -79,7 +79,7 @@ el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, p
 
 Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.8"  # M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+__version__ = "0.9"  # M84: --medir-caratulas --ejemplos N muestra en pantalla, y en ningún archivo, N pares de ejemplo (pública e interna) por ruta y clase distinta de las carátulas del propio sumario, elegidos al azar con semilla fija (pedido del operador, para decidir qué carátula sale) // 0.8 M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
 import argparse, csv, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
@@ -600,7 +600,28 @@ def clase_caratula(valor, publica):
 
 PUBLICAS = ("caratulaWeb", "autos")
 
-def caratulas_en(o, ruta, publica, cuenta, carpeta, de="del sumario descargado"):
+import random
+
+class Ejemplos:
+    """(v0.9) Hasta n pares (pública, interna) por ruta y clase, al azar con semilla fija (muestreo de reservorio).
+    Solo las clases distintas de las carátulas del propio sumario: las de citas y referencias son de otras causas."""
+    def __init__(self, n):
+        self.n, self.vistos, self.pares, self.azar = n, Counter(), {}, random.Random(0)
+    def mirar(self, ruta, clase, publica, valor):
+        if not self.n or not clase.startswith("distinta") or ruta.startswith(("citasRex", "referencias")): return
+        k = (ruta, clase); self.vistos[k] += 1; lista = self.pares.setdefault(k, [])
+        if len(lista) < self.n: lista.append((publica, valor))
+        else:
+            j = self.azar.randrange(self.vistos[k])
+            if j < self.n: lista[j] = (publica, valor)
+    def mostrar(self):
+        print("\nEjemplos (solo en pantalla; no quedan en ningún archivo)")
+        for (ruta, clase), lista in sorted(self.pares.items()):
+            print(f"\n  {ruta} · {clase} · {len(lista)} de {self.vistos[(ruta, clase)]}")
+            for pub, val in lista:
+                print(f"    pública: {pub.strip()}\n    interna: {val.strip()}\n")
+
+def caratulas_en(o, ruta, publica, cuenta, carpeta, de="del sumario descargado", ejemplos=None):
     """(v0.8) La pública con que se compara es la del objeto más cercano que tiene una (caratulaWeb o autos): un
     fallo citado o un sumario referido es otra causa y trae la suya. `de` dice de dónde salió."""
     if isinstance(o, dict):
@@ -608,25 +629,29 @@ def caratulas_en(o, ruta, publica, cuenta, carpeta, de="del sumario descargado")
         if propia is not None and ruta: publica, de = propia, "del mismo objeto"
         for k, v in o.items():
             r = f"{ruta}.{k}" if ruta else k
-            if k in CARATULAS_INTERNAS: cuenta[(carpeta, r, f"{clase_caratula(v, publica)} (pública {de})")] += 1
-            else: caratulas_en(v, r, publica, cuenta, carpeta, de)
+            if k in CARATULAS_INTERNAS:
+                clase = clase_caratula(v, publica)
+                cuenta[(carpeta, r, f"{clase} (pública {de})")] += 1
+                if ejemplos: ejemplos.mirar(r, clase, publica, v)
+            else: caratulas_en(v, r, publica, cuenta, carpeta, de, ejemplos)
     elif isinstance(o, list):
-        for x in o: caratulas_en(x, ruta + "[]", publica, cuenta, carpeta, de)
+        for x in o: caratulas_en(x, ruta + "[]", publica, cuenta, carpeta, de, ejemplos)
 
-def medir_caratulas(carpetas, revision, p):
+def medir_caratulas(carpetas, revision, p, n_ejemplos=0):
     """Lee los crudos (sin los PDF) y cuenta, por carpeta y por ruta, cómo son caratulaLex, caratula y caratulaFallo
     frente a caratulaWeb del mismo sumario. Escribe revision/caratulas_internas.csv. Solo cuentas, ningún texto."""
     lista = [(c, ds._archivos(c, ds.SUFIJO)) for c in carpetas]
     total = sum(r.stat().st_size for _, a in lista for r in a.values())
     p(f"  {sum(len(a) for _, a in lista)} archivos · {total / 1e9:.1f} GB")
     avance, cuenta, sumarios = Avance(sum(len(a) for _, a in lista), total), Counter(), 0
+    ejemplos = Ejemplos(n_ejemplos) if n_ejemplos else None
     for carpeta, archivos in lista:
         for mes, ruta in sorted(archivos.items()):
             regs, _, _ = leer_crudo(ruta, False)
             for reg in regs:
                 c = reg.get("crudo") if isinstance(reg.get("crudo"), dict) else {}
                 caratulas_en(c, "", next((c[k] for k in PUBLICAS if isinstance(c.get(k), str) and c[k].strip()), ""),
-                             cuenta, carpeta.name)
+                             cuenta, carpeta.name, ejemplos=ejemplos)
             sumarios += len(regs)
             avance.archivo(mes, ruta.stat().st_size, False, sumarios)
     avance.fin()
@@ -637,6 +662,7 @@ def medir_caratulas(carpetas, revision, p):
         w = csv.writer(fh, lineterminator="\n"); w.writerow(["carpeta", "ruta", "clase", "veces"])
         for (c, r, k), n in sorted(cuenta.items()): w.writerow([c, r, k, n])
     p(f"  detalle en {revision / 'caratulas_internas.csv'}")
+    if ejemplos: ejemplos.mostrar()
 
 def main():
     ap = argparse.ArgumentParser(description="cache de sjconsulta sin datos de funcionarios (D10, M84)")
@@ -650,6 +676,8 @@ def main():
     ap.add_argument("--copiar-crudos", action="store_true")
     ap.add_argument("--medir-caratulas", action="store_true",
                     help="solo mide qué traen las carátulas que se sacan contra la pública; no escribe la copia ni la tabla")
+    ap.add_argument("--ejemplos", type=int, default=0,
+                    help="con --medir-caratulas, muestra en pantalla N pares de ejemplo por ruta y clase distinta")
     ap.add_argument("--desde-anio", type=int, default=DESDE_ANIO,
                     help=f"la tabla y la cobertura que se publican van desde este año; lo anterior va aparte (por defecto {DESDE_ANIO})")
     a = ap.parse_args()
@@ -671,7 +699,7 @@ def main():
       f" · destino {destino} · revisión {revision}")
     if a.medir_caratulas:
         p("\nCarátulas que se sacan, contra la carátula pública del mismo sumario (caratulaWeb)")
-        medir_caratulas(carpetas, revision, p)
+        medir_caratulas(carpetas, revision, p, a.ejemplos)
         (revision / "informe_caratulas.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
         return 0
     p("\nA. Descargas de registro entero (crudos)")
