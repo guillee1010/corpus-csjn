@@ -22547,3 +22547,29 @@ Commits de la rama al cierre: 12, fusionados en uno.
 - **Versiones:** parser 55.1 sin cambio, `sjconsulta_sin_funcionarios.py` 0.6, `tabla_fallos_sjconsulta.py` 0.4, `kappa_sjconsulta.py` 0.4, `preparar_bundle_dataverse.py` 0.9, CODEBOOK 20.2.
 
 **Commits:** 8 en la rama (la versión 0.1 del script y su test; avance; la fusión de `main` con H261; grabado por archivo; diff campo por campo; partición en 2006; sumarios repetidos; los datos y la documentación), fusionados en uno.
+
+## H263 — El histórico de sjconsulta, 1971 a 2005 (2026-12-27)
+
+**Objetivo:** publicar lo que ya está bajado de la tabla de sjconsulta anterior a 2006, sin datos de funcionarios (D29, M84).
+
+### H263-01 — Qué se publica
+
+Decisión del operador, el 27/12/2026, después de fusionar H262: publicar el histórico con lo que hay, de 1971 a 2005. Las filas salen de `fallos_sjconsulta_historico.csv`, que escribió `sjconsulta_sin_funcionarios.py` en la corrida de H262 (resultado bien), tomadas sin cambios por el año de la fecha, que es la misma regla con que el script parte la tabla.
+
+- `output/externos/csjn_sjconsulta_fallos_historico.csv`, 35.523 filas, 77 columnas: 2.420 fallos con análisis y 33.103 grupos de sumarios sin análisis. 79.565 sumarios.
+- `output/externos/csjn_sjconsulta_cobertura_historico.csv`, 35 filas, una por año.
+- Quedan afuera las 481 filas de 1863 a 1867. Ahí 569 sumarios están en más de un archivo y se contarían más de una vez (M84). Lo que falta de 1868 a 1970 sigue bajando.
+
+La revisión de H262 sobre el archivo histórico entero no encontró usuarios, mails, CUIL ni carátulas internas. La mayoría de estas filas tiene solo tomo, página, fecha (muchas veces solo el año), carátula y voces.
+
+### H263-02 — Documentación
+
+`CODEBOOK.md` 20.2→20.3 (§9.3), `README.md`, `_meta/dataverse/README.md` (cinco archivos en `output/externos/`), `_meta/dataverse/archivos_publicacion.txt`, D29, M84, `scripts/validacion/README.md` y `cifras_documentadas.csv` (C102 a C104, no verificables porque el candado no lee los archivos externos).
+
+### H263 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M84 sigue parcial; del histórico falta lo anterior a 1971.
+- **Versiones:** sin cambios de scripts. CODEBOOK 20.3.
+
+**Commits:** 1.

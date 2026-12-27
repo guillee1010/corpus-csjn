@@ -2,6 +2,10 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H263 (2026-12-27)
+
+- `output/externos/csjn_sjconsulta_fallos_historico.csv` (35.523 filas, 1971 a 2005) y `csjn_sjconsulta_cobertura_historico.csv`, nuevos: el histórico de sjconsulta sin datos de funcionarios, de la corrida de H262. Fuera del sello; los trece CSV no cambian. Van a la lista de Dataverse. `CODEBOOK.md` 20.2→20.3 (§9.3).
+
 ## H262 (2026-12-27)
 
 - `scripts/validacion/sjconsulta_sin_funcionarios.py` 0.6, nuevo (M84, D10): la copia del cache de sjconsulta sin la capa funcionarial ni las carátulas internas, con la prueba campo por campo de que no se pierde nada más. Test nuevo `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
