@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H255 (2026-12-27)
+
+- `parser.py` 54.0→54.1 (MINOR, mismo esquema y mismo código). `correcciones_posiciones.csv` suma 6 posiciones leídas en el tomo (41→47): disidencias dichas dentro del voto común en 329_p3207, 330_p4703, 331_p144 y 332_p2783 (B179).
+- `unanime` 3.517→3.513, `disidencia` 1.142→1.146. Posiciones: `mayoria` 24.249→24.243, `en disidencia` 2.051→2.055, `en disidencia parcial` 270→272. `CODEBOOK.md` 16.0→16.1.
+
 ## H254 (2026-12-26)
 
 - `parser.py` 53.0→54.0 (MAJOR, mismo schema). El dictamen de otra causa que el tomo imprime al pie ya no se traga el fallo (B161, cerrada): 6 fallos. 332_p1963 (Arriola) recupera cinco votos y pasa de `otro` a `hace_lugar`; 329_p3089 (Badaro), de `otro` a `revoca`; 334_p419, de `otro` a `nulidad`.

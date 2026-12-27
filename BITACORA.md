@@ -22307,3 +22307,33 @@ En 11 fallos el dispositivo nombra solo el dictamen del Defensor y `dictamen_dis
 - **Versiones:** parser 54.0, validar_m68 0.3, CODEBOOK 16.0, manifiesto de 73 artefactos.
 
 **Commits:** 1.
+
+## H255 — Cuatro falsos unánimes (2026-12-27)
+
+**Objetivo:** cargar las disidencias dichas dentro del voto común en cuatro fallos publicados como unánimes (B179).
+
+### H255-01 — Las seis posiciones
+
+Se releyeron los cuatro fallos en el tomo. En los cuatro firman todos sin aclaración, y el voto común dice que uno o dos jueces se remiten a su disidencia en el precedente que se aplica. El sumario del tomo registra esa disidencia en los cuatro.
+
+- 329_p3207: Zaffaroni y Argibay, en disidencia parcial. Se apartan solo en el alcance de la movilidad (Brochetta).
+- 330_p4703: Argibay, en disidencia (Grillo).
+- 331_p144: Maqueda, en disidencia (Daus).
+- 332_p2783: Maqueda y Argibay, en disidencia (Iglesias). El dispositivo dice "la mayoría del Tribunal resuelve", fórmula que no aparece en ningún otro fallo.
+
+Van a `correcciones_posiciones.csv` por decisión del operador, que precisa D13. El código del parser no cambia.
+
+### H255-02 — Lo que queda
+
+332_p591 (Argibay) y 332_p2108 (Maqueda y Petracchi) tienen una disidencia parcial dicha igual y siguen en `mayoria`. No son unánimes y su patrón no cambiaría. 332_p370 sigue `unanime` porque el texto no permite saber el resultado al que llegaban los tres jueces que se remiten a sus disidencias.
+
+### H255 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas, normas 15.177, zonas 138.855, sin cambio.
+- **Patrón de votación:** `unanime` 3.517 → 3.513, `disidencia` 1.142 → 1.146. `segun_su_voto` 767 y `mixed` 311, sin cambio.
+- **Posiciones:** `mayoria` 24.249 → 24.243, `en disidencia` 2.051 → 2.055, `en disidencia parcial` 270 → 272.
+- **Sin mayoría absoluta de fundamentos (M67):** 306 de 2.224 no unánimes (13,8 %); eran 306 de 2.220.
+- **Deuda:** B179 sigue parcial.
+- **Versiones:** parser 54.1, CODEBOOK 16.1, manifiesto de 73 artefactos.
+
+**Commits:** 1.

@@ -560,7 +560,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 329_p3198,329,2006,False,6,6,0,unanime,unanime
 329_p3201,329,2006,False,5,5,0,unanime,unanime
 329_p3203,329,2006,True,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-329_p3207,329,2006,True,7,7,0,unanime,unanime
+329_p3207,329,2006,True,7,5,2,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 329_p3211,329,2006,True,6,6,0,unanime,unanime
 329_p3213,329,2006,True,7,7,0,unanime,unanime
 329_p3215,329,2006,False,7,6,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
@@ -1731,7 +1731,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 330_p4690,330,2007,True,7,6,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p4693,330,2007,True,4,4,0,unanime,unanime
 330_p4697,330,2007,True,7,7,0,unanime,unanime
-330_p4703,330,2007,True,6,6,0,unanime,unanime
+330_p4703,330,2007,True,6,5,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p4706,330,2007,True,7,6,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 330_p4713,330,2007,True,6,6,0,unanime,unanime
 330_p4721,330,2007,True,4,4,0,unanime,unanime
@@ -1852,7 +1852,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 331_p125,331,2008,False,4,4,0,unanime,unanime
 331_p127,331,2008,True,7,7,0,unanime,unanime
 331_p132,331,2008,False,7,4,3,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-331_p144,331,2008,True,7,7,0,unanime,unanime
+331_p144,331,2008,True,7,6,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 331_p147,331,2008,True,5,5,0,unanime,unanime
 331_p162,331,2008,True,5,3,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 331_p183,331,2008,True,6,6,0,unanime,unanime
@@ -2528,7 +2528,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 332_p2769,332,2009,True,7,6,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 332_p2776,332,2009,False,4,4,0,unanime,unanime
 332_p2779,332,2009,True,7,6,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-332_p2783,332,2009,True,6,6,0,unanime,unanime
+332_p2783,332,2009,True,6,4,2,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 332_p2797,332,2009,False,5,5,0,unanime,unanime
 332_p2801,332,2009,True,6,6,0,unanime,unanime
 332_p2806,332,2009,False,5,4,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
