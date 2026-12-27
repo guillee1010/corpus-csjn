@@ -197,3 +197,6 @@ C96,CODEBOOK.md,before the table of readings,fila_archivo,output/validacion/kapp
 D36,_meta/dataverse/README.md,| Norm declared unconstitutional | ,fila_archivo,output/validacion/kappa_inconstitucionalidad.csv,eje=con_lecturas,,"n,acuerdo,kappa",,,,
 R64,README.md,`inconst_norma`: ,distribucion,inconst_norma,,,,inconst,,,
 D37,_meta/dataverse/README.md,| `csjn_casos_inconstitucionalidad.csv` | ,universo,inconst,,,,,,,
+C97,CODEBOOK.md,"one volume at a time, with PyMuPDF ",no_verificable,,,1,,,,,versión de PyMuPDF con que se convirtieron los .md de corpus/ (H261); no sale de los datos
+C98,CODEBOOK.md,With PyMuPDF ,no_verificable,,,1,,,,,versión de PyMuPDF desde la que cambia la conversión (H261); no sale de los datos
+C99,CODEBOOK.md,"(`pdf_to_md_v2.py`, PyMuPDF ",no_verificable,,,1,,,,,versión de PyMuPDF en la nota de la versión 20.1 del CODEBOOK (H261); no sale de los datos
