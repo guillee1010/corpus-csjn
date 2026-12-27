@@ -24,9 +24,11 @@ scripts/diagnostico/sjconsulta_revision/) lo de control, que no se publica: el i
 los resultados por archivo (_parcial/, que tienen las filas de la tabla original) y los temporales (_comparacion/).
 En --destino:
   fallos_sjconsulta.csv     la tabla por fallo de tabla_fallos_sjconsulta.py, armada con los registros limpios de
-                            todas las carpetas de crudos juntas. Sin datos de personas ni texto de sumarios.
-  cobertura_por_anio.csv    por año del fallo: filas, sumarios, filas con votos y, para cada columna de la tabla,
-                            cuántas filas la traen. Solo cantidades. Sirve para decidir qué años se publican.
+                            todas las carpetas de crudos juntas, con los fallos desde --desde-anio (2006). Sin datos de
+                            personas ni texto de sumarios. Los anteriores, o sin año, en fallos_sjconsulta_historico.csv.
+  cobertura_por_anio.csv    por año del fallo, desde --desde-anio: filas, sumarios, filas con votos y, para cada columna
+                            de la tabla, cuántas filas la traen. Solo cantidades. Lo anterior, en
+                            cobertura_por_anio_historico.csv.
   v03/sj_AAAAMM_v03.json    el cache v03 sin la clave `funcionarial`, y casos_sjconsulta.csv armado con él.
   kappa_limpio/             las cuatro salidas de kappa_sjconsulta.py corridas sobre v03/.
   En --revision, informe_sin_funcionarios.txt: lo mismo que imprime, cantidades y nombres de campos, nunca valores.
@@ -77,7 +79,7 @@ el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, p
 
 Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.4"  # M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+__version__ = "0.5"  # M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
 import argparse, csv, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
@@ -102,7 +104,8 @@ UNIR = RAIZ / "scripts" / "analisis" / "unir_sjconsulta.py"
 SALIDAS_KAPPA = ("kappa_sjconsulta.csv", "kappa_sjconsulta_matriz.csv", "kappa_sjconsulta_cobertura.csv")
 
 CARATULAS_INTERNAS = {"caratulaLex", "caratula", "caratulaFallo"}   # D28; las públicas son autos y caratulaWeb
-CLAVES_V03 = {"funcionarial"}                                       # cruce_sjconsulta.py v0.3, limpiar()
+CLAVES_V03 = {"funcionarial"}
+DESDE_ANIO = 2006   # v0.5, decisión del operador (27/12/2026): se publica desde 2006, los años del corpus; lo anterior irá en un histórico aparte                                       # cruce_sjconsulta.py v0.3, limpiar()
 SOSPECHA = re.compile(r"apellido|nombre|cargo|legajo|usuario|operador|responsable|agente|empleado|login|firmante"
                       r"|autor|creadopor|modificadopor|dni|cuil|mail", re.I)
 LARGO_MAX = 100_000   # los textos más largos con forma de base64 (los PDF) se saltean al leer; ver leer_crudo
@@ -224,6 +227,7 @@ def escribir_csv(ruta, filas):
     with Path(ruta).open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
 
+VERSION_PARCIAL = "0.4"   # sube solo cuando cambia lo que se calcula por archivo (procesar_archivo y lo que llama)
 RE_LARGO = re.compile(rb'"[A-Za-z0-9+/=\\]{%d,}"' % LARGO_MAX)
 
 def leer_crudo(ruta, entero):
@@ -246,9 +250,10 @@ def leer_crudo(ruta, entero):
 
 def firma(ruta, entero):
     """Lo que tiene que coincidir para reusar el resultado parcial de un archivo: el archivo (tamaño y fecha) y las
-    versiones de los scripts que lo producen. Si la descarga reescribe un mes o cambia un script, se rehace."""
+    versiones de lo que lo produce. Si la descarga reescribe un mes o cambia lo que se hace con cada archivo, se rehace.
+    (v0.5) Lleva VERSION_PARCIAL y no __version__: un cambio que no toca procesar_archivo no obliga a releer todo."""
     st = Path(ruta).stat()
-    return [st.st_size, st.st_mtime_ns, __version__, tf.__version__, ds.__version__, bool(entero)]
+    return [st.st_size, st.st_mtime_ns, VERSION_PARCIAL, tf.__version__, ds.__version__, bool(entero)]
 
 # ------------------------------------------------- controles 3 y 4: qué cambió, campo por campo (v0.4)
 
@@ -378,7 +383,7 @@ class Avance:
     def fin(self):
         if self.consola: print(flush=True)
 
-def procesar_crudos(carpetas, destino, revision, casos, copiar, p):
+def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Cada archivo deja su resultado en
     revision/_parcial/<carpeta>/ apenas termina; una corrida nueva reusa los que siguen valiendo (ver firma), así que
     un corte pierde a lo sumo el archivo que se estaba leyendo. Devuelve True si todo da bien."""
@@ -448,9 +453,18 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, p):
     p(f"   diferencias que no son de funcionarios: {len(otras)}"
       + (f" · el detalle, valor por valor, en {revision / 'diferencias_original_limpia.csv'}" if todas else ""))
 
-    tf.escribir(filas_l, destino / tf.SALIDA)
+    # v0.5: la tabla y la cobertura se parten en desde_anio en adelante y lo anterior (o sin año), el histórico
+    recientes = {k: f for k, f in filas_l.items() if anio(f) != "s/d" and int(anio(f)) >= desde_anio}
+    historicas = {k: f for k, f in filas_l.items() if k not in recientes}
+    tf.escribir(recientes, destino / tf.SALIDA)
+    tf.escribir(historicas, destino / "fallos_sjconsulta_historico.csv")
+    p(f"\nTabla limpia: desde {desde_anio}, {len(recientes)} filas en {tf.SALIDA}; antes de {desde_anio} o sin año,"
+      f" {len(historicas)} filas en fallos_sjconsulta_historico.csv")
     cob = cobertura(filas_l)
-    if cob: escribir_csv(destino / "cobertura_por_anio.csv", cob)
+    nuevos = [f for f in cob if f["anio"] != "s/d" and int(f["anio"]) >= desde_anio]
+    viejos = [f for f in cob if f not in nuevos]
+    if nuevos: escribir_csv(destino / "cobertura_por_anio.csv", nuevos)
+    if viejos: escribir_csv(destino / "cobertura_por_anio_historico.csv", viejos)
     p(f"\nCobertura por década (filas · sumarios · con votos · con sentido · con secretaría · con voces del análisis):")
     dec = {}
     for f in cob:
@@ -548,6 +562,8 @@ def main():
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--sin-kappa", action="store_true")
     ap.add_argument("--copiar-crudos", action="store_true")
+    ap.add_argument("--desde-anio", type=int, default=DESDE_ANIO,
+                    help=f"la tabla y la cobertura que se publican van desde este año; lo anterior va aparte (por defecto {DESDE_ANIO})")
     a = ap.parse_args()
     destino, revision = Path(a.destino).resolve(), Path(a.revision).resolve()
     carpetas = [Path(c) for c in a.crudos] if a.crudos is not None else [c for c in CRUDOS_DEFAULT if Path(c).is_dir()]
@@ -566,7 +582,7 @@ def main():
     p(f"sjconsulta_sin_funcionarios v{__version__} · descargar_sjconsulta v{ds.__version__} · tabla_fallos_sjconsulta v{tf.__version__}"
       f" · destino {destino} · revisión {revision}")
     p("\nA. Descargas de registro entero (crudos)")
-    bien_c = procesar_crudos(carpetas, destino, revision, a.casos, a.copiar_crudos, p) if carpetas else (p("  no hay carpetas de crudos") or False)
+    bien_c = procesar_crudos(carpetas, destino, revision, a.casos, a.copiar_crudos, a.desde_anio, p) if carpetas else (p("  no hay carpetas de crudos") or False)
     p(f"\nB. Cache v03 ({a.v03})")
     bien_v = procesar_v03(Path(a.v03), destino, revision, a.boot, not a.sin_kappa, p)
     bien = bien_c and bien_v

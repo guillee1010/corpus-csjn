@@ -125,14 +125,18 @@ def test_avisa_si_sale_un_ministro_con_forma_de_persona(tmp_path, monkeypatch, c
 
 
 def test_cobertura_por_anio(tmp_path, monkeypatch, capsys):
+    """v0.5: desde 2006 en los archivos que se publican; lo anterior, en los históricos."""
     rc, destino, _ = _correr(tmp_path, monkeypatch, "--sin-kappa")
     assert rc == 0
-    capsys.readouterr()
-    with (destino / "cobertura_por_anio.csv").open(encoding="utf-8", newline="") as fh:
-        filas = {f["anio"]: f for f in csv.DictReader(fh)}
-    assert set(filas) == {"1950", "2025"}
-    assert (filas["1950"]["filas"], filas["1950"]["filas_sin_analisis"], filas["1950"]["sumarios"], filas["1950"]["con_votos"]) == ("1", "1", "1", "1")
+    assert "desde 2006, 2 filas en fallos_sjconsulta.csv; antes de 2006 o sin año, 1 filas" in capsys.readouterr().out
+    leer = lambda n: list(csv.DictReader((destino / n).open(encoding="utf-8", newline="")))
+    filas = {f["anio"]: f for f in leer("cobertura_por_anio.csv")}
+    viejas = {f["anio"]: f for f in leer("cobertura_por_anio_historico.csv")}
+    assert set(filas) == {"2025"} and set(viejas) == {"1950"}
+    assert (viejas["1950"]["filas"], viejas["1950"]["filas_sin_analisis"], viejas["1950"]["sumarios"], viejas["1950"]["con_votos"]) == ("1", "1", "1", "1")
     assert (filas["2025"]["filas"], filas["2025"]["sumarios"], filas["2025"]["con_sentido"]) == ("2", "3", "2")
+    assert {f["fecha"] for f in leer("fallos_sjconsulta.csv")} == {"11/03/2025", "02/04/2025"}
+    assert [f["fecha"] for f in leer("fallos_sjconsulta_historico.csv")] == ["1950"]
 
 
 def test_retoma_desde_lo_grabado(tmp_path, monkeypatch, capsys):
