@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H257 (2026-12-27)
+
+- `parser.py` 55.0→55.1 (MINOR, mismo esquema y mismo código). `correcciones_posiciones.csv` suma 15 disidencias parciales (45→60) en los seis fallos que remiten a "Flagello" (331:1873), "votos concurrentes y disidencias" (B179).
+- `unanime` 3.513→3.508, `disidencia` 1.146→1.151, `segun_su_voto` 767→766, `mixed` 311→312. Posiciones: `mayoria` 24.240→24.225, `en disidencia parcial` 275→290. `CODEBOOK.md` 17.0→17.1.
+- `check_votos_embebidos.py` 0.2→0.3: avisa de esa frase en tomos nuevos. `votos_embebidos.csv` 99→119 posiciones.
+
 ## H256 (2026-12-27)
 
 - `parser.py` 54.1→55.0 (MAJOR, mismo esquema). El juez que se remite a una disidencia dentro del voto común queda en disidencia aunque el fallo no diga "por mayoría", y en disidencia parcial si la frase lo limita a un punto (`_disidencias_por_remision`, B179). 3 posiciones cambian, en 332_p591 y 332_p2108: `mayoria` 24.243→24.240, `en disidencia parcial` 272→275. `voting_pattern`, sin cambio.
