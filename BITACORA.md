@@ -22447,3 +22447,36 @@ El SCDB no tiene un valor para el planteo rechazado. Cae en "no declaration" con
 - **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 1.1, generar_manifiesto 1.18, CODEBOOK 19.0, manifiesto de 76 artefactos.
 
 **Commits:** 1.
+
+## H260 — Solo las inconstitucionalidades que decide la Corte (2026-12-27)
+
+**Objetivo:** dejar en `csjn_casos_inconstitucionalidad.csv` solo los fallos en que la Corte invalida una norma (M87).
+
+### H260-01 — El criterio
+
+Se había pensado una columna con tres resultados (inválida, válida, no decide) y se probó con 38 fallos. El operador la descartó por complicada y fijó el criterio. Lo que importa es si la Corte declara o confirma la inconstitucionalidad, y el dato es binario. También decidió que el archivo tenga solo esos fallos. El que está es un 1 y el que no está es un 0.
+
+No cuenta la apelación rechazada por inadmisible o por falta de fundamentación, aunque quede firme lo que declaró el tribunal inferior, porque la Corte no decidió sobre la constitucionalidad. Se habían encontrado 22 fallos así (344_p2779, 346_p1075 y 348_p1, entre otros) y quedan afuera. Por la misma razón quedan afuera 345_p50 (Orazi), que solo trata el plazo para cumplir, y 346_p970 (Universidad de La Matanza), que solo trata la legitimación del fiscal.
+
+### H260-02 — Búsqueda
+
+Se buscó en todos los fallos sin valor si la Corte anula, hace lugar, confirma o rechaza y el texto, el sumario o el dictamen hablan de una declaración de inconstitucionalidad. Se leyeron los pasajes de 296 candidatos. Entran tres, los tres como `confirma`.
+
+- 331_p916, decreto 1002/89 (indulto), por remisión a "Simón" y "Mazzeo".
+- 332_p1914 (Elliff), art. 7, inc. 2, de la ley 24.463, por aplicación de "Badaro".
+- 334_p763 (Austral Cielos del Sur), decreto 879/92.
+
+Los 38 `confirma` anteriores se revisaron con el mismo criterio y quedan los 38.
+
+### H260-03 — Medición
+
+Contra la marca de sjconsulta, 5.245 fallos, κ 0,898 (132 en las dos fuentes, 21 solo en el corpus, 8 solo en sjconsulta). Era 0,908. Baja porque sjconsulta no marca ninguno de los tres fallos nuevos, que están leídos. Con la regla sola no cambia, 0,759. Se midió en el disco del operador, en modo de solo lectura, y el mismo cálculo sin los tres fallos reproduce el resultado de H258. Al repo pasan solo las cifras agregadas.
+
+### H260 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los otros doce CSV, sin cambio.
+- **CSV:** `csjn_casos_inconstitucionalidad.csv`, 157 filas, seis columnas. `declara` 116, `confirma` 41. Nacional 99 (56 incluyen una ley), provincial 52, municipal 6.
+- **Deuda:** M87 sigue parcial por las remisiones cuyo sumario no dice nada.
+- **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 2.0, kappa_inconstitucionalidad 0.2, CODEBOOK 20.0, manifiesto de 76 artefactos.
+
+**Commits:** 1.

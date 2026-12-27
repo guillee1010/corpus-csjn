@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""derivar_inconstitucionalidad.py — qué hace la Corte con la constitucionalidad de una norma (M87, H258)
+"""derivar_inconstitucionalidad.py — los fallos en que la Corte declara inconstitucional una norma (M87, H258)
 
-Lee csjn_casos.csv, csjn_casos_textos.csv, csjn_casos_recursos.csv, los sumarios impresos en el tomo y la tabla de
-lecturas. Escribe csjn_casos_inconstitucionalidad.csv, una fila por entrada, con cinco columnas:
+Lee csjn_casos.csv, csjn_casos_textos.csv, csjn_casos_recursos.csv, los sumarios impresos en el tomo y las tablas de
+lecturas. Escribe csjn_casos_inconstitucionalidad.csv, que desde H260 tiene solo esos fallos, una fila por fallo. El
+fallo que está en la lista es un 1 y el que no está es un 0.
 
   inconstitucionalidad   declara    la Corte declara inconstitucional una norma, para el caso o en general
                          confirma   confirma la sentencia que la había declarado inconstitucional
-                         revoca     deja sin efecto la sentencia que la había declarado inconstitucional, sea porque la
-                                    norma es válida o por otra razón (arbitrariedad, falta de legitimación)
-                         rechaza    la parte resolutiva rechaza el planteo
-                         vacío      nada de lo anterior, o el fallo no lo dice
   inconst_fuente         dónde está dicho: dispositivo, considerandos, dictamen o precedente. Las dos últimas son
                          fallos que remiten a otro texto; ahí la frase sale del sumario del tomo, que transcribe la
                          doctrina del dictamen o del precedente al que la Corte remite ("El art. 39, inc. 1, de la Ley
@@ -22,8 +19,13 @@ lecturas. Escribe csjn_casos_inconstitucionalidad.csv, una fila por entrada, con
                          Vacío si el fallo no la identifica
   inconst_frase          la frase de donde sale, para poder controlarla
 
-El orden es parte resolutiva, considerandos, sumario y relato de la causa ("la cámara declaró la inconstitucionalidad
-de…", cuando la Corte después confirma o revoca). No cuenta lo que dice la parte, la cámara o una disidencia.
+Cuenta si la Corte decide sobre la constitucionalidad. No entra el fallo que rechaza la apelación por inadmisible o por
+falta de fundamentación, aunque quede firme la inconstitucionalidad declarada por el tribunal inferior. Tampoco el que
+revoca esa declaración ni el que rechaza el planteo. No cuenta lo que dice la parte, la cámara o una disidencia.
+
+El orden de lectura es parte resolutiva, considerandos, sumario y relato de la causa ("la cámara declaró la
+inconstitucionalidad de…", cuando la Corte después confirma). La regla reconoce también la sentencia que se revoca, para
+no confundirla con una declaración de la Corte, y no la escribe.
 
 Los fallos que la regla no lee bien están en _meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv, leídos en el
 tomo, y los que no dicen en la frase qué norma es, en lecturas_tipo_de_norma.csv. Cada fila guarda qué daba la regla
@@ -34,9 +36,9 @@ Uso: python scripts/pipeline/derivar_inconstitucionalidad.py [--casos CSV] [--te
 
 Con --revisar TOMO no escribe nada: lista los fallos de ese tomo que hay que leer antes de publicarlo, que son los que
 la regla marca y los que nombran una inconstitucionalidad en la parte resolutiva o en un sumario sin que la regla los
-tome. En un tomo nuevo la regla sola no alcanza (H258: acierta 191 de 235 y marca 36 de más).
+tome. En un tomo nuevo la regla sola no alcanza.
 """
-__version__ = "1.1"  # H259: columna inconst_norma. 1.0: H258 (M87)
+__version__ = "2.0"  # H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
@@ -51,6 +53,7 @@ csv.field_size_limit(2**31 - 1)
 RAIZ = Path(__file__).resolve().parents[2]
 PARSER = RAIZ / "output" / "parser"
 COLUMNAS = ["caso_id_canonico", "inconstitucionalidad", "inconst_fuente", "inconst_nivel", "inconst_norma", "inconst_frase"]
+DECLARADA = ("declara", "confirma")   # lo que se escribe
 ANULAN = ("revoca", "deja_sin_efecto", "nulidad", "modifica")
 RELATO = 3500      # caracteres iniciales de los considerandos donde se cuenta lo que decidió la cámara
 ANTES = 130        # caracteres previos donde se busca a quién se le atribuye la frase
@@ -102,7 +105,6 @@ RE_RELATO = re.compile(r"\b(?:declar[oó]|declarado|al declarar|decret[oó]|decl
 RE_QUIEN = re.compile(r"c[aá]mara|sala|tribunal|sentencia|juez|a quo|alzada|pronunciamiento|fallo|instancia|decisi[oó]n", re.I)
 RE_RELATO_NO = re.compile(r"objeto|fin de|solicit|pretens|tendiente|requiri|rechaz\w+|se declare|declarara\b|declarase|desestim|revoc[oó]"
                           r"|dej[oó] sin efecto|no haber|sin declar|esta corte|sostien|sostenido|aduce|aleg|afirma|requiri|atribuye|precedente|firmes?\b|consinti|primer pronunciamiento", re.I)
-RE_RECHAZA = re.compile(rf"(?:rechaz\w+|desest[ií]m\w+|desestimar)[^.]{{0,170}}?(?:inconstitucional\w*)", re.I)
 RE_COLA = re.compile(r"\(\s*(Disidencia|Voto)[^()]*(?:\([^()]*\)[^()]*)*\)", re.I)
 RE_DEL_DICTAMEN = re.compile(r"[Dd]el dictamen de la Procurac")
 RE_DEL_PRECEDENTE = re.compile(r"[Dd]el (?:precedente|voto|fallo)|[Dd]e la disidencia")
@@ -144,8 +146,7 @@ def leer_dispositivo(por_ello):
     for valor, frase in sorted(leer_senales(t, "dispositivo"),
                                key=lambda x: ("declara", "confirma", "revoca").index(x[0])):
         return valor, frase
-    m = RE_RECHAZA.search(RE_VIA.sub("(vía)", t))
-    return ("rechaza", recorte(RE_VIA.sub("(vía)", t), m.start(), m.end())) if m else ("", "")
+    return "", ""
 
 
 def leer_relato(considerando, disposicion):
@@ -263,12 +264,16 @@ def leer_norma(frase):
 
 
 def regla(caso, textos, recursos, lista):
-    """(valor, fuente, frase) según la regla, sin la tabla de lecturas."""
+    """(valor, fuente, frase) según la regla, sin la tabla de lecturas. `revoca` se reconoce y no se informa."""
+    valor, fuente, frase = primera_senal(caso, textos, recursos, lista)
+    return (valor, fuente, frase) if valor in DECLARADA else ("", "", "")
+
+
+def primera_senal(caso, textos, recursos, lista):
     disposicion = recursos["disposicion"]
     valor, frase = leer_dispositivo(textos["por_ello_text"])
-    if valor and valor != "rechaza":
+    if valor:
         return valor, "dispositivo", frase
-    rechazo = frase
     if recursos["es_revision_fondo"] == "si" or disposicion in ANULAN + ("confirma", "hace_lugar", "no_revision_demanda"):
         considerando = limpiar(textos["considerando_text"])
         hallados = list(leer_sumarios(lista, considerando))
@@ -278,7 +283,7 @@ def regla(caso, textos, recursos, lista):
         for v, fuente, f in hallados:
             if compatible(v, disposicion):
                 return compatible(v, disposicion), fuente, f
-    return ("rechaza", "dispositivo", rechazo) if rechazo else ("", "", "")
+    return "", "", ""
 
 
 def leer(ruta):
@@ -343,7 +348,8 @@ def main():
             if cid in normas and valor:
                 norma = aplicar_norma_leida(cid, norma, normas[cid])
                 usadas.add(cid)
-        filas.append(dict(zip(COLUMNAS, (cid, valor, fuente, nivel, norma, frase))))
+        if valor:
+            filas.append(dict(zip(COLUMNAS, (cid, valor, fuente, nivel, norma, frase))))
     if a.revisar:
         return
     if sobran := (set(lecturas) | set(normas)) - usadas:

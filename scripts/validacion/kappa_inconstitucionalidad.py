@@ -19,7 +19,7 @@ from pathlib import Path
 
 from kappa_via_sjconsulta import RAIZ, intervalo, kappa, leer
 
-__version__ = "0.1"  # H258 (M87)
+__version__ = "0.2"  # H260: el archivo trae solo los fallos con valor; el universo sale de csjn_casos.csv. 0.1: H258 (M87)
 DECLARADA = ("declara", "confirma")
 
 
@@ -28,7 +28,8 @@ def main():
     ap.add_argument("--sj", type=Path, default=Path("scripts/diagnostico/sjconsulta/casos_sjconsulta.csv"))
     ap.add_argument("--boot", type=int, default=2000)
     a = ap.parse_args()
-    corpus = {c: r["inconstitucionalidad"] for c, r in leer("output/parser/csjn_casos_inconstitucionalidad.csv").items()}
+    con_valor = leer("output/parser/csjn_casos_inconstitucionalidad.csv")
+    corpus = {c: con_valor[c]["inconstitucionalidad"] if c in con_valor else "" for c in leer("output/parser/csjn_casos.csv")}
     regla = {c: r["valor_regla"] for c, r in leer("_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv").items()}
     sj = {c: r["inconstitucional"] == "True" for c, r in leer(a.sj).items() if c in corpus}
     filas = []
