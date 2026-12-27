@@ -22480,3 +22480,29 @@ Contra la marca de sjconsulta, 5.245 fallos, κ 0,898 (132 en las dos fuentes, 2
 - **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 2.0, kappa_inconstitucionalidad 0.2, CODEBOOK 20.0, manifiesto de 76 artefactos.
 
 **Commits:** 1.
+
+## H261 — La receta de conversión de los PDF a `.md` (2026-12-27)
+
+**Objetivo:** dejar en el repositorio el script y la versión de PyMuPDF con que se convirtieron los `.md` de `corpus/`, para que el corpus actual se pueda reconvertir igual.
+
+### H261-01 — Qué script y qué versión
+
+Ni el repositorio ni la documentación decían cómo se hicieron los `.md`. El informe de pruebas de la ampliación a 1996–2005 (27/12/2026, fuera del repositorio) lo estableció reconvirtiendo el tomo 329. La receta es el `pdf_to_md_v2.py` del 28/4/2026, que estaba solo en `archivo/scripts_historicos/auxiliares/` (carpeta fuera de git), con PyMuPDF 1.27.2.3 o anterior. Con 1.25.5, 1.26.7 y 1.27.2.3 los cuatro volúmenes del 329 salen iguales al repositorio. Con 1.28.2, 2.0 y 2.3 cambian entre 205 y 247 renglones por volumen, se pierden cuatro encabezados de página y tres fallos del 329 quedan sin localizar. Las versiones posteriores del script (la del 9 de julio, con tablas) y `convertir.py` dan otra salida y no se usaron para el corpus.
+
+### H261-02 — Prueba de control en el disco del operador
+
+Con PyMuPDF 1.27.2.3 en un entorno aparte, el operador reconvirtió desde los PDF de su Drive `LibroVol329.1` a `LibroVol329.4` con la copia de `archivo/` (sha256 `cd17d92b…`, la misma que entra al repositorio). Comparados con `corpus/` después de pasar el fin de línea de Windows a Unix, los cuatro salen iguales. En Windows el script escribe con fin de línea de Windows porque abre la salida en modo texto. No se cambió el script.
+
+### H261-03 — Qué entra
+
+- `scripts/auxiliares/pdf_to_md_v2.py`, copia exacta. Va en `auxiliares/` porque es un paso previo a la cadena y no entra al orquestador ni al sello.
+- `requirements.txt` suma PyMuPDF 1.27.2.3 en un bloque aparte, solo para la conversión.
+- `README.md` (“Cómo reproducir el dataset” y el árbol), `MAPA.md` (paso previo al DAG) y `CODEBOOK.md` 20.1 (§12, paso 0).
+- `_meta/documentacion/cifras_documentadas.csv` suma C97 a C99, las versiones de PyMuPDF del CODEBOOK, como no verificables. `check_documentacion.py` queda con los mismos 65 avisos que en `main`.
+
+### H261 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** parser 55.1 sin cambio, CODEBOOK 20.1.
+
+**Commits:** 1.

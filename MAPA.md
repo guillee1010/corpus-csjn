@@ -13,12 +13,18 @@ de normas citadas, insumo de `derivar_materia` v6.1.
 (`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
 `_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
 materia y el corpus y `secciones_indices.csv` que recibe `cruzar_catalogo_y_mapa.py`.
+**Actualizado H261 (dic-2026):** el paso previo al DAG, la conversión de los PDF a
+`corpus/*.md` con `scripts/auxiliares/pdf_to_md_v2.py` y PyMuPDF 1.27.2.3.
 
 ---
 
 ## DAG
 
 ```
+PDF de los tomos
+  │
+  └─ pdf_to_md_v2.py  (scripts/auxiliares/, PyMuPDF 1.27.2.3; fuera del orquestador, un volumen por vez)
+       │
 corpus/*.md
   │
   ├─ construir_catalogo.py     [corpus, suplemento*] → catalogo.csv, secciones_indices.csv
