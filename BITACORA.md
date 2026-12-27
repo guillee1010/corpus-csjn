@@ -22530,6 +22530,8 @@ El operador amplió D29: la tabla por fallo va al repositorio y después a Datav
 - `_meta/dataverse/archivos_publicacion.txt` suma los tres archivos de `output/externos/`, también `csjn_casos_sjconsulta.csv` (D29, H249), y `preparar_bundle_dataverse.py` 0.8→0.9 suma esa carpeta.
 - `CODEBOOK.md` 20.1→20.2 (§9.3), `README.md`, `_meta/dataverse/README.md` y `scripts/validacion/README.md`.
 
+La v0.6 ubicó los sumarios que aparecen en más de un archivo. Son 569, con 6.594 apariciones de más, todos en los archivos de la descarga histórica de 1863 a 1867. La tabla desde 2006 no tiene ninguno, así que sus cantidades por fallo están bien. Hay que deduplicarlos antes de publicar el histórico (M84).
+
 Las fechas de carga del análisis dan todas 1976 o 1970, así que la conversión desde el sitio no da la fecha real. Quedan publicadas como vienen y el CODEBOOK lo advierte.
 
 ### H262 — Estado final
