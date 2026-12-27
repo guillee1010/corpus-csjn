@@ -56,7 +56,7 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
   al importarse, sin argumento. Si falta alguna, frena.
 - vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
   `vocab_objeto`, `vocab_coocurrencia`, `vocab_voces`, `vocab_terminos`, `vocab_originarias`), con `--vocab-dir`.
-- lecturas: `_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv`, fallos que la regla no lee bien (M87, H258), con `--lecturas`.
+- lecturas: `_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv`, fallos que la regla no lee bien (M87, H258), con `--lecturas`, y `lecturas_tipo_de_norma.csv`, qué norma es cuando la frase no lo dice (H259), con `--normas-leidas`.
 
 ---
 
@@ -113,8 +113,8 @@ la corrida con el golden y el sello ya hechos, en la corrida normal solo informa
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.17) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 75 trae fin de línea de
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.18) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 76 trae fin de línea de
 Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
@@ -144,7 +144,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `derivar_materia.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_normas.csv`, `csjn_casos_voces.csv`, `_meta/vocab_materia/` (7 tablas) | `csjn_casos_materia.csv` | etapa |
 | `derivar_recursos.py` | `csjn_casos.csv`, `csjn_casos_textos.csv` + clasificadores | `csjn_casos_recursos.csv` | etapa |
 | `derivar_dictamen.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv` | `csjn_casos_dictamen.csv` | etapa (M81, H250) |
-| `derivar_inconstitucionalidad.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv`, `fallos_localizados.csv`, `corpus/*.md`, `_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv` | `csjn_casos_inconstitucionalidad.csv` | etapa (M87, H258) |
+| `derivar_inconstitucionalidad.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv`, `fallos_localizados.csv`, `corpus/*.md`, `_meta/inconstitucionalidad/` (2 tablas) | `csjn_casos_inconstitucionalidad.csv` | etapa (M87, H258) |
 | `parser_editorial.py` | `catalogo.csv` | — (librería; el CSV `csjn_editorial_indice_partes.csv` fue eliminado, M35) | librería del parser |
 | `generar_manifiesto.py` | toda la cadena | `_manifest.json` | sello |
 

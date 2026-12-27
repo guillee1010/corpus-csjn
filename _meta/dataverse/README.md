@@ -28,7 +28,7 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos.csv` | 5,894 | Case: caption, date, panel, voting pattern, positions, full bench and absent titular justices, merit, *queja*. |
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
-| `csjn_casos_inconstitucionalidad.csv` | 5,894 | Case: whether a norm is declared unconstitutional, where the ruling says so, whose norm it is and the sentence. |
+| `csjn_casos_inconstitucionalidad.csv` | 5,894 | Case: whether a norm is declared unconstitutional, where the ruling says so, whose norm it is, what kind of norm it is and the sentence. |
 | `csjn_casos_votos.csv` | 28,170 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
@@ -158,13 +158,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print thirteen lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 75 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the table of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the thirteen CSV files.
+**Step 13. Full verification.** It compares the 76 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the two tables of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the thirteen CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 75 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 72 match.
+On the package as downloaded, before rebuilding anything, it must print `[CLEAN] 76 artefactos coinciden con el manifiesto.` Each hash is the plain SHA-256 of the file and every stage writes Unix line endings on every system, so the result does not depend on the operating system. It was checked on Linux and on the Windows disk where the seal was made (H237). After rebuilding with steps 2 to 10 it reports three files, `catalogo.csv`, `secciones_indices.csv` and `fallos_localizados.csv`, for the reason given in the first point below, and the other 73 match.
 
 Three things to keep in mind.
 

@@ -40,9 +40,9 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Zonas de texto:** 138.855
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.177
-- **Manifiesto:** `_manifest.json` sella 75 artefactos `[CLEAN]` (sello H258 sobre el dataset de parser v55.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H259 sobre el dataset de parser v55.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.17` · correr_pipeline `1.8`.
+Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `1.1` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.8`.
 
 ### Validación
 
@@ -99,9 +99,11 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Inconstitucionalidad
 
-`derivar_inconstitucionalidad` dice qué hace la Corte con la constitucionalidad de una norma, y guarda dónde está dicho, de quién es la norma y la frase. Incluye los fallos que remiten a un precedente o al dictamen, por el sumario que imprime el tomo. Una parte sale de la lectura de los fallos (`_meta/inconstitucionalidad/`; CODEBOOK §7).
+`derivar_inconstitucionalidad` dice qué hace la Corte con la constitucionalidad de una norma, y guarda dónde está dicho, de quién es la norma, qué norma es (ley, decreto, resolución, ordenanza) y la frase. Incluye los fallos que remiten a un precedente o al dictamen, por el sumario que imprime el tomo. Una parte sale de la lectura de los fallos (`_meta/inconstitucionalidad/`; CODEBOOK §7).
 
 `inconstitucionalidad`: `declara` 116 · `confirma` 38 · `revoca` 81 · `rechaza` 22 · vacío 5.637.
+
+`inconst_norma`: `ley` 128 · `decreto` 45 · `resolucion` 29 · `ley|decreto` 19 · `ley|resolucion` 10 · `ordenanza` 7 · `decreto|resolucion` 5 · `convenio` 3 · `constitucion` 2 · `ley|decreto|resolucion` 2 · `constitucion|ley` 1 · `omision` 1 · vacío 5.642.
 
 ### Materia (inferida)
 
@@ -155,12 +157,12 @@ corpus-csjn/
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
-│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v1.0)
+│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v1.1)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.21, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.9, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.17)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.18)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
@@ -325,13 +327,13 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir trece renglones y los trece tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 13. Verificación completa.** Compara contra el sello los 75 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, la tabla de lecturas de `_meta/inconstitucionalidad/`, los cuatro archivos intermedios de los pasos 2 a 4 y los trece CSV.
+**Paso 13. Verificación completa.** Compara contra el sello los 76 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, las dos tablas de lecturas de `_meta/inconstitucionalidad/`, los cuatro archivos intermedios de los pasos 2 a 4 y los trece CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 75 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 76 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 
