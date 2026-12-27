@@ -79,7 +79,7 @@ el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, p
 
 Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.5"  # M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+__version__ = "0.6"  # M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
 import argparse, csv, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
@@ -383,6 +383,25 @@ class Avance:
     def fin(self):
         if self.consola: print(flush=True)
 
+def repetidos_donde(donde, revision, p):
+    """(v0.6) Dónde están los sumarios que aparecen en más de un archivo: por par de carpetas y por año del mes de
+    cada aparición. Escribe revision/sumarios_repetidos.csv (id_sumario, veces, archivos). Solo números de sumario
+    y nombres de archivo, ningún dato de persona."""
+    rep = {i: l for i, l in donde.items() if len(l) > 1}
+    por_par, por_anio, mismo_mes = Counter(), Counter(), 0
+    for l in rep.values():
+        por_par[" y ".join(sorted({c for c, _ in l}))] += 1
+        anios = sorted({m[:4] for _, m in l})
+        por_anio[anios[0] if len(anios) == 1 else f"{anios[0]} a {anios[-1]}"] += 1
+        mismo_mes += len(set(l)) < len(l)
+    p(f"  sumarios repetidos {len(rep)} · por carpetas: {dict(por_par.most_common())}"
+      f" · el mismo archivo más de una vez: {mismo_mes}")
+    p(f"  por año del archivo (un año, o del primero al último): {dict(sorted(por_anio.items()))}")
+    with open(revision / "sumarios_repetidos.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n"); w.writerow(["id_sumario", "veces", "archivos"])
+        for i, l in sorted(rep.items(), key=lambda x: str(x[0])):
+            w.writerow([i, len(l), " | ".join(f"{c}/{m}" for c, m in l)])
+
 def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Cada archivo deja su resultado en
     revision/_parcial/<carpeta>/ apenas termina; una corrida nueva reusa los que siguen valiendo (ver firma), así que
@@ -393,6 +412,7 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     avance = Avance(sum(len(a) for _, a in lista), total)
     falta, distinto, claves, valores, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter()
     filas_o, filas_l, ids, omitidos, peso, sumarios, reusados, difs = {}, {}, Counter(), 0, 0, 0, 0, []
+    donde = {}   # (v0.6) id_sumario -> [(carpeta, mes)], para ubicar los repetidos
     for carpeta, archivos in lista:
         parcial = revision / "_parcial" / carpeta.name; parcial.mkdir(parents=True, exist_ok=True)
         if copiar: (destino / carpeta.name).mkdir(parents=True, exist_ok=True)
@@ -409,6 +429,7 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
                 cx.grabar(guardado, r, None)     # entero o nada: un corte no deja un parcial a medias
             reusados += reusado
             sumarios += r["sumarios"]; omitidos += r["omitidos"]; peso += r["omitidos_bytes"]; ids.update(r["ids"])
+            for i in r["ids"]: donde.setdefault(i, []).append((carpeta.name, mes))
             falta.update(contador(r["falta"], 2)); distinto.update(contador(r["distinto"], 1))
             claves.update(contador(r["claves"], 1)); valores.update(contador(r["valores"], 2))
             aplanar_dif.update(contador(r["aplanar"], 1)); difs += r["diferencias"]
@@ -425,6 +446,7 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     repetidos = sum(n - 1 for n in ids.values() if n > 1)
     p(f"  sumarios {sumarios} · en más de un archivo {repetidos} · filas de la tabla {len(filas_l)}"
       f" · archivos reusados de una corrida anterior {reusados}")
+    repetidos_donde(donde, revision, p)
     p(f"  PDF en base64 salteados al leer, en el original y en la copia por igual: {omitidos} ({peso / 1e9:.2f} GB)"
       + (" (con --copiar-crudos se leen enteros)" if not copiar else ""))
     otro = {k: n for k, n in falta.items() if k[1] not in CLASES_BIEN}

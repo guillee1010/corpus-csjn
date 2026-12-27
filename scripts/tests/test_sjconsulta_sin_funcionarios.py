@@ -210,3 +210,18 @@ def test_diferencia_de_funcionario_dentro_de_un_valor(tmp_path, monkeypatch, cap
     assert "normas_json[].emisor.usuarioCreacion (funcionario): 1" in salida
     texto = (tmp_path / "rev" / "diferencias_original_limpia.csv").read_text(encoding="utf-8")
     assert COD not in texto and "texto de 7 caracteres (letras y cifras)" in texto and "(no está en la versión limpia)" in texto
+
+
+def test_ubica_los_sumarios_repetidos(tmp_path, monkeypatch, capsys):
+    """(v0.6) Un sumario que está en dos archivos se cuenta una vez como repetido, con los dos archivos."""
+    v04, hist, v03 = _carpetas(tmp_path)
+    regs = json.loads((v04 / "sj_202503_crudo.json").read_text(encoding="utf-8"))
+    (hist / "sj_200512_crudo.json").write_text(json.dumps(regs[:1], ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino",
+                                      str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--sin-kappa"])
+    sf.main()
+    salida = capsys.readouterr().out
+    assert "en más de un archivo 1" in salida and "sumarios repetidos 1 · por carpetas: {'hist y v04': 1}" in salida
+    assert "{'2005 a 2025': 1}" in salida
+    filas = list(csv.DictReader(open(tmp_path / "rev" / "sumarios_repetidos.csv", encoding="utf-8")))
+    assert len(filas) == 1 and filas[0]["veces"] == "2" and filas[0]["archivos"] == "v04/202503 | hist/200512"
