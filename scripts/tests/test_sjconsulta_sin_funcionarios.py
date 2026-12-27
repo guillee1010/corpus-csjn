@@ -225,3 +225,21 @@ def test_ubica_los_sumarios_repetidos(tmp_path, monkeypatch, capsys):
     assert "{'2005 a 2025': 1}" in salida
     filas = list(csv.DictReader(open(tmp_path / "rev" / "sumarios_repetidos.csv", encoding="utf-8")))
     assert len(filas) == 1 and filas[0]["veces"] == "2" and filas[0]["archivos"] == "v04/202503 | hist/200512"
+
+
+def test_mide_las_caratulas_que_se_sacan(tmp_path, monkeypatch, capsys):
+    """(v0.7) --medir-caratulas cuenta cómo son las carátulas internas frente a la pública, sin escribir ningún texto."""
+    assert sf.clase_caratula(None, "A., B. c/ C.") == "vacía"
+    assert sf.clase_caratula("a.,  b. C/ c.", "A., B. c/ C.") == "igual a la pública"
+    assert sf.clase_caratula("Pérez, Juan c/ C.", "P., J. c/ C.").startswith("distinta, menos iniciales")
+    assert sf.clase_caratula("P., J. c/ C.", "Pérez, Juan c/ C.") == "distinta, más iniciales que la pública"
+    v04, hist, v03 = _carpetas(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino",
+                                      str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--medir-caratulas"])
+    assert sf.main() == 0
+    salida = capsys.readouterr().out
+    assert "v04 · caratulaLex · distinta, menos iniciales que la pública" in salida
+    assert "analisisDocumental.caratula" in salida and "caratulaFallo · vacía" in salida
+    assert "CARATULA INTERNA" not in salida and not (tmp_path / "out" / "fallos_sjconsulta.csv").exists()
+    filas = list(csv.DictReader(open(tmp_path / "rev" / "caratulas_internas.csv", encoding="utf-8")))
+    assert filas and all("CARATULA" not in f["clase"] for f in filas)
