@@ -64,7 +64,7 @@ CODEBOOK.md,parser,47.15,in full since parser v47.15 (H246),texto_voto completo 
 CODEBOOK.md,parser,47.15,complete since parser v47.15;,ámbito voto de normas (H246)
 CODEBOOK.md,parser,47.15,the schema; parser v47.15 publishes,historia de la versión 5.17 del CODEBOOK
 CODEBOOK.md,parser,48.0,"New in parser v48.0 (H247, B179)",columna remision_en_texto (H247)
-CODEBOOK.md,parser,48.0,since parser v48.0 the sentence is in,§11 item 14 (H247)
+CODEBOOK.md,parser,48.0,since parser v48.0 the sentence is in `remision_en_texto`.,§11 item 14 (H247)
 CODEBOOK.md,parser,49.0,"Since parser v49.0 (H248, B215)",por_ello_text con todos los puntos (H248)
 CODEBOOK.md,parser,49.0,and parser v49.0 (H248) for the other rows,§9.1 κ calculados en H248
 CODEBOOK.md,parser,49.0,the schema; parser v49.0 publishes,historia de la versión 5.19 del CODEBOOK
@@ -77,8 +77,6 @@ CODEBOOK.md,parser,50.0,up to parser v50.0 there were 601,is_originaria antes de
 CODEBOOK.md,parser,50.0,"Since parser v50.0 (H250, B218)",por_ello_text hasta la firma (H250)
 CODEBOOK.md,parser,50.0,In H250 (parser v50.0),recálculo del gold en H250
 CODEBOOK.md,parser,51.0,Recomputed in H251 (parser v51.0),recálculo del gold en H251
-CODEBOOK.md,parser,52.0,"Since parser v52.0 (H252, B025), when",desde cuándo la remisión en un fallo por mayoría cambia la posición (H252)
-CODEBOOK.md,parser,52.0,"(parser v52.0, B025), or the position was read",lo mismo en Known Limitations (H252)
 CODEBOOK.md,parser,51.0,Before parser v51.0 the κ was 0.810,κ de is_originaria antes de M82 (H251)
 CODEBOOK.md,parser,53.0,Until parser v53.0 that footnote,hasta cuándo el dictamen al pie se tragaba el fallo (H254)
 CODEBOOK.md,parser,53.0,"New in parser v53.0 (H253, B179)",desde cuándo existe division_por_cuestiones (H253)

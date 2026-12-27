@@ -22337,3 +22337,36 @@ Van a `correcciones_posiciones.csv` por decisión del operador, que precisa D13.
 - **Versiones:** parser 54.1, CODEBOOK 16.1, manifiesto de 73 artefactos.
 
 **Commits:** 1.
+
+## H256 — La regla para las disidencias dichas en el voto común (2026-12-27)
+
+**Objetivo:** cargar las tres posiciones que quedaron de H255 (332_p591 y 332_p2108) y ver si se pueden detectar sin tabla, como preguntó el operador (B179).
+
+### H256-01 — Qué dicen las ya leídas
+
+En el corpus hay 38 remisiones de un juez a una disidencia dentro del voto común, todas leídas. 33 son disidencias, totales o parciales. En 330_p1718 el juez llega al mismo resultado, en 347_p1434 toma solo un considerando y en 332_p370 el texto no permite saberlo (tres jueces).
+
+### H256-02 — La regla
+
+La regla de B025 exigía que la parte resolutiva dijera "por mayoría" y que ningún juez tuviera aclaración en la firma. Se quitan las dos condiciones. Se agregan dos lecturas de la frase. Si la remisión se limita a un punto ("en lo referente al plazo de prescripción"), la disidencia es parcial. Si es a un considerando de la disidencia, no cuenta.
+
+Acierta 28 de las 38 y no toma 347_p1434. Las otras 9 van por tabla. Las seis filas que H255 había cargado a mano salen, porque la regla las resuelve igual.
+
+En los tomos nuevos la regla da la posición de partida, y `check_votos_embebidos.py` lista cada remisión nueva para leerla.
+
+### H256-03 — Búsqueda inversa
+
+Se buscó en el texto entero de los tomos a un juez que remite, reitera, mantiene, deja a salvo o reproduce una disidencia. Fuera de los 38 aparecen 49 pasajes, y ninguno es una disidencia perdida. Son sumarios de jueces que ya están en disidencia o según su voto por la firma, índices de materias, un dictamen que relata otra causa (339_p728) y 344_p421, donde la disidencia de Highton en el precedente es ahora el voto que encabeza.
+
+También se cruzaron los rótulos de los sumarios ("Disidencia de X") con las posiciones publicadas. Donde la firma dice "según su voto" y el sumario "Disidencia", vale la firma. Quedaron 331_p2353, 331_p2538, 333_p71 y 333_p78, que muestran una forma nueva. El voto común remite a "Flagello" (Fallos: 331:1873), "votos concurrentes y disidencias", por la constitucionalidad del art. 21 de la ley 24.463 (costas), y no dice quién disiente. Solo el sumario nombra a los jueces. Con la misma frase hay dos más, 331_p2166 y 334_p210. No se tocan y quedan anotados en B179.
+
+### H256 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas, normas 15.177, zonas 138.855, sin cambio.
+- **Posiciones:** `mayoria` 24.243 → 24.240, `en disidencia parcial` 272 → 275. `en disidencia` 2.055 y `según su voto` 1.600, sin cambio.
+- **Patrón de votación:** sin cambio.
+- **Sin mayoría absoluta de fundamentos (M67):** 306 → 307 de 2.224 no unánimes (13,8 %). Entra 332_p2108.
+- **Deuda:** B179 sigue parcial por los votos concurrentes dichos en el voto común, 36 posiciones publicadas como `mayoria`, y por los seis fallos que remiten a "Flagello".
+- **Versiones:** parser 55.0, CODEBOOK 17.0, manifiesto de 73 artefactos.
+
+**Commits:** 1.
