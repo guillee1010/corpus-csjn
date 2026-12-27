@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H256 (2026-12-27)
+
+- `parser.py` 54.1→55.0 (MAJOR, mismo esquema). El juez que se remite a una disidencia dentro del voto común queda en disidencia aunque el fallo no diga "por mayoría", y en disidencia parcial si la frase lo limita a un punto (`_disidencias_por_remision`, B179). 3 posiciones cambian, en 332_p591 y 332_p2108: `mayoria` 24.243→24.240, `en disidencia parcial` 272→275. `voting_pattern`, sin cambio.
+- `correcciones_posiciones.csv` 47→45: salen las seis de H255, que ahora resuelve la regla, y entran 332_p591 y 332_p370. `CODEBOOK.md` 16.1→17.0.
+
 ## H255 (2026-12-27)
 
 - `parser.py` 54.0→54.1 (MINOR, mismo esquema y mismo código). `correcciones_posiciones.csv` suma 6 posiciones leídas en el tomo (41→47): disidencias dichas dentro del voto común en 329_p3207, 330_p4703, 331_p144 y 332_p2783 (B179).

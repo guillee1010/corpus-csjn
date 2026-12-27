@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v54.1
+- **Versión del parser:** v55.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.170
 - **Zonas de texto:** 138.855
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.177
-- **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H255 sobre el dataset de parser v54.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H256 sobre el dataset de parser v55.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `54.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `55.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -116,7 +116,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `unanime` 3.513 (61,2 %) · `disidencia` 1.146 (20,0 %) · `segun_su_voto` 767 (13,4 %) · `mixed` 311 (5,4 %) · `sin_firma` 0 (+ 171 sumarios). `division_por_cuestiones` (desde v53.0) vale 1 en 5 fallos: la Corte divide la decisión en puntos y en cada uno votan todos, también el que perdió en el anterior.
 
-`posicion` (votos): `mayoria` 24.243 · `según su voto` 1.600 · `en disidencia` 2.055 · `en disidencia parcial` 272. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia, salvo que el fallo se resuelva por mayoría (v52.0, B025) o que se haya leído en el tomo y esté en `_meta/jueces/correcciones_posiciones.csv` (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.240 · `según su voto` 1.600 · `en disidencia` 2.055 · `en disidencia parcial` 275. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0). Si se remite a una disidencia queda en disidencia (desde v55.0); si se remite a un voto, la posición no cambia. Las excepciones leídas en el tomo están en `_meta/jueces/correcciones_posiciones.csv` (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -136,7 +136,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.7)
-│   │   ├── parser.py                  ← parser principal (v54.1)
+│   │   ├── parser.py                  ← parser principal (v55.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
