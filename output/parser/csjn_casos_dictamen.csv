@@ -153,7 +153,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 329_p865,conformidad,remite_dispositivo,
 329_p868,,,
 329_p872,,,
-329_p879,oido,oido,
+329_p879,oido,oido,se_aparta
 329_p888,conformidad,remite,coincide
 329_p892,conformidad,conformidad,
 329_p899,,remite,coincide
@@ -537,7 +537,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 329_p3074,oido,oido,
 329_p3082,conformidad,remite_dispositivo,
 329_p3087,conformidad,remite_dispositivo,
-329_p3089,oido,oido,
+329_p3089,oido,oido,coincide
 329_p3100,,,
 329_p3103,,,
 329_p3106,,remite,coincide
@@ -658,7 +658,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 329_p4007,oido,oido,se_aparta
 329_p4020,oido,oido,coincide
 329_p4026,oido,oido,se_aparta
-329_p4032,conformidad,remite_parcial,
+329_p4032,conformidad,remite,coincide
 329_p4039,,remite,coincide
 329_p4044,conformidad,remite_parcial,coincide
 329_p4054,oido,oido,
@@ -2450,7 +2450,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 332_p1952,,,
 332_p1957,oido,oido,
 332_p1960,oido,oido,
-332_p1963,oido,oido,
+332_p1963,oido,oido,se_aparta
 332_p2033,,remite,coincide
 332_p2043,conformidad,conformidad,coincide
 332_p2068,oido,oido,
@@ -2483,7 +2483,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 332_p2339,,,
 332_p2397,oido,oido,se_aparta
 332_p2414,oido,oido,
-332_p2418,,menciona,
+332_p2418,,menciona,coincide
 332_p2425,oido,oido,
 332_p2435,,remite,coincide
 332_p2441,,,
@@ -2848,7 +2848,7 @@ caso_id_canonico,dictamen_dispositivo,uso_dictamen,resultado_vs_dictamen
 334_p398,oido,oido,se_aparta
 334_p405,,remite,coincide
 334_p417,conformidad,conformidad,
-334_p419,,menciona,
+334_p419,conformidad,conformidad,
 334_p427,conformidad,remite,coincide
 334_p434,conformidad,conformidad,se_aparta
 334_p445,,remite_parcial,coincide

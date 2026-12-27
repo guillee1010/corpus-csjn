@@ -537,7 +537,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3074,,,,,,sin_epilogo,sin_zona
 329_p3082,,,,,,sin_epilogo,sin_zona
 329_p3087,,,,,,sin_epilogo,sin_zona
-329_p3089,,,,,,sin_epilogo,sin_zona
+329_p3089,Adolfo Valentín Badaro,,,,si,epilogo,epilogo:recurso
 329_p3100,ANSeS,,,,no,epilogo,epilogo:recurso
 329_p3103,,,,,,sin_epilogo,sin_zona
 329_p3106,Olga Irene Pettico de Larraburu,,,,no,epilogo,epilogo:recurso
@@ -2450,7 +2450,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p1952,Líneas Aéreas Costarricenses S.A. – LACSA,actora,,,no,epilogo,epilogo:recurso
 332_p1957,,,,,,sin_epilogo,sin_zona
 332_p1960,,,,,,sin_epilogo,sin_zona
-332_p1963,"Gustavo Alberto Fares, Marcelo Ezequiel Acedo, Mario Alberto Villarreal, Gabriel Alejandro Medina y Leandro Andrés Cortejarena",penal,,,no,caratula,caratula:recurso
+332_p1963,"Gustavo Alberto Fares, Marcelo Ezequiel Acedo, Mario Alberto Villarreal, Gabriel Alejandro Medina y Leandro Cortejarena",penal,,,no,epilogo,epilogo:recurso
 332_p2033,Eduardo Luis Duhalde,,,,no,epilogo,epilogo:recurso
 332_p2043,Disco S.A.,,,,no,epilogo,epilogo:recurso
 332_p2068,"actora, por su propio derecho",actora,,,no,epilogo,epilogo:recurso
@@ -2483,7 +2483,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p2339,Banco de la Provincia de Buenos Aires,penal,,,no,epilogo,epilogo:recurso
 332_p2397,Jorge Ramón Daniel Ciraolo,,,,no,epilogo,epilogo:recurso
 332_p2414,Telecom Argentina S.A.,demandada,,,no,epilogo,epilogo:recurso
-332_p2418,Boston Cía. Argentina de Seguros S.A,,,,no,caratula,caratula:recurso
+332_p2418,Boston Cía. Argentina de Seguros S.A.,,,,no,epilogo,epilogo:recurso
 332_p2425,Eduardo Emilio Sosa,,,,no,epilogo,epilogo:recurso
 332_p2435,Compañía Argentina de Comodoro Rivadavia y Explotación de Petróleo S.A.,,Cri Holding Inc,,no,epilogo,epilogo:recurso+traslado
 332_p2441,,actora,,,no,caratula,caratula:rol_sin_nombre

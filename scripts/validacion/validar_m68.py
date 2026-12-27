@@ -31,8 +31,8 @@ fallo, y los dos candados se corren juntos.
   python scripts/validacion/validar_m68.py --por-juez                 # informa
   python scripts/validacion/validar_m68.py --por-juez --baseline F    # candado, clave (caso, juez)
 """
-__version__ = "0.2"  # H229: modo --por-juez (header de cada juez × su posición, desde votos.csv de parser >= 45.0); línea de base 36 filas en 25 fallos (output/validacion/m68_por_juez_baseline.csv). El modo por fallo no cambia. // v0.1, H226: primera versión; reproduce en disco el pool 26 de la auditoría FABLE-01 (H222)
-import argparse, csv, json, sys
+__version__ = "0.3"  # H254: lee también "DISIDENCIA DE LOS DOCTORES", sin "señores" (329_p5741), con la regex del parser. // v0.2, H229: modo --por-juez (header de cada juez × su posición, desde votos.csv de parser >= 45.0); línea de base 36 filas en 25 fallos (output/validacion/m68_por_juez_baseline.csv). El modo por fallo no cambia. // v0.1, H226: primera versión; reproduce en disco el pool 26 de la auditoría FABLE-01 (H222)
+import argparse, csv, json, re, sys
 from collections import Counter
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -55,10 +55,10 @@ def _regex_del_parser():
         sys.path.insert(0, str(PIPELINE))
     import parser as _p
     assert Path(_p.__file__).resolve() == (PIPELINE / "parser.py").resolve(), _p.__file__
-    return _p.RE_VOTO_HDR, _p.RE_DISID_HDR
+    return _p.RE_VOTO_HDR, _p.RE_DISID_HDR, _p._RE_HDR_DOCTORES
 
 
-def evaluar_fila_voto(r, re_voto, re_disid):
+def evaluar_fila_voto(r, re_voto, re_disid, re_doctores):
     """Para una fila de votos.csv con texto_voto: (rotulo, clase) si viola la
     invariante por juez, o None."""
     t = r["texto_voto"]
@@ -66,9 +66,13 @@ def evaluar_fila_voto(r, re_voto, re_disid):
         rotulo = "voto"
     else:
         m = re_disid.match(t)
-        if not m:
+        d = None if m else re_doctores.match(t)
+        if m:
+            rotulo = "disidencia parcial" if m.group(1) else "disidencia"
+        elif d:
+            rotulo = " ".join(re.findall(r"voto|disidencia|parcial", d.group(0).lower()))
+        else:
             return "(sin rótulo)", "sin_rotulo"
-        rotulo = "disidencia parcial" if m.group(1) else "disidencia"
     pos = r["posicion"]
     if pos == _ESPERADA[rotulo]:
         return None
@@ -80,7 +84,7 @@ def evaluar_fila_voto(r, re_voto, re_disid):
 
 
 def main_por_juez(args):
-    re_voto, re_disid = _regex_del_parser()
+    re_voto, re_disid, re_doctores = _regex_del_parser()
     votos_path = Path(args.votos)
     with votos_path.open(encoding="utf-8", newline="") as fh:
         rd = csv.DictReader(fh)
@@ -91,7 +95,7 @@ def main_por_juez(args):
             if not r["texto_voto"]:
                 continue
             n += 1
-            v = evaluar_fila_voto(r, re_voto, re_disid)
+            v = evaluar_fila_voto(r, re_voto, re_disid, re_doctores)
             if v:
                 filas.append({"caso_id_canonico": r["caso_id_canonico"], "juez": r["juez"],
                               "rotulo_header": v[0], "posicion": r["posicion"],

@@ -537,7 +537,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 329_p3074,no_fondo,no,no_aplica,recurso_extraordinario,no,no,no_aplica,,0,,fallo,
 329_p3082,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,,
 329_p3087,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,,
-329_p3089,no_fondo,no,no_aplica,recurso_ordinario,si,no,sin_marcador,,0,,fallo,
+329_p3089,revoca,no,recurrente_gana,recurso_ordinario,si,si,admite,,0,,fallo,
 329_p3100,confirma,no,recurrente_pierde,recurso_ordinario,si,si,admite,,0,,fallo,
 329_p3103,revoca,no,recurrente_gana,recurso_extraordinario,si,si,admite,,0,,fallo,
 329_p3106,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
@@ -658,7 +658,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 329_p4007,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0,,fallo,
 329_p4020,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo,
 329_p4026,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo,
-329_p4032,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,si,fallo,
+329_p4032,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,si,epilogo,
 329_p4039,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo,
 329_p4044,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo,
 329_p4054,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,CUESTION_ABSTRACTA,0,,fallo,fallo
@@ -2450,7 +2450,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 332_p1952,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,0,,fallo,
 332_p1957,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,,
 332_p1960,no_revision_competencia,no,no_aplica,,no,no,sin_marcador,,0,,,
-332_p1963,no_fondo,no,no_aplica,recurso_extraordinario,si,no,sin_marcador,,1,no,fallo,
+332_p1963,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,si,si,admite,,1,no,fallo,
 332_p2033,deja_sin_efecto,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
 332_p2043,revoca,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
 332_p2068,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,ART_280,1,no,fallo,fallo
@@ -2848,7 +2848,7 @@ caso_id_canonico,disposicion,reenvia,parte_ganadora,via_recurso,multi_recurso,es
 334_p398,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,0,,fallo,
 334_p405,deja_sin_efecto,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
 334_p417,no_fondo,no,no_aplica,recurso_extraordinario,no,no,inadmite,PAGO_SIN_RESERVA,1,no,fallo,fallo
-334_p419,no_fondo,si,no_aplica,recurso_extraordinario,no,no,sin_marcador,,1,no,fallo,
+334_p419,nulidad,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
 334_p427,revoca,si,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,queja,
 334_p434,revoca,no,recurrente_gana,recurso_extraordinario,no,si,admite,,1,no,fallo,
 334_p445,confirma,no,recurrente_pierde,recurso_extraordinario,no,si,admite,,1,no,fallo,
