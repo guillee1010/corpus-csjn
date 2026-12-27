@@ -56,8 +56,8 @@ Sale con 0 si todos los controles dan bien y con 1 si alguno no.
 Memoria: cada archivo crudo se abre entero. Un mes con muchos PDF puede pesar 2 GB (06/1987, H249) y pedir
 varias veces eso de memoria, como en descargar_sjconsulta.py y tabla_fallos_sjconsulta.py, que leen igual.
 """
-__version__ = "0.1"  # M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
-import argparse, csv, os, re, shutil, subprocess, sys
+__version__ = "0.2"  # M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+import argparse, csv, os, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -201,20 +201,44 @@ def escribir_csv(ruta, filas):
     with Path(ruta).open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
 
+class Avance:
+    """(v0.2) Avance de la lectura de los crudos. En una consola reescribe un renglón con cada archivo; fuera de una
+    consola (salida a un archivo) escribe un renglón por año. El porcentaje es de los megabytes leídos, porque los
+    meses pesan muy distinto (los PDF van dentro de los sumarios), y el tiempo que falta se estima con ese ritmo."""
+
+    def __init__(self, archivos, total_bytes):
+        self.archivos, self.total = archivos, max(total_bytes, 1)
+        self.k, self.leido, self.t0, self.anio, self.consola = 0, 0, time.time(), None, sys.stdout.isatty()
+
+    def archivo(self, mes, tam, n_sumarios, n_total):
+        self.k += 1; self.leido += tam
+        t = time.time() - self.t0
+        falta = t / self.leido * (self.total - self.leido) if self.leido else 0
+        txt = (f"  {mes[:4]}/{mes[4:]} · archivo {self.k} de {self.archivos} · {100 * self.leido / self.total:.0f} % de los MB"
+               f" · {n_total} sumarios leídos · lleva {t / 60:.0f} min · faltan unos {falta / 60:.0f} min")
+        if self.consola: print("\r" + txt.ljust(118), end="", flush=True)
+        elif mes[:4] != self.anio: print(txt, flush=True)
+        self.anio = mes[:4]
+
+    def fin(self):
+        if self.consola: print(flush=True)
+
+
 def procesar_crudos(carpetas, destino, casos, copiar, p):
     """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Devuelve True si todo da bien."""
     filas_o, filas_l = {}, {}
     falta, distinto, claves, valores, largos, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
     vistos, repetidos, n_reg, n_arch = set(), 0, 0, 0
-    for carpeta in carpetas:
-        archivos = ds._archivos(carpeta, ds.SUFIJO)
+    lista = [(c, ds._archivos(c, ds.SUFIJO)) for c in carpetas]
+    avance = Avance(sum(len(a) for _, a in lista), sum(r.stat().st_size for _, a in lista for r in a.values()))
+    for carpeta, archivos in lista:
         p(f"  {carpeta}: {len(archivos)} archivos")
-        for _, ruta in sorted(archivos.items()):
+        for mes, ruta in sorted(archivos.items()):
             regs, limpios = ds._json(ruta), []
             n_arch += 1
             for reg in regs:
                 limpio = limpiar_crudo(reg)
-                limpios.append(limpio)
+                if copiar: limpios.append(limpio)
                 comparar(reg, limpio, "", falta, distinto)
                 revisar_resto(limpio, "", claves, valores, largos)
                 a, b = ds.aplanar(reg), ds.aplanar(limpio)
@@ -226,7 +250,9 @@ def procesar_crudos(carpetas, destino, casos, copiar, p):
             if copiar:
                 (destino / carpeta.name).mkdir(parents=True, exist_ok=True)
                 cx.grabar(destino / carpeta.name / ruta.name, limpios, None)
+            avance.archivo(mes, ruta.stat().st_size, len(regs), n_reg)
             del regs, limpios
+    avance.fin()
     tf.terminar(filas_o); tf.terminar(filas_l)
     tf.cruzar(filas_o, casos); tf.cruzar(filas_l, casos)
 
@@ -311,12 +337,14 @@ def procesar_v03(v03, destino, boot, con_kappa, p):
     if tmp.exists(): shutil.rmtree(tmp)
     try:
         orig = tmp / "v03_original"; vincular(v03, orig)
+        p("  corriendo unir_sjconsulta.py con el original y con el limpio…")
         ok = correr([sys.executable, str(UNIR), "--cache", str(orig)], p) and correr([sys.executable, str(UNIR), "--cache", str(limpia)], p)
         igual_unir = ok and (orig / "casos_sjconsulta.csv").read_bytes() == (limpia / "casos_sjconsulta.csv").read_bytes()
         (limpia / "casos_sjconsulta_funcionarial.csv").unlink(missing_ok=True)   # sin la capa, sale vacía; no sirve
         p(f"5. casos_sjconsulta.csv con el original y con el limpio: {'IGUAL' if igual_unir else 'DISTINTO'}")
         ka, kl = tmp / "kappa_original", destino / "kappa_limpio"
         base = ["--boot", str(boot), "--seed", "42"]
+        p(f"  corriendo kappa_sjconsulta.py con el original y con el limpio (bootstrap {boot}; es lo más lento de esta parte)…")
         ok = (correr([sys.executable, str(KAPPA), "--cache", str(v03), "--salida", str(ka)] + base, p)
               and correr([sys.executable, str(KAPPA), "--cache", str(limpia), "--salida", str(kl)] + base, p))
         iguales = {s: ok and leer_salida(ka / s) == leer_salida(kl / s) for s in SALIDAS_KAPPA}
