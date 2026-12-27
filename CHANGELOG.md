@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H253 (2026-12-26)
+
+- `parser.py` 52.0→53.0 (MAJOR, columna nueva). `division_por_cuestiones` al final de `csjn_casos.csv`: 1 si el voto común nombra a todos los que firman en dos considerandos o más. 5 fallos.
+- `voting_pattern` pierde `por_mayoria`. Los seis fallos pasan a `disidencia` (4) y `mixed` (2). `correcciones_posiciones.csv` suma 18 filas.
+- `output/validacion/division_por_cuestiones.csv`, nuevo: qué se votó en cada punto y quién se apartó. `check_votos_embebidos.py` 0.1→0.2. `m67_mayoria_absoluta.py` 0.2→0.3, la clase `por_cuestiones` sale de la columna. `CODEBOOK.md` 14.0→15.0.
+
 ## H252 (2026-12-26)
 
 - `parser.py` 51.0→52.0 (MAJOR, mismo schema). En los fallos que todos firman sin aclaración y se resuelven "por mayoría", quien se remite a una disidencia en el voto común queda en disidencia; si no se sabe quién quedó afuera, `voting_pattern` lleva el valor nuevo `por_mayoria` (B025, cerrada). 16 fallos: 9 a `disidencia`, 1 a `segun_su_voto`, 6 a `por_mayoria`.

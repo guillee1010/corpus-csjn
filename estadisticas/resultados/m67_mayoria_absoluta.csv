@@ -1945,7 +1945,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 331_p810,331,2008,False,5,3,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 331_p819,331,2008,True,6,4,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 331_p831,331,2008,True,5,3,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-331_p843,331,2008,True,5,5,0,por_cuestiones,unanime
+331_p843,331,2008,True,5,3,1,por_cuestiones,cabeza_con_mayoria_abs
 331_p846,331,2008,True,4,4,0,unanime,unanime
 331_p851,331,2008,False,5,5,0,unanime,unanime
 331_p854,331,2008,False,4,4,0,unanime,unanime
@@ -2275,7 +2275,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 332_p504,332,2009,True,6,6,0,unanime,unanime
 332_p507,332,2009,False,7,4,3,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 332_p512,332,2009,True,7,6,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-332_p523,332,2009,True,7,7,0,por_cuestiones,unanime
+332_p523,332,2009,True,7,3,2,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
 332_p525,332,2009,True,6,6,0,unanime,unanime
 332_p531,332,2009,True,5,4,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 332_p548,332,2009,False,4,4,0,unanime,unanime
@@ -4044,7 +4044,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 341_p1015,341,2018,True,3,3,0,unanime,unanime
 341_p1017,341,2018,True,5,2,2,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
 341_p1055,341,2018,True,4,4,0,unanime,unanime
-341_p1063,341,2018,False,5,5,0,por_cuestiones,unanime
+341_p1063,341,2018,False,5,2,3,por_cuestiones,cabeza_sin_mayoria_abs
 341_p1067,341,2018,False,5,3,2,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 341_p1075,341,2018,False,4,4,0,unanime,unanime
 341_p1084,341,2018,True,3,3,0,unanime,unanime
@@ -4254,7 +4254,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 342_p1143,342,2019,True,3,3,0,unanime,unanime
 342_p1152,342,2019,True,4,4,0,unanime,unanime
 342_p1155,342,2019,True,5,4,1,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
-342_p1170,342,2019,True,5,5,0,por_cuestiones,unanime
+342_p1170,342,2019,True,5,2,3,por_cuestiones,cabeza_sin_mayoria_abs
 342_p1193,342,2019,True,3,3,0,unanime,unanime
 342_p1198,342,2019,True,5,2,2,cabeza_sin_mayoria_abs,cabeza_sin_mayoria_abs
 342_p1203,342,2019,True,4,4,0,unanime,unanime
@@ -4579,7 +4579,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 343_p1894,343,2020,True,5,4,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
 343_p1910,343,2020,True,4,4,0,unanime,unanime
 343_p1914,343,2020,False,3,3,0,unanime,unanime
-343_p1923,343,2020,False,5,5,0,por_cuestiones,unanime
+343_p1923,343,2020,False,5,2,3,por_cuestiones,cabeza_sin_mayoria_abs
 343_p1929,343,2020,False,5,5,0,unanime,unanime
 343_p1932,343,2020,True,4,4,0,unanime,unanime
 343_p1944,343,2020,True,4,3,0,cabeza_con_mayoria_abs,cabeza_con_mayoria_abs
@@ -5638,7 +5638,7 @@ caso_id_canonico,tomo,anio,merito,n_tribunal,n_cabeza,n_disidencias,clase,clase_
 348_p1418,348,2025,True,3,3,0,unanime,unanime
 348_p1421,348,2025,True,3,3,0,unanime,unanime
 348_p1430,348,2025,True,3,3,0,unanime,unanime
-348_p1435,348,2025,True,5,5,0,por_cuestiones,unanime
+348_p1435,348,2025,True,5,2,3,por_cuestiones,cabeza_sin_mayoria_abs
 348_p1447,348,2025,True,3,3,0,unanime,unanime
 348_p1450,348,2025,True,3,3,0,unanime,unanime
 348_p1471,348,2025,True,3,3,0,unanime,unanime

@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v52.0
+- **Versión del parser:** v53.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.170
 - **Zonas de texto:** 138.781
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.177
-- **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H252 sobre el dataset de parser v52.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H253 sobre el dataset de parser v53.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `52.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
+Versiones de la cadena: parser `53.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
 
 ### Validación
 
@@ -114,9 +114,9 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Voting pattern y posiciones
 
-`unanime` 3.517 (61,3 %) · `disidencia` 1.138 (19,8 %) · `segun_su_voto` 767 (13,4 %) · `mixed` 309 (5,4 %) · `por_mayoria` 6 · `sin_firma` 0 (+ 171 sumarios). `por_mayoria` (desde v52.0): todos firman sin aclaración, la parte resolutiva dice "por mayoría" y no se sabe por regla quién quedó afuera (B025).
+`unanime` 3.517 (61,3 %) · `disidencia` 1.142 (19,9 %) · `segun_su_voto` 767 (13,4 %) · `mixed` 311 (5,4 %) · `sin_firma` 0 (+ 171 sumarios). `division_por_cuestiones` (desde v53.0) vale 1 en 5 fallos: la Corte divide la decisión en puntos y en cada uno votan todos, también el que perdió en el anterior.
 
-`posicion` (votos): `mayoria` 24.267 · `según su voto` 1.597 · `en disidencia` 2.046 · `en disidencia parcial` 260. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia, salvo que el fallo se resuelva por mayoría (v52.0, B025) (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.249 · `según su voto` 1.600 · `en disidencia` 2.051 · `en disidencia parcial` 270. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0) y la posición no cambia, salvo que el fallo se resuelva por mayoría (v52.0, B025) (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -136,7 +136,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.7)
-│   │   ├── parser.py                  ← parser principal (v52.0)
+│   │   ├── parser.py                  ← parser principal (v53.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -180,7 +180,7 @@ corpus-csjn/
 │   └── visor/                         ← visor de auditoría
 ├── output/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
-│   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 40 columnas)
+│   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.170)
 │   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.781)

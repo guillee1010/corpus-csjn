@@ -154,9 +154,15 @@ no lo son. No la lee ningún script. Corrige a `adjudicacion_b179_h244.csv` dond
 
 ### `output/validacion/votos_embebidos.csv` *(dato curado, H252)*
 El inventario de los votos dichos dentro del voto común: una fila por juez, 99 en 59 fallos. Junta las dos tablas anteriores con lo que
-apareció al leer toda oración del voto común que nombra a un firmante. `forma` (`remision`, `por_punto`, `funda_aparte`, `deja_a_salvo`,
+apareció al leer toda oración del voto común que nombra a un firmante. `forma` (`remision`, `por_cuestiones`, `por_punto`, `funda_aparte`, `deja_a_salvo`,
 `uno_por_uno`), `punto`, `frase`, `posicion_en_texto` (la leída), `coincide`, `posicion_publicada`, `por_mayoria`, `motivo` y `sesion`.
-`check_votos_embebidos.py` avisa si el dataset trae una remisión o un `por_mayoria` que no está en la tabla. Correrlo al sumar un tomo.
+`check_votos_embebidos.py` avisa si el dataset trae una remisión que no está en la tabla, un fallo unánime que se resuelve "por
+mayoría" o uno dividido por cuestiones sin anotar. Correrlo al sumar un tomo.
+
+### `output/validacion/division_por_cuestiones.csv` *(dato curado, H253)*
+Una fila por fallo y cuestión: qué se vota, quiénes deciden, quiénes se apartan, la fórmula que usa la Corte si la hay y una nota. Son los
+cinco fallos con `division_por_cuestiones` = 1 y dos parecidos con 0 (332_p1671 y 331_p2745). La fórmula "escindir el conjunto decisorio"
+está en tres y cita como antecedentes Fallos 319:3085, 322:1100 y 324:1411, anteriores al corpus.
 
 ### `output/validacion/lectura_b198_h244.csv` *(dato curado, H244)*
 Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
