@@ -22240,3 +22240,34 @@ Veinte de esos fallos siguen como `unanime`, y en cuatro un juez disiente en tod
 - **Versiones:** parser 52.0, CODEBOOK 14.0, manifiesto de 73 artefactos.
 
 **Commits:** 2 (la nota del depósito en M27; los falsos unánimes).
+
+## H253 — La división por cuestiones (2026-12-26)
+
+**Objetivo:** decidir qué hacer con los seis fallos que H252 dejó en `por_mayoria`.
+
+### H253-01 — `por_mayoria` sale
+
+El operador observó que toda decisión con disidencias o concurrencias es por mayoría, así que el valor no nombraba un patrón distinto. `voting_pattern` vuelve a los cuatro valores de siempre. Los seis fallos ya estaban leídos juez por juez y sus 18 posiciones van a la tabla de correcciones: cuatro quedan en `disidencia` y dos en `mixed`.
+
+### H253-02 — Votar por cuestiones
+
+El operador precisó qué es. Se vota primero la cuestión previa y después la siguiente, y el que perdió en la primera también vota la segunda. Con esa definición se releyeron los seis.
+
+- 341_p1063, 342_p1170 y 343_p1923 lo dicen con todas las letras. La Corte debe "escindir el conjunto decisorio" porque los cinco jueces no reúnen tres votos coincidentes en todo y no puede llamar conjueces. Citan Fallos 319:3085, 322:1100 y 324:1411, anteriores al corpus.
+- 331_p843 y 348_p1435 dividen la decisión sin esa fórmula. En una primera lectura 331_p843 se había dejado afuera, porque Petracchi llega al segundo punto sin haber perdido el primero. Se incluyó porque la Corte ordena las dos cuestiones y todos votan las dos.
+- 332_p523 no lo es. Dos jueces rechazan todo el recurso y no votan el resto.
+
+La regla es que el voto común nombre a todos los que firman en dos considerandos o más. Corrida en los 5.737 fallos encuentra esos cinco y ninguno más. Es un piso, porque no ve la división hecha en votos separados.
+
+El operador pidió no perder el dato y dejar lugar para que crezca. Va como columna propia, `division_por_cuestiones`. Qué se votó en cada punto y quién se apartó queda en `output/validacion/division_por_cuestiones.csv`, con dos fallos parecidos que no cumplen la regla (332_p1671 y 331_p2745).
+
+### H253 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas. `csjn_casos.csv` pasa a 41 columnas.
+- **Patrón de votación:** `unanime` 3.517, `disidencia` 1.138 → 1.142, `segun_su_voto` 767, `mixed` 309 → 311.
+- **Posiciones:** `mayoria` 24.267 → 24.249, `en disidencia` 2.046 → 2.051, `según su voto` 1.597 → 1.600, `en disidencia parcial` 260 → 270.
+- **Cambios:** `csjn_casos.csv` y `csjn_casos_votos.csv` en 6 fallos, más la columna nueva. Los otros diez CSV no cambian.
+- **Mayoría absoluta (M67):** 306 de 2.220 no unánimes no la reúnen (13,8 %); los 5 divididos por cuestiones van aparte.
+- **Versiones:** parser 53.0, m67_mayoria_absoluta 0.3, check_votos_embebidos 0.2, CODEBOOK 15.0, manifiesto de 73 artefactos.
+
+**Commits:** 1.

@@ -4,9 +4,9 @@ Lee output/parser/csjn_casos.csv (solo lectura; solo entradas tipo fallo) y clas
 MISMA función que secretarias_votacion.py (importada, no duplicada):
   unanime · cabeza_con_mayoria_abs · cabeza_sin_mayoria_abs (mayoría circunstancial) · sin_cabeza · sin_posiciones
 Tribunal = jueces con posición en el fallo; mayoría absoluta = n//2 + 1; cabeza = firmas sin calificador.
-Desde v0.2, los fallos decididos por cuestiones (tipo `decision_por_cuestiones` en la adjudicación leída de B179,
-output/validacion/adjudicacion_b179_h244.csv) van a la clase `por_cuestiones`: cada cuestión tiene su mayoría y
-ninguna mayoría de los mismos jueces sostiene el fallo entero. `clase_firma` guarda la clase que da la firma.
+Desde v0.3, los fallos con `division_por_cuestiones` = 1 en csjn_casos.csv van a la clase `por_cuestiones`: cada
+cuestión tiene su mayoría y ninguna mayoría de los mismos jueces sostiene el fallo entero. Hasta v0.2 la lista salía
+de la adjudicación leída de B179. `clase_firma` guarda la clase que da la firma.
 
 Escribe estadisticas/resultados/m67_mayoria_absoluta.csv (una fila por fallo, para recomputar cualquier corte)
 e imprime totales, por año (entre no unánimes) y por tamaño de tribunal.
@@ -14,8 +14,8 @@ e imprime totales, por año (entre no unánimes) y por tamaño de tribunal.
 Uso:
   python scripts/analisis/m67_mayoria_absoluta.py
 """
-__version__ = "0.2"  # H244-19: clase por_cuestiones desde la adjudicación B179 H244 y columna clase_firma // 0.1 H221: reemplaza la medición ad hoc de H221 (298/5703)
-import csv, io, re, sys
+__version__ = "0.3"  # H253: la clase por_cuestiones sale de la columna division_por_cuestiones del dataset // 0.2 H244-19: clase por_cuestiones desde la adjudicación B179 H244 y columna clase_firma // 0.1 H221: reemplaza la medición ad hoc de H221 (298/5703)
+import csv, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -29,16 +29,9 @@ from secretarias_votacion import clasificar  # noqa: E402  (fuente única de la 
 RAIZ = AQUI.parents[1]
 CASOS = RAIZ / "output" / "parser" / "csjn_casos.csv"
 OUT = RAIZ / "estadisticas" / "resultados" / "m67_mayoria_absoluta.csv"
-B179 = RAIZ / "output" / "validacion" / "adjudicacion_b179_h244.csv"
-
-def por_cuestiones():
-    """Fallos con tipo decision_por_cuestiones en la adjudicación leída de B179 (dato curado)."""
-    texto = B179.read_text(encoding="utf-8").split("\n", 1)[1]  # la primera línea es el comentario de procedencia
-    return {r["caso_id_canonico"] for r in csv.DictReader(io.StringIO(texto)) if r["tipo"] == "decision_por_cuestiones"}
 
 def main():
     filas = []
-    pc = por_cuestiones()
     for c in csv.DictReader(CASOS.open(encoding="utf-8", newline="")):
         if c.get("tipo_entrada") != "fallo": continue
         clase, n, cab, dis = clasificar(c.get("posiciones"))
@@ -46,10 +39,7 @@ def main():
         filas.append({"caso_id_canonico": c["caso_id_canonico"], "tomo": c["tomo"],
                       "anio": int(m.group(1)) if m else "", "merito": c.get("is_merit_decision") in ("1", "True", "true"),
                       "n_tribunal": n, "n_cabeza": cab, "n_disidencias": dis,
-                      "clase": "por_cuestiones" if c["caso_id_canonico"] in pc else clase, "clase_firma": clase})
-    faltan = pc - {f["caso_id_canonico"] for f in filas}
-    if faltan:
-        sys.exit(f"[FATAL] fallos por cuestiones de la adjudicación B179 que no están entre los fallos: {sorted(faltan)}")
+                      "clase": "por_cuestiones" if c["division_por_cuestiones"] == "1" else clase, "clase_firma": clase})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)

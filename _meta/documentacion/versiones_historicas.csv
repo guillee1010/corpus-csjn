@@ -77,3 +77,6 @@ CODEBOOK.md,parser,50.0,up to parser v50.0 there were 601,is_originaria antes de
 CODEBOOK.md,parser,50.0,"Since parser v50.0 (H250, B218)",por_ello_text hasta la firma (H250)
 CODEBOOK.md,parser,50.0,In H250 (parser v50.0),recálculo del gold en H250
 CODEBOOK.md,parser,51.0,Recomputed in H251 (parser v51.0),recálculo del gold en H251
+CODEBOOK.md,parser,52.0,"Since parser v52.0 (H252, B025), when",desde cuándo la remisión en un fallo por mayoría cambia la posición (H252)
+CODEBOOK.md,parser,52.0,"(parser v52.0, B025); since parser v48.0",lo mismo en Known Limitations (H252)
+CODEBOOK.md,parser,51.0,Before parser v51.0 the κ was 0.810,κ de is_originaria antes de M82 (H251)

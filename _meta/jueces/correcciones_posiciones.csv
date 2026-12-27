@@ -22,3 +22,21 @@ caso_id_canonico,juez,posicion_firma,posicion_tomo,archivo,linea_tomo_base0,moti
 331_p2745,Petracchi,mayoria,en disidencia parcial,LibroVol331.3.md,29721,"voto conjunto con Zaffaroni; rechaza el recurso de la Policía Federal que el Tribunal admite; el sumario del tomo lo rotula 'Voto', manda el dispositivo",B025,H252
 331_p2745,Zaffaroni,mayoria,en disidencia parcial,LibroVol331.3.md,29721,"voto conjunto con Petracchi",B025,H252
 331_p2745,Highton de Nolasco,mayoria,en disidencia parcial,LibroVol331.3.md,29751,"aplica la consolidación también a la indemnización; el sumario del tomo la rotula 'Disidencia parcial'",B025,H252
+331_p843,Lorenzetti,mayoria,en disidencia,LibroVol331.1.md,31895,"dividido por cuestiones; en la pesificación se remite a su disidencia en Longobardi y manda pagar en dólares",B179,H253
+331_p843,Petracchi,mayoria,según su voto,LibroVol331.1.md,31883,"dividido por cuestiones; resuelve la cosa juzgada por el art. 280 y acompaña en la pesificación",B179,H253
+332_p523,Lorenzetti,mayoria,en disidencia,LibroVol332.1.md,20316,"en el voto común, el recurso extraordinario es inadmisible por entero (art. 280)",B179,H253
+332_p523,Argibay,mayoria,en disidencia,LibroVol332.1.md,20316,"igual que Lorenzetti",B179,H253
+332_p523,Highton de Nolasco,mayoria,según su voto,LibroVol332.1.md,20313,"acompaña y agrega que los demás agravios son inadmisibles (art. 280)",B179,H253
+332_p523,Petracchi,mayoria,según su voto,LibroVol332.1.md,20313,"igual que Highton de Nolasco",B179,H253
+341_p1063,Maqueda,mayoria,en disidencia parcial,LibroVol341.2.md,7851,"dividido por cuestiones; aplicaba la ley 27.423 y acompaña en los intereses",B179,H253
+341_p1063,Lorenzetti,mayoria,en disidencia parcial,LibroVol341.2.md,7871,"dividido por cuestiones; acompaña en la ley y se remite a su disidencia en Serenar en los intereses",B179,H253
+341_p1063,Highton de Nolasco,mayoria,en disidencia parcial,LibroVol341.2.md,7871,"igual que Lorenzetti",B179,H253
+342_p1170,Highton de Nolasco,mayoria,en disidencia parcial,LibroVol342-1.md,46357,"dividido por cuestiones; en la primera aplicaba la disidencia de Cargill",B179,H253
+342_p1170,Maqueda,mayoria,en disidencia parcial,LibroVol342-1.md,46357,"igual que Highton de Nolasco",B179,H253
+342_p1170,Rosenkrantz,mayoria,en disidencia parcial,LibroVol342-1.md,46427,"dividido por cuestiones; se aparta en la tasa de interés",B179,H253
+343_p1923,Highton de Nolasco,mayoria,en disidencia,LibroVol343-3.md,18170,"dividido por cuestiones; se aparta en quién dirime la contienda y en el juzgado competente",B179,H253
+343_p1923,Rosenkrantz,mayoria,en disidencia parcial,LibroVol343-3.md,18170,"dividido por cuestiones; se aparta en quién dirime la contienda",B179,H253
+343_p1923,Lorenzetti,mayoria,en disidencia parcial,LibroVol343-3.md,18188,"dividido por cuestiones; se aparta en el juzgado competente",B179,H253
+348_p1435,Rosatti,mayoria,en disidencia,LibroVol348-1.md,55947,"dividido por cuestiones; rechaza los dos agravios por el art. 280",B179,H253
+348_p1435,Alcalá (conjuez),mayoria,en disidencia parcial,LibroVol348-1.md,55850,"dividido por cuestiones; mandaba pagar en dinero y acompaña en los intereses",B179,H253
+348_p1435,Catalano (conjuez),mayoria,en disidencia parcial,LibroVol348-1.md,55734,"dividido por cuestiones; mandaba pagar en dinero",B179,H253
