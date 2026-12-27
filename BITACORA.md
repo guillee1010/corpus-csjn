@@ -22370,3 +22370,26 @@ También se cruzaron los rótulos de los sumarios ("Disidencia de X") con las po
 - **Versiones:** parser 55.0, CODEBOOK 17.0, manifiesto de 73 artefactos.
 
 **Commits:** 1.
+
+## H257 — Los seis fallos que remiten a "Flagello" (2026-12-27)
+
+**Objetivo:** cargar las disidencias de los seis fallos encontrados en H256-03 (B179), por decisión del operador.
+
+### H257-01 — Quién disiente
+
+331_p2166 (Neuberger), 331_p2353 (De Majo), 331_p2538 (López), 333_p71 (García Cancino), 333_p78 (Gorosito) y 334_p210 (Rainone de Ruffo) tratan las costas del art. 21 de la ley 24.463 por remisión a "Flagello" (Fallos: 331:1873), "votos concurrentes y disidencias". No nombran a los jueces. La firma de "Flagello" pone en disidencia a Lorenzetti, Fayt y Petracchi, y a Argibay según su voto.
+
+Lorenzetti, Fayt y Petracchi quedan en disidencia parcial en cada fallo que firman, 15 posiciones, porque se apartan en un solo punto. En 331_p2166 no firma Petracchi y en 333_p78 firma solo Lorenzetti. El sumario del tomo rotula esa disidencia en 331_p2353, 331_p2538, 333_p71 y 333_p78. Argibay sigue en `mayoria`, como los otros votos concurrentes dichos en el voto común, y su lectura queda en `votos_embebidos.csv`.
+
+Va por tabla y no por regla, porque el dato no está en el fallo. `check_votos_embebidos.py` avisa si la frase aparece en un tomo nuevo.
+
+### H257 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas, normas 15.177, zonas 138.855, sin cambio.
+- **Patrón de votación:** `unanime` 3.513 → 3.508, `disidencia` 1.146 → 1.151, `segun_su_voto` 767 → 766, `mixed` 311 → 312.
+- **Posiciones:** `mayoria` 24.240 → 24.225, `en disidencia parcial` 275 → 290. `en disidencia` 2.055 y `según su voto` 1.600, sin cambio.
+- **Sin mayoría absoluta de fundamentos (M67):** 307 → 308 de 2.229 no unánimes (13,8 %). Entra 331_p2538.
+- **Deuda:** B179 sigue parcial por 41 votos concurrentes dichos en el voto común.
+- **Versiones:** parser 55.1, check_votos_embebidos 0.3, CODEBOOK 17.1, manifiesto de 73 artefactos.
+
+**Commits:** 1.
