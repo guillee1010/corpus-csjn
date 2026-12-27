@@ -55,13 +55,13 @@ def _leer(path, obligatoria):
 
 
 def desacuerdos(votos_path):
-    re_voto, re_disid = _m68._regex_del_parser()
+    re_voto, re_disid, re_doctores = _m68._regex_del_parser()
     out = {}
     with Path(votos_path).open(encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
             if not r["texto_voto"]:
                 continue
-            v = _m68.evaluar_fila_voto(r, re_voto, re_disid)
+            v = _m68.evaluar_fila_voto(r, re_voto, re_disid, re_doctores)
             if v and v[1] in CLASES:
                 out[(r["caso_id_canonico"], r["juez"])] = {"rotulo_header": v[0], "posicion": r["posicion"], "clase": v[1]}
     return out

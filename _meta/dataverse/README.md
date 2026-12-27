@@ -32,7 +32,7 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 15,176 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 15,177 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
 | `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |

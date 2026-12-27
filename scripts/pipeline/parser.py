@@ -5723,7 +5723,9 @@ def procesar_archivo(filepath, fallos_del_archivo, headers_archivo, primer_token
         # no se usa.
         _zonas_linea, _anclas = zonificar_bloque(bloque)
         # el pie de 334_p419 es el dictamen del Defensor Oficial, no el de la Procuración
-        _del_procurador = any(RE_DICT_HDR.match(_bloque_impreso[_k].strip()) for _k in _pie_b161)
+        # (el de 329_p879 empieza en "Suprema Corte:", sin el título)
+        _del_procurador = any(RE_DICT_HDR.match(_bloque_impreso[_k].strip())
+                              or _bloque_impreso[_k].strip() == "Suprema Corte:" for _k in _pie_b161)
         for _k in _pie_b161:
             _zonas_linea[_k] = "dictamen" if _del_procurador else "intersticio"
         # Regla G: la otra parte de la carátula y el sumario, impresos en la

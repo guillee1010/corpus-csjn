@@ -37,9 +37,9 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.170
-- **Zonas de texto:** 138.859
+- **Zonas de texto:** 138.855
 - **Zonas editoriales:** 152
-- **Normas citadas:** 15.176
+- **Normas citadas:** 15.177
 - **Manifiesto:** `_manifest.json` sella 73 artefactos `[CLEAN]` (sello H254 sobre el dataset de parser v54.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
 Versiones de la cadena: parser `54.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.16` · correr_pipeline `1.7`.
@@ -183,10 +183,10 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.170)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.859)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.855)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.176, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.177, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_voces.csv       ← voces de los sumarios impresos en el tomo
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)

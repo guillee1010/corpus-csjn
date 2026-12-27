@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "manifest_generator_version": "1.16",
-  "generated_at": "2026-12-27T01:11:56.642842+00:00",
+  "generated_at": "2026-12-27T01:24:56.237313+00:00",
   "git": {
-    "commit": "44afd289f0f145dd9bfc240ee1163331666f326e",
+    "commit": "b4b860f68b5d8d01067e1b01bc90fb38f9c3b5e2",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -377,17 +377,17 @@
       "path": "output/parser/csjn_casos.csv",
       "generated_by": "parser.py",
       "generator_version": "54.0",
-      "sha256": "0dd9c61543e0832374562a5828e222080c9f33681d6dfda5b6861ba6b35f78da",
+      "sha256": "36d044c3b953ca9def65b583a3ff509e4b48d29015b2355a54f67e9c668c85f1",
       "n_rows": 5894,
-      "n_bytes": 4395460
+      "n_bytes": 4395461
     },
     "csjn_casos_textos.csv": {
       "path": "output/parser/csjn_casos_textos.csv",
       "generated_by": "parser.py",
       "generator_version": "54.0",
-      "sha256": "1ef466957296aa99c69048deaae6dbace06604763cc05e77cda5f3b90737df23",
+      "sha256": "e16671ec4d3ce79fdcebbaba4905c1c375de4e28abed08073862c6b2c0fdfbf8",
       "n_rows": 5894,
-      "n_bytes": 67731718
+      "n_bytes": 67742393
     },
     "csjn_casos_votos.csv": {
       "path": "output/parser/csjn_casos_votos.csv",
@@ -401,9 +401,9 @@
       "path": "output/parser/csjn_casos_zonas.csv",
       "generated_by": "parser.py",
       "generator_version": "54.0",
-      "sha256": "472b555a0099b17c739dac50791fff8c2627f2fc1a361e409f1e6481eff7b20a",
-      "n_rows": 138859,
-      "n_bytes": 5468405
+      "sha256": "beed189210e81627df4bb37e6ffd8a06e6465818d57887a660b3b28a5863cf68",
+      "n_rows": 138855,
+      "n_bytes": 5468249
     },
     "csjn_casos_editorial.csv": {
       "path": "output/parser/csjn_casos_editorial.csv",
@@ -457,9 +457,9 @@
       "path": "output/parser/csjn_casos_normas.csv",
       "generated_by": "extraer_normas.py",
       "generator_version": "1.2",
-      "sha256": "53d37487e343b222363d743f9d5b11fa6e7f904378fc2bb75bc4b7bef2c4ede4",
-      "n_rows": 15176,
-      "n_bytes": 475584
+      "sha256": "c8ba14db2e5fbc0b110fbb6e694d9adaa1df4ae3854f2776f2b294a47f579ed1",
+      "n_rows": 15177,
+      "n_bytes": 475614
     },
     "csjn_casos_dictamen.csv": {
       "path": "output/parser/csjn_casos_dictamen.csv",

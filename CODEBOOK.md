@@ -19,7 +19,7 @@ The dataset was constructed automatically by a Python pipeline from OCR-digitize
 | Editorial summaries with link (`sumario_con_link`) | 136 |
 | Editorial summaries (`sumario_editorial`) | 21 |
 | Individual votes | 28,170 |
-| Text zones | 138,859 |
+| Text zones | 138,855 |
 | Volumes (tomos) covered | 19 (329–334, 337–349) |
 | Source files | 46 |
 | Temporal span | Feb 2006 – Mar 2026 |
@@ -38,7 +38,7 @@ The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, r
 | `csjn_casos.csv` | Case | 5,894 | 42 | Case-level metadata: parties, date, voting configuration, word counts, judge panel, jurisdiction, localization within source files, and the legacy `outcome` field (see §3). |
 | `csjn_casos_recursos.csv` | Case (recourse layer) | 5,894 | 13 | The M26 recourse-and-disposition layer: the orthogonal admissibility / disposition / merit-review / party-winning / remand axes plus `via_recurso`, `multi_recurso`, `causa_inadmisibilidad`, `es_queja`, `acceso_mixto`, `via_fuente` and `causa_fuente`. Keyed 1:1 to `csjn_casos.csv`. This is the canonical layer for outcome analysis (see §4). |
 | `csjn_casos_votos.csv` | Judge × Case | 28,170 | 21 | One row per judge per case. Records each justice's voting position and, where applicable, the text and classification of their separate opinion. Includes denormalized case-level fields for analytical convenience. |
-| `csjn_casos_zonas.csv` | Text zone × Case | 138,859 | 8 | Segmentation of each ruling into structural zones (opinion body, dictamen, operative clause, signature block, separate votes, etc.) with line references and word counts. |
+| `csjn_casos_zonas.csv` | Text zone × Case | 138,855 | 8 | Segmentation of each ruling into structural zones (opinion body, dictamen, operative clause, signature block, separate votes, etc.) with line references and word counts. |
 
 ### Auxiliary files
 
@@ -47,7 +47,7 @@ The dataset consists of twelve CSV files, sealed by `_manifest.json` (SHA-256, r
 | `csjn_casos_textos.csv` | Case | 5,894 | 5 | Full-text fields extracted per case: `considerando_text`, `por_ello_text`, `firma_raw`, `dictamen_text`. Keyed 1:1 by `caso_id_canonico`. |
 | `csjn_casos_materia.csv` | Case | 5,894 | 4 | Subject-matter (*materia*) sidecar, keyed 1:1. Under active development; see §7 and §8. |
 | `csjn_casos_partes.csv` | Case | 5,894 | 8 | Appellant (*recurrente*) and respondent (*recurrido*) with their procedural role, derived from the editorial epilogue and the caption. See §7. |
-| `csjn_casos_normas.csv` | Case × statute × scope | 15,176 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,187 cases with at least one. See §7. |
+| `csjn_casos_normas.csv` | Case × statute × scope | 15,177 | 5 | Statutes cited ("ley N") per case and per scope (caption, *considerando*, dictamen, operative clause, separate votes), 4,187 cases with at least one. See §7. |
 | `csjn_casos_voces.csv` | Case × heading | 12,293 | 4 | Headings (*voces*) of the editorial summaries printed before each ruling, as assigned by the Court's *Secretaría de Jurisprudencia*. See §7. |
 | `csjn_casos_dictamen.csv` | Case | 5,894 | 4 | How the ruling uses the opinion of the Procuración General (*dictamen*): what the operative clause says, whether the Court adopts its reasons, and whether the result follows it. See §7 and §8. |
 | `csjn_casos_epilogo.csv` | Ruling | 5,737 | 7 | Raw text of the editorial epilogue after the signature (appeal and filing notes, counsel, court of origin), input of `csjn_casos_partes.csv`. See §7. |

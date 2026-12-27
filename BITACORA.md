@@ -22292,7 +22292,7 @@ Se buscó lo contrario, jueces que la firma califica y que no tienen texto de vo
 
 En 332_p1963 y 332_p2418 el tomo transcribe al pie el dictamen de otra causa, y el programa tomaba como dictamen todo lo que seguía. Los seis fallos con esa nota tienen el mismo diseño. Arriba de cada página sigue el fallo y abajo va la nota, en renglones de 78 caracteres o más. Es la separación que ya hacía B186 con las sentencias citadas. La nota termina en la página donde están la fecha y la firma del procurador.
 
-La nota se aparta para leer el fallo y vuelve como zona dictamen. En 334_p419 es el dictamen del Defensor Oficial y no se cuenta como de la Procuración. Además de los votos se recuperan la parte resolutiva y el epílogo. 332_p1963, 329_p3089 (Badaro) y 334_p419 figuraban con resultado `otro` y sin decisión de fondo.
+La nota se aparta para leer el fallo y vuelve como zona dictamen. En 334_p419 es el dictamen del Defensor Oficial y no se cuenta como de la Procuración. Se lo reconoce porque no lleva ni el título del dictamen ni "Suprema Corte:"; una primera versión de la regla pedía solo el título y dejaba afuera la nota de 329_p879. Además de los votos se recuperan la parte resolutiva y el epílogo. 332_p1963, 329_p3089 (Badaro) y 334_p419 figuraban con resultado `otro` y sin decisión de fondo.
 
 ### H254-04 — Anotado
 
@@ -22300,10 +22300,10 @@ En 11 fallos el dispositivo nombra solo el dictamen del Defensor y `dictamen_dis
 
 ### H254 — Estado final
 
-- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas. Normas 15.177 → 15.176. Zonas 138.781 → 138.859.
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas. Normas 15.177. Zonas 138.781 → 138.855.
 - **Cambios:** 9 fallos: 329_p879, 329_p2037, 329_p3089, 329_p4032, 329_p5741, 332_p1963, 332_p2418, 334_p419 y 348_p728. Patrón de votación y posiciones, sin cambio.
 - **Valores:** fondo 3.075 → 3.078, `admite` 3.003 → 3.006, `sin_marcador` 1.285 → 1.282, el recurrente gana 2.399 → 2.402, `otro` 308 → 305.
 - **Deuda:** se cierran B161, B168 y B170.
-- **Versiones:** parser 54.0, CODEBOOK 16.0, manifiesto de 73 artefactos.
+- **Versiones:** parser 54.0, validar_m68 0.3, CODEBOOK 16.0, manifiesto de 73 artefactos.
 
 **Commits:** 1.
