@@ -41,8 +41,8 @@ Controles (todo tiene que dar IGUAL o 0 para que el resultado sea BIEN)
   3. La vista `aplanar` de cada registro, que usan los análisis, es igual con el original y con la copia.
   4. La tabla por fallo es igual, fila por fila y columna por columna.
   5. casos_sjconsulta.csv (unir_sjconsulta.py), que leen kappa_disposicion_via_sj.py, kappa_inconstitucionalidad.py
-     y kappa_sjconsulta_posiciones.py, es igual con el v03 original y con el limpio. Para no escribir en la carpeta
-     original, el original se lee desde vínculos a sus archivos en una carpeta temporal, que se borra al terminar.
+     y kappa_sjconsulta_posiciones.py, es igual con el v03 original y con el limpio. Como unir_sjconsulta.py escribe en
+     la carpeta que lee, se corre sobre una copia del original en destino/_comparacion/, que se borra al terminar.
   6. El cruce y el κ de posiciones (kappa_sjconsulta.py, que usa la lógica de cruce_sjconsulta.py) dan los mismos
      cuatro archivos con el v03 original y con el limpio, salvo la línea de fecha y los sha256 del manifiesto.
      Se informa además si la corrida con el original coincide con lo publicado en output/validacion/.
@@ -53,11 +53,24 @@ Uso, desde la raíz del repo:
   python scripts/validacion/sjconsulta_sin_funcionarios.py --crudos DIR --v03 DIR --destino DIR --boot 2000
 Sale con 0 si todos los controles dan bien y con 1 si alguno no.
 
-Memoria: cada archivo crudo se abre entero. Un mes con muchos PDF puede pesar 2 GB (06/1987, H249) y pedir
-varias veces eso de memoria, como en descargar_sjconsulta.py y tabla_fallos_sjconsulta.py, que leen igual.
+Lo que nunca hace: escribir, mover o borrar algo en las carpetas que lee (se abren solo para leer). Escribe solo en
+--destino, y ahí borra únicamente sus propios temporales (_comparacion/). Si el destino estuviera dentro de una carpeta
+que se lee, frena antes de empezar.
+
+Grabado por partes (v0.3): cada archivo crudo deja su resultado en destino/_parcial/<carpeta>/ apenas se termina.
+Si la corrida se corta, la siguiente reusa esos resultados y sigue desde el archivo que faltaba. Un resultado se rehace
+si el archivo crudo cambió (tamaño o fecha) o si cambió la versión de este script, de descargar_sjconsulta.py o de
+tabla_fallos_sjconsulta.py.
+
+Los PDF (v0.3): en los años viejos cada sumario trae el PDF del fallo en base64 (documentoSumario.pdf), repetido en cada
+sumario del mismo fallo; un mes puede pesar 2 GB (06/1987, H249). Ningún control ni la tabla leen esos textos, así que al
+leer se cambian por la marca "[omitido al leer: N bytes]", en el original y en la copia por igual, antes de convertir
+el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, porque la copia limpia los lleva.
+
+Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.2"  # M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
-import argparse, csv, os, re, shutil, subprocess, sys, time
+__version__ = "0.3"  # M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+import argparse, csv, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -83,7 +96,7 @@ CARATULAS_INTERNAS = {"caratulaLex", "caratula", "caratulaFallo"}   # D28; las p
 CLAVES_V03 = {"funcionarial"}                                       # cruce_sjconsulta.py v0.3, limpiar()
 SOSPECHA = re.compile(r"apellido|nombre|cargo|legajo|usuario|operador|responsable|agente|empleado|login|firmante"
                       r"|autor|creadopor|modificadopor|dni|cuil|mail", re.I)
-LARGO_MAX = 100_000   # los textos más largos (los PDF en base64) no se revisan con las expresiones de mail y CUIL
+LARGO_MAX = 100_000   # los textos más largos con forma de base64 (los PDF) se saltean al leer; ver leer_crudo
 
 
 # ------------------------------------------------------------------------------------------ copia limpia
@@ -146,6 +159,9 @@ def comparar(o, c, ruta, falta, distinto):
             else: falta[(r, clase(ruta, k, v))] += 1
     elif isinstance(o, list):
         if not isinstance(c, list): distinto[ruta] += 1; return
+        if len(o) == len(c):          # no se sacó ningún elemento: par a par, sin buscar el alineamiento
+            for x, y in zip(o, c): comparar(x, y, ruta + "[]", falta, distinto)
+            return
         j = 0
         for x in o:
             if j < len(c) and incluido(c[j], x): comparar(x, c[j], ruta + "[]", falta, distinto); j += 1
@@ -157,20 +173,18 @@ def comparar(o, c, ruta, falta, distinto):
 
 # --------------------------------------------------------------------------- control 2: lo que queda
 
-def revisar_resto(o, ruta, claves, valores, largos):
+def revisar_resto(o, ruta, claves, valores):
     """Cuenta en la copia limpia las claves con nombre de dato de persona y los valores con forma de mail o de CUIL."""
     if isinstance(o, dict):
         for k, v in o.items():
             r = f"{ruta}.{k}" if ruta else str(k)
             if SOSPECHA.search(str(k)): claves[r] += 1
-            revisar_resto(v, r, claves, valores, largos)
+            revisar_resto(v, r, claves, valores)
     elif isinstance(o, list):
-        for x in o: revisar_resto(x, ruta + "[]", claves, valores, largos)
-    elif isinstance(o, str):
-        if len(o) > LARGO_MAX: largos[ruta] += 1
-        else:
-            if ds.RE_MAIL.search(o): valores[(ruta, "mail")] += 1
-            if ds.RE_CUIL.search(o): valores[(ruta, "cuil")] += 1
+        for x in o: revisar_resto(x, ruta + "[]", claves, valores)
+    elif isinstance(o, str) and len(o) <= LARGO_MAX:
+        if "@" in o and ds.RE_MAIL.search(o): valores[(ruta, "mail")] += 1
+        if ds.RE_CUIL.search(o): valores[(ruta, "cuil")] += 1
 
 
 # ---------------------------------------------------------------------------- crudos: tabla y cobertura
@@ -201,62 +215,135 @@ def escribir_csv(ruta, filas):
     with Path(ruta).open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
 
+RE_LARGO = re.compile(rb'"[A-Za-z0-9+/=\\]{%d,}"' % LARGO_MAX)
+
+def leer_crudo(ruta, entero):
+    """Los registros de un archivo crudo. Sin `entero`, cada texto de más de LARGO_MAX caracteres con forma de base64
+    (los PDF de los fallos, H249) se reemplaza ANTES de convertir el JSON por la marca "[omitido al leer: N bytes]".
+    Así un mes de 2 GB no ocupa varias veces eso en memoria. El reemplazo vale para el original y para la copia por
+    igual, así que no cambia ningún control, y la tabla por fallo no lee esos textos. Con `entero` (--copiar-crudos)
+    se lee todo, porque la copia limpia tiene que llevar los PDF. Devuelve (registros, textos omitidos, bytes omitidos)."""
+    b = Path(ruta).read_bytes()
+    n = peso = 0
+    if not entero:
+        def marca(m):
+            nonlocal n, peso; n += 1; peso += len(m.group(0)) - 2
+            return b'"[omitido al leer: %d bytes]"' % (len(m.group(0)) - 2)
+        b = RE_LARGO.sub(marca, b)
+    return json.loads(b.decode("utf-8")), n, peso
+
+
+# ------------------------------------------------------------------- crudos: un resultado parcial por archivo
+
+def firma(ruta, entero):
+    """Lo que tiene que coincidir para reusar el resultado parcial de un archivo: el archivo (tamaño y fecha) y las
+    versiones de los scripts que lo producen. Si la descarga reescribe un mes o cambia un script, se rehace."""
+    st = Path(ruta).stat()
+    return [st.st_size, st.st_mtime_ns, __version__, tf.__version__, ds.__version__, bool(entero)]
+
+def procesar_archivo(ruta, copia, entero):
+    """Controles 1 a 3 y las filas de la tabla (original y limpia) de UN archivo crudo. Si `copia`, graba ahí la copia
+    limpia. Devuelve el resultado parcial, que se puede grabar como JSON."""
+    regs, omitidos, peso = leer_crudo(ruta, entero)
+    falta, distinto, claves, valores, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter()
+    filas_o, filas_l, limpios = {}, {}, []
+    for reg in regs:
+        limpio = limpiar_crudo(reg)
+        if copia: limpios.append(limpio)
+        comparar(reg, limpio, "", falta, distinto)
+        revisar_resto(limpio, "", claves, valores)
+        a, b = ds.aplanar(reg), ds.aplanar(limpio)
+        for k in a:
+            if not _igual(a[k], b.get(k)): aplanar_dif[k] += 1
+        tf.sumar(filas_o, reg); tf.sumar(filas_l, limpio)
+    if copia: cx.grabar(copia, limpios, None)
+    par = lambda c: [[*k, n] if isinstance(k, tuple) else [k, n] for k, n in c.items()]
+    return {"firma": firma(ruta, entero), "sumarios": len(regs), "ids": [r.get("id_sumario") for r in regs],
+            "omitidos": omitidos, "omitidos_bytes": peso, "falta": par(falta), "distinto": par(distinto), "claves": par(claves),
+            "valores": par(valores), "aplanar": par(aplanar_dif),
+            "filas_o": [[list(k), f] for k, f in filas_o.items()], "filas_l": [[list(k), f] for k, f in filas_l.items()]}
+
+def contador(pares, n_claves):
+    """Counter desde la lista [[clave…, n]] de un resultado parcial."""
+    c = Counter()
+    for x in pares: c[tuple(x[:n_claves]) if n_claves > 1 else x[0]] += x[-1]
+    return c
+
+def _min(seg): return f"{seg / 3600:.1f} h" if seg >= 5400 else f"{seg / 60:.0f} min"
+
 class Avance:
-    """(v0.2) Avance de la lectura de los crudos. En una consola reescribe un renglón con cada archivo; fuera de una
-    consola (salida a un archivo) escribe un renglón por año. El porcentaje es de los megabytes leídos, porque los
-    meses pesan muy distinto (los PDF van dentro de los sumarios), y el tiempo que falta se estima con ese ritmo."""
+    """Avance de la lectura de los crudos. En una consola reescribe un renglón con cada archivo; fuera de una consola
+    (salida a un archivo) escribe un renglón por año. El porcentaje es de los megabytes, porque los meses pesan muy
+    distinto (los PDF van dentro de los sumarios). El tiempo que falta se calcula con el ritmo de lo leído en ESTA
+    corrida y recién después de 5 archivos y 50 MB leídos; antes dice "calculando". Lo que ya estaba hecho de una
+    corrida anterior cuenta en el porcentaje y no en el ritmo."""
 
     def __init__(self, archivos, total_bytes):
         self.archivos, self.total = archivos, max(total_bytes, 1)
-        self.k, self.leido, self.t0, self.anio, self.consola = 0, 0, time.time(), None, sys.stdout.isatty()
+        self.k, self.hecho, self.leidos, self.bytes_leidos = 0, 0, 0, 0
+        self.t0, self.anio, self.consola = time.time(), None, sys.stdout.isatty()
 
-    def archivo(self, mes, tam, n_sumarios, n_total):
-        self.k += 1; self.leido += tam
+    def archivo(self, mes, tam, reusado, n_sumarios):
+        self.k += 1; self.hecho += tam
+        if not reusado: self.leidos += 1; self.bytes_leidos += tam
         t = time.time() - self.t0
-        falta = t / self.leido * (self.total - self.leido) if self.leido else 0
-        txt = (f"  {mes[:4]}/{mes[4:]} · archivo {self.k} de {self.archivos} · {100 * self.leido / self.total:.0f} % de los MB"
-               f" · {n_total} sumarios leídos · lleva {t / 60:.0f} min · faltan unos {falta / 60:.0f} min")
-        if self.consola: print("\r" + txt.ljust(118), end="", flush=True)
+        if self.leidos >= 5 and self.bytes_leidos >= 50e6:
+            falta = "faltan unos " + _min(t / self.bytes_leidos * (self.total - self.hecho))
+        else:
+            falta = "calculando cuánto falta"
+        txt = (f"  {mes[:4]}/{mes[4:]} · archivo {self.k} de {self.archivos} · {100 * self.hecho / self.total:.0f} % de los MB"
+               f" · {n_sumarios} sumarios leídos · lleva {_min(t)} · {falta}")
+        if self.consola: print("\r" + txt.ljust(120), end="", flush=True)
         elif mes[:4] != self.anio: print(txt, flush=True)
         self.anio = mes[:4]
 
     def fin(self):
         if self.consola: print(flush=True)
 
-
 def procesar_crudos(carpetas, destino, casos, copiar, p):
-    """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Devuelve True si todo da bien."""
-    filas_o, filas_l = {}, {}
-    falta, distinto, claves, valores, largos, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
-    vistos, repetidos, n_reg, n_arch = set(), 0, 0, 0
+    """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Cada archivo deja su resultado en
+    destino/_parcial/<carpeta>/ apenas termina; una corrida nueva reusa los que siguen valiendo (ver firma), así que
+    un corte pierde a lo sumo el archivo que se estaba leyendo. Devuelve True si todo da bien."""
     lista = [(c, ds._archivos(c, ds.SUFIJO)) for c in carpetas]
-    avance = Avance(sum(len(a) for _, a in lista), sum(r.stat().st_size for _, a in lista for r in a.values()))
+    total = sum(r.stat().st_size for _, a in lista for r in a.values())
+    p(f"  {sum(len(a) for _, a in lista)} archivos · {total / 1e9:.1f} GB")
+    avance = Avance(sum(len(a) for _, a in lista), total)
+    falta, distinto, claves, valores, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter()
+    filas_o, filas_l, ids, omitidos, peso, sumarios, reusados = {}, {}, Counter(), 0, 0, 0, 0
     for carpeta, archivos in lista:
-        p(f"  {carpeta}: {len(archivos)} archivos")
+        parcial = destino / "_parcial" / carpeta.name; parcial.mkdir(parents=True, exist_ok=True)
+        if copiar: (destino / carpeta.name).mkdir(parents=True, exist_ok=True)
         for mes, ruta in sorted(archivos.items()):
-            regs, limpios = ds._json(ruta), []
-            n_arch += 1
-            for reg in regs:
-                limpio = limpiar_crudo(reg)
-                if copiar: limpios.append(limpio)
-                comparar(reg, limpio, "", falta, distinto)
-                revisar_resto(limpio, "", claves, valores, largos)
-                a, b = ds.aplanar(reg), ds.aplanar(limpio)
-                for k in a:
-                    if not _igual(a[k], b.get(k)): aplanar_dif[k] += 1
-                if reg.get("id_sumario") in vistos: repetidos += 1; continue   # un sumario cuenta una vez
-                vistos.add(reg.get("id_sumario")); n_reg += 1
-                tf.sumar(filas_o, reg); tf.sumar(filas_l, limpio)
-            if copiar:
-                (destino / carpeta.name).mkdir(parents=True, exist_ok=True)
-                cx.grabar(destino / carpeta.name / ruta.name, limpios, None)
-            avance.archivo(mes, ruta.stat().st_size, len(regs), n_reg)
-            del regs, limpios
+            guardado, r = parcial / ruta.name, None
+            if guardado.exists():
+                try:
+                    r = ds._json(guardado)
+                    if r.get("firma") != firma(ruta, copiar): r = None
+                except (ValueError, OSError): r = None
+            reusado = r is not None
+            if r is None:
+                r = procesar_archivo(ruta, destino / carpeta.name / ruta.name if copiar else None, copiar)
+                cx.grabar(guardado, r, None)     # entero o nada: un corte no deja un parcial a medias
+            reusados += reusado
+            sumarios += r["sumarios"]; omitidos += r["omitidos"]; peso += r["omitidos_bytes"]; ids.update(r["ids"])
+            falta.update(contador(r["falta"], 2)); distinto.update(contador(r["distinto"], 1))
+            claves.update(contador(r["claves"], 1)); valores.update(contador(r["valores"], 2))
+            aplanar_dif.update(contador(r["aplanar"], 1))
+            for filas, clave in ((filas_o, "filas_o"), (filas_l, "filas_l")):
+                for k, f in r[clave]:
+                    k = tuple(k)
+                    if k in filas: tf.unir_filas(filas[k], f)
+                    else: filas[k] = f
+            avance.archivo(mes, ruta.stat().st_size, reusado, sumarios)
     avance.fin()
     tf.terminar(filas_o); tf.terminar(filas_l)
     tf.cruzar(filas_o, casos); tf.cruzar(filas_l, casos)
 
-    p(f"  archivos {n_arch} · sumarios distintos {n_reg} · repetidos en más de un archivo {repetidos} · filas de la tabla {len(filas_l)}")
+    repetidos = sum(n - 1 for n in ids.values() if n > 1)
+    p(f"  sumarios {sumarios} · en más de un archivo {repetidos} · filas de la tabla {len(filas_l)}"
+      f" · archivos reusados de una corrida anterior {reusados}")
+    p(f"  PDF en base64 salteados al leer, en el original y en la copia por igual: {omitidos} ({peso / 1e9:.2f} GB)"
+      + (" (con --copiar-crudos se leen enteros)" if not copiar else ""))
     otro = {k: n for k, n in falta.items() if k[1] not in CLASES_BIEN}
     por_clase = Counter()
     for (_, k), n in falta.items(): por_clase[k] += n
@@ -268,7 +355,6 @@ def procesar_crudos(carpetas, destino, casos, copiar, p):
     p("\n2. Lo que queda en la copia limpia (para mirar; ningún valor)")
     p(f"  claves con nombre de dato de persona (ruta: veces): {sum(claves.values())} {dict(sorted(claves.items())) if claves else ''}")
     p(f"  valores con forma de mail o CUIL (ruta, forma: veces): {sum(valores.values())} {dict(sorted(valores.items())) if valores else ''}")
-    p(f"  textos de más de {LARGO_MAX} caracteres no revisados (ruta: veces): {dict(sorted(largos.items())) if largos else 0}")
     p(f"\n3. aplanar, campos distintos entre original y copia (campo: registros): {dict(aplanar_dif) if aplanar_dif else 0}")
     dif_filas, dif_cols = 0, Counter()
     for k in set(filas_o) | set(filas_l):
@@ -278,7 +364,6 @@ def procesar_crudos(carpetas, destino, casos, copiar, p):
         if cols: dif_filas += 1; dif_cols.update(cols)
     p(f"4. tabla por fallo, filas distintas: {dif_filas} de {len(filas_o)} {dict(dif_cols) if dif_cols else ''}")
 
-    destino.mkdir(parents=True, exist_ok=True)
     tf.escribir(filas_l, destino / tf.SALIDA)
     cob = cobertura(filas_l)
     if cob: escribir_csv(destino / "cobertura_por_anio.csv", cob)
@@ -305,12 +390,11 @@ def correr(cmd, p):
         p(f"  ERROR al correr {Path(cmd[1]).name}:\n{(r.stdout or '')[-1500:]}\n{(r.stderr or '')[-1500:]}")
     return r.returncode == 0
 
-def vincular(origen, destino):
-    """Vínculo a cada sj_*_v03.json de la carpeta original (copia si el disco no deja), sin tocar el original."""
+def copiar_v03(origen, destino):
+    """Copia de cada sj_*_v03.json de la carpeta original, para correr unir_sjconsulta.py (que escribe en la carpeta
+    que lee) sin escribir nada en la original."""
     destino.mkdir(parents=True, exist_ok=True)
-    for f in sorted(origen.glob("sj_*_v03.json")):
-        try: os.link(f, destino / f.name)
-        except OSError: shutil.copy2(f, destino / f.name)
+    for f in sorted(origen.glob("sj_*_v03.json")): shutil.copy2(f, destino / f.name)
 
 def procesar_v03(v03, destino, boot, con_kappa, p):
     """Copia limpia del v03 y controles 1, 5 y 6. Devuelve True si todo da bien."""
@@ -318,13 +402,16 @@ def procesar_v03(v03, destino, boot, con_kappa, p):
     if not archivos:
         p(f"  no hay sj_*_v03.json en {v03}: no se hizo"); return False
     limpia = destino / "v03"; limpia.mkdir(parents=True, exist_ok=True)
-    falta, distinto, claves, valores, largos, n = Counter(), Counter(), Counter(), Counter(), Counter(), 0
+    falta, distinto, claves, valores, n = Counter(), Counter(), Counter(), Counter(), 0
+    avance = Avance(len(archivos), sum(r.stat().st_size for r in archivos))
     for ruta in archivos:
         regs = ds._json(ruta)
         limpios = [limpiar_v03(r) for r in regs]
         for r, l in zip(regs, limpios):
-            comparar(r, l, "", falta, distinto); revisar_resto(l, "", claves, valores, largos); n += 1
+            comparar(r, l, "", falta, distinto); revisar_resto(l, "", claves, valores); n += 1
         cx.grabar(limpia / ruta.name, limpios)
+        avance.archivo(re.search(r"sj_(\d{6})_", ruta.name).group(1), ruta.stat().st_size, False, n)
+    avance.fin()
     otro = {k: v for k, v in falta.items() if k[1] != "funcionarial_v03"}
     p(f"  {len(archivos)} archivos · {n} registros")
     p(f"1. Qué se sacó (ruta · clase: veces): {dict(falta)} · otra cosa: {sum(otro.values())} · distinto o de más: {sum(distinto.values())}")
@@ -336,7 +423,7 @@ def procesar_v03(v03, destino, boot, con_kappa, p):
     tmp = destino / "_comparacion"
     if tmp.exists(): shutil.rmtree(tmp)
     try:
-        orig = tmp / "v03_original"; vincular(v03, orig)
+        orig = tmp / "v03_original"; copiar_v03(v03, orig)
         p("  corriendo unir_sjconsulta.py con el original y con el limpio…")
         ok = correr([sys.executable, str(UNIR), "--cache", str(orig)], p) and correr([sys.executable, str(UNIR), "--cache", str(limpia)], p)
         igual_unir = ok and (orig / "casos_sjconsulta.csv").read_bytes() == (limpia / "casos_sjconsulta.csv").read_bytes()
@@ -377,8 +464,13 @@ def main():
     ap.add_argument("--sin-kappa", action="store_true")
     ap.add_argument("--copiar-crudos", action="store_true")
     a = ap.parse_args()
-    destino = Path(a.destino); destino.mkdir(parents=True, exist_ok=True)
+    destino = Path(a.destino).resolve()
     carpetas = [Path(c) for c in a.crudos] if a.crudos is not None else [c for c in CRUDOS_DEFAULT if Path(c).is_dir()]
+    for origen in carpetas + [Path(a.v03)]:   # el destino nunca puede ser ni estar dentro de una carpeta que se lee
+        o = origen.resolve()
+        if destino == o or o in destino.parents:
+            sys.exit(f"ERROR: el destino {destino} está dentro de {o}, que es una carpeta que se lee. Elegí otro.")
+    destino.mkdir(parents=True, exist_ok=True)
     L = []
     def p(s="", solo_informe=False):
         L.append(s)

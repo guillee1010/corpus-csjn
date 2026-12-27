@@ -70,7 +70,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.3 lee esa carpeta y escribe en ella
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.4 lee esa carpeta y escribe en ella
   `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
   `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
   expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y
@@ -101,6 +101,11 @@ carpetas que lee ni hace pedidos al sitio. Escribe en `scripts/diagnostico/sjcon
   algo que no es de funcionarios; cuenta en la copia las claves con nombre de dato de persona y los valores con forma de
   mail o CUIL; compara `aplanar`, la tabla por fallo, `casos_sjconsulta.csv` y las salidas de `kappa_sjconsulta.py`
   con el original y con la copia. Sale con 1 si algo no da igual.
+- v0.2 y v0.3: muestra el avance (mes, archivo, porcentaje de los MB y tiempo que falta); graba un resultado por
+  archivo en `_parcial/` y una corrida nueva retoma desde ahí, así que un corte pierde a lo sumo el archivo en curso;
+  al leer saltea los PDF de los fallos en base64 (`documentoSumario.pdf`, H249), que ningún control ni la tabla usan,
+  y dice cuántos fueron y cuánto pesaban (con `--copiar-crudos` los lee enteros). Nunca escribe, mueve ni borra en las
+  carpetas que lee; si el destino está dentro de una, frena.
 - Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
 
 ```powershell

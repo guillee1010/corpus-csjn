@@ -126,3 +126,60 @@ def test_cobertura_por_anio(tmp_path, monkeypatch, capsys):
     assert set(filas) == {"1950", "2025"}
     assert (filas["1950"]["filas"], filas["1950"]["filas_sin_analisis"], filas["1950"]["sumarios"], filas["1950"]["con_votos"]) == ("1", "1", "1", "1")
     assert (filas["2025"]["filas"], filas["2025"]["sumarios"], filas["2025"]["con_sentido"]) == ("2", "3", "2")
+
+
+def test_retoma_desde_lo_grabado(tmp_path, monkeypatch, capsys):
+    """v0.3: cada archivo deja su resultado; la segunda corrida los reusa y da el mismo resultado. Si un archivo crudo
+    cambia, su resultado se rehace."""
+    rc, destino, (v04, _, _) = _correr(tmp_path, monkeypatch, "--sin-kappa")
+    primera = (destino / "fallos_sjconsulta.csv").read_bytes()
+    assert rc == 0 and len(list((destino / "_parcial").rglob("*.json"))) == 3
+    capsys.readouterr()
+    assert sf.main() == 0
+    assert "archivos reusados de una corrida anterior 3" in capsys.readouterr().out
+    assert (destino / "fallos_sjconsulta.csv").read_bytes() == primera
+    ruta = v04 / "sj_202504_crudo.json"
+    ruta.write_text(ruta.read_text(encoding="utf-8") + " ", encoding="utf-8")       # el mes cambió en el disco
+    assert sf.main() == 0
+    assert "archivos reusados de una corrida anterior 2" in capsys.readouterr().out
+
+
+def test_tabla_por_archivo_igual_a_la_de_siempre(tmp_path, monkeypatch, capsys):
+    """La tabla armada archivo por archivo y unida con unir_filas es la misma que arma tabla_fallos_sjconsulta.py."""
+    import tabla_fallos_sjconsulta as tf
+    v04, _, _ = _carpetas(tmp_path)
+    c = crudo(5)                          # otro sumario del fallo 900 en otro mes: la fila se arma con dos archivos
+    c["sentenciaArbitraria"], c["fechaString"] = False, "11/03/2025"
+    (v04 / "sj_202506_crudo.json").write_text(json.dumps(ds.limpiar_pagina([c]), ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(tmp_path / "v03"), "--destino",
+                                      str(tmp_path / "out"), "--sin-kappa"])
+    assert sf.main() == 0
+    capsys.readouterr()
+    filas, _ = tf.armar(v04)
+    referencia = tmp_path / "referencia.csv"
+    tf.cruzar(filas, sf.cx.CASOS); tf.escribir(filas, referencia)
+    assert (tmp_path / "out" / tf.SALIDA).read_bytes() == referencia.read_bytes()
+
+
+def test_pdf_en_base64_se_saltea_al_leer(tmp_path, monkeypatch, capsys):
+    v04, hist, v03 = _carpetas(tmp_path)
+    viejo = sin_analisis(12); viejo["fechaString"] = "1951"
+    viejo["documentoSumario"]["pdf"] = "QUJD" * 40_000                         # 160.000 caracteres de base64
+    (hist / "sj_195100_crudo.json").write_text(json.dumps(ds.limpiar_pagina([viejo]), ensure_ascii=False), encoding="utf-8")
+    regs, n, peso = sf.leer_crudo(hist / "sj_195100_crudo.json", False)
+    assert (n, peso) == (1, 160_000) and regs[0]["crudo"]["documentoSumario"]["pdf"] == "[omitido al leer: 160000 bytes]"
+    assert sf.leer_crudo(hist / "sj_195100_crudo.json", True)[0][0]["crudo"]["documentoSumario"]["pdf"] == "QUJD" * 40_000
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino",
+                                      str(tmp_path / "out"), "--sin-kappa"])
+    assert sf.main() == 0
+    assert "PDF en base64 salteados al leer, en el original y en la copia por igual: 1 (0.00 GB)" in capsys.readouterr().out
+
+
+def test_frena_si_el_destino_esta_dentro_de_lo_que_lee(tmp_path, monkeypatch):
+    v04, _, v03 = _carpetas(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), "--v03", str(v03), "--destino", str(v04 / "salida")])
+    try:
+        sf.main(); assert False, "tenía que frenar"
+    except SystemExit as e:
+        assert "carpeta que se lee" in str(e)
+    assert not (v04 / "salida").exists()

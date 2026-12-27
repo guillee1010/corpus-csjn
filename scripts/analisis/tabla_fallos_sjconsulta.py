@@ -46,7 +46,7 @@ sitio las guarda en hora local, la fecha puede quedar un día antes).
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_fallos_sjconsulta.py [--cache DIR] [--casos CSV]
 """
-__version__ = "0.3"  # M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
+__version__ = "0.4"  # M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
 import argparse, csv, json, sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -199,6 +199,18 @@ def sumar(filas, reg):
     f["n_citas_posteriores"] += len(_l(c.get("citasRex")))
     f["n_notas"] += len(_l(c.get("notas")))
     f["n_sumarios_con_votos"] += isinstance(c.get("votos"), dict)
+
+SUMAS = ("n_sumarios", "n_referencias", "n_citas_posteriores", "n_notas", "n_sumarios_con_votos")
+MARCAS_SUMARIO = ("sentencia_arbitraria", "inconstitucional")
+
+def unir_filas(a, b):
+    """(v0.4) Suma a la fila `a` la fila `b` del mismo fallo, armada con sumarios que vienen después (otro archivo).
+    Lo mismo que habría hecho sumar con esos sumarios: los datos del fallo quedan los del primero, se suman las
+    cantidades, se acumulan las marcas y se agregan las voces. Las dos filas todavía sin terminar."""
+    for k in SUMAS: a[k] += b[k]
+    for k in MARCAS_SUMARIO: a[k] = a[k] or b[k]
+    a["voces_sumarios"] += b["voces_sumarios"]
+    return a
 
 def terminar(filas):
     """Cierra las filas después del último sumario: une las voces y cuenta los fallos de SJ por página."""
