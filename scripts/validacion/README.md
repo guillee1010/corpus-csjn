@@ -88,15 +88,21 @@ python scripts\analisis\tabla_fallos_sjconsulta.py
 
 ### `sjconsulta_sin_funcionarios.py` *(M84, D10 b)*
 Arma aparte la versión del cache de sjconsulta sin la capa funcionarial y prueba que no se pierde nada más. No toca las
-carpetas que lee ni hace pedidos al sitio. Escribe en `scripts/diagnostico/sjconsulta_publicable/`, gitignoreada.
+carpetas que lee ni hace pedidos al sitio. Escribe lo publicable en `scripts/diagnostico/sjconsulta_publicable/` y los
+controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
 
 - Lee las descargas de registro entero (`sjconsulta_v04/` y `sjconsulta_historico/`, las que existan) y el cache `v03`.
 - En los crudos saca lo que saca `sin_personas` y las carátulas internas (`caratulaLex`, `caratula`, `caratulaFallo`;
   D28). En el `v03` saca la clave `funcionarial`. Las carátulas públicas (`autos`, `caratulaWeb`) quedan.
-- Escribe `fallos_sjconsulta.csv` (la tabla por fallo de `tabla_fallos_sjconsulta.py` con todas las carpetas de crudos),
-  `cobertura_por_anio.csv` (por año: filas, sumarios y cuántas filas traen cada columna), `v03/` limpio con su
-  `casos_sjconsulta.csv`, `kappa_limpio/` y `informe_sin_funcionarios.txt`. Con `--copiar-crudos`, también la copia
-  limpia de los crudos, que pesa casi lo mismo que los originales.
+- En `sjconsulta_publicable/`: `fallos_sjconsulta.csv` (la tabla por fallo de `tabla_fallos_sjconsulta.py` con todas
+  las carpetas de crudos, desde 2006, `--desde-anio`) y `fallos_sjconsulta_historico.csv` (lo anterior o sin año),
+  `cobertura_por_anio.csv` y `cobertura_por_anio_historico.csv` (por año: filas, sumarios y cuántas filas traen cada
+  columna), `v03/` limpio con su `casos_sjconsulta.csv` y `kappa_limpio/`. Con `--copiar-crudos`, también la copia
+  limpia de los crudos, que pesa casi lo mismo que los originales. La tabla y la cobertura desde 2006 son las que se
+  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262).
+- En `sjconsulta_revision/`: `informe_sin_funcionarios.txt`, `diferencias_original_limpia.csv` (cada valor que difiere
+  entre la tabla original y la limpia; lo de funcionarios descripto, sin su valor), `sumarios_repetidos.csv` (los
+  sumarios que están en más de un archivo y dónde) y `_parcial/`.
 - Controles: una comparación independiente de `sin_personas` cuenta por ruta lo que falta en la copia y avisa si sale
   algo que no es de funcionarios; cuenta en la copia las claves con nombre de dato de persona y los valores con forma de
   mail o CUIL; compara `aplanar`, la tabla por fallo, `casos_sjconsulta.csv` y las salidas de `kappa_sjconsulta.py`
@@ -106,6 +112,9 @@ carpetas que lee ni hace pedidos al sitio. Escribe en `scripts/diagnostico/sjcon
   al leer saltea los PDF de los fallos en base64 (`documentoSumario.pdf`, H249), que ningún control ni la tabla usan,
   y dice cuántos fueron y cuánto pesaban (con `--copiar-crudos` los lee enteros). Nunca escribe, mueve ni borra en las
   carpetas que lee; si el destino está dentro de una, frena.
+- v0.4 a v0.6: dice campo por campo qué difiere entre la tabla original y la limpia (una diferencia que es solo de la
+  capa funcionarial no cuenta como pérdida); parte la tabla y la cobertura en desde 2006 y el histórico; ubica los
+  sumarios repetidos entre archivos. `--sin-kappa` saltea las corridas de `unir_sjconsulta.py` y del κ.
 - Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
 
 ```powershell

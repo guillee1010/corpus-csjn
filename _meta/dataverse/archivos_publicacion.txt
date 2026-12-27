@@ -35,6 +35,10 @@ output/validacion/kappa_sjconsulta.csv
 output/validacion/kappa_sjconsulta_cobertura.csv
 output/validacion/kappa_sjconsulta_matriz.csv
 output/validacion/sjconsulta_manifest.csv
+# --- lo que codifica SJ (sjconsulta), fuera del sello y sin datos de funcionarios (H262, D10 y D29; CODEBOOK §9.2 y §9.3)
+output/externos/csjn_casos_sjconsulta.csv
+output/externos/csjn_sjconsulta_fallos.csv
+output/externos/csjn_sjconsulta_cobertura.csv
 # --- reproducción: fuente, insumos de localización, tablas y vocabularios
 corpus/LibroVol329.1.md
 corpus/LibroVol329.2.md

@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H262 (2026-12-27)
+
+- `scripts/validacion/sjconsulta_sin_funcionarios.py` 0.6, nuevo (M84, D10): la copia del cache de sjconsulta sin la capa funcionarial ni las carátulas internas, con la prueba campo por campo de que no se pierde nada más. Test nuevo `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
+- `tabla_fallos_sjconsulta.py` 0.2→0.4 (`sumar`, `terminar`, `unir_filas`; misma tabla) y `kappa_sjconsulta.py` 0.3→0.4 (`--salida`; mismo cálculo).
+- `output/externos/csjn_sjconsulta_fallos.csv` (8.128 filas, 77 columnas, 2006 a 2026) y `csjn_sjconsulta_cobertura.csv`, nuevos (D29 ampliada). Fuera de la cadena y del sello; los trece CSV no cambian.
+- `_meta/dataverse/archivos_publicacion.txt` suma los tres archivos de `output/externos/`; `preparar_bundle_dataverse.py` 0.8→0.9. `CODEBOOK.md` 20.1→20.2 (§9.3).
+
 ## H261 (2026-12-27)
 
 - `scripts/auxiliares/pdf_to_md_v2.py`, nuevo en el repositorio y sin cambios respecto de la copia del 28/4/2026 que estaba en `archivo/`. Convierte los PDF de los tomos en los `.md` de `corpus/`.
