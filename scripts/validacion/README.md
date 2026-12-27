@@ -70,7 +70,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.2 lee esa carpeta y escribe en ella
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.4 lee esa carpeta y escribe en ella
   `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
   `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
   expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y
@@ -84,6 +84,44 @@ python scripts\validacion\descargar_sjconsulta.py 2006 2026
 python scripts\validacion\descargar_sjconsulta.py --solo-chequeo
 python scripts\validacion\descargar_sjconsulta.py --inventario
 python scripts\analisis\tabla_fallos_sjconsulta.py
+```
+
+### `sjconsulta_sin_funcionarios.py` *(M84, D10 b)*
+Arma aparte la versión del cache de sjconsulta sin la capa funcionarial y prueba que no se pierde nada más. No toca las
+carpetas que lee ni hace pedidos al sitio. Escribe lo publicable en `scripts/diagnostico/sjconsulta_publicable/` y los
+controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
+
+- Lee las descargas de registro entero (`sjconsulta_v04/` y `sjconsulta_historico/`, las que existan) y el cache `v03`.
+- En los crudos saca lo que saca `sin_personas` y las carátulas internas (`caratulaLex`, `caratula`, `caratulaFallo`;
+  D28). En el `v03` saca la clave `funcionarial`. Las carátulas públicas (`autos`, `caratulaWeb`) quedan.
+- En `sjconsulta_publicable/`: `fallos_sjconsulta.csv` (la tabla por fallo de `tabla_fallos_sjconsulta.py` con todas
+  las carpetas de crudos, desde 2006, `--desde-anio`) y `fallos_sjconsulta_historico.csv` (lo anterior o sin año),
+  `cobertura_por_anio.csv` y `cobertura_por_anio_historico.csv` (por año: filas, sumarios y cuántas filas traen cada
+  columna), `v03/` limpio con su `casos_sjconsulta.csv` y `kappa_limpio/`. Con `--copiar-crudos`, también la copia
+  limpia de los crudos, que pesa casi lo mismo que los originales. La tabla y la cobertura desde 2006 son las que se
+  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262).
+- En `sjconsulta_revision/`: `informe_sin_funcionarios.txt`, `diferencias_original_limpia.csv` (cada valor que difiere
+  entre la tabla original y la limpia; lo de funcionarios descripto, sin su valor), `sumarios_repetidos.csv` (los
+  sumarios que están en más de un archivo y dónde) y `_parcial/`.
+- Controles: una comparación independiente de `sin_personas` cuenta por ruta lo que falta en la copia y avisa si sale
+  algo que no es de funcionarios; cuenta en la copia las claves con nombre de dato de persona y los valores con forma de
+  mail o CUIL; compara `aplanar`, la tabla por fallo, `casos_sjconsulta.csv` y las salidas de `kappa_sjconsulta.py`
+  con el original y con la copia. Sale con 1 si algo no da igual.
+- v0.2 y v0.3: muestra el avance (mes, archivo, porcentaje de los MB y tiempo que falta); graba un resultado por
+  archivo en `_parcial/` y una corrida nueva retoma desde ahí, así que un corte pierde a lo sumo el archivo en curso;
+  al leer saltea los PDF de los fallos en base64 (`documentoSumario.pdf`, H249), que ningún control ni la tabla usan,
+  y dice cuántos fueron y cuánto pesaban (con `--copiar-crudos` los lee enteros). Nunca escribe, mueve ni borra en las
+  carpetas que lee; si el destino está dentro de una, frena.
+- v0.4 a v0.6: dice campo por campo qué difiere entre la tabla original y la limpia (una diferencia que es solo de la
+  capa funcionarial no cuenta como pérdida); parte la tabla y la cobertura en desde 2006 y el histórico; ubica los
+  sumarios repetidos entre archivos. `--sin-kappa` saltea las corridas de `unir_sjconsulta.py` y del κ.
+- v0.7 a v0.9: `--medir-caratulas` cuenta, por ruta, cómo son las carátulas internas frente a la pública del objeto que
+  las contiene (vacía, igual, igual salvo puntuación, distinta con más, menos o las mismas iniciales) y escribe
+  `caratulas_internas.csv` en la carpeta de revisión, sin textos. `--ejemplos N` muestra N pares solo en pantalla.
+- Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
+
+```powershell
+python scripts\validacion\sjconsulta_sin_funcionarios.py
 ```
 
 ### `votos_sjconsulta.py` *(M66, B098, B099)*
@@ -112,6 +150,8 @@ y compara los nombres con `norm_juez`. La columna `conjuntos_distintos` de la v0
 estricto (`*_estricto`, el juez que está en una sola fuente cuenta como desacuerdo) y `misma_pagina_excluidos`.
 Escribe además `kappa_sjconsulta_cobertura.csv`: los fallos del corpus por período de su fecha y por qué quedan dentro
 o fuera de la comparación (comparado, SJ sin votos, conjueces, misma página, corpus sin posiciones, sin par en SJ).
+
+v0.4 (M84): `--salida DIR` escribe los cuatro archivos en otra carpeta y no pisa los de `output/validacion/`.
 
 v0.3 (H244-22, B198, pedido del operador): mide al parser. Antes de comparar deshace las correcciones de
 `_meta/jueces/correcciones_posiciones.csv` con `cruce_sjconsulta.posiciones_del_parser()` (que usan también el cruce y

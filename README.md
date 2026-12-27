@@ -46,7 +46,7 @@ Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_norma
 
 ### Validación
 
-La validación principal es un censo contra la base de sumarios de la Secretaría de Jurisprudencia de la Corte (sjconsulta), un codificador externo e independiente del pipeline (CODEBOOK §9.1). Lo que esa base carga de cada fallo (secretaría, competencia, tipo de recurso, sentido y remisión) está en `output/externos/csjn_casos_sjconsulta.csv`, fuera de los trece CSV sellados (CODEBOOK §9.2).
+La validación principal es un censo contra la base de sumarios de la Secretaría de Jurisprudencia de la Corte (sjconsulta), un codificador externo e independiente del pipeline (CODEBOOK §9.1). Lo que esa base carga de cada fallo (secretaría, competencia, tipo de recurso, sentido y remisión) está en `output/externos/csjn_casos_sjconsulta.csv`, fuera de los trece CSV sellados (CODEBOOK §9.2). La tabla de SJ por fallo desde 2006, sin los datos de quienes cargan la base, está en `output/externos/csjn_sjconsulta_fallos.csv`, con lo que trae cada año en `csjn_sjconsulta_cobertura.csv` (CODEBOOK §9.3).
 
 | Variable | N | Acuerdo | κ |
 |---|---|---|---|
@@ -172,6 +172,7 @@ corpus-csjn/
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
 │   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente
 │   │   ├── validar_full_bench_sjconsulta.py ← is_full_bench y titulares_ausentes contra SJ
+│   │   ├── sjconsulta_sin_funcionarios.py ← tabla de SJ por fallo sin los datos de quienes la cargan, y prueba de que no se pierde nada más
 │   │   ├── check_m55_quorum.py · validar_m68.py ← candados de quórum (M55) y de encabezado × posición (M68)
 │   │   ├── medir_b206.py · medir_b207.py ← medición de B206 (firma del fallo anterior) y B207 (sumario con fallo impreso)
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
@@ -206,6 +207,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_dictamen.csv    ← uso del dictamen de la Procuración (deriver)
 │   │   └── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
+│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus y la tabla de SJ desde 2006
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales

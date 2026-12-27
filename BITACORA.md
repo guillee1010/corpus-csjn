@@ -22506,3 +22506,44 @@ Con PyMuPDF 1.27.2.3 en un entorno aparte, el operador reconvirtió desde los PD
 - **Versiones:** parser 55.1 sin cambio, CODEBOOK 20.1.
 
 **Commits:** 1.
+
+## H262 — La tabla de sjconsulta sin datos de funcionarios (2026-12-27)
+
+**Objetivo:** publicar lo que codifica la Secretaría de Jurisprudencia de cada fallo desde 2006, sin la capa funcionarial del cache y probando que no se pierde nada más (D10, M84).
+
+### H262-01 — La copia sin funcionarios
+
+`scripts/validacion/sjconsulta_sin_funcionarios.py`, nuevo (v0.1 a v0.6). Lee sin escribir las dos carpetas de la descarga de registro entero (`sjconsulta_v04/`, 2006 a 2026, y `sjconsulta_historico/`, desde 2005 hacia atrás, que todavía baja) y el cache `v03`. Saca lo que saca `sin_personas` de `descargar_sjconsulta.py` (claves `usuario*` y objetos con forma de persona) y las carátulas internas (`caratulaLex`, `caratula`, `caratulaFallo`; D28). En el `v03` saca `funcionarial`. Una comparación independiente cuenta por ruta lo que falta en la copia y avisa si sale algo que no es de funcionarios. Arma la tabla por fallo con el original y con la copia y las compara campo por campo. Con el `v03` corre `unir_sjconsulta.py` y `kappa_sjconsulta.py` sobre las dos versiones y compara las salidas. Para armar la tabla archivo por archivo, `tabla_fallos_sjconsulta.py` 0.2→0.4 parte `armar` en `sumar` y `terminar` y suma `unir_filas` (misma tabla), y `kappa_sjconsulta.py` 0.3→0.4 suma `--salida` (mismo cálculo).
+
+La primera corrida en el disco del operador estuvo más de una hora sin mostrar nada. El operador lo marcó como error de diseño. Desde la v0.2 muestra el avance, desde la v0.3 graba el resultado de cada archivo y retoma, y saltea al leer el PDF del fallo que traen en base64 los sumarios viejos (33.663, 20,38 GB; junio de 1987 pesa 2 GB). El operador decidió que el script no necesita leer los PDF. Queda para después, como decisión metodológica suya, si los PDF de sjconsulta sirven de fuente para el parser donde los tomos escaneados fallan.
+
+### H262-02 — Resultado
+
+Corrida del 27/12/2026 en el disco del operador, 553 archivos (26,8 GB). 116.441 sumarios y 44.132 filas de la tabla. Salieron 29.331.010 claves de usuario y 571.408 carátulas internas, y nada más. En la copia no queda ninguna clave con nombre de dato de persona ni ningún valor con forma de mail o CUIL. El operador temía que se perdieran datos que parecieran CUIL sin serlo, y pidió el diff campo por campo (v0.4). Las únicas diferencias entre la tabla original y la limpia son los códigos `usuarioCreacion` y `usuarioMod` dentro de los catálogos de `normas_json` (denominación, emisor y jurisdicción de cada norma, 866 filas). La norma, el emisor y la jurisdicción quedan iguales. La tabla local vieja, la de `tabla_fallos_sjconsulta.py`, llevaba esos códigos. En el `v03` sale solo `funcionarial` (29.608 registros), y `casos_sjconsulta.csv`, `kappa_sjconsulta.csv`, la matriz, la cobertura y el manifiesto del cruce dan iguales con el original y con la copia (κ 0,9873, 10.359 posiciones en 2.492 fallos). Resultado bien. D10 queda implementada para lo que se publica.
+
+### H262-03 — Qué se publica
+
+El operador amplió D29: la tabla por fallo va al repositorio y después a Dataverse, desde 2006, y lo anterior irá a un archivo histórico aparte cuando termine la descarga.
+
+- `output/externos/csjn_sjconsulta_fallos.csv`, 8.128 filas (7.504 fallos con análisis y 624 grupos de sumarios sin análisis), 77 columnas, 2006 a 2026. Revisada fuera del disco del operador: ningún usuario, mail, CUIL ni carátula interna. Los nombres que quedan son los de los ministros y los de las partes.
+- `output/externos/csjn_sjconsulta_cobertura.csv`, una fila por año con las filas que traen cada columna.
+- `_meta/dataverse/archivos_publicacion.txt` suma los tres archivos de `output/externos/`, también `csjn_casos_sjconsulta.csv` (D29, H249), y `preparar_bundle_dataverse.py` 0.8→0.9 suma esa carpeta.
+- `CODEBOOK.md` 20.1→20.2 (§9.3), `README.md`, `_meta/dataverse/README.md` y `scripts/validacion/README.md`.
+
+La v0.6 ubicó los sumarios que aparecen en más de un archivo. Son 569, con 6.594 apariciones de más, todos en los archivos de la descarga histórica de 1863 a 1867. La tabla desde 2006 no tiene ninguno, así que sus cantidades por fallo están bien. Hay que deduplicarlos antes de publicar el histórico (M84).
+
+Las fechas de carga del análisis dan todas 1976 o 1970, así que la conversión desde el sitio no da la fecha real. Quedan publicadas como vienen y el CODEBOOK lo advierte.
+
+### H262-04 — Las carátulas internas, medidas
+
+El operador objetó que `caratulaFallo` se sacara de la copia sin medir. Regla suya: no se saca ni se pone nada sin medir. `sjconsulta_sin_funcionarios.py` 0.7 a 0.9 suma `--medir-caratulas`, que compara cada carátula interna con la pública del objeto que la contiene (cuentas, sin textos), y `--ejemplos`, que muestra pares solo en pantalla. Desde 2006, contra la pública del mismo sumario: `expedienteSumario.caratula` es igual en 1.942 y vacía en 16; `caratulaLex` es igual en 22.792 (2.890 solo cambian en puntuación o acentos) y distinta en 4.963, 531 con menos iniciales; la `caratula` del análisis es igual en 23.320 y distinta en 4.429, 674 con menos iniciales; `caratulaFallo` es igual en 8.749, vacía en 18.871 y distinta en 135, 4 con menos iniciales. Las de los expedientes del recibo de entrada difieren en 132.435 de 138.551. Las de las citas y referencias son de otras causas y casi ninguna trae su pública. La tabla publicada no lleva ninguna carátula interna, por D28, y sí la pública (`autos` y `caratula_web`, 8.122 de 8.128 filas). Las carátulas solo cambian la copia de los JSON, que no se publica, así que el operador decidió no cambiar la regla de la copia. Se decide cuando se publiquen los JSON (M84). La versión final del script es la 0.9; las versiones del estado final de abajo se escribieron con la 0.6.
+
+Commits de la rama al cierre: 12, fusionados en uno.
+
+### H262 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M84 pasa a parcial. Quedan abiertos los scripts que bajan, que siguen guardando la capa en las carpetas locales, el archivo histórico, los sumarios repetidos entre archivos y las fechas de carga.
+- **Versiones:** parser 55.1 sin cambio, `sjconsulta_sin_funcionarios.py` 0.6, `tabla_fallos_sjconsulta.py` 0.4, `kappa_sjconsulta.py` 0.4, `preparar_bundle_dataverse.py` 0.9, CODEBOOK 20.2.
+
+**Commits:** 8 en la rama (la versión 0.1 del script y su test; avance; la fusión de `main` con H261; grabado por archivo; diff campo por campo; partición en 2006; sumarios repetidos; los datos y la documentación), fusionados en uno.

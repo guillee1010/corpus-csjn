@@ -13,11 +13,11 @@ operador: BORRA archivos). Deja en la copia SOLO lo que lista `_meta/dataverse/a
 Uso:  python scripts/auxiliares/preparar_bundle_dataverse.py RAIZ_DE_LA_COPIA [--yo-se-que-borra]
 Imprime la lista final con tamaños. Sin `--yo-se-que-borra` solo verifica, no borra ni copia.
 """
-__version__ = "0.8"  # H258: también _meta/inconstitucionalidad, con la sección tablas_lecturas. 0.7: H244-22: las tablas de _meta/jueces se comparan con la sección tablas_jueces del manifest // 0.6 H236: copia requirements.txt de la raíz a dataverse/requirements.txt // 0.5 H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
+__version__ = "0.9"  # H262: también output/externos (lo que codifica SJ, fuera del sello: tres archivos). 0.8: H258: también _meta/inconstitucionalidad, con la sección tablas_lecturas. 0.7: H244-22: las tablas de _meta/jueces se comparan con la sección tablas_jueces del manifest // 0.6 H236: copia requirements.txt de la raíz a dataverse/requirements.txt // 0.5 H224: deja _lista_subida.txt en la raíz de la copia para subir_dataverse.py // 0.4 H224: sin README corta con un solo mensaje // 0.3 H224: + output/validacion (lo que cita el CODEBOOK) // 0.2 H224: + corpus, insumos de localización, tablas y vocabularios (reproducción) y MAPA; chequeo contra corpus/inputs/vocabularios del manifest // 0.1 H224
 import json, shutil, sys
 from pathlib import Path
 
-CARPETAS = ("output/parser", "output/mapa", "output/catalogo", "output/localizacion", "output/validacion", "corpus", "_meta", "scripts/pipeline", "dataverse")
+CARPETAS = ("output/parser", "output/mapa", "output/catalogo", "output/localizacion", "output/validacion", "output/externos", "corpus", "_meta", "scripts/pipeline", "dataverse")
 
 
 def main():

@@ -200,3 +200,5 @@ D37,_meta/dataverse/README.md,| `csjn_casos_inconstitucionalidad.csv` | ,univers
 C97,CODEBOOK.md,"one volume at a time, with PyMuPDF ",no_verificable,,,1,,,,,versión de PyMuPDF con que se convirtieron los .md de corpus/ (H261); no sale de los datos
 C98,CODEBOOK.md,With PyMuPDF ,no_verificable,,,1,,,,,versión de PyMuPDF desde la que cambia la conversión (H261); no sale de los datos
 C99,CODEBOOK.md,"(`pdf_to_md_v2.py`, PyMuPDF ",no_verificable,,,1,,,,,versión de PyMuPDF en la nota de la versión 20.1 del CODEBOOK (H261); no sale de los datos
+C100,CODEBOOK.md,`output/externos/csjn_sjconsulta_fallos.csv` (,no_verificable,,,1,,,,,filas de csjn_sjconsulta_fallos.csv (H262); archivo externo fuera del sello que el candado no lee
+C101,CODEBOOK.md,**Unit.** `tipo_registro` = `fallo` (,no_verificable,,,1,,,,,filas con tipo_registro fallo en csjn_sjconsulta_fallos.csv (H262); archivo externo fuera del sello que el candado no lee
