@@ -22393,3 +22393,32 @@ Va por tabla y no por regla, porque el dato no está en el fallo. `check_votos_e
 - **Versiones:** parser 55.1, check_votos_embebidos 0.3, CODEBOOK 17.1, manifiesto de 73 artefactos.
 
 **Commits:** 1.
+
+## H258 — Inconstitucionalidad por fallo (2026-12-27)
+
+**Objetivo:** agregar al dataset qué normas declara inconstitucionales la Corte, por pedido del operador (M87).
+
+### H258-01 — Cómo se detecta
+
+Se busca en la parte resolutiva, en los considerandos y en los sumarios que imprime el tomo, y solo cuenta lo que dice la mayoría. El operador objetó que las remisiones no se iban a detectar nunca, porque un fallo que remite a "Aquino" no nombra la inconstitucionalidad. Se probó con 25 remisiones cuyos considerandos no traen la palabra. En 24 el sumario transcribe la doctrina del precedente o del dictamen y ahí está dicho (329_p473, "Díaz c/ Vaspia").
+
+### H258-02 — Lectura
+
+Se leyeron los fallos que marcaba la regla y los candidatos encontrados por los sumarios y por la marca de sjconsulta. Quedan 235 fallos con `declara`, `confirma` o `revoca`. La regla sola acierta 191 y marca 36 de más, así que lo que lee mal va a una tabla de 87 filas que guarda qué daba la regla. La corrida frena si la regla cambia y una fila deja de corresponder. `rechaza` (22) sale solo de la regla y solo si está en la parte resolutiva.
+
+Criterio: cuenta una norma, también una omisión reglamentaria. No cuentan la pretensión fiscal improcedente, la nulidad de un acto particular ni la inaplicabilidad sin decir inconstitucional.
+
+### H258-03 — Medición
+
+Contra la marca de sjconsulta, 5.245 fallos, κ 0,908 (132 en las dos fuentes, 18 solo en el corpus, 8 solo en sjconsulta, los 26 leídos). Con la regla sola, κ 0,759. La marca se usó para encontrar qué leer, así que el primer número no es independiente. Ningún valor de sjconsulta entra al campo.
+
+Para un tomo nuevo, `derivar_inconstitucionalidad.py --revisar TOMO` lista lo que hay que leer.
+
+### H258 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas, normas 15.177, zonas 138.855, sin cambio. Los doce CSV anteriores salen iguales.
+- **CSV nuevo:** `csjn_casos_inconstitucionalidad.csv`, 5.894 filas. `declara` 116, `confirma` 38, `revoca` 81, `rechaza` 22.
+- **Deuda:** nueva M87, parcial. Anota además dos fallos con la parte resolutiva mal leída (338_p1216 y 343_p1457) y tres sin carátula reconocida en el tomo (344_p233, 344_p431, 332_p936).
+- **Versiones:** parser 55.1 sin cambio, derivar_inconstitucionalidad 1.0, correr_pipeline 1.8, generar_manifiesto 1.17, check_regresion 2.3, CODEBOOK 18.0, manifiesto de 75 artefactos.
+
+**Commits:** 1.

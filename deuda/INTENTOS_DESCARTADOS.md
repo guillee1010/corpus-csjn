@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 99.
+Intentos registrados: 101.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -107,3 +107,5 @@ Intentos registrados: 99.
 | [M80](M80.md) | abierta | H250 | Más voces para los que quedan sin materia | Alcanzarían 2 fallos: 451 de los 514 tienen voces, pero procesales (recurso extraordinario, competencia, queja, depósito) | Entrada de este archivo |
 | [M86](M86.md) | abierta | H250 | Modelo entrenado con el texto del fallo y del dictamen para los sin materia | Acertaba 94 % con confianza de 0,6 o más, pero no es explicable y tomaba como señal penal la firma de Eduardo Casal en el dictamen | Entrada de este archivo |
 | [M86](M86.md) | abierta | H250 | Voz "INTERNET" como civil | Mandaba a civil causas penales por delitos informáticos (2 de 2 con secretaría) | Entrada de este archivo |
+| [M87](M87.md) | abierta | H258 | Regla sola, sin tabla de lecturas | Acierta 191 de los 235 fallos leídos y marca 36 de más | Entrada de este archivo |
+| [M87](M87.md) | abierta | H258 | Cargar la marca `inconstitucional` de sjconsulta | Sirve para medir y para encontrar qué leer, no para llenar el campo. Además le faltan 18 fallos y tiene 8 de más | Entrada de este archivo |
