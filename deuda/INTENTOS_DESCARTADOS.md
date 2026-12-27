@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 100.
+Intentos registrados: 99.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -62,7 +62,6 @@ Intentos registrados: 100.
 | [B166](B166.md) | abierta | H203 | Perf-gate para la variante en_orden_expuesto | Descartado con dato. El performativo wrapea a la línea siguiente y el resolutor falla. Se adoptó la variante incondicional | Entrada de este archivo; BITACORA H203 y H207 |
 | [B166](B166.md) | abierta | H204 | PoC v0.1 de la regla c y c′ (primera zona firma posterior a la apertura) | Dos defectos propios. c′ no filtraba lo posterior a la apertura y pescaba de más (163 desajustes, peor que c). La v0.2 lo corrigió | BITACORA H204 (H204-04) |
 | [B166](B166.md) | abierta | H206 | Techo duro en T3 y chequeo de pertenencia ingenuo | Muertos con dato. Matarían los casos 728, 1084 y 1024. El mismo mecanismo que expone a B rescata a C y solo se distinguen por lectura | BITACORA H206; DEUDA_CERRADA, resumen de sesión H206 |
-| [B168](B168.md) | abierta | H217 | Ensanchar el grupo cargo a “Doctor” para el header partido “DISIDENCIA DE LOS ⏎ DOCTORES…” | Muerto con dato. El grep del operador dio 16 citas narrativas con ese arranque de línea y la zona no las saca | Entrada de este archivo; BITACORA H217; DEUDA_CERRADA, resumen de sesión H217 |
 | B172 | cerrada | H214 | Contar el docket por barrido de ids | No se puede distinguir un id vacío de uno restringido, y los expedientes posteriores a la migración no caen en la banda | BITACORA H214 |
 | B172 | cerrada | H215 | Repoblar el identificador desde el índice o desde el encabezado de página | Quedan sin objeto para el problema de identificador. Se probaron con dato | BITACORA H215 |
 | B172 | cerrada | H218 | Cambiar extraer_normas para que lea solo el índice (tocar el consumidor) | Costaría 106 pares legítimos de la rama v1 para ganar 17 contaminados. Se arregla el campo y no el consumidor | BITACORA H218 (H218-05); entrada de B172 en DEUDA_CERRADA.md |

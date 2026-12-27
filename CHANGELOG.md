@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H254 (2026-12-26)
+
+- `parser.py` 53.0→54.0 (MAJOR, mismo schema). El dictamen de otra causa que el tomo imprime al pie ya no se traga el fallo (B161, cerrada): 6 fallos. 332_p1963 (Arriola) recupera cinco votos y pasa de `otro` a `hace_lugar`; 329_p3089 (Badaro), de `otro` a `revoca`; 334_p419, de `otro` a `nulidad`.
+- Se leen "DISIDENCIA DEL LOS SEÑORES" (329_p2037) y "DISIDENCIA DE LOS DOCTORES" (329_p5741) (B168, cerrada). Una cita partida en dos renglones no es un título (348_p728; B170, cerrada).
+- 11 posiciones recuperan su `texto_voto`. Fondo 3.075→3.078, `admite` 3.003→3.006, normas 15.177→15.176, zonas 138.781→138.859. Nadie cambia de posición. `CODEBOOK.md` 15.0→16.0.
+
 ## H253 (2026-12-26)
 
 - `parser.py` 52.0→53.0 (MAJOR, columna nueva). `division_por_cuestiones` al final de `csjn_casos.csv`: 1 si el voto común nombra a todos los que firman en dos considerandos o más. 5 fallos.

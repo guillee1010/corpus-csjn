@@ -80,3 +80,5 @@ CODEBOOK.md,parser,51.0,Recomputed in H251 (parser v51.0),recálculo del gold en
 CODEBOOK.md,parser,52.0,"Since parser v52.0 (H252, B025), when",desde cuándo la remisión en un fallo por mayoría cambia la posición (H252)
 CODEBOOK.md,parser,52.0,"(parser v52.0, B025); since parser v48.0",lo mismo en Known Limitations (H252)
 CODEBOOK.md,parser,51.0,Before parser v51.0 the κ was 0.810,κ de is_originaria antes de M82 (H251)
+CODEBOOK.md,parser,53.0,Until parser v53.0 that footnote,hasta cuándo el dictamen al pie se tragaba el fallo (H254)
+CODEBOOK.md,parser,53.0,"New in parser v53.0 (H253, B179)",desde cuándo existe division_por_cuestiones (H253)

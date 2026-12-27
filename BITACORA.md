@@ -22271,3 +22271,39 @@ El operador pidió no perder el dato y dejar lugar para que crezca. Va como colu
 - **Versiones:** parser 53.0, m67_mayoria_absoluta 0.3, check_votos_embebidos 0.2, CODEBOOK 15.0, manifiesto de 73 artefactos.
 
 **Commits:** 1.
+
+## H254 — Las disidencias ajenas y los votos perdidos (2026-12-26)
+
+**Objetivo:** adjudicar B170, las citas de una disidencia ajena que el parser podía leer como voto propio. En H220 la cota era de 496 fallos.
+
+### H254-01 — B170 es un solo fallo
+
+Se registraron los 2.895 títulos de voto que toma el parser, con su contexto en el tomo. Se leyeron los 33 que no tienen un renglón cerrado antes o un considerando después, los 6 sin juez reconocido y los 6 fallos en que el juez del título no coincide con la firma. Uno solo es una cita, 348_p728. La cota contaba como sospechoso todo título precedido por un renglón sin punto, y casi siempre ese renglón es la firma.
+
+### H254-02 — Los votos que se perdían
+
+Se buscó lo contrario, jueces que la firma califica y que no tienen texto de voto. Fuera de los votos embebidos son 22 posiciones en 15 fallos.
+
+- En 7 fallos el juez redacta el voto que se imprime primero y por eso no lleva título. No falta nada.
+- En 4 la firma y los títulos impresos no coinciden (329_p3021, 330_p3853, 330_p4399, 344_p2441). Es del tomo.
+- En 4 se perdía el voto: 332_p1963 (Arriola, cinco votos), 332_p2418, 329_p2037 y 329_p5741.
+
+### H254-03 — El dictamen al pie (B161)
+
+En 332_p1963 y 332_p2418 el tomo transcribe al pie el dictamen de otra causa, y el programa tomaba como dictamen todo lo que seguía. Los seis fallos con esa nota tienen el mismo diseño. Arriba de cada página sigue el fallo y abajo va la nota, en renglones de 78 caracteres o más. Es la separación que ya hacía B186 con las sentencias citadas. La nota termina en la página donde están la fecha y la firma del procurador.
+
+La nota se aparta para leer el fallo y vuelve como zona dictamen. En 334_p419 es el dictamen del Defensor Oficial y no se cuenta como de la Procuración. Además de los votos se recuperan la parte resolutiva y el epílogo. 332_p1963, 329_p3089 (Badaro) y 334_p419 figuraban con resultado `otro` y sin decisión de fondo.
+
+### H254-04 — Anotado
+
+En 11 fallos el dispositivo nombra solo el dictamen del Defensor y `dictamen_dispositivo` lo toma como si fuera el del Procurador, 6 con `conformidad` y 5 con `oido` (M81).
+
+### H254 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Votos 28.170 filas. Normas 15.177 → 15.176. Zonas 138.781 → 138.859.
+- **Cambios:** 9 fallos: 329_p879, 329_p2037, 329_p3089, 329_p4032, 329_p5741, 332_p1963, 332_p2418, 334_p419 y 348_p728. Patrón de votación y posiciones, sin cambio.
+- **Valores:** fondo 3.075 → 3.078, `admite` 3.003 → 3.006, `sin_marcador` 1.285 → 1.282, el recurrente gana 2.399 → 2.402, `otro` 308 → 305.
+- **Deuda:** se cierran B161, B168 y B170.
+- **Versiones:** parser 54.0, CODEBOOK 16.0, manifiesto de 73 artefactos.
+
+**Commits:** 1.

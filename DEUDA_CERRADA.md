@@ -216,6 +216,9 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B216 — Fórmulas de decisión que classify_outcome no lee en dispositivos numerados — CERRADO H251 · cierre H251 · DEUDA_CERRADA.md
 - B025 — Falsos `unanime` — CERRADO H252 · cierre H252 · DEUDA_CERRADA.md
 - B169 — Zona firma FALSA POSITIVA de PROSA densa en nombres: sobrevive los guards B148 y c′ la consume (3 costos aceptados del fix B166 (c)) — CERRADO H252 · cierre H252 · DEUDA_CERRADA.md
+- B170 — `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
+- B161 — Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
+- B168 — Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -3871,6 +3874,146 @@ Ninguno registrado.
 **Constancia H244:** 339_p270 se había anotado en H243 como B206 (firma ajena). Leído en el tomo, es esta deuda: el parser lee como firma el considerando 2°, donde la parte recusa a Lorenzetti, Highton y Maqueda (LibroVol339.1.md L9970-9971); la firma propia (L10014-10015) está en su rango. Sigue en `_meta/jueces/is_full_bench_vacio.csv`, con el motivo corregido. Valor real de `is_full_bench`: 1.
 
 **CIERRE H252 (parser v52.0).** `_arranca_en_prosa` en `panel_cprima`. En una firma, al primer juez lo sigue una raya, un punto o su calificador; en una lista citada lo sigue una coma, una "y" u otra palabra. Medido sobre las 5.737 firmas publicadas, solo seis arrancan de otra forma y las seis son prosa. El parser las usa solo si no hay otra candidata después. Se corrigen los tres costos aceptados (329_p3148, 329_p4446, 339_p270) y además 329_p3649, 329_p5317 y el texto de la firma de 348_p1751. Ninguna otra firma cambia.
+
+### B170 — `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio — CERRADO H254
+
+Cerrada en H254 con `generar_tablero_deuda.py cerrar`. Motivo: un solo fallo (348_p728): una cita partida en dos renglones ya no se toma como título de voto. Parser v54.0
+
+Encabezado del archivo `deuda/B170.md` al cierre:
+
+- codigo: B170
+- titulo: "`detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio"
+- estado: abierta
+- componente: parser
+- variables: [texto_voto]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "647 coincidencias sospechosas en 612 casos; el índice de votos se mueve en 496 (cota superior, sin adjudicar)"
+- magnitud_parser: v42.1
+- magnitud_sesion: H220
+- sesiones: [H190, H206, H220]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Sin diseño: primero hay que adjudicar las 647.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B170 — `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio
+
+**Componente:** parser (`RE_HEADER_VOTO_DISIDENCIA` / `detectar_votos_disidencias`; consumidores del ivi: techo T1/T2 del resolutor, `wc_mayoria`/`wc_votos`, conteos de votos).
+**Origen / fuente del diagnóstico:** H206 (adjudicación por extracto del pool B166 (b1): 348_p728 leído entero).
+**Causa raíz (leída en 348_p728):** la cita «…(Fallos: 342:1061, ⏎ disidencia de los señores jueces Maqueda y Rosatti).» wrapea y la segunda línea arranca con la forma de header de disidencia → ivi = 307 ESPURIO. Familia wrap-a-inicio-de-línea (B159/B167, ahora sobre el detector de votos).
+**Constancia H244-31 (B188):** 348_p728 (L28308) es el único encabezado sin juez que queda en la superficie de B188 con el parser 47.13. No es un voto sino esta cita partida, así que B188 no lo toca.
+**Efecto medido en el testigo:** el techo T1/T2 aplicado con el ivi falso EXCLUYÓ el dispositivo real (L364, la opinión principal Rosatti+conjueces) de la ventana → T1 falló POR el FP y el caso quedó en el pool expuesto (b1); T3-sin-techo lo rescató (outcome `competencia` CORRECTO — el TP que mata el techo duro, constancia sub-clase C). El FP ya daña el recall de T1 hoy y contaminaría cualquier consumidor futuro de pertenencia/techo (advertencia espejo de B169→C/M57: consumidor nuevo de señal con FPs).
+**Diagnóstico / evidencia (H220, medido corpus-wide):** superficie `superficie_ivi_b170.py` v0.3 (H220/, read-only; candados E0 réplica==publicado **5737/5737** — universo = 5894 − 157 stubs `sumario_con_link`, que producción no evalúa — · E0'' barrido propio == función real · E1 sin-zonas 191 == `sumario_con_link` 157 ∪ `sumario_editorial` 34; baseline `superficie_ivi_b170_out.csv`): **2879 matches** del candidate-set de producción = prev_cerrada 2231 · **prev_abierta 647** · **prev_fallos 1** — la sub-clase LITERAL del testigo (línea previa con «(Fallos:»/paréntesis colgante) es **cardinalidad 1 corpus-wide**; la clase ancha es prev_abierta (línea previa sin «.»). 648 sospechosas en 612 casos; **el ivi se mueve en 496 casos si la clase cae, y en los 496 el techo T1/T2 estaba ACTIVO** — COTA SUPERIOR de daño, no daño adjudicado: prev_abierta puede contener headers genuinos tras prosa sin punto (OCR). Consumidor adicional leído en código, no declarado arriba: guard de vp L4504 (`unanime ∧ wc_mayoria≤4 ∧ wc_votos>wc_mayoria`) — un ivi espurio temprano puede flipear `voting_pattern`.
+**Validador EJECUTADO (H220):** el propuesto, tal cual. Sucesor: adjudicación por lectura de muestra estratificada de `prev_abierta` (647) — decide si el pool es daño real o se desinfla.
+**Estado del fix:** no diseñado. NO se diseña discriminador hasta adjudicar `prev_abierta`.
+**Referencias cruzadas:** B166 (b1) (consumidor del techo, testigo 728 en su pool), B159/B167 (familia wrap-FP), H190-b (`_es_continuacion_wrap`, patrón espejo), M57 (advertencia de consumidores). H206. Sin ID histórico.
+
+**CIERRE H254 (parser v54.0).** Adjudicado sobre los 2.895 títulos que toma el parser. La clase es un solo fallo, el testigo 348_p728. Regla: si el renglón anterior deja un paréntesis abierto, no es un título. Ningún otro título cambia.
+
+### B161 — Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) — CERRADO H254
+
+Cerrada en H254 con `generar_tablero_deuda.py cerrar`. Motivo: seis fallos: el dictamen de otra causa impreso al pie se aparta y el fallo se lee entero. Parser v54.0
+
+Encabezado del archivo `deuda/B161.md` al cierre:
+
+- codigo: B161
+- titulo: "Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159)"
+- estado: abierta
+- componente: parser
+- variables: [dictamen_presente, wc_dictamen]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "6 casos por marcador, 1 leído entero"
+- magnitud_parser:
+- magnitud_sesion: H196
+- sesiones: [H052, H196, H201, H205, H206]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Sin diseño; leer los otros 5 antes de diseñar.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B161 — Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159)
+
+**Componente:** parser (`zonificar_bloque` — el header es VERDADERO, el problema es el intercalado y el no-cierre).
+**Origen / fuente del diagnóstico:** H196 (escisión de B159 tras la lectura de los 7 testigos; 332_p2418 leído entero).
+**Causa raíz (leída en 332_p2418):** cuando el fallo remite al dictamen de OTRA causa, el tomo lo imprime como nota: «(*) Dicho dictamen dice así:» + header real «Dictamen de la Procuración General», **intercalado a pie de página con el cuerpo del fallo durante varias páginas**. El header genuino ancla `dictamen_inicio`; la nota no tiene cierre línea-inicial (su fecha final va mid-línea) y no hay apertura posterior → la guarda H052 engulle dispositivo («Por ello, se desestima la queja…»), firma de 6 jueces y el voto de Argibay. El fix B159 clase B (forma-título) NO lo alcanza por diseño: el título es real.
+**Diagnóstico / evidencia:** 6 casos corpus-wide por el marcador `^(\*)\s*Dicho dictamen dice as[ií]` (`poc_b159_superficie` v0.1, tipo=nota_al_pie): 329_p879, 329_p3089, 329_p4032 (sin «:»), 332_p1963, 332_p2418, 334_p419.
+**Estado de verificación:** `confirmado_caso_testigo` (332_p2418 leído entero; los otros 5 solo por marcador — leer antes de diseñar).
+**Validador propuesto:** extraer los 6 y leer el patrón de intercalado (¿la nota siempre corre al pie con el cuerpo arriba? ¿hay señal tipográfica de segmento?). El fix probable no es de cierre sino de DES-INTERCALADO o de acotado de la nota — cirugía distinta de todo lo existente; candidata a diseño-primero sin fix el mismo día.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** B159 (clase B, cerrada H196 — esta es su clase A escindida), H052 (guarda dictamen), B012/B045-familia (el intercalado a pie de página es pariente del fallo-embebido-en-nota de 329_p4140/B160-diag). H196. Sin ID histórico.
+
+**Constancia H206:** 329_p4140 ADJUDICADO A ESTA ENTRADA — la superficie B166 (b) probó que su pick es t1 DENTRO de la ventana (140 < ivi 146): el dispositivo de la sentencia embebida en la nota «(*) Dicha sentencia dice así» está zonificado como dispositivo válido, invisible a cualquier techo/pertenencia por construcción. El residual outcome/pe de 4140 (constancia H205 en B166) muere con el des-intercalado de esta entrada, no con B166 (b1). El validador ya cubría la variante hermana `Dich[ao] (dictamen|sentencia) dice as[ií]` (constancia H201 abajo).
+
+**Constancia H201:** 329_p1928 — el fin corregido por D2 (el ancla vieja era «Halper» citado en el PROPIO considerando: la remisión de Zaffaroni a su disidencia) absorbe la nota al pie «(*) Dicha sentencia dice así: FALLO DE LA CORTE SUPREMA…». Variante HERMANA del marcador de esta entrada (sentencia remitida, no dictamen): el validador debe cubrir `Dich[ao] (dictamen|sentencia) dice as[ií]`. No-peor (la cita es texto físico de la página de 1928); el des-intercalado de esta entrada lo limpiaría.
+
+**CIERRE H254 (parser v54.0).** `_b161_pie_de_dictamen`. Leídos los seis: misma disposición que B186, el fallo arriba de cada página y la nota abajo, en renglones de 78 caracteres o más, hasta la página con la fecha y la firma del procurador. La nota se aparta para leer el fallo y vuelve como zona dictamen, salvo en 334_p419, donde es del Defensor Oficial. 332_p1963 recupera cinco votos, dispositivo y epílogo; 329_p3089, dispositivo y epílogo; 332_p2418, el voto de Argibay; 329_p4032 y 334_p419, considerandos y dispositivo sin el texto ajeno. La variante "Dicha sentencia dice así" es de B186.
+
+### B168 — Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS — CERRADO H254
+
+Cerrada en H254 con `generar_tablero_deuda.py cerrar`. Motivo: residual 329_p5741 leído, y 329_p2037 por una errata del título. Parser v54.0
+
+Encabezado del archivo `deuda/B168.md` al cierre:
+
+- codigo: B168
+- titulo: "Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS"
+- estado: parcial
+- componente: parser
+- variables: [n_jueces, posiciones]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "1 caso residual (329_p5741)"
+- magnitud_parser: v41.0
+- magnitud_sesion: H217
+- sesiones: [H178, H191, H204, H205, H206, H207, H216, H217]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Vocabulario cerrado en H216 y clase E en H217; queda un residual. Operador H232: se queda.
+
+#### Intentos descartados
+
+| Sesión | Qué se probó | Por qué se descartó | Relato |
+|---|---|---|---|
+| H217 | Ensanchar el grupo cargo a “Doctor” para el header partido “DISIDENCIA DE LOS ⏎ DOCTORES…” | Muerto con dato. El grep del operador dio 16 citas narrativas con ese arranque de línea y la zona no las saca | Entrada de este archivo; BITACORA H217; DEUDA_CERRADA, resumen de sesión H217 |
+
+#### Entrada
+
+##### B168 — Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS — **VOCABULARIO CERRADO H216 (v39.0) · DEDUP + PEEK-E CERRADOS H217 (v40.0/v41.0)**; residual = 329_p5741 (sub-clase E+vocab)
+
+**Componente:** parser (`collect_firma_lines` breaks / `RE_VOTO_HDR`; consumo en `n_jueces` L4236 y columna `jueces`).
+**Origen / fuente del diagnóstico:** H204 (caracterización de los mismatches del PoC B166 (c) v0.2: clase «pub_nj > regla con set idéntico»; adjudicada leyendo el `firma_raw` publicado de los 24 casos con `query_firma_raw_clase_a`, H204/).
+**Causa raíz:** los breaks de `collect_firma_lines` frenan en `RE_VOTO_HDR`/`RE_DISID_HDR`, pero el header en la variante «**Voto la señora ministra doctora doña** Carmen M. Argibay» (orden/género distintos del «Voto del Señor Ministro Doctor Don…») no matchea → el colector sigue y `firma_raw` = firma del panel + VOTO COMPLETO + firma del voto. Aguas abajo: `parse_firma` deduplica por POSICIÓN y no por nombre, y `n_jueces = len(firma_parsed["jueces"])` (L4236) → el juez del voto se cuenta 2-3 veces y la columna `jueces` publica el nombre repetido. Testigo 331_p1028: firma_raw 526 chars con el voto de Argibay adentro; pub nj9 / jueces «…| Argibay | Argibay | Argibay»; panel real 7.
+**Diagnóstico / evidencia:** `confirmado_cuantificado` — 14 casos con duplicado de nombre en firma_raw (query H204): 329_p3956, 331_p419, 331_p1028, 331_p1302, 331_p2376, 331_p2470, 332_p460, 337_p966, 338_p539, 340_p1236, 346_p629, 346_p931, 347_p1495, 348_p1751. Sospecha colateral SIN adjudicar: si el colector se tragó el voto, `detectar_votos` puede haber perdido la FILA de ese voto en votos.csv (adjudicar en el ciclo del fix B166 (c), cuyo flip-set los incluye a los 14 como mejoras de panel).
+**Validador propuesto:** el propio ciclo del fix B166 (c) muestra el flip de estos 14 (nj baja al panel real); aparte, superficie corpus-wide de headers de voto en formas no cubiertas por RE_VOTO_HDR (grep de variantes «Voto (de )?la señora…», «Voto de los señores…» etc.) para dimensionar si hay más allá de los 14.
+**Estado del fix:** no diseñado. Candidatos: (a) ensanchar RE_VOTO_HDR/breaks del colector a las variantes de género/orden (con superficie ANTES, patrón B159); (b) el fix B166 (c) corrige el PANEL de los 14 por otra vía, pero `firma_raw` seguiría inflado si el colector arranca en la misma zona — dimensionar tras (c).
+**CONSTANCIA H205 (medida en la réplica del fix B166 (c)):** el flip-set real curó SOLO 2/14 (331_p419 nj9→5, 348_p1751 nj5→3 — c′ arranca en otra zona); en los otros 12, c′ elige la MISMA zona donde collect(pick+1) ya arrancaba → output idéntico, firma_raw sigue inflado y n_jueces sigue con duplicados. El «nj baja al panel real» de la adjudicación H204 era el DEDUP del contador del PoC (nj = len(set de nombres)), no un collect distinto. Ítem nuevo de la clase: 329_p2063 (recuperado sin_firma→panel por c′) publica duplicados posicionales «Fayt | Zaffaroni | Fayt | Zaffaroni» = misma mecánica de conteo. El fix propio de B168 (breaks del colector) sigue pendiente con los 12 + 2063 como pool.
+**Referencias cruzadas:** B166 (c) (destape y absorción parcial), B160 (familia colector: breaks incompletos; +4 casos H204 de arranque-en-prosa: 330_p2799, 340_p1510, 347_p2154, 347_p520 — y 346_p965 la expectativa original), B148 (predicados de firma), B155. H204. Sin ID histórico.
+**CIERRE H216 (vocabulario) — parser v38.0→v39.0 (MAJOR):** la sospecha colateral se adjudicó CORREGIDA: la fila de voto NO se pierde — se DUPLICA (los duplicados posicionales viajan a votos.csv), y lo que sí se pierde es el TEXTO del voto (10/13 con 0 filas wc_voto>0) más la POSICIÓN real: `posiciones` (dict keyed-by-nombre, last-write-wins) borraba 11 pares en 10 casos, 3 disidencias publicadas como mayoria. Universo sellado por superficie corpus-wide (`superficie_b168.py` v0.3 + extractos): 61 casos, 6 clases; el pool 13 = 10 header-invisible + 2 «Ampliación de fundamentos» + 1 conteo posicional (2063). **Fix aplicado:** RE_VOTO_HDR/RE_DISID_HDR ensanchadas (orden verbal-primero, «Voto Concurrente», femenino Vicepresidenta/Presidenta, «de el», «Ampliación de Fundamentos» lado voto) + rama calificador ampliación→«según su voto» vía RE_CALIFICADOR_FIRMA local + Antelo en jueces_csjn.csv. Validación: PoC A/B/B2 E0 0/5894 · flip-set 40+4 sellado (`poc_b168_vocab_baseline.csv`, H216/) · 1 costo aceptado adjudicado (343_p1457 → testigo B166(d)) · blind byte-idéntica · M55 sin movimiento · votos −14 con aritmética exacta · manifest [CLEAN] 65. **RESIDUAL VIVO de esta entrada:** (i) clase E wrap-truncado — 21 casos sellados en `b168_universo_sellado.csv` («DISIDENCIA PARCIAL DE LA ⏎ SEÑORA…»); fix candidato = peek de wrap en los TRES consumidores, superficie del peek ANTES (unidad 1 de PROMPT_H217; mismo riesgo 1457: los 21 mueven ivi y pueden re-exponer picks); (ii) dedup por NOMBRE en parse_firma — cura 2063 (nj 4→2, re-evaluar vp vía B087) + defensa estructural, superficie de dups post-v39 primero; (iii) headers CONJUNTOS asignan texto solo al primer juez (constancia 345_p869: disidencia Rosatti+Maqueda, texto a Rosatti, Maqueda fila sin texto — coherente con el diseño de marcadores, no bug nuevo); (iv) firmas wrapeadas Tyden/Corchuelo en desconocidos = familia truncamiento v27.0, no de esta entrada.
+
+**CONSTANCIA H206:** el pool queda RECONFIRMADO por instrumento independiente — `superficie_b169.py` (H206) midió `dup_nombres` (nj posicional > nj deduped) sobre los 5.689 picks c′ y dio **13 exactos = los 12 de clase A que (c) no curó + 329_p2063**, con 331_p419 y 348_p1751 correctamente ausentes (curados H205). Segunda vía, mismo pool.
+
+**CIERRE H217 (dedup por nombre) — parser v39.0→v40.0 (MAJOR):** residual (ii) CERRADO. Superficie post-v39 primero (dos instrumentos independientes sobre los canónicos: nombre repetido en columna `jueces` = 1 caso; pares (caso, juez) duplicados en votos.csv = 2, ambos de 2063 — los 12 de clase A quedaron absorbidos por el vocabulario H216): **único dup restante = 329_p2063, confirmando la aritmética H216 («las 2 de 2063, que queda para el dedup»)**. Fix en `parse_firma`: dedup por NOMBRE preservando orden y PRIMERA entrada, aplicado DESPUÉS del loop de calificadores (dedup temprano extendería la ventana [fin, siguiente_inicio] del juez anterior a través del match borrado y le robaría el calificador al duplicado — trampa detectada en diseño, H217) + `has_voto`/`has_disid` recomputados desde la lista final (consistencia posiciones↔vp; edge dup-con-calificador vacío hoy, candado VP 0 flips corpus-wide). `panel_cprima` ya dedupeaba para su gate (L1337) → selección c′ invariante por construcción. Espec = `poc_b168_dedup.py` v0.1 (H217/; candados E0 A==publicado 5894/5894 · E0'' réplica==real 5894/5894 · VP 0 flips; baseline `poc_b168_dedup_baseline.csv`). **FLIP-SET SELLADO {329_p2063}**: nj 4→2 · n_titulares 4→2 · vp sin flip (B087 re-aplica idéntico) · posiciones sin cambio (el dict ya dedupeaba). Ciclo: diff adjudicado contra git 1 fila casos / −2 filas votos (27.902→**27.900**), 0 fuera del set · textos/zonas/editorial byte-idénticos (blind por construcción, clave n300 ausente del git status) · ripple normas.csv ⊆{2063} (extraer_normas consume votos; la fila dup de Zaffaroni con texto se extraía dos veces) · regresión propia post-fix E0 5894/5894 + E0'' == {2063} + flip-set VACÍO · **gate M55 pool 29→30, alta única {2063} demostrada por Compare-Object contra el baseline H216**. Constancia de método: el regolden se corrió ANTES del consciente (bloque de comandos del asistente sin el paso bloqueante — familia H191); el candado anti-H178-2 del orquestador ABORTÓ con «producción stale» y el ciclo se reparó fix-forward. **CONSTANCIA MAYOR del cierre: el dedup cierra el CONTEO, no el caso — y el caso resultó no ser el caso: 329_p2063 está MAL LOCALIZADO (su bloque es la cola de Rusillo/329_p2062) → B173.** El nj=2 publicado es el conteo honesto de un bloque ajeno. **RESIDUAL de esta entrada tras el dedup: SOLO (i) clase E wrap-truncado (21) — CERRADA la MISMA SESIÓN, ver CIERRE H217 (clase E) abajo**; (iii) headers conjuntos y (iv) Tyden/Corchuelo siguen como constancias de otras familias.
+
+**CIERRE H217 (clase E, peek de wrap) — parser v40.0→v41.0 (MAJOR):** residual (i) CERRADO con rinde **20/21**. Superficie primero (`superficie_b168e.py` v0.1, H217/): pool truncado corpus-wide **26 = los 21 E sellados + 5 FP** («VOTO» pelado de índice/voces de sumario 347-1); **discriminador sellado = JOIN contra RE_VOTO_HDR/RE_DISID_HDR reales: los 5 FP no joinean → 0 FP por construcción; 2.889 headers completos intactos (el peek ni corre); join matchea 20/21**. Lectura Gate 2: `detectar_votos` YA extiende `header_completo` con offset-loop (+3 líneas, saltea vacías, frena en Considerando) para extraer el juez — los headers completos de 2 líneas ya vivían así → la clase E no necesitaba mecánica nueva aguas abajo, solo que el match inicial dispare. Fix = helper `_hdr_tipo_wrap(stripped, cola_wrap)` (fuente única; cola estricta k+1, espejo H207) cableado en los TRES consumidores (breaks del colector L1198 · detectar_votos L1455 · zonificador Pasada 1 L3420). Espec = `poc_b168e_peek.py` v0.3 (H217/; brazos A/B = código real instalado vs código real parcheado en memoria — cero réplica de lógica; harness espejo verbatim de main(); candado E0 A==publicado 5894/5894 en 39 columnas). **FLIP-SET SELLADO 20 = 20/20 TP ⊆ E20** (`poc_b168e_peek_baseline.csv`): nd +1 los 20 (Δ+20 exacto, nsv +0) · wc_mayoria/wc_votos SOLO en 11 (ivi None→k: la disidencia tragada era el único voto separado y su texto se contaba como MAYORÍA — la reparación real) · vp 0 flips (la disidencia ya se conocía por el calificador de la firma) · votos ±0 filas (el disidente ya tenía fila) · firma_raw/por_ello/considerando/dictamen 0 diffs en el dict completo → **textos.csv BYTE-IDÉNTICO (sha f2dcf8fa46f3 invariante v40→v41) → blind por construcción, clave n300 ausente del git status** · **riesgo 1457 VACÍO CON DATO: 0 flips de outcome/is_merit/es_queja/is_originaria**. Enmienda de contrato declarada en la adjudicación: la re-partición de texto_voto alcanza a los 20, no solo a los 11 — 1092 pobló el texto de Argibay con aritmética exacta (fila vieja −544 wc == fila nueva +544); la cota real ⊆{20} se sostuvo. Ciclo: diff consciente adjudicado fila a fila contra el baseline + conjunto completo por git (casos 20/0 fuera · votos ⊆20/0 · zonas ⊆20/0, +12 filas netas por splits voto_separado) · regolden [CLEAN] 65 · gate M55 pool 30 SIN movimiento · regresión propia post-fix «parche no aplica → convergencia declarada». Ripple normas ADJUDICADO: 8 casos = 2063 ∪ 7 de los 20 (texto_voto nuevo cita leyes → ámbito voto), 0 fuera — cerró de paso la hipótesis pendiente de U2. **RESIDUAL FINAL DE B168: 329_p5741 ÚNICO** — sub-clase E+vocab («DISIDENCIA DE LOS ⏎ DOCTORES CARLOS S. FAYT Y E. RAÚL ZAFFARONI.»; el join tampoco matchea: el header salta directo a DOCTORES sin cargo del grupo). Ensanche del grupo cargo a «Doctor» MUERTO CON DATO (grep del operador: 16 citas narrativas line-initial «voto/disidencia del doctor X…» que el match ensanchado agarraría; y la ZONA no las saca — el zonificador corre en Pasada 1 pre-zonas y detectar_votos no excluye cuerpo). Constancia lateral 5741: el next2 («Visto el expediente Nº 2.667/2004 del registro de la Administración General…») sugiere resolución administrativa publicada entre fallos — observación, no se abre. Constancia de método: dos iteraciones del PoC quemadas por schema inventado (columna `source_file` inexistente en fallos_localizados.csv; clave de headers por filename en vez de `(tomo, archivo)`) — Gate 1 violado por el asistente, reparado leyendo main() completo + verificando los headers de los CSV en disco (regla REE reafirmada por el operador).
+
+**CIERRE H254 (parser v54.0).** El residual 329_p5741 se lee ("DISIDENCIA DE LOS ⏎ DOCTORES", `_RE_HDR_DOCTORES`, que distingue mayúsculas porque "voto del doctor Maqueda" al comienzo de un renglón es texto). También 329_p2037, por la errata "DISIDENCIA DEL LOS SEÑORES". Buscado en todo el corpus, ningún otro renglón cambia.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

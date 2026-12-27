@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 148 archivos en `deuda/` (87 abiertas, 11 diseñadas, 31 parciales, 8 en validación, 11 diferidas).
+- Deuda abierta: 145 archivos en `deuda/` (85 abiertas, 11 diseñadas, 30 parciales, 8 en validación, 11 diferidas).
 - Sin verificar: 44 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (46)
+### Tocan la tesis (43)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -114,10 +114,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B140](deuda/B140.md) | FP del gate: revoca-FORMAL en abstracto (sin juicio de mérito) y nulidad-de-concesión fuera de la ventana del guard | diferida | `es_revision_fondo` | 1 caso (ADC) como falso positivo conocido (H175) |  |  |
 | [B142](deuda/B142.md) | Sesgo de mérito/outcome en dispositivos MIXTOS: la señal accesoria le gana al verbo dominante en AMBAS capas | abierta | `outcome`, `is_merit_decision`, `es_revision_fondo` | sin medir |  |  |
 | [B156](deuda/B156.md) | `is_full_bench` no es period-aware (semántica `==5` sobre bancos de 7/9) | en_validacion | `is_full_bench` | v46.1 contra v45.0: cambian 2.697 de 5.732 fallos (1.794 de 0 a 1, 876 de 1 a 0, 27 a vacío) (v46.1, H243) |  |  |
-| [B161](deuda/B161.md) | Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) | abierta | `dictamen_presente`, `wc_dictamen` | 6 casos por marcador, 1 leído entero (H196) |  |  |
 | [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome` | (b1)-B: 7 casos, 4 con daño (v37.0, H207) |  |  |
-| [B168](deuda/B168.md) | Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS | parcial | `n_jueces`, `posiciones` | 1 caso residual (329_p5741) (v41.0, H217) |  |  |
-| [B170](deuda/B170.md) | `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio | abierta | `texto_voto` | 647 coincidencias sospechosas en 612 casos; el índice de votos se mueve en 496 (cota superior, sin adjudicar) (v42.1, H220) |  |  |
 | [B171](deuda/B171.md) | Tipología de votos Tipo A: `RE_TIPO_A_REMISION_DICTAMEN` subcuenta remisiones al dictamen | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 92 filas en 61 votos candidatos a tipo A no contados; a nivel mayoría, 1.136 fallos por fórmula (v45.0, H230) |  |  |
 | [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | parcial | `posiciones` | 99 posiciones en 59 fallos; 20 de esos fallos se publican unánimes y en 4 un juez disiente en todo o en parte (v53.0, H253) |  |  |
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | parcial | `n_jueces`, `posiciones` | parser 47.4 y 47.5: 7 fallos anfitriones cortados por la nota (ii) recuperan firma, dispositivo y pie (330_p222 incluido); quedan las acordadas (i), los fallos transcriptos (iii) y 330_p2794 (v47.5, H244-23) |  |  |
