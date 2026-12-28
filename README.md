@@ -183,7 +183,7 @@ corpus-csjn/
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los trece CSV (v2.4)
 │   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; saltea la regresión si no cambió nada de lo que lee la cadena (--forzar-regresion la corre igual); salidas en output/_tmp_candados/ (v0.9)
-│   │   └── test_*.py · gate_manifiesto.py · check_*.py
+│   │   └── test_*.py · gate_manifiesto.py · check_*.py   (en cada PR los corre GitHub, .github/workflows/controles.yml)
 │   ├── auditoria/                     ← auditor canónico (+ PoCs por sesión)
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
