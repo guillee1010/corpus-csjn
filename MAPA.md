@@ -8,7 +8,7 @@ script ni adivinar el orden.
 y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
-de normas citadas, insumo de `derivar_materia` v6.2.
+de normas citadas, insumo de `derivar_materia` v6.3.
 **Actualizado H244 (dic-2026):** entradas que el mapa no nombraba, leídas en el código
 (`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
 `_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
@@ -135,6 +135,12 @@ corren a la vez (epílogos, normas y voces; después partes, materia y recursos;
 inconstitucionalidad al final). Las dependencias salen de los comandos de `etapas_cadena()`, no
 de una lista aparte. Cada deriver escribe solo su CSV, así los trece salen iguales. Lo que imprime
 cada uno sale entero cuando termina. `--derivers-de-a-uno` los corre uno detrás del otro, como antes.
+
+**Los fallos repartidos dentro de cada deriver** (H278): `derivar_recursos`, `derivar_dictamen`,
+`derivar_inconstitucionalidad` y `derivar_materia` leen cada fallo sin mirar los demás, así que
+reparten los fallos entre los núcleos con `repartir()` de `comunes.py` y juntan el resultado en el
+orden de siempre. Los CSV y lo que imprimen salen iguales. Cada uno tiene `--procesos N`; `--procesos 1`
+los lee uno detrás del otro, como antes.
 
 **Corpus-drift** (H231): si hay `.md` en `corpus/` fuera del universo `source_file`,
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y

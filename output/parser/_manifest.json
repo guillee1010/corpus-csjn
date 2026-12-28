@@ -1,9 +1,9 @@
 {
   "schema_version": 6,
   "manifest_generator_version": "1.18",
-  "generated_at": "2026-12-28T10:04:45.915878+00:00",
+  "generated_at": "2026-12-28T19:14:15.164060+00:00",
   "git": {
-    "commit": "a46c4fdd3680a8171289e0b7c9d5e32773fd64be",
+    "commit": "a1cef6bb62cf6ba3c1e31b0ec897c7314f488fba",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -12,10 +12,10 @@
     "cruzar_catalogo_y_mapa.py": "1.1",
     "parser.py": "57.2",
     "parser_editorial.py": "1.0",
-    "derivar_materia.py": "6.2",
-    "derivar_recursos.py": "1.1",
-    "derivar_dictamen.py": "1.2",
-    "derivar_inconstitucionalidad.py": "2.1",
+    "derivar_materia.py": "6.3",
+    "derivar_recursos.py": "1.2",
+    "derivar_dictamen.py": "1.3",
+    "derivar_inconstitucionalidad.py": "2.2",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
     "extraer_voces.py": "1.0",
@@ -443,7 +443,7 @@
     "csjn_casos_materia.csv": {
       "path": "output/parser/csjn_casos_materia.csv",
       "generated_by": "derivar_materia.py",
-      "generator_version": "6.2",
+      "generator_version": "6.3",
       "sha256": "85f4a671aba5aa9fdcb9162a42875d5ae8ef44b519c4b6a34c378248afd2b7e9",
       "n_rows": 5894,
       "n_bytes": 340681
@@ -451,7 +451,7 @@
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",
       "generated_by": "derivar_recursos.py",
-      "generator_version": "1.1",
+      "generator_version": "1.2",
       "sha256": "6f729c067ac8d320dc48fe90e45f613b68fe33b8a2ac42a53e61bef19fbaa49a",
       "n_rows": 5894,
       "n_bytes": 491376
@@ -483,7 +483,7 @@
     "csjn_casos_dictamen.csv": {
       "path": "output/parser/csjn_casos_dictamen.csv",
       "generated_by": "derivar_dictamen.py",
-      "generator_version": "1.2",
+      "generator_version": "1.3",
       "sha256": "170b8814af10c122e9059abb2890fa086fbe504c435e7f63c891f81a215ae273",
       "n_rows": 5894,
       "n_bytes": 149837
@@ -491,7 +491,7 @@
     "csjn_casos_inconstitucionalidad.csv": {
       "path": "output/parser/csjn_casos_inconstitucionalidad.csv",
       "generated_by": "derivar_inconstitucionalidad.py",
-      "generator_version": "2.1",
+      "generator_version": "2.2",
       "sha256": "8ae390aa7dbe05b2d448488339531d5c30ae48697454ce27abbd08e7204087cc",
       "n_rows": 157,
       "n_bytes": 45046

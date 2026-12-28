@@ -119,3 +119,34 @@ def test_wilson_entre_cero_y_uno():
         for k in (0, n):
             inf, sup = wilson(k, n)
             assert 0 <= inf <= sup <= 1
+
+
+# ── repartir ─────────────────────────────────────────────────────────────────
+def _dobles(trozo):
+    return [2 * x for x in trozo]
+
+
+def test_repartir_conserva_el_orden():
+    from comunes import repartir
+    items = list(range(103))
+    en_fila = [x for t in repartir(_dobles, items, procesos=1) for x in t]
+    en_paralelo = [x for t in repartir(_dobles, items, procesos=2) for x in t]
+    assert en_fila == en_paralelo == [2 * x for x in items]
+
+
+def test_repartir_un_proceso_no_abre_procesos():
+    from comunes import repartir
+    assert repartir(len, [1, 2, 3], procesos=1) == [3]
+    assert repartir(len, [], procesos=4) == [0]
+
+
+def _sale(trozo):
+    import sys
+    sys.exit("[FATAL] prueba")
+
+
+def test_repartir_sys_exit_no_cuelga():
+    import pytest
+    from comunes import repartir
+    with pytest.raises(RuntimeError, match="FATAL"):
+        repartir(_sale, list(range(10)), procesos=2)
