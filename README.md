@@ -185,7 +185,7 @@ corpus-csjn/
 │   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los trece CSV (v2.5)
-│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; saltea la regresión si no cambió nada de lo que lee la cadena (--forzar-regresion la corre igual); salidas en output/_tmp_candados/ (v0.9)
+│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; saltea la regresión si no cambió nada de lo que lee la cadena (--forzar-regresion la corre igual); muestra el porcentaje y lo que falta de cada candado y del total con los tiempos de la última corrida (output/_tmp_tiempos_candados/); salidas en output/_tmp_candados/ (v0.14)
 │   │   └── test_*.py · gate_manifiesto.py · check_*.py   (en cada PR los corre GitHub, .github/workflows/controles.yml)
 │   ├── auditoria/                     ← auditor canónico (+ PoCs por sesión)
 │   │   └── auditar_fallo.py
