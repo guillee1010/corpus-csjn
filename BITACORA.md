@@ -22902,3 +22902,63 @@ Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcula
 - **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
 
 **Commits:** 1.
+
+## H275 — Los títulos de voto fuera de la zona firma (2026-12-28)
+
+**Objetivo:** segunda parte de las mejoras 7 y 8 de la auditoría del 27/12/2026, después de H267. B223 (texto de votos en zona firma) quedó abierta en H267 con la causa mal anotada. Se midió la causa, se probó el arreglo antes de escribirlo y se aplicó.
+
+### H275-01 — La causa
+
+La ficha de H267 decía que el texto de un voto quedaba en zona firma porque "Considerando que:" no es un ancla. Medido, no es eso. El título de un voto ocupa hasta cuatro renglones (de los 2.902 títulos, 762 son de uno, 1.701 de dos, 395 de tres y 44 de cuatro) y los renglones de continuación traen solo nombres de jueces. `linea_es_firma_de_juez` los leía como firma en 860 títulos de 736 fallos. Como la zona firma se propaga hasta el ancla siguiente, en 43 fallos el texto entero del voto quedaba en zona firma. La idea de anclar "Considerando que:" y "Autos y Vistos:" se descartó sin aplicarla.
+
+### H275-02 — La prueba, antes de tocar el parser
+
+El operador pidió probar el arreglo antes de implementarlo porque no confía en el detector de zonas. La prueba se hizo contra el texto del tomo, sin usar las zonas como referencia, con el parche en memoria y el repositorio sin tocar.
+
+- **Pureza de la zona firma** (renglones que no pueden ser de una firma, con `_renglon_fuera_de_firma`): parser 55.1, 6.163 de 25.063 (24,6 %) en 440 fallos. Parser 56.0, 4.961 de 23.682 (20,9 %) en 71. Con el arreglo, 1.142 de 18.829 (6,1 %) en 29.
+- **Los 2.902 títulos leídos con el detector** (`_header_logico`, B193): 2.900 traen solo palabras de título y jueces de la tabla. Los otros 2 son erratas del tomo (339_p1328, 342_p903). Ninguno se lleva una firma ni un renglón de texto.
+- **El renglón que sigue a cada título:** "Considerando:" 2.697, "Considerando que:" 100, "Autos y Vistos" 48, "Resulta:" 24, "Que…" o "1°)" 20, "El infrascripto…" 4. Los otros 9 se leyeron uno por uno y son comienzos de texto.
+- **Los 43 tramos de texto que cambian de zona:** 28 terminan en el dispositivo del voto, 10 en su firma y 5 en un "Considerando:".
+- **Muestra leída:** los 44 títulos de cuatro renglones, 12 de tres y 12 de dos al azar (semilla 267). Todos son títulos.
+- **Prueba de ceguera de H267, repetida:** escondida la última firma de cada fallo, la regla del pie cortaba en 5 con el parser 56.0 y corta en 1 con el arreglo (341_p169), donde lo que abre es un pie.
+- **En contra:** el título de 330_p1950 termina en dos puntos y su segundo renglón sigue leído como firma. Quedan 29 fallos con texto en zona firma.
+
+La prueba mide que el cambio mueve solo títulos y texto de votos. No mide las demás zonas.
+
+### H275-03 — El arreglo (parser 56.1)
+
+En `zonificar_bloque`, al anclar el título de un voto se guarda su último renglón, que da `_header_logico`, y los renglones hasta ahí no se prueban como firma. Sale de `_inicio_pie_por_posicion` la guarda `_pegada_a_titulo`, que H267 había puesto para los títulos de dos renglones y ya no hace falta (con y sin ella los trece CSV salen iguales). Versión MINOR, porque cambia un solo CSV sin tocar el schema ni los valores (criterio del operador en H226).
+
+### H275-04 — Resultado
+
+`correr_pipeline.py --consciente` frenó con el diff, como se esperaba. Los trece CSV salieron byte por byte iguales a los de la prueba.
+
+- `csjn_casos_zonas.csv`: 138.971 → 138.120 filas. Pasan de firma a voto_separado 4.853 renglones con texto en 736 fallos (4.958 contando los renglones en blanco), 957 de títulos y 3.896 de texto de votos en 43 fallos. Segmentos de zona firma, 9.742 → 8.793. De voto_separado, 3.433 → 3.531.
+- Los otros doce CSV, sin cambio.
+
+### H275-05 — Hallazgo aparte, sin tocar
+
+En 22 fallos de los tomos 340 a 348 el voto de mayoría empieza con "Considerando que:", que `RE_CONSIDERANDO` no lee, y `considerando_text` arranca antes, con encabezados de página o la carátula. Queda como B225. No se midió si esas palabras se cuentan en `wc_mayoria`.
+
+### H275-06 — Decisiones del operador
+
+- Las mejoras 7 y 8 van en dos PR. El primero fue H267 y este es el segundo.
+- El arreglo se prueba antes de implementarlo. El operador no confía en el detector de zonas.
+- Preguntó qué se gana, dado que no cambia ningún dato de análisis. Con la respuesta (protege la regla del pie cuando la firma no se detecta, baja el error de la zona firma y saca una guarda) eligió hacer el arreglo ahora y no dejar solo la ficha corregida.
+
+### H275 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Sin firma:** 0.
+- **Versiones:** `parser.py` 56.1. `CODEBOOK.md` 21.3. Las demás, sin cambio.
+- **Deuda:** B223 parcial, con la causa corregida y la lista de los 29 fallos que quedan. B214 con la prueba de ceguera repetida. Nueva B225.
+- **Golden y sello:** `csjn_casos_zonas.csv` congelado con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Al día con `main` antes de fusionar:** mientras la rama estaba abierta entraron H271, H273 (derivar_dictamen 1.1) y H274 (candado de los κ). Rehecho el cambio encima, los 16 candados dan PASS. El de los κ no pide recalcular ninguno, porque no cambia ninguna posición ni ninguna otra columna que lean.
+- **Scripts de la prueba:** en la carpeta de trabajo de la sesión, sin versionar.
+- **Número de sesión:** la sesión se abrió como H273. Mientras la rama estaba abierta otra ventana fusionó una sesión con ese número (derivar_dictamen 1.1), y H272 y H274 estaban en ramas abiertas. Pasó a H275 antes de fusionar.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos.csv` — 5.894 filas.
+- `output/parser/csjn_casos_votos.csv` — 28.169 filas.
+- `output/parser/csjn_casos_zonas.csv` — 138.120 segmentos.
+
+**Commits:** 1 (parser 56.1, `csjn_casos_zonas.csv` con su golden y el sello, CODEBOOK 21.3, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
