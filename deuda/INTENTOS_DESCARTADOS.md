@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 106.
+Intentos registrados: 107.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -73,6 +73,7 @@ Intentos registrados: 106.
 | [B223](B223.md) | abierta | H275 | Anclar "Considerando que:" y "Autos y Vistos:" como comienzo de voto, que era el validador propuesto en H267 | La causa medida es otra. El tramo de texto queda en zona firma porque el último renglón del título del voto se ancla como firma, y eso pasa también cuando el voto empieza con "Considerando:", que sí es un ancla. Sacar los títulos de las anclas de firma resuelve los 43 votos sin sumar ningún rótulo | BITACORA H275-01 |
 | [B224](B224.md) | abierta | H267 | Dejar que la regla del pie de B214 abra el epílogo en "(*) Dicha sentencia dice así:" | Sin la condición de B214 el voto terminaba ahí, pero la condición (después no queda nada del fallo) es la que protege a la regla cuando la firma no se detecta, y la transcripción trae anclas de fallo. No es un pie | BITACORA H267 (H267-04) |
 | [B226](B226.md) | abierta | H273 | Distinguir el cierre del inciso en el texto unido de `csjn_casos_textos.csv` (unir_cortes con espacio y minúscula) | En el texto unido el corte "confir- mó" y el cierre "importado- determina" se escriben igual; ninguna regla sobre ese texto los separa | BITACORA H273 (adenda de la mejora 9) |
+| [B227](B227.md) | abierta | H272 | Conectar `RE_TIPO_B_280_ABREV` (la regla abreviada, "art. 280" sin "del Código Procesal"), que estaba escrita y sin uso | Toma los 35 rechazos y también los 3 votos de 330_p366, que citan el 280 por un hecho nuevo y no rechazan. El operador decidió borrarla en la limpieza | BITACORA H272-03 |
 | M14 | cerrada | H087 | Meter la versión del parser dentro del CSV (columna por fila o línea de encabezado) | Los bytes del archivo pasarían a depender de __version__. Cada bump dispararía una regresión espuria y el golden dejaría de distinguir cambios reales | BITACORA H087 (H087-01) |
 | M14 | cerrada | H088 | Derivar el corpus del manifiesto con un glob de LibroVol*.md o con una lista armada a mano | El glob sellaría los tomos parqueados y la lista a mano (50 nombres, 3 convenciones) es frágil. El set se deriva de la columna source_file | BITACORA H088 (H088-02) |
 | M15 | cerrada | H106 | Subir el límite de truncado de considerando_text en el CSV (2000 caracteres) | El parser clasifica sobre el .md completo y el corte a 2000 está solo en lo que se escribe. La subdetección era de las herramientas que leen el CSV (el PoC daba 229 flips y el parser real 246) | BITACORA H106 |

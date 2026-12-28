@@ -23110,3 +23110,12 @@ La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como
 
 - H270 (parser 57.0, columna `date_iso`) entró antes y tomó la versión 22.0 del CODEBOOK. La de este cambio pasa a 22.1. `kappas_vigentes.py` da los cinco κ vigentes con el parser 57.0: las columnas que usan no cambiaron.
 - Recalculados con el parser 57.0, los cinco κ dan los mismos números. README, CODEBOOK §9.1 y el README de Dataverse dicen v57.0.
+
+## H272 — Limpieza (continuación)
+
+### H272-03 — Pruebas viejas y κ viejos a archivo; deuda nueva del 280
+
+- Decisión del operador: "los scrips que no se usan van a archivo". Salen del repositorio los diecisiete archivos de `scripts/diagnostico/` (H109, H177, H178, H181, H182 y H196) que estaban versionados aunque el `.gitignore` los excluye, y los dos κ viejos de `output/validacion/` (`kappa_resultados.csv`, v43.3, y `kappa_resultados_v22.csv`, de junio). Medido antes: ningún documento vivo, script, sello ni lista de Dataverse los usa; dos comentarios de código citan los de H177 y H196 como verificadores. En el disco del operador pasan a `archivo/diagnostico_viejo/` y `archivo/validacion_vieja/`, que git ignora. `archivo/README.md` lo registra.
+- Quedan versionados, por decisión del operador, los doce del OCR viejo de 335 y 336 y el fósil `csjn_editorial_indice_partes.csv` ("no se descarta que lo pueda tener"). No se agregan excepciones al `.gitignore` para ellos (el operador dijo que no).
+- B227, nueva: votos que rechazan por el art. 280 y quedan sin tipo B porque la cita viene cortada por un guion de fin de renglón. Medido sobre el parser 56.2 y repetido igual sobre la 57.0: 38 filas de voto en 28 fallos, 35 rechazos (34 por palabra cortada, 1 sin "del") y 3 que no lo son (330_p366). Salió de la pregunta del operador sobre la regla abreviada `RE_TIPO_B_280_ABREV`: conectarla traería esos 3 equivocados; el arreglo correcto es que la regla larga lea las palabras cortadas, en un ciclo propio porque toca `tipo_voto_sep`. La regla abreviada se borra en H272-04.
+- No cambia ningún CSV de la cadena, el golden ni el sello.
