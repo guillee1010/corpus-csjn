@@ -1,0 +1,11 @@
+variable,subconjunto,n,acuerdo,kappa,ic_inf,ic_sup,desacuerdos
+es_revision_fondo,todos,380,0.955,0.91,0.867,0.947,17
+es_revision_fondo_criterio_gold_M20,todos,380,0.958,0.916,0.873,0.953,16
+disposicion,todos,193,0.953,0.932,0.885,0.97,9
+reenvia,todos,193,0.959,0.915,0.853,0.968,8
+parte_ganadora,todos,173,0.994,0.982,0.938,1.0,1
+es_revision_fondo,sin_otras_lecturas,265,0.97,0.935,0.885,0.976,8
+es_revision_fondo_criterio_gold_M20,sin_otras_lecturas,265,0.97,0.937,0.889,0.976,8
+disposicion,sin_otras_lecturas,165,0.958,0.936,0.887,0.98,7
+reenvia,sin_otras_lecturas,165,0.97,0.937,0.877,0.987,5
+parte_ganadora,sin_otras_lecturas,151,0.993,0.978,0.924,1.0,1
