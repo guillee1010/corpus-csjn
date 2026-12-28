@@ -23007,3 +23007,14 @@ En los `.md` el corte de palabra va al final del renglón y el guion que cierra 
 - `output/parser/csjn_casos_inconstitucionalidad.csv` — 157 filas, dos celdas cambian.
 
 **Commits:** 1 (comunes.py y su test, los scripts que lo toman, la regla de 338:724, los dos CSV con su golden y el sello, B226, CODEBOOK 21.4, README, MAPA, tablas de documentación, CHANGELOG y BITACORA).
+
+## H272 — Limpieza (2026-12-28)
+
+**Objetivo:** mejora 13 de la auditoría del 27/12/2026 (commit c32b5df, parser 55.1): piezas sin uso, archivos versionados que el `.gitignore` ignora, los dos κ viejos, el MAPA, el encabezado de `kappa_confiabilidad.py`, los cuatro tests que no cargan (M75) y las herramientas de uso manual sin nombrar. Varios PR chicos; cada cosa que sale se mide y la decide el operador.
+
+### H272-01 — Documentación
+
+- `MAPA.md`: nombra `_meta/jueces/correcciones_posiciones.csv` entre las tablas que `parser.py` lee al importarse (y sin la cual frena) y en su fila de insumos. Ya estaba en el sello, el README y el CODEBOOK.
+- `scripts/validacion/kappa_confiabilidad.py`: el encabezado daba un comando con `scripts\diagnostico\` y `output\confiabilidad\kappa_resultados.csv`, que ya no existen. Pasa a ser el del README de la carpeta (gold `planilla_M20_57GOLD_parte_limpia.xlsx`, salida `kappa_resultados_parte.csv`). Solo cambia el comentario; la versión queda en 0.3.
+- `scripts/auxiliares/README.md`, nuevo: nombra las catorce herramientas de la carpeta, entre ellas `respaldar.py`, `descargar_acordadas.py` y `auditar_sincro.ps1`, que ningún documento nombraba.
+- No cambia ningún CSV, el golden ni el sello.
