@@ -80,3 +80,14 @@ CODEBOOK.md,parser,55.0,"(since parser v55.0, H256, see",lo mismo en Known Limit
 CODEBOOK.md,parser,55.1,Since parser v55.1 (H257) the table also covers,desde cuándo la tabla cubre los seis fallos que remiten a Flagello (H257)
 CODEBOOK.md,parser,55.1,stays as in v55.1; hiding,cómo queda un fallo cuando la regla del pie no actúa (H267)
 CODEBOOK.md,parser,55.1,Up to parser v55.1 it also listed,hasta cuándo jueces_desconocidos traía partes y letrados del pie (H267)
+CODEBOOK.md,parser,56.0,"At parser v56.0 (H267, B214) another 388 rulings",cuándo bajó word_count por el pie editorial (H267)
+CODEBOOK.md,parser,56.0,"Since parser v56.0 (H267, B155) it ends where",desde cuándo firma_raw termina donde empieza el pie (H267)
+CODEBOOK.md,parser,56.0,"since parser v56.0 (H267, B214) it ends at",desde cuándo texto_voto termina en la última firma (H267)
+CODEBOOK.md,parser,56.0,Since parser v56.0 (H267) the last line of a signature,desde cuándo el último renglón de una firma partida es zona firma (H267)
+CODEBOOK.md,parser,56.0,"since parser v56.0 (H267, B214), at the first line after",desde cuándo el pie empieza por posición (H267)
+CODEBOOK.md,parser,56.0,"(B214, B155; parser v56.0, H267)","límite conocido 7, versión en que entró la regla del pie (H267)"
+CODEBOOK.md,parser,56.0,at parser v56.0 four rows went from,cuándo cuatro filas de tipo_voto_sep pasaron de D a indeterminado (H267)
+CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 dejó de tener is_full_bench vacío (H267)
+CODEBOOK.md,parser,56.0,the κ against sjconsulta are recomputed on parser v56.0,versión del parser sobre la que H274 recalculó los κ; los datos que leen no cambian en la v56.1 (H275)
+CODEBOOK.md,kappa_confiabilidad,0.2,`kappa_confiabilidad.py` (v0.2),desde cuándo cuenta solo las filas que son fallo (H244); la 0.3 (H273) toma kappa de comunes.py con el mismo cálculo
+CODEBOOK.md,parser,56.1,"Since parser v56.1 (H275, B223) the lines of a vote title",desde cuándo los títulos de voto no son zona firma (H275)

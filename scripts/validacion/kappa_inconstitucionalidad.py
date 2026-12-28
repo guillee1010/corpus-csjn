@@ -23,9 +23,10 @@ import json
 from pathlib import Path
 
 import sjconsulta_publicada as sp
-from kappa_via_sjconsulta import RAIZ, intervalo, kappa, leer
+from kappa_via_sjconsulta import RAIZ, intervalo, leer
+from comunes import kappa   # v0.5: kappa_via_sjconsulta suma scripts/pipeline a sys.path
 
-__version__ = "0.4"  # H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea // 0.3 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.2: H260: el archivo trae solo los fallos con valor; el universo sale de csjn_casos.csv. 0.1: H258 (M87)
+__version__ = "0.5"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.4 H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea // 0.3 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.2: H260: el archivo trae solo los fallos con valor; el universo sale de csjn_casos.csv. 0.1: H258 (M87)
 DECLARADA = ("declara", "confirma")
 
 
@@ -43,7 +44,7 @@ def main():
     filas = []
     for eje, valor in (("con_lecturas", corpus), ("solo_regla", {**corpus, **regla})):
         pares = [(valor[c] in DECLARADA, v) for c, v in sj.items()]
-        po, k = kappa(pares)
+        kk = kappa(pares); po, k = kk.acuerdo, kk.kappa
         lo, hi = intervalo(pares, a.boot)
         filas.append({"eje": eje, "n": len(pares), "acuerdo": f"{po:.4f}", "kappa": f"{k:.4f}", "ic95_inf": f"{lo:.4f}",
                       "ic95_sup": f"{hi:.4f}", "ambos": sum(x and y for x, y in pares),

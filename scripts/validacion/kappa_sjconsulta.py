@@ -28,7 +28,7 @@ Uso:
 --salida (v0.4) escribe los cuatro archivos en otra carpeta y deja sin tocar los de output/validacion/. La usa
 sjconsulta_sin_funcionarios.py para comparar el κ del cache completo con el de la copia sin funcionarios.
 """
-__version__ = "0.6"  # H269: por defecto lee la tabla publicada (output/externos/csjn_sjconsulta_fallos.csv, módulo sjconsulta_publicada); el cache v03 queda con --cache; el encabezado dice la fuente y la versión del parser; mismo cálculo // 0.5 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.4 M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+__version__ = "0.7"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.6 H269: por defecto lee la tabla publicada (output/externos/csjn_sjconsulta_fallos.csv, módulo sjconsulta_publicada); el cache v03 queda con --cache; el encabezado dice la fuente y la versión del parser; mismo cálculo // 0.5 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.4 M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
 import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -39,21 +39,13 @@ csv.field_size_limit(2**31 - 1)
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
+sys.path.insert(0, str(AQUI.parents[0] / "pipeline"))
+from comunes import kappa  # noqa: E402  (v0.7: el κ de scripts/pipeline/comunes.py)
 import cruce_sjconsulta as cx  # noqa: E402  (fuente única de la equivalencia)
 import sjconsulta_publicada as sp  # noqa: E402  (v0.6: la tabla publicada)
 
 RAIZ = AQUI.parents[1]
 OUT = RAIZ / "output" / "validacion"
-
-def kappa(c):
-    n = sum(c.values())
-    if not n: return None, None
-    cats = {a for a, _ in c} | {b for _, b in c}
-    po = sum(v for (a, b), v in c.items() if a == b) / n
-    fa = Counter(); fb = Counter()
-    for (a, b), v in c.items(): fa[a] += v; fb[b] += v
-    pe = sum(fa[k] * fb[k] for k in cats) / (n * n)
-    return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 def boot(fallos, reps, rng):
     ks = []
@@ -61,7 +53,7 @@ def boot(fallos, reps, rng):
         c = Counter()
         for i in (rng.randrange(len(fallos)) for _ in range(len(fallos))):
             c.update(fallos[i])
-        k = kappa(c)[1]
+        k = kappa(c).kappa
         if k is not None: ks.append(k)
     ks.sort()
     if not ks: return None, None
@@ -157,7 +149,8 @@ def main():
         tot, tote = Counter(), Counter()
         for f in fl: tot.update(f)
         for f in fe: tote.update(f)
-        po, k = kappa(tot); poe, ke = kappa(tote)
+        kk, ke_ = kappa(tot), kappa(tote)
+        po, k, poe, ke = kk.acuerdo, kk.kappa, ke_.acuerdo, ke_.kappa
         lo, hi = boot(fl, a.boot, rng) if fl else (None, None)
         loe, hie = boot(fe, a.boot, rng_e) if fe else (None, None)
         n = sum(tot.values()); ok = sum(v for (p, q), v in tot.items() if p == q)

@@ -16,13 +16,15 @@ Escribe kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y kappa_disposici
 confusión por eje) en output/validacion/ o en --salida. La primera línea de cada uno dice la versión del parser y la
 fuente.
 """
-__version__ = "0.5"  # H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea de los dos archivos // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
+__version__ = "0.6"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.5 H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea de los dos archivos // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
 import argparse, csv, json, random, sys
 from collections import Counter
 from pathlib import Path
 csv.field_size_limit(2**31 - 1)
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts/validacion"))
+sys.path.insert(0, str(RAIZ / "scripts/pipeline"))
+from comunes import kappa  # noqa: E402  (v0.6: el κ de scripts/pipeline/comunes.py)
 import sjconsulta_publicada as sp  # noqa: E402  (v0.4)
 
 # --- equivalencias (propuesta H224; cambiar acá y re-correr) ---
@@ -59,18 +61,10 @@ VIA_SJ = {
     "RECURSO DE NULIDAD": "otra_o_ninguna",
 }
 
-def kappa(pares):
-    n = len(pares)
-    if not n: return None, 0
-    po = sum(a == b for a, b in pares) / n
-    ca, cb = Counter(a for a, _ in pares), Counter(b for _, b in pares)
-    pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / n / n
-    return ((po - pe) / (1 - pe) if pe < 1 else 1.0), po
-
 def ic(pares, boot, seed=224):
     rnd = random.Random(seed); ks = []
     for _ in range(boot):
-        k, _ = kappa([pares[rnd.randrange(len(pares))] for _ in pares]); ks.append(k)
+        ks.append(kappa([pares[rnd.randrange(len(pares))] for _ in pares]).kappa)
     ks.sort(); return ks[int(0.025 * boot)], ks[int(0.975 * boot) - 1]
 
 def main():
@@ -109,7 +103,7 @@ def main():
     filas, mat = [], []
     print(f"kappa_disposicion_via_sj v{__version__} · pares corpus×SJ (fallo, una sola entrada SJ por página) {len(ks)}")
     for eje, (P, fuera) in ejes.items():
-        k, po = kappa(P); lo, hi = ic(P, a.boot)
+        kk = kappa(P); k, po = kk.kappa, kk.acuerdo; lo, hi = ic(P, a.boot)
         print(f"  {eje:12s} n {len(P):5d} · acuerdo {po*100:5.1f}% · κ {k:.3f} [{lo:.3f}; {hi:.3f}]" + (f" · fuera de tabla {sum(fuera.values())}: {dict(fuera.most_common(5))}" if fuera else ""))
         filas.append({"eje": eje, "n": len(P), "acuerdo": round(po, 4), "kappa": round(k, 4), "ic95_inf": round(lo, 4), "ic95_sup": round(hi, 4), "fuera_de_tabla": sum(fuera.values())})
         for (x, y), v in Counter(P).items(): mat.append({"eje": eje, "corpus": x, "sj": y, "n": v})

@@ -13,7 +13,7 @@ Uso: python scripts/validacion/kappa_sjconsulta_posiciones.py [--tabla CSV] [--h
   --h221 toma el csjn_casos.csv de H221 de un archivo, para correr sin git.
 Escribe kappa_sjconsulta_posiciones.csv (brazo B por año y total) y kappa_sjconsulta_posiciones_cambios.csv
 (posiciones que cambiaron entre el brazo A y el B, sin datos personales), en output/validacion/ o en --salida."""
-__version__ = "0.5"  # H269: tabla publicada en lugar del cache; brazo A desde git (8185ef7); mismas reglas que kappa_sjconsulta.py; versión del parser y fuente en el encabezado de los dos archivos; --salida // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H244-22: el brazo B mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser), como kappa_sjconsulta.py // 0.2 H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
+__version__ = "0.6"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.5 H269: tabla publicada en lugar del cache; brazo A desde git (8185ef7); mismas reglas que kappa_sjconsulta.py; versión del parser y fuente en el encabezado de los dos archivos; --salida // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H244-22: el brazo B mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser), como kappa_sjconsulta.py // 0.2 H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
 import argparse, csv, io, json, random, subprocess, sys
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -23,7 +23,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts/validacion"))
 import cruce_sjconsulta as cx
 import sjconsulta_publicada as sp
-from kappa_sjconsulta import kappa, boot
+from kappa_sjconsulta import boot
+from comunes import kappa   # v0.6: el κ de scripts/pipeline/comunes.py (kappa_sjconsulta suma esa carpeta a sys.path)
 COMMIT_H221 = "8185ef7"
 
 ap = argparse.ArgumentParser(description="κ de posiciones corpus × SJ y cambios desde H221")
@@ -68,7 +69,7 @@ for br in ("A", "B"):
     rng = random.Random(42); pa = brazos[br]
     fl = [f for y in pa for f in pa[y]]; tot = Counter()
     for f in fl: tot.update(f)
-    po, k = kappa(tot); lo, hi = boot(fl, 2000, rng)
+    kk = kappa(tot); po, k = kk.acuerdo, kk.kappa; lo, hi = boot(fl, 2000, rng)
     n = sum(tot.values()); ok = sum(v for (x, z), v in tot.items() if x == z)
     print(f"brazo {br}: fallos {len(fl)} · posiciones {n} · coinciden {ok} · acuerdo {po:.4f} · κ {k:.4f} [{lo:.4f}; {hi:.4f}]")
     if br == "B":
@@ -87,7 +88,7 @@ for y in sorted(brazos["B"]) + ["total"]:
     fl = [f for yy in brazos["B"] for f in brazos["B"][yy]] if y == "total" else brazos["B"][y]
     tot = Counter()
     for f in fl: tot.update(f)
-    po, k = kappa(tot); lo, hi = boot(fl, 2000, rng)
+    kk = kappa(tot); po, k = kk.acuerdo, kk.kappa; lo, hi = boot(fl, 2000, rng)
     filas.append({"anio": y, "fallos": len(fl), "posiciones": sum(tot.values()), "coinciden": sum(v for (x, z), v in tot.items() if x == z),
                   "acuerdo": round(po, 4), "kappa": round(k, 4), "ic95_inf": round(lo, 4), "ic95_sup": round(hi, 4)})
 with open(salida / "kappa_sjconsulta_posiciones.csv", "w", encoding="utf-8", newline="") as fh:

@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v56.0
+- **Versión del parser:** v56.2
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
-- **Zonas de texto:** 138.971
+- **Zonas de texto:** 138.120
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.174
-- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H267 sobre el dataset de parser v56.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H273 sobre el dataset de parser v56.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `56.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.1` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
+Versiones de la cadena: parser `56.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.2` · derivar_recursos `1.1` · derivar_dictamen `1.2` · derivar_inconstitucionalidad `2.1` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
 
 ### Validación
 
@@ -59,7 +59,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
 | Norma declarada inconstitucional | 5.244 | 99,4 % | **0,898** |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v56.0, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v56.2, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 
@@ -82,7 +82,7 @@ Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobr
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
-`ART_280` 220 · `SIN_CUESTION_FEDERAL` 119 · `CUESTION_ABSTRACTA` 89 · `FALTA_SENTENCIA_DEFINITIVA` 85 · `FALTA_FUNDAMENTACION_AUTONOMA` 60 · `FUERA_DE_TERMINO` 26 · `QUEJA_IMPROCEDENTE` 26 · `ACORDADA_4_2007` 25 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 22 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 13 · `INTERPOSICION_INCORRECTA` 12 · `DESISTIMIENTO` 12 · `PAGO_SIN_RESERVA` 11 · `FALTA_FIRMA_O_PERSONERIA` 11 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 9 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 9 · `FALTA_GRAVAMEN` 7 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `CASO_NO_JUSTICIABLE` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 3 · `INADMISIBLE_REMITE_DICTAMEN` 3 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
+`ART_280` 220 · `SIN_CUESTION_FEDERAL` 119 · `CUESTION_ABSTRACTA` 89 · `FALTA_SENTENCIA_DEFINITIVA` 86 · `FALTA_FUNDAMENTACION_AUTONOMA` 60 · `FUERA_DE_TERMINO` 26 · `QUEJA_IMPROCEDENTE` 26 · `ACORDADA_4_2007` 25 · `RECURSO_ORDINARIO_SIN_REQUISITOS` 22 · `RECURSO_ORDINARIO_DESIERTO` 16 · `CADUCIDAD_INSTANCIA` 15 · `DEPOSITO_PREVIO` 14 · `CUESTION_FEDERAL_NO_INTRODUCIDA` 13 · `INTERPOSICION_INCORRECTA` 12 · `DESISTIMIENTO` 12 · `PAGO_SIN_RESERVA` 11 · `FALTA_FIRMA_O_PERSONERIA` 11 · `SUPERIOR_TRIBUNAL_DE_LA_CAUSA` 9 · `INADMISIBLE_SIN_CAUSAL_EXPLICITA` 9 · `FALTA_GRAVAMEN` 7 · `SALTO_DE_INSTANCIA_SIN_REQUISITOS` 6 · `RECURRENTE_PROFUGO` 5 · `CASO_NO_JUSTICIABLE` 5 · `RECURSO_CONDICIONADO` 4 · `REMITE_PRECEDENTE` 3 · `INADMISIBLE_REMITE_DICTAMEN` 2 · `LAUDO_IRRECURRIBLE` 2 · `SUPERINTENDENCIA` 2.
 
 `INADMISIBLE_SIN_CAUSAL_EXPLICITA` es un residual del programa, no un rechazo sin fundamentos. Leídos los 484 que tenía hasta H250, los 245 que rechazaban un recurso dan una razón o remiten a un dictamen o precedente que la da. Los otros 239 no eran rechazos de un recurso.
 
@@ -145,7 +145,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.9)
-│   │   ├── parser.py                  ← parser principal (v56.0)
+│   │   ├── parser.py                  ← parser principal (v56.2)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -153,15 +153,16 @@ corpus-csjn/
 │   │   ├── extraer_epilogos.py        ← extrae epílogos (v0.5)
 │   │   ├── extraer_normas.py          ← normas citadas (v1.2)
 │   │   ├── derivar_partes.py          ← recurrente/recurrido (v0.18)
-│   │   ├── derivar_materia.py         ← materia inferida (v6.1)
+│   │   ├── derivar_materia.py         ← materia inferida (v6.2)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
-│   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.1)
-│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v2.0)
-│   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.21, librería)
+│   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.2)
+│   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v2.1)
+│   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.22, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)
-│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.9, librería)
+│   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.10, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
+│   │   ├── comunes.py                 ← unión de palabras cortadas, κ de Cohen e intervalo de Wilson, una sola versión de cada uno (v1.0, librería)
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.18)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
@@ -190,7 +191,7 @@ corpus-csjn/
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
-│   ├── consulta/                      ← consulta para terceros en Streamlit: herramienta de análisis por juez, año e integración, en beta (app.py v0.5, analisis.py)
+│   ├── consulta/                      ← consulta para terceros en Streamlit: herramienta de análisis por juez, año e integración, en beta (app.py v0.6, analisis.py)
 │   ├── explorador/                    ← explorador Streamlit del corpus (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/
@@ -198,7 +199,7 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.971)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.120)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
 │   │   ├── csjn_casos_normas.csv      ← normas citadas (15.174, extractor)

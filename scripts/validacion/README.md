@@ -155,6 +155,8 @@ v0.4 (M84): `--salida DIR` escribe los cuatro archivos en otra carpeta y no pisa
 
 v0.5 (H274): anota en `kappa_huellas.csv` la huella de los datos que usó (`kappas_vigentes.py`).
 
+v0.7 (H269): el κ sale de `scripts/pipeline/comunes.py`, como en los otros scripts de κ contra sjconsulta; mismos números.
+
 v0.6 (H269, mejora 10 de la auditoría del 27/12): por defecto lee la tabla publicada
 `output/externos/csjn_sjconsulta_fallos.csv` (con `sjconsulta_publicada.py`), así el κ se repite desde un clon. El cache
 sigue con `--cache DIR`; solo en ese modo se reescribe `sjconsulta_manifest.csv`, que describe el cache. Con la tabla, su
