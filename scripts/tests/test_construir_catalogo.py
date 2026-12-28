@@ -11,7 +11,7 @@ No requiere el corpus. Las tres décadas se cubren con fixtures.
 
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
 
 from construir_catalogo import (
     parsear_indice_nombres,
@@ -206,8 +206,9 @@ def test_construir_filas_dedupe_por_pagina():
 
 
 def test_construir_filas_pagina_fin_global_por_tomo():
-    """pagina_fin = página del siguiente fallo del mismo tomo - 1.
-    Última del tomo: pagina_fin queda vacía."""
+    """pagina_fin = página donde empieza el siguiente fallo del mismo tomo (un
+    fallo puede terminar en la misma página en que empieza el siguiente; así
+    está en el catálogo publicado). Última del tomo: pagina_fin queda vacía."""
     entradas_por_archivo = {
         (329, "archivoA.md"): [("Caso A", [10])],
         (329, "archivoB.md"): [("Caso B", [50]), ("Caso C", [100])],
@@ -215,8 +216,8 @@ def test_construir_filas_pagina_fin_global_por_tomo():
     filas = construir_filas_catalogo(entradas_por_archivo)
     assert len(filas) == 3
     # Ordenadas por (tomo, pagina_inicio)
-    assert filas[0]['pagina_inicio'] == 10 and filas[0]['pagina_fin'] == 49
-    assert filas[1]['pagina_inicio'] == 50 and filas[1]['pagina_fin'] == 99
+    assert filas[0]['pagina_inicio'] == 10 and filas[0]['pagina_fin'] == 50
+    assert filas[1]['pagina_inicio'] == 50 and filas[1]['pagina_fin'] == 100
     assert filas[2]['pagina_inicio'] == 100 and filas[2]['pagina_fin'] == ''
     print("OK test_construir_filas_pagina_fin_global_por_tomo")
 
@@ -329,9 +330,9 @@ def test_pagina_fin_inferida_a_traves_de_archivos():
     filas = construir_filas_catalogo(entradas_por_archivo)
     # Buscar el caso de página 100 (último del primer archivo)
     f100 = next(f for f in filas if f['pagina_inicio'] == 100)
-    # Su pagina_fin debería ser 104, no '' (porque el siguiente fallo del tomo
+    # Su pagina_fin debería ser 105, no '' (porque el siguiente fallo del tomo
     # está en el otro archivo, página 105)
-    assert f100['pagina_fin'] == 104, f"pagina_fin de 100: {f100['pagina_fin']}"
+    assert f100['pagina_fin'] == 105, f"pagina_fin de 100: {f100['pagina_fin']}"
     # El último del tomo (página 200) sí queda con pagina_fin vacía
     f200 = next(f for f in filas if f['pagina_inicio'] == 200)
     assert f200['pagina_fin'] == ''
