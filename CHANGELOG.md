@@ -2,13 +2,20 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H275 (2026-12-28)
+
+- `parser.py` 56.0→56.1 (B223): los renglones del título de un voto no se anclan como firma. Eran 860 títulos en 736 fallos, y en 43 el texto entero del voto quedaba en zona firma. Sale la guarda `_pegada_a_titulo` de la v56.0.
+- `csjn_casos_zonas.csv`: 138.971→138.120 filas; 4.853 renglones pasan de firma a voto_separado en 736 fallos. Los otros doce CSV, sin cambio.
+- `CODEBOOK.md` 21.2→21.3: zona `firma` y límite conocido 7. README y tablas de `_meta/documentacion/` al día.
+- Deuda: B223 parcial con la causa corregida, nueva B225 ("Considerando que:" no se lee como comienzo del considerando, 22 fallos).
+
 ## H273 (2026-12-28)
 
 - `scripts/pipeline/comunes.py` 1.0, nuevo (mejora 9 de la auditoría del 27/12): `unir_cortes`, `kappa` y `wilson`, una sola versión de cada una, con `scripts/tests/test_comunes.py` (14 tests). `unir_cortes` une guion o guion blando, espacio y minúscula, y no pega "decreto-ley", "-II- La", "ex- Banco" ni el número de página del encabezado. `kappa` devuelve `(kappa, acuerdo, n)` con nombre y `None` cuando el κ no está definido (una sola categoría).
-- `parser.py` 56.0→56.1, `clasificador_causa.py` 0.9→0.10, `clasificador_disposicion.py` 1.21→1.22, `derivar_materia.py` 6.1→6.2 y `derivar_dictamen.py` 1.1→1.2 unen las palabras cortadas con `unir_cortes`. `derivar_inconstitucionalidad.py` 2.0→2.1: la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley.
+- `parser.py` 56.1→56.2, `clasificador_causa.py` 0.9→0.10, `clasificador_disposicion.py` 1.21→1.22, `derivar_materia.py` 6.1→6.2 y `derivar_dictamen.py` 1.1→1.2 unen las palabras cortadas con `unir_cortes`. `derivar_inconstitucionalidad.py` 2.0→2.1: la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley.
 - `csjn_casos_recursos.csv`: 339_p658 `causa_inadmisibilidad` de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. `csjn_casos_inconstitucionalidad.csv`: `inconst_frase` de 332_p2250 y 338_p724 recupera "decretos-leyes" y "decreto-ley". Los otros once CSV, sin cambio. Golden y sello nuevos.
 - `kappa_confiabilidad.py` 0.3, `analizar_validacion_M20.py` 1.1, `estadisticas/validacion/analizar_validacion.py` 1.2, `scripts/consulta/app.py` 0.6 y `analisis.py` 0.4 toman `kappa` y `wilson` de `comunes.py`. Mismos números; `analizar_validacion` escribe "no definido" donde escribía nan.
-- `CODEBOOK.md` 21.2→21.3 (cifras de `causa_inadmisibilidad` y versión del parser). README y MAPA al día. Deuda nueva B226.
+- `CODEBOOK.md` 21.3→21.4 (cifras de `causa_inadmisibilidad` y versión del parser). README y MAPA al día. Deuda nueva B226.
 - `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
 
 ## H266 (2026-12-28)
