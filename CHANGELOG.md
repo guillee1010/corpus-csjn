@@ -2,6 +2,15 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H269 (2026-12-28)
+
+- Los κ contra sjconsulta leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv` y se repiten desde un clon. Dan las mismas cuentas y el mismo κ que el cache; cambian los intervalos en el cuarto decimal y la inconstitucionalidad tiene n 5.244 (era 5.245).
+- `sjconsulta_publicada.py` 0.1 y `comparar_fuentes_sjconsulta.py` 0.1, nuevos. `kappa_sjconsulta.py` 0.5→0.6, `kappa_sjconsulta_posiciones.py` 0.4→0.5, `kappa_disposicion_via_sj.py` 0.4→0.5, `kappa_inconstitucionalidad.py` 0.3→0.4, `kappas_vigentes.py` 0.1→0.2. El cache sigue con `--cache` o `--sj`.
+- `CODEBOOK.md` 21.2→21.3 (§9.1). README y README de Dataverse al día. Los trece CSV no cambian.
+- Adenda: los cinco κ contra sjconsulta toman kappa de `comunes.py` (`kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5) y se recalculan con el parser 56.2, con los mismos números. La versión del CODEBOOK de este cambio es la 21.5 (21.4→21.5), porque H275 y H273 tomaron la 21.3 y la 21.4.
+- Adenda: `comparar_fuentes_sjconsulta.py` 0.1→0.2 corre en Windows (hijos con `PYTHONUTF8=1`) y retoma después de un corte.
+- Adenda: con H270 en main, la versión del CODEBOOK de este cambio es la 22.1 (22.0→22.1).
+
 ## H270 (2026-12-28)
 
 - `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.

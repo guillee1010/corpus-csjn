@@ -205,3 +205,4 @@ C101,CODEBOOK.md,**Unit.** `tipo_registro` = `fallo` (,no_verificable,,,1,,,,,fi
 C102,CODEBOOK.md,`output/externos/csjn_sjconsulta_fallos_historico.csv` (,no_verificable,,,1,,,,,filas de csjn_sjconsulta_fallos_historico.csv (H263); archivo externo fuera del sello que el candado no lee
 C103,CODEBOOK.md,"the years downloaded so far; ",no_verificable,,,1,,,,,filas con tipo_registro fallo en csjn_sjconsulta_fallos_historico.csv (H263); archivo externo fuera del sello que el candado no lee
 C104,CODEBOOK.md,are rulings with SJ's analysis and ,no_verificable,,,1,,,,,filas sumarios_sin_analisis en csjn_sjconsulta_fallos_historico.csv (H263); archivo externo fuera del sello que el candado no lee
+C105,CODEBOOK.md,"in the table), `via_recurso` has κ ",fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,kappa,,; 21 rulings,,

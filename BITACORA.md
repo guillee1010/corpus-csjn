@@ -23054,3 +23054,59 @@ En los `.md` el corte de palabra va al final del renglón y el guion que cierra 
 - `test_clasificador.py`: importa `clasificar_tipo_voto` de `parser.py` y suma una prueba de pytest con sus ocho ejemplos (antes solo corría como script).
 - Las cuatro rutas apuntan a `scripts/pipeline`. Toda la carpeta `scripts/tests` pasa junta con pytest: 211 pruebas y 1 salteada. Ninguna etapa cambia; los trece CSV, el golden y el sello tampoco.
 - Deuda: M75 cerrada. D20 tomada.
+
+## H269 — Los κ contra sjconsulta desde la tabla publicada (2026-12-28)
+
+**Objetivo:** mejora 10 de la auditoría del 27/12/2026. Los cuatro κ que leían el cache v03 del disco del operador (posiciones, posiciones por año, disposición y fondo, inconstitucionalidad) leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv`, así cualquiera los repite desde un clon. La mejora 2, el recálculo con el parser 56.0 y el candado, entró antes como H274. El operador aprobó la propuesta.
+
+### H269-01 — La tabla publicada da lo mismo que el cache
+
+Se repitió cada κ desde la tabla con el parser vigente en la fecha de su publicación, en copias del repositorio en esos commits, y con el 56.0 contra lo que H274 calculó con el cache.
+
+- Posiciones, parser 47.15 (ff5bd6c): 2.491 fallos, 10.356 posiciones, 10.326 coinciden, κ 0,9891, igual que lo publicado. Con el 56.0: 2.492, 10.359, 10.324 y 0,9873, igual que H274.
+- Disposición, parser 49.0 (45c15c6): los dos archivos salen idénticos. Con el 56.0, iguales a los de H274 salvo el renglón de encabezado nuevo.
+- Inconstitucionalidad (e11ddbb y 56.0): mismo κ y mismas cuentas, con n 5.244 contra 5.245.
+- Brazo A de `kappa_sjconsulta_posiciones.py`: el `csjn_casos.csv` del commit de H221 (8185ef7) da las 194 filas de cambios publicadas con la v47.14 y el brazo A de H235 (2.478 fallos, κ 0,9598). Con el 56.0 el archivo de cambios sale igual al de H274.
+- Los intervalos cambian en el cuarto decimal (posiciones [0,9817; 0,9925] contra [0,9813; 0,9926] de H274) porque el bootstrap toma los fallos en otro orden.
+
+Dos diferencias, las dos de una sola página. En el cache los sumarios sin análisis no tienen id_fallo y quedaban en un solo grupo, que tomaba el tomo y la página de su primer sumario. Por eso en la cobertura un fallo de 2006-2014 pasa de `sj_sin_votos` a `sin_par_en_sj` y en inconstitucionalidad la tabla tiene un fallo menos.
+
+La columna `fallos_sj_misma_pagina` de la tabla cuenta también los sumarios sin análisis y daría 41 exclusiones en lugar de 21. Los κ cuentan solo las filas `fallo` de cada página, como el cache.
+
+### H269-02 — Los scripts
+
+- `sjconsulta_publicada.py` 0.1, nuevo: lectura de la tabla para los κ.
+- `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5 y `kappa_inconstitucionalidad.py` 0.4 leen la tabla por defecto. `kappa_sjconsulta.py` sigue leyendo el cache con `--cache` y los de disposición e inconstitucionalidad con `--sj`; el de posiciones lee solo la tabla. Todos escriben la versión del parser y la fuente en el encabezado de sus archivos, aceptan `--salida` y anotan la huella solo cuando escriben en `output/validacion/`.
+- `sjconsulta_manifest.csv` describe el cache y solo se reescribe con `--cache`. Con la tabla, su sha256 va en el encabezado de `kappa_sjconsulta.csv`.
+- `kappas_vigentes.py` 0.2: la huella de esos cuatro κ suma las columnas de la tabla que usan, y los comandos para recalcularlos ya no piden el cache.
+- `comparar_fuentes_sjconsulta.py` 0.1, nuevo: corre los κ con las dos fuentes en carpetas temporales y lista lo que difiere fuera de los intervalos. Se corre en el disco del operador, que tiene el cache.
+- La función kappa queda la de cada script; la pasa al módulo común quien hace la mejora 9.
+
+La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como 187 fallos (H224), es hoy de 21 (20 extraordinarios y 1 ordinario).
+
+### H269 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Pendiente del operador:** correr `comparar_fuentes_sjconsulta.py` en su disco antes de fusionar.
+- **Versiones:** `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5, `kappa_inconstitucionalidad.py` 0.4, `kappas_vigentes.py` 0.2, `sjconsulta_publicada.py` 0.1, `comparar_fuentes_sjconsulta.py` 0.1, CODEBOOK 21.3.
+
+**Commits:** 1.
+
+## H269 — Adenda: el κ del módulo común y el parser 56.2 (2026-12-28)
+
+- Entraron en main H275 (parser 56.1) y H273 (parser 56.2, `scripts/pipeline/comunes.py`). La rama trae main por merge.
+- Los cinco κ contra sjconsulta toman kappa de `comunes.py` y se borran las tres copias que tenían (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_via_sjconsulta.py`). Recalculados con el parser 56.2, los cinco archivos dan los mismos números; cambian el encabezado y la versión anotada en `kappa_huellas.csv`, con las mismas huellas.
+- CODEBOOK §9.1 dice parser v56.2 (H269). La versión 21.3 de este trabajo pasa a 21.5, porque H275 y H273 tomaron la 21.3 y la 21.4.
+- **Versiones:** `kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5, CODEBOOK 21.5.
+
+**Commits:** 1 (el merge de main, con este cambio).
+
+## H269 — Adenda: el comparador en Windows (2026-12-28)
+
+- En el disco del operador (Windows, Python 3.14) `comparar_fuentes_sjconsulta.py` 0.1 se cayó en el paso 4 de 7. La salida del hijo a un caño va en cp1252, que no tiene "κ", y el padre la leía como UTF-8; el error terminó en un TypeError al mostrarla.
+- `comparar_fuentes_sjconsulta.py` 0.2: los hijos corren con `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8`, su salida se lee con errors="replace" y la propia sale en UTF-8. Trabaja en `output/_tmp_comparar_sjconsulta/` (ignorada por git) con una marca por paso: si se corta, la corrida siguiente saltea lo hecho con el mismo commit, la misma versión del parser y los mismos argumentos; `--de-nuevo` corre todo. Probado acá forzando cp1252 en la salida.
+
+## H269 — Adenda: H270 en main (2026-12-28)
+
+- H270 (parser 57.0, columna `date_iso`) entró antes y tomó la versión 22.0 del CODEBOOK. La de este cambio pasa a 22.1. `kappas_vigentes.py` da los cinco κ vigentes con el parser 57.0: las columnas que usan no cambiaron.
+- Recalculados con el parser 57.0, los cinco κ dan los mismos números. README, CODEBOOK §9.1 y el README de Dataverse dicen v57.0.

@@ -1,4 +1,4 @@
-# generado 2026-12-28T04:05Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.5 · cruce_sjconsulta v0.9 · boot 2000 seed 42
+# generado 2026-12-28T05:28Z · κ del parser (correcciones de B198 deshechas) · parser v57.0 · fuente tabla publicada csjn_sjconsulta_fallos.csv sha256 2a06aeebf24a · kappa_sjconsulta v0.7 · cruce_sjconsulta v0.9 · boot 2000 seed 42
 anio,sj,corpus,n
 2006,mayoria,mayoria,195
 2006,voto,voto,30
@@ -30,8 +30,8 @@ anio,sj,corpus,n
 2011,disidencia,disidencia,7
 2011,disid_parcial,disid_parcial,2
 2014,mayoria,mayoria,117
-2014,voto,voto,17
 2014,disidencia,disidencia,17
+2014,voto,voto,17
 2014,disid_parcial,disid_parcial,2
 2015,mayoria,mayoria,388
 2015,voto,voto,16

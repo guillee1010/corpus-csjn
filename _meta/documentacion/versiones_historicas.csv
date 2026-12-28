@@ -21,21 +21,16 @@ CODEBOOK.md,parser,45.0,The one distributed with parser v45.0 up to H236,manifes
 CODEBOOK.md,parser,46.1,"Since parser v46.1 (H243, decision D30)",desde cuándo is_full_bench se mide por período
 CODEBOOK.md,parser,46.1,"(since parser v46.1, H243)",desde cuándo existe titulares_ausentes
 CODEBOOK.md,parser,46.1,period-aware since parser v46.1,desde cuándo is_full_bench se mide por período
-_meta/dataverse/README.md,parser,46.1,"parser v46.1 does not change positions, panels or outcomes",la v46.1 no cambió posiciones
 CODEBOOK.md,parser,18.15,simple random sample with a fixed seed over parser v18.15,parser con el que se sorteó la muestra de 300 (M19)
 CODEBOOK.md,parser,46.1,with parser v46.1 both rows counted,las dos entradas eran fallo hasta la v46.1
 CODEBOOK.md,parser,45.0,first computed at parser v45.0,primera corrida del cruce con sjconsulta (H235)
-_meta/dataverse/README.md,parser,45.0,"Since parser v45.0, parser v46.1",las cifras del cruce se calcularon antes con la v45.0
 README.md,generar_manifiesto,1.10,desde la v1.10 se niega,desde qué versión se niega a sellar con CRLF (H237)
 CODEBOOK.md,generar_manifiesto,1.10,earlier than v1.10,manifiestos sellados antes del candado de fin de línea (H237)
 CODEBOOK.md,construir_catalogo,1.05,since `construir_catalogo.py` v1.05,desde qué versión escribe con fin de línea Unix (H237)
-README.md,parser,47.0,Cifras sobre parser v47.0,cruce con sjconsulta calculado con la v47.0 (H244-07); la v47.1 no cambia posiciones ni paneles
 CODEBOOK.md,parser,47.0,Since parser v47.0 two of the 300,desde qué versión dos entradas de la muestra son sumarios (H244-06)
-CODEBOOK.md,parser,47.0,Figures as of parser v47.0 (H244,cruce con sjconsulta calculado con la v47.0 (H244-07)
 CODEBOOK.md,parser,47.0,"computed at parser v47.0, H244",titulares ausentes contra sjconsulta calculado con la v47.0 (H244-07)
 CODEBOOK.md,parser,47.0,parser v47.0 fixes the shifted start,historia de la versión 5.2 del CODEBOOK
 _meta/dataverse/README.md,parser,47.0,parser v47.0 · December 2026,texto de la V6 publicada; se actualiza con la próxima versión (M83)
-_meta/dataverse/README.md,parser,47.0,Figures computed at parser v47.0 (H244),texto de la V6 publicada
 _meta/dataverse/README.md,parser,47.0,computed at parser v47.0 (CODEBOOK,texto de la V6 publicada
 _meta/dataverse/README.md,parser,47.0,Version 6.0 is produced with parser v47.0,texto de la V6 publicada
 CODEBOOK.md,parser,47.1,parser v47.1 starts four rulings,historia de la versión 5.3 del CODEBOOK
@@ -66,7 +61,6 @@ CODEBOOK.md,parser,47.15,the schema; parser v47.15 publishes,historia de la vers
 CODEBOOK.md,parser,48.0,"New in parser v48.0 (H247, B179)",columna remision_en_texto (H247)
 CODEBOOK.md,parser,48.0,since parser v48.0 the sentence is in `remision_en_texto`.,§11 item 14 (H247)
 CODEBOOK.md,parser,49.0,"Since parser v49.0 (H248, B215)",por_ello_text con todos los puntos (H248)
-CODEBOOK.md,parser,49.0,and parser v49.0 (H248) for the other rows,§9.1 κ calculados en H248
 CODEBOOK.md,parser,49.0,the schema; parser v49.0 publishes,historia de la versión 5.19 del CODEBOOK
 CODEBOOK.md,parser,49.0,"Up to parser v49.0, 94 rulings",dictamen_presente (H250)
 CODEBOOK.md,parser,49.1,**Counts up to parser v49.1 also,word_count con sumarios (H250)
@@ -95,6 +89,5 @@ CODEBOOK.md,parser,56.0,"(B214, B155; parser v56.0, H267)","límite conocido 7, 
 CODEBOOK.md,parser,56.0,at parser v56.0 four rows went from,cuándo cuatro filas de tipo_voto_sep pasaron de D a indeterminado (H267)
 CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 dejó de tener is_full_bench vacío (H267)
 CODEBOOK.md,parser,56.0,the κ against sjconsulta are recomputed on parser v56.0,versión del parser sobre la que H274 recalculó los κ; los datos que leen no cambian en la v56.1 (H275)
-CODEBOOK.md,parser,56.0,Figures as of parser v56.0 (H274;,versión del parser con que se calcularon los κ contra sjconsulta; kappas_vigentes compara los datos y siguen vigentes en la v56.1 (H275)
 CODEBOOK.md,kappa_confiabilidad,0.2,`kappa_confiabilidad.py` (v0.2),desde cuándo cuenta solo las filas que son fallo (H244); la 0.3 (H273) toma kappa de comunes.py con el mismo cálculo
 CODEBOOK.md,parser,56.1,"Since parser v56.1 (H275, B223) the lines of a vote title",desde cuándo los títulos de voto no son zona firma (H275)

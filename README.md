@@ -57,9 +57,9 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Queja | 4.914 | 94,6 % | **0,891** |
 | Vía del recurso | 3.836 | 96,5 % | **0,933** |
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
-| Norma declarada inconstitucional | 5.245 | 99,4 % | **0,898** |
+| Norma declarada inconstitucional | 5.244 | 99,4 % | **0,898** |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v57.0, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 
@@ -166,12 +166,14 @@ corpus-csjn/
 │   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.18)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
-│   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ
+│   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ, desde la tabla publicada
+│   │   ├── sjconsulta_publicada.py    ← lectura de la tabla publicada de SJ para los κ
+│   │   ├── comparar_fuentes_sjconsulta.py ← los κ contra SJ con el cache y con la tabla publicada, lado a lado
 │   │   ├── kappa_inconstitucionalidad.py ← κ de la inconstitucionalidad contra SJ
 │   │   ├── kappa_via_sjconsulta.py    ← κ de vía, queja y originaria contra SJ, solo con archivos versionados
 │   │   ├── kappa_disposicion_via_sj.py ← κ de disposición, mérito, vía y queja contra SJ
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300
-│   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente
+│   │   ├── kappa_sjconsulta_posiciones.py ← κ de posiciones contra SJ sobre el csjn_casos.csv vigente y cambios desde H221
 │   │   ├── validar_full_bench_sjconsulta.py ← is_full_bench y titulares_ausentes contra SJ
 │   │   ├── sjconsulta_sin_funcionarios.py ← tabla de SJ por fallo sin los datos de quienes la cargan, y prueba de que no se pierde nada más
 │   │   ├── check_m55_quorum.py · validar_m68.py ← candados de quórum (M55) y de encabezado × posición (M68)
