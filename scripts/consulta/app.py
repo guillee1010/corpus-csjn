@@ -14,16 +14,19 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.5"  # H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.6"  # H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import json
-import math
 import os
 import re
 import urllib.request
 from pathlib import Path
 
 import pandas as pd
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+from comunes import wilson  # noqa: E402
 
 REPO = "guillee1010/corpus-csjn"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
@@ -88,14 +91,6 @@ def cargar():
                              ("m71", "m71_baseline.csv", "output/validacion")]}
     manifiesto["_deuda"] = deuda
     return casos, manifiesto
-
-
-def wilson(k, n, z=1.96):
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return c - h, c + h
 
 
 def _pct_ic(k, n):

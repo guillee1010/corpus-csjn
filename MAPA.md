@@ -8,7 +8,7 @@ script ni adivinar el orden.
 y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
-de normas citadas, insumo de `derivar_materia` v6.1.
+de normas citadas, insumo de `derivar_materia` v6.2.
 **Actualizado H244 (dic-2026):** entradas que el mapa no nombraba, leídas en el código
 (`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
 `_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
@@ -175,6 +175,10 @@ importan: `admision` y `via` toman `norm` de `disposicion`; y `derivar_recursos.
 importa los cuatro (`disposicion`, `via_recurso`, `admisibilidad`,
 `causa_inadmisibilidad`), trayéndose su `__version__`. La etapa con I/O es
 `derivar_recursos`; los clasificadores son su lógica.
+
+### comunes.py — funciones compartidas (H273)
+
+Sin `__main__` ni CSV propio. Tiene una sola versión de tres funciones que antes estaban copiadas: `unir_cortes` (la palabra cortada con guion a fin de renglón), `kappa` (κ de Cohen) y `wilson` (intervalo de confianza). La importan `parser.py`, `clasificador_causa.py`, `clasificador_disposicion.py` (y con su `norm`, `clasificador_admision` y `clasificador_via`), `derivar_materia.py` y `derivar_dictamen.py` (y con su `limpiar`, `derivar_inconstitucionalidad`), además de scripts de validación y de la consulta, que suman `scripts/pipeline/` a `sys.path`. Test: `scripts/tests/test_comunes.py`.
 
 ### parser_editorial.py — librería del parser (CSV eliminado, M35)
 

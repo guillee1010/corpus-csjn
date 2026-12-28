@@ -22988,3 +22988,48 @@ En 22 fallos de los tomos 340 a 348 el voto de mayoría empieza con "Considerand
 - `output/parser/csjn_casos_zonas.csv` — 138.120 segmentos.
 
 **Commits:** 1 (parser 56.1, `csjn_casos_zonas.csv` con su golden y el sello, CODEBOOK 21.3, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H273 — Adenda: módulo común para la unión de palabras, el κ y el intervalo de Wilson (2026-12-28)
+
+**Objetivo:** la mejora 9 de la auditoría del 27/12, con la regla de 338:724 que la auditoría pide en el mismo ciclo. Medida sobre el parser 56.0 y `derivar_dictamen` 1.1 (PR 110, fusionado); antes de fusionar entraron H274 y H275 (parser 56.1, que tomó también el código B225), así que esta va como parser 56.2 y deuda B226, y la cadena se volvió a correr sobre la 56.1.
+
+### H273-04 — Lo que había
+
+- Unión de palabras cortadas, seis versiones con tres reglas. `parser._unhyphenate` y `clasificador_causa._unhyphenate`, iguales: letra, guion o guion blando, espacio, letra o cifra. `clasificador_disposicion.norm` y `derivar_materia` (dos usos): la misma, más borrar el guion blando suelto. `derivar_dictamen.limpiar`, que usa también `derivar_inconstitucionalidad`: letra, guion o guion blando, espacio o nada, minúscula. La auditoría contó cinco y no vio la de `derivar_materia`. Aparte quedan `extraer_epilogos._deshifenar` y `derivar_partes._deshifenar`, que a propósito unen solo el guion blando (en el pie el guion común separa entidades, H160), y `votos_tomo_335_336.py`, de validación, que trabaja sobre los renglones.
+- Medido sobre `csjn_casos_textos.csv` (por_ello, considerandos y dictamen): la regla de `derivar_dictamen` pega 2.841 guiones sin espacio ("decreto-ley" 1.138 veces, "co-demandada", "lógico-jurídica"); la del parser y los clasificadores pega 9.108 guiones con espacio seguidos de mayúscula o cifra ("I- La" 489, "II- Contra" 314, "activida- 7 des", "ex- Banco"). La continuación de una palabra cortada va en minúscula.
+- κ de Cohen, seis versiones: `kappa_sjconsulta`, `kappa_via_sjconsulta`, `kappa_disposicion_via_sj`, `kappa_confiabilidad`, `estadisticas/validacion/analizar_validacion.py` y `fresca_n380/comparar.py`. Sobre 20.000 tablas al azar dan lo mismo hasta 4,4e-16. Con una sola categoría tres dan 1, una None, una nan y `kappa_via_sjconsulta` se cae. El orden de retorno es (acuerdo, κ) en tres y (κ, acuerdo) en dos.
+- Intervalo de Wilson, cuatro versiones: la app de consulta, `analisis.py`, `analizar_validacion.py` y `analizar_validacion_M20.py`. La de la app no contempla n = 0 (no se llega, porque `_pct_ic` divide antes) y la de la app y la de `analisis.py` dan extremos de -1e-17 en 216 de 180.000 pares.
+
+### H273-05 — Qué cambia
+
+- `scripts/pipeline/comunes.py` 1.0, nuevo. `unir_cortes`: guion o guion blando, espacio, minúscula (con acentos y ü), y borra el guion blando suelto. `kappa(pares)`: lista de pares, Counter o dict; devuelve `Kappa(kappa, acuerdo, n)`; `kappa` None sin casos o con una sola categoría. `wilson(k, n, z=1.96)`: (nan, nan) con n = 0 y extremos acotados a [0, 1]. Está en `scripts/pipeline/` porque la cadena lo importa sin tocar `sys.path` y esa carpeta va entera al paquete de Dataverse. Test nuevo `scripts/tests/test_comunes.py`, 14 casos.
+- Lo toman `parser.py` 56.2 (`_unhyphenate` es `unir_cortes`, con el mismo nombre por sus unas treinta llamadas y `check_votos_embebidos.py`), `clasificador_causa.py` 0.10, `clasificador_disposicion.py` 1.22, `derivar_materia.py` 6.2, `derivar_dictamen.py` 1.2, `kappa_confiabilidad.py` 0.3, `analizar_validacion_M20.py` 1.1 (con su Z), `estadisticas/validacion/analizar_validacion.py` 1.2, `scripts/consulta/app.py` 0.6 y `analisis.py` 0.4.
+- `derivar_inconstitucionalidad.py` 2.1. Con la unión nueva, "decreto-ley 1285/58" conserva el guion y la regla de leyes provinciales de hasta cuatro cifras leía "ley 1285" y pasaba 338_p724 a provincial. La regla ya no lee la ley que sigue a "decreto-" o "decretos-" (los decretos-leyes provinciales están en `RE_PROVINCIAL`). 338_p724 queda nacional.
+- No se tocan los cuatro scripts de κ contra sjconsulta ni `kappa_via_sjconsulta`, que trabajó en paralelo H274 (PR 112, fusionado antes que este) y siguen con su propio `kappa`; pasarlos a `comunes.py` queda para ese frente. Tampoco `fresca_n380/comparar.py`, que está congelado.
+
+### H273-06 — Resultado
+
+- `correr_pipeline.py --consciente`: diez de los trece CSV iguales, los cinco del parser incluidos. Tres celdas cambian.
+  - 332_p2250 `inconst_frase`: "decretosleyes 7290/67" pasa a "decretos-leyes 7290/67".
+  - 338_p724 `inconst_frase`: "decretoley 1285/58" pasa a "decreto-ley 1285/58". `inconst_nivel` sigue nacional.
+  - 339_p658 `causa_inadmisibilidad`: de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. Leído: la Corte desestima la queja y remite al dictamen en la cuestión de competencia; el capítulo II del dictamen dice que "las decisiones en materia de competencia no constituyen fallos definitivos en los términos del artículo 14 de la ley 48" y el III opina que la queja debe desestimarse. La unión vieja pegaba "-II- Es" y el clasificador no encontraba el capítulo de la opinión. Adjudicado con el operador antes del regolden.
+- La auditoría contó cuatro frases. Las otras dos, 338_p1084 ("importado- determina") y 347_p552 ("Estado Nacional- es la autoridad"), son cierres de inciso con guion y quedan en B226 (H273-07).
+- Clave ciega M20: `build_m20.py` da el mismo archivo con este cambio y sin él (sobre main, commit 174afeb). Ese archivo difiere en 35 filas del `M20_clave_parser_n300.csv` versionado, que no se regenera desde la H181 (parser v33.0); la diferencia es anterior a este cambio y la clave versionada no se toca. `kappa_confiabilidad.py` da el mismo `kappa_resultados_parte.csv` que el publicado. `analizar_validacion_M20.py` y las siete tablas de la consulta, iguales. `analizar_validacion.py`, igual salvo "no definido" en lugar de "nan" en queja_resultado (n = 1); el orden de los empates de su tabla de valores ya cambiaba de una corrida a otra por la semilla del hash, sin relación con este cambio.
+- `--regolden` congeló los trece CSV y re-selló el manifiesto. `CODEBOOK.md` a 21.4 con `actualizar_codebook.py --subir` (21.2 y 21.3 las tomaron H274 y H275, que entraron antes); README, MAPA y las tablas de `_meta/documentacion/` al día.
+
+### H273-07 — Deuda nueva B226
+
+En los `.md` el corte de palabra va al final del renglón y el guion que cierra un inciso va en medio. El parser junta los renglones antes de unir los cortes y en el texto unido las dos cosas se escriben igual. Hay 11.854 guiones en medio del renglón seguidos de minúscula (casi todos en los tomos 337 a 349) y 189.790 a fin de renglón. En una muestra de 40 de los tomos 338 a 349 los 40 eran cierres de inciso. El arreglo de fondo es unir renglón por renglón antes de juntar; no se diseñó.
+
+### H273 — Estado final (adenda)
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
+- **Versiones:** `parser.py` 56.2, `clasificador_causa.py` 0.10, `clasificador_disposicion.py` 1.22, `derivar_materia.py` 6.2, `derivar_dictamen.py` 1.2, `derivar_inconstitucionalidad.py` 2.1, `comunes.py` 1.0. `CODEBOOK.md` 21.4.
+- **Golden y sello:** trece CSV congelados con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Deuda:** nueva B226.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos_recursos.csv` — 5.894 filas, una celda cambia.
+- `output/parser/csjn_casos_inconstitucionalidad.csv` — 157 filas, dos celdas cambian.
+
+**Commits:** 1 (comunes.py y su test, los scripts que lo toman, la regla de 338:724, los dos CSV con su golden y el sello, B226, CODEBOOK 21.4, README, MAPA, tablas de documentación, CHANGELOG y BITACORA).

@@ -96,4 +96,5 @@ CODEBOOK.md,parser,56.0,at parser v56.0 four rows went from,cuándo cuatro filas
 CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 dejó de tener is_full_bench vacío (H267)
 CODEBOOK.md,parser,56.0,the κ against sjconsulta are recomputed on parser v56.0,versión del parser sobre la que H274 recalculó los κ; los datos que leen no cambian en la v56.1 (H275)
 CODEBOOK.md,parser,56.0,Figures as of parser v56.0 (H274;,versión del parser con que se calcularon los κ contra sjconsulta; kappas_vigentes compara los datos y siguen vigentes en la v56.1 (H275)
-CODEBOOK.md,parser,56.1,"Since parser v56.1 (H275, B223) the lines of a vote title",desde cuándo el título de un voto no es zona firma (H275)
+CODEBOOK.md,kappa_confiabilidad,0.2,`kappa_confiabilidad.py` (v0.2),desde cuándo cuenta solo las filas que son fallo (H244); la 0.3 (H273) toma kappa de comunes.py con el mismo cálculo
+CODEBOOK.md,parser,56.1,"Since parser v56.1 (H275, B223) the lines of a vote title",desde cuándo los títulos de voto no son zona firma (H275)
