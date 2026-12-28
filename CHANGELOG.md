@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H277 (2026-12-28)
+
+- Acordadas de la CSJN a `.md`. `scripts/auxiliares/medir_acordadas.py` 0.1 y `scripts/auxiliares/convertir_acordadas.py` 0.2, nuevos, de uso manual y fuera de la cadena. No cambia ningún CSV, el sello ni `corpus/`.
+- Medición de las 4.694 acordadas (1863–2026): 3.839 escaneos sin texto, 402 escaneos con OCR, 351 con texto propio y 102 sin texto ni imagen.
+- Conversión en el disco del operador: 3.099 con `.md` (35 con calidad baja) y 1.595 manuscritas sin `.md`, 0 errores. Los `.md` quedan en `scripts/diagnostico/acordadas/md/`, que git ignora.
+- `scripts/auxiliares/README.md` suma las dos herramientas.
+
 ## H276 (2026-12-28)
 
 - `parser.py` 57.1→57.2 (mejora 4 de la auditoría del 27/12): los 46 archivos de tomo se procesan en varios procesos a la vez, tantos como núcleos tenga la máquina. `--procesos N` fija la cantidad y `--procesos 1` los procesa uno detrás del otro, como antes. Los cinco CSV del parser salen iguales byte por byte. En el clon de trabajo (cuatro núcleos), el parser pasa de 104 s a 33 s y la cadena completa de unos 160 s a 97 s.

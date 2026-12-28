@@ -23246,3 +23246,44 @@ Clon de trabajo, cuatro núcleos. Los trece CSV iguales al golden en las cuatro 
 | `correr_pipeline.py` completo | 106,0 s | 83,2 s |
 
 **Commits:** 1 (correr_pipeline 1.10, check_regresion 2.5, correr_candados 0.13, test, README, MAPA, CHANGELOG y BITACORA).
+
+## H277 — Las acordadas de la CSJN a .md (2026-12-28)
+
+**Objetivo:** decidir, midiendo, cuáles de las 4.694 acordadas bajadas con `descargar_acordadas.py` (PR 104) se pueden pasar a `.md` y con qué receta, y pasarlas.
+
+### H277-01 — Medición
+
+`scripts/auxiliares/medir_acordadas.py` 0.1, solo lectura, corrido en el disco del operador (92 s). Por archivo: páginas, caracteres por página, texto invisible, cobertura y resolución de la imagen mayor, productor y proporción de palabras comunes del castellano.
+
+- 3.839 escaneos sin texto: todo lo anterior a 2000, casi todo del mismo programa de escaneo, en 1 bit y unos 125 dpi.
+- 402 escaneos con el OCR de la Corte (2005–2026, casi todos de 2010 a 2019).
+- 351 con texto propio (2003–2026).
+- 102 sin texto ni imagen grande: escaneos en tiras o texto dibujado (2003–2022).
+
+### H277-02 — Pruebas de métodos
+
+Sobre una muestra de 47 archivos por década y clase (semilla 20261228) y 14 más de 1961 a 1967, bajados del respaldo del operador en Google Drive.
+
+- Manuscritas hasta 1964 en la muestra; desde 1965, a máquina. El OCR de las manuscritas da basura.
+- Texto propio: la receta de los tomos (`pdf_to_md_v2.py`) deja entre 26 % y 65 % de renglones de una sola palabra; la extracción directa de PyMuPDF ordenada por posición, entre 1 % y 11 %. PyMuPDF 2.3 separa mejor las palabras que 1.27.2.3 (encabezados pegados en 1.27). Decisión del operador: la mejor versión aunque no sea la de los tomos, en un entorno aparte.
+- OCR: Tesseract en castellano. El modelo `spa` de tessdata_best (sha256 e2c1ffda…ab2c) rinde igual o algo mejor que el rápido; psm 3 mejor que psm 6. El OCR de la Corte sale palabra por palabra y con el orden cambiado, así que esas también pasan por Tesseract.
+
+### H277-03 — Conversión
+
+`scripts/auxiliares/convertir_acordadas.py`. La 0.1 corrió entera en el disco del operador (7 h 03 min, 19 hilos, Tesseract 5.5.0): 3.087 `.md`, 1.606 sin `.md`, 1 sin texto, 0 errores. Las diferencias con lo previsto, medidas sobre `conversion.csv` y vistas una por una:
+
+- 3 de 1965 sin `.md`: manuscritas. Bien afuera.
+- 12 de 1976 a 1983 sin `.md`: copias a máquina desvaídas, confianza entre 41 y 54. Mal afuera.
+- 2 de 1955 y 1963 con `.md`: manuscritas con confianza 55,3 y 56,3. Mal adentro.
+- 1 de 2003 sin `.md`: escaneo a 600 dpi leído a 400; a esa resolución Tesseract perdía texto (8 palabras contra 253 a 300 dpi). Afectaba a los escaneos de más de 300 dpi.
+- 1 de 2020 sin texto: el PDF trae texto con la codificación rota (66 % de caracteres de control).
+
+La confianza sola no separa las desvaídas a máquina de las manuscritas, y tampoco la proporción de palabras del diccionario ni el alto de las palabras. Hasta 1965 las acordadas a máquina dieron 79,5 o más y las manuscritas 56,3 o menos; desde 1966 no hay manuscritas. La 0.2: hasta 1965, sin `.md` si la confianza da menos de 65; desde 1966, todas a `.md`, con `calidad: baja` y estado `md_confianza_baja` si da menos de 65; tope de 300 dpi; texto roto a OCR; `--rehacer-02` rehace solo lo que cambia. Corrida en el disco del operador: 92 archivos rehechos.
+
+### H277 — Estado final
+
+- **Acordadas:** 3.099 con `.md` (35 con calidad baja), 1.595 manuscritas sin `.md`, 0 errores. En `scripts/diagnostico/acordadas/md/`, fuera del repositorio. Publicarlas es una decisión aparte.
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `medir_acordadas.py` 0.1 y `convertir_acordadas.py` 0.2, nuevos.
+
+**Commits:** 1.
