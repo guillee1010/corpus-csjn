@@ -220,6 +220,25 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B161 — Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
 - B168 — Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
 - B155 — Bleed de epílogo dentro de `firma_raw` (~157 casos) — CERRADO H267 · cierre H267 · DEUDA_CERRADA.md
+- B021 — `detectar_fin_real` corta corto en último del tomo — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B023 — Fin del dictamen pisa el FALLO DE LA CORTE — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B024 — Sumarios editoriales no segmentados contaminan `wc_mayoria` — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B044 — Apertura espuria de span voto sobre header de voto arrastrado del previo — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B048 — `detectar_fin_real` tiene dos modos de falla independientes — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B057 — Dictamen consume "FALLO DE LA CORTE SUPREMA" y cuerpo de mayoría cae en catch_all — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B061 — RE_DISID_HDR / RE_VOTO_HDR no matchean headers multi-línea — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B097 — Voto de Argibay cortado en display (zona voto mal delimitada) — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- M17 — Revalidar validaciones de cola previas sobre tomos con volúmenes solapados — CERRADO H271 · cierre H271 · DEUDA_CERRADA.md
+- B050 — `detectar_firma_mayoria` puede absorber líneas del epílogo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B053 — Parser reimplementa lógica de segmentación del auditor — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B040 — Auditor emite spans de fallos previos arrastrados — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B049 — Detector de carátula del auditor falla en carátulas partidas — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B051 — Último voto/disidencia extendido hasta el fin del bloque absorbe epílogo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B052 — `detectar_caratula` del auditor: carátula partida entre catch_all y span carátula — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- B056 — Apertura de mayoría no detectada cuando hay residuo antes de "FALLO DE LA CORTE SUPREMA" — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- VIS001 — Clasificación robusta de catch_all_inicio en auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- VIS002 — Tipificación de epílogo como span propio en auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
+- VIS003 — Soporte de rango en --pagina de auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -4056,6 +4075,1219 @@ Ninguno registrado.
 **Fix aplicado (H267, parser 56.0):** `collect_firma_lines` frena en el primer renglón que no puede ser de una firma (`_renglon_fuera_de_firma`, el mismo predicado que abre el pie en el zonificador, B214). Resultado: `firma_raw` se acorta en 100 fallos y en los 100 la firma nueva es el comienzo exacto de la vieja; `jueces_desconocidos` lleno pasa de 153 a 58, y los 58 que quedan son pedazos de firmas verdaderas que la tabla de jueces no lee (conjueces, "SU VOTO"); 348_p1553 deja de contar como juez al letrado Belluscio (`n_jueces` 5 a 4, `is_full_bench` de vacío a 0). Ningún otro fallo cambia `jueces`, `posiciones` ni `voting_pattern`.
 **Estado del fix:** aplicado.
 **Referencias cruzadas:** B153, B154, B117 (familia epílogo), B148. H191.
+
+### B021 — `detectar_fin_real` corta corto en último del tomo — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Los 19 últimos de tomo tienen la firma entera (v56.0).
+
+Encabezado del archivo `deuda/B021.md` al cierre:
+
+- codigo: B021
+- titulo: "`detectar_fin_real` corta corto en último del tomo"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H014, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Un testigo (349_p306); los 19 últimos de tomo nunca se auditaron. **Control sobre el código o los datos (v45.0).** 349_p306 hoy con 3 jueces (el tribunal de 2026) y status ok_cortado_en_indice.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B021 — `detectar_fin_real` corta corto en último del tomo
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** F003 (BITACORA sesión H014).
+**Causa raíz:** no diagnosticada al nivel de mecanismo. La cascada corta
+antes de incluir la segunda línea de la firma cuando es último del tomo.
+**Diagnóstico / evidencia:** caso testigo Sivaslian (`349_p306`), pierde
+segunda línea de firma. Status `ok_cortado_en_indice` (= fix de B004).
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Validador propuesto:** auditar los 19 casos con status
+`ok_cortado_en_indice` (uno por tomo) y verificar si pierden segunda
+línea de firma o algún elemento estructural. Plan.
+**Estado del fix:** no diseñado. Probable relación con B019 (mismo
+dominio: cascada `detectar_fin_real`).
+**Referencias cruzadas:** F003. Sin §X.Y en PIPELINE. Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Los 19 fallos con status ok_cortado_en_indice, uno por tomo, tienen la firma entera con su segunda línea. 349_p306 termina en “Ricardo Luis / Lorenzetti.” y le sigue el epílogo. Cero casos con el defecto.
+
+### B023 — Fin del dictamen pisa el FALLO DE LA CORTE — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Ningún dictamen contiene el FALLO DE LA CORTE SUPREMA y ningún fallo con dictamen queda sin apertura (v56.0).
+
+Encabezado del archivo `deuda/B023.md` al cierre:
+
+- codigo: B023
+- titulo: "Fin del dictamen pisa el FALLO DE LA CORTE"
+- estado: "diseñada"
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H014, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** El arreglo es el que ya tiene el auditor; la migración al parser nunca se hizo ni se re-midió.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B023 — Fin del dictamen pisa el FALLO DE LA CORTE
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** F005 (BITACORA sesión H014).
+**Causa raíz:** mismo patrón del bug interno del auditor (ya fixeado en
+el auditor durante H014, sesión 8/5). Cuando el dictamen no termina con
+"Buenos Aires, fecha." en línea propia, la heurística del parser
+confunde la fecha del fallo con cierre del dictamen.
+**Diagnóstico / evidencia:** detectado durante construcción del auditor
+en H014. Cuantificación agregada no realizada.
+**Estado de verificación:** `confirmado_caso_testigo` (al menos los casos
+de la muestra inicial de H014).
+**Validador propuesto:** el fix ya validado en el auditor es directamente
+aplicable. Validar en muestra de N=10 antes de migrar.
+**Estado del fix:** diseñado (mismo fix del auditor). Migración al parser
+pendiente.
+**Referencias cruzadas:** F005. Sin §X.Y en PIPELINE. Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Ningún tramo de zona dictamen contiene el renglón FALLO DE LA CORTE SUPREMA y no hay ningún fallo con dictamen y sin apertura. Quedan 8 dictámenes que terminan en un renglón suelto “Autos y Vistos” que el tomo imprime fuera de lugar (333_p762, 338_p697, 339_p1834, 340_p1294, 341_p39, 344_p1235, 333_p1729, 339_p1223), de 2 a 4 palabras por fallo. No justifican deuda propia.
+
+### B024 — Sumarios editoriales no segmentados contaminan `wc_mayoria` — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Arreglo de H250 vigente; el resto (encabezados de página, 1,71 % de wc_mayoria) pasa a B104.
+
+Encabezado del archivo `deuda/B024.md` al cierre:
+
+- codigo: B024
+- titulo: "Sumarios editoriales no segmentados contaminan `wc_mayoria`"
+- estado: en_validacion
+- componente: parser
+- variables: [wc_mayoria]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "1.325.063 palabras de sumarios en 3.941 entradas, 18,5 % de wc_mayoria"
+- magnitud_parser: v49.1
+- magnitud_sesion: H250
+- sesiones: [H013, H014, H051, H055, H250, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Su campo dice parcialmente mitigado por el zonificador (H051, H055); falta el detector de sumarios sin link.
+
+#### Intentos descartados
+
+| Sesión | Qué se probó | Por qué se descartó | Relato |
+|---|---|---|---|
+| H051 | Check de cuatro marcadores (sin fecha ni vistos) en la integración del zonificador con sumario_editorial | 40 candidatos y 40 regresiones. Hay fallos reales sin apertura por page sharing | BITACORA H051 (H051-04) |
+
+#### Entrada
+
+##### B024 — Sumarios editoriales no segmentados contaminan `wc_mayoria`
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** F006 (BITACORA sesión H014).
+Equivalente al motivo original de H013.
+**Causa raíz:** el parser no separa sumarios editoriales del cuerpo del
+fallo. Los sumarios quedan incluidos en `wc_mayoria` inflando el conteo.
+**Diagnóstico / evidencia:** sistemático en casos auditados con sumarios
+editoriales pre-fallo (caso Lavrentiev `349_p28` entre otros).
+**Estado de verificación:** `confirmado_caso_testigo`. Magnitud agregada
+no cuantificada.
+**Validador propuesto:** el detector v17 de `sumario_con_link` (§4.4.g
+PIPELINE) cubre 164 casos con link. Falta detector para sumarios sin link
+(formato editorial más viejo). Diseñar detector de "sumario sin link"
+análogo. Plan.
+**Estado del fix:** parcialmente mitigado. H051 implementó el zonificador
+que clasifica sumarios editoriales como zona propia (34 `sumario_editorial`
+reclasificados). H055 implementó `residuo_caso_anterior` que excluye
+arrastre del word_count (−1,055,756 wc). El impacto cuantitativo en
+`wc_mayoria` está sustancialmente reducido. Residual: sumarios dentro del
+bloque entre carátula y apertura del fallo que no son residuo del caso
+anterior.
+**Referencias cruzadas:** F006. H013. H051, H055. PIPELINE §4.4.g (cubre
+solo sumarios con link). Sin ID histórico.
+
+**H250, primera medición (v49.1).** En los 3.536 fallos sin votos separados `wc_mayoria` suma 3.711.890 palabras. La zona `sumario` aporta 603.879 (16,3 %). Lo que queda entre apertura, cuerpo, dispositivo y firma suma 2.978.626 (80,2 %), y el resto son sobre todo encabezados de página. `residuo_caso_anterior` ya está excluido desde H055. Es una estimación: B190 dice que la zona `sumario` no es confiable, así que antes de restarla hay que ver qué hay adentro.
+
+**H250, fix aplicado (parser 49.2, OK del operador después del PoC).** `wc_mayoria` y `word_count` no cuentan las líneas de zona `sumario` anteriores a la apertura de la sentencia (o al primer tramo de cuerpo o dispositivo, si no hay apertura). La zona `sumario` posterior no se toca, porque ahí B190 mezcla texto de la Corte.
+
+**Por qué importaba.** El editor imprime sumarios todos los años. En los tomos 329 a 334 el parser los marcaba `sumario` y los contaba; desde el 337 marcaba la mayor parte `residuo_caso_anterior` y los descontaba. El desvío iba de 35 % en el tomo 329 a 2 % en el 338, así que torcía cualquier comparación entre años. Mediana por fallo antes y después: 329 551 y 216, 334 1.019 y 744, 338 1.000 y 1.000, 344 1.034 y 674, 348 821 y 658, todos 706 y 436.
+
+**Validación.** Cadena entera comparada contra la v49.1: cambian solo `wc_mayoria` y `word_count`, en `csjn_casos.csv` y la copia de `csjn_casos_votos.csv`. De los 7.170 tramos descontados, 53 tienen giros de sentencia; leídos 16, ninguno es de la Corte (sumarios y dos pasajes que parecen del dictamen). Total de `wc_mayoria` 7.143.994 a 5.818.931.
+
+**Resto:** los encabezados de página se siguen contando, cerca del 4 %.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El arreglo de H250 sigue vigente. En los 3.532 fallos sin votos separados, 504.835 palabras de sumarios anteriores a la apertura quedan fuera de wc_mayoria. Lo que resta son los encabezados de página dentro de la mayoría, 52.784 palabras, el 1,71 % de wc_mayoria en esos fallos. Ese resto pasa a B104, que es la deuda de los encabezados de página dentro del texto.
+
+### B044 — Apertura espuria de span voto sobre header de voto arrastrado del previo — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: 332_p244 sin voto espurio; 0 zonas voto_separado antes de la apertura en el corpus (v56.0).
+
+Encabezado del archivo `deuda/B044.md` al cierre:
+
+- codigo: B044
+- titulo: "Apertura espuria de span voto sobre header de voto arrastrado del previo"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H022, H023, H024, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Mecanismo verificado en H024 sobre un parser anterior; depende de B022.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B044 — Apertura espuria de span voto sobre header de voto arrastrado del previo
+
+**Componente:** parser.
+**Origen / fuente del diagnóstico:** H022 §3.2 propuso B044 (mecanismo
+M5). H024 verifica contra `.md` crudo, corrige etiología y refina
+causa raíz.
+**Causa raíz:** composición de dos defectos acoplados:
+
+1. **B022 V2b al inicio del bloque:** el bloque arrastra del caso
+   anterior un **voto unipersonal completo** (header
+   `Voto del señor ministro doctor don X` + `Autos y Vistos:` +
+   cuerpo del voto + firma simple), ~10 líneas. Variante caracterizada
+   en H024 al verificar `332_p244`.
+2. **Falta de guardia espacial en parser.py 1513-1552:** el loop
+   principal de `procesar_archivo` arranca en `k=0` y recorre todo
+   el bloque sin restringir a "después de la apertura del caso
+   actual". `RE_VOTO_HDR` (parser.py 142) se evalúa sobre cada línea
+   del bloque, incluyendo las que están antes de `apertura_rel` o
+   antes de la carátula del caso. La protección de `en_dictamen`
+   (1518-1529) sólo cubre matches dentro del dictamen detectado, no
+   matches en el rango pre-apertura.
+
+Cuando el header de voto arrastrado matchea `RE_VOTO_HDR`, el parser
+lo agrega a `marcadores_votos` (línea 1543) como voto del caso
+actual. Después, `extraer_textos_votos` (parser.py 559-582) toma el
+rango desde el match espurio hasta el siguiente marcador, produciendo
+un span voto que envuelve todo lo que hay en el medio: carátula +
+sumarios + dictamen + cuerpo del caso + firma colegiada de la
+mayoría.
+
+**Diagnóstico / evidencia:** caso testigo verificado byte por byte
+en H024:
+- `332_p244` (Fernández c/ Fed. Asoc. Católicas). Bloque
+  `LibroVol332.1.md` líneas 9536-9713 (178 líneas).
+  - L3-L12 arrastre de voto unipersonal de Petracchi sobre causa de
+    competencia previa (Santa Fe vs Civil 26 sobre quiebra). L3
+    `"Voto del señor ministro"` + L4
+    `"doctor don Enrique Santiago Petracchi"` + L12
+    `"Enrique Santiago Petracchi."` (firma simple).
+  - L13-L14 carátula real `ELVA GRACIELA FERNANDEZ c/ FEDERACION de
+    ASOCIACIONES / CATOLICAS de EMPLEADAS ASOCIACION CIVIL`.
+  - L62 apertura real del FALLO del Fernández.
+  - L117 `"Voto de los señores ministros doctores"` (voto legítimo
+    Petracchi-Zaffaroni "según su voto").
+  - L166 `"Voto del señor ministro"` (voto legítimo Maqueda "según
+    su voto").
+  - Producción: `n_votos=3` (uno espurio L3 + dos legítimos L117/L166).
+  - Span voto espurio resultante: L3 a L117 = 114 líneas (cuadra con
+    cifra reportada por H022), envolviendo carátula + sumarios +
+    dictamen del Procurador + cuerpo plenario del Fernández + firma
+    colegiada de la mayoría.
+
+**Etiología corregida respecto de H022:** H022 propuso que el match
+espurio venía de "una sentencia per saltum vieja del propio caso".
+Verificación contra `.md` muestra que es **arrastre del caso
+anterior**, no per saltum del propio caso. El mecanismo subyacente
+H022 acertó correctamente (`RE_VOTO_HDR` matchea header que no
+pertenece al caso actual), pero la etiología debe leerse como
+B022 V2b, no como per saltum.
+
+**Estado de verificación:** `confirmado_mecanismo`. Causa raíz en
+código + un testigo verificado byte por byte del `.md` y del CSV.
+**Validador propuesto:** corrida sobre corpus completo del filtro
+`invariante_disjuncion=False AND n_votos >= 1`. En la muestra H022
+sólo `332_p244` cumple. Cuantificación esperada baja pero daño por
+caso muy alto (span voto envuelve cuerpo entero del fallo y contamina
+`wc_voto`, `voting_pattern`, conteos de jueces, etc.). Plan.
+**Estado del fix:** no diseñado. Dos vías independientes:
+- **Vía A (estructural, vía B045):** fijar la frontera catalográfica
+  elimina el arrastre. Sin arrastre, sin header espurio. B044
+  desaparece sin necesidad de tocar el loop de votos.
+- **Vía B (guardia espacial en parser.py 1513-1552):** introducir
+  `if k < apertura_rel: continue` (o equivalente con `idx_caratula`)
+  antes de aplicar `RE_VOTO_HDR`/`RE_DISID_HDR`/`RE_DICT_HDR`. Cubre
+  una familia de bugs análogos sobre otros detectores estructurales
+  además de B044.
+
+La vía A es estructuralmente preferible (cierra B022/B025/B044
+simultáneamente). La vía B es complementaria (cubre matches espurios
+de regex estructural en otros escenarios donde no haya arrastre).
+**Interacciones con otros bugs:**
+- **B045** (causa raíz arquitectónica): si se elimina el arrastre,
+  desaparece B044.
+- **B022 V2b** (mecanismo intermedio).
+- **B040** (auditor): mismo mecanismo en el auditor. H022 §3.2 lo
+  predijo correctamente. B044 lo extiende al parser.
+**Referencias cruzadas:** H022 §3.2 (propuesta original, reformulada
+H024). H023 (lección metodológica). H024 sección M5 (verificación y
+corrección). B045, B022, B040. PIPELINE §4.4.k (loop principal).
+Sin ID histórico.
+
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** 332_p244 sale con 7 jueces, patrón segun_su_voto y dos votos según su voto (Petracchi y Zaffaroni en el mismo encabezado, Maqueda), sin el voto espurio de L3. En los 5.894 casos no hay ninguna zona voto_separado antes de la apertura de la sentencia.
+
+### B048 — `detectar_fin_real` tiene dos modos de falla independientes — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Modo A y modo B dan 0 en los 5.894 casos (v56.0).
+
+Encabezado del archivo `deuda/B048.md` al cierre:
+
+- codigo: B048
+- titulo: "`detectar_fin_real` tiene dos modos de falla independientes"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H026, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Medido sobre una muestra de 80 casos en H026; después cambiaron las pistas de fin (B069, B070, B074, B147) y no se re-midió.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B048 — `detectar_fin_real` tiene dos modos de falla independientes
+
+**Componente:** parser (`parser.py`) — función `detectar_fin_real` y
+heurísticas relacionadas.
+**Origen / fuente del diagnóstico:** H026 (auditoría `--random 80`
+del 2026-05-16).
+**Causa raíz:** `detectar_fin_real` falla sistemáticamente de dos
+maneras distintas en la muestra:
+
+- **Modo A — corta a mitad de oración del considerando.** La línea
+  declarada como fin del fallo cae dentro del cuerpo del considerando,
+  no en el cierre dispositivo ni en la firma. Aparece en 25 de 62
+  catch_all iniciales (40,3 % de la muestra). Síntoma: el catch_all
+  inicial del N+1 comienza con minúscula (continuación de oración).
+  Hipótesis de causa raíz: pista de fin que matchea texto del cuerpo
+  (falso positivo de `pista_fin`), o regex de cierre con anclaje
+  demasiado laxo.
+
+- **Modo B — corta antes del cierre dispositivo.** La línea declarada
+  como fin cae antes del "Por ello" o equivalente. Aparece en 10 de
+  62 catch_all iniciales (16,1 % de la muestra). Síntoma: el catch_all
+  inicial del N+1 comienza con "Por ello", "Por lo expuesto" o "Por
+  lo tanto". Hipótesis de causa raíz: `RE_CONSIDERANDO` o equivalente
+  fallando en variantes léxicas del cierre dispositivo.
+
+**Diagnóstico / evidencia:**
+
+- 35 de 62 catch_all iniciales (56,4 %) en la muestra `--random 80`
+  son modo A o modo B combinados. En más de la mitad del corpus
+  `detectar_fin_real` corta sustancialmente antes del cierre real.
+- Casos testigo modo A: `330_p4129`, `340_p658`, `329_p1501`,
+  `330_p3758`, `348_p756`, `332_p274`, `347_p257`, `346_p537`,
+  `332_p1346`, `330_p2574`, `347_p785`, `331_p2784`, entre otros.
+- Casos testigo modo B: `329_p4577`, `329_p3890`, `330_p1564`,
+  `330_p4129`, `340_p658`, `340_p1294`, `338_p1347`, `339_p490`,
+  `343_p140`, `347_p614`, `331_p530`, `349_p28`.
+
+**Estado de verificación:** `confirmado_cuantificado` (muestra n=80).
+Causa raíz a diagnosticar para cada modo.
+
+**Validador propuesto:** diagnóstico dirigido sobre 3-5 casos testigo
+por modo, trazando línea por línea qué decide el corte en
+`detectar_fin_real`. Una vez identificada la causa raíz, fix dirigido
++ re-corrida `--random 80` para validar la reducción del catch_all
+inicial.
+
+**Estado del fix:** no diseñado. Bloqueado por diagnóstico fino de
+causa raíz.
+
+**Interacciones con otros bugs:** B048 es subdiagnóstico técnico del
+mecanismo de B045 manifestación B. Mientras B045 documenta el síntoma
+arquitectónico (frontera mal puesta, arrastre observable), B048
+identifica los modos específicos de falla del componente que produce
+el síntoma. Pueden coexistir: B045 sigue siendo el cuadro causal
+unificado; B048 detalla los modos del parser cuya corrección
+contribuye a reducir B045. La corrección de B048 NO resuelve por sí
+sola B045: queda el componente "epílogo arrastrado" (B047, 25,8 % de
+la muestra) y el componente "carátula no detectada" (B049, 12,9 %).
+
+**Referencias cruzadas:** B045 (síntoma arquitectónico), B047
+(componente arquitectónico complementario), B049 (componente del
+auditor complementario). BITACORA H026 sección "Fase D — análisis
+empírico del catch_all". Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Se revisó, en los 5.894 casos, el tramo entre el linea_fin_real de cada fallo y el comienzo de lo propio del siguiente. Ninguno empieza en minúscula (modo A), ninguno trae un “Por ello” o “Por lo expuesto” (modo B) y ninguno trae un renglón de firma con dos jueces. Los dos modos dan 0. Las pistas de fin cambiaron desde la muestra de H026 (B069, B070, B074, B147, B019, B206, B207, B212).
+
+### B057 — Dictamen consume "FALLO DE LA CORTE SUPREMA" y cuerpo de mayoría cae en catch_all — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: 333_p1257 con wc_mayoria 217; ningún dictamen contiene la apertura (v56.0).
+
+Encabezado del archivo `deuda/B057.md` al cierre:
+
+- codigo: B057
+- titulo: "Dictamen consume \"FALLO DE LA CORTE SUPREMA\" y cuerpo de mayoría cae en catch_all"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H032, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Un testigo (333_p1257) visto en el auditor. **Control sobre el código o los datos (v45.0).** 333_p1257 se publica con 6 jueces y patrón disidencia.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B057 — Dictamen consume "FALLO DE LA CORTE SUPREMA" y cuerpo de mayoría cae en catch_all
+**Componente:** parser / auditor.
+**Origen:** sesión H032, análisis de `333_p1257`.
+**Causa raíz:** cuando el dictamen es largo y termina con la firma
+de la Procuradora justo antes de "FALLO DE LA CORTE SUPREMA",
+el span del dictamen incluye esa línea. `detectar_apertura_mayoria`
+busca después del dictamen y no encuentra nada — el cuerpo ya fue
+consumido. Resultado: cuerpo_mayoria cae en catch_all como dos
+spans separados ("Vistos los autos" y "Considerando").
+**Diagnóstico / evidencia:** `333_p1257` (El Trébol S.A.): dictamen
+(18880–19064, 185 líneas) incluye "FALLO DE LA CORTE SUPREMA" y
+"Buenos Aires, 3 de agosto de 2010". Catch_all tiene "Vistos los
+autos" (19065–19069) y "Considerando" (19073–19083).
+**Impacto:** wc_mayoria=0, cuerpo del fallo no extraído, datos de
+votación potencialmente incorrectos.
+**Estado de verificación:** confirmado_caso_testigo.
+**Fix propuesto:** en `detectar_dictamen()`, establecer como límite
+fin del dictamen la línea inmediatamente anterior a "FALLO DE LA
+CORTE SUPREMA" cuando este patrón aparece dentro del bloque del
+dictamen. Requiere validación con M06 antes de implementar.
+**Estado del fix:** no diseñado.
+**Referencias:** H032, B056.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** 333_p1257 sale con apertura, wc_mayoria 217, 6 jueces y patrón disidencia. Ningún tramo de zona dictamen del corpus contiene el renglón FALLO DE LA CORTE SUPREMA (misma medición que B023).
+
+### B061 — RE_DISID_HDR / RE_VOTO_HDR no matchean headers multi-línea — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: 510 de 518 encabezados partidos caen en voto_separado; los 7 restantes son B020; 0 firma_raw con encabezado (v56.0).
+
+Encabezado del archivo `deuda/B061.md` al cierre:
+
+- codigo: B061
+- titulo: "RE_DISID_HDR / RE_VOTO_HDR no matchean headers multi-línea"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H042, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Impacto bajo después de B055; familia de B168 (clase E, corte de línea) y B184 (cerrado H226). Sin re-medir.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B061 — RE_DISID_HDR / RE_VOTO_HDR no matchean headers multi-línea
+**Componente:** parser.
+**Origen:** sesión H042, auditoría de regresiones B055.
+**Causa raíz:** `RE_DISID_HDR` requiere `^Disidencia\s+...Señor` en la
+misma línea. En el MD los headers están frecuentemente partidos:
+```
+DISIDENCIA PARCIAL DEL
+SEÑOR MINISTRO DOCTOR DON CARLOS S. FAYT
+```
+"DISIDENCIA PARCIAL DEL" solo no matchea → el break en `collect_firma_lines`
+no se activa. Idem para `RE_VOTO_HDR` con "Voto del Señor\nMinistro...".
+**Impacto:** bajo post-B055 (la guarda de texto acumulado cubre estos
+casos como segunda línea de defensa). Sin la guarda, el parser comería
+el header y el texto de la disidencia/voto como parte de firma_raw.
+**Fix propuesto:** comparar heurísticas con el auditor (`auditar_fallo.py`).
+Posible: matchear solo "^Disidencia" o "^Voto del?" sin exigir "Señor"
+en la misma línea.
+**Estado de verificación:** confirmado_en_auditoria (múltiples casos en H042).
+**Estado del fix:** no diseñado.
+**Referencias:** H042.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** En el corpus hay 518 encabezados de voto o disidencia partidos en dos renglones (el primero termina en DEL, DE LA, SEÑOR o similar). 510 caen en zona voto_separado. 7 están en residuo_caso_anterior de fallos que se solapan con el anterior (329_p1930, 329_p4804, 330_p224, 347_p43), que es B020, y 1 fuera de todo bloque. Ningún firma_raw trae un encabezado de voto o disidencia.
+
+### B097 — Voto de Argibay cortado en display (zona voto mal delimitada) — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: La disidencia de Argibay en 331_p466 está entera (v56.0).
+
+Encabezado del archivo `deuda/B097.md` al cierre:
+
+- codigo: B097
+- titulo: "Voto de Argibay cortado en display (zona voto mal delimitada)"
+- estado: abierta
+- componente: parser
+- variables: [texto_voto, wc_voto]
+- toca_tesis: "si"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H075, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Un testigo (331_p466). **Control sobre el código o los datos (v45.0).** La disidencia de Argibay en 331_p466 se publica hoy con wc_voto 118; no leí el tomo para saber si está entera.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B097 — Voto de Argibay cortado en display (zona voto mal delimitada)
+
+**Componente:** parser (zonificador).
+**Origen / fuente del diagnóstico:** H075, spot-check 331_p466 post-fix.
+**Causa raíz:** la disidencia de Argibay aparece contada correctamente
+(disidencia) pero el span del voto está truncado: "Disidencia de la señora"
+como zona de voto separado, "ministra doctora doña Carmen M. Argibay" como
+firma. El contenido del voto no se captura completo en la zona.
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Estado del fix:** no diseñado.
+**Referencias cruzadas:** H075.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El texto_voto de Argibay en 331_p466 (en disidencia) va de “Disidencia de la señora ministra doctora doña Carmen M. Argibay” a “Carmen M. Argibay.”, 55 palabras, entero. Lleva adentro un encabezado de página, que es B104.
+
+### M17 — Revalidar validaciones de cola previas sobre tomos con volúmenes solapados — CERRADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: No queda ninguna lectura identificada sin revalidar; el resto es hipotético.
+
+Encabezado del archivo `deuda/M17.md` al cierre:
+
+- codigo: M17
+- titulo: "Revalidar validaciones de cola previas sobre tomos con volúmenes solapados"
+- estado: parcial
+- componente: validacion
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H092, H093, H094, H095, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Saneada para los 10 FUERA_DE_TERMINO (H095); el resto de las validaciones a ojo previas a extraer_caso v2.0 no se revisó.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### M17 — Revalidar validaciones de cola previas sobre tomos con volúmenes solapados
+
+**Origen:** H094 (B102). El bug de volumen equivocado de `extraer_caso.py` <v2.0 pudo contaminar validaciones a ojo de la cola hechas con la herramienta antes del fix, no solo la de H094. Si en H092/H093 (p.ej. FUERA_DE_TERMINO) se validó algún hit de un tomo partido (329, 334, 338, 343, 344, 345…) leyendo el volumen equivocado, el veredicto podría estar mal.
+**Regla / acción:** revalidar con `extraer_caso.py` v2.0 (que ancla por `source_file`) cualquier hit de cola eyeballeado pre-v2.0 cuyo tomo tenga más de un volumen. No urgente: los conteos de producción no dependen de la herramienta; es saneamiento de la evidencia de validación.
+**Estado:** parcialmente saneado (H095). Los 10 `FUERA_DE_TERMINO` (todos en tomos partidos) se revalidaron por chequeo de ancla única intra-tomo desde el CSV (no por re-extracción): los 10 tienen ancla de considerando única dentro del tomo → el glob+ancla pre-v2.0 resolvía el volumen correcto, sin contaminación B102. Los 12 «delta» de SENTENCIA_DEFINITIVA/FUNDAMENTACION ya se habían leído con v2.0 en H094, y los 44 VISIBLE se triaron con v2.0 en H095. Residual: cualquier hit de cola eyeballeado pre-v2.0 que no se haya re-tocado, si reapareciera.
+**Referencias cruzadas:** H094. B102. M15. H095.
+
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** No quedó ninguna lectura a ojo identificada sin revalidar con extraer_caso v2.0. El resto que nombra la entrada es hipotético y no se puede medir. Si aparece una lectura vieja, se revalida en el momento.
+
+### B050 — `detectar_firma_mayoria` puede absorber líneas del epílogo — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: La firma del auditor no trae rótulos de epílogo en ninguno de los 5.737 fallos; la hipótesis da 0.
+
+Encabezado del archivo `deuda/B050.md` al cierre:
+
+- codigo: B050
+- titulo: "`detectar_firma_mayoria` puede absorber líneas del epílogo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H027, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Hipótesis por lectura de código; acoplado a B047.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B050 — `detectar_firma_mayoria` puede absorber líneas del epílogo
+
+**Componente:** auditor (`auditar_fallo.py`) — función
+`detectar_firma_mayoria` (línea 835), línea 890 en particular.
+**Origen / fuente del diagnóstico:** H027 (lectura de código + revisión
+de `JUECES_CONOCIDOS` importado de `parser.py`).
+**Causa raíz:** el loop de extensión del span de firma (líneas
+876-893) acepta como continuación de firma cualquier línea que sea
+(a) corta (≤100 chars) y (b) contenga un apellido de
+`JUECES_CONOCIDOS`. Ese set tiene 29 patrones, varios con apellidos
+comunes en castellano (Otero, Catania, Cavallo, Petrone, Hornos,
+Riggi, Mahiques, Figueroa, etc.). Cuando el epílogo del fallo
+contiene una línea corta que casualmente menciona un apellido del set
+— frecuente en "Recurso de queja interpuesto por X, representado por
+Dr. Y" o en "Tribunal de origen: ... — Dr. Z" — la línea se incorpora
+al span de firma. El cuerpo de mayoría y la firma quedan correctos en
+sus márgenes superiores, pero el span de firma se extiende
+inválidamente sobre el epílogo, "comiéndoselo" hacia adelante.
+
+**Diagnóstico / evidencia:** hipótesis no verificada empíricamente.
+Surgida por lectura del detector + inspección del contenido de
+`JUECES_CONOCIDOS`. Probabilidad alta por el cruce entre:
+- 14 conjueces explícitos en `JUECES_CONOCIDOS`, varios con apellidos
+  comunes.
+- 9 marcadores del epílogo (documentados en
+  `docs/GRAMATICA_DEL_FALLO.md`) que típicamente mencionan apellidos
+  de letrados, conjueces previos, integrantes de tribunales de
+  origen, etc.
+- Loop de extensión sin guarda contra esta interacción.
+
+**Validador propuesto:** sobre la corrida `--random 80` ya existente,
+contar casos donde el span `firma` reportado por el auditor incluye
+líneas que matchean al menos uno de los 9 marcadores del epílogo.
+Esos son los casos con contaminación. Cuantificación esperada:
+plausible que sea no despreciable (sin estimación numérica firme
+hasta correrlo).
+
+**Fix candidato (no diseñado):** en el loop de extensión, antes de
+aceptar una línea como continuación de firma por la regla "corta +
+contiene apellido conocido", descartar si la línea matchea alguno
+de los marcadores del epílogo. Esto introduce dependencia entre dos
+detectores que hoy son independientes (firma de mayoría vs epílogo);
+es síntoma de que la solución correcta es **implementar primero la
+producción `epilogo`** (B047) y entonces la firma extiende solo
+hasta el inicio del epílogo, sin necesidad de guardas explícitas.
+
+**Estado de verificación:** `hipotesis_no_verificada`.
+
+**Estado del fix:** no diseñado. Acoplado con B047.
+
+**Interacciones con otros bugs:** acoplamiento conceptual con B047
+(producción `epilogo` faltante). Independiente de B045/B048/B049. La
+contaminación opera dentro del bloque correcto del caso (no es
+arrastre desde el vecino).
+
+**Referencias cruzadas:** B047. BITACORA H027 Fase A continuación
+(hallazgo HN4). Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Se corrió el auditor sobre los 5.737 fallos. Ningún span firma del auditor trae rótulos de epílogo (recurso interpuesto por, tribunal de origen, representado por, profesionales intervinientes). La hipótesis da 0.
+
+### B053 — Parser reimplementa lógica de segmentación del auditor — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Superada por el zonificador del parser (H051); el auditor ya no reproduce el bloque del parser.
+
+Encabezado del archivo `deuda/B053.md` al cierre:
+
+- codigo: B053
+- titulo: "Parser reimplementa lógica de segmentación del auditor"
+- estado: abierta
+- componente: parser
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H030, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Observación de arquitectura de H030, anterior al zonificador del parser (H051); sin re-evaluar.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B053 — Parser reimplementa lógica de segmentación del auditor
+
+**Componente:** parser / auditor.
+**Origen:** sesión H030, observación durante auditoría postfix.
+**Causa raíz:** `segmentar_bloque()` del auditor (carátula, sumarios,
+dictamen, cuerpo_mayoria, firma, votos, disidencias) fue construida
+iterativamente con inspección humana y produce segmentación más
+confiable que la lógica paralela del parser productivo. El parser
+reimplementa las mismas heurísticas de forma más cruda, sin el
+refinamiento acumulado del auditor.
+**Diagnóstico / evidencia:** comparación visual en auditorías H030 —
+el auditor detecta correctamente secciones que el parser procesa
+como ruido (epílogo en catch_all, carátulas partidas, dictamenes
+embebidos).
+**Impacto:** todos los campos analíticos del CSV (`wc_mayoria`,
+`wc_votos`, `wc_considerando`, `firma_raw`, `dictamen_presente`)
+son menos confiables de lo que serían si el parser consumiera
+`segmentar_bloque()`.
+**Estado de verificación:** confirmado_caso_testigo.
+**Fix propuesto:** refactorizar `procesar_archivo` para que llame a
+`segmentar_bloque()` del auditor como fuente de segmentación, en lugar
+de reimplementar. Requiere mover `segmentar_bloque()` a un módulo
+compartido (`scripts/pipeline/segmentador.py`) e importarlo desde
+ambos. Cambio arquitectónico — requiere planificación cuidadosa y
+validación exhaustiva.
+**Estado del fix:** no diseñado.
+**Referencias:** H030.
+
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** La observación es anterior al zonificador (H051). Hoy el parser zonifica todo el bloque (6 filas de intersticio en 138.855) y es el auditor el que no reproduce su bloque. El auditor arranca en la línea del catálogo y no en la que fija el parser en 5.881 de 5.894 casos, deja más del 15 % del bloque como catch_all en 948 fallos y no encuentra el cuerpo de mayoría en 599 fallos en que el parser tiene apertura.
+
+### B040 — Auditor emite spans de fallos previos arrastrados — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que emitía como votos del fallo los encabezados del fallo anterior arrastrado (4 en 50). Hoy 329 fallos en el auditor, 0 en el parser. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/B040.md` al cierre:
+
+- codigo: B040
+- titulo: "Auditor emite spans de fallos previos arrastrados"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H014, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Del auditor; acoplado a B022.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B040 — Auditor emite spans de fallos previos arrastrados
+
+**Componente:** auditor.
+**Origen / fuente del diagnóstico:** F007 (BITACORA sesión H014, línea 370).
+**Causa raíz:** `detectar_votos_y_disidencias()` en `auditar_fallo.py` busca
+matches de `RE_VOTO_HDR` y `RE_DISID_HDR` en TODO el bloque. Cuando el
+bloque arrastra contenido del fallo previo (= B022, F004), los headers de
+voto/disidencia del previo matchean y se emiten como spans del actual.
+**Diagnóstico / evidencia:** 4 casos con disjunción rota en muestra de 50
+(BITACORA línea 368).
+**Estado de verificación:** `confirmado_caso_testigo`.
+**Validador propuesto:** corrida `--random 50` con detector de borde
+superior (análogo al de borde inferior, no implementado todavía). Plan.
+**Estado del fix:** no diseñado. Acoplado con B022 (mientras el parser
+arrastre fallo previo, el auditor va a heredarlo).
+**Referencias cruzadas:** F007. Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** En el auditor, 329 fallos empiezan con un span voto o disidencia antes de la carátula y 390 rompen la disjunción. En el parser hay 0 zonas voto_separado antes de la apertura (ver B044, cerrada en H271).
+
+### B049 — Detector de carátula del auditor falla en carátulas partidas — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que no encontraba la carátula partida en dos renglones (variante A arreglada en H028, B sin diagnóstico). Hoy 981 fallos sin carátula en el auditor. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/B049.md` al cierre:
+
+- codigo: B049
+- titulo: "Detector de carátula del auditor falla en carátulas partidas"
+- estado: parcial
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H026, H027, H028, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Var-A aplicado y validado (H028, 8 de 8 testigos); Var-B sin diagnosticar.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B049 — Detector de carátula del auditor falla en carátulas partidas
+
+**Componente:** auditor (`auditar_fallo.py`) — función
+`detectar_caratula` (línea 499).
+**Origen / fuente del diagnóstico:** H026 (auditoría `--random 80`
+del 2026-05-16). Causa raíz refinada por lectura de código en H027.
+Verificación empírica sobre 8 testigos y fix implementado en H028.
+**Causa raíz:** `detectar_caratula` retrocede exactamente una línea
+no-vacía no-header_pagina desde el primer header de sumario con `:`
+(Estrategia 1, líneas 548-556) o devuelve la línea previa al primer
+header de sumario (Estrategia 2, línea 571). No verifica si la línea
+encontrada es una carátula completa ni si es continuación de la
+línea anterior.
+
+Dos variantes de falla identificadas en Fase D2 (H028):
+
+- **Var-A (4 casos):** la carátula está partida en dos líneas por
+  salto de página editorial. El catch_all absorbe la primera línea
+  junto con el epílogo anterior; el detector retrocede una línea y
+  encuentra solo la segunda mitad (sin `c/`, `s/` ni `|`).
+  Casos auditados: 331_p1516, 344_p2665, 348_p751, 348_p1505.
+
+- **Var-B (1 caso):** la carátula detectada es la firma del caso
+  anterior al auditado — doble solapamiento hacia atrás.
+  Caso: 340_p1551.
+
+**Nota sobre IDs:** el auditor con `--pagina N` audita el caso que
+*termina* en página N (`fin_extendido_pag_compartida`), no el que
+empieza. Los IDs de H026 (331_p1519, 344_p2669, 348_p755, 348_p1511,
+340_p1554, 343_p988, 348_p1352, 348_p1277) son del parser (caso
+siguiente); los IDs auditados (caso anterior) son los listados arriba.
+343_p987 y 348_p1351 no presentaron falla. 348_p1351 es
+`sumario_con_link`, no aplica.
+
+**Diagnóstico / evidencia:**
+
+- 5/7 casos evaluables con carátula espuria (71 %).
+- Verificación de código: Estrategia 1 retrocede una sola línea
+  (auditar_fallo.py líneas 548-556). Sin verificación de formato
+  ni concatenación con línea anterior.
+- Señal disponible no usada: en Var-A la línea candidata no contiene
+  `c/`, `s/` ni `|`. La línea anterior sí tiene la primera parte.
+
+**Cruce con corpus productivo:** los 8 casos tienen `case_name_indice`
+correcto en `csjn_casos.csv`. B049 es bug del auditor únicamente.
+Corpus productivo sano.
+
+**Fix implementado (H028, Var-A):** en Estrategia 1 y Estrategia 2,
+si la candidata no tiene `c/`, `s/`, `|` y no termina en punto,
+se busca la línea anterior y se concatenan con manejo de silabación.
+Guardia sobre la línea anterior: no debe ser mes calendario solo
+(`ENERO`...`DICIEMBRE`), no debe empezar con `V.` o `v.`, no debe
+terminar en punto ni empezar en minúscula.
+Validación: seed 15052026, n=80. 7 mejoras, 0 regresiones.
+
+**Fix pendiente (Var-B):** requiere análisis separado. El ancla al
+último header de página antes del dictamen/apertura reduce el rango
+de búsqueda pero no resuelve si la firma del previo está dentro de
+esa ventana.
+
+**Estado de verificación:** `confirmado_cuantificado` (n=80 H026) +
+`verificado_testigos` (8/8 Fase D2 H028).
+
+**Estado del fix:** Var-A implementado y validado (commit H028).
+Var-B pendiente de diagnóstico.
+
+**Interacciones con otros bugs:** B049 es la cara dual interna de
+B045 manifestación B. B045 corre hacia adelante (N se come parte
+del N+1); B049 corre hacia atrás (detector de N+1 no encuentra ancla
+y devuelve material del N como carátula). Separable de B048 y B047
+en cuanto al fix, aunque los tres comparten origen estructural.
+
+**Referencias cruzadas:** B045, B047, B048. BITACORA H026 Fase D +
+H027 Fase A continuación + H028 Fase D2. Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El auditor no encuentra la carátula en 981 de 5.737 fallos. case_name_indice no depende del auditor.
+
+### B051 — Último voto/disidencia extendido hasta el fin del bloque absorbe epílogo — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que el último voto se extendía hasta el fin del bloque y se comía el epílogo. Confirmada en el auditor (2.165 fallos); en el parser es B214, arreglada en la v56.0. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/B051.md` al cierre:
+
+- codigo: B051
+- titulo: "Último voto/disidencia extendido hasta el fin del bloque absorbe epílogo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H027, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Por lectura de código; acoplado a B047.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B051 — Último voto/disidencia extendido hasta el fin del bloque absorbe epílogo
+
+**Componente:** auditor (`auditar_fallo.py`) — función
+`detectar_votos_y_disidencias` (línea 791), lógica de cierre del
+último span (línea 821).
+**Origen / fuente del diagnóstico:** H027 (lectura de código).
+**Causa raíz:** la función genera spans para cada voto o disidencia
+detectado; el span termina en `inicios[i+1] - 1` para todos menos
+el último, que termina en `len(bloque) - 1`. Cuando hay votos o
+disidencias en el fallo, **el epílogo cae por construcción dentro del
+span del último voto/disidencia**. El catch_all final no se dispara
+porque el voto ya cubre la cola.
+
+**Diagnóstico / evidencia:** hipótesis no verificada
+cuantitativamente. Confirmada por lectura del código (la línea 821
+es categórica: `k_fin = len(bloque) - 1`). Plausibilidad alta porque:
+- Es el mecanismo por el que un caso con votos disidentes nunca
+  produce catch_all final aunque tenga epílogo.
+- Explica parcialmente por qué la muestra `--random 80` mostró que el
+  catch_all final aparece solo en el 55,7 % de los casos: en los
+  fallos con votos disidentes, el epílogo está oculto dentro del
+  último voto, no en catch_all.
+
+**Validador propuesto:** sobre `--random 80` o sobre el corpus
+completo, partición de casos por (a) presencia de votos/disidencias,
+(b) presencia de catch_all final. La hipótesis predice que los
+casos con votos tienen catch_all final mucho menos frecuente que
+los casos sin votos. Adicionalmente, inspección manual de 5-10
+spans `voto` o `disidencia` de los más largos de la muestra para
+confirmar que sus últimas líneas son contenido editorial post-firma
+del voto (epílogo del caso), no contenido del razonamiento del
+ministro.
+
+**Fix candidato (no diseñado):** análogo a B050. La solución
+estructural es implementar la producción `epilogo` (B047) y entonces
+el último voto/disidencia termina antes del inicio del epílogo. Sin
+B047, el fix requiere recortar el span del último voto hacia atrás
+por marcadores del epílogo, introduciendo el mismo acoplamiento que
+discute B050.
+
+**Estado de verificación:** `confirmado_por_lectura_de_codigo`,
+cuantificación pendiente.
+
+**Estado del fix:** no diseñado. Acoplado con B047.
+
+**Interacciones con otros bugs:** B051 explica por qué el catch_all
+final está sub-representado en los casos con votos. Junto con B047
+(modelo sin producción epílogo) y B050 (firma de mayoría se extiende
+sobre epílogo), forma el cluster de **bugs del borde inferior
+interno** del fallo. Los tres se resuelven naturalmente al
+implementar la producción `epilogo` como span propio.
+
+**Referencias cruzadas:** B047, B050. BITACORA H027 Fase A
+continuación (hallazgo 8). Sin ID histórico.
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Confirmada en el auditor. Ningún fallo con votos tiene catch_all final, contra el 78 % de los fallos sin votos, y en 2.165 fallos el último span voto o disidencia trae rótulos de epílogo. En el parser el último voto termina donde empieza el epílogo desde la v47.15 (B210) y la frontera de la firma con el pie se rehízo en la v56.0 (B214).
+
+### B052 — `detectar_caratula` del auditor: carátula partida entre catch_all y span carátula — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que tomaba solo la mitad de una carátula partida (cosmético, PoC validado). Es la misma falla que B049. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/B052.md` al cierre:
+
+- codigo: B052
+- titulo: "`detectar_caratula` del auditor: carátula partida entre catch_all y span carátula"
+- estado: "diseñada"
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H030, H031, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Cosmético del auditor; PoC validado, falta integrarlo con B054.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B052 — `detectar_caratula` del auditor: carátula partida entre catch_all y span carátula
+
+**Componente:** auditor (cosmético — no afecta CSV).
+**Origen:** sesión H030, inspección auditoría postfix_fase_f_v2, caso `346_p885`.
+**Causa raíz (corregida en H031):** el refinador `refinar_inicio_por_titulo()`
+ancló correctamente en la primera línea de la carátula de Wang. El problema
+real es que `detectar_caratula()` del auditor toma solo la segunda mitad de
+la carátula como carátula porque la primera quedó en el catch_all inicial
+(zona de residuo del caso anterior). Cuando la carátula está partida en dos
+o más líneas por salto de página, `prev_no_header` se pisa en cada iteración
+y devuelve solo la línea más cercana al primer sumario.
+**Diagnóstico / evidencia:** `346_p885` (Wang, Dingjian): catch_all inicial
+contiene epílogo de Schenone + `WANG, DINGJIAN c/ EN - M INTERIOR OP y V – DNM`.
+El auditor detecta como carátula solo `s/ Recurso directo DNM`. Mismo patrón
+en `329_p9` (carátula en 3 líneas) y `329_p5` (carátula con `V.`).
+**Severidad:** cosmético. El dato correcto ya está en `nombres_indice` por
+definición del índice editorial. No afecta `case_name_indice` del CSV ni
+ningún campo analítico.
+**Fix propuesto:** usar el primer token de `nombres_indice` como límite
+dentro del catch_all anterior para identificar el inicio real de la carátula.
+Dependiente de B054 (separar catch_all anterior del posterior por posición).
+POC disponible en `scripts/auditoria/poc_b052v3.py` — 1 mejora, 0 regresiones
+sobre 11 casos testigo.
+**Estado del fix:** poc_validado. Pendiente integración con B054.
+**Referencias:** H030, H031, commit `27bf3d5`.
+
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Es la misma falla del auditor que B049 (carátula partida) y no toca ningún CSV.
+
+### B056 — Apertura de mayoría no detectada cuando hay residuo antes de "FALLO DE LA CORTE SUPREMA" — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que no detectaba el cuerpo de mayoría cuando hay residuo antes del FALLO DE LA CORTE SUPREMA (un testigo, bien en el CSV). Hoy 599 fallos en el auditor. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/B056.md` al cierre:
+
+- codigo: B056
+- titulo: "Apertura de mayoría no detectada cuando hay residuo antes de \"FALLO DE LA CORTE SUPREMA\""
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H032, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Diferencia entre el auditor y el parser en un caso. **Control sobre el código o los datos (v45.0).** 344_p1695 está bien en el CSV (5 jueces, disidencia); el problema era del auditor.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B056 — Apertura de mayoría no detectada cuando hay residuo antes de "FALLO DE LA CORTE SUPREMA"
+**Componente:** parser / auditor.
+**Origen:** sesión H032, análisis de `344_p1695`.
+**Causa raíz:** cuando el bloque comienza con residuo del caso
+anterior (catch_all_inicio), `detectar_apertura_mayoria` no
+encuentra "FALLO DE LA CORTE SUPREMA" / "Vistos los autos" en la
+posición esperada porque el rango de búsqueda queda contaminado
+por los spans previos o porque el residuo desplaza la posición
+relativa del indicador.
+**Diagnóstico / evidencia:** `344_p1695` (Corvalán c/ Intercórdoba):
+el parser CSV tiene firma correcta (5 jueces, disidencia), pero el
+auditor no detecta cuerpo_mayoria ni firma. El bug es del auditor,
+no afecta el CSV productivo en este caso.
+**Impacto en auditor:** cuerpo_mayoria y firma caen en catch_all,
+dificultando la inspección visual. No confirmado impacto en CSV.
+**Estado de verificación:** confirmado_caso_testigo (auditor).
+**Estado del fix:** no diseñado. Requiere análisis de
+`detectar_apertura_mayoria()` en auditar_fallo.py.
+**Referencias:** H032, B057.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El auditor no encuentra el cuerpo de mayoría en 599 fallos en que el parser tiene apertura, ni la firma en 478.
+
+### VIS001 — Clasificación robusta de catch_all_inicio en auditar_fallo — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que faltaba separar el catch_all inicial del final. El parser ya lo hace con las zonas residuo_caso_anterior y epilogo. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/VIS001.md` al cierre:
+
+- codigo: VIS001
+- titulo: "Clasificación robusta de catch_all_inicio en auditar_fallo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H031, H032, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Del auditor y el visor; sin diseño.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### VIS001 — Clasificación robusta de catch_all_inicio en auditar_fallo
+**Componente:** auditor (`auditar_fallo.py`).
+**Origen:** sesión H032.
+**Causa raíz:** el primer `catch_all` de cada caso es residuo del caso
+anterior (epílogo arrastrado, firma del fallo previo). Hoy se distingue
+en el visor por posición (termina antes del primer span semántico), pero
+esta heurística falla cuando hay una firma arrastrada al inicio del bloque
+que el parser detecta como span semántico, o cuando `caratula_rel` es
+None (casos sin carátula detectada).
+**Solución de fondo:** implementar la clasificación en `auditar_fallo.py`
+usando `caratula_rel` como referencia principal, con fallback al primer
+span semántico, y emitir tipos explícitos `catch_all_inicio` /
+`catch_all_fin` en lugar de `catch_all` genérico. Requiere análisis
+cuidadoso de casos con dos fallos cortos en la misma página y casos
+con firma arrastrada al inicio del bloque.
+**Estado de verificación:** identificado, no verificado exhaustivamente.
+**Estado del fix:** no diseñado. Workaround activo en visor (posicional).
+**Referencias:** H031 (B054), H032.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El parser ya separa el residuo inicial (zona residuo_caso_anterior) del pie (zona epilogo).
+
+### VIS002 — Tipificación de epílogo como span propio en auditar_fallo — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que faltaba tipificar el epílogo como span propio. El parser tiene zona epilogo desde H184 (B054). El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/VIS002.md` al cierre:
+
+- codigo: VIS002
+- titulo: "Tipificación de epílogo como span propio en auditar_fallo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H032, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Bloqueada por VIS001.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### VIS002 — Tipificación de epílogo como span propio en auditar_fallo
+**Componente:** auditor / parser.
+**Origen:** sesión H032 (referenciado desde B054).
+**Nota:** este ítem complementa B054. La clasificación `catch_all_fin`
+como `epilogo` requiere primero resolver VIS001 (distinguir inicio/fin
+de forma robusta). Una vez resuelto VIS001, el `catch_all_fin` con señal
+`Recurso .* interpuesto por` puede tipificarse como `epilogo`.
+**Estado del fix:** bloqueado por VIS001.
+**Referencias:** B054, H032.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** El parser tiene zona epilogo desde H184 (B054).
+
+### VIS003 — Soporte de rango en --pagina de auditar_fallo — DESCARTADO H271
+
+Cerrada en H271 con `generar_tablero_deuda.py cerrar`. Motivo: Auditor. Decía que faltaba aceptar rangos de páginas en --pagina. Sigue sin hacer. El auditor (auditar_fallo.py) no reproduce el bloque del parser. Arranca en la línea del catálogo en 5.881 de 5.894 casos y ninguna de estas fallas toca un CSV. Desde H244 se audita con el explorador v8.
+
+Encabezado del archivo `deuda/VIS003.md` al cierre:
+
+- codigo: VIS003
+- titulo: "Soporte de rango en --pagina de auditar_fallo"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "sin medir"
+- magnitud_parser:
+- magnitud_sesion:
+- sesiones: [H032, H271]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Pedido de la línea de comandos del auditor; sin diseño.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### VIS003 — Soporte de rango en --pagina de auditar_fallo
+**Componente:** auditor (`auditar_fallo.py`), CLI.
+**Origen:** sesión H032.
+**Causa raíz:** `--pagina` solo acepta lista comma-separated. Para
+auditar casos consecutivos hay que conocer las páginas válidas de
+antemano. Un rango `344-354` debería resolver automáticamente qué
+páginas de inicio existen en ese intervalo según el catálogo.
+**Fix propuesto:** en `_parse_paginas()`, detectar tokens con `-`,
+splitear en inicio/fin, filtrar contra `fallos_localizados.csv` las
+páginas válidas en ese rango. Sin cambios de lógica de auditoría.
+**Estado del fix:** no diseñado.
+**Referencias:** H032.
+---
+
+**H271, triage de las deudas sin verificar anteriores a H100 (parser v56.0).** Sigue sin hacer.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

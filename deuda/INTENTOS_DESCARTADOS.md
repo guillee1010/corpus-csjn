@@ -4,14 +4,13 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 105.
+Intentos registrados: 104.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
 | A001 | cerrada | H047 | Agregar “Así se decide” a RE_DISPOSITIVO_VARIANTES | El grep en el corpus dio un solo caso (342_p98). Impacto mínimo | BITACORA H047 (H047-01) |
 | [B018](B018.md) | abierta | H023 | Opción A de la matriz de siete opciones de fix: engrosar la lista de exclusión de tokens de la carátula | Es un paliativo. Carátulas como PROVINCIA DE BUENOS AIRES c/ Y.P.F. tienen todos los primeros tokens contaminados, así que el techo es bajo | Entrada de este archivo; BITACORA H023 |
 | B019 | cerrada | H223 | Ensanchar jueces_csjn.csv o hay_juez_conocido a apellidos solos | Por el radio sobre sus consumidores (zonificador, B148, frontera, A001, B169) | Entrada de B019 en DEUDA_CERRADA.md |
-| [B024](B024.md) | abierta | H051 | Check de cuatro marcadores (sin fecha ni vistos) en la integración del zonificador con sumario_editorial | 40 candidatos y 40 regresiones. Hay fallos reales sin apertura por page sharing | BITACORA H051 (H051-04) |
 | [B045](B045.md) | abierta | H025 | Hipótesis de que el auditor segmentaba mejor que el parser por tener mejor información | Se leyó el auditor y reusa por importación los regex y helpers de parser.py. La diferencia está en cómo procesan, no en qué reciben | BITACORA H025 |
 | [B045](B045.md) | abierta | H068 | Caminos A (alargar linea_fin en el cruzador unas 30 líneas), B (invertir el orden del fallback firma_actual) y C (semántica entre casos) para el arrastre del caso anterior | Se los dejó de lado al adoptarse en H069 el enfoque bidireccional que elige la firma más cercana a lfc. A tenía riesgo de cascada aguas abajo y B de romper fallos cortos con la firma en la página de inicio | Entrada de este archivo (opciones de fix H068 y fix parcial H069) |
 | [B045](B045.md) | abierta | H068 | POC de B081, un guard posicional en classify_outcome para el arrastre del art. 280 (15 casos) | Daba 15 cambios y 0 regresiones, pero no se aplicó. Quince casos no justifican un guard extra (REE) | Entrada de este archivo (Arrastre 280, H068); BITACORA H068 |
