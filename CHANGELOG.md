@@ -8,6 +8,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `scripts/tests/test_parser_en_paralelo.py`, nuevo: tres tomos chicos en paralelo contra uno detrás del otro, y un error dentro de un proceso vuelve sin colgar la corrida.
 - CODEBOOK 22.2→22.3, README y MAPA con la versión nueva. El sello cambia solo en la versión del parser.
 - Adenda: `correr_candados.py` 0.11→0.12. El avance de la regresión vuelve a contar los tomos del parser, que en paralelo los escribe con otro formato (el porcentaje quedaba en 0 % hasta los derivers). El renglón de avance se corta al ancho de la ventana.
+- Adenda: `correr_pipeline.py` 1.9→1.10 y `check_regresion.py` 2.4→2.5. Los derivers que no dependen entre sí corren a la vez (`correr_derivers`); las dependencias salen de los comandos de `etapas_cadena()`. Los trece CSV iguales byte por byte. La regresión pasa de 94 s a 71 s y el orquestador de 106 s a 83 s en el clon de trabajo. `--derivers-de-a-uno` los corre como antes. `correr_candados.py` 0.13 cuenta los derivers terminados. Test nuevo `test_derivers_en_paralelo.py`.
 
 ## H269 (2026-12-28)
 

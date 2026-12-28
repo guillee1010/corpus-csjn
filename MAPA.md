@@ -91,7 +91,7 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.9 desde H265), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.10 desde H276), que implementa
 este grafo:
 
 ```powershell
@@ -104,7 +104,7 @@ python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: c
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
-(`scripts/tests/check_regresion.py` v2.4: compara los trece CSV contra el golden. Corrido suelto,
+(`scripts/tests/check_regresion.py` v2.5: compara los trece CSV contra el golden. Corrido suelto,
 corre antes el parser y los ocho derivers en una carpeta temporal, con los mismos comandos del
 orquestador. Desde H265 el orquestador, que acaba de correr la cadena, le pasa `output/parser/`
 con `--carpeta` y la cadena no corre dos veces; en `--solo-derivers` sí la corre aparte, porque
@@ -128,6 +128,13 @@ procesos a la vez, tantos como núcleos tenga la máquina, y arma la salida en e
 siempre, así los cinco CSV salen iguales byte por byte. `--procesos N` fija la cantidad y
 `--procesos 1` los procesa uno detrás del otro, como antes, para comparar. El orquestador y
 `check_regresion.py` lo corren con la cantidad por defecto.
+
+**Los derivers a la vez** (H276, `correr_pipeline.py` v1.10, `check_regresion.py` v2.5): cada
+deriver arranca apenas terminaron los que escriben lo que lee, así los que no dependen entre sí
+corren a la vez (epílogos, normas y voces; después partes, materia y recursos; dictamen e
+inconstitucionalidad al final). Las dependencias salen de los comandos de `etapas_cadena()`, no
+de una lista aparte. Cada deriver escribe solo su CSV, así los trece salen iguales. Lo que imprime
+cada uno sale entero cuando termina. `--derivers-de-a-uno` los corre uno detrás del otro, como antes.
 
 **Corpus-drift** (H231): si hay `.md` en `corpus/` fuera del universo `source_file`,
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
