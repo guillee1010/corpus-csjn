@@ -20,6 +20,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 - `MAPA.md` nombra `_meta/jueces/correcciones_posiciones.csv` entre los insumos de `parser.py`. El encabezado de `kappa_confiabilidad.py` da el comando vigente. `scripts/auxiliares/README.md`, nuevo, con las herramientas de uso manual de esa carpeta. Sin cambio de datos.
 - Los cuatro tests de `scripts/tests` que no cargaban (M75, D20 opción a) andan de nuevo: rutas a `scripts/pipeline`, las dos pruebas de `pagina_fin` del catálogo, las del cruce reescritas contra `cruzar()` vigente y el clasificador importado de `parser.py`. Ninguna etapa cambia.
+- Diecisiete archivos de prueba de `scripts/diagnostico/` (H109 a H196) y los dos κ viejos de `output/validacion/` salen del repositorio y pasan a `archivo/` en el disco del operador. Deuda nueva B227 (rechazos por el 280 sin tipo B, 38 votos). Sin cambio de datos.
 
 ## H275 (2026-12-28)
 
