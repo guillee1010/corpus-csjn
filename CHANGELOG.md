@@ -7,6 +7,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `parser.py` 57.1→57.2 (mejora 4 de la auditoría del 27/12): los 46 archivos de tomo se procesan en varios procesos a la vez, tantos como núcleos tenga la máquina. `--procesos N` fija la cantidad y `--procesos 1` los procesa uno detrás del otro, como antes. Los cinco CSV del parser salen iguales byte por byte. En el clon de trabajo (cuatro núcleos), el parser pasa de 104 s a 33 s y la cadena completa de unos 160 s a 97 s.
 - `scripts/tests/test_parser_en_paralelo.py`, nuevo: tres tomos chicos en paralelo contra uno detrás del otro, y un error dentro de un proceso vuelve sin colgar la corrida.
 - CODEBOOK 22.2→22.3, README y MAPA con la versión nueva. El sello cambia solo en la versión del parser.
+- Adenda: `correr_candados.py` 0.11→0.12. El avance de la regresión vuelve a contar los tomos del parser, que en paralelo los escribe con otro formato (el porcentaje quedaba en 0 % hasta los derivers). El renglón de avance se corta al ancho de la ventana.
 
 ## H269 (2026-12-28)
 
