@@ -7,7 +7,12 @@ Para `punto_divergencia` se chequea coherencia general donde el ground
 truth lo especifica (Ejemplos 5 y 6: considerando 4 y 3 respectivamente).
 """
 
-from csjnv11 import clasificar_tipo_voto
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+
+# La función vivía en csjnv11.py, el parser viejo; hoy está en parser.py.
+from parser import clasificar_tipo_voto  # noqa: E402
 
 
 # ── Textos del ground truth ──────────────────────────────────────────────────
@@ -152,6 +157,10 @@ def main():
     return n_fail
 
 
+def test_ocho_ejemplos():
+    """Los ocho ejemplos del ground truth, como prueba de pytest."""
+    assert main() == 0
+
+
 if __name__ == "__main__":
-    import sys
     sys.exit(main())

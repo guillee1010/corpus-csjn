@@ -40,16 +40,16 @@ vacía en esos.
 
 Columnas en JSON (texto): votos_json, votos_ministro_json y normas_json. Las demás listas van unidas con " | ".
 
-Sin verificar: que las fechas de carga del sitio estén en hora universal (se pasan a hora de Argentina; si el
-sitio las guarda en hora local, la fecha puede quedar un día antes).
+Fechas de carga (v0.5): analisis_fecha_carga y analisis_fecha_modificacion salen de un número AAAAMMDDHHMM (o
+AAAAMMDD), que se publica como día, sin convertir la hora.
 
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_fallos_sjconsulta.py [--cache DIR] [--casos CSV]
 """
-__version__ = "0.4"  # M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
+__version__ = "0.5"  # H266 (M84): las fechas de carga del análisis se leen como AAAAMMDDHHMM o AAAAMMDD, que es como las manda el sitio (antes, como milisegundos: daban todas 1976 o 1970); un número con otra forma frena // 0.4 M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
 import argparse, csv, json, sys
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
@@ -61,7 +61,6 @@ import descargar_sjconsulta as ds  # noqa: E402  (fuente única de la lectura de
 
 CASOS = RAIZ / "output" / "parser" / "csjn_casos.csv"
 SALIDA = "fallos_sjconsulta.csv"
-HORA_AR = timezone(timedelta(hours=-3))
 
 COLUMNAS = [
     "tipo_registro", "id_fallo_sj", "id_analisis_sj", "id_documento_sj", "id_expediente_sj",
@@ -108,10 +107,16 @@ def une(xs):
         if x and x not in vistos: vistos.append(x)
     return " | ".join(vistos)
 
-def fecha(ms):
-    """Milisegundos desde 1970 → AAAA-MM-DD en hora de Argentina; vacío si no es un número."""
-    if isinstance(ms, bool) or not isinstance(ms, (int, float)): return ""
-    return datetime.fromtimestamp(ms / 1000, HORA_AR).strftime("%Y-%m-%d")
+def fecha(n):
+    """Fecha de carga del sitio → AAAA-MM-DD. El sitio la manda como un número que se lee AAAAMMDDHHMM
+    (201206030133 es el 3/6/2012 a la 01:33) y, en unos pocos registros, AAAAMMDD. Vacío si no hay dato.
+    Un número que no es una fecha en ninguna de las dos formas frena: publicarlo mal leído es lo que pasó
+    hasta la v0.4, que lo tomaba por milisegundos y daba 1976."""
+    if n is None: return ""
+    formato = {12: "%Y%m%d%H%M", 8: "%Y%m%d"}.get(len(str(n)))
+    if isinstance(n, bool) or not isinstance(n, int) or formato is None:
+        raise ValueError(f"fecha de carga con una forma que no se conoce: {n!r}")
+    return datetime.strptime(str(n), formato).strftime("%Y-%m-%d")
 
 def clave(tomo, pagina):
     return f"{tomo}_p{pagina}" if tomo and pagina else ""

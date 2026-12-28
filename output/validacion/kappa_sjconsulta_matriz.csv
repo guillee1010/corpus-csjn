@@ -1,18 +1,20 @@
-# generado 2026-12-26T05:27Z · κ del parser (correcciones de B198 deshechas) · kappa_sjconsulta v0.3 · cruce_sjconsulta v0.9 · boot 2000 seed 42
+# generado 2026-12-28T05:28Z · κ del parser (correcciones de B198 deshechas) · parser v57.0 · fuente tabla publicada csjn_sjconsulta_fallos.csv sha256 2a06aeebf24a · kappa_sjconsulta v0.7 · cruce_sjconsulta v0.9 · boot 2000 seed 42
 anio,sj,corpus,n
 2006,mayoria,mayoria,195
 2006,voto,voto,30
 2006,disidencia,disidencia,14
 2006,disid_parcial,disid_parcial,6
-2007,mayoria,mayoria,179
+2007,mayoria,mayoria,177
 2007,voto,voto,41
 2007,disidencia,disidencia,40
 2007,disid_parcial,disid_parcial,6
 2007,disidencia,disid_parcial,3
+2007,mayoria,disidencia,2
 2007,mayoria,voto,1
-2008,mayoria,mayoria,165
+2008,mayoria,mayoria,162
 2008,disidencia,disidencia,22
 2008,voto,voto,17
+2008,mayoria,disidencia,3
 2008,disid_parcial,disid_parcial,2
 2009,mayoria,mayoria,169
 2009,voto,voto,30
@@ -28,8 +30,8 @@ anio,sj,corpus,n
 2011,disidencia,disidencia,7
 2011,disid_parcial,disid_parcial,2
 2014,mayoria,mayoria,117
-2014,voto,voto,17
 2014,disidencia,disidencia,17
+2014,voto,voto,17
 2014,disid_parcial,disid_parcial,2
 2015,mayoria,mayoria,388
 2015,voto,voto,16
@@ -78,8 +80,8 @@ anio,sj,corpus,n
 2023,disidencia,disidencia,26
 2023,disid_parcial,disid_parcial,2
 2023,voto,mayoria,2
-2024,mayoria,mayoria,622
-2024,voto,voto,84
+2024,mayoria,mayoria,624
+2024,voto,voto,85
 2024,disidencia,disidencia,30
 2024,disid_parcial,disid_parcial,3
 2025,mayoria,mayoria,534
@@ -88,12 +90,13 @@ anio,sj,corpus,n
 2026,mayoria,mayoria,106
 2026,voto,voto,13
 2026,voto,mayoria,1
-total,mayoria,mayoria,8797
-total,voto,voto,772
+total,mayoria,mayoria,8794
+total,voto,voto,773
 total,disidencia,disidencia,684
 total,disid_parcial,disid_parcial,73
 total,voto,mayoria,16
 total,disidencia,disid_parcial,5
+total,mayoria,disidencia,5
 total,mayoria,voto,4
 total,disidencia,mayoria,3
 total,disidencia,voto,1

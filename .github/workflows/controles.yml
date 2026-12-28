@@ -1,0 +1,55 @@
+# Controles de cada PR (H268). Corre los candados, los tests y la app de consulta en una máquina de GitHub.
+# Solo lee: no sella, no congela el golden, no escribe en el repo y no publica. El resultado es un tilde o una cruz en el PR.
+name: Controles
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controles:
+    name: candados y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # En un PR, GitHub entrega el resultado de fusionarlo en main. El primer padre es main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            scripts/consulta/requirements.txt
+      - name: Dependencias
+        run: pip install -r requirements.txt -r scripts/consulta/requirements.txt pytest
+      # append_only y version miran lo que está por entrar al commit. Este paso deja en ese lugar todo lo que
+      # trae el PR, sin tocar los archivos. Sin él no verían ningún cambio y darían PASS sin controlar nada.
+      - name: Poner los cambios del PR a la vista de los candados
+        if: github.event_name == 'pull_request'
+        run: |
+          git reset --soft HEAD^1
+          git diff --cached --stat
+      - name: Los candados
+        run: python scripts/tests/correr_candados.py
+      # Los cuatro que quedan afuera no cargan desde H230 (deuda M75, decisión D20 pendiente).
+      - name: Tests y app de consulta
+        if: ${{ !cancelled() }}
+        run: >
+          python -m pytest -p no:cacheprovider -q scripts/tests
+          --ignore=scripts/tests/test_clasificador.py
+          --ignore=scripts/tests/test_construir_catalogo.py
+          --ignore=scripts/tests/test_cruzar_catalogo_y_mapa.py
+          --ignore=scripts/tests/test_detectar_paginas.py
+      - name: Lo que imprimió cada candado
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candados
+          path: output/_tmp_candados/

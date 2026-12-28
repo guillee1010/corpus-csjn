@@ -8214,7 +8214,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 337_p1142,ley,1285,considerando,1
 337_p1142,ley,23592,considerando,1
 337_p1142,ley,1285,voto,1
-337_p1142,ley,16986,voto,1
 337_p1142,ley,23592,voto,2
 337_p1152,ley,16986,caratula,2
 337_p1174,ley,11723,considerando,2
@@ -12467,7 +12466,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p1033,ley,14653,considerando,3
 344_p1033,ley,14880,considerando,2
 344_p1033,ley,14983,considerando,3
-344_p1043,ley,23898,voto,1
 344_p1043,ley,1285,dictamen,1
 344_p1043,ley,14467,dictamen,1
 344_p1047,ley,23898,considerando,1
@@ -12517,7 +12515,6 @@ caso_id_canonico,tipo,norma,ambito,n_menciones
 344_p1245,ley,25675,dictamen,3
 344_p1252,ley,21839,considerando,1
 344_p1253,ley,1285,voto,1
-344_p1253,ley,26061,voto,1
 344_p1253,ley,1285,dictamen,1
 344_p1253,ley,26682,dictamen,2
 344_p1260,ley,10272,dictamen,3

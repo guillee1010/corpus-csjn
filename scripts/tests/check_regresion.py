@@ -22,6 +22,16 @@ Golden:             scripts/tests/golden/  (commitear al repo)
 Uso (desde cualquier carpeta del repo):
     python scripts/tests/check_regresion.py --make-golden   # congela el estado actual
     python scripts/tests/check_regresion.py                 # verifica contra el golden
+    python scripts/tests/check_regresion.py --carpeta DIR   # compara los trece CSV que ya estan en DIR, sin correr la cadena
+    python scripts/tests/check_regresion.py --make-golden --carpeta DIR   # congela los trece CSV de DIR, sin correr la cadena
+
+Carpeta ya producida (v2.4): con --carpeta no corre nada. Compara con el golden
+(o congela) los trece CSV que ya estan en DIR. Lo usa el orquestador, que acaba
+de correr la cadena a output/parser/ y no necesita correrla otra vez para
+compararla. Quien llama responde de que DIR sea la salida de la cadena que esta
+en el disco: el orquestador lo asegura con la frescura de cada etapa y, en
+--regolden, con la huella de lo que lee la cadena. Sin --carpeta este script
+corre la cadena el mismo, como siempre. Ese es el candado suelto.
 
 Como corre: arma una carpeta temporal y corre ahi el parser y despues los siete
 derivers, estos sobre la salida temporal del parser. Los comandos NO estan
@@ -38,6 +48,8 @@ Exit codes: 0 [CLEAN] · 1 algun CSV difiere del golden o falta en el golden ·
 2 abort de infraestructura (paths, etapa que falla, no hay golden).
 """
 
+from __future__ import annotations
+
 import sys
 import csv
 import shutil
@@ -46,7 +58,7 @@ import tempfile
 import argparse
 from pathlib import Path
 
-__version__ = "2.3"  # H258: trece CSV, los que declara correr_pipeline 1.8. 2.2: H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
+__version__ = "2.5"  # H276: los derivers corren con correr_derivers() de correr_pipeline 1.10, los que no dependen entre si a la vez; --derivers-de-a-uno los corre como antes. Misma comparacion, mismos codigos de salida. 2.4: H265: --carpeta DIR compara con el golden (o, con --make-golden, congela) los trece CSV que ya estan en DIR, sin correr la cadena; lo usa correr_pipeline 1.9 para no correrla dos veces. Sin --carpeta nada cambia: corre la cadena en una carpeta temporal. Misma comparacion, mismos codigos de salida. 2.3: H258: trece CSV, los que declara correr_pipeline 1.8. 2.2: H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
 
 # ── Rutas (relativas a la raiz del repo) ─────────────────────────────────────
 # scripts/tests/check_regresion.py -> parents[2] = raiz del repo
@@ -94,20 +106,31 @@ def _check_inputs():
         sys.exit(2)
 
 
-def correr_cadena(out_dir: Path):
-    """Corre el parser y los siete derivers a out_dir, con los comandos del
+def _escribio(nombre, outputs, _t0=None):
+    faltan = [p.name for p in outputs if not p.exists()]
+    if faltan:
+        print(f"[ABORT] la etapa '{nombre}' termino en 0 pero no escribio: {', '.join(faltan)}")
+        sys.exit(2)
+
+
+def correr_cadena(out_dir: Path, derivers_de_a_uno: bool = False):
+    """Corre el parser y los derivers a out_dir, con los comandos del
     orquestador (cwd=scripts/pipeline, PYTHONUTF8=1). Los derivers leen la
-    salida del parser de out_dir, no la de output/parser/."""
-    for nombre, cmd, outputs in _etapas(out_dir):
-        sys.stdout.flush()
-        rc = cadena.correr(cmd, nombre)
-        if rc != 0:
-            print(f"[ABORT] la etapa '{nombre}' salio con codigo {rc}")
-            sys.exit(2)
-        faltan = [p.name for p in outputs if not p.exists()]
-        if faltan:
-            print(f"[ABORT] la etapa '{nombre}' termino en 0 pero no escribio: {', '.join(faltan)}")
-            sys.exit(2)
+    salida del parser de out_dir, no la de output/parser/. Desde 2.5 (H276) los
+    derivers corren con correr_derivers() del orquestador: los que no dependen
+    entre si, a la vez."""
+    etapa_parser, etapas_derivers = cadena.etapas_cadena(out_dir)
+    nombre, cmd, outputs = etapa_parser
+    sys.stdout.flush()
+    rc = cadena.correr(cmd, nombre)
+    if rc != 0:
+        print(f"[ABORT] la etapa '{nombre}' salio con codigo {rc}")
+        sys.exit(2)
+    _escribio(nombre, outputs)
+    falla = cadena.correr_derivers(etapas_derivers, de_a_uno=derivers_de_a_uno, al_terminar=_escribio)
+    if falla:
+        print(f"[ABORT] la etapa '{falla[0]}' salio con codigo {falla[1]}")
+        sys.exit(2)
 
 
 def sha256(path: Path) -> str:
@@ -243,55 +266,97 @@ def diff_schema(rg, rn):
     return out
 
 
-def make_golden():
+def _carpeta_producida(carpeta: Path) -> Path:
+    """Valida una carpeta ya producida (--carpeta): tiene que existir y no ser el golden."""
+    carpeta = carpeta.resolve()
+    if not carpeta.is_dir():
+        print(f"[ABORT] --carpeta: no existe la carpeta {carpeta}")
+        sys.exit(2)
+    if carpeta == GOLDEN_DIR.resolve():
+        print("[ABORT] --carpeta: es la carpeta del golden; compararlo consigo mismo no controla nada.")
+        sys.exit(2)
+    return carpeta
+
+
+def _congelar(origen: Path):
+    faltan = [n for n in OUTPUTS if not (origen / n).exists()]
+    if faltan:
+        print(f"[ABORT] faltan en {origen}: {', '.join(faltan)}. No se copio NADA al golden.")
+        sys.exit(2)
+    for name in OUTPUTS:
+        # copyfile y no copy2: la fecha del golden es la del momento en que se congela,
+        # venga de una carpeta temporal o de una ya producida (el orquestador la controla).
+        shutil.copyfile(origen / name, GOLDEN_DIR / name)
+        print(f"[golden] {name}  sha256={sha256(GOLDEN_DIR / name)[:12]}")
+
+
+def make_golden(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
+    """Congela el golden. Sin `carpeta` corre la cadena a una carpeta temporal y
+    congela esa salida. Con `carpeta` (v2.4) congela los trece CSV que ya estan
+    ahi, sin correr nada."""
     _check_inputs()
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        correr_cadena(tmp)
-        print()
-        faltan = [n for n in OUTPUTS if not (tmp / n).exists()]
-        if faltan:
-            print(f"[ABORT] la corrida no genero: {', '.join(faltan)}. No se copio NADA al golden.")
-            sys.exit(2)
-        for name in OUTPUTS:
-            shutil.copy2(tmp / name, GOLDEN_DIR / name)
-            print(f"[golden] {name}  sha256={sha256(GOLDEN_DIR / name)[:12]}")
+    if carpeta is not None:
+        carpeta = _carpeta_producida(carpeta)
+        print(f"[make-golden] sin correr la cadena: se congela lo que ya esta en {carpeta}\n")
+        _congelar(carpeta)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            correr_cadena(tmp, derivers_de_a_uno)
+            print()
+            _congelar(tmp)
     print(f"\n[OK] Golden congelado en {GOLDEN_DIR} ({len(OUTPUTS)} CSV: "
           f"{len(OUTPUTS_PARSER)} del parser y {len(OUTPUTS_DERIVERS)} de los derivers).")
     print("     Acordate de commitearlo: es el contrato de regresion.")
 
 
-def check():
+def comparar(carpeta: Path) -> tuple[list[str], list[str]]:
+    """Compara los trece CSV de `carpeta` con el golden e imprime el resultado de
+    cada uno, con el diff de celdas de los que difieren. Devuelve (fallidos,
+    sin_golden)."""
+    print(f"\n── Comparacion contra golden ({len(OUTPUTS)} CSV: {len(OUTPUTS_PARSER)} del parser "
+          f"y {len(OUTPUTS_DERIVERS)} de los derivers) ──")
+    fallidos = []
+    sin_golden = []
+    for name in OUTPUTS:
+        g, nuevo = GOLDEN_DIR / name, carpeta / name
+        if not g.exists():
+            print(f"  [FALTA] {name}: no esta en el golden")
+            sin_golden.append(name)
+            continue
+        if not nuevo.exists():
+            print(f"  [FAIL] {name}: la cadena no lo genero esta corrida")
+            fallidos.append(name)
+            continue
+        if sha256(g) == sha256(nuevo):
+            print(f"  [OK]   {name}")
+        else:
+            print(f"  [FAIL] {name}: difiere del golden")
+            fallidos.append(name)
+            for line in diff_celdas(g, nuevo):
+                print(line)
+    return fallidos, sin_golden
+
+
+def check(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
+    """Verifica contra el golden. Sin `carpeta` corre la cadena a una carpeta
+    temporal y compara esa salida. Con `carpeta` (v2.4) compara los trece CSV
+    que ya estan ahi, sin correr nada."""
     _check_inputs()
     if not GOLDEN_DIR.exists() or not any((GOLDEN_DIR / n).exists() for n in OUTPUTS):
         print(f"[ABORT] no hay golden en {GOLDEN_DIR}. Corre primero --make-golden")
         sys.exit(2)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        correr_cadena(tmp)
-        print(f"\n── Comparacion contra golden ({len(OUTPUTS)} CSV: {len(OUTPUTS_PARSER)} del parser "
-              f"y {len(OUTPUTS_DERIVERS)} de los derivers) ──")
-        fallidos = []
-        sin_golden = []
-        for name in OUTPUTS:
-            g, nuevo = GOLDEN_DIR / name, tmp / name
-            if not g.exists():
-                print(f"  [FALTA] {name}: no esta en el golden")
-                sin_golden.append(name)
-                continue
-            if not nuevo.exists():
-                print(f"  [FAIL] {name}: la cadena no lo genero esta corrida")
-                fallidos.append(name)
-                continue
-            if sha256(g) == sha256(nuevo):
-                print(f"  [OK]   {name}")
-            else:
-                print(f"  [FAIL] {name}: difiere del golden")
-                fallidos.append(name)
-                for line in diff_celdas(g, nuevo):
-                    print(line)
+    if carpeta is not None:
+        carpeta = _carpeta_producida(carpeta)
+        print(f"[check] sin correr la cadena: se compara lo que ya esta en {carpeta}")
+        fallidos, sin_golden = comparar(carpeta)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            correr_cadena(tmp, derivers_de_a_uno)
+            fallidos, sin_golden = comparar(tmp)
 
     print()
     if fallidos or sin_golden:
@@ -311,8 +376,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Harness de regresion de la cadena corpus-csjn")
     ap.add_argument("--make-golden", action="store_true",
                     help="Regenera y congela los 13 CSV como golden (commitear)")
+    ap.add_argument("--carpeta", metavar="DIR", type=Path,
+                    help="No corre la cadena: compara (o, con --make-golden, congela) "
+                         "los 13 CSV que ya estan en DIR")
+    ap.add_argument("--derivers-de-a-uno", action="store_true",
+                    help="corre los derivers uno detras del otro, como antes de la 2.5, para comparar")
     args = ap.parse_args()
     if args.make_golden:
-        make_golden()
+        make_golden(args.carpeta, args.derivers_de_a_uno)
     else:
-        check()
+        check(args.carpeta, args.derivers_de_a_uno)

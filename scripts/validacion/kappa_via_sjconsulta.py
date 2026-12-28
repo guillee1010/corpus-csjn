@@ -20,10 +20,14 @@ Uso:  python scripts/validacion/kappa_via_sjconsulta.py [--boot 2000]
 import argparse
 import csv
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.3"  # H251 (M82): eje is_originaria. 0.2: H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+from comunes import kappa  # noqa: E402  (v0.5: el κ de scripts/pipeline/comunes.py)
+
+__version__ = "0.5"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H251 (M82): eje is_originaria. 0.2: H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
 
 csv.field_size_limit(10**9)
 RAIZ = Path(__file__).resolve().parents[2]
@@ -53,17 +57,9 @@ def originaria_sj(fila):
     return None
 
 
-def kappa(pares):
-    n = len(pares)
-    po = sum(a == b for a, b in pares) / n
-    x, y = Counter(a for a, _ in pares), Counter(b for _, b in pares)
-    pe = sum(x[k] * y[k] for k in x) / n / n
-    return po, (po - pe) / (1 - pe)
-
-
 def intervalo(pares, boot):
     rnd = random.Random(250)
-    ks = sorted(kappa(rnd.choices(pares, k=len(pares)))[1] for _ in range(boot))
+    ks = sorted(kappa(rnd.choices(pares, k=len(pares))).kappa for _ in range(boot))
     return ks[int(.025 * boot)], ks[int(.975 * boot) - 1]
 
 
@@ -84,7 +80,7 @@ def main():
     }
     filas = []
     for eje, pares in ejes.items():
-        po, k = kappa(pares)
+        kk = kappa(pares); po, k = kk.acuerdo, kk.kappa
         lo, hi = intervalo(pares, a.boot)
         filas.append({"eje": eje, "n": len(pares), "acuerdo": f"{po:.4f}", "kappa": f"{k:.4f}",
                       "ic95_inf": f"{lo:.4f}", "ic95_sup": f"{hi:.4f}"})
@@ -94,6 +90,7 @@ def main():
         w = csv.DictWriter(f, list(filas[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
+    import kappas_vigentes; kappas_vigentes.anotar("kappa_via_sjconsulta.csv")
 
 
 if __name__ == "__main__":

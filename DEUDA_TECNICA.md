@@ -4,8 +4,8 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (88 abiertas, 10 diseñadas, 33 parciales, 8 en validación, 11 diferidas).
-- Sin verificar: 44 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
+- Deuda abierta: 131 archivos en `deuda/` (72 abiertas, 8 diseñadas, 33 parciales, 7 en validación, 11 diferidas).
+- Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
 - Intentos descartados, revertidos o con rollback: `deuda/INTENTOS_DESCARTADOS.md` (generado).
@@ -99,14 +99,14 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (47)
+### Tocan la tesis (48)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B024](deuda/B024.md) | Sumarios editoriales no segmentados contaminan `wc_mayoria` | en_validacion, sin verificar desde H062 | `wc_mayoria` | 1.325.063 palabras de sumarios en 3.941 entradas, 18,5 % de wc_mayoria (v49.1, H250) |  |  |
+| [B020](deuda/B020.md) | `detectar_fin_real` extiende al fallo siguiente | abierta | `wc_mayoria`, `texto_voto`, `wc_voto`, `n_jueces`, `posiciones` | 116 pares solapados; en 44 el anterior cuenta renglones del siguiente, en 26 se cuentan en los dos (v56.0, H271) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
-| [B097](deuda/B097.md) | Voto de Argibay cortado en display (zona voto mal delimitada) | abierta, sin verificar desde H075 | `texto_voto`, `wc_voto` | sin medir |  |  |
-| [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta, sin verificar desde H100 | `por_ello_text`, `outcome` | sin medir |  |  |
+| [B104](deuda/B104.md) | Encabezados de página (running-heads) inyectados mid-considerando rompen regex cross-token | abierta | `considerando_text`, `texto_voto`, `wc_voto`, `wc_mayoria` | 620 considerando_text y 574 texto_voto con una palabra partida por un encabezado; encabezados = 1,71 % de wc_mayoria (v56.0, H271) |  |  |
+| [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta | `por_ello_text`, `outcome` | unos 4 por_ello sin dispositivo; 28 que arrancan en mitad de oración (v56.0, H271) |  |  |
 | [B120](deuda/B120.md) | Merit-recall: precedencia/scope de la cascada pierde fondo en dispositivos mixtos | diseñada, sin verificar desde H123 | `is_merit_decision`, `outcome` | 3 de 3 testigos del n300; banco de 166 casos (H122) |  |  |
 | [B126](deuda/B126.md) | Extractor de firma: nombres partidos por salto de línea se dropean según la posición del `por_ello` | abierta | `posiciones`, `n_jueces`, `voting_pattern` | sin medir |  |  |
 | [B137](deuda/B137.md) | `clasificar_tipo_voto` marca D-por-fallback cuando los matchers A/B/C/E fallan el fraseo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | D asignado por descarte en 63 filas, 56 votos y 50 fallos; 89 votos sin clasificar de 1.500 palabras o más (v45.0, H230) | D12 |  |
@@ -126,6 +126,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B219](deuda/B219.md) | Reposiciones y nulidades del auto de concesión marcadas como revisión de fondo | abierta | `es_revision_fondo`, `disposicion` | al menos 15 fallos en el corpus (5 en la muestra fresca) (55.1, H264) |  |  |
 | [B220](deuda/B220.md) | Deja sin efecto seguido solo de devuélvase no se cuenta como reenvío | abierta | `reenvia` | unos 59 fallos en el corpus (4 en la muestra fresca) (55.1, H264) |  |  |
 | [B222](deuda/B222.md) | La regla del verbo da gana al recurrente cuando la Corte revoca y rechaza su demanda | abierta | `parte_ganadora` | 3 fallos seguros en el corpus (1 en la muestra fresca) (55.1, H264) |  |  |
+| [B227](deuda/B227.md) | Votos que rechazan por el art. 280 quedan sin tipo cuando la cita viene cortada por un guion de fin de renglón | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 38 filas de voto en 28 fallos; 35 son rechazos por el 280 (37 hoy indeterminado y 1 A, en total) (v57.0, H272) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | muestra fresca n380 (parser 55.1): gate 0,910, disposición 0,932, reenvía 0,915; gold n300: gate 0,813 fuera de muestra (55.1, H264) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | parcial | `disposicion`, `reenvia`, `parte_ganadora` | muestra fresca n380: gate 0,910, disposición 0,932, reenvía 0,915, parte ganadora 0,982 (55.1, H264) |  |  |
@@ -140,7 +141,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M58](deuda/M58.md) | Canal DICTAMEN para materia: exportar `dictamen_text` (4ª columna de textos.csv) + tier dictamen en `derivar_materia` | en_validacion | `materia`, `dictamen_text` | sin medir |  |  |
 | [M64](deuda/M64.md) | Mapeo Anuario→`materia` como CAPA DE REPORTE (`anuario_mapeo.csv` nunca formalizado) | abierta | `materia` | sin medir |  |  |
 | [M65](deuda/M65.md) | Unificación RE_CALIFICADOR / RE_CALIFICADOR_FIRMA (radio por medir) | abierta | `posiciones` | radio sin medir (H216) |  |  |
-| [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,989 [0,984; 0,994] en 10.322 posiciones de 2.483 fallos (v47.0, H244) |  |  |
+| [M66](deuda/M66.md) | sjconsulta (base de sumarios de la Secretaría de Jurisprudencia) como SEGUNDO CODIFICADOR externo del corpus | parcial | `posiciones` | κ 0,987 [0,981; 0,993] en 10.359 posiciones de 2.492 fallos (56.0, H274) |  |  |
 | [M67](deuda/M67.md) | `mayoria` = voto que ENCABEZA aunque tenga una sola firma: derivar el tamaño del bloque encabezante | abierta | `posiciones`, `voting_pattern` | 295 de 5.723 fallos con voto de cabeza sin mayoría absoluta (v47.2) (v47.2, H244) | D15 |  |
 | [M68](deuda/M68.md) | Validador permanente header de voto/disidencia × `posiciones` | parcial | `posiciones` | 11 fallos en el candado por fallo y 20 filas en 14 fallos en el candado por juez (parser 47.3; eran 36 en 25) (v47.3, H244-22) |  |  |
 | [M69](deuda/M69.md) | El κ de posiciones contra SJ no mide si el panel está completo | parcial |  | panel distinto en 10 de 2.492 fallos (v45.0, H235) |  |  |
@@ -158,35 +159,25 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (101)
+### El resto, por componente (81)
 
-#### parser (50)
+#### parser (43)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B015](deuda/B015.md) | `RE_APERTURA` variante "pegado en línea continua con cuerpo" | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 | [B018](deuda/B018.md) | Pista 1 `detectar_fin_real` con falso positivo en el bloque | parcial |  | sin medir |  |  |
-| [B020](deuda/B020.md) | `detectar_fin_real` extiende al fallo siguiente | abierta, sin verificar desde H014 |  | sin medir |  |  |
-| [B021](deuda/B021.md) | `detectar_fin_real` corta corto en último del tomo | abierta, sin verificar desde H030 |  | sin medir |  |  |
-| [B022](deuda/B022.md) | Arrastre del fallo previo al inicio del bloque (sistemático) | abierta, sin verificar desde H025 |  | sin medir |  |  |
-| [B023](deuda/B023.md) | Fin del dictamen pisa el FALLO DE LA CORTE | diseñada, sin verificar desde H014 |  | sin medir |  |  |
-| [B026](deuda/B026.md) | `V.` mayúsculas en tomos 329-330 (subtítulos editoriales viejos) | abierta, sin verificar desde H024 | `case_name_cuerpo` | sin medir |  |  |
+| [B026](deuda/B026.md) | `V.` mayúsculas en tomos 329-330 (subtítulos editoriales viejos) | abierta | `case_name_cuerpo` | 792 fallos de 329 y 330 con case_name_cuerpo vacío; 326 con carátula NOMBRE V. NOMBRE (v56.0, H271) |  |  |
 | [B027](deuda/B027.md) | `Autos y Vistos;` / `Autos y Vistos:` sin regex específica (V4/V5) | abierta, sin verificar desde registro (05/2026) | `case_name_cuerpo` | sin medir |  |  |
 | [B028](deuda/B028.md) | `find_tribunal_origen` ventana excede el bloque | diseñada | `tribunal_origen` | sin medir |  |  |
 | [B031](deuda/B031.md) | `linea_es_header_sumario` requiere MAYÚSCULAS en primeros 5 caracteres | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 | [B034](deuda/B034.md) | `RE_FECHA_LINEA` no cubre formatos con paréntesis o guiones | parcial | `date` | 3 fallos sin fecha en v47.12 (64 en v47.11, 61 recuperados; 67 recuperados antes en v47.2 por el ordinal 1º) (v47.12, H244) |  |  |
 | [B035](deuda/B035.md) | Fecha sin marcador de apertura captura del dictamen | diseñada, sin verificar desde registro (05/2026) | `date` | sin medir |  |  |
-| [B043](deuda/B043.md) | `primer_token_de_caratula` no excluye sustantivos institucionales genéricos | abierta, sin verificar desde H024 |  | sin medir |  |  |
-| [B044](deuda/B044.md) | Apertura espuria de span voto sobre header de voto arrastrado del previo | abierta, sin verificar desde H025 |  | sin medir |  |  |
-| [B048](deuda/B048.md) | `detectar_fin_real` tiene dos modos de falla independientes | abierta, sin verificar desde H027 |  | sin medir |  |  |
-| [B053](deuda/B053.md) | Parser reimplementa lógica de segmentación del auditor | abierta, sin verificar desde H062 |  | sin medir |  |  |
-| [B061](deuda/B061.md) | RE_DISID_HDR / RE_VOTO_HDR no matchean headers multi-línea | abierta, sin verificar desde H045 |  | sin medir |  |  |
 | [B078](deuda/B078.md) | Zonas editoriales en zonificador | diferida |  | sin medir |  |  |
 | [B089](deuda/B089.md) | Bloque incluye residuo del caso anterior (pre-carátula) | parcial |  | 793 casos con más de 300 palabras de residuo (v25, H184) |  |  |
-| [B095](deuda/B095.md) | Token corto en refinar_inicio_por_titulo (ancla_catalogo residual) | parcial, sin verificar desde H076 |  | sin medir |  |  |
-| [B096](deuda/B096.md) | Residuo post-epílogo: sumarios del caso siguiente en bloque | abierta, sin verificar desde H075 |  | sin medir |  |  |
+| [B095](deuda/B095.md) | Token corto en refinar_inicio_por_titulo (ancla_catalogo residual) | parcial |  | 25 casos con ancla de catálogo; 4 con más de 100 palabras de residuo (v56.0, H271) |  |  |
+| [B096](deuda/B096.md) | La nota del editor HOJA COMPLEMENTARIA queda dentro del epílogo o del último voto | abierta | `epilogo_text`, `texto_voto` | 31 epilogo_text y 2 texto_voto con la hoja complementaria (v56.0, H271) |  |  |
 | [B098](deuda/B098.md) | Tomo 335: encabezados de voto fragmentados por OCR | diferida |  | sin medir |  |  |
-| [B104](deuda/B104.md) | Encabezados de página (running-heads) inyectados mid-considerando rompen regex cross-token | abierta, sin verificar desde H095 |  | sin medir |  |  |
 | [B106](deuda/B106.md) | `case_name_cuerpo` vacío teniendo «Vistos los autos: "…"» presente en el cuerpo | abierta | `case_name_cuerpo` | 895 filas con case_name_cuerpo_fuente vacío (v45.0, H230) |  |  |
 | [B110](deuda/B110.md) | `es_queja` sub-detectado (falsos negativos) | parcial | `es_queja` | quedan la cola de ancla débil (unos 11 casos) y la capa considerando, sin medir (v18.23, H108) |  |  |
 | [B111](deuda/B111.md) | `tipo_cuestion_federal` sobre-usa `mixto` y pierde `arbitrariedad` | abierta | `tipo_cuestion_federal` | semilla de dos zonas con exhaustividad 84% y precisión cercana a 80% (H134) |  |  |
@@ -194,9 +185,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B132](deuda/B132.md) | `_SYN_Q` no cubre "recurso de queja" → admisión de queja perdida en `queja_resultado` | abierta, sin verificar desde H146 | `queja_resultado` | sin medir |  |  |
 | [B144](deuda/B144.md) | Cascada de outcome matchea dentro de un APERCIBIMIENTO (caducidad anunciada ≠ caducidad dispuesta) | abierta | `outcome` | 1 testigo (330_p1525) (H181) |  |  |
 | [B147](deuda/B147.md) | Bleed de frontera de caso: la cola de un fallo absorbe carátula/fallo del siguiente (o pierde uno sin fila) | parcial |  | quedan D3, D4 y D5 del plan de H199 (H201) |  |  |
-| [B155](deuda/B155.md) | Bleed de epílogo dentro de `firma_raw` (~157 casos) | abierta | `firma_raw` | unos 157 casos (H192) |  |  |
 | [B158](deuda/B158.md) | `firma_raw` truncada residual: fragmento final de firma wrapeada AUSENTE del texto (clase v27.0-espejo) | abierta | `firma_raw` | sin medir |  |  |
-| [B160](deuda/B160.md) | Residuo del detector B148 (4 sub-clases nuevas) + colector de firma sin breaks de epílogo | abierta |  | sin medir |  |  |
+| [B160](deuda/B160.md) | Residuo del detector B148 (4 sub-clases nuevas) | abierta |  | sin medir |  |  |
 | [B165](deuda/B165.md) | D1 residual: metadata perdida en 2 flips (carátula del juez-PARTE muerta por el guard firma + salto a «Vistos» sobre apertura) | diseñada |  | 2 casos (H200) |  |  |
 | [B167](deuda/B167.md) | Wrap-FP de RE_POR_ELLO: «por ello» en minúscula a inicio de línea por corte del OCR (familia B159/B162, ahora sobre la variante madre) | abierta | `por_ello_text` | sin medir |  |  |
 | [B173](deuda/B173.md) | 329_p2063 (Rojas c/ Liberty ART) MAL LOCALIZADO: el bloque publicado es ÍNTEGRAMENTE la cola de 329_p2062 (Rusillo); el caso propio no lo posee ningún bloque | diferida |  | 1 caso (329_p2063) (H217) |  |  |
@@ -207,8 +197,12 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B197](deuda/B197.md) | Renglón de continuación de firma etiquetado como zona `sumario` de una línea | abierta | `zona` | 14 segmentos (H227) |  |  |
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
 | [B212](deuda/B212.md) | El fin de un fallo pasa a la carátula y los sumarios del caso siguiente cuando la pista es la apertura del siguiente | parcial | `linea_fin_real`, `tipo_cuestion_federal`, `norma` | parser 47.14: 35 entradas corregidas; quedan 11 (5 carátulas casi en minúsculas y 6 con un renglón de carátula de iniciales) (v47.11, H244) |  |  |
-| [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 7 fallos con texto ajeno después de la última firma, de 19 a 207 palabras, y 1 falso epílogo de 10 palabras (340_p437) (v47.15, H246) |  |  |
-| [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
+| [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | parcial | `texto_voto`, `wc_voto`, `wc_votos`, `wc_mayoria`, `word_count`, `epilogo_status`, `epilogo_text` | parser 56.0: el pie sale de 129 filas de voto en 86 fallos y de wc_mayoria en 301; quedan 2 pies dentro de un voto (329_p3027, 340_p1982), 18 fallos con texto que no es pie en la zona epílogo, 52 con algo después de la última firma y el falso epílogo de 340_p437 (v56.0, H267) |  |  |
+| [B223](deuda/B223.md) | Texto de un voto o de otra resolución queda en zona firma cuando su comienzo no es un ancla | parcial |  | parser 56.1: quedan 29 fallos con 1.142 renglones en zona firma que no pueden ser de una firma (eran 71 fallos y 4.961 renglones en la v56.0) (v56.1, H275) |  |  |
+| [B224](deuda/B224.md) | Una sentencia de otro tribunal transcripta en nota queda dentro de los votos (334_p1504) | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 1 fallo: 27.052 palabras de la sentencia de la Corte Interamericana en el caso Bueno Alves dentro de los votos de Fayt y Argibay (v56.0, H267) |  |  |
+| [B225](deuda/B225.md) | “Considerando que:” no se lee como comienzo del considerando y el texto arranca antes | abierta | `considerando_text` | 22 fallos de los tomos 340 a 348 con encabezados o carátula al comienzo de considerando_text (v56.1, H275) |  |  |
+| [B226](deuda/B226.md) | El guion que cierra un inciso se une como si fuera un corte de palabra | abierta | `inconst_frase` | 11.854 guiones en medio del renglón seguidos de minúscula en los .md de corpus/ (casi todos en los tomos 337 a 349); en lo publicado, 2 frases de inconst_frase (338_p1084 y 347_p552) (v56.1, H273) |  |  |
+| [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta |  | 10 fallos con el primer voto antes del dispositivo de la mayoría (v56.0, H271) |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |
 | [M44](deuda/M44.md) | Vista normalizada por línea para la Pasada 1 del zonificador (geometría preservada) | abierta |  | sin medir |  |  |
@@ -222,7 +216,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
 | [B221](deuda/B221.md) | Originarias que deciden la demanda con disposicion no_fondo | abierta | `disposicion`, `es_revision_fondo` | 17 fallos en el corpus (3 en la muestra fresca) (55.1, H264) |  |  |
-| [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 1.223 filas sin_zona y 585 sin_marcador_recurso en partes_fuente (v45.0, H233) |  |  |
+| [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 942 filas sin_zona y 873 sin_marcador_recurso en partes_fuente (v56.0, H267) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |
 | [M33](deuda/M33.md) | Derivación de rol por carátula (epílogo con nombre, sin rol) | diseñada | `recurrente_rol` | 2.190 recurrentes con nombre y sin rol (v45.0, H233) |  |  |
 | [M34](deuda/M34.md) | Re-clasificar rol-only → `rol_sin_nombre` (corregir inflación de `recurrente_ok`) | diseñada | `recurrente` | unos 80 casos (H162) | D25 |  |
@@ -245,17 +239,16 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 |---|---|---|---|---|---|---|
 | [B012](deuda/B012.md) | Catálogo de localización con `linea_fin` extendido sobre próximo caso | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 
-#### validacion (5)
+#### validacion (4)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B130](deuda/B130.md) | Gold de `reenvía`: clase negativa ruidosa (codificación) → κ no reportable | abierta | `reenvia` | κ 0,778 con 74 casos, solo 6 negativos (v50.0, H250) |  |  |
-| [M17](deuda/M17.md) | Revalidar validaciones de cola previas sobre tomos con volúmenes solapados | parcial, sin verificar desde H095 |  | sin medir |  |  |
 | [M76](deuda/M76.md) | SJ registra siete fallos con una página distinta de la del corpus y el cruce los pierde | abierta |  | 7 fallos (H230) |  |  |
 | [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | parcial |  | 3 scripts; la copia que se publica ya sale limpia (H262) |  |  |
 | [M85](deuda/M85.md) | El candado de documentación no ve un archivo de validación generado con un parser anterior | abierta |  | 4 archivos de output/validacion con 43 cifras citadas; 2 sin versión del parser en el archivo (v47.3, H244-22) |  |  |
 
-#### orquestador (5)
+#### orquestador (4)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -263,30 +256,18 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M30](deuda/M30.md) | Centralizar resolución de paths + orquestador de re-corrida downstream | abierta, sin verificar desde H153 |  | sin medir |  |  |
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | parcial |  | sin medir |  |  |
-| [M75](deuda/M75.md) | Los cuatro `test_*.py` de `scripts/tests` no cargan | abierta |  | sin medir | D20 |  |
 
-#### herramientas (18)
+#### herramientas (7)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B040](deuda/B040.md) | Auditor emite spans de fallos previos arrastrados | abierta, sin verificar desde H022 |  | sin medir |  |  |
 | [B041](deuda/B041.md) | Off-by-one entre auditor y `.md` | abierta, sin verificar desde registro (05/2026) |  | sin medir |  |  |
 | [B042](deuda/B042.md) | Colisión de timestamp en `auditar_fallo.py` | diseñada |  | sin medir |  |  |
 | [B047](deuda/B047.md) | Modelo de spans del auditor sin producción `epilogo` | abierta |  | sin medir |  |  |
-| [B049](deuda/B049.md) | Detector de carátula del auditor falla en carátulas partidas | parcial, sin verificar desde H031 |  | sin medir |  |  |
-| [B050](deuda/B050.md) | `detectar_firma_mayoria` puede absorber líneas del epílogo | abierta, sin verificar desde H030 |  | sin medir |  |  |
-| [B051](deuda/B051.md) | Último voto/disidencia extendido hasta el fin del bloque absorbe epílogo | abierta, sin verificar desde H030 |  | sin medir |  |  |
-| [B052](deuda/B052.md) | `detectar_caratula` del auditor: carátula partida entre catch_all y span carátula | diseñada, sin verificar desde H062 |  | sin medir |  |  |
-| [B056](deuda/B056.md) | Apertura de mayoría no detectada cuando hay residuo antes de "FALLO DE LA CORTE SUPREMA" | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [B057](deuda/B057.md) | Dictamen consume "FALLO DE LA CORTE SUPREMA" y cuerpo de mayoría cae en catch_all | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [B058](deuda/B058.md) | Pérdida de símbolo de grado (°) en numeración de considerandos | abierta, sin verificar desde H032 |  | sin medir |  |  |
+| [B058](deuda/B058.md) | Pérdida de símbolo de grado (°) en numeración de considerandos | abierta | `considerando_text`, `por_ello_text`, `dictamen_text`, `texto_voto` | 1.251 caracteres U+001F en dos .md; 52 considerando_text, 17 por_ello_text, 66 dictamen_text y 41 texto_voto (v56.0, H271) |  |  |
 | [M07](deuda/M07.md) | Reimplementación de heurísticas que la docstring del auditor prohíbe | abierta |  | sin medir |  |  |
 | [M08](deuda/M08.md) | `_ordenar_y_validar` no implementa la validación que su nombre y docstring prometen | abierta |  | sin medir |  |  |
 | [M45](deuda/M45.md) | Explorador v8: adjudicar poblaciones de gramática de zonas | parcial |  | sin medir |  |  |
-| [VIS001](deuda/VIS001.md) | Clasificación robusta de catch_all_inicio en auditar_fallo | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [VIS002](deuda/VIS002.md) | Tipificación de epílogo como span propio en auditar_fallo | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [VIS003](deuda/VIS003.md) | Soporte de rango en --pagina de auditar_fallo | abierta, sin verificar desde H032 |  | sin medir |  |  |
-| [VIS004](deuda/VIS004.md) | Headers de página embebidos en contenido de spans (visor) | abierta, sin verificar desde H032 |  | sin medir |  |  |
 
 #### documentacion (5)
 
@@ -306,7 +287,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (21)
+### Códigos y nombres que ahora están dentro de otra deuda (25)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -314,13 +295,17 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 |---|---|
 | B006 | [B028](deuda/B028.md) |
 | B017 | [B126](deuda/B126.md) |
+| B022 | [B020](deuda/B020.md) |
+| B043 | [B018](deuda/B018.md) |
 | B062 | [B189](deuda/B189.md) |
 | B157 | [B186](deuda/B186.md) |
 | B205 | [B189](deuda/B189.md) |
 | M28 | [HM-01](deuda/HM-01.md) |
+| VIS004 | [B104](deuda/B104.md) |
 | calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |
 | capa dictamen | [M81](deuda/M81.md) |
 | Capa-fuente es_queja | [B110](deuda/B110.md) |
+| colector de firma sin breaks de epílogo | [B160](deuda/B160.md) |
 | csjn_analisis_v4 | [M60](deuda/M60.md) |
 | declarationUncon | [M87](deuda/M87.md) |
 | extractor epílogo — sin_zona en cierre por firma | [M29](deuda/M29.md) |

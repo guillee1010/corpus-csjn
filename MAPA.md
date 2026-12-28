@@ -8,7 +8,7 @@ script ni adivinar el orden.
 y los imports de cada script (greps + lectura de `derivar_partes.py` y
 `check_regresion.py`). Lo que NO se pudo confirmar está marcado con ⚠.
 **Actualizado H209 (jul-2026):** etapa `extraer_normas.py` (M59 paso 1) — sidecar
-de normas citadas, insumo de `derivar_materia` v6.1.
+de normas citadas, insumo de `derivar_materia` v6.2.
 **Actualizado H244 (dic-2026):** entradas que el mapa no nombraba, leídas en el código
 (`DEFAULT_*`, `argv`, `add_argument` y los `open` de cada script): las dos tablas de
 `_meta/jueces/` que lee `parser.py`, la fe de erratas del catálogo, los vocabularios de
@@ -58,7 +58,8 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 - suplemento: `_meta/catalogo_suplemento_editorial.csv`, fe de erratas del catálogo (H189), con `--suplemento`.
 - tablas de jueces: `_meta/jueces/jueces_csjn.csv` (patrones de los jueces desde B153, H191, variantes que se leen solo en el
   encabezado del voto desde la v47.13, B188, y períodos de los titulares desde la v46.0, H243) y `_meta/jueces/is_full_bench_vacio.csv`
-  (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0). `parser.py` las lee
+  (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0) y `_meta/jueces/correcciones_posiciones.csv`
+  (posiciones que el tomo corrige contra la firma impresa, leídas una por una, B198, desde H244). `parser.py` las lee
   al importarse, sin argumento. Si falta alguna, frena.
 - vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
   `vocab_objeto`, `vocab_coocurrencia`, `vocab_voces`, `vocab_terminos`, `vocab_originarias`), con `--vocab-dir`.
@@ -90,30 +91,50 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.8 desde H238), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.10 desde H276), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
-python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate (trece CSV contra el golden) → verificación del manifest (no sella)
+python scripts\pipeline\correr_pipeline.py                   # cadena completa, una sola vez: parser → derivers → gate (compara lo producido con el golden) → verificación del manifest (no sella)
 python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → voces → materia → recursos → dictamen)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
-python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (trece CSV) + assert + re-sello
+python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (trece CSV) + assert + re-sello; no vuelve a correr la cadena si nada cambió desde la última corrida completa
 ```
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
-(`scripts/tests/check_regresion.py` v2.3, H258: corre el parser y los ocho derivers en una
-carpeta temporal, con los mismos comandos del orquestador, y compara los trece CSV contra
-el golden; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
+(`scripts/tests/check_regresion.py` v2.5: compara los trece CSV contra el golden. Corrido suelto,
+corre antes el parser y los ocho derivers en una carpeta temporal, con los mismos comandos del
+orquestador. Desde H265 el orquestador, que acaba de correr la cadena, le pasa `output/parser/`
+con `--carpeta` y la cadena no corre dos veces; en `--solo-derivers` sí la corre aparte, porque
+el parser no se corrió; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
 que un cambio del parser; si cambia un encabezado, las columnas que ya existían se comparan
 celda por celda y las nuevas se informan aparte) · assert **golden == producción**
 (sha256, los trece CSV: 5 del parser y 8 de los derivers) en toda corrida · verificación del manifest en toda corrida
 (desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
 con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
+**huella de la última corrida completa** (H265): la corrida completa guarda en
+`output/_tmp_corrida_cadena/` (local, ignorada por git) la huella sha256 de lo que lee la cadena
+y el sha256 de los trece CSV que produjo; `--regolden` congela `output/parser/` sin correr la
+cadena solo si las dos cosas siguen iguales, y si no la corre y dice qué cambió
+(`--forzar-cadena` la corre siempre) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre
 último: compara README, CODEBOOK y MAPA con los datos; en `--regolden` un fallo frena
 la corrida con el golden y el sello ya hechos, en la corrida normal solo informa.
+
+**El parser en varios procesos** (H276): `parser.py` procesa los archivos de tomo en varios
+procesos a la vez, tantos como núcleos tenga la máquina, y arma la salida en el orden de
+siempre, así los cinco CSV salen iguales byte por byte. `--procesos N` fija la cantidad y
+`--procesos 1` los procesa uno detrás del otro, como antes, para comparar. El orquestador y
+`check_regresion.py` lo corren con la cantidad por defecto.
+
+**Los derivers a la vez** (H276, `correr_pipeline.py` v1.10, `check_regresion.py` v2.5): cada
+deriver arranca apenas terminaron los que escriben lo que lee, así los que no dependen entre sí
+corren a la vez (epílogos, normas y voces; después partes, materia y recursos; dictamen e
+inconstitucionalidad al final). Las dependencias salen de los comandos de `etapas_cadena()`, no
+de una lista aparte. Cada deriver escribe solo su CSV, así los trece salen iguales. Lo que imprime
+cada uno sale entero cuando termina. `--derivers-de-a-uno` los corre uno detrás del otro, como antes.
 
 **Corpus-drift** (H231): si hay `.md` en `corpus/` fuera del universo `source_file`,
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
@@ -142,7 +163,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `construir_catalogo.py` | `corpus/*.md`, `_meta/catalogo_suplemento_editorial.csv` (`--suplemento`) | `catalogo.csv`, `secciones_indices.csv` | etapa |
 | `detectar_paginas.py` | `corpus/*.md`, `catalogo.csv` (obligatorio desde v1.02, argv) | `mapa_paginas.csv` + sidecars | etapa |
 | `cruzar_catalogo_y_mapa.py` | `catalogo.csv`, `mapa_paginas.csv`, `corpus/*.md`, `secciones_indices.csv` (los dos últimos opcionales, argv) | `fallos_localizados.csv` (+ `_huerfanos`, `_resumen`, `_log.txt`) | etapa |
-| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md`, `_meta/jueces/jueces_csjn.csv`, `_meta/jueces/is_full_bench_vacio.csv` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
+| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md`, `_meta/jueces/jueces_csjn.csv`, `_meta/jueces/is_full_bench_vacio.csv`, `_meta/jueces/correcciones_posiciones.csv` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
 | `extraer_epilogos.py` | `csjn_casos.csv`, `csjn_casos_zonas.csv`, `corpus/*.md` | `csjn_casos_epilogo.csv` | etapa |
 | `derivar_partes.py` | `csjn_casos.csv`, `csjn_casos_epilogo.csv` | `csjn_casos_partes.csv` | etapa |
 | `extraer_normas.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv` (+ `_norm` importado de `derivar_materia`) | `csjn_casos_normas.csv` | etapa (M59, H209) |
@@ -168,6 +189,10 @@ importan: `admision` y `via` toman `norm` de `disposicion`; y `derivar_recursos.
 importa los cuatro (`disposicion`, `via_recurso`, `admisibilidad`,
 `causa_inadmisibilidad`), trayéndose su `__version__`. La etapa con I/O es
 `derivar_recursos`; los clasificadores son su lógica.
+
+### comunes.py — funciones compartidas (H273)
+
+Sin `__main__` ni CSV propio. Tiene una sola versión de tres funciones que antes estaban copiadas: `unir_cortes` (la palabra cortada con guion a fin de renglón), `kappa` (κ de Cohen) y `wilson` (intervalo de confianza). La importan `parser.py`, `clasificador_causa.py`, `clasificador_disposicion.py` (y con su `norm`, `clasificador_admision` y `clasificador_via`), `derivar_materia.py` y `derivar_dictamen.py` (y con su `limpiar`, `derivar_inconstitucionalidad`), además de scripts de validación y de la consulta, que suman `scripts/pipeline/` a `sys.path`. Test: `scripts/tests/test_comunes.py`.
 
 ### parser_editorial.py — librería del parser (CSV eliminado, M35)
 

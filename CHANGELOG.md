@@ -2,6 +2,72 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H276 (2026-12-28)
+
+- `parser.py` 57.1→57.2 (mejora 4 de la auditoría del 27/12): los 46 archivos de tomo se procesan en varios procesos a la vez, tantos como núcleos tenga la máquina. `--procesos N` fija la cantidad y `--procesos 1` los procesa uno detrás del otro, como antes. Los cinco CSV del parser salen iguales byte por byte. En el clon de trabajo (cuatro núcleos), el parser pasa de 104 s a 33 s y la cadena completa de unos 160 s a 97 s.
+- `scripts/tests/test_parser_en_paralelo.py`, nuevo: tres tomos chicos en paralelo contra uno detrás del otro, y un error dentro de un proceso vuelve sin colgar la corrida.
+- CODEBOOK 22.2→22.3, README y MAPA con la versión nueva. El sello cambia solo en la versión del parser.
+- Adenda: `correr_candados.py` 0.11→0.12. El avance de la regresión vuelve a contar los tomos del parser, que en paralelo los escribe con otro formato (el porcentaje quedaba en 0 % hasta los derivers). El renglón de avance se corta al ancho de la ventana.
+- Adenda: `correr_pipeline.py` 1.9→1.10 y `check_regresion.py` 2.4→2.5. Los derivers que no dependen entre sí corren a la vez (`correr_derivers`); las dependencias salen de los comandos de `etapas_cadena()`. Los trece CSV iguales byte por byte. La regresión pasa de 94 s a 71 s y el orquestador de 106 s a 83 s en el clon de trabajo. `--derivers-de-a-uno` los corre como antes. `correr_candados.py` 0.13 cuenta los derivers terminados. Test nuevo `test_derivers_en_paralelo.py`.
+
+## H269 (2026-12-28)
+
+- Los κ contra sjconsulta leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv` y se repiten desde un clon. Dan las mismas cuentas y el mismo κ que el cache; cambian los intervalos en el cuarto decimal y la inconstitucionalidad tiene n 5.244 (era 5.245).
+- `sjconsulta_publicada.py` 0.1 y `comparar_fuentes_sjconsulta.py` 0.1, nuevos. `kappa_sjconsulta.py` 0.5→0.6, `kappa_sjconsulta_posiciones.py` 0.4→0.5, `kappa_disposicion_via_sj.py` 0.4→0.5, `kappa_inconstitucionalidad.py` 0.3→0.4, `kappas_vigentes.py` 0.1→0.2. El cache sigue con `--cache` o `--sj`.
+- `CODEBOOK.md` 21.2→21.3 (§9.1). README y README de Dataverse al día. Los trece CSV no cambian.
+- Adenda: los cinco κ contra sjconsulta toman kappa de `comunes.py` (`kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5) y se recalculan con el parser 56.2, con los mismos números. La versión del CODEBOOK de este cambio es la 21.5 (21.4→21.5), porque H275 y H273 tomaron la 21.3 y la 21.4.
+- Adenda: `comparar_fuentes_sjconsulta.py` 0.1→0.2 corre en Windows (hijos con `PYTHONUTF8=1`) y retoma después de un corte.
+- Adenda: con H270 en main, la versión del CODEBOOK de este cambio es la 22.1 (22.0→22.1).
+
+## H270 (2026-12-28)
+
+- `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.
+- Las otras 42 columnas de `csjn_casos.csv` y los otros doce CSV, idénticos. Golden y sello al día.
+- `CODEBOOK.md` 21.1→22.0 (§2, §3 y límite conocido 6). README y tablas de `_meta/documentacion/` al día. B034 suma la causa de sus 3 fechas vacías.
+## H272 (2026-12-28)
+
+- `MAPA.md` nombra `_meta/jueces/correcciones_posiciones.csv` entre los insumos de `parser.py`. El encabezado de `kappa_confiabilidad.py` da el comando vigente. `scripts/auxiliares/README.md`, nuevo, con las herramientas de uso manual de esa carpeta. Sin cambio de datos.
+- Los cuatro tests de `scripts/tests` que no cargaban (M75, D20 opción a) andan de nuevo: rutas a `scripts/pipeline`, las dos pruebas de `pagina_fin` del catálogo, las del cruce reescritas contra `cruzar()` vigente y el clasificador importado de `parser.py`. Ninguna etapa cambia.
+- Diecisiete archivos de prueba de `scripts/diagnostico/` (H109 a H196) y los dos κ viejos de `output/validacion/` salen del repositorio y pasan a `archivo/` en el disco del operador. Deuda nueva B227 (rechazos por el 280 sin tipo B, 38 votos). Sin cambio de datos.
+- `parser.py` 57.0→57.1, `construir_catalogo.py` 1.06→1.07 y `detectar_paginas.py` 1.03→1.04: sale código sin uso (dos imports y una regla del parser, dos regex del catálogo, una función de páginas). Los trece CSV, el catálogo, el mapa y la localización salen iguales byte por byte. Re-sello con las versiones nuevas. `CODEBOOK.md` 22.1→22.2.
+
+## H275 (2026-12-28)
+
+- `parser.py` 56.0→56.1 (B223): los renglones del título de un voto no se anclan como firma. Eran 860 títulos en 736 fallos, y en 43 el texto entero del voto quedaba en zona firma. Sale la guarda `_pegada_a_titulo` de la v56.0.
+- `csjn_casos_zonas.csv`: 138.971→138.120 filas; 4.853 renglones pasan de firma a voto_separado en 736 fallos. Los otros doce CSV, sin cambio.
+- `CODEBOOK.md` 21.2→21.3: zona `firma` y límite conocido 7. README y tablas de `_meta/documentacion/` al día.
+- Deuda: B223 parcial con la causa corregida, nueva B225 ("Considerando que:" no se lee como comienzo del considerando, 22 fallos).
+
+## H273 (2026-12-28)
+
+- `scripts/pipeline/comunes.py` 1.0, nuevo (mejora 9 de la auditoría del 27/12): `unir_cortes`, `kappa` y `wilson`, una sola versión de cada una, con `scripts/tests/test_comunes.py` (14 tests). `unir_cortes` une guion o guion blando, espacio y minúscula, y no pega "decreto-ley", "-II- La", "ex- Banco" ni el número de página del encabezado. `kappa` devuelve `(kappa, acuerdo, n)` con nombre y `None` cuando el κ no está definido (una sola categoría).
+- `parser.py` 56.1→56.2, `clasificador_causa.py` 0.9→0.10, `clasificador_disposicion.py` 1.21→1.22, `derivar_materia.py` 6.1→6.2 y `derivar_dictamen.py` 1.1→1.2 unen las palabras cortadas con `unir_cortes`. `derivar_inconstitucionalidad.py` 2.0→2.1: la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley.
+- `csjn_casos_recursos.csv`: 339_p658 `causa_inadmisibilidad` de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. `csjn_casos_inconstitucionalidad.csv`: `inconst_frase` de 332_p2250 y 338_p724 recupera "decretos-leyes" y "decreto-ley". Los otros once CSV, sin cambio. Golden y sello nuevos.
+- `kappa_confiabilidad.py` 0.3, `analizar_validacion_M20.py` 1.1, `estadisticas/validacion/analizar_validacion.py` 1.2, `scripts/consulta/app.py` 0.6 y `analisis.py` 0.4 toman `kappa` y `wilson` de `comunes.py`. Mismos números; `analizar_validacion` escribe "no definido" donde escribía nan.
+- `CODEBOOK.md` 21.3→21.4 (cifras de `causa_inadmisibilidad` y versión del parser). README y MAPA al día. Deuda nueva B226.
+- `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
+
+## H266 (2026-12-28)
+
+- `output/externos/csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_fallos_historico.csv`: `analisis_fecha_carga` y `analisis_fecha_modificacion` corregidas en 7.504 y 2.424 filas. Daban todas 1976 o 1970. Las demás columnas y los trece CSV no cambian.
+- `tabla_fallos_sjconsulta.py` 0.4→0.5 lee esas fechas como las manda el sitio. `fechas_carga_sjconsulta.py` 0.1, nuevo, corrige las tablas ya publicadas. `CODEBOOK.md` 21.0→21.1 (§9.3).
+
+## H267 (2026-12-28)
+
+- `parser.py` 55.1→56.0 (B214, B155, B160): el pie editorial empieza donde termina la última firma. El primer renglón posterior que no puede ser de una firma abre la zona `epilogo`, diga lo que diga, si después no queda nada del fallo. `collect_firma_lines` frena en ese renglón. El último renglón de una firma partida es firma y no título de sumario.
+- `csjn_casos.csv`: `word_count` baja en 388 fallos, `wc_mayoria` en 301, `wc_votos` en 87; `jueces_desconocidos` lleno de 153 a 58; 348_p1553 pasa de 5 a 4 jueces.
+- `csjn_casos_votos.csv`: 28.170→28.169 filas; `texto_voto` y `wc_voto` en 129 filas de 86 fallos; `tipo_voto_sep` de D a indeterminado en 4.
+- `csjn_casos_textos.csv`: `firma_raw` en 100 fallos. `csjn_casos_zonas.csv`: 138.855→138.971 filas, 511 fallos.
+- `csjn_casos_epilogo.csv`: 393 fallos, sin_zona de 1.293 a 1.001. `csjn_casos_partes.csv`: 292 fallos cambian la fuente y hay 3 recurridos nuevos. `csjn_casos_normas.csv`: 15.177→15.174. `csjn_casos_recursos.csv`: 1 fallo.
+- `CODEBOOK.md` 20.3→21.0: definición nueva de la zona `epilogo`, `firma_raw`, `jueces_desconocidos` y límite conocido 7. README y tablas de `_meta/documentacion/` al día.
+- Deuda: B155 cerrada, B214 parcial, nuevas B223 y B224, D34.
+
+## H265 (2026-12-27)
+
+- `correr_pipeline.py` 1.8→1.9: la cadena corre una sola vez por corrida. El gate compara con el golden lo que la corrida acaba de escribir en `output/parser/`. En `--solo-derivers` sigue corriéndola aparte. `--regolden` congela lo producido sin correr la cadena si nada de lo que ella lee cambió desde la última corrida completa (huella sha256 en `output/_tmp_corrida_cadena/`, fuera de git). `--forzar-cadena`, nuevo.
+- `check_regresion.py` 2.3→2.4: `--carpeta DIR` compara o congela una carpeta ya producida. `correr_candados.py` 0.9→0.10 toma la huella de `correr_pipeline.py`.
+- Corrida completa de 258 s a 132 s en el clon de trabajo. Los trece CSV, el golden y el manifiesto no cambian.
+
 ## H263 (2026-12-27)
 
 - `output/externos/csjn_sjconsulta_fallos_historico.csv` (35.523 filas, 1971 a 2005) y `csjn_sjconsulta_cobertura_historico.csv`, nuevos: el histórico de sjconsulta sin datos de funcionarios, de la corrida de H262. Fuera del sello; los trece CSV no cambian. Van a la lista de Dataverse. `CODEBOOK.md` 20.2→20.3 (§9.3).

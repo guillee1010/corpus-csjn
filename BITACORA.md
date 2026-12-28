@@ -22629,3 +22629,620 @@ Sin cambios en los datos ni en los scripts.
 El operador corrió los 15 candados después de fusionar H264 y el avance de la regresión marcó 101 %. `correr_candados.py` contaba 5 etapas de derivación y "diez CSV", fijos desde H244, y hoy la cadena tiene 8 etapas y 13 CSV. La v0.8 toma las dos cifras de `etapas_cadena()` de `correr_pipeline.py`, como `check_regresion.py`, y el porcentaje no pasa de 98 % hasta que termina. Mismos comandos y mismo criterio de PASS. Probado en una consola: la regresión llega a 98 % al comparar los 13 CSV y los 15 candados pasan.
 
 **Commits:** 1.
+
+## H264 — Adenda: la regresión se saltea si no cambió nada de la cadena (2026-12-28)
+
+Pedido del operador: acelerar los candados sin perder trazabilidad ni seguridad. Medición antes de tocar nada. En su disco los 15 candados tardan unos 310 s y la regresión se lleva 276 (89 %). Adentro de la regresión, en el clon de trabajo (165 s): parser 98 s (60 %), `derivar_dictamen` 24, `derivar_recursos` 16, `derivar_inconstitucionalidad` 13, el resto 14 y la comparación con el golden 0,3. En GitHub no corre ningún control sobre los PR (el único workflow es la subida manual a Dataverse), así que la fusión no espera nada.
+
+La regresión corría también en pulls que no tocan la cadena, como el del script de acordadas. `correr_candados.py` v0.9 la saltea cuando no cambió nada de lo que lee la cadena. Qué lee se midió con una traza de los archivos que abre una corrida completa: los tomos, `_meta/jueces/` (incluidos `jueces_csjn.csv` e `is_full_bench_vacio.csv`, que no están en el sello), `_meta/inconstitucionalidad/`, `_meta/vocab_materia/`, `fallos_localizados.csv`, `mapa_paginas.csv`, los scripts de `scripts/pipeline/` y el golden. La huella cubre de más a propósito: carpetas enteras (`corpus/`, `_meta/`, `output/localizacion/`, `output/mapa/`, `scripts/pipeline/`, el golden), `check_regresion.py`, `correr_candados.py` y las versiones de Python, pandas y numpy. Es el sha256 de cada archivo, no la fecha de modificación.
+
+Si la huella es igual a la de la última regresión limpia en ese disco, el candado queda SALTEADA (no PASS) con la fecha y el commit de esa corrida, y el resumen lo dice. Si cambió algo, corre entera y muestra qué cambió. La huella se guarda en `output/_tmp_huella_regresion/huella.json`, que git ignora (regla `output/_tmp_*/`), solo si la regresión dio PASS y nada cambió mientras corría. Si falta o no se puede leer, la regresión corre. `--forzar-regresion` la corre igual. Los otros 14 candados no cambian y corren siempre.
+
+Probado en el clon de trabajo: primera corrida, los 15 en PASS y la huella guardada (121 archivos); segunda, 14 en PASS y la regresión salteada, en 11 s en vez de 180; con un comentario agregado a `derivar_partes.py`, la regresión corrió y dijo "cambió scripts/pipeline/derivar_partes.py". Con una regresión falsa que falla la huella no se guarda, y `--forzar-regresion` corre aunque la huella sea igual.
+
+**Commits:** 1.
+
+## H265 — La cadena corre una sola vez por corrida (2026-12-27)
+
+**Objetivo:** mejora 5 de la auditoría del 27/12/2026 (sobre el commit c32b5df, parser 55.1), la primera de las once que el operador encargó (todas menos la 7 y la 8, que tocan el epílogo dentro de los votos y la columna de jueces desconocidos). Que el orquestador no corra la cadena dos veces y que `--regolden` no la corra cuando no hace falta.
+
+### H265-01 — Medición antes de tocar
+
+En el clon de trabajo (dos núcleos, Python 3.13.18, pandas 3.0.5), sobre el commit 0056e5c, `correr_pipeline.py` 1.8 tardó 258 s y dio [CLEAN]. Corre la cadena a `output/parser/`, después `check_regresion.py` la corre entera otra vez en una carpeta temporal para compararla con el golden y enseguida el orquestador compara por sha256 lo producido con el golden. Un ciclo `--consciente` más `--regolden` corre la cadena tres veces, porque `--make-golden` la corre de nuevo.
+
+Qué controla cada corrida repetida. En la corrida completa, nada que no controle ya la comparación de lo producido, porque la cadena acaba de correr y cada etapa pasó el control de frescura. En `--solo-derivers` sí controla algo, porque el parser no se corrió y esa corrida aparte es lo único que comprueba que los cinco CSV del parser salen del parser del disco. En `--regolden` asegura que el golden sale del código del disco y no de un `output/parser/` viejo (el incidente de H178).
+
+### H265-02 — Qué cambia
+
+- `check_regresion.py` 2.3→2.4. Opción nueva `--carpeta DIR`, que compara con el golden los trece CSV que ya están en una carpeta sin correr la cadena. Con `--make-golden` los congela. Sin esa opción corre la cadena en una carpeta temporal, como siempre. El candado suelto no cambia.
+- `correr_pipeline.py` 1.8→1.9. En la corrida completa y en `--consciente` el gate usa `--carpeta output/parser`. En `--solo-derivers` sigue corriendo la cadena aparte. La corrida completa guarda en `output/_tmp_corrida_cadena/corrida.json` (ignorada por git, regla `output/_tmp_*/`) la huella sha256 de lo que lee la cadena, tomada antes de la primera etapa, y el sha256 de los trece CSV que produjo. No la guarda si la huella cambió mientras corría. Toda corrida que escribe en `output/parser/` borra ese registro al empezar. `--regolden` congela `output/parser/` sin correr la cadena solo si la huella de ese momento es igual a la guardada y los trece CSV tienen los mismos sha256. Si no, la corre como antes y dice qué cambió. `--forzar-cadena` la corre siempre.
+- La huella es la que `correr_candados.py` 0.9 usa desde el 28/12 para saltear la regresión. El cálculo pasa a `correr_pipeline.py` (`huella` y `diferencias_huella`) y `correr_candados.py` 0.10 lo toma de ahí, con la misma cobertura que tenía.
+- Test nuevo `scripts/tests/test_una_sola_corrida.py`, 15 casos con carpetas chicas. No corre la cadena.
+
+### H265-03 — Resultado
+
+- Corrida completa, 132 s contra 258 s, con el mismo [CLEAN] en los trece CSV, el invariante golden igual a producción y el sello verificado (76 artefactos).
+- `--regolden` después de esa corrida, 3 s. Congeló lo producido y el golden quedó byte por byte igual (git no lo lista).
+- Con un renglón agregado a `derivar_partes.py`, `--regolden --plan` dice que corre la cadena porque cambió ese archivo. Con el archivo restituido vuelve a decir que congela lo producido.
+- Los trece CSV, el golden y el manifiesto no cambian.
+
+Decisión de diseño. El registro de la corrida vive fuera de git y vale solo en el disco que la corrió. Un clon nuevo no tiene registro y su primer `--regolden` corre la cadena.
+
+Recomendación al operador sobre el uso, sin cambio de código. Después de un `git pull` de un PR que ya trae el golden y el sello alcanza con los 15 candados, que corren la cadena una vez contra ese golden. `--consciente` y `--regolden` quedan para congelar un cambio hecho en su disco.
+
+### H265 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** `correr_pipeline.py` 1.9, `check_regresion.py` 2.4, `correr_candados.py` 0.10.
+- **Documentación:** README y MAPA nombran las versiones nuevas y explican la corrida única.
+- **Deuda:** sin cambios.
+
+**Commits:** 1.
+
+## H267 — La frontera entre la firma y el pie editorial (2026-12-28)
+
+**Objetivo:** mejoras 7 y 8 de la auditoría del 27/12/2026 (sobre el commit c32b5df, parser 55.1): el epílogo dentro del último voto (B214) y dentro de `firma_raw` (B155). Diagnóstico, propuesta, prueba sobre el corpus entero y, con la aprobación del operador, el cambio en el parser. H265 y H266 son de otros hilos.
+
+### H267-01 — Las cifras de la auditoría, reproducidas
+
+Sobre el clon de main (0056e5c y después 5b4fd11; el parser y los trece CSV no cambiaron entre los dos). La cadena corrida en una carpeta aparte dio los trece CSV byte por byte iguales a los publicados.
+
+- Filas de voto con alguno de los siete rótulos de la auditoría: 37 en 21 fallos, no 44 en 26. Los otros cinco fallos de su lista tienen pie con rótulos que no están entre los siete ("Parte ejecutante:" en 342_p533, 343_p1836, 344_p668 y 344_p1043; "Nombre de la actor:" en 329_p5157).
+- `jueces_desconocidos` lleno en 153 fallos. Coincide.
+- `firma_raw` con rótulos de pie: 62 con los siete rótulos y 88 con una lista más amplia (la auditoría dice 85). Por estructura son 100.
+- `epilogo_status` sin_zona en 1.293 de 5.737 fallos. Coincide.
+
+### H267-02 — Clases
+
+Leídos en el tomo los 26 fallos de la lista y los 153 con `jueces_desconocidos`.
+
+- B214. 23 de los 26 tienen un pie cuyo rótulo no está en `RE_EPILOGO_MARKER`, casi todos de competencia originaria ("Nombre de la actora:", "Actor:", "Parte ejecutante:", "Demanda promovida por"); el pie queda en zona firma y entra al último voto. En 2 (329_p5184, 330_p3444) el último renglón de la firma ("LORENZETTI.") se lee como título de sumario y el pie queda en zona sumario. 329_p3027 es otra cosa, un fallo transcripto en nota con su pie en el medio del bloque.
+- B155. En 100 fallos `firma_raw` trae renglones del pie. En 90 el renglón tiene una raya ("Estado Nacional – Ministerio…") que el colector lee como separador de jueces; en 10 la firma no cierra en un apellido de la lista seguido de punto y el colector no aplica su freno. En 77 de los 100 el zonificador ya marcaba ese renglón como epílogo y el colector no lo miraba. De los 153 fallos con `jueces_desconocidos`, 95 lo tienen por el pie y 58 por pedazos de firmas verdaderas que la tabla de jueces no lee.
+- Más casos que los que encuentran los rótulos. Mirando qué hay después de la última firma, 495 fallos tenían renglones que no eran epílogo, 130 con votos y 365 sin votos, con 138 comienzos distintos. Por eso se descartó sumar rótulos.
+
+Buscada la idea antes de proponer: no está en `deuda/INTENTOS_DESCARTADOS.md` ni en `DEUDA_CERRADA.md`. B117 (H184) había cerrado el caso contrario, una lista de rótulos demasiado ancha que abría epílogos en el medio del considerando. B155 y B160 ya proponían frenar el colector en el pie.
+
+### H267-03 — La regla
+
+El pie empieza donde termina la última firma. Tres piezas en `parser.py`, con un solo predicado, `_renglon_fuera_de_firma` (un marcador de pie, dos puntos o prosa en minúscula una vez quitados los calificadores, con `_firma_nucleo` y `_firma_residuo_es_prosa` de B148):
+
+1. `_inicio_pie_por_posicion`, en el zonificador: el primer renglón posterior a la última firma que no puede ser de una firma abre la zona `epilogo`, si no es ya un ancla y si después no queda nada del fallo (título de voto, considerando, vistos, dispositivo, apertura o fecha). El segundo renglón del título de un voto, que se ancla como firma en 714 de 2.902 títulos, no cuenta como última firma.
+2. `collect_firma_lines` frena en ese mismo renglón.
+3. El último renglón de una firma partida se ancla como firma con `_es_continuacion_firma` (B019), antes de la prueba de título de sumario.
+
+### H267-04 — La objeción del operador y la prueba de ceguera
+
+La primera versión no tenía la condición de la pieza 1. El operador no la aprobó: la firma puede no detectarse, después de una firma pueden seguir disidencias y recordaba distintos estilos de firma según la época. Medido:
+
+- De 2.205 fallos con votos, en 5 el último voto no tiene firma detectada después de su título. Fallos sin ninguna firma, 0.
+- Hay zona epílogo antes de un título de voto en 6 fallos: dos fallos en un mismo bloque (329_p1066, 329_p3027, 329_p6087, 330_p1309, 330_p4263) y el falso epílogo de 340_p437.
+- En 64 fallos, después de una firma que no es la última viene texto de un voto o de otra resolución que el parser no reconoce como tal y queda en zona firma ("Autos y Vistos:", "Considerando que:"). Deuda nueva, B223.
+- Estilos de firma por tomo, medidos sobre `firma_raw`: mayúsculas con raya larga en 329 y 330; nombre y apellido desde el 331; raya corta en la mitad del 339, todo el 344 y parte del 345 y el 346; apellido primero, del sello de la firma digital, en fallos con conjueces de los tomos 344 a 348 (B187, H228). En los tomos 335 y 336 las firmas son una imagen (B098, B099).
+- Prueba de ceguera: se quitaron las anclas de la última firma de cada uno de los 5.737 fallos y se aplicó la regla. Sin la condición no hace nada en 5.707 y corta texto del fallo en 30 (votos enteros que empiezan con "Considerando que:", entre otros). Con la condición no hace nada en 5.732 y corta en 5 (347_p128, 347_p178, 329_p789, 341_p1717, 341_p169). En la primera corrida de la prueba, sin la exclusión del segundo renglón de los títulos, la regla había cortado el voto de 347_p1495.
+
+La condición cuesta tres fallos: 329_p2949 y 333_p538 (pie seguido de otro fallo en el mismo bloque) y 334_p1504 (deuda nueva, B224). No se pudo probar en los tomos 335 y 336, que no están en el mapa de páginas, ni en tomos anteriores a 2006.
+
+### H267-05 — Resultado (parser 56.0)
+
+Los trece CSV de `correr_pipeline.py --consciente` son byte por byte iguales a los de la prueba. Leídos los 393 fallos que cambian de zona, las 129 filas de voto y las 100 firmas.
+
+- `csjn_casos.csv`: `word_count` baja en 388 fallos (14.482 palabras, mediana 27), `wc_mayoria` en 301 y `wc_votos` en 87. `jueces_desconocidos` lleno pasa de 153 a 58. En 348_p1553 deja de contarse como juez al letrado Belluscio del pie: `n_jueces` 5 a 4, `n_titulares` 2 a 1, `is_full_bench` de vacío a 0 y `titulares_ausentes` con Rosenkrantz y Lorenzetti.
+- `csjn_casos_votos.csv`: 28.170 a 28.169 filas (sale la de Belluscio en 348_p1553). `texto_voto` y `wc_voto` cambian en 129 filas de 86 fallos, y en todas el texto nuevo es el comienzo exacto del viejo. `tipo_voto_sep` pasa de D a indeterminado en 4 filas (330_p251, 330_p2334 y dos de 337_p1142), con `fragmenta_ratio` y `punto_divergencia`: eran D porque el texto ajeno las llevaba arriba de las 1.500 palabras.
+- `csjn_casos_textos.csv`: `firma_raw` se acorta en 100 fallos; en los 100 la firma nueva es el comienzo de la vieja.
+- `csjn_casos_zonas.csv`: 138.855 a 138.971 filas, 511 fallos. En 393 un tramo pasa a epílogo y en 143 el último renglón de la firma pasa de sumario a firma.
+- `csjn_casos_epilogo.csv`: 393 fallos; 292 pasan de sin_zona a ok y 101 ganan renglones. Quedan 1.001 sin_zona, de los cuales 933 terminan en la firma con el caso siguiente a continuación.
+- `csjn_casos_partes.csv`: 292 fallos cambian `partes_fuente` (289 de sin_zona a sin_marcador_recurso). Tres recurridos nuevos (330_p5032, 331_p2406, 334_p156). Ningún recurrente nuevo.
+- `csjn_casos_normas.csv`: 15.177 a 15.174 filas; salen tres leyes del ámbito voto que estaban en el texto ajeno (337_p1142, 344_p1043, 344_p1253).
+- `csjn_casos_recursos.csv`: 338_p1084, `acceso_mixto` de no a si.
+- Sin cambio: dictamen, editorial, inconstitucionalidad, materia y voces.
+
+Qué pasa a epílogo en los 393: el pie en 375 (en 6, con material del caso siguiente o una hoja del tomo detrás) y otra cosa en 18. Hoja o índice del tomo en 9, carátula o sumario del caso siguiente en 8, y en 330_p4879 dos notas al pie del voto de Zaffaroni impresas después de la firma, que salen de `texto_voto`. 15 de los 18 pasan a `epilogo_status` ok. Quedan dos pies dentro de un voto, 329_p3027 y 340_p1982, y 52 fallos con algo después de la última firma que no es epílogo (18 carátulas del caso siguiente en iniciales o mayúsculas, anexos, hojas del tomo y 5 votos que son texto de jueces). Lista completa en `deuda/B214.md`.
+
+Observación fuera del alcance: el punto 17 de Known Limitations del CODEBOOK cuenta veinticuatro fallos con `is_full_bench` vacío y los datos tienen 13. Se corrigió solo la mención de 348_p1553.
+
+### H267-06 — Decisiones del operador
+
+- D34. Aprobó la regla con la condición después de ver la prueba de ceguera, y el regolden con los costos a la vista (los 18 fallos, las notas de 330_p4879, las cuatro filas de `tipo_voto_sep` y 334_p1504 sin arreglar). Sin guardas para esos casos.
+- Dos PR separados: este y, después, el de "Considerando que:" (B223).
+
+### H267 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Sin firma:** 0.
+- **Versiones:** `parser.py` 56.0. `CODEBOOK.md` 21.0. Las demás, sin cambio.
+- **Deuda:** B155 cerrada. B214 parcial. B160 sin la parte del colector. B212, M29 y M31 con lo medido. Nuevas B223 y B224. B050 y B051 son del auditor (`auditar_fallo.py`) y no se tocaron.
+- **Golden y sello:** trece CSV congelados con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Scripts de la prueba:** en la carpeta de trabajo de la sesión, sin versionar. La planilla con la adjudicación caso por caso se entregó al operador.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos.csv` — 5.894 filas.
+- `output/parser/csjn_casos_votos.csv` — 28.169 filas.
+- `output/parser/csjn_casos_zonas.csv` — 138.971 segmentos.
+- `output/parser/csjn_casos_normas.csv` — 15.174 filas.
+- `output/parser/csjn_casos_textos.csv`, `csjn_casos_epilogo.csv`, `csjn_casos_partes.csv` y `csjn_casos_recursos.csv` — mismas filas, con los cambios de H267-05.
+
+**Commits:** 1 (parser 56.0, los ocho CSV que cambian con su golden y el sello, CODEBOOK 21.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H268 — GitHub corre los controles en cada PR (2026-12-28)
+
+**Objetivo:** mejora 3 de la auditoría del 27/12/2026. Hasta esta sesión un PR no disparaba ningún control, y los tests de `scripts/tests/` solo corrían si alguien los corría a mano.
+
+### H268-01 — El flujo
+
+`.github/workflows/controles.yml`, nuevo. En cada PR a `main` corre los 15 candados con la regresión entera, los tests y la app de consulta, con Python 3.13 y las versiones que instalan los dos `requirements.txt`. Tiene permiso de lectura sobre el repositorio y nada más. No sella, no congela el golden y no publica.
+
+`append_only`, `version` y `allowlist` miran lo que está por entrar al commit. En GitHub no hay nada en esa situación y darían PASS sin controlar. El flujo hace antes `git reset --soft` sobre `main`, con lo que todo el PR queda a la vista de esos candados. Los candados no cambian. Simulado con un renglón borrado de la BITACORA y un deriver tocado sin subir su versión, los dos dan FAIL.
+
+### H268-02 — La app de consulta
+
+`scripts/tests/test_app_consulta.py`, nuevo. La app publicada lee `main` en vivo. El test la corre entera sin navegador con los datos del clon, comprueba que las siete pestañas muestren tablas y prueba un recorte. Con una columna renombrada en `csjn_casos_recursos.csv` falla.
+
+### H268-03 — Resultado
+
+Primera corrida en GitHub, 3 minutos y medio. Los 15 candados en PASS (regresión 142 s, con pandas 3.1.2) y 126 tests en 22 s. Los cuatro archivos de test de M75 quedan afuera por su nombre hasta que se decida D20.
+
+Un PR de un tercero que cambie el parser va a salir en rojo en la regresión, porque la guía para contribuir pide no mandar los CSV ni el golden. Es lo esperado. El rojo muestra el diff que hay que adjudicar.
+
+### H268 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M75 anota los tests que quedan afuera del flujo.
+- **Pendiente del operador:** si el rojo impide fusionar. Se activa en la configuración del repositorio.
+
+**Commits:** 1.
+
+## H266 — Las fechas de carga de sjconsulta (2026-12-28)
+
+**Objetivo:** mejora 1 de la auditoría del 27/12/2026. `analisis_fecha_carga` y `analisis_fecha_modificacion` daban todas 1976 o 1970 en las dos tablas de sjconsulta que van a Dataverse (M84, punto d). Se cierra después de H267 y H268 porque esperaba el dato crudo del disco del operador.
+
+### H266-01 — La causa
+
+Leído el dato crudo en la descarga. El sitio manda la fecha como un número que se lee AAAAMMDDHHMM (201206030133 es el 3/6/2012 a la 01:33) y `tabla_fallos_sjconsulta.py` lo tomaba por milisegundos desde 1970. En 9.925 análisis las fechas de carga tienen todas esa forma y las de modificación también, salvo 29 que vienen como AAAAMMDD y daban 1970. La hipótesis de la auditoría era correcta. El test usaba un valor inventado en milisegundos y por eso pasaba.
+
+### H266-02 — La corrección
+
+- `tabla_fallos_sjconsulta.py` 0.5 lee las dos formas y frena ante cualquier otra. Los tests usan valores del sitio.
+- `fechas_carga_sjconsulta.py` 0.1, nuevo. Desde la tabla publicada la fecha buena no se recupera, y rehacer la tabla entera lee 26,8 GB con toda la comprobación de funcionarios. Este script saca de la descarga solo el id del análisis y los dos números (corrido por el operador en su disco), y en el repositorio reescribe esas dos columnas. Antes comprueba fila por fila que el número crudo, leído con la regla vieja, dé lo que estaba publicado. Si una sola fila no cumple no escribe nada.
+
+### H266-03 — Resultado
+
+Las 9.928 filas cumplen. Cambian las dos columnas y ninguna otra celda. Desde 2006, cargas del 20/9/2010 al 3/12/2026; en el histórico, del 2/6/2012 al 3/9/2026. Ninguna modificación es anterior a su carga y ninguna fecha es futura. Contra un campo que no se tocó, la fecha de entrada del expediente a la secretaría, la carga cae el mismo día en 9.686 de 9.928.
+
+En 5.366 filas la carga es de 2012, también en fallos muy anteriores. En esas filas la fecha no dice cuándo se analizó el fallo. El CODEBOOK lo advierte.
+
+### H266 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M84 sigue parcial, con el punto d cerrado.
+- **Versiones:** `tabla_fallos_sjconsulta.py` 0.5, `fechas_carga_sjconsulta.py` 0.1, CODEBOOK 21.1.
+
+**Commits:** 1.
+
+## H271 — Triage de las deudas sin verificar anteriores a H100 (2026-12-28)
+
+**Objetivo:** mejora 12 de la auditoría del 27/12/2026. Medir con el parser vigente las deudas que llevaban la marca de sin verificar desde una sesión anterior a H100 y dejar el tablero diciendo lo que hoy es cierto.
+
+### H271-01 — El universo y cómo se midió
+
+31 deudas con `sin_verificar_desde` entre H014 y H100 (la auditoría contó 30 porque dejó afuera a B105, que es de H100). Quedan fuera de este lote las 6 marcadas `registro(05/2026)`. Se midió primero con la v55.1 y, cuando entró H267, se repitió todo con la v56.0 sobre los CSV publicados y el corpus. Cambiaron tres cifras y ninguna propuesta (B020, 52 a 44 pares en que el anterior cuenta renglones del siguiente; B096, 29 a 31 epílogos; B104, 2.553 a 2.546 votos con encabezados). Para las deudas del auditor se corrió `auditar_fallo.py` sobre los 5.894 casos, resolviendo cada caso por su `caso_id_canonico`.
+
+El operador aprobó la propuesta entera antes de este commit.
+
+### H271-02 — Lo que se cerró
+
+- B021, B023, B024, B044, B048, B057, B061, B097 y M17 se cierran. Dan 0 con la v56.0 o ya estaban arregladas. B048 (fin del fallo cortado a mitad del considerando o antes del dispositivo) era el 56 % de una muestra de 80 en H026 y hoy da 0 en los 5.894 casos. B024 deja su resto, los encabezados de página que wc_mayoria cuenta (1,71 %), en B104.
+- B050 y B053 se descartan. La hipótesis de B050 da 0 y B053 quedó superada por el zonificador.
+- Ocho deudas del auditor se descartan, cada una con lo que decía en su motivo. B040 (votos del fallo anterior arrastrado), B049 (carátula partida), B051 (el último voto se come el epílogo), B052 (media carátula), B056 (cuerpo de mayoría no detectado), VIS001 (separar el residuo inicial del final), VIS002 (epílogo como span propio) y VIS003 (rangos en --pagina). El auditor arranca en la línea del catálogo y no en la que fija el parser en 5.881 de 5.894 casos, así que no reproduce el bloque publicado, y ninguna de las ocho toca un CSV. El script queda como está.
+- Se funden B022 en B020, B043 en B018 y VIS004 en B104.
+
+### H271-03 — Lo que sigue abierto con cifra nueva
+
+B020 (116 pares solapados, en 26 los mismos renglones se cuentan en los dos fallos; pasa a tocar la tesis), B026 (792 vacíos en 329 y 330, 326 con carátula NOMBRE V. NOMBRE), B058 (la causa es un carácter U+001F en dos .md; pasa a herramientas), B095 (25 casos, 4 con más de 100 palabras de residuo), B096 (queda la nota HOJA COMPLEMENTARIA en 31 epílogos y 2 votos; título nuevo), B104 (620 considerandos y 574 votos con una palabra partida por un encabezado; pasa a tocar la tesis), B105 (unos 4 por_ello sin dispositivo) y M10 (10 fallos, eran 64). M02 sigue sin verificar porque lo que nombra puede estar solo en el disco del operador.
+
+### H271-04 — Propuesta sin hacer
+
+Que `generar_tablero_deuda.py` avise cuando una deuda tiene `magnitud_sesion` posterior a `sin_verificar_desde`. Con los archivos de hoy avisaría solo por B123. Espera la decisión del operador.
+
+### H271 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** 151 a 129 abiertas (19 cerradas o descartadas y 3 fundidas). Sin verificar, 44 a 14.
+
+**Commits:** 1.
+
+## H273 — derivar_dictamen limpia cada texto una sola vez (2026-12-28)
+
+**Objetivo:** la mejora 6 de la auditoría del 27/12 (commit c32b5df, parser v55.1), sobre el parser 56.0.
+
+### H273-01 — Medición
+
+La auditoría midió que `limpiar()` corre cuatro veces por fallo y que un tercio de las veces lo hace sobre un texto ya limpio. En el código, el considerando de cada fallo se limpiaba en `oraciones()`, en `palabras_propias()` llamada desde `leer_considerandos()` y otra vez en `palabras_propias()` llamada desde `usar()` cuando el dispositivo es de conformidad. La parte resolutiva y el dictamen se limpian una vez cada uno. En el clon de trabajo (cuatro núcleos, Python 3.13.18, pandas 3.0.5) `derivar_dictamen.py` 1.0 tardó 26,4 s.
+
+### H273-02 — Qué cambia
+
+- `derivar_dictamen.py` 1.0→1.1. `usar()` limpia el considerando una vez y les pasa el texto limpio a `leer_considerandos(limpio, propias)` y a `palabras_propias(limpio)`, y `leer_considerandos` a `oraciones(limpio)`. Ninguna regla cambia. Ningún otro script importa esas tres funciones (`derivar_inconstitucionalidad.py` importa solo `limpiar` y tiene su propia `oraciones`).
+- Se eligió pasar el texto limpio en vez de recordar el resultado de `limpiar()`, que fue lo que probó la auditoría, porque deja a la vista qué recibe cada función.
+
+### H273-03 — Resultado
+
+- De 26,4 s a entre 18,6 y 20,8 s en tres corridas.
+- `csjn_casos_dictamen.csv` byte por byte igual con el parser 55.1 y con el 56.0. `correr_pipeline.py --solo-derivers` dio [CLEAN] en los trece CSV. El sello cambia solo en la versión de `derivar_dictamen.py`.
+
+### H273 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV y el golden sin cambio.
+- **Versiones:** `derivar_dictamen.py` 1.1. README al día.
+- **Sello:** `_manifest.json` re-sellado a mano con `generar_manifiesto.py`, 76 artefactos [CLEAN].
+- **Deuda:** sin cambios.
+
+**Commits:** 1 (derivar_dictamen 1.1, sello, README, CHANGELOG y BITACORA).
+
+## H274 — Los κ contra sjconsulta, sobre el parser vigente (2026-12-28)
+
+**Objetivo:** mejora 2 de la auditoría del 27/12/2026. El κ de posiciones, el número principal de la validación, era el del parser v47.14. Volver a calcularlo y que no vuelva a quedar viejo sin aviso.
+
+### H274-01 — Recálculo
+
+Los cinco κ contra sjconsulta, con el parser 56.0 y el cache v03 sin la capa funcionarial. H262 probó que ese cache da lo mismo que el original, por eso `sjconsulta_manifest.csv` no cambia.
+
+- Posiciones, de 0,9891 a 0,9873 [0,9813; 0,9926], en 10.359 posiciones de 2.492 fallos. Modo estricto, 0,9845.
+- Disposición, de 0,9282 a 0,9322. Fondo, de 0,9388 a 0,9461. Vía contra `tipo_recurso`, de 0,6185 a 0,8406.
+- Vía, queja y originarias contra `csjn_casos_sjconsulta.csv` e inconstitucionalidad, iguales.
+
+La auditoría suponía que el de posiciones no iba a bajar. Bajó por cinco posiciones de dos fallos, 330_p2414 (Argibay y Zaffaroni) y 331_p549 (Highton de Nolasco, Maqueda y Petracchi). Remiten a su disidencia dentro del voto común y desde H252 el corpus los publica en disidencia (B179). sjconsulta los carga en la mayoría. Es una diferencia de criterio y queda dicha en el CODEBOOK. Los otros tres cambios (347_p520) coinciden con sjconsulta.
+
+### H274-02 — El candado
+
+`scripts/validacion/kappas_vigentes.py`, nuevo, es el candado `kappas` de `correr_candados.py` 0.11, que pasa a tener 16. Cada script de κ anota en `output/validacion/kappa_huellas.csv` la huella de las columnas del corpus que usó y la versión del parser. El candado falla si esas columnas cambiaron. La auditoría proponía comparar la versión del parser. Se compara el dato, porque con la versión cada cambio del parser obligaría a recalcular aunque no toque nada de lo que el κ mide.
+
+Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcular los de posiciones, disposición e inconstitucionalidad necesita el cache del operador.
+
+### H274 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
+
+## H270 — La fecha del fallo en AAAA-MM-DD (2026-12-28)
+
+**Objetivo:** mejora 11 de la auditoría del 27/12/2026. Una columna nueva con la fecha del fallo en formato AAAA-MM-DD, para ordenar y para las regresiones, sin tocar `date`, que guarda la fecha como está impresa.
+
+### H270-01 — Medición
+
+Sobre la v55.1 y de nuevo sobre la v56.0, con `_fecha_de_caso`, la función con que el parser ya lee la fecha para `is_full_bench`. De los 5.737 fallos, 5.734 tienen `date` y las 5.734 convierten a una fecha válida. Entran las 11 a las que les falta un "de", la que trae "Septiembre" con mayúscula y las 67 con el ordinal en el día. Las 157 entradas que no son fallo no tienen fecha.
+
+Quedan 3 fallos sin fecha, porque el parser no la lee (B034). 329_p1303 empieza 16 renglones después de "Buenos Aires, 18 de abril de 2006", dentro del considerando 2º; 329_p1930 tiene la fecha (23 de mayo de 2006) en su primer renglón; 342_p235 trae el día en letras ("doce de marzo de 2019").
+
+11 fallos tienen un año distinto al del tomo. Leídos en el tomo, están bien impresos. Nueve son precedentes transcriptos dentro de otro fallo que el índice lista como entrada propia (B186, los nueve de `_meta/jueces/is_full_bench_vacio.csv`); 346_p921 (2014) y 346_p931 (2018) son fallos anteriores impresos en el tomo 346. Otros 15 fallos tienen una fecha fuera del orden del tomo; se leyeron y todos dicen lo que imprime el tomo.
+
+### H270-02 — El cambio
+
+El operador aprobó la propuesta entera antes de este commit. `parser.py` 56.0→57.0 escribe `date_iso` al final de `csjn_casos.csv` (43 columnas), calculada al escribir desde `date` con `_fecha_de_caso`. No va en `csjn_casos_votos.csv`; se cruza por `caso_id_canonico`. Un deriver no podía escribirla, porque ninguno escribe en `csjn_casos.csv`, y un CSV nuevo para una columna sobraba. Las 3 fechas vacías quedan para B034, porque leerlas mueve también `is_full_bench`.
+
+### H270-03 — Resultado
+
+La cadena entera contra el golden: en `csjn_casos.csv` las 42 columnas que ya existían, idénticas en las 5.894 filas; `date_iso` con valor en 5.734. Los otros doce CSV, idénticos. Golden y sello al día. CODEBOOK 22.0 (§2, §3 y límite conocido 6), README y tablas de `_meta/documentacion/` al día.
+
+### H270 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Cambia solo `csjn_casos.csv`, con una columna más.
+- **Deuda:** B034 suma la causa de cada una de sus 3 fechas vacías.
+- **Versiones:** `parser.py` 57.0, CODEBOOK 22.0.
+
+**Commits:** 1.
+
+## H275 — Los títulos de voto fuera de la zona firma (2026-12-28)
+
+**Objetivo:** segunda parte de las mejoras 7 y 8 de la auditoría del 27/12/2026, después de H267. B223 (texto de votos en zona firma) quedó abierta en H267 con la causa mal anotada. Se midió la causa, se probó el arreglo antes de escribirlo y se aplicó.
+
+### H275-01 — La causa
+
+La ficha de H267 decía que el texto de un voto quedaba en zona firma porque "Considerando que:" no es un ancla. Medido, no es eso. El título de un voto ocupa hasta cuatro renglones (de los 2.902 títulos, 762 son de uno, 1.701 de dos, 395 de tres y 44 de cuatro) y los renglones de continuación traen solo nombres de jueces. `linea_es_firma_de_juez` los leía como firma en 860 títulos de 736 fallos. Como la zona firma se propaga hasta el ancla siguiente, en 43 fallos el texto entero del voto quedaba en zona firma. La idea de anclar "Considerando que:" y "Autos y Vistos:" se descartó sin aplicarla.
+
+### H275-02 — La prueba, antes de tocar el parser
+
+El operador pidió probar el arreglo antes de implementarlo porque no confía en el detector de zonas. La prueba se hizo contra el texto del tomo, sin usar las zonas como referencia, con el parche en memoria y el repositorio sin tocar.
+
+- **Pureza de la zona firma** (renglones que no pueden ser de una firma, con `_renglon_fuera_de_firma`): parser 55.1, 6.163 de 25.063 (24,6 %) en 440 fallos. Parser 56.0, 4.961 de 23.682 (20,9 %) en 71. Con el arreglo, 1.142 de 18.829 (6,1 %) en 29.
+- **Los 2.902 títulos leídos con el detector** (`_header_logico`, B193): 2.900 traen solo palabras de título y jueces de la tabla. Los otros 2 son erratas del tomo (339_p1328, 342_p903). Ninguno se lleva una firma ni un renglón de texto.
+- **El renglón que sigue a cada título:** "Considerando:" 2.697, "Considerando que:" 100, "Autos y Vistos" 48, "Resulta:" 24, "Que…" o "1°)" 20, "El infrascripto…" 4. Los otros 9 se leyeron uno por uno y son comienzos de texto.
+- **Los 43 tramos de texto que cambian de zona:** 28 terminan en el dispositivo del voto, 10 en su firma y 5 en un "Considerando:".
+- **Muestra leída:** los 44 títulos de cuatro renglones, 12 de tres y 12 de dos al azar (semilla 267). Todos son títulos.
+- **Prueba de ceguera de H267, repetida:** escondida la última firma de cada fallo, la regla del pie cortaba en 5 con el parser 56.0 y corta en 1 con el arreglo (341_p169), donde lo que abre es un pie.
+- **En contra:** el título de 330_p1950 termina en dos puntos y su segundo renglón sigue leído como firma. Quedan 29 fallos con texto en zona firma.
+
+La prueba mide que el cambio mueve solo títulos y texto de votos. No mide las demás zonas.
+
+### H275-03 — El arreglo (parser 56.1)
+
+En `zonificar_bloque`, al anclar el título de un voto se guarda su último renglón, que da `_header_logico`, y los renglones hasta ahí no se prueban como firma. Sale de `_inicio_pie_por_posicion` la guarda `_pegada_a_titulo`, que H267 había puesto para los títulos de dos renglones y ya no hace falta (con y sin ella los trece CSV salen iguales). Versión MINOR, porque cambia un solo CSV sin tocar el schema ni los valores (criterio del operador en H226).
+
+### H275-04 — Resultado
+
+`correr_pipeline.py --consciente` frenó con el diff, como se esperaba. Los trece CSV salieron byte por byte iguales a los de la prueba.
+
+- `csjn_casos_zonas.csv`: 138.971 → 138.120 filas. Pasan de firma a voto_separado 4.853 renglones con texto en 736 fallos (4.958 contando los renglones en blanco), 957 de títulos y 3.896 de texto de votos en 43 fallos. Segmentos de zona firma, 9.742 → 8.793. De voto_separado, 3.433 → 3.531.
+- Los otros doce CSV, sin cambio.
+
+### H275-05 — Hallazgo aparte, sin tocar
+
+En 22 fallos de los tomos 340 a 348 el voto de mayoría empieza con "Considerando que:", que `RE_CONSIDERANDO` no lee, y `considerando_text` arranca antes, con encabezados de página o la carátula. Queda como B225. No se midió si esas palabras se cuentan en `wc_mayoria`.
+
+### H275-06 — Decisiones del operador
+
+- Las mejoras 7 y 8 van en dos PR. El primero fue H267 y este es el segundo.
+- El arreglo se prueba antes de implementarlo. El operador no confía en el detector de zonas.
+- Preguntó qué se gana, dado que no cambia ningún dato de análisis. Con la respuesta (protege la regla del pie cuando la firma no se detecta, baja el error de la zona firma y saca una guarda) eligió hacer el arreglo ahora y no dejar solo la ficha corregida.
+
+### H275 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Sin firma:** 0.
+- **Versiones:** `parser.py` 56.1. `CODEBOOK.md` 21.3. Las demás, sin cambio.
+- **Deuda:** B223 parcial, con la causa corregida y la lista de los 29 fallos que quedan. B214 con la prueba de ceguera repetida. Nueva B225.
+- **Golden y sello:** `csjn_casos_zonas.csv` congelado con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Al día con `main` antes de fusionar:** mientras la rama estaba abierta entraron H271, H273 (derivar_dictamen 1.1) y H274 (candado de los κ). Rehecho el cambio encima, los 16 candados dan PASS. El de los κ no pide recalcular ninguno, porque no cambia ninguna posición ni ninguna otra columna que lean.
+- **Scripts de la prueba:** en la carpeta de trabajo de la sesión, sin versionar.
+- **Número de sesión:** la sesión se abrió como H273. Mientras la rama estaba abierta otra ventana fusionó una sesión con ese número (derivar_dictamen 1.1), y H272 y H274 estaban en ramas abiertas. Pasó a H275 antes de fusionar.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos.csv` — 5.894 filas.
+- `output/parser/csjn_casos_votos.csv` — 28.169 filas.
+- `output/parser/csjn_casos_zonas.csv` — 138.120 segmentos.
+
+**Commits:** 1 (parser 56.1, `csjn_casos_zonas.csv` con su golden y el sello, CODEBOOK 21.3, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H273 — Adenda: módulo común para la unión de palabras, el κ y el intervalo de Wilson (2026-12-28)
+
+**Objetivo:** la mejora 9 de la auditoría del 27/12, con la regla de 338:724 que la auditoría pide en el mismo ciclo. Medida sobre el parser 56.0 y `derivar_dictamen` 1.1 (PR 110, fusionado); antes de fusionar entraron H274 y H275 (parser 56.1, que tomó también el código B225), así que esta va como parser 56.2 y deuda B226, y la cadena se volvió a correr sobre la 56.1.
+
+### H273-04 — Lo que había
+
+- Unión de palabras cortadas, seis versiones con tres reglas. `parser._unhyphenate` y `clasificador_causa._unhyphenate`, iguales: letra, guion o guion blando, espacio, letra o cifra. `clasificador_disposicion.norm` y `derivar_materia` (dos usos): la misma, más borrar el guion blando suelto. `derivar_dictamen.limpiar`, que usa también `derivar_inconstitucionalidad`: letra, guion o guion blando, espacio o nada, minúscula. La auditoría contó cinco y no vio la de `derivar_materia`. Aparte quedan `extraer_epilogos._deshifenar` y `derivar_partes._deshifenar`, que a propósito unen solo el guion blando (en el pie el guion común separa entidades, H160), y `votos_tomo_335_336.py`, de validación, que trabaja sobre los renglones.
+- Medido sobre `csjn_casos_textos.csv` (por_ello, considerandos y dictamen): la regla de `derivar_dictamen` pega 2.841 guiones sin espacio ("decreto-ley" 1.138 veces, "co-demandada", "lógico-jurídica"); la del parser y los clasificadores pega 9.108 guiones con espacio seguidos de mayúscula o cifra ("I- La" 489, "II- Contra" 314, "activida- 7 des", "ex- Banco"). La continuación de una palabra cortada va en minúscula.
+- κ de Cohen, seis versiones: `kappa_sjconsulta`, `kappa_via_sjconsulta`, `kappa_disposicion_via_sj`, `kappa_confiabilidad`, `estadisticas/validacion/analizar_validacion.py` y `fresca_n380/comparar.py`. Sobre 20.000 tablas al azar dan lo mismo hasta 4,4e-16. Con una sola categoría tres dan 1, una None, una nan y `kappa_via_sjconsulta` se cae. El orden de retorno es (acuerdo, κ) en tres y (κ, acuerdo) en dos.
+- Intervalo de Wilson, cuatro versiones: la app de consulta, `analisis.py`, `analizar_validacion.py` y `analizar_validacion_M20.py`. La de la app no contempla n = 0 (no se llega, porque `_pct_ic` divide antes) y la de la app y la de `analisis.py` dan extremos de -1e-17 en 216 de 180.000 pares.
+
+### H273-05 — Qué cambia
+
+- `scripts/pipeline/comunes.py` 1.0, nuevo. `unir_cortes`: guion o guion blando, espacio, minúscula (con acentos y ü), y borra el guion blando suelto. `kappa(pares)`: lista de pares, Counter o dict; devuelve `Kappa(kappa, acuerdo, n)`; `kappa` None sin casos o con una sola categoría. `wilson(k, n, z=1.96)`: (nan, nan) con n = 0 y extremos acotados a [0, 1]. Está en `scripts/pipeline/` porque la cadena lo importa sin tocar `sys.path` y esa carpeta va entera al paquete de Dataverse. Test nuevo `scripts/tests/test_comunes.py`, 14 casos.
+- Lo toman `parser.py` 56.2 (`_unhyphenate` es `unir_cortes`, con el mismo nombre por sus unas treinta llamadas y `check_votos_embebidos.py`), `clasificador_causa.py` 0.10, `clasificador_disposicion.py` 1.22, `derivar_materia.py` 6.2, `derivar_dictamen.py` 1.2, `kappa_confiabilidad.py` 0.3, `analizar_validacion_M20.py` 1.1 (con su Z), `estadisticas/validacion/analizar_validacion.py` 1.2, `scripts/consulta/app.py` 0.6 y `analisis.py` 0.4.
+- `derivar_inconstitucionalidad.py` 2.1. Con la unión nueva, "decreto-ley 1285/58" conserva el guion y la regla de leyes provinciales de hasta cuatro cifras leía "ley 1285" y pasaba 338_p724 a provincial. La regla ya no lee la ley que sigue a "decreto-" o "decretos-" (los decretos-leyes provinciales están en `RE_PROVINCIAL`). 338_p724 queda nacional.
+- No se tocan los cuatro scripts de κ contra sjconsulta ni `kappa_via_sjconsulta`, que trabajó en paralelo H274 (PR 112, fusionado antes que este) y siguen con su propio `kappa`; pasarlos a `comunes.py` queda para ese frente. Tampoco `fresca_n380/comparar.py`, que está congelado.
+
+### H273-06 — Resultado
+
+- `correr_pipeline.py --consciente`: diez de los trece CSV iguales, los cinco del parser incluidos. Tres celdas cambian.
+  - 332_p2250 `inconst_frase`: "decretosleyes 7290/67" pasa a "decretos-leyes 7290/67".
+  - 338_p724 `inconst_frase`: "decretoley 1285/58" pasa a "decreto-ley 1285/58". `inconst_nivel` sigue nacional.
+  - 339_p658 `causa_inadmisibilidad`: de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. Leído: la Corte desestima la queja y remite al dictamen en la cuestión de competencia; el capítulo II del dictamen dice que "las decisiones en materia de competencia no constituyen fallos definitivos en los términos del artículo 14 de la ley 48" y el III opina que la queja debe desestimarse. La unión vieja pegaba "-II- Es" y el clasificador no encontraba el capítulo de la opinión. Adjudicado con el operador antes del regolden.
+- La auditoría contó cuatro frases. Las otras dos, 338_p1084 ("importado- determina") y 347_p552 ("Estado Nacional- es la autoridad"), son cierres de inciso con guion y quedan en B226 (H273-07).
+- Clave ciega M20: `build_m20.py` da el mismo archivo con este cambio y sin él (sobre main, commit 174afeb). Ese archivo difiere en 35 filas del `M20_clave_parser_n300.csv` versionado, que no se regenera desde la H181 (parser v33.0); la diferencia es anterior a este cambio y la clave versionada no se toca. `kappa_confiabilidad.py` da el mismo `kappa_resultados_parte.csv` que el publicado. `analizar_validacion_M20.py` y las siete tablas de la consulta, iguales. `analizar_validacion.py`, igual salvo "no definido" en lugar de "nan" en queja_resultado (n = 1); el orden de los empates de su tabla de valores ya cambiaba de una corrida a otra por la semilla del hash, sin relación con este cambio.
+- `--regolden` congeló los trece CSV y re-selló el manifiesto. `CODEBOOK.md` a 21.4 con `actualizar_codebook.py --subir` (21.2 y 21.3 las tomaron H274 y H275, que entraron antes); README, MAPA y las tablas de `_meta/documentacion/` al día.
+
+### H273-07 — Deuda nueva B226
+
+En los `.md` el corte de palabra va al final del renglón y el guion que cierra un inciso va en medio. El parser junta los renglones antes de unir los cortes y en el texto unido las dos cosas se escriben igual. Hay 11.854 guiones en medio del renglón seguidos de minúscula (casi todos en los tomos 337 a 349) y 189.790 a fin de renglón. En una muestra de 40 de los tomos 338 a 349 los 40 eran cierres de inciso. El arreglo de fondo es unir renglón por renglón antes de juntar; no se diseñó.
+
+### H273 — Estado final (adenda)
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
+- **Versiones:** `parser.py` 56.2, `clasificador_causa.py` 0.10, `clasificador_disposicion.py` 1.22, `derivar_materia.py` 6.2, `derivar_dictamen.py` 1.2, `derivar_inconstitucionalidad.py` 2.1, `comunes.py` 1.0. `CODEBOOK.md` 21.4.
+- **Golden y sello:** trece CSV congelados con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Deuda:** nueva B226.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos_recursos.csv` — 5.894 filas, una celda cambia.
+- `output/parser/csjn_casos_inconstitucionalidad.csv` — 157 filas, dos celdas cambian.
+
+**Commits:** 1 (comunes.py y su test, los scripts que lo toman, la regla de 338:724, los dos CSV con su golden y el sello, B226, CODEBOOK 21.4, README, MAPA, tablas de documentación, CHANGELOG y BITACORA).
+
+## H272 — Limpieza (2026-12-28)
+
+**Objetivo:** mejora 13 de la auditoría del 27/12/2026 (commit c32b5df, parser 55.1): piezas sin uso, archivos versionados que el `.gitignore` ignora, los dos κ viejos, el MAPA, el encabezado de `kappa_confiabilidad.py`, los cuatro tests que no cargan (M75) y las herramientas de uso manual sin nombrar. Varios PR chicos; cada cosa que sale se mide y la decide el operador.
+
+### H272-01 — Documentación
+
+- `MAPA.md`: nombra `_meta/jueces/correcciones_posiciones.csv` entre las tablas que `parser.py` lee al importarse (y sin la cual frena) y en su fila de insumos. Ya estaba en el sello, el README y el CODEBOOK.
+- `scripts/validacion/kappa_confiabilidad.py`: el encabezado daba un comando con `scripts\diagnostico\` y `output\confiabilidad\kappa_resultados.csv`, que ya no existen. Pasa a ser el del README de la carpeta (gold `planilla_M20_57GOLD_parte_limpia.xlsx`, salida `kappa_resultados_parte.csv`). Solo cambia el comentario; la versión queda en 0.3.
+- `scripts/auxiliares/README.md`, nuevo: nombra las catorce herramientas de la carpeta, entre ellas `respaldar.py`, `descargar_acordadas.py` y `auditar_sincro.ps1`, que ningún documento nombraba.
+- No cambia ningún CSV, el golden ni el sello.
+
+### H272-02 — Los cuatro tests que no cargaban (M75, D20)
+
+- Decisión del operador (D20, opción a): arreglarlos, porque sirven para la ampliación a los tomos 1996 a 2005, que pasan por las mismas etapas iniciales.
+- Medido con la ruta corregida, sobre el parser 56.2: `test_detectar_paginas.py` 31 de 31; `test_construir_catalogo.py` fallaba 2 de 19; `test_cruzar_catalogo_y_mapa.py` fallaba 7 de 8; `test_clasificador.py` no cargaba (importaba `csjnv11`).
+- `test_construir_catalogo.py`: las dos pruebas esperaban `pagina_fin` = página del siguiente menos uno, como dice la docstring de `construir_catalogo.py`. El código y el catálogo publicado dan la página donde empieza el siguiente, en 6.129 de 6.129 pares. Se corrigen las pruebas, no el código. La docstring se corrige en el PR que toca ese script (H272-03).
+- `test_cruzar_catalogo_y_mapa.py`: `cruzar()` sumó el argumento `mapa_por_archivo` y los estados `ok_cortado_en_indice` y `ok_pg_fin_redirigida`. Las pruebas se reescribieron contra lo que hace hoy, con `pagina_fin` como la arma el catálogo; son 10, dos nuevas para esos estados.
+- `test_clasificador.py`: importa `clasificar_tipo_voto` de `parser.py` y suma una prueba de pytest con sus ocho ejemplos (antes solo corría como script).
+- Las cuatro rutas apuntan a `scripts/pipeline`. Toda la carpeta `scripts/tests` pasa junta con pytest: 211 pruebas y 1 salteada. Ninguna etapa cambia; los trece CSV, el golden y el sello tampoco.
+- Deuda: M75 cerrada. D20 tomada.
+
+## H269 — Los κ contra sjconsulta desde la tabla publicada (2026-12-28)
+
+**Objetivo:** mejora 10 de la auditoría del 27/12/2026. Los cuatro κ que leían el cache v03 del disco del operador (posiciones, posiciones por año, disposición y fondo, inconstitucionalidad) leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv`, así cualquiera los repite desde un clon. La mejora 2, el recálculo con el parser 56.0 y el candado, entró antes como H274. El operador aprobó la propuesta.
+
+### H269-01 — La tabla publicada da lo mismo que el cache
+
+Se repitió cada κ desde la tabla con el parser vigente en la fecha de su publicación, en copias del repositorio en esos commits, y con el 56.0 contra lo que H274 calculó con el cache.
+
+- Posiciones, parser 47.15 (ff5bd6c): 2.491 fallos, 10.356 posiciones, 10.326 coinciden, κ 0,9891, igual que lo publicado. Con el 56.0: 2.492, 10.359, 10.324 y 0,9873, igual que H274.
+- Disposición, parser 49.0 (45c15c6): los dos archivos salen idénticos. Con el 56.0, iguales a los de H274 salvo el renglón de encabezado nuevo.
+- Inconstitucionalidad (e11ddbb y 56.0): mismo κ y mismas cuentas, con n 5.244 contra 5.245.
+- Brazo A de `kappa_sjconsulta_posiciones.py`: el `csjn_casos.csv` del commit de H221 (8185ef7) da las 194 filas de cambios publicadas con la v47.14 y el brazo A de H235 (2.478 fallos, κ 0,9598). Con el 56.0 el archivo de cambios sale igual al de H274.
+- Los intervalos cambian en el cuarto decimal (posiciones [0,9817; 0,9925] contra [0,9813; 0,9926] de H274) porque el bootstrap toma los fallos en otro orden.
+
+Dos diferencias, las dos de una sola página. En el cache los sumarios sin análisis no tienen id_fallo y quedaban en un solo grupo, que tomaba el tomo y la página de su primer sumario. Por eso en la cobertura un fallo de 2006-2014 pasa de `sj_sin_votos` a `sin_par_en_sj` y en inconstitucionalidad la tabla tiene un fallo menos.
+
+La columna `fallos_sj_misma_pagina` de la tabla cuenta también los sumarios sin análisis y daría 41 exclusiones en lugar de 21. Los κ cuentan solo las filas `fallo` de cada página, como el cache.
+
+### H269-02 — Los scripts
+
+- `sjconsulta_publicada.py` 0.1, nuevo: lectura de la tabla para los κ.
+- `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5 y `kappa_inconstitucionalidad.py` 0.4 leen la tabla por defecto. `kappa_sjconsulta.py` sigue leyendo el cache con `--cache` y los de disposición e inconstitucionalidad con `--sj`; el de posiciones lee solo la tabla. Todos escriben la versión del parser y la fuente en el encabezado de sus archivos, aceptan `--salida` y anotan la huella solo cuando escriben en `output/validacion/`.
+- `sjconsulta_manifest.csv` describe el cache y solo se reescribe con `--cache`. Con la tabla, su sha256 va en el encabezado de `kappa_sjconsulta.csv`.
+- `kappas_vigentes.py` 0.2: la huella de esos cuatro κ suma las columnas de la tabla que usan, y los comandos para recalcularlos ya no piden el cache.
+- `comparar_fuentes_sjconsulta.py` 0.1, nuevo: corre los κ con las dos fuentes en carpetas temporales y lista lo que difiere fuera de los intervalos. Se corre en el disco del operador, que tiene el cache.
+- La función kappa queda la de cada script; la pasa al módulo común quien hace la mejora 9.
+
+La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como 187 fallos (H224), es hoy de 21 (20 extraordinarios y 1 ordinario).
+
+### H269 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Pendiente del operador:** correr `comparar_fuentes_sjconsulta.py` en su disco antes de fusionar.
+- **Versiones:** `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5, `kappa_inconstitucionalidad.py` 0.4, `kappas_vigentes.py` 0.2, `sjconsulta_publicada.py` 0.1, `comparar_fuentes_sjconsulta.py` 0.1, CODEBOOK 21.3.
+
+**Commits:** 1.
+
+## H269 — Adenda: el κ del módulo común y el parser 56.2 (2026-12-28)
+
+- Entraron en main H275 (parser 56.1) y H273 (parser 56.2, `scripts/pipeline/comunes.py`). La rama trae main por merge.
+- Los cinco κ contra sjconsulta toman kappa de `comunes.py` y se borran las tres copias que tenían (`kappa_sjconsulta.py`, `kappa_disposicion_via_sj.py`, `kappa_via_sjconsulta.py`). Recalculados con el parser 56.2, los cinco archivos dan los mismos números; cambian el encabezado y la versión anotada en `kappa_huellas.csv`, con las mismas huellas.
+- CODEBOOK §9.1 dice parser v56.2 (H269). La versión 21.3 de este trabajo pasa a 21.5, porque H275 y H273 tomaron la 21.3 y la 21.4.
+- **Versiones:** `kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5, CODEBOOK 21.5.
+
+**Commits:** 1 (el merge de main, con este cambio).
+
+## H269 — Adenda: el comparador en Windows (2026-12-28)
+
+- En el disco del operador (Windows, Python 3.14) `comparar_fuentes_sjconsulta.py` 0.1 se cayó en el paso 4 de 7. La salida del hijo a un caño va en cp1252, que no tiene "κ", y el padre la leía como UTF-8; el error terminó en un TypeError al mostrarla.
+- `comparar_fuentes_sjconsulta.py` 0.2: los hijos corren con `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8`, su salida se lee con errors="replace" y la propia sale en UTF-8. Trabaja en `output/_tmp_comparar_sjconsulta/` (ignorada por git) con una marca por paso: si se corta, la corrida siguiente saltea lo hecho con el mismo commit, la misma versión del parser y los mismos argumentos; `--de-nuevo` corre todo. Probado acá forzando cp1252 en la salida.
+
+## H269 — Adenda: H270 en main (2026-12-28)
+
+- H270 (parser 57.0, columna `date_iso`) entró antes y tomó la versión 22.0 del CODEBOOK. La de este cambio pasa a 22.1. `kappas_vigentes.py` da los cinco κ vigentes con el parser 57.0: las columnas que usan no cambiaron.
+- Recalculados con el parser 57.0, los cinco κ dan los mismos números. README, CODEBOOK §9.1 y el README de Dataverse dicen v57.0.
+
+## H272 — Limpieza (continuación)
+
+### H272-03 — Pruebas viejas y κ viejos a archivo; deuda nueva del 280
+
+- Decisión del operador: "los scrips que no se usan van a archivo". Salen del repositorio los diecisiete archivos de `scripts/diagnostico/` (H109, H177, H178, H181, H182 y H196) que estaban versionados aunque el `.gitignore` los excluye, y los dos κ viejos de `output/validacion/` (`kappa_resultados.csv`, v43.3, y `kappa_resultados_v22.csv`, de junio). Medido antes: ningún documento vivo, script, sello ni lista de Dataverse los usa; dos comentarios de código citan los de H177 y H196 como verificadores. En el disco del operador pasan a `archivo/diagnostico_viejo/` y `archivo/validacion_vieja/`, que git ignora. `archivo/README.md` lo registra.
+- Quedan versionados, por decisión del operador, los doce del OCR viejo de 335 y 336 y el fósil `csjn_editorial_indice_partes.csv` ("no se descarta que lo pueda tener"). No se agregan excepciones al `.gitignore` para ellos (el operador dijo que no).
+- B227, nueva: votos que rechazan por el art. 280 y quedan sin tipo B porque la cita viene cortada por un guion de fin de renglón. Medido sobre el parser 56.2 y repetido igual sobre la 57.0: 38 filas de voto en 28 fallos, 35 rechazos (34 por palabra cortada, 1 sin "del") y 3 que no lo son (330_p366). Salió de la pregunta del operador sobre la regla abreviada `RE_TIPO_B_280_ABREV`: conectarla traería esos 3 equivocados; el arreglo correcto es que la regla larga lea las palabras cortadas, en un ciclo propio porque toca `tipo_voto_sep`. La regla abreviada se borra en H272-04.
+- No cambia ningún CSV de la cadena, el golden ni el sello.
+
+### H272-04 — Piezas sin uso fuera de la cadena (parser 57.1)
+
+Decisiones del operador, una por una, después de medir cada pieza:
+
+- `construir_catalogo.py` 1.06→1.07: salen `RE_HEADER_INDICE_NOMBRES`, que repetía el patrón de `RE_HEADERS_SECCION["nombres"]` (el que se usa para encontrar el índice), y `RE_CRUZADA_PARENT`, que según su comentario iba a ser una columna informativa que `catalogo.csv` no tiene. La docstring dice `pagina_fin` como la arma el código: la página donde empieza el siguiente fallo (6.129 de 6.129 en el catálogo publicado).
+- `detectar_paginas.py` 1.03→1.04: sale `detectar_paginas_en_md`, que leía un `.md` y llamaba a `detectar_en_lineas`; nadie la llamaba, tampoco los tests.
+- `parser.py` 57.0→57.1 (MINOR, mismo schema): salen dos imports sin uso, `combinations` (itertools) y `RE_PUNTO2` (sigue en `clasificador_disposicion.py`, donde se usa), y `RE_TIPO_B_280_ABREV`, escrita y nunca conectada. Conectarla traería tres votos de 330_p366 que no rechazan por el 280; lo que la regla larga no lee quedó en B227 (H272-03).
+- Quedan, por decisión del operador: `MAPEO_M49` en `derivar_materia.py` (lo importa el verificador de H210, que está solo en su disco) y `dice_por_mayoria` en el parser (la usa `check_votos_embebidos.py`, el control de B179; la auditoría la daba sin uso).
+- Criterio del operador: lo que se saca va a `archivo/`. Las versiones anteriores de los tres scripts quedan en `archivo/funciones_retiradas/` del disco del operador, sacadas del historial.
+
+Medición (pedido del operador: "todo se tiene que medir"), en el clon de trabajo, contra `main` en ff51b7c más H272-01 y H272-02 (b4e6097, parser 57.0):
+
+- Las tres etapas iniciales corridas en los dos árboles (catálogo, páginas y cruce): los trece archivos de `output/catalogo/`, `output/mapa/` y `output/localizacion/` salen iguales byte por byte entre sí y con los del repositorio. 3,3 s en los dos.
+- `correr_pipeline.py` completo en los dos árboles: gate [CLEAN] y los trece CSV de `output/parser/` iguales byte por byte (mismo sha256). 162,9 s con la 57.0 y 156,2 s con la 57.1; la diferencia es ruido de la máquina, el código que sale no corría.
+- Re-sello: `_manifest.json` cambia solo la fecha, el commit y las versiones de los tres scripts; los sha256 y las filas de los 76 artefactos no cambian. CODEBOOK 22.1→22.2 y README con la versión nueva; tres menciones de versión pasan a `versiones_historicas.csv`.
+
+## H276 — El parser en varios procesos (2026-12-28)
+
+**Objetivo:** la mejora 4 de la auditoría del 27/12 (commit c32b5df, parser v55.1), sobre el parser 57.1. La auditoría probó con dos procesos, sin tocar el repositorio, que el parser bajaba de 87,5 s a 46,8 s con los cinco CSV idénticos.
+
+### H276-01 — Qué comparten los archivos
+
+- `main()` procesa los 46 archivos de tomo uno detrás del otro con `procesar_archivo`, que recibe el archivo, sus fallos, sus encabezados de página, `primer_token_por_caso` y `siguiente_caso`. Los dos diccionarios los arma `main()` antes del recorrido y `procesar_archivo` solo los lee.
+- Lo único que `procesar_archivo` deja afuera de lo que devuelve es `_CORRECCIONES_USADAS`, el registro de las filas de `correcciones_posiciones.csv` ya aplicadas (B198), que `main()` controla al final.
+- Para descartar que un archivo dependa de lo que dejó el anterior, se corrió cada archivo en un proceso nuevo (arranque "spawn"): los cinco CSV salen iguales al golden.
+
+### H276-02 — Qué cambia
+
+- `parser.py` 57.1→57.2 (MINOR, mismo schema y la misma salida). `main()` reparte los archivos entre varios procesos (`_procesar_en_paralelo`), los más grandes primero, y arma la salida en el orden de siempre, por nombre de archivo. Cada proceso devuelve también sus correcciones usadas, que se juntan antes del control. `procesar_archivo` no cambia.
+- Por defecto, tantos procesos como núcleos informe el sistema, sin pasar la cantidad de archivos. `--procesos N` fija la cantidad; `--procesos 1` corre el recorrido de siempre, que imprime lo mismo que antes. En paralelo, cada archivo que termina muestra el avance (cuántos van, porcentaje y segundos) y el resumen final es el mismo.
+- Los procesos arrancan con "spawn" en todos los sistemas, el único que tiene Windows, así la corrida es la misma en el disco del operador y en Linux.
+- Un `sys.exit` dentro de un proceso del pool lo deja colgado. `_procesar_en_proceso` lo atrapa (también cualquier excepción) y lo devuelve; `main()` frena con el mismo mensaje y sin escribir ningún CSV. Probado con una fila de `correcciones_posiciones.csv` que no coincide (frena en el proceso) y con una que no se aplica (frena al final): los dos dan el FATAL de siempre, código 1 y ningún CSV.
+- `scripts/tests/test_parser_en_paralelo.py`, nuevo (4 tests, 5 s): tres tomos chicos en paralelo dan lo mismo que uno detrás del otro, también las correcciones usadas; un `sys.exit` y una excepción dentro de un proceso vuelven sin colgar.
+
+### H276-03 — Resultado
+
+Clon de trabajo en Linux, cuatro núcleos, Python 3.13.18. Los cinco CSV del parser iguales byte por byte al golden en todas las corridas.
+
+| Corrida | Segundos | Memoria (pico, MB) |
+| --- | --- | --- |
+| `main` (57.1) | 104 | — |
+| 57.2, 1 proceso | 100 | 345 |
+| 57.2, 2 procesos | 55 | 408 |
+| 57.2, 4 procesos (por defecto en esta máquina) | 33 | 512 |
+| 57.2, 8 procesos (medido sobre la 57.0) | 33 | 693 |
+
+- Con ocho procesos en cuatro núcleos no gana más. En el disco del operador la cantidad por defecto es la de sus núcleos.
+- `correr_pipeline.py` completo: 97 s, gate [CLEAN] y manifest verificado (H272 midió entre 156 y 163 s con la 57.1).
+
+### H276 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV y el golden sin cambio.
+- **Versiones:** `parser.py` 57.2. CODEBOOK 22.3, README y MAPA al día.
+- **Sello:** `_manifest.json` re-sellado con `generar_manifiesto.py`; cambian solo la fecha, el commit y la versión del parser.
+- **Deuda:** sin cambios.
+
+**Commits:** 1.
+
+## H276 — Adenda: el avance de los candados y la cantidad de procesos (2026-12-28)
+
+El operador corrió los 16 candados en su disco después de fusionar H276 (todos PASS, regresión incluida, 123,7 s) y marcó dos cosas del avance: que el contador pasó de 100 % y que antes mostraba el porcentaje y ahora solo los segundos. Preguntó también si conviene un tope de cuatro procesos.
+
+### H276-04 — El avance de la regresión
+
+- Causa medida: `correr_candados.py` cuenta los tomos del parser con un renglón que empieza "  LibroVol….md...". En paralelo, el parser 57.2 escribe "  [k/46,  p %,  s s] LibroVol….md: …" y el candado no contaba ninguno: el porcentaje quedaba en 0 % hasta que empezaban los derivers (corrida con consola simulada en el clon de trabajo).
+- `correr_candados.py` 0.11→0.12: cuenta los dos formatos. El porcentaje vuelve a subir durante el parser (9 %, 20 %, … 83 %) y sigue con los derivers y la comparación, al lado de los segundos.
+- El pase de 100 % no se repitió en el clon de trabajo. El cálculo frena en el paso anterior al último (98 % con 55 pasos). La explicación más probable, sin verificar, es un renglón más ancho que la ventana: se parte en dos, "\r" vuelve solo al comienzo del segundo y los números se pisan. El renglón de avance se corta ahora al ancho de la ventana.
+
+### H276-05 — Cantidad de procesos, medida
+
+En el clon de trabajo (cuatro núcleos), parser 57.2 contra el golden, cinco CSV iguales en todas:
+
+| Procesos | Segundos | Memoria total (MB) | Memoria de cada proceso (MB) |
+| --- | --- | --- | --- |
+| 1 | 128,5 | 345 | — |
+| 2 | 77,0 | 413 | 58 |
+| 3 | 50,2 | 451 | 58 |
+| 4 | 38,1 | 511 | 54 |
+| 6 | 40,8 | 593 | 53 |
+| 8 | 42,5 | 685 | 52 |
+
+- La máquina estaba más cargada que en H276-03 (un proceso, 128,5 s contra 100 s). Cada proceso usa unos 55 MB. El proceso principal, que junta los resultados, usa unos 350 MB con cualquier cantidad.
+- Con más procesos que núcleos no gana (6 y 8 en cuatro núcleos).
+- Tiempo de cada tomo, uno detrás del otro: 106,3 s en total; el más largo, 4,0 s (348-1 y 329.3). Con el reparto del parser (los más largos primero), el trabajo terminaría en unos 27 s con 4 procesos, 18 s con 6, 14 s con 8, 9 s con 12 y 7 s con 16. Es un cálculo sobre los tiempos medidos, sin el arranque de los procesos.
+- En la regresión del clon (cuatro núcleos), el parser tardó unos 39 s y los ocho derivers, que corren de a uno, unos 69 s.
+
+**Commits:** 1 (correr_candados 0.12, CHANGELOG y BITACORA).
+
+## H276 — Adenda: los derivers a la vez (2026-12-28)
+
+Decisión del operador ("Sí, que lo arme"), después de la medición de H276-05: lo que queda lento en la regresión son los ocho derivers, que corrían de a uno.
+
+### H276-06 — Medición antes de tocar
+
+Cada deriver corrido solo, con `strace` de los archivos que abre, sobre los cinco CSV del parser copiados del golden a una carpeta temporal (clon de trabajo, cuatro núcleos). Cada uno lee solo los CSV que nombra su comando, más insumos fijos del repo (corpus, `_meta/`, la localización) que ninguna etapa escribe, y escribe solo su CSV.
+
+| Deriver | Segundos (con strace) | Lee de la cadena |
+| --- | --- | --- |
+| extraer_epilogos | 1,3 | casos, zonas |
+| derivar_partes | 0,5 | casos, epílogo |
+| extraer_normas | 4,7 | casos, textos, votos |
+| extraer_voces | 1,8 | casos |
+| derivar_materia | 8,7 | casos, textos, normas, voces |
+| derivar_recursos | 16,2 | casos, textos, epílogo |
+| derivar_dictamen | 23,1 | casos, textos, recursos |
+| derivar_inconstitucionalidad | 13,1 | casos, textos, recursos |
+
+Suman 69,4 s. El camino más largo es epílogos, recursos y dictamen: 40,6 s. A lo sumo corren tres a la vez, así que no hace falta un tope de procesos.
+
+### H276-07 — Qué cambia
+
+- `correr_pipeline.py` 1.9→1.10. `dependencias()` arma de los comandos de `etapas_cadena()` qué etapa espera a cuál: una etapa depende de otra si su comando nombra un archivo que la otra escribe. No hay una lista aparte que pueda quedar vieja. `correr_derivers()` arranca cada deriver apenas terminaron los que lee. Lo que imprime cada uno se guarda y sale entero cuando termina, con su renglón `[run:<etapa>]`. Si uno falla, corta los que estaban corriendo y la corrida frena como antes. La frescura de cada salida se controla igual (`_frescura`, la misma que usa la etapa del parser). `--derivers-de-a-uno` los corre uno detrás del otro, en el orden de la lista, como antes.
+- `check_regresion.py` 2.4→2.5: corre los derivers con la misma función, con la misma opción. Misma comparación y mismos códigos de salida.
+- `correr_candados.py` 0.12→0.13: como el renglón `[run:<etapa>]` sale cuando el deriver termina, el avance cuenta los terminados.
+- `scripts/tests/test_derivers_en_paralelo.py`, nuevo (5 tests): las dependencias de la cadena, el orden con etapas de prueba, de a uno en el orden de la lista, una etapa que falla y una dependencia que no se resuelve.
+
+### H276-08 — Resultado
+
+Clon de trabajo, cuatro núcleos. Los trece CSV iguales al golden en las cuatro corridas.
+
+| Corrida | De a uno | A la vez |
+| --- | --- | --- |
+| `check_regresion.py` (la cadena entera en una carpeta temporal) | 94,3 s | 70,6 s |
+| `correr_pipeline.py` completo | 106,0 s | 83,2 s |
+
+**Commits:** 1 (correr_pipeline 1.10, check_regresion 2.5, correr_candados 0.13, test, README, MAPA, CHANGELOG y BITACORA).

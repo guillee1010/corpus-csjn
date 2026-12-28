@@ -36,7 +36,7 @@ Asume que construir_catalogo.py está en la misma carpeta que este script
 (usa su función extraer_tomo_de_filename).
 """
 
-__version__ = "1.03"  # H237 (M70): los cinco CSV y el log se escriben con fin de línea Unix en cualquier sistema, y el log guarda las rutas relativas a la raíz del repo y con '/' (antes, como se pasaban por argumento, con la barra del sistema). Los CSV regenerados salen byte a byte iguales a los del repo; en el log cambian 5 líneas (la barra de las rutas). // 1.02 H236: el catalogo es obligatorio; sin catalogo (ruta inexistente o sin filas) sale con error y no escribe nada. Con catalogo la salida es byte a byte la de 1.01. // 1.01 H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
+__version__ = "1.04"  # H272: sin detectar_paginas_en_md, que solo envolvía a detectar_en_lineas leyendo un .md y nadie llamaba. Mismas salidas. // 1.03 H237 (M70): los cinco CSV y el log se escriben con fin de línea Unix en cualquier sistema, y el log guarda las rutas relativas a la raíz del repo y con '/' (antes, como se pasaban por argumento, con la barra del sistema). Los CSV regenerados salen byte a byte iguales a los del repo; en el log cambian 5 líneas (la barra de las rutas). // 1.02 H236: el catalogo es obligatorio; sin catalogo (ruta inexistente o sin filas) sale con error y no escribe nada. Con catalogo la salida es byte a byte la de 1.01. // 1.01 H110 — B116: interpolacion de headers en paginas-apertura-de-seccion
 
 
 import csv
@@ -69,36 +69,6 @@ def _es_numero(s, lo=1, hi=10000):
 def _norm(linea):
     """Strip + reemplazo de NBSP por espacio + strip de nuevo."""
     return linea.replace('\xa0', ' ').strip()
-
-
-def detectar_paginas_en_md(ruta_md, tomo, ventana=(3, 2), limpiar=True):
-    """
-    Detecta headers de página en un .md.
-
-    Parámetros
-    ----------
-    ruta_md : str o Path
-    tomo    : int — número del tomo del archivo
-    ventana : tuple (atras, adelante) — cuántas líneas mirar a cada lado
-              cuando se ve la línea-tomo. Default: 3 atrás, 2 adelante.
-    limpiar : bool — si True (default) aplica post-procesamiento para
-              filtrar duplicados consecutivos y outliers.
-
-    Devuelve
-    --------
-    Si limpiar=True (default):
-        tuple (detecciones, conteos_filtrado)
-        - detecciones: list de (linea_header, pagina), 0-indexada
-        - conteos_filtrado: dict con n filas filtradas por regla
-    Si limpiar=False:
-        list de tuplas (linea_header, pagina), sin filtrar.
-    """
-    with open(ruta_md, encoding='utf-8') as f:
-        lineas = f.readlines()
-    raw = detectar_en_lineas(lineas, tomo, ventana)
-    if not limpiar:
-        return raw
-    return limpiar_detecciones(raw)
 
 
 def detectar_en_lineas(lineas, tomo, ventana=(3, 2)):

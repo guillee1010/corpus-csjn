@@ -6,10 +6,10 @@ Mide la concordancia corregida por azar entre la prediccion del parser y el gold
 NO es kappa de doble codificacion (esa valida la reproducibilidad del codebook, requiere 2da codificacion).
 
 Uso (PowerShell):
-  python scripts\\diagnostico\\kappa_confiabilidad.py `
-    --gold .\\ruta\\planilla_M20_LIMPIA_n300__rebuild.xlsx `
-    --recursos .\\output\\parser\\csjn_casos_recursos.csv `
-    --out .\\output\\confiabilidad\\kappa_resultados.csv
+  python scripts\\validacion\\kappa_confiabilidad.py `
+    --gold scripts\\validacion\\golds\\planilla_M20_57GOLD_parte_limpia.xlsx `
+    --recursos output\\parser\\csjn_casos_recursos.csv `
+    --out output\\validacion\\kappa_resultados_parte.csv
 
 Requiere: pandas, numpy, openpyxl (si el gold es .xlsx).
 
@@ -18,13 +18,15 @@ las entradas que no eran fallo se descartaron). El cálculo aplica la misma regl
 cuenta solo las filas del gold cuyo caso es `tipo_entrada = fallo` en --casos (por defecto
 output/parser/csjn_casos.csv) e informa las que deja afuera. El gold no se modifica.
 """
-__version__ = "0.2"  # H244: cuenta solo las filas del gold que son fallo en el csjn_casos.csv vigente (regla del sorteo M19); --casos // 0.1: primera versión (H139)
-import argparse, re
+__version__ = "0.3"  # H273: kappa sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); mismo cálculo y misma salida // 0.2 H244: cuenta solo las filas del gold que son fallo en el csjn_casos.csv vigente (regla del sorteo M19); --casos // 0.1: primera versión (H139)
+import argparse, re, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "scripts" / "pipeline"))
+from comunes import kappa  # noqa: E402
 
 # (nombre, columna_gold, fuente_pred, columna_pred)
 # 'recursos' = csjn_casos_recursos.csv. Para sumar cf/dictamen/materia, agregar la fuente
@@ -47,20 +49,12 @@ def norm(x):
     if x in NA or re.fullmatch(r"\d+", x): return None
     return x
 
-def kappa(y1, y2):
-    cats = sorted(set(y1) | set(y2)); idx = {c: i for i, c in enumerate(cats)}; n = len(y1)
-    m = np.zeros((len(cats), len(cats)))
-    for a, b in zip(y1, y2): m[idx[a], idx[b]] += 1
-    po = np.trace(m) / n
-    pe = ((m.sum(1) / n) * (m.sum(0) / n)).sum()
-    return (None if pe >= 1 else (po - pe) / (1 - pe)), po
-
 def boot_ci(y1, y2, B=5000, seed=42):
     rng = np.random.default_rng(seed)
     y1 = np.array(y1); y2 = np.array(y2); n = len(y1); ks = []
     for _ in range(B):
         i = rng.integers(0, n, n)
-        k, _ = kappa(list(y1[i]), list(y2[i]))
+        k = kappa(zip(y1[i], y2[i])).kappa
         if k is not None: ks.append(k)
     lo, hi = np.percentile(ks, [2.5, 97.5])
     return lo, hi, 1 - len(ks) / B
@@ -99,7 +93,7 @@ def main():
         p = gold.index.to_series().map(src[pcol]).map(norm)
         df = pd.DataFrame({"g": g, "p": p}).dropna()
         if len(df) == 0: continue
-        k, po = kappa(list(df.g), list(df.p))
+        r = kappa(zip(df.g, df.p)); k, po = r.kappa, r.acuerdo
         lo, hi, deg = boot_ci(list(df.g), list(df.p), B=args.boot)
         rows.append({"variable": name, "n": len(df), "acuerdo": round(po, 3),
                      "kappa": round(k, 3), "ic95_lo": round(lo, 3), "ic95_hi": round(hi, 3),
