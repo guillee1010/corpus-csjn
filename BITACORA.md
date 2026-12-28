@@ -23287,3 +23287,41 @@ La confianza sola no separa las desvaídas a máquina de las manuscritas, y tamp
 - **Versiones:** `medir_acordadas.py` 0.1 y `convertir_acordadas.py` 0.2, nuevos.
 
 **Commits:** 1.
+
+## H278 — Los fallos repartidos dentro de los derivers (2026-12-28)
+
+**Objetivo:** pedido del operador en el chat principal (28/12): "Habíamos quedado en hacer todos los candados multicore y en paralelo, y no está corriendo mucho más rápido. El check regression está tardando 60 segundos." Medición previa en H276-06/08 y en este ciclo; propuesta de tres cambios aceptada por el operador ("Sí, armalos"). Este es el primero.
+
+### H278-01 — Medición
+
+`check_regresion.py` sobre main a1cef6b (parser 57.2, derivers a la vez), clon de trabajo con cuatro núcleos: 74,6 s. Parser 37 s (31 s de tomos repartidos y unos 6 s finales en un proceso, de los que 3,9 s son `asignar_remision_en_texto`), derivers 34 s y comparación 2,5 s. El camino más largo de los derivers era epílogos, recursos (14 s) y dictamen (20 s). Perfil (cProfile) de los tres más largos: casi todo el tiempo está en el recorrido fallo por fallo, sobre todo en expresiones regulares (dictamen 18,1 de 19,3 s en `derivar`; recursos 16,3 de 16,8 s; inconstitucionalidad 9,3 s en `regla` y 5,5 s en `sumarios`). Ninguno usa en un fallo lo que calculó en otro.
+
+### H278-02 — Qué cambia
+
+- `comunes.py` 1.0→1.1: `repartir(funcion, items, procesos)` corta la lista en trozos seguidos, los reparte entre los procesos (arranque "spawn", como en el parser) y devuelve los resultados en el orden de la lista. Con un proceso no abre procesos. Un `sys.exit` dentro de un proceso vuelve como error y no cuelga la corrida.
+- `derivar_dictamen.py` 1.3, `derivar_recursos.py` 1.2, `derivar_inconstitucionalidad.py` 2.2 y `derivar_materia.py` 6.3: lo que se calcula por fallo pasa a una función que recibe un trozo de fallos (`_filas`, `_derivar_df`, `_leer_tomos`, `_clasificar`), sin cambiar ninguna regla. Lo que depende de todos los fallos queda en el proceso principal y en el orden de siempre: las tablas de lecturas de inconstitucionalidad (y su control de filas sin usar) y los conteos del informe de materia. Inconstitucionalidad reparte por tomo, para leer cada tomo una vez. Cada uno suma `--procesos N` (0, por defecto, los núcleos de la máquina; 1, como antes).
+- Tests nuevos en `test_comunes.py`: el orden con uno y con dos procesos, un proceso sin pool y un `sys.exit` que no cuelga.
+
+### H278-03 — Resultado
+
+Clon de trabajo, cuatro núcleos. Cada deriver corrido solo, contra el golden, con `--procesos 1` y con los procesos por defecto: los cuatro CSV iguales byte por byte en las dos formas.
+
+| Deriver | 1 proceso | 4 procesos |
+| --- | --- | --- |
+| derivar_dictamen | 20,1 s | 5,4 s |
+| derivar_recursos | 13,2 s | 4,7 s |
+| derivar_inconstitucionalidad | 12,2 s | 4,3 s |
+| derivar_materia | 9,8 s | 2,9 s |
+
+- Lo que imprimen es igual a lo de main, salvo el número de versión. `--revisar 340` de inconstitucionalidad, igual.
+- `check_regresion.py`: de 74,6 s a 53,4 s, [CLEAN]. `correr_pipeline.py` completo: de 83 s a 58,9 s, gate [CLEAN] y manifest verificado. En la regresión los derivers ya ocupan los cuatro núcleos a la vez; con más núcleos baja más.
+- Quedan para después, sin tocar: los 3,9 s de `asignar_remision_en_texto` al final del parser, que corre en un proceso.
+
+### H278 — Estado final
+
+- **Corpus:** los trece CSV y el golden sin cambio.
+- **Versiones:** comunes 1.1, derivar_dictamen 1.3, derivar_recursos 1.2, derivar_inconstitucionalidad 2.2, derivar_materia 6.3. README y MAPA al día.
+- **Sello:** `_manifest.json` re-sellado; cambian solo la fecha, el commit y las versiones.
+- **Deuda:** sin cambios.
+
+**Commits:** 1.

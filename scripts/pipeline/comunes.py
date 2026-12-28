@@ -5,13 +5,15 @@
   unir_cortes(texto)       une la palabra que el tomo corta con guion al final del renglón
   kappa(pares)             κ de Cohen y acuerdo observado entre dos codificaciones
   wilson(k, n)             intervalo de confianza de Wilson para una proporción
+  repartir(funcion, items) aplica una función a trozos de una lista en varios procesos, en el orden de la lista
 
 Cada una tiene su test en scripts/tests/test_comunes.py. Está en scripts/pipeline/ porque la cadena la importa
 sin tocar sys.path y porque esa carpeta va entera al paquete de Dataverse. Los scripts de otras carpetas suman
 scripts/pipeline/ a sys.path, como ya hacen para importar otros módulos de la cadena.
 """
-__version__ = "1.0"  # H273 (mejora 9 de la auditoría del 27/12)
+__version__ = "1.1"  # H276: repartir(), para que los derivers procesen los fallos en varios procesos. // 1.0 H273 (mejora 9 de la auditoría del 27/12)
 import math
+import os
 import re
 from collections import Counter, namedtuple
 from collections.abc import Mapping
@@ -71,3 +73,37 @@ def wilson(k, n, z=1.96):
     centro = (p + z * z / (2 * n)) / d
     medio = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return max(0.0, centro - medio), min(1.0, centro + medio)
+
+
+# ── Trabajo repartido en varios procesos (H276) ─────────────────────────────
+def procesos_por_defecto():
+    """Los núcleos que el sistema deja usar a este proceso."""
+    return getattr(os, "process_cpu_count", os.cpu_count)() or 1
+
+
+def _llamar(funcion_y_trozo):
+    funcion, trozo = funcion_y_trozo
+    try:
+        return funcion(trozo)
+    except SystemExit as e:
+        # Un sys.exit dentro de un proceso del pool lo deja colgado: se devuelve como error.
+        raise RuntimeError(f"sys.exit dentro de un proceso: {e.code}") from None
+
+
+def repartir(funcion, items, procesos=0, trozos_por_proceso=4):
+    """Corta `items` en trozos seguidos y devuelve [funcion(trozo) para cada trozo], en el orden de `items`.
+    Los trozos se reparten entre `procesos` procesos (0: procesos_por_defecto()). Con un proceso, o con un solo
+    item, llama a funcion(items) acá mismo, sin abrir procesos. `funcion` tiene que estar definida en el
+    nivel de arriba de un módulo, para que los procesos la encuentren. Los procesos arrancan con "spawn" en
+    todos los sistemas, el único que tiene Windows. Cada proceso recibe varios trozos chicos y no uno grande,
+    así ninguno queda con más trabajo que los demás."""
+    items = list(items)
+    n = max(1, min(procesos or procesos_por_defecto(), len(items)))
+    if n == 1:
+        return [funcion(items)]
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    tam = -(-len(items) // min(len(items), n * trozos_por_proceso))
+    trozos = [items[i:i + tam] for i in range(0, len(items), tam)]
+    with ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context("spawn")) as ex:
+        return list(ex.map(_llamar, [(funcion, t) for t in trozos]))
