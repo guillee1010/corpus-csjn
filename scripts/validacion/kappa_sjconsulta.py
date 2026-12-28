@@ -28,7 +28,7 @@ Uso:
 --salida (v0.4) escribe los cuatro archivos en otra carpeta y deja sin tocar los de output/validacion/. La usa
 sjconsulta_sin_funcionarios.py para comparar el κ del cache completo con el de la copia sin funcionarios.
 """
-__version__ = "0.4"  # M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+__version__ = "0.5"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
 import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -187,13 +187,15 @@ def main():
             nombre = nombre.replace("kappa_sjconsulta", "kappa_dataset_sjconsulta")
         with (salida / nombre).open("w", encoding="utf-8", newline="") as fh:
             if meta: fh.write(f"# {meta}\n")
-            w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     gen = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     meta = f"generado {gen} · {'κ del dataset (correcciones de B198 aplicadas)' if a.dataset else 'κ del parser (correcciones de B198 deshechas)'} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}"
     esc("kappa_sjconsulta.csv", filas, meta)
     esc("kappa_sjconsulta_matriz.csv", matriz, meta)
     esc("kappa_sjconsulta_cobertura.csv", filas_cob, meta)
     esc("sjconsulta_manifest.csv", man, f"generado {gen} · {len(archivos)} archivos de {cache.name}/ (datos locales, no versionados)")
+    if salida.resolve() == Path(OUT).resolve() and not a.dataset:
+        import kappas_vigentes; kappas_vigentes.anotar("kappa_sjconsulta.csv")
     print(f"\nEscritos en {salida}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv · sjconsulta_manifest.csv")
 
 if __name__ == "__main__":

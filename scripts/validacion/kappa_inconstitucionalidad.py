@@ -19,7 +19,7 @@ from pathlib import Path
 
 from kappa_via_sjconsulta import RAIZ, intervalo, kappa, leer
 
-__version__ = "0.2"  # H260: el archivo trae solo los fallos con valor; el universo sale de csjn_casos.csv. 0.1: H258 (M87)
+__version__ = "0.3"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H260: el archivo trae solo los fallos con valor; el universo sale de csjn_casos.csv. 0.1: H258 (M87)
 DECLARADA = ("declara", "confirma")
 
 
@@ -45,6 +45,7 @@ def main():
         w = csv.DictWriter(f, list(filas[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
+    import kappas_vigentes; kappas_vigentes.anotar("kappa_inconstitucionalidad.csv")
 
 
 if __name__ == "__main__":

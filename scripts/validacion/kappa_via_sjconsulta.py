@@ -23,7 +23,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-__version__ = "0.3"  # H251 (M82): eje is_originaria. 0.2: H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
+__version__ = "0.4"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H251 (M82): eje is_originaria. 0.2: H250: eje via_sin_supuestas, que deja afuera las vías supuestas por ser queja (via_fuente)
 
 csv.field_size_limit(10**9)
 RAIZ = Path(__file__).resolve().parents[2]
@@ -94,6 +94,7 @@ def main():
         w = csv.DictWriter(f, list(filas[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
+    import kappas_vigentes; kappas_vigentes.anotar("kappa_via_sjconsulta.csv")
 
 
 if __name__ == "__main__":
