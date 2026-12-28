@@ -39,5 +39,16 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
   descargas crudas de sjconsulta en zstd). Pide Python 3.14. `--recuperar` descomprime un archivo.
 - `descargar_acordadas.py`: baja todas las acordadas del sitio de la CSJN a
   `scripts/diagnostico/acordadas/`, que el `.gitignore` ignora. `--sondear` prueba una página.
+- `medir_acordadas.py`: solo lee las acordadas bajadas y mide, archivo por archivo, si traen texto,
+  si son escaneos, si el escaneo tiene OCR y con qué resolución (H277). Arma una muestra por década
+  y clase en un zip.
+- `convertir_acordadas.py`: pasa a `.md` las acordadas legibles (H277). Las que traen texto propio
+  salen del PDF; las demás pasan por OCR con Tesseract y el modelo `spa` de tessdata_best. Hasta 1965
+  deja sin `.md` las manuscritas (confianza del OCR menor que 65); desde 1966 pasa todas y marca con
+  calidad baja las de confianza menor que 65. Va en un entorno aparte con `PyMuPDF==2.3` (los tomos
+  siguen con 1.27.2.3) y pide Tesseract instalado (en Windows, `winget install --id
+  UB-Mannheim.TesseractOCR -e`) y `spa.traineddata` de tessdata_best en una carpeta propia
+  (`--tessdata`). Escribe en `scripts/diagnostico/acordadas/md/`, retoma después de un corte y anota
+  cada archivo en `conversion.csv`.
 - `auditar_sincro.ps1`: inventario de los scripts del disco y su sincronía con `_manifest.json`
   (PowerShell).
