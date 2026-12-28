@@ -133,7 +133,7 @@ from datetime import datetime
 from importlib import metadata
 from pathlib import Path
 
-__version__ = "1.9"  # H265: la cadena corre una sola vez. (1) En la corrida completa y en --consciente el gate compara con el golden lo que la corrida acaba de escribir en output/parser/ (check_regresion 2.4, --carpeta) y ya no vuelve a correr la cadena en una carpeta temporal; en --solo-derivers el gate sigue corriéndola entera, porque el parser no se corrió. (2) Al terminar el gate de una corrida completa se guarda la huella sha256 de lo que lee la cadena y el sha256 de los trece CSV (output/_tmp_corrida_cadena/, ignorada por git); --regolden congela output/parser/ sin correr la cadena si esa huella y esos sha256 siguen iguales, y si no la corre como antes y dice por qué; --forzar-cadena la corre igual. (3) huella() y diferencias_huella() viven acá y correr_candados 0.10 las toma de acá. Los comandos de las etapas no cambian. 1.8: H258 (M87): octava etapa de derivación, derivar_inconstitucionalidad; el golden cubre trece CSV. 1.7: H250 (M23): derivar_recursos recibe el epílogo. 1.6: H250 (M86): séptima etapa de derivación, extraer_voces, antes de derivar_materia; el golden cubre doce CSV. 1.5: H250 (M81): sexto deriver, derivar_dictamen, después de derivar_recursos; el golden cubre once CSV. 1.4: H238 (M36, D19 opción a; M62 punto a): el golden cubre los diez CSV. (1) etapas_cadena(out_dir) es la única lista de comandos del parser y de los cinco derivers; check_regresion.py 2.0 la importa y corre la cadena entera a una carpeta temporal (antes repetía solo el comando del parser y no corría los derivers). (2) El invariante (c), golden == producción, se afirma sobre los diez CSV; --regolden exige los diez en producción y comprueba que --make-golden refrescó los diez. (3) El aviso del código 4 deja de mandar a sellar a mano un cambio de deriver: ese cambio ahora lo frena check_regresion con el diff y se congela con --regolden. La lógica del sello (D2, H237) no cambia. Los comandos de las etapas no cambian (--plan imprime los mismos). // 1.3 H237 (M70, D2 opción b): la corrida normal y --solo-derivers ya NO sellan. Si manifest --verify falla, se muestran las diferencias y la corrida frena con exit 4 y el manifest intacto (antes volvía a sellar y terminaba en 0, con lo que un clon pisaba el sello publicado). --regolden sigue sellando; si el candado de fin de línea de generar_manifiesto 1.10 impide el sello, aborta y lo dice. // 1.2 H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
+__version__ = "1.10"  # H276: los derivers que no dependen entre sí corren a la vez (correr_derivers). Cada etapa arranca apenas terminaron las que lee; las dependencias salen de los comandos de etapas_cadena() (dependencias()), sin una lista aparte. Cada etapa escribe solo su CSV, así los trece CSV son los mismos. La salida de cada etapa se imprime entera cuando termina. --derivers-de-a-uno los corre como antes. check_regresion 2.5 usa la misma función. // 1.9 H265: la cadena corre una sola vez. (1) En la corrida completa y en --consciente el gate compara con el golden lo que la corrida acaba de escribir en output/parser/ (check_regresion 2.4, --carpeta) y ya no vuelve a correr la cadena en una carpeta temporal; en --solo-derivers el gate sigue corriéndola entera, porque el parser no se corrió. (2) Al terminar el gate de una corrida completa se guarda la huella sha256 de lo que lee la cadena y el sha256 de los trece CSV (output/_tmp_corrida_cadena/, ignorada por git); --regolden congela output/parser/ sin correr la cadena si esa huella y esos sha256 siguen iguales, y si no la corre como antes y dice por qué; --forzar-cadena la corre igual. (3) huella() y diferencias_huella() viven acá y correr_candados 0.10 las toma de acá. Los comandos de las etapas no cambian. 1.8: H258 (M87): octava etapa de derivación, derivar_inconstitucionalidad; el golden cubre trece CSV. 1.7: H250 (M23): derivar_recursos recibe el epílogo. 1.6: H250 (M86): séptima etapa de derivación, extraer_voces, antes de derivar_materia; el golden cubre doce CSV. 1.5: H250 (M81): sexto deriver, derivar_dictamen, después de derivar_recursos; el golden cubre once CSV. 1.4: H238 (M36, D19 opción a; M62 punto a): el golden cubre los diez CSV. (1) etapas_cadena(out_dir) es la única lista de comandos del parser y de los cinco derivers; check_regresion.py 2.0 la importa y corre la cadena entera a una carpeta temporal (antes repetía solo el comando del parser y no corría los derivers). (2) El invariante (c), golden == producción, se afirma sobre los diez CSV; --regolden exige los diez en producción y comprueba que --make-golden refrescó los diez. (3) El aviso del código 4 deja de mandar a sellar a mano un cambio de deriver: ese cambio ahora lo frena check_regresion con el diff y se congela con --regolden. La lógica del sello (D2, H237) no cambia. Los comandos de las etapas no cambian (--plan imprime los mismos). // 1.3 H237 (M70, D2 opción b): la corrida normal y --solo-derivers ya NO sellan. Si manifest --verify falla, se muestran las diferencias y la corrida frena con exit 4 y el manifest intacto (antes volvía a sellar y terminaba en 0, con lo que un clon pisaba el sello publicado). --regolden sigue sellando; si el candado de fin de línea de generar_manifiesto 1.10 impide el sello, aborta y lo dice. // 1.2 H231: (1) candado de cifras documentadas (check_documentacion.py) después del manifest: bloquea en --regolden si hay FALLO, en corrida normal solo informa; (2) corpus-drift pasa de abort a ALERTA (al inicio y al final), --ignorar-corpus-drift queda sin efecto. // 1.1 H209 (M59 paso 1): etapa extraer_normas cableada entre derivar_partes y derivar_materia (que gana --normas); NORMAS constante; VERSION_FILES 10->11 modulos. // 1.0 H179 (M42): orquestador inicial. Alcance parser→derivers→gate→manifest; upstream fuera (v2 cuando haya tomos nuevos reales). Invariantes (a)-(d) del docstring. Validado reproduciendo el sello H178 en 0 cambios.
 
 # El orquestador imprime → sujeto a la misma clase charmap que el parser
 # (H174): degradar a '?' antes que morir por un print, en cualquier entorno.
@@ -527,14 +527,78 @@ def correr(cmd: list[str], nombre: str) -> int:
     return r.returncode
 
 
-def etapa(nombre: str, cmd: list[str], outputs: list[Path]):
-    """(a) fail-fast + (b) frescura post-etapa. Aborta con estado documentado."""
-    t0 = time.time()
-    rc = correr(cmd, nombre)
-    if rc != 0:
-        abort(f"etapa '{nombre}' salió con código {rc}. La secuencia NO "
-              f"continúa. Estado: etapas previas ya escribieron a producción; "
-              f"golden y manifest NO tocados.", 1)
+def dependencias(etapas) -> dict[str, set[str]]:
+    """{etapa: etapas cuya salida lee}. Sale de los comandos de etapas_cadena(): una etapa
+    depende de otra si su comando nombra un archivo que la otra escribe. No hay una lista aparte
+    que pueda quedar vieja (v1.10, H276)."""
+    produce = {str(p): n for n, _, outs in etapas for p in outs}
+    return {n: {produce[a] for a in cmd if a in produce and produce[a] != n}
+            for n, cmd, _ in etapas}
+
+
+def correr_derivers(etapas, de_a_uno: bool = False, al_terminar=None):
+    """Corre las etapas de derivación. Cada una arranca apenas terminaron las que lee
+    (dependencias()), así las que no dependen entre sí corren a la vez. Cada etapa escribe
+    solo su CSV, así la salida es la misma que de a una (v1.10, H276).
+
+    La salida de cada etapa se guarda y se imprime entera cuando termina, con su renglón
+    [run:<etapa>], para que no se mezclen. al_terminar(nombre, outputs, t0) se llama al
+    terminar cada una con código 0 (el orquestador controla la frescura; check_regresion,
+    que existan). Devuelve None si todas dieron 0, o (nombre, código) de la primera que
+    falló; en ese caso corta las que estaban corriendo. de_a_uno=True las corre una detrás de
+    la otra, en el orden de la lista, como antes de la v1.10."""
+    if de_a_uno:
+        for nombre, cmd, outputs in etapas:
+            t0 = time.time()
+            sys.stdout.flush()
+            rc = correr(cmd, nombre)
+            if rc != 0:
+                return nombre, rc
+            if al_terminar:
+                al_terminar(nombre, outputs, t0)
+        return None
+
+    import tempfile
+    deps = dependencias(etapas)
+    pendientes = list(etapas)
+    hechas: set[str] = set()
+    corriendo = {}     # nombre: (Popen, archivo de salida, t0, comando, outputs)
+    env = dict(os.environ, PYTHONUTF8="1")
+    sys.stdout.flush()
+    try:
+        while pendientes or corriendo:
+            for e in [e for e in pendientes if deps[e[0]] <= hechas]:
+                nombre, cmd, outputs = e
+                pendientes.remove(e)
+                salida = tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace")
+                pr = subprocess.Popen(cmd, cwd=str(PIPELINE), env=env, stdout=salida,
+                                      stderr=subprocess.STDOUT)
+                corriendo[nombre] = (pr, salida, time.time(), cmd, outputs)
+            if not corriendo:   # quedan etapas que esperan algo que nunca corre
+                faltan = {n: sorted(deps[n] - hechas) for n, _, _ in pendientes}
+                raise RuntimeError(f"dependencias sin resolver: {faltan}")
+            time.sleep(0.1)
+            for nombre in [n for n, (pr, *_) in corriendo.items() if pr.poll() is not None]:
+                pr, salida, t0, cmd, outputs = corriendo.pop(nombre)
+                salida.seek(0)
+                print(f"\n[run:{nombre}] {' '.join(cmd)}")
+                print(salida.read(), end="", flush=True)
+                salida.close()
+                if pr.returncode != 0:
+                    return nombre, pr.returncode
+                hechas.add(nombre)
+                if al_terminar:
+                    al_terminar(nombre, outputs, t0)
+        return None
+    finally:
+        for pr, salida, *_ in corriendo.values():
+            pr.kill()
+            pr.wait()
+            salida.close()
+
+
+def _frescura(nombre: str, outputs: list[Path], t0: float):
+    """(b) frescura post-etapa: cada output existe y es posterior al comienzo de la etapa."""
     frios = [p for p in outputs
              if not p.exists() or p.stat().st_mtime < t0 - 1]
     if frios:
@@ -545,6 +609,17 @@ def etapa(nombre: str, cmd: list[str], outputs: list[Path]):
               f"(clase H178-1: 'corrió pero no era / no escribió').", 1)
     print(f"[ok:{nombre}] {len(outputs)} output(s) frescos "
           f"({time.time() - t0:.1f}s)")
+
+
+def etapa(nombre: str, cmd: list[str], outputs: list[Path]):
+    """(a) fail-fast + (b) frescura post-etapa. Aborta con estado documentado."""
+    t0 = time.time()
+    rc = correr(cmd, nombre)
+    if rc != 0:
+        abort(f"etapa '{nombre}' salió con código {rc}. La secuencia NO "
+              f"continúa. Estado: etapas previas ya escribieron a producción; "
+              f"golden y manifest NO tocados.", 1)
+    _frescura(nombre, outputs, t0)
 
 
 def assert_golden_eq_prod():
@@ -667,6 +742,9 @@ def main() -> int:
     ap.add_argument("--forzar-cadena", action="store_true",
                     help="en --regolden, corre la cadena aunque nada de lo que lee haya "
                          "cambiado desde la última corrida completa")
+    ap.add_argument("--derivers-de-a-uno", action="store_true",
+                    help="corre los derivers uno detrás del otro, como antes de la v1.10, para "
+                         "comparar; por defecto los que no dependen entre sí corren a la vez")
     ap.add_argument("--esperar", metavar="PINS",
                     help='pin de versiones, ej. "parser=24.0,clasificador_disposicion=1.15"')
     ap.add_argument("--ignorar-corpus-drift", action="store_true",
@@ -730,8 +808,12 @@ def main() -> int:
     if completa:
         huella_antes = huella()      # lo que la cadena va a leer, antes de la primera etapa
         etapa(*ETAPA_PARSER)
-    for e in ETAPAS_DERIVERS:
-        etapa(*e)
+    falla = correr_derivers(ETAPAS_DERIVERS, de_a_uno=args.derivers_de_a_uno,
+                            al_terminar=_frescura)
+    if falla:
+        abort(f"etapa '{falla[0]}' salió con código {falla[1]}. La secuencia NO "
+              f"continúa. Estado: etapas previas ya escribieron a producción; "
+              f"golden y manifest NO tocados.", 1)
 
     if completa:
         # v1.9 (H265): la cadena acaba de correr entera a output/parser/ y cada etapa pasó el

@@ -23207,3 +23207,42 @@ En el clon de trabajo (cuatro núcleos), parser 57.2 contra el golden, cinco CSV
 - En la regresión del clon (cuatro núcleos), el parser tardó unos 39 s y los ocho derivers, que corren de a uno, unos 69 s.
 
 **Commits:** 1 (correr_candados 0.12, CHANGELOG y BITACORA).
+
+## H276 — Adenda: los derivers a la vez (2026-12-28)
+
+Decisión del operador ("Sí, que lo arme"), después de la medición de H276-05: lo que queda lento en la regresión son los ocho derivers, que corrían de a uno.
+
+### H276-06 — Medición antes de tocar
+
+Cada deriver corrido solo, con `strace` de los archivos que abre, sobre los cinco CSV del parser copiados del golden a una carpeta temporal (clon de trabajo, cuatro núcleos). Cada uno lee solo los CSV que nombra su comando, más insumos fijos del repo (corpus, `_meta/`, la localización) que ninguna etapa escribe, y escribe solo su CSV.
+
+| Deriver | Segundos (con strace) | Lee de la cadena |
+| --- | --- | --- |
+| extraer_epilogos | 1,3 | casos, zonas |
+| derivar_partes | 0,5 | casos, epílogo |
+| extraer_normas | 4,7 | casos, textos, votos |
+| extraer_voces | 1,8 | casos |
+| derivar_materia | 8,7 | casos, textos, normas, voces |
+| derivar_recursos | 16,2 | casos, textos, epílogo |
+| derivar_dictamen | 23,1 | casos, textos, recursos |
+| derivar_inconstitucionalidad | 13,1 | casos, textos, recursos |
+
+Suman 69,4 s. El camino más largo es epílogos, recursos y dictamen: 40,6 s. A lo sumo corren tres a la vez, así que no hace falta un tope de procesos.
+
+### H276-07 — Qué cambia
+
+- `correr_pipeline.py` 1.9→1.10. `dependencias()` arma de los comandos de `etapas_cadena()` qué etapa espera a cuál: una etapa depende de otra si su comando nombra un archivo que la otra escribe. No hay una lista aparte que pueda quedar vieja. `correr_derivers()` arranca cada deriver apenas terminaron los que lee. Lo que imprime cada uno se guarda y sale entero cuando termina, con su renglón `[run:<etapa>]`. Si uno falla, corta los que estaban corriendo y la corrida frena como antes. La frescura de cada salida se controla igual (`_frescura`, la misma que usa la etapa del parser). `--derivers-de-a-uno` los corre uno detrás del otro, en el orden de la lista, como antes.
+- `check_regresion.py` 2.4→2.5: corre los derivers con la misma función, con la misma opción. Misma comparación y mismos códigos de salida.
+- `correr_candados.py` 0.12→0.13: como el renglón `[run:<etapa>]` sale cuando el deriver termina, el avance cuenta los terminados.
+- `scripts/tests/test_derivers_en_paralelo.py`, nuevo (5 tests): las dependencias de la cadena, el orden con etapas de prueba, de a uno en el orden de la lista, una etapa que falla y una dependencia que no se resuelve.
+
+### H276-08 — Resultado
+
+Clon de trabajo, cuatro núcleos. Los trece CSV iguales al golden en las cuatro corridas.
+
+| Corrida | De a uno | A la vez |
+| --- | --- | --- |
+| `check_regresion.py` (la cadena entera en una carpeta temporal) | 94,3 s | 70,6 s |
+| `correr_pipeline.py` completo | 106,0 s | 83,2 s |
+
+**Commits:** 1 (correr_pipeline 1.10, check_regresion 2.5, correr_candados 0.13, test, README, MAPA, CHANGELOG y BITACORA).

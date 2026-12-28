@@ -18,7 +18,8 @@ Uso, desde la raíz del repo:
 
 Mientras corre muestra qué candado va ([3/12]) y cuánto lleva. En `regresion`, el único lento,
 muestra además el avance de la cadena: tomos procesados por el parser, derivers y comparación con
-el golden, como porcentaje de esos pasos (hoy 55: 46 tomos, 8 derivers y la comparación). El
+el golden, como porcentaje de esos pasos (hoy 55: 46 tomos, 8 derivers y la comparación). Los
+derivers que no dependen entre sí corren a la vez y cada uno cuenta cuando termina. El
 porcentaje cuenta pasos, no tiempo, y no llega a 100 % hasta que termina. El renglón se corta al
 ancho de la ventana. Si la salida no va a una consola (por ejemplo, a un archivo), no muestra el
 avance y escribe solo el resultado de cada candado.
@@ -40,7 +41,7 @@ output/_tmp_huella_regresion/huella.json, local e ignorada por git; si falta o n
 la regresión corre. Solo se guarda si la regresión dio PASS y la huella no cambió mientras corría.
   python scripts/tests/correr_candados.py --forzar-regresion  # la corre aunque nada haya cambiado
 """
-__version__ = "0.12"  # H276: el avance de la regresión vuelve a contar los tomos del parser, que en paralelo (parser 57.2) escribe cada tomo con otro formato y dejaba el porcentaje en 0 %; el renglón de avance se corta al ancho de la ventana. // 0.11 H274: suma el candado kappas (16 en total) // 0.10 H265: calcular_huella y diferencias usan huella() y diferencias_huella() de correr_pipeline 1.9, que también las usa en --regolden (una sola versión de cada una); la huella cubre lo mismo que antes. Mismos comandos y mismo criterio de PASS en los 15 // 0.9 pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.13"  # H276: los derivers corren a la vez y el renglón de cada uno sale cuando termina; el avance cuenta los terminados. // 0.12 H276: el avance de la regresión vuelve a contar los tomos del parser, que en paralelo (parser 57.2) escribe cada tomo con otro formato y dejaba el porcentaje en 0 %; el renglón de avance se corta al ancho de la ventana. // 0.11 H274: suma el candado kappas (16 en total) // 0.10 H265: calcular_huella y diferencias usan huella() y diferencias_huella() de correr_pipeline 1.9, que también las usa en --regolden (una sola versión de cada una); la huella cubre lo mismo que antes. Mismos comandos y mismo criterio de PASS en los 15 // 0.9 pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import json
@@ -215,8 +216,10 @@ class Avance:
             self.detalle = f"parser {self.tomos}/{self.tomos_total} tomos ({m.group(1)})"
         m = _RE_ETAPA.match(linea)
         if m and m.group(1) != "parser":
+            # Desde correr_pipeline 1.10 (H276) el renglón [run:<etapa>] de un deriver sale cuando
+            # termina, con todo lo que imprimió: se cuentan los terminados.
             self.derivers += 1
-            self.detalle = f"derivers {self.derivers}/{_DERIVERS} ({m.group(1)})"
+            self.detalle = f"derivers {self.derivers}/{_DERIVERS} listos ({m.group(1)})"
         if linea.lstrip().startswith("── Comparacion"):
             self.comparando = True
             self.detalle = f"comparando los {_N_CSV} CSV con el golden"
@@ -224,7 +227,7 @@ class Avance:
         if self.comparando:
             hechos = self.tomos_total + _DERIVERS
         elif self.derivers:
-            hechos = self.tomos_total + self.derivers - 1
+            hechos = self.tomos_total + self.derivers
         else:
             hechos = self.tomos
         hechos = min(hechos, pasos - 1)
