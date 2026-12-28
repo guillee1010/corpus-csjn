@@ -23045,6 +23045,16 @@ En los `.md` el corte de palabra va al final del renglón y el guion que cierra 
 - `scripts/auxiliares/README.md`, nuevo: nombra las catorce herramientas de la carpeta, entre ellas `respaldar.py`, `descargar_acordadas.py` y `auditar_sincro.ps1`, que ningún documento nombraba.
 - No cambia ningún CSV, el golden ni el sello.
 
+### H272-02 — Los cuatro tests que no cargaban (M75, D20)
+
+- Decisión del operador (D20, opción a): arreglarlos, porque sirven para la ampliación a los tomos 1996 a 2005, que pasan por las mismas etapas iniciales.
+- Medido con la ruta corregida, sobre el parser 56.2: `test_detectar_paginas.py` 31 de 31; `test_construir_catalogo.py` fallaba 2 de 19; `test_cruzar_catalogo_y_mapa.py` fallaba 7 de 8; `test_clasificador.py` no cargaba (importaba `csjnv11`).
+- `test_construir_catalogo.py`: las dos pruebas esperaban `pagina_fin` = página del siguiente menos uno, como dice la docstring de `construir_catalogo.py`. El código y el catálogo publicado dan la página donde empieza el siguiente, en 6.129 de 6.129 pares. Se corrigen las pruebas, no el código. La docstring se corrige en el PR que toca ese script (H272-03).
+- `test_cruzar_catalogo_y_mapa.py`: `cruzar()` sumó el argumento `mapa_por_archivo` y los estados `ok_cortado_en_indice` y `ok_pg_fin_redirigida`. Las pruebas se reescribieron contra lo que hace hoy, con `pagina_fin` como la arma el catálogo; son 10, dos nuevas para esos estados.
+- `test_clasificador.py`: importa `clasificar_tipo_voto` de `parser.py` y suma una prueba de pytest con sus ocho ejemplos (antes solo corría como script).
+- Las cuatro rutas apuntan a `scripts/pipeline`. Toda la carpeta `scripts/tests` pasa junta con pytest: 211 pruebas y 1 salteada. Ninguna etapa cambia; los trece CSV, el golden y el sello tampoco.
+- Deuda: M75 cerrada. D20 tomada.
+
 ## H269 — Los κ contra sjconsulta desde la tabla publicada (2026-12-28)
 
 **Objetivo:** mejora 10 de la auditoría del 27/12/2026. Los cuatro κ que leían el cache v03 del disco del operador (posiciones, posiciones por año, disposición y fondo, inconstitucionalidad) leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv`, así cualquiera los repite desde un clon. La mejora 2, el recálculo con el parser 56.0 y el candado, entró antes como H274. El operador aprobó la propuesta.
