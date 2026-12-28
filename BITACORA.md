@@ -22629,3 +22629,15 @@ Sin cambios en los datos ni en los scripts.
 El operador corrió los 15 candados después de fusionar H264 y el avance de la regresión marcó 101 %. `correr_candados.py` contaba 5 etapas de derivación y "diez CSV", fijos desde H244, y hoy la cadena tiene 8 etapas y 13 CSV. La v0.8 toma las dos cifras de `etapas_cadena()` de `correr_pipeline.py`, como `check_regresion.py`, y el porcentaje no pasa de 98 % hasta que termina. Mismos comandos y mismo criterio de PASS. Probado en una consola: la regresión llega a 98 % al comparar los 13 CSV y los 15 candados pasan.
 
 **Commits:** 1.
+
+## H264 — Adenda: la regresión se saltea si no cambió nada de la cadena (2026-12-28)
+
+Pedido del operador: acelerar los candados sin perder trazabilidad ni seguridad. Medición antes de tocar nada. En su disco los 15 candados tardan unos 310 s y la regresión se lleva 276 (89 %). Adentro de la regresión, en el clon de trabajo (165 s): parser 98 s (60 %), `derivar_dictamen` 24, `derivar_recursos` 16, `derivar_inconstitucionalidad` 13, el resto 14 y la comparación con el golden 0,3. En GitHub no corre ningún control sobre los PR (el único workflow es la subida manual a Dataverse), así que la fusión no espera nada.
+
+La regresión corría también en pulls que no tocan la cadena, como el del script de acordadas. `correr_candados.py` v0.9 la saltea cuando no cambió nada de lo que lee la cadena. Qué lee se midió con una traza de los archivos que abre una corrida completa: los tomos, `_meta/jueces/` (incluidos `jueces_csjn.csv` e `is_full_bench_vacio.csv`, que no están en el sello), `_meta/inconstitucionalidad/`, `_meta/vocab_materia/`, `fallos_localizados.csv`, `mapa_paginas.csv`, los scripts de `scripts/pipeline/` y el golden. La huella cubre de más a propósito: carpetas enteras (`corpus/`, `_meta/`, `output/localizacion/`, `output/mapa/`, `scripts/pipeline/`, el golden), `check_regresion.py`, `correr_candados.py` y las versiones de Python, pandas y numpy. Es el sha256 de cada archivo, no la fecha de modificación.
+
+Si la huella es igual a la de la última regresión limpia en ese disco, el candado queda SALTEADA (no PASS) con la fecha y el commit de esa corrida, y el resumen lo dice. Si cambió algo, corre entera y muestra qué cambió. La huella se guarda en `output/_tmp_huella_regresion/huella.json`, que git ignora (regla `output/_tmp_*/`), solo si la regresión dio PASS y nada cambió mientras corría. Si falta o no se puede leer, la regresión corre. `--forzar-regresion` la corre igual. Los otros 14 candados no cambian y corren siempre.
+
+Probado en el clon de trabajo: primera corrida, los 15 en PASS y la huella guardada (121 archivos); segunda, 14 en PASS y la regresión salteada, en 11 s en vez de 180; con un comentario agregado a `derivar_partes.py`, la regresión corrió y dijo "cambió scripts/pipeline/derivar_partes.py". Con una regresión falsa que falla la huella no se guarda, y `--forzar-regresion` corre aunque la huella sea igual.
+
+**Commits:** 1.
