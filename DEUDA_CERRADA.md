@@ -219,6 +219,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - B170 — `detectar_votos_disidencias` FP: cita de precedente «disidencia de los señores jueces…» wrapeada a inicio de línea dispara header → `inicio_votos_indiv` espurio — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
 - B161 — Dictamen genuino como NOTA AL PIE intercalado: la nota nunca cierra y engulle el fallo (clase A de B159) — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
 - B168 — Colector de firma traga el VOTO entero: header de voto invisible → firma_raw inflada, n_jueces con duplicados, posiciones PISADAS — CERRADO H254 · cierre H254 · DEUDA_CERRADA.md
+- B155 — Bleed de epílogo dentro de `firma_raw` (~157 casos) — CERRADO H267 · cierre H267 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -4014,6 +4015,47 @@ Encabezado del archivo `deuda/B168.md` al cierre:
 **CIERRE H217 (clase E, peek de wrap) — parser v40.0→v41.0 (MAJOR):** residual (i) CERRADO con rinde **20/21**. Superficie primero (`superficie_b168e.py` v0.1, H217/): pool truncado corpus-wide **26 = los 21 E sellados + 5 FP** («VOTO» pelado de índice/voces de sumario 347-1); **discriminador sellado = JOIN contra RE_VOTO_HDR/RE_DISID_HDR reales: los 5 FP no joinean → 0 FP por construcción; 2.889 headers completos intactos (el peek ni corre); join matchea 20/21**. Lectura Gate 2: `detectar_votos` YA extiende `header_completo` con offset-loop (+3 líneas, saltea vacías, frena en Considerando) para extraer el juez — los headers completos de 2 líneas ya vivían así → la clase E no necesitaba mecánica nueva aguas abajo, solo que el match inicial dispare. Fix = helper `_hdr_tipo_wrap(stripped, cola_wrap)` (fuente única; cola estricta k+1, espejo H207) cableado en los TRES consumidores (breaks del colector L1198 · detectar_votos L1455 · zonificador Pasada 1 L3420). Espec = `poc_b168e_peek.py` v0.3 (H217/; brazos A/B = código real instalado vs código real parcheado en memoria — cero réplica de lógica; harness espejo verbatim de main(); candado E0 A==publicado 5894/5894 en 39 columnas). **FLIP-SET SELLADO 20 = 20/20 TP ⊆ E20** (`poc_b168e_peek_baseline.csv`): nd +1 los 20 (Δ+20 exacto, nsv +0) · wc_mayoria/wc_votos SOLO en 11 (ivi None→k: la disidencia tragada era el único voto separado y su texto se contaba como MAYORÍA — la reparación real) · vp 0 flips (la disidencia ya se conocía por el calificador de la firma) · votos ±0 filas (el disidente ya tenía fila) · firma_raw/por_ello/considerando/dictamen 0 diffs en el dict completo → **textos.csv BYTE-IDÉNTICO (sha f2dcf8fa46f3 invariante v40→v41) → blind por construcción, clave n300 ausente del git status** · **riesgo 1457 VACÍO CON DATO: 0 flips de outcome/is_merit/es_queja/is_originaria**. Enmienda de contrato declarada en la adjudicación: la re-partición de texto_voto alcanza a los 20, no solo a los 11 — 1092 pobló el texto de Argibay con aritmética exacta (fila vieja −544 wc == fila nueva +544); la cota real ⊆{20} se sostuvo. Ciclo: diff consciente adjudicado fila a fila contra el baseline + conjunto completo por git (casos 20/0 fuera · votos ⊆20/0 · zonas ⊆20/0, +12 filas netas por splits voto_separado) · regolden [CLEAN] 65 · gate M55 pool 30 SIN movimiento · regresión propia post-fix «parche no aplica → convergencia declarada». Ripple normas ADJUDICADO: 8 casos = 2063 ∪ 7 de los 20 (texto_voto nuevo cita leyes → ámbito voto), 0 fuera — cerró de paso la hipótesis pendiente de U2. **RESIDUAL FINAL DE B168: 329_p5741 ÚNICO** — sub-clase E+vocab («DISIDENCIA DE LOS ⏎ DOCTORES CARLOS S. FAYT Y E. RAÚL ZAFFARONI.»; el join tampoco matchea: el header salta directo a DOCTORES sin cargo del grupo). Ensanche del grupo cargo a «Doctor» MUERTO CON DATO (grep del operador: 16 citas narrativas line-initial «voto/disidencia del doctor X…» que el match ensanchado agarraría; y la ZONA no las saca — el zonificador corre en Pasada 1 pre-zonas y detectar_votos no excluye cuerpo). Constancia lateral 5741: el next2 («Visto el expediente Nº 2.667/2004 del registro de la Administración General…») sugiere resolución administrativa publicada entre fallos — observación, no se abre. Constancia de método: dos iteraciones del PoC quemadas por schema inventado (columna `source_file` inexistente en fallos_localizados.csv; clave de headers por filename en vez de `(tomo, archivo)`) — Gate 1 violado por el asistente, reparado leyendo main() completo + verificando los headers de los CSV en disco (regla REE reafirmada por el operador).
 
 **CIERRE H254 (parser v54.0).** El residual 329_p5741 se lee ("DISIDENCIA DE LOS ⏎ DOCTORES", `_RE_HDR_DOCTORES`, que distingue mayúsculas porque "voto del doctor Maqueda" al comienzo de un renglón es texto). También 329_p2037, por la errata "DISIDENCIA DEL LOS SEÑORES". Buscado en todo el corpus, ningún otro renglón cambia.
+
+### B155 — Bleed de epílogo dentro de `firma_raw` (~157 casos) — CERRADO H267
+
+Cerrada en H267 con `generar_tablero_deuda.py cerrar`. Motivo: arreglada en parser 56.0: el colector de la firma frena donde empieza el pie; firma_raw sin pie en los 100 fallos afectados
+
+Encabezado del archivo `deuda/B155.md` al cierre:
+
+- codigo: B155
+- titulo: "Bleed de epílogo dentro de `firma_raw` (~157 casos)"
+- estado: abierta
+- componente: parser
+- variables: [firma_raw]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "unos 157 casos"
+- magnitud_parser:
+- magnitud_sesion: H192
+- sesiones: [H190, H191, H192, H267]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+> **Triage H233.** Sin diseño.
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B155 — Bleed de epílogo dentro de `firma_raw` (~157 casos)
+
+**Componente:** parser (`collect_firma_lines`).
+**Origen / fuente del diagnóstico:** H191 (PoC B153: clase «mixta_probable_epilogo» = 751 tokens / 157 casos; testigos 337_p481 ASOCIART, 346_p888 DARIMAR, 329_p471/472 Fisco Nacional).
+**Causa raíz:** el colector de firma deja pasar líneas de «Recurso interpuesto por…/Traslado contestado por…» → partes y letrados contaminan `firma_raw`. No afecta `n_jueces` cuando los nombres no matchean la tabla, pero puebla `jueces_desconocidos` de ruido ('Estado Nacional' 50, 'Fisco Nacional' 25 en el top) y degrada la señal del instrumento. **Evidencia nueva H192 — el «no afecta n_jueces» tiene EXCEPCIÓN GRAVE:** en 348_p1553 el bleed contiene «con el patrocinio letrado del Dr. Augusto César Belluscio» y el patrón TITULAR de Belluscio matchea → **n_jueces cuenta hoy a un letrado como juez** (el caso más severo documentado del bug). Observación de Guillermo: «dónde termina la firma» hoy lo definen los propios nombres — el stop por marcador de epílogo es el candidato correcto pero con PoC cuidadoso de desbordes.
+**Estado de verificación:** `confirmado_cuantificado` (157 casos medidos sobre firma_raw H190; re-medir post-v28.0; FP de conteo confirmado 348_p1553 H192).
+**Validador propuesto:** marcador de epílogo (`RE_EPILOGO_MARKER`) como stop del colector — PoC propio con flip-set; posible acople con B148/frontera.
+**Medición H267 (v55.1):** `jueces_desconocidos` lleno en 153 fallos. En 100 `firma_raw` traía renglones del pie: en 90 el renglón del pie tiene una raya ("Estado Nacional – Ministerio…") que el colector lee como separador de jueces, y en 10 la firma no cierra en un apellido de la lista seguido de punto y el colector no aplica su freno. En 77 de los 100 el zonificador ya marcaba ese renglón como epílogo.
+**Fix aplicado (H267, parser 56.0):** `collect_firma_lines` frena en el primer renglón que no puede ser de una firma (`_renglon_fuera_de_firma`, el mismo predicado que abre el pie en el zonificador, B214). Resultado: `firma_raw` se acorta en 100 fallos y en los 100 la firma nueva es el comienzo exacto de la vieja; `jueces_desconocidos` lleno pasa de 153 a 58, y los 58 que quedan son pedazos de firmas verdaderas que la tabla de jueces no lee (conjueces, "SU VOTO"); 348_p1553 deja de contar como juez al letrado Belluscio (`n_jueces` 5 a 4, `is_full_bench` de vacío a 0). Ningún otro fallo cambia `jueces`, `posiciones` ni `voting_pattern`.
+**Estado del fix:** aplicado.
+**Referencias cruzadas:** B153, B154, B117 (familia epílogo), B148. H191.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

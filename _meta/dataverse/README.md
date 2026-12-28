@@ -30,11 +30,11 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
 | `csjn_casos_inconstitucionalidad.csv` | 157 | Ruling: only those in which the Court declares a norm unconstitutional or affirms the declaration. Where the ruling says so, whose norm it is, what kind of norm it is and the sentence. |
-| `csjn_casos_votos.csv` | 28,170 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
+| `csjn_casos_votos.csv` | 28,169 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 15,177 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 15,174 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
 | `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |

@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 150 archivos en `deuda/` (88 abiertas, 10 diseñadas, 33 parciales, 8 en validación, 11 diferidas).
+- Deuda abierta: 151 archivos en `deuda/` (88 abiertas, 10 diseñadas, 34 parciales, 8 en validación, 11 diferidas).
 - Sin verificar: 44 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -158,9 +158,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (101)
+### El resto, por componente (102)
 
-#### parser (50)
+#### parser (51)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -194,9 +194,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B132](deuda/B132.md) | `_SYN_Q` no cubre "recurso de queja" → admisión de queja perdida en `queja_resultado` | abierta, sin verificar desde H146 | `queja_resultado` | sin medir |  |  |
 | [B144](deuda/B144.md) | Cascada de outcome matchea dentro de un APERCIBIMIENTO (caducidad anunciada ≠ caducidad dispuesta) | abierta | `outcome` | 1 testigo (330_p1525) (H181) |  |  |
 | [B147](deuda/B147.md) | Bleed de frontera de caso: la cola de un fallo absorbe carátula/fallo del siguiente (o pierde uno sin fila) | parcial |  | quedan D3, D4 y D5 del plan de H199 (H201) |  |  |
-| [B155](deuda/B155.md) | Bleed de epílogo dentro de `firma_raw` (~157 casos) | abierta | `firma_raw` | unos 157 casos (H192) |  |  |
 | [B158](deuda/B158.md) | `firma_raw` truncada residual: fragmento final de firma wrapeada AUSENTE del texto (clase v27.0-espejo) | abierta | `firma_raw` | sin medir |  |  |
-| [B160](deuda/B160.md) | Residuo del detector B148 (4 sub-clases nuevas) + colector de firma sin breaks de epílogo | abierta |  | sin medir |  |  |
+| [B160](deuda/B160.md) | Residuo del detector B148 (4 sub-clases nuevas) | abierta |  | sin medir |  |  |
 | [B165](deuda/B165.md) | D1 residual: metadata perdida en 2 flips (carátula del juez-PARTE muerta por el guard firma + salto a «Vistos» sobre apertura) | diseñada |  | 2 casos (H200) |  |  |
 | [B167](deuda/B167.md) | Wrap-FP de RE_POR_ELLO: «por ello» en minúscula a inicio de línea por corte del OCR (familia B159/B162, ahora sobre la variante madre) | abierta | `por_ello_text` | sin medir |  |  |
 | [B173](deuda/B173.md) | 329_p2063 (Rojas c/ Liberty ART) MAL LOCALIZADO: el bloque publicado es ÍNTEGRAMENTE la cola de 329_p2062 (Rusillo); el caso propio no lo posee ningún bloque | diferida |  | 1 caso (329_p2063) (H217) |  |  |
@@ -207,7 +206,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B197](deuda/B197.md) | Renglón de continuación de firma etiquetado como zona `sumario` de una línea | abierta | `zona` | 14 segmentos (H227) |  |  |
 | [B200](deuda/B200.md) | 330_p563: el dispositivo de seis líneas justas, sin banner, se persiste cortado en «II.» y pierde el punto II | abierta | `por_ello_text` | 1 testigo (330_p563) (H232) |  |  |
 | [B212](deuda/B212.md) | El fin de un fallo pasa a la carátula y los sumarios del caso siguiente cuando la pista es la apertura del siguiente | parcial | `linea_fin_real`, `tipo_cuestion_federal`, `norma` | parser 47.14: 35 entradas corregidas; quedan 11 (5 carátulas casi en minúsculas y 6 con un renglón de carátula de iniciales) (v47.11, H244) |  |  |
-| [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 7 fallos con texto ajeno después de la última firma, de 19 a 207 palabras, y 1 falso epílogo de 10 palabras (340_p437) (v47.15, H246) |  |  |
+| [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | parcial | `texto_voto`, `wc_voto`, `wc_votos`, `wc_mayoria`, `word_count`, `epilogo_status`, `epilogo_text` | parser 56.0: el pie sale de 129 filas de voto en 86 fallos y de wc_mayoria en 301; quedan 2 pies dentro de un voto (329_p3027, 340_p1982), 18 fallos con texto que no es pie en la zona epílogo, 52 con algo después de la última firma y el falso epílogo de 340_p437 (v56.0, H267) |  |  |
+| [B223](deuda/B223.md) | Texto de un voto o de otra resolución queda en zona firma cuando su comienzo no es un ancla | abierta |  | 64 fallos, 4.898 renglones en zona firma que no son firma, antes de la última firma del bloque (v56.0, H267) |  |  |
+| [B224](deuda/B224.md) | Una sentencia de otro tribunal transcripta en nota queda dentro de los votos (334_p1504) | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 1 fallo: 27.052 palabras de la sentencia de la Corte Interamericana en el caso Bueno Alves dentro de los votos de Fayt y Argibay (v56.0, H267) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta, sin verificar desde H070 |  | sin medir |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |
@@ -222,7 +223,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
 | [B221](deuda/B221.md) | Originarias que deciden la demanda con disposicion no_fondo | abierta | `disposicion`, `es_revision_fondo` | 17 fallos en el corpus (3 en la muestra fresca) (55.1, H264) |  |  |
-| [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 1.223 filas sin_zona y 585 sin_marcador_recurso en partes_fuente (v45.0, H233) |  |  |
+| [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 942 filas sin_zona y 873 sin_marcador_recurso en partes_fuente (v56.0, H267) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |
 | [M33](deuda/M33.md) | Derivación de rol por carátula (epílogo con nombre, sin rol) | diseñada | `recurrente_rol` | 2.190 recurrentes con nombre y sin rol (v45.0, H233) |  |  |
 | [M34](deuda/M34.md) | Re-clasificar rol-only → `rol_sin_nombre` (corregir inflación de `recurrente_ok`) | diseñada | `recurrente` | unos 80 casos (H162) | D25 |  |
@@ -306,7 +307,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (21)
+### Códigos y nombres que ahora están dentro de otra deuda (22)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -321,6 +322,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |
 | capa dictamen | [M81](deuda/M81.md) |
 | Capa-fuente es_queja | [B110](deuda/B110.md) |
+| colector de firma sin breaks de epílogo | [B160](deuda/B160.md) |
 | csjn_analisis_v4 | [M60](deuda/M60.md) |
 | declarationUncon | [M87](deuda/M87.md) |
 | extractor epílogo — sin_zona en cierre por firma | [M29](deuda/M29.md) |
