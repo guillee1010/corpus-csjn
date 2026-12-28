@@ -23053,3 +23053,8 @@ La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como
 - **Versiones:** `kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5, CODEBOOK 21.5.
 
 **Commits:** 1 (el merge de main, con este cambio).
+
+## H269 — Adenda: el comparador en Windows (2026-12-28)
+
+- En el disco del operador (Windows, Python 3.14) `comparar_fuentes_sjconsulta.py` 0.1 se cayó en el paso 4 de 7. La salida del hijo a un caño va en cp1252, que no tiene "κ", y el padre la leía como UTF-8; el error terminó en un TypeError al mostrarla.
+- `comparar_fuentes_sjconsulta.py` 0.2: los hijos corren con `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8`, su salida se lee con errors="replace" y la propia sale en UTF-8. Trabaja en `output/_tmp_comparar_sjconsulta/` (ignorada por git) con una marca por paso: si se corta, la corrida siguiente saltea lo hecho con el mismo commit, la misma versión del parser y los mismos argumentos; `--de-nuevo` corre todo. Probado acá forzando cp1252 en la salida.

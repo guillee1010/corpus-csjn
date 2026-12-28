@@ -1,8 +1,8 @@
 """comparar_fuentes_sjconsulta.py — los κ contra sjconsulta con el cache y con la tabla publicada, lado a lado (H269)
 
 Desde H269 los κ contra sjconsulta leen la tabla publicada (output/externos/csjn_sjconsulta_fallos.csv). Este script
-corre cada uno dos veces, una con el cache v03 del disco del operador y otra con la tabla publicada, en carpetas
-temporales, y compara los números. No toca output/validacion/ ni hace pedidos al sitio.
+corre cada uno dos veces, una con el cache v03 del disco del operador y otra con la tabla publicada, en
+output/_tmp_comparar_sjconsulta/, y compara los números. No toca output/validacion/ ni hace pedidos al sitio.
 
   kappa_sjconsulta.py              --cache DIR       contra la tabla
   kappa_disposicion_via_sj.py      --sj casos_sjconsulta.csv contra la tabla
@@ -15,19 +15,29 @@ esperadas, medidas en H269 con los parser 47.15, 49.0 y 55.1: en kappa_sjconsult
 pasa de sj_sin_votos a sin_par_en_sj, y en kappa_inconstitucionalidad.csv n es 5.244 en la tabla y 5.245 en el cache.
 Las dos vienen de una página que en el cache tomaba los datos del grupo de sumarios sin análisis.
 
-Uso:  python scripts/validacion/comparar_fuentes_sjconsulta.py [--cache DIR] [--boot 2000]
+Los hijos corren con PYTHONUTF8=1, porque en Windows su salida a un caño va en cp1252 y no tiene "κ" (v0.2). Cada
+paso deja sus archivos en output/_tmp_comparar_sjconsulta/ (ignorada por git) y una marca de hecho; si una corrida se
+corta, la siguiente saltea los pasos ya hechos con el mismo commit, la misma versión del parser y los mismos
+argumentos. --de-nuevo los corre todos.
+
+Uso:  python scripts/validacion/comparar_fuentes_sjconsulta.py [--cache DIR] [--boot 2000] [--de-nuevo]
 """
-__version__ = "0.1"  # H269
+__version__ = "0.2"  # H269: los hijos corren con PYTHONUTF8=1 (en Windows "κ" no entra en cp1252 y el hijo se caía); se leen con errors="replace"; carpeta fija con marca por paso para retomar después de un corte; --de-nuevo // 0.1 H269
 
 import argparse
 import csv
+import hashlib
+import json
+import os
+import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from collections import Counter
 from pathlib import Path
 
+try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # v0.2: la salida a archivo en Windows
+except Exception: pass
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 
@@ -60,13 +70,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cache", default=str(RAIZ / "scripts/diagnostico/sjconsulta"))
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--de-nuevo", action="store_true", help="borra lo hecho en una corrida anterior y corre todos los pasos")
     a = ap.parse_args()
     cache = Path(a.cache)
     casos_sj = cache / "casos_sjconsulta.csv"
     if not list(cache.glob("sj_*_v03.json")): sys.exit(f"ERROR: no hay sj_*_v03.json en {cache}")
     if not casos_sj.exists(): sys.exit(f"ERROR: falta {casos_sj} (salida de scripts/analisis/unir_sjconsulta.py)")
-    tmp = Path(tempfile.mkdtemp(prefix="comparar_sj_"))
-    dc, dt = tmp / "cache", tmp / "tabla"
+    tmp = RAIZ / "output" / "_tmp_comparar_sjconsulta"   # v0.2: fija, para retomar
+    if a.de_nuevo and tmp.exists(): shutil.rmtree(tmp)
+    dc, dt, hechos = tmp / "cache", tmp / "tabla", tmp / "hechos"
+    for d in (dc, dt, hechos): d.mkdir(parents=True, exist_ok=True)
+    commit = subprocess.run(["git", "-C", str(RAIZ), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    parser = json.loads((RAIZ / "output/parser/_manifest.json").read_text(encoding="utf-8"))["pipeline_scripts"]["parser.py"]
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     py = sys.executable
     pasos = [
         ("kappa_sjconsulta, cache", [py, str(AQUI / "kappa_sjconsulta.py"), "--cache", str(cache), "--salida", str(dc), "--boot", str(a.boot)]),
@@ -79,10 +95,16 @@ def main():
     ]
     t0 = time.time()
     for i, (nombre, cmd) in enumerate(pasos, 1):
+        firma = hashlib.sha256(json.dumps([commit, parser, cmd[1:]]).encode("utf-8")).hexdigest()
+        marca = hechos / f"paso{i}.txt"
+        if marca.exists() and marca.read_text(encoding="utf-8").strip() == firma:
+            print(f"[{i}/{len(pasos)}] {100 * (i - 1) // len(pasos):3d}% · {nombre} · ya hecho en una corrida anterior, se saltea", flush=True)
+            continue
         print(f"[{i}/{len(pasos)}] {100 * (i - 1) // len(pasos):3d}% · {nombre} · {time.time() - t0:5.0f} s", flush=True)
-        r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
         if r.returncode:
-            sys.exit(f"ERROR en {nombre}:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
+            sys.exit(f"ERROR en {nombre}:\n{(r.stdout or '')[-2000:]}\n{(r.stderr or '')[-2000:]}")
+        marca.write_text(firma, encoding="utf-8")
     print(f"[{len(pasos)}/{len(pasos)}] 100% · comparando · {time.time() - t0:5.0f} s\n", flush=True)
 
     difs = []
@@ -100,7 +122,7 @@ def main():
     total = next(f for f in leer(dt / "kappa_sjconsulta.csv") if f["anio"] == "total")
     print(f"\nκ de posiciones con la tabla publicada: {total['kappa']} ({total['posiciones']} posiciones en {total['fallos']} fallos)")
     print(f"Diferencias fuera de los intervalos: {len(difs)}" + (" (ver arriba; las de sj_sin_votos y sin_par_en_sj en la cobertura y la de n en inconstitucionalidad son esperadas, ver la ayuda del script)" if difs else ""))
-    print(f"Salidas en {tmp}")
+    print(f"Salidas en {tmp} (--de-nuevo para correr todo otra vez)")
 
 
 if __name__ == "__main__":

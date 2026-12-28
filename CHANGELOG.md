@@ -8,6 +8,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `sjconsulta_publicada.py` 0.1 y `comparar_fuentes_sjconsulta.py` 0.1, nuevos. `kappa_sjconsulta.py` 0.5→0.6, `kappa_sjconsulta_posiciones.py` 0.4→0.5, `kappa_disposicion_via_sj.py` 0.4→0.5, `kappa_inconstitucionalidad.py` 0.3→0.4, `kappas_vigentes.py` 0.1→0.2. El cache sigue con `--cache` o `--sj`.
 - `CODEBOOK.md` 21.2→21.3 (§9.1). README y README de Dataverse al día. Los trece CSV no cambian.
 - Adenda: los cinco κ contra sjconsulta toman kappa de `comunes.py` (`kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5) y se recalculan con el parser 56.2, con los mismos números. La versión del CODEBOOK de este cambio es la 21.5 (21.4→21.5), porque H275 y H273 tomaron la 21.3 y la 21.4.
+- Adenda: `comparar_fuentes_sjconsulta.py` 0.1→0.2 corre en Windows (hijos con `PYTHONUTF8=1`) y retoma después de un corte.
 
 ## H275 (2026-12-28)
 

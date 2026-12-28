@@ -289,9 +289,11 @@ por página (se cuentan solo esas filas, como en el cache; la columna `fallos_sj
 los sumarios sin análisis) y una fila por página con las columnas de `casos_sjconsulta.csv`. No escribe nada.
 
 ### `comparar_fuentes_sjconsulta.py` *(H269)*
-Corre los κ contra SJ con el cache y con la tabla publicada en carpetas temporales y lista lo que difiere, sin contar
+Corre los κ contra SJ con el cache y con la tabla publicada en `output/_tmp_comparar_sjconsulta/` (ignorada por git) y lista lo que difiere, sin contar
 los intervalos. No toca `output/validacion/`. Necesita el cache v03 y su `casos_sjconsulta.csv`, así que se corre en el
-disco del operador. Muestra el avance paso por paso.
+disco del operador. Muestra el avance paso por paso. Desde la v0.2 los scripts hijos corren con `PYTHONUTF8=1`, porque en
+Windows su salida a un caño iba en cp1252, que no tiene "κ", y se caían; y si la corrida se corta, la siguiente saltea
+los pasos ya hechos (`--de-nuevo` corre todo).
 
 ```powershell
 python scripts\validacion\comparar_fuentes_sjconsulta.py
