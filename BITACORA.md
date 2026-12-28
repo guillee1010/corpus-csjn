@@ -22761,3 +22761,31 @@ Observación fuera del alcance: el punto 17 de Known Limitations del CODEBOOK cu
 - `output/parser/csjn_casos_textos.csv`, `csjn_casos_epilogo.csv`, `csjn_casos_partes.csv` y `csjn_casos_recursos.csv` — mismas filas, con los cambios de H267-05.
 
 **Commits:** 1 (parser 56.0, los ocho CSV que cambian con su golden y el sello, CODEBOOK 21.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H268 — GitHub corre los controles en cada PR (2026-12-28)
+
+**Objetivo:** mejora 3 de la auditoría del 27/12/2026. Hasta esta sesión un PR no disparaba ningún control, y los tests de `scripts/tests/` solo corrían si alguien los corría a mano.
+
+### H268-01 — El flujo
+
+`.github/workflows/controles.yml`, nuevo. En cada PR a `main` corre los 15 candados con la regresión entera, los tests y la app de consulta, con Python 3.13 y las versiones que instalan los dos `requirements.txt`. Tiene permiso de lectura sobre el repositorio y nada más. No sella, no congela el golden y no publica.
+
+`append_only`, `version` y `allowlist` miran lo que está por entrar al commit. En GitHub no hay nada en esa situación y darían PASS sin controlar. El flujo hace antes `git reset --soft` sobre `main`, con lo que todo el PR queda a la vista de esos candados. Los candados no cambian. Simulado con un renglón borrado de la BITACORA y un deriver tocado sin subir su versión, los dos dan FAIL.
+
+### H268-02 — La app de consulta
+
+`scripts/tests/test_app_consulta.py`, nuevo. La app publicada lee `main` en vivo. El test la corre entera sin navegador con los datos del clon, comprueba que las siete pestañas muestren tablas y prueba un recorte. Con una columna renombrada en `csjn_casos_recursos.csv` falla.
+
+### H268-03 — Resultado
+
+Primera corrida en GitHub, 3 minutos y medio. Los 15 candados en PASS (regresión 142 s, con pandas 3.1.2) y 126 tests en 22 s. Los cuatro archivos de test de M75 quedan afuera por su nombre hasta que se decida D20.
+
+Un PR de un tercero que cambie el parser va a salir en rojo en la regresión, porque la guía para contribuir pide no mandar los CSV ni el golden. Es lo esperado. El rojo muestra el diff que hay que adjudicar.
+
+### H268 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M75 anota los tests que quedan afuera del flujo.
+- **Pendiente del operador:** si el rojo impide fusionar. Se activa en la configuración del repositorio.
+
+**Commits:** 1.
