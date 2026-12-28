@@ -42,7 +42,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Normas citadas:** 15.174
 - **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H267 sobre el dataset de parser v56.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `56.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
+Versiones de la cadena: parser `56.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.1` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
 
 ### Validación
 
@@ -156,7 +156,7 @@ corpus-csjn/
 │   │   ├── derivar_materia.py         ← materia inferida (v6.1)
 │   │   ├── derivar_recursos.py        ← disposición/admisibilidad/causa/vía (v1.1)
 │   │   ├── extraer_voces.py           ← voces de los sumarios del tomo (v1.0)
-│   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.0)
+│   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.1)
 │   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v2.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.21, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)

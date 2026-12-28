@@ -28,7 +28,7 @@ El cargo no importa: "procurador" cubre general, fiscal, adjunto, subrogante, su
 
 Uso: python scripts/pipeline/derivar_dictamen.py [--casos CSV] [--textos CSV] [--recursos CSV] [--output CSV]
 """
-__version__ = "1.0"  # H250 (M81, D11)
+__version__ = "1.1"  # H273 (mejora 6 de la auditoría del 27/12): usar() limpia el considerando una sola vez y se lo pasa ya limpio a leer_considerandos, oraciones y palabras_propias, que antes lo limpiaban cada una (hasta tres veces por fallo). Misma salida. // 1.0 H250 (M81, D11)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
@@ -105,17 +105,18 @@ RE_OTRO_TRIBUNAL = re.compile(r"(?i)a quo|c[aá]mara|superior tribunal|tribunal 
 RE_ESTA_CORTE = re.compile(r"(?i)esta corte|este tribunal|el tribunal (?:comparte|se remite)|cabe|corresponde|procurador")
 
 
-def oraciones(considerando):
-    t = RE_ABREVIATURA.sub(lambda m: m.group(1) + "·", limpiar(considerando))
+def oraciones(limpio):
+    t = RE_ABREVIATURA.sub(lambda m: m.group(1) + "·", limpio)
     t = re.sub(r"(?i)FALLO DE LA CORTE SUPREMA|Vistos los autos:?|Autos y Vistos", ". ", t)
     return [o for o in RE_FIN_ORACION.split(t) if o.strip() and not RE_NOTA_SUMARIO.match(o)]
 
 
-def leer_considerandos(considerando):
-    """'remite', 'remite_parcial', 'menciona' o ''. Alcanza con una oración que remita al dictamen de este fallo."""
+def leer_considerandos(limpio, propias):
+    """'remite', 'remite_parcial', 'menciona' o ''. Alcanza con una oración que remita al dictamen de este fallo.
+    limpio es el considerando ya pasado por limpiar() y propias, sus palabras_propias()."""
     menciona = False
-    parcial = palabras_propias(considerando) > REMISION_BREVE
-    for o in oraciones(considerando):
+    parcial = propias > REMISION_BREVE
+    for o in oraciones(limpio):
         donde = [m.start() for m in RE_DICTAMEN.finditer(o)]
         if not any(abs(m.start() - k) < CERCA for m in RE_REMITE.finditer(o) for k in donde):
             continue
@@ -132,19 +133,22 @@ def leer_considerandos(considerando):
     return "menciona" if menciona else ""
 
 
-def palabras_propias(considerando):
-    """Palabras de los considerandos sin el título, la fecha ni las fórmulas de apertura."""
-    t = re.split(r"(?i)FALLO DE LA CORTE SUPREMA", limpiar(considerando))[-1]
+def palabras_propias(limpio):
+    """Palabras de los considerandos (ya pasados por limpiar) sin el título, la fecha ni las fórmulas de apertura."""
+    t = re.split(r"(?i)FALLO DE LA CORTE SUPREMA", limpio)[-1]
     t = re.sub(r"(?i)^\W*Buenos Aires,?[^.]{0,40}\.", "", t)
     t = re.sub(r"(?i)Autos y Vistos\W*|Vistos los autos:?\s*[“\"][^”\"]{0,250}[”\"]\W*|Considerando\W*|Resulta\W*", "", t)
     return len(re.findall(r"\w+", t))
 
 
 def usar(dispositivo, considerando):
-    c = leer_considerandos(considerando)
+    """Limpia el considerando una sola vez y lo lee con leer_considerandos y palabras_propias."""
+    limpio = limpiar(considerando)
+    propias = palabras_propias(limpio)
+    c = leer_considerandos(limpio, propias)
     if c.startswith("remite"):
         return c
-    if dispositivo == "conformidad" and palabras_propias(considerando) < SIN_FUNDAMENTOS:
+    if dispositivo == "conformidad" and propias < SIN_FUNDAMENTOS:
         return "remite_dispositivo"
     return dispositivo or c
 
