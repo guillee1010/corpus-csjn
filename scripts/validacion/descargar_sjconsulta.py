@@ -16,7 +16,8 @@ Retoma solo: un mes que ya tiene su archivo sj_AAAAMM_crudo.json no se vuelve a 
 
 Meses que el sitio no entrega (v0.4): si falla el mes entero, por quincenas y por semanas, se pide día por día y dentro
 del día se saltea el registro roto. Lo que se perdió queda en faltantes.csv, con el día y la cantidad. Para volver a
-intentarlo se borra el archivo de ese mes y se corre de nuevo.
+intentarlo se borra el archivo de ese mes y se corre de nuevo. Mientras rescata muestra un renglón por día (v0.5), con
+lo declarado, lo descargado y lo que falta.
 Años sin día ni mes (v0.4): muchos fallos viejos tienen por fecha solo el año y el sitio los devuelve en cualquier mes
 que se pida. Antes de un año nuevo se comparan el total del año y el de junio; si junio trae el 30 % o más, el año se
 pide una sola vez y queda en sj_AAAA00_crudo.json. Un fallo puede aparecer en más de un archivo: al leer se unen por
@@ -53,7 +54,7 @@ en los comunes (responde si el contenido del sitio cambió desde la descarga de 
 Sin verificar (hipótesis, se miden con el chequeo): que `analisisDocumental.expediente` sea el `id` del
 expediente que trae el recibo; que las carátulas coincidan entre sí. Endpoint no documentado.
 """
-__version__ = "0.4"  # sentido inverso (2005 1863); rescate por día del mes que el sitio no entrega entero, con lo perdido anotado en faltantes.csv; los años con fechas sin día ni mes se piden una sola vez (sj_AAAA00); frena ante un rechazo o tres períodos seguidos sin bajar (pide cruce_sjconsulta 0.9). La regla de qué se guarda no cambia // 0.3 H241: el chequeo A2 cuenta solo los valores con forma de dirección de mail (la descarga completa dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con arroba adelante, p. ej. "@REGIMEN IMPOSITIVO"); --inventario lista los campos de la carpeta sin valores. La regla de qué se guarda no cambia // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
+__version__ = "0.5"  # el rescate día por día muestra un renglón por día (día k de n, declarados, descargados y lo que falta); antes no imprimía nada hasta terminar el mes. No cambia qué se pide, qué se guarda ni qué se anota // 0.4 H245: sentido inverso (2005 1863); rescate por día del mes que el sitio no entrega entero, con lo perdido anotado en faltantes.csv; los años con fechas sin día ni mes se piden una sola vez (sj_AAAA00); frena ante un rechazo o tres períodos seguidos sin bajar (pide cruce_sjconsulta 0.9). La regla de qué se guarda no cambia // 0.3 H241: el chequeo A2 cuenta solo los valores con forma de dirección de mail (la descarga completa dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con arroba adelante, p. ej. "@REGIMEN IMPOSITIVO"); --inventario lista los campos de la carpeta sin valores. La regla de qué se guarda no cambia // 0.2 H241: guarda el registro entero del sitio, con la capa funcionarial y sin CUIL, mail ni datos de cuenta (decisión del operador); archivos sj_AAAAMM_crudo.json en JSON compacto; la lista de campos pasa a ser una vista al leer (aplanar); chequeo mes por mes // 0.1 H241: lista cerrada de campos, sin datos de personas (no llegó a correrse la descarga completa)
 import argparse, csv, glob, json, re, sys, time
 from calendar import monthrange
 from collections import Counter, defaultdict
@@ -224,10 +225,14 @@ def rescatar_mes(anio, mes, cache):
     dias = monthrange(anio, mes)[1]
     for dia in range(1, dias + 1):
         f = f"{dia:02d}/{mes:02d}/{anio}"
+        paso = f"  {mes:02d}/{anio} día {dia} de {dias}:"
         try: del_dia, total = cx.bajar(f, f, limpiar_pagina, tolerante=True)
         except cx.FALLAS as e:
             if not cx.falla_del_sitio(e): raise          # se cayó la conexión: no se graba un mes a medias
-            sin.append((dia, "sin dato", 0, repr(e))); continue
+            sin.append((dia, "sin dato", 0, repr(e)))
+            print(f"{paso} el sitio no lo entregó ({e!r})", flush=True); continue
+        falta = total - len(del_dia)
+        print(f"{paso} total declarado {total} · descargados {len(del_dia)}" + (f" · faltan {falta}" if falta > 0 else ""), flush=True)
         if len(del_dia) < total: sin.append((dia, total, len(del_dia), "registros que el sitio no entrega"))
         for x in del_dia:
             if x["id_sumario"] not in vistos: vistos.add(x["id_sumario"]); regs.append(x)
