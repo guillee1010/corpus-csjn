@@ -39,13 +39,11 @@ output/_tmp_huella_regresion/huella.json, local e ignorada por git; si falta o n
 la regresión corre. Solo se guarda si la regresión dio PASS y la huella no cambió mientras corría.
   python scripts/tests/correr_candados.py --forzar-regresion  # la corre aunque nada haya cambiado
 """
-__version__ = "0.9"  # pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.10"  # H265: calcular_huella y diferencias usan huella() y diferencias_huella() de correr_pipeline 1.9, que también las usa en --regolden (una sola versión de cada una); la huella cubre lo mismo que antes. Mismos comandos y mismo criterio de PASS en los 15 // 0.9 pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
-import hashlib
 import json
 import os
-import platform
 import re
 import shutil
 import subprocess
@@ -53,7 +51,6 @@ import sys
 import threading
 import time
 from datetime import datetime
-from importlib import metadata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -119,41 +116,17 @@ _N_CSV = len({p.name for _, _, salidas in [_ETAPA_PARSER, *_ETAPAS_DERIVERS] for
 
 
 # ── Huella de lo que lee la cadena (v0.9) ─────────────────────────────────────────────────────
-# Carpetas y archivos que la regresión puede leer. Las rutas salen del orquestador (las mismas que
-# usa check_regresion.py). Carpetas enteras a propósito: cubrir de más es seguro.
+# La regresión lee lo que lee la cadena (la lista y el cálculo están en correr_pipeline, que los usa
+# también en --regolden) y además el golden, check_regresion.py y este script.
 HUELLA_DIR = RAIZ / "output" / "_tmp_huella_regresion"   # ignorada por la regla output/_tmp_*/
 HUELLA_ARCHIVO = HUELLA_DIR / "huella.json"
-_HUELLA_CARPETAS = [_cadena.CORPUS, RAIZ / "_meta", _cadena.LOCALIZADOS.parent, _cadena.MAPA_PAG.parent,
-                    _cadena.PIPELINE, _cadena.GOLDEN_DIR]
+_HUELLA_CARPETAS = [*_cadena.HUELLA_CARPETAS, _cadena.GOLDEN_DIR]
 _HUELLA_ARCHIVOS = [_cadena.CHECK_REGRESION, Path(__file__).resolve()]
-_HUELLA_PAQUETES = ["pandas", "numpy"]
-
-
-def _sha256(ruta):
-    h = hashlib.sha256()
-    with ruta.open("rb") as f:
-        for bloque in iter(lambda: f.read(1 << 20), b""):
-            h.update(bloque)
-    return h.hexdigest()
 
 
 def calcular_huella():
     """Devuelve {"entorno": {...}, "archivos": {ruta relativa: sha256}} y la huella total."""
-    rutas = set(_HUELLA_ARCHIVOS)
-    for carpeta in _HUELLA_CARPETAS:
-        if carpeta.exists():
-            rutas.update(r for r in carpeta.rglob("*")
-                         if r.is_file() and "__pycache__" not in r.parts and r.suffix != ".pyc")
-    archivos = {r.relative_to(RAIZ).as_posix(): _sha256(r) for r in sorted(rutas) if r.exists()}
-    entorno = {"python": platform.python_version(), "plataforma": sys.platform}
-    for paquete in _HUELLA_PAQUETES:
-        try:
-            entorno[paquete] = metadata.version(paquete)
-        except metadata.PackageNotFoundError:
-            entorno[paquete] = "ausente"
-    datos = {"entorno": entorno, "archivos": archivos}
-    total = hashlib.sha256(json.dumps(datos, sort_keys=True).encode("utf-8")).hexdigest()
-    return datos, total
+    return _cadena.huella(_HUELLA_CARPETAS, _HUELLA_ARCHIVOS)
 
 
 def leer_huella_guardada():
@@ -168,13 +141,7 @@ def diferencias(datos, guardada):
     """Lista corta de lo que cambió entre la huella actual y la guardada."""
     if guardada is None:
         return ["no hay corrida limpia guardada en este disco"]
-    cambios = [f"{k}: {guardada.get('entorno', {}).get(k, '?')} → {v}"
-               for k, v in datos["entorno"].items() if guardada.get("entorno", {}).get(k) != v]
-    viejos, nuevos = guardada["archivos"], datos["archivos"]
-    cambios += [f"cambió {r}" for r in sorted(nuevos) if r in viejos and viejos[r] != nuevos[r]]
-    cambios += [f"nuevo {r}" for r in sorted(nuevos) if r not in viejos]
-    cambios += [f"ya no está {r}" for r in sorted(viejos) if r not in nuevos]
-    return cambios
+    return _cadena.diferencias_huella(datos, guardada)
 
 
 def _commit():

@@ -22641,3 +22641,40 @@ Si la huella es igual a la de la última regresión limpia en ese disco, el cand
 Probado en el clon de trabajo: primera corrida, los 15 en PASS y la huella guardada (121 archivos); segunda, 14 en PASS y la regresión salteada, en 11 s en vez de 180; con un comentario agregado a `derivar_partes.py`, la regresión corrió y dijo "cambió scripts/pipeline/derivar_partes.py". Con una regresión falsa que falla la huella no se guarda, y `--forzar-regresion` corre aunque la huella sea igual.
 
 **Commits:** 1.
+
+## H265 — La cadena corre una sola vez por corrida (2026-12-27)
+
+**Objetivo:** mejora 5 de la auditoría del 27/12/2026 (sobre el commit c32b5df, parser 55.1), la primera de las once que el operador encargó (todas menos la 7 y la 8, que tocan el epílogo dentro de los votos y la columna de jueces desconocidos). Que el orquestador no corra la cadena dos veces y que `--regolden` no la corra cuando no hace falta.
+
+### H265-01 — Medición antes de tocar
+
+En el clon de trabajo (dos núcleos, Python 3.13.18, pandas 3.0.5), sobre el commit 0056e5c, `correr_pipeline.py` 1.8 tardó 258 s y dio [CLEAN]. Corre la cadena a `output/parser/`, después `check_regresion.py` la corre entera otra vez en una carpeta temporal para compararla con el golden y enseguida el orquestador compara por sha256 lo producido con el golden. Un ciclo `--consciente` más `--regolden` corre la cadena tres veces, porque `--make-golden` la corre de nuevo.
+
+Qué controla cada corrida repetida. En la corrida completa, nada que no controle ya la comparación de lo producido, porque la cadena acaba de correr y cada etapa pasó el control de frescura. En `--solo-derivers` sí controla algo, porque el parser no se corrió y esa corrida aparte es lo único que comprueba que los cinco CSV del parser salen del parser del disco. En `--regolden` asegura que el golden sale del código del disco y no de un `output/parser/` viejo (el incidente de H178).
+
+### H265-02 — Qué cambia
+
+- `check_regresion.py` 2.3→2.4. Opción nueva `--carpeta DIR`, que compara con el golden los trece CSV que ya están en una carpeta sin correr la cadena. Con `--make-golden` los congela. Sin esa opción corre la cadena en una carpeta temporal, como siempre. El candado suelto no cambia.
+- `correr_pipeline.py` 1.8→1.9. En la corrida completa y en `--consciente` el gate usa `--carpeta output/parser`. En `--solo-derivers` sigue corriendo la cadena aparte. La corrida completa guarda en `output/_tmp_corrida_cadena/corrida.json` (ignorada por git, regla `output/_tmp_*/`) la huella sha256 de lo que lee la cadena, tomada antes de la primera etapa, y el sha256 de los trece CSV que produjo. No la guarda si la huella cambió mientras corría. Toda corrida que escribe en `output/parser/` borra ese registro al empezar. `--regolden` congela `output/parser/` sin correr la cadena solo si la huella de ese momento es igual a la guardada y los trece CSV tienen los mismos sha256. Si no, la corre como antes y dice qué cambió. `--forzar-cadena` la corre siempre.
+- La huella es la que `correr_candados.py` 0.9 usa desde el 28/12 para saltear la regresión. El cálculo pasa a `correr_pipeline.py` (`huella` y `diferencias_huella`) y `correr_candados.py` 0.10 lo toma de ahí, con la misma cobertura que tenía.
+- Test nuevo `scripts/tests/test_una_sola_corrida.py`, 15 casos con carpetas chicas. No corre la cadena.
+
+### H265-03 — Resultado
+
+- Corrida completa, 132 s contra 258 s, con el mismo [CLEAN] en los trece CSV, el invariante golden igual a producción y el sello verificado (76 artefactos).
+- `--regolden` después de esa corrida, 3 s. Congeló lo producido y el golden quedó byte por byte igual (git no lo lista).
+- Con un renglón agregado a `derivar_partes.py`, `--regolden --plan` dice que corre la cadena porque cambió ese archivo. Con el archivo restituido vuelve a decir que congela lo producido.
+- Los trece CSV, el golden y el manifiesto no cambian.
+
+Decisión de diseño. El registro de la corrida vive fuera de git y vale solo en el disco que la corrió. Un clon nuevo no tiene registro y su primer `--regolden` corre la cadena.
+
+Recomendación al operador sobre el uso, sin cambio de código. Después de un `git pull` de un PR que ya trae el golden y el sello alcanza con los 15 candados, que corren la cadena una vez contra ese golden. `--consciente` y `--regolden` quedan para congelar un cambio hecho en su disco.
+
+### H265 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** `correr_pipeline.py` 1.9, `check_regresion.py` 2.4, `correr_candados.py` 0.10.
+- **Documentación:** README y MAPA nombran las versiones nuevas y explican la corrida única.
+- **Deuda:** sin cambios.
+
+**Commits:** 1.

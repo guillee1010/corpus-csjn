@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H265 (2026-12-27)
+
+- `correr_pipeline.py` 1.8→1.9: la cadena corre una sola vez por corrida. El gate compara con el golden lo que la corrida acaba de escribir en `output/parser/`. En `--solo-derivers` sigue corriéndola aparte. `--regolden` congela lo producido sin correr la cadena si nada de lo que ella lee cambió desde la última corrida completa (huella sha256 en `output/_tmp_corrida_cadena/`, fuera de git). `--forzar-cadena`, nuevo.
+- `check_regresion.py` 2.3→2.4: `--carpeta DIR` compara o congela una carpeta ya producida. `correr_candados.py` 0.9→0.10 toma la huella de `correr_pipeline.py`.
+- Corrida completa de 258 s a 132 s en el clon de trabajo. Los trece CSV, el golden y el manifiesto no cambian.
+
 ## H263 (2026-12-27)
 
 - `output/externos/csjn_sjconsulta_fallos_historico.csv` (35.523 filas, 1971 a 2005) y `csjn_sjconsulta_cobertura_historico.csv`, nuevos: el histórico de sjconsulta sin datos de funcionarios, de la corrida de H262. Fuera del sello; los trece CSV no cambian. Van a la lista de Dataverse. `CODEBOOK.md` 20.2→20.3 (§9.3).

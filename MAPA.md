@@ -90,27 +90,34 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.8 desde H238), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.9 desde H265), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
-python scripts\pipeline\correr_pipeline.py                   # cadena completa: parser → derivers → gate (trece CSV contra el golden) → verificación del manifest (no sella)
+python scripts\pipeline\correr_pipeline.py                   # cadena completa, una sola vez: parser → derivers → gate (compara lo producido con el golden) → verificación del manifest (no sella)
 python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → voces → materia → recursos → dictamen)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
-python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (trece CSV) + assert + re-sello
+python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (trece CSV) + assert + re-sello; no vuelve a correr la cadena si nada cambió desde la última corrida completa
 ```
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
-(`scripts/tests/check_regresion.py` v2.3, H258: corre el parser y los ocho derivers en una
-carpeta temporal, con los mismos comandos del orquestador, y compara los trece CSV contra
-el golden; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
+(`scripts/tests/check_regresion.py` v2.4: compara los trece CSV contra el golden. Corrido suelto,
+corre antes el parser y los ocho derivers en una carpeta temporal, con los mismos comandos del
+orquestador. Desde H265 el orquestador, que acaba de correr la cadena, le pasa `output/parser/`
+con `--carpeta` y la cadena no corre dos veces; en `--solo-derivers` sí la corre aparte, porque
+el parser no se corrió; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
 que un cambio del parser; si cambia un encabezado, las columnas que ya existían se comparan
 celda por celda y las nuevas se informan aparte) · assert **golden == producción**
 (sha256, los trece CSV: 5 del parser y 8 de los derivers) en toda corrida · verificación del manifest en toda corrida
 (desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
 con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
+**huella de la última corrida completa** (H265): la corrida completa guarda en
+`output/_tmp_corrida_cadena/` (local, ignorada por git) la huella sha256 de lo que lee la cadena
+y el sha256 de los trece CSV que produjo; `--regolden` congela `output/parser/` sin correr la
+cadena solo si las dos cosas siguen iguales, y si no la corre y dice qué cambió
+(`--forzar-cadena` la corre siempre) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre
 último: compara README, CODEBOOK y MAPA con los datos; en `--regolden` un fallo frena
 la corrida con el golden y el sello ya hechos, en la corrida normal solo informa.
