@@ -26,6 +26,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "validacion"))
 sys.path.insert(0, str(RAIZ / "scripts" / "analisis"))
@@ -43,7 +45,7 @@ def ministro(nombre):
 def sin_analisis(id_sumario, doc=70, exp=80):
     """Un sumario viejo: sin idFallo ni análisis, con documento y expediente propios."""
     return {"id": id_sumario, "idFallo": None, "analisisDocumental": None, "anioFallo": None, "tomo": None, "pagina": None,
-            "paginaFallo": None, "fechaString": "07/02/2006", "fechaCreacion": 1139270400000, "fechaModificacion": None,
+            "paginaFallo": None, "fechaString": "07/02/2006", "fechaCreacion": 201511111615, "fechaModificacion": None,
             "autos": "X. c/ Y. s/ amparo", "caratulaWeb": "X. c/ Y. s/ amparo", "numeroExpediente": "X. 12. XLI.",
             "sentenciaArbitraria": False, "inconstitucional": False, "voces": "AMPARO", "texto": "Texto del sumario viejo.",
             "linkDocumento": "/sjconsulta/documentos/ver.html?id=70", "documentosDTO": None, "citasRex": [], "notas": [],
@@ -115,6 +117,20 @@ def test_una_fila_por_fallo_con_sus_campos(tmp_path, monkeypatch, capsys):
     assert "filas 4 {'sumarios_sin_analisis': 2, 'fallo': 2} · sumarios 6" in salida
     assert "materia_tema: 1 distintos · con arroba adelante 1" in salida
     assert (tmp_path / "resumen_fallos_sjconsulta.txt").read_text(encoding="utf-8").startswith("tabla_fallos_sjconsulta v")
+
+
+def test_fecha_de_carga_como_la_manda_el_sitio():
+    # valores del sitio: fallo de junio de 2010 y fallos de septiembre de 2020 (la forma corta)
+    assert tf.fecha(201206030133) == "2012-06-03"
+    assert tf.fecha(202503272359) == "2025-03-27"      # hora del sitio, sin correr el día
+    assert tf.fecha(20210625) == "2021-06-25"
+    assert tf.fecha(None) == ""
+
+
+@pytest.mark.parametrize("n", [1742428800000, 1, 209913450000, "201206030133", True])
+def test_fecha_de_carga_con_otra_forma_frena(n):
+    with pytest.raises(ValueError):
+        tf.fecha(n)
 
 
 def test_sumarios_sin_analisis_se_agrupan_por_documento_y_expediente(tmp_path, monkeypatch, capsys):

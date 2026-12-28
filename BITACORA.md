@@ -22789,3 +22789,30 @@ Un PR de un tercero que cambie el parser va a salir en rojo en la regresión, po
 - **Pendiente del operador:** si el rojo impide fusionar. Se activa en la configuración del repositorio.
 
 **Commits:** 1.
+
+## H266 — Las fechas de carga de sjconsulta (2026-12-28)
+
+**Objetivo:** mejora 1 de la auditoría del 27/12/2026. `analisis_fecha_carga` y `analisis_fecha_modificacion` daban todas 1976 o 1970 en las dos tablas de sjconsulta que van a Dataverse (M84, punto d). Se cierra después de H267 y H268 porque esperaba el dato crudo del disco del operador.
+
+### H266-01 — La causa
+
+Leído el dato crudo en la descarga. El sitio manda la fecha como un número que se lee AAAAMMDDHHMM (201206030133 es el 3/6/2012 a la 01:33) y `tabla_fallos_sjconsulta.py` lo tomaba por milisegundos desde 1970. En 9.925 análisis las fechas de carga tienen todas esa forma y las de modificación también, salvo 29 que vienen como AAAAMMDD y daban 1970. La hipótesis de la auditoría era correcta. El test usaba un valor inventado en milisegundos y por eso pasaba.
+
+### H266-02 — La corrección
+
+- `tabla_fallos_sjconsulta.py` 0.5 lee las dos formas y frena ante cualquier otra. Los tests usan valores del sitio.
+- `fechas_carga_sjconsulta.py` 0.1, nuevo. Desde la tabla publicada la fecha buena no se recupera, y rehacer la tabla entera lee 26,8 GB con toda la comprobación de funcionarios. Este script saca de la descarga solo el id del análisis y los dos números (corrido por el operador en su disco), y en el repositorio reescribe esas dos columnas. Antes comprueba fila por fila que el número crudo, leído con la regla vieja, dé lo que estaba publicado. Si una sola fila no cumple no escribe nada.
+
+### H266-03 — Resultado
+
+Las 9.928 filas cumplen. Cambian las dos columnas y ninguna otra celda. Desde 2006, cargas del 20/9/2010 al 3/12/2026; en el histórico, del 2/6/2012 al 3/9/2026. Ninguna modificación es anterior a su carga y ninguna fecha es futura. Contra un campo que no se tocó, la fecha de entrada del expediente a la secretaría, la carga cae el mismo día en 9.686 de 9.928.
+
+En 5.366 filas la carga es de 2012, también en fallos muy anteriores. En esas filas la fecha no dice cuándo se analizó el fallo. El CODEBOOK lo advierte.
+
+### H266 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M84 sigue parcial, con el punto d cerrado.
+- **Versiones:** `tabla_fallos_sjconsulta.py` 0.5, `fechas_carga_sjconsulta.py` 0.1, CODEBOOK 21.1.
+
+**Commits:** 1.
