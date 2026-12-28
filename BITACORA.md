@@ -23391,3 +23391,21 @@ Un modelo propio necesitaría unas 100 páginas transcriptas de manos distintas 
 - **Deuda:** M88 nueva, diferida.
 
 **Commits:** 1.
+
+## H280 — Adenda: un modelo para una sola mano (2026-12-28)
+
+**Objetivo:** pregunta del operador sobre H280-04: "se puede usar o cambiar de modelo por secretario?". Medido con una mano.
+
+### H280-05 — Ajuste y medida
+
+- Mano principal de marzo a julio de 1958, letra caligráfica inclinada: 14 acordadas (155948, 155951 a 155954, 155956, 155957, 155961 a 155966 y 155970). Otras dos manos escriben ese año (155949 y 155950, y 155972).
+- Araucanía XIX NKFD ajustado con 10 páginas de esa mano (215 renglones; 155964 como validación, mejor vuelta 27) y medido en 3 páginas de la misma mano que no vio (58 renglones): 7,2 % de caracteres y 27,8 % de palabras errados, contra 19,5 % y 58,5 % sin ajustar.
+- Fuera de esa mano empeora: 36,5 % contra 19,7 % en la otra mano de 1958 (155950) y 51,7 % contra 35,3 % en la referencia de H280-01.
+- Un modelo por mano funciona, pero obliga a saber qué mano escribió cada acordada y a transcribir unas 10 páginas por mano. Cuántas manos hay entre 1863 y 1965 no está medido. M88 suma el resultado y el plan: primero un censo de manos.
+
+### H280-05 — Estado final
+
+- **Medición:** `estadisticas/validacion/kraken_acordadas/mano_1958/` (transcripciones de ajuste, medida y otra mano, y `resumen.csv`); README de la carpeta con la sección nueva. El modelo ajustado no va al repositorio.
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+
+**Commits:** 1.

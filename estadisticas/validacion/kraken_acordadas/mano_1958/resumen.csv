@@ -1,0 +1,27 @@
+grupo,modelo,pagina,renglones,cer_estricto,wer_estricto,cer_flexible,wer_flexible
+medir (3 páginas de la mano A),Araucania_XIX_NKFD,1958_155962_p1,17,0.1745,0.5342,0.1498,0.4662
+medir (3 páginas de la mano A),Araucania_XIX_NKFD,1958_155966_p1,20,0.1968,0.6127,0.168,0.5575
+medir (3 páginas de la mano A),Araucania_XIX_NKFD,1958_155970_p1,21,0.2109,0.6,0.1987,0.5687
+medir (3 páginas de la mano A),Araucania_XIX_NKFD,TOTAL,58,0.1946,0.5846,0.1727,0.5332
+medir (3 páginas de la mano A),Manu_McFrench,1958_155962_p1,17,0.1934,0.5616,0.173,0.5405
+medir (3 páginas de la mano A),Manu_McFrench,1958_155966_p1,20,0.241,0.6994,0.209,0.6379
+medir (3 páginas de la mano A),Manu_McFrench,1958_155970_p1,21,0.2522,0.675,0.2331,0.6562
+medir (3 páginas de la mano A),Manu_McFrench,TOTAL,58,0.2301,0.6493,0.2061,0.6141
+medir (3 páginas de la mano A),McCATMuS,1958_155962_p1,17,0.263,0.6986,0.2424,0.6554
+medir (3 páginas de la mano A),McCATMuS,1958_155966_p1,20,0.2801,0.7572,0.2582,0.7299
+medir (3 páginas de la mano A),McCATMuS,1958_155970_p1,21,0.2859,0.7688,0.2653,0.7125
+medir (3 páginas de la mano A),McCATMuS,TOTAL,58,0.2768,0.7432,0.2557,0.7012
+medir (3 páginas de la mano A),Araucania_XIX_NKFD_ajustado_mano_A_1958,1958_155962_p1,17,0.0601,0.2466,0.0512,0.223
+medir (3 páginas de la mano A),Araucania_XIX_NKFD_ajustado_mano_A_1958,1958_155966_p1,20,0.0723,0.2601,0.0625,0.2241
+medir (3 páginas de la mano A),Araucania_XIX_NKFD_ajustado_mano_A_1958,1958_155970_p1,21,0.0837,0.325,0.0777,0.3125
+medir (3 páginas de la mano A),Araucania_XIX_NKFD_ajustado_mano_A_1958,TOTAL,58,0.0724,0.2777,0.0641,0.2531
+otra mano de 1958 (155950),Araucania_XIX_NKFD_ajustado_mano_A_1958,1958_155950_p1,19,0.3645,0.84,0.3586,0.86
+otra mano de 1958 (155950),Araucania_XIX_NKFD_ajustado_mano_A_1958,TOTAL,19,0.3645,0.84,0.3586,0.86
+otra mano de 1958 (155950),Araucania_XIX_NKFD,1958_155950_p1,19,0.1966,0.52,0.1787,0.4667
+otra mano de 1958 (155950),Araucania_XIX_NKFD,TOTAL,19,0.1966,0.52,0.1787,0.4667
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,1863_157269_p1,11,0.7028,1.0,0.6542,1.0244
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,1877_157236_p1,34,0.5903,1.0119,0.5539,1.0198
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,1907_157043_p1,30,0.4462,0.874,0.4446,0.8543
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,1937_156613_p1,17,0.5167,0.9489,0.5014,0.9343
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,1958_155972_p1,16,0.3506,0.7383,0.338,0.7196
+referencia H280 (cinco manos),Araucania_XIX_NKFD_ajustado_mano_A_1958,TOTAL,108,0.5174,0.9236,0.4965,0.9176

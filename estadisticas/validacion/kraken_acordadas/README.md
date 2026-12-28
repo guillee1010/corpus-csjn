@@ -52,3 +52,23 @@ contra 42,9 % del modelo sin ajustar: 1863 baja de 59,4 % a 23,2 % y 1937 sube d
 `ketos test` da lo mismo (58,6 % y 57,0 % de caracteres acertados). La exactitud de validación que
 muestra `ketos train` (0,874) no coincide con `ketos test` y no se usa. Detalle en
 `ajuste_chico_resumen.csv`.
+
+## Un modelo para una sola mano
+
+La mano principal de las acordadas de marzo a julio de 1958 (letra caligráfica inclinada; 14
+acordadas: 155948, 155951 a 155954, 155956, 155957, 155961 a 155966 y 155970). Otras dos manos
+escriben ese año (155949 y 155950, y 155972).
+
+- Ajuste: 10 páginas, 215 renglones (`mano_1958/ajuste/`). Araucanía XIX NKFD ajustado con
+  `ketos train` (semilla 42), con 155964 como validación para elegir la vuelta; la elegida es la 27
+  (sha256 del modelo cd50641c…63d2). El modelo no va al repositorio.
+- Medida: 3 páginas de la misma mano que el ajuste no vio, 58 renglones (`mano_1958/medir/`).
+
+| Modelo | CER | WER |
+|---|---|---|
+| Araucanía XIX NKFD sin ajustar | 19,5 % | 58,5 % |
+| Araucanía ajustado a la mano | 7,2 % | 27,8 % |
+
+El modelo ajustado sirve solo para esa mano. En la otra mano de 1958 (155950, `mano_1958/otra_mano/`)
+erra el 36,5 % contra 19,7 % sin ajustar, y en la referencia de las cinco manos el 51,7 % contra
+35,3 %. Detalle en `mano_1958/resumen.csv`.
