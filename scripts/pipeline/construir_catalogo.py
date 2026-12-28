@@ -54,7 +54,8 @@ ENTREGABLES
 catalogo_v14.csv: una fila por (tomo, página_inicio). Columnas:
   - tomo: entero (329-349)
   - pagina_inicio: entero, página donde empieza el fallo
-  - pagina_fin: entero o vacío, inferido como (página del siguiente fallo - 1)
+  - pagina_fin: entero o vacío, la página donde empieza el siguiente fallo del
+    tomo (un fallo puede terminar en la página en que empieza el siguiente)
   - caso_id_canonico: f"{tomo}_p{pagina_inicio}"
   - nombres_indice: nombres del índice asociados a esta página, separados
     por " | ". Si solo hay uno, es ese; si hay varios, son todas las formas
@@ -86,7 +87,7 @@ USO
       --verbose
 """
 
-__version__ = "1.06"  # H244-13: --suplemento explícito que no existe frena con error (antes caía en silencio al suplemento por defecto); sin --suplemento se usa _meta/catalogo_suplemento_editorial.csv anclado al repo. Mismas salidas. // 1.05 H237 (M70): los dos CSV (catalogo.csv y secciones_indices.csv) se escriben con fin de línea Unix (lineterminator="\\n") en cualquier sistema, como ya hace el parser; el contenido no cambia, y regenerados salen byte a byte iguales a los del repo. // v1.04 H189-b: path del suplemento robusto — el default CWD-relative fallaba SILENCIOSO al correr desde la raíz del repo (../../_meta resolvía fuera del repo); ahora fallback anclado al script (parents[2]/_meta) + aviso explícito SIEMPRE (cargado con conteo, o "no encontrado — se omite"; un no-op silencioso viola el contrato de adjudicación). // v1.03 H189 (suplemento editorial): merge de _meta/catalogo_suplemento_editorial.csv — entradas curadas por lectura para fallos que el índice oficial de la Secretaría de Jurisprudencia OMITE (error editorial de origen, no del parser; testigos: Lombardi 333:1973, YPF c/Mercante 349). Dato versionado en git, no heurística: cero regex, cero body-scan, cada fila con fuente_verificacion. Se agrupa por (tomo,página) en el flujo normal → pagina_fin por inferencia global, cruce/parser sin cambios. Idempotente si la página ya existe (merge de nombres). // v1.02 H189 (B151): rescate de entradas con ancla degradada por OCR — 2ª pasada RE_ANCLA_DEG dentro de parsear_indice_nombres, sobre las carátulas que dejó la pasada estricta (RE_ANCLA intacta). Variantes: ':' sin 'p.' (": 1484.") y 'p.' sin ':' ("p. 748."). Guards: 1-4 dígitos, punto final obligatorio, página en rango [min,max] de las anclas estrictas del mismo bloque, carátula ≥8 chars con letras. Flip-set medido por PoC en disco (poc_b151_ancla_degradada v0.1, H189): 10 rescates / 14.406 entradas (0,07%) = 2 páginas nuevas (329:1484 Albornoz, 329:2965 Alnavi — fallos fantasma B012/B045 verificados por lectura) + polución de nombre limpiada en 329:1385 y 330:748. // v1.01 H109 (B115)
+__version__ = "1.07"  # H272: sin RE_HEADER_INDICE_NOMBRES (repetía el patrón de RE_HEADERS_SECCION["nombres"], que es el que se usa) ni RE_CRUZADA_PARENT (sin uso; catalogo.csv no tiene esa columna); la docstring dice pagina_fin como la arma el código, la página donde empieza el siguiente. Mismas salidas. // 1.06 H244-13: --suplemento explícito que no existe frena con error (antes caía en silencio al suplemento por defecto); sin --suplemento se usa _meta/catalogo_suplemento_editorial.csv anclado al repo. Mismas salidas. // 1.05 H237 (M70): los dos CSV (catalogo.csv y secciones_indices.csv) se escriben con fin de línea Unix (lineterminator="\\n") en cualquier sistema, como ya hace el parser; el contenido no cambia, y regenerados salen byte a byte iguales a los del repo. // v1.04 H189-b: path del suplemento robusto — el default CWD-relative fallaba SILENCIOSO al correr desde la raíz del repo (../../_meta resolvía fuera del repo); ahora fallback anclado al script (parents[2]/_meta) + aviso explícito SIEMPRE (cargado con conteo, o "no encontrado — se omite"; un no-op silencioso viola el contrato de adjudicación). // v1.03 H189 (suplemento editorial): merge de _meta/catalogo_suplemento_editorial.csv — entradas curadas por lectura para fallos que el índice oficial de la Secretaría de Jurisprudencia OMITE (error editorial de origen, no del parser; testigos: Lombardi 333:1973, YPF c/Mercante 349). Dato versionado en git, no heurística: cero regex, cero body-scan, cada fila con fuente_verificacion. Se agrupa por (tomo,página) en el flujo normal → pagina_fin por inferencia global, cruce/parser sin cambios. Idempotente si la página ya existe (merge de nombres). // v1.02 H189 (B151): rescate de entradas con ancla degradada por OCR — 2ª pasada RE_ANCLA_DEG dentro de parsear_indice_nombres, sobre las carátulas que dejó la pasada estricta (RE_ANCLA intacta). Variantes: ':' sin 'p.' (": 1484.") y 'p.' sin ':' ("p. 748."). Guards: 1-4 dígitos, punto final obligatorio, página en rango [min,max] de las anclas estrictas del mismo bloque, carátula ≥8 chars con letras. Flip-set medido por PoC en disco (poc_b151_ancla_degradada v0.1, H189): 10 rescates / 14.406 entradas (0,07%) = 2 páginas nuevas (329:1484 Albornoz, 329:2965 Alnavi — fallos fantasma B012/B045 verificados por lectura) + polución de nombre limpiada en 329:1385 y 330:748. // v1.01 H109 (B115)
 
 
 import argparse
@@ -99,13 +100,6 @@ from pathlib import Path
 # ============================================================================
 # REGEX DEL PARSER (todas validadas contra tomos 329, 334, 348)
 # ============================================================================
-
-# Header del índice de nombres. Mayúsculas exactas, sin puntos suspensivos.
-# Distingue del header de "INDICE GENERAL" que aparece en minúsculas con
-# puntos suspensivos al final del libro.
-RE_HEADER_INDICE_NOMBRES = re.compile(
-    r'^INDICE POR LOS NOMBRES DE LAS PARTES\s*$'
-)
 
 # Headers de las otras secciones de índice. Detectados para registro
 # en secciones_indices_v14.csv y para delimitar el fin del bloque de nombres.
@@ -176,9 +170,6 @@ RE_ANCLA_DEG = re.compile(
     re.UNICODE
 )
 
-# Detección de cruzada estilo paréntesis (tomos viejos: "AFIP (Aguas... c/)").
-# No se usa para dedupe forzado, pero se exporta como columna informativa.
-RE_CRUZADA_PARENT = re.compile(r'\([^)]*\bc/[^)]*\)')
 
 
 # ============================================================================
@@ -495,7 +486,7 @@ def construir_filas_catalogo(entradas_por_archivo):
       3. Construir nombres_indice como join de las carátulas únicas (orden
          de aparición preservado).
       4. Calcular pagina_fin por inferencia global por tomo: ordenar las
-         páginas del tomo, pagina_fin de cada una = página de la siguiente - 1.
+         páginas del tomo, pagina_fin de cada una = página de la siguiente.
          Última página del tomo: pagina_fin queda vacío.
       5. archivo_origen: el archivo donde apareció la entrada por primera vez
          para esa página. Si la misma página aparece en múltiples archivos

@@ -23119,3 +23119,19 @@ La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como
 - Quedan versionados, por decisión del operador, los doce del OCR viejo de 335 y 336 y el fósil `csjn_editorial_indice_partes.csv` ("no se descarta que lo pueda tener"). No se agregan excepciones al `.gitignore` para ellos (el operador dijo que no).
 - B227, nueva: votos que rechazan por el art. 280 y quedan sin tipo B porque la cita viene cortada por un guion de fin de renglón. Medido sobre el parser 56.2 y repetido igual sobre la 57.0: 38 filas de voto en 28 fallos, 35 rechazos (34 por palabra cortada, 1 sin "del") y 3 que no lo son (330_p366). Salió de la pregunta del operador sobre la regla abreviada `RE_TIPO_B_280_ABREV`: conectarla traería esos 3 equivocados; el arreglo correcto es que la regla larga lea las palabras cortadas, en un ciclo propio porque toca `tipo_voto_sep`. La regla abreviada se borra en H272-04.
 - No cambia ningún CSV de la cadena, el golden ni el sello.
+
+### H272-04 — Piezas sin uso fuera de la cadena (parser 57.1)
+
+Decisiones del operador, una por una, después de medir cada pieza:
+
+- `construir_catalogo.py` 1.06→1.07: salen `RE_HEADER_INDICE_NOMBRES`, que repetía el patrón de `RE_HEADERS_SECCION["nombres"]` (el que se usa para encontrar el índice), y `RE_CRUZADA_PARENT`, que según su comentario iba a ser una columna informativa que `catalogo.csv` no tiene. La docstring dice `pagina_fin` como la arma el código: la página donde empieza el siguiente fallo (6.129 de 6.129 en el catálogo publicado).
+- `detectar_paginas.py` 1.03→1.04: sale `detectar_paginas_en_md`, que leía un `.md` y llamaba a `detectar_en_lineas`; nadie la llamaba, tampoco los tests.
+- `parser.py` 57.0→57.1 (MINOR, mismo schema): salen dos imports sin uso, `combinations` (itertools) y `RE_PUNTO2` (sigue en `clasificador_disposicion.py`, donde se usa), y `RE_TIPO_B_280_ABREV`, escrita y nunca conectada. Conectarla traería tres votos de 330_p366 que no rechazan por el 280; lo que la regla larga no lee quedó en B227 (H272-03).
+- Quedan, por decisión del operador: `MAPEO_M49` en `derivar_materia.py` (lo importa el verificador de H210, que está solo en su disco) y `dice_por_mayoria` en el parser (la usa `check_votos_embebidos.py`, el control de B179; la auditoría la daba sin uso).
+- Criterio del operador: lo que se saca va a `archivo/`. Las versiones anteriores de los tres scripts quedan en `archivo/funciones_retiradas/` del disco del operador, sacadas del historial.
+
+Medición (pedido del operador: "todo se tiene que medir"), en el clon de trabajo, contra `main` en ff51b7c más H272-01 y H272-02 (b4e6097, parser 57.0):
+
+- Las tres etapas iniciales corridas en los dos árboles (catálogo, páginas y cruce): los trece archivos de `output/catalogo/`, `output/mapa/` y `output/localizacion/` salen iguales byte por byte entre sí y con los del repositorio. 3,3 s en los dos.
+- `correr_pipeline.py` completo en los dos árboles: gate [CLEAN] y los trece CSV de `output/parser/` iguales byte por byte (mismo sha256). 162,9 s con la 57.0 y 156,2 s con la 57.1; la diferencia es ruido de la máquina, el código que sale no corría.
+- Re-sello: `_manifest.json` cambia solo la fecha, el commit y las versiones de los tres scripts; los sha256 y las filas de los 76 artefactos no cambian. CODEBOOK 22.1→22.2 y README con la versión nueva; tres menciones de versión pasan a `versiones_historicas.csv`.

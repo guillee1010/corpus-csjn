@@ -91,3 +91,9 @@ CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 dejó de
 CODEBOOK.md,parser,56.0,the κ against sjconsulta are recomputed on parser v56.0,versión del parser sobre la que H274 recalculó los κ; los datos que leen no cambian en la v56.1 (H275)
 CODEBOOK.md,kappa_confiabilidad,0.2,`kappa_confiabilidad.py` (v0.2),desde cuándo cuenta solo las filas que son fallo (H244); la 0.3 (H273) toma kappa de comunes.py con el mismo cálculo
 CODEBOOK.md,parser,56.1,"Since parser v56.1 (H275, B223) the lines of a vote title",desde cuándo los títulos de voto no son zona firma (H275)
+CODEBOOK.md,parser,57.0,"`is_full_bench` uses (since parser v57.0, H270)",desde cuándo existe date_iso (H270)
+CODEBOOK.md,parser,57.0,"`YYYY-MM-DD` (since parser v57.0, H270)",desde cuándo existe date_iso, límite conocido 6 (H270)
+CODEBOOK.md,detectar_paginas,1.03,"`detectar_paginas.py` v1.03",desde qué versión escribe con fin de línea Unix (H237); la 1.04 (H272) no cambia la salida
+README.md,parser,57.0,Cifras sobre parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos que leen
+CODEBOOK.md,parser,57.0,Figures as of parser v57.0 (H269;,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
+_meta/dataverse/README.md,parser,57.0,Figures computed at parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
