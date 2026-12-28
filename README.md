@@ -50,16 +50,16 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 
 | Variable | N | Acuerdo | κ |
 |---|---|---|---|
-| Posición de cada juez | 10.356 posiciones en 2.491 fallos | 99,7 % | **0,989** |
-| Posición de cada juez, modo estricto | 10.368 posiciones | 99,6 % | **0,985** |
-| Mérito (fondo / no fondo) | 2.999 | 97,3 % | **0,939** |
-| Disposición | 3.140 | 94,8 % | **0,928** |
+| Posición de cada juez | 10.359 posiciones en 2.492 fallos | 99,7 % | **0,987** |
+| Posición de cada juez, modo estricto | 10.367 posiciones | 99,6 % | **0,985** |
+| Mérito (fondo / no fondo) | 2.998 | 97,6 % | **0,946** |
+| Disposición | 3.140 | 95,0 % | **0,932** |
 | Queja | 4.914 | 94,6 % | **0,891** |
 | Vía del recurso | 3.836 | 96,5 % | **0,933** |
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
 | Norma declarada inconstitucional | 5.245 | 99,4 % | **0,898** |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.483 fallos y distinto en 9 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v47.0. La vía tiene una brecha de detección (187 fallos sin vía en el corpus que SJ registra como extraordinario u ordinario). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 

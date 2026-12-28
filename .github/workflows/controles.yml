@@ -1,4 +1,4 @@
-# Controles de cada PR (H268). Corre los 15 candados, los tests y la app de consulta en una máquina de GitHub.
+# Controles de cada PR (H268). Corre los candados, los tests y la app de consulta en una máquina de GitHub.
 # Solo lee: no sella, no congela el golden, no escribe en el repo y no publica. El resultado es un tilde o una cruz en el PR.
 name: Controles
 on:
@@ -36,7 +36,7 @@ jobs:
         run: |
           git reset --soft HEAD^1
           git diff --cached --stat
-      - name: Los 15 candados
+      - name: Los candados
         run: python scripts/tests/correr_candados.py
       # Los cuatro que quedan afuera no cargan desde H230 (deuda M75, decisión D20 pendiente).
       - name: Tests y app de consulta

@@ -22875,3 +22875,30 @@ La auditoría midió que `limpiar()` corre cuatro veces por fallo y que un terci
 - **Deuda:** sin cambios.
 
 **Commits:** 1 (derivar_dictamen 1.1, sello, README, CHANGELOG y BITACORA).
+
+## H274 — Los κ contra sjconsulta, sobre el parser vigente (2026-12-28)
+
+**Objetivo:** mejora 2 de la auditoría del 27/12/2026. El κ de posiciones, el número principal de la validación, era el del parser v47.14. Volver a calcularlo y que no vuelva a quedar viejo sin aviso.
+
+### H274-01 — Recálculo
+
+Los cinco κ contra sjconsulta, con el parser 56.0 y el cache v03 sin la capa funcionarial. H262 probó que ese cache da lo mismo que el original, por eso `sjconsulta_manifest.csv` no cambia.
+
+- Posiciones, de 0,9891 a 0,9873 [0,9813; 0,9926], en 10.359 posiciones de 2.492 fallos. Modo estricto, 0,9845.
+- Disposición, de 0,9282 a 0,9322. Fondo, de 0,9388 a 0,9461. Vía contra `tipo_recurso`, de 0,6185 a 0,8406.
+- Vía, queja y originarias contra `csjn_casos_sjconsulta.csv` e inconstitucionalidad, iguales.
+
+La auditoría suponía que el de posiciones no iba a bajar. Bajó por cinco posiciones de dos fallos, 330_p2414 (Argibay y Zaffaroni) y 331_p549 (Highton de Nolasco, Maqueda y Petracchi). Remiten a su disidencia dentro del voto común y desde H252 el corpus los publica en disidencia (B179). sjconsulta los carga en la mayoría. Es una diferencia de criterio y queda dicha en el CODEBOOK. Los otros tres cambios (347_p520) coinciden con sjconsulta.
+
+### H274-02 — El candado
+
+`scripts/validacion/kappas_vigentes.py`, nuevo, es el candado `kappas` de `correr_candados.py` 0.11, que pasa a tener 16. Cada script de κ anota en `output/validacion/kappa_huellas.csv` la huella de las columnas del corpus que usó y la versión del parser. El candado falla si esas columnas cambiaron. La auditoría proponía comparar la versión del parser. Se compara el dato, porque con la versión cada cambio del parser obligaría a recalcular aunque no toque nada de lo que el κ mide.
+
+Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcular los de posiciones, disposición e inconstitucionalidad necesita el cache del operador.
+
+### H274 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
+
+**Commits:** 1.
