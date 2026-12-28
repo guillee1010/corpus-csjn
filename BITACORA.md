@@ -23353,3 +23353,59 @@ Idea: correr los quince candados rápidos (unos 13 s uno detrás del otro) mient
 
 - **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
 - **Versiones:** `correr_candados.py` 0.14.
+
+## H280 — Kraken sobre las acordadas manuscritas (2026-12-28)
+
+**Objetivo:** pregunta del operador en el chat del canal (28/12): "las acordadas y fallos manuscritos no se pueden leer con kraken?". Prueba chica aprobada ("Sí, probalo"): medir antes de prometer, sin tocar la cadena.
+
+### H280-01 — Material
+
+- Las 21 manuscritas de la muestra de H277 (1863–1960), 29 páginas. Imágenes de 1 bit, unos 1.100 × 1.750 px para hojas de unos 40 × 61 cm: unos 70 dpi reales.
+- Kraken 7.3. El modelo de segmentación que trae (`blla.mlmodel`) separa bien los renglones; en 1863 pega las notas al margen al renglón de al lado.
+- Referencia: 108 renglones (4.684 caracteres) de cinco páginas, 1863, 1877 (dos manos), 1907, 1937 y 1958, con la grafía del original. Los renglones con notas al margen pegadas o con texto tachado quedan afuera.
+- Modelos públicos, de Zenodo (sin acceso desde la nube; los bajó el operador): McCATMuS (siglos XVI–XXI, varios idiomas), HTR Araucanía XIX en su variante NKFD (manuscritos chilenos de 1850–1881) y Manu McFrench (manuscritos franceses de los siglos XVII–XX).
+
+### H280-02 — Modelos públicos
+
+| Modelo | CER | WER |
+|---|---|---|
+| Araucanía XIX NKFD | 35,3 % | 76,5 % |
+| Manu McFrench | 41,2 % | 79,5 % |
+| McCATMuS | 43,7 % | 85,9 % |
+
+CER y WER estrictos (NFC, sin el guión de corte final). Sin mayúsculas, tildes ni puntuación bajan unos dos puntos. Araucanía es el mejor en las cinco páginas; por página va de 18,8 % (1958) a 59,4 % (1863). Ninguno sirve tal cual, tampoco para buscar.
+
+### H280-03 — Ajuste chico
+
+Araucanía ajustado con `ketos train` sobre los 72 renglones de 1877, 1907 y 1958, medido en los 28 de 1863 y 1937: 41,2 % contra 42,9 % sin ajustar. 1863 baja de 59,4 % a 23,2 % y 1937 sube de 32,7 % a 52,3 %: el ajuste aprende las manos del siglo XIX y empeora con una mano distinta. `ketos test` confirma la cifra (58,6 % y 57,0 % de caracteres acertados); la exactitud de validación que imprime `ketos train` (0,874) no coincide y no se usa.
+
+### H280-04 — Qué haría falta
+
+Un modelo propio necesitaría unas 100 páginas transcriptas de manos distintas (entre 50 y 100 horas) y no tiene garantizado bajar del 10 % por la resolución. El operador preguntó por un modelo por secretario: es lo que sugiere H280-03. Queda registrado en M88 (diferida) con la prueba previa: un secretario, unas 10 páginas para ajustar y 2 aparte para medir.
+
+### H280 — Estado final
+
+- **Acordadas:** sin cambios. Siguen 3.099 con `.md` y 1.595 manuscritas sin `.md`.
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Medición:** `estadisticas/validacion/kraken_acordadas/` (README, referencia, resultados, `medir_kraken.py` 0.1 y `a_page_xml.py` 0.1). Los modelos no van al repositorio.
+- **Deuda:** M88 nueva, diferida.
+
+**Commits:** 1.
+
+## H280 — Adenda: un modelo para una sola mano (2026-12-28)
+
+**Objetivo:** pregunta del operador sobre H280-04: "se puede usar o cambiar de modelo por secretario?". Medido con una mano.
+
+### H280-05 — Ajuste y medida
+
+- Mano principal de marzo a julio de 1958, letra caligráfica inclinada: 14 acordadas (155948, 155951 a 155954, 155956, 155957, 155961 a 155966 y 155970). Otras dos manos escriben ese año (155949 y 155950, y 155972).
+- Araucanía XIX NKFD ajustado con 10 páginas de esa mano (215 renglones; 155964 como validación, mejor vuelta 27) y medido en 3 páginas de la misma mano que no vio (58 renglones): 7,2 % de caracteres y 27,8 % de palabras errados, contra 19,5 % y 58,5 % sin ajustar.
+- Fuera de esa mano empeora: 36,5 % contra 19,7 % en la otra mano de 1958 (155950) y 51,7 % contra 35,3 % en la referencia de H280-01.
+- Un modelo por mano funciona, pero obliga a saber qué mano escribió cada acordada y a transcribir unas 10 páginas por mano. Cuántas manos hay entre 1863 y 1965 no está medido. M88 suma el resultado y el plan: primero un censo de manos.
+
+### H280-05 — Estado final
+
+- **Medición:** `estadisticas/validacion/kraken_acordadas/mano_1958/` (transcripciones de ajuste, medida y otra mano, y `resumen.csv`); README de la carpeta con la sección nueva. El modelo ajustado no va al repositorio.
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+
+**Commits:** 1.
