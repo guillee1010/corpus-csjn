@@ -22901,6 +22901,32 @@ Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcula
 - **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
 - **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
 
+## H270 — La fecha del fallo en AAAA-MM-DD (2026-12-28)
+
+**Objetivo:** mejora 11 de la auditoría del 27/12/2026. Una columna nueva con la fecha del fallo en formato AAAA-MM-DD, para ordenar y para las regresiones, sin tocar `date`, que guarda la fecha como está impresa.
+
+### H270-01 — Medición
+
+Sobre la v55.1 y de nuevo sobre la v56.0, con `_fecha_de_caso`, la función con que el parser ya lee la fecha para `is_full_bench`. De los 5.737 fallos, 5.734 tienen `date` y las 5.734 convierten a una fecha válida. Entran las 11 a las que les falta un "de", la que trae "Septiembre" con mayúscula y las 67 con el ordinal en el día. Las 157 entradas que no son fallo no tienen fecha.
+
+Quedan 3 fallos sin fecha, porque el parser no la lee (B034). 329_p1303 empieza 16 renglones después de "Buenos Aires, 18 de abril de 2006", dentro del considerando 2º; 329_p1930 tiene la fecha (23 de mayo de 2006) en su primer renglón; 342_p235 trae el día en letras ("doce de marzo de 2019").
+
+11 fallos tienen un año distinto al del tomo. Leídos en el tomo, están bien impresos. Nueve son precedentes transcriptos dentro de otro fallo que el índice lista como entrada propia (B186, los nueve de `_meta/jueces/is_full_bench_vacio.csv`); 346_p921 (2014) y 346_p931 (2018) son fallos anteriores impresos en el tomo 346. Otros 15 fallos tienen una fecha fuera del orden del tomo; se leyeron y todos dicen lo que imprime el tomo.
+
+### H270-02 — El cambio
+
+El operador aprobó la propuesta entera antes de este commit. `parser.py` 56.0→57.0 escribe `date_iso` al final de `csjn_casos.csv` (43 columnas), calculada al escribir desde `date` con `_fecha_de_caso`. No va en `csjn_casos_votos.csv`; se cruza por `caso_id_canonico`. Un deriver no podía escribirla, porque ninguno escribe en `csjn_casos.csv`, y un CSV nuevo para una columna sobraba. Las 3 fechas vacías quedan para B034, porque leerlas mueve también `is_full_bench`.
+
+### H270-03 — Resultado
+
+La cadena entera contra el golden: en `csjn_casos.csv` las 42 columnas que ya existían, idénticas en las 5.894 filas; `date_iso` con valor en 5.734. Los otros doce CSV, idénticos. Golden y sello al día. CODEBOOK 22.0 (§2, §3 y límite conocido 6), README y tablas de `_meta/documentacion/` al día.
+
+### H270 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Cambia solo `csjn_casos.csv`, con una columna más.
+- **Deuda:** B034 suma la causa de cada una de sus 3 fechas vacías.
+- **Versiones:** `parser.py` 57.0, CODEBOOK 22.0.
+
 **Commits:** 1.
 
 ## H275 — Los títulos de voto fuera de la zona firma (2026-12-28)
