@@ -12,7 +12,7 @@ Uso: python scripts/validacion/kappa_sjconsulta_posiciones.py [DIR_CACHE]   (def
 Escribe output/validacion/kappa_sjconsulta_posiciones.csv (brazo B por año y total) y
 kappa_sjconsulta_posiciones_cambios.csv (posiciones que cambiaron entre el brazo A y el B, sin datos personales;
 v0.2: la columna del brazo B se llama corpus_vigente y la versión del parser va en el renglón de comentario)."""
-__version__ = "0.3"  # H244-22: el brazo B mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser), como kappa_sjconsulta.py // 0.2 H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
+__version__ = "0.4"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H244-22: el brazo B mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser), como kappa_sjconsulta.py // 0.2 H235 (M72, D6 a): norm_juez, excluye páginas con más de un fallo de SJ, columna corpus_vigente // 0.1 H224
 import csv, glob, json, random, sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -64,7 +64,7 @@ mejora = sum(1 for _, _, s, a, b in dif if b == s and a != s); empeora = sum(1 f
 print(f"  pasan a coincidir con SJ {mejora} · dejan de coincidir {empeora}")
 with open(RAIZ / "output/validacion/kappa_sjconsulta_posiciones_cambios.csv", "w", encoding="utf-8", newline="") as fh:
     fh.write(f"# kappa_sjconsulta_posiciones v{__version__} · corpus_vigente = posiciones del parser v{PARSER}\n")
-    w = csv.writer(fh); w.writerow(["caso_id_canonico", "juez", "sj", "corpus_h221", "corpus_vigente"]); w.writerows(sorted(dif))
+    w = csv.writer(fh, lineterminator="\n"); w.writerow(["caso_id_canonico", "juez", "sj", "corpus_h221", "corpus_vigente"]); w.writerows(sorted(dif))
 
 rng = random.Random(42); filas = []
 for y in sorted(brazos["B"]) + ["total"]:
@@ -77,4 +77,5 @@ for y in sorted(brazos["B"]) + ["total"]:
 with open(RAIZ / "output/validacion/kappa_sjconsulta_posiciones.csv", "w", encoding="utf-8", newline="") as fh:
     fh.write(f"# kappa_sjconsulta_posiciones v{__version__} · brazo B (posiciones del csjn_casos.csv vigente, parser v{PARSER}) · boot 2000 seed 42\n")
     w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
+import kappas_vigentes; kappas_vigentes.anotar("kappa_sjconsulta_posiciones.csv")
 print("Archivo: output/validacion/kappa_sjconsulta_posiciones.csv")

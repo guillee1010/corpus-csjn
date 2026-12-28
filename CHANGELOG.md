@@ -8,7 +8,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `parser.py` 56.0→56.1, `clasificador_causa.py` 0.9→0.10, `clasificador_disposicion.py` 1.21→1.22, `derivar_materia.py` 6.1→6.2 y `derivar_dictamen.py` 1.1→1.2 unen las palabras cortadas con `unir_cortes`. `derivar_inconstitucionalidad.py` 2.0→2.1: la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley.
 - `csjn_casos_recursos.csv`: 339_p658 `causa_inadmisibilidad` de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. `csjn_casos_inconstitucionalidad.csv`: `inconst_frase` de 332_p2250 y 338_p724 recupera "decretos-leyes" y "decreto-ley". Los otros once CSV, sin cambio. Golden y sello nuevos.
 - `kappa_confiabilidad.py` 0.3, `analizar_validacion_M20.py` 1.1, `estadisticas/validacion/analizar_validacion.py` 1.2, `scripts/consulta/app.py` 0.6 y `analisis.py` 0.4 toman `kappa` y `wilson` de `comunes.py`. Mismos números; `analizar_validacion` escribe "no definido" donde escribía nan.
-- `CODEBOOK.md` 21.1→21.2 (cifras de `causa_inadmisibilidad` y versión del parser). README y MAPA al día. Deuda nueva B225.
+- `CODEBOOK.md` 21.2→21.3 (cifras de `causa_inadmisibilidad` y versión del parser). README y MAPA al día. Deuda nueva B225.
 - `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
 
 ## H266 (2026-12-28)

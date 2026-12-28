@@ -1,4 +1,4 @@
-# kappa_sjconsulta_posiciones v0.3 · corpus_vigente = posiciones del parser v47.14
+# kappa_sjconsulta_posiciones v0.4 · corpus_vigente = posiciones del parser v56.0
 caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 329_p1638,ARGIBAY,disid_parcial,disidencia,disid_parcial
 329_p3403,PETRACCHI,disid_parcial,disidencia,disid_parcial
@@ -16,7 +16,8 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 330_p1733,LORENZETTI,disidencia,disidencia,disid_parcial
 330_p2241,ARGIBAY,disid_parcial,disidencia,disid_parcial
 330_p2241,FAYT,disid_parcial,disidencia,disid_parcial
-330_p2414,ARGIBAY,mayoria,,mayoria
+330_p2414,ARGIBAY,mayoria,,disidencia
+330_p2414,ZAFFARONI,mayoria,mayoria,disidencia
 330_p2696,ARGIBAY,disidencia,disidencia,disid_parcial
 330_p2748,LORENZETTI,disid_parcial,disidencia,disid_parcial
 330_p2748,PETRACCHI,disid_parcial,disidencia,disid_parcial
@@ -24,6 +25,9 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 330_p3787,ARGIBAY,disid_parcial,disidencia,disid_parcial
 331_p1715,HIGHTON DE NOLASCO,disid_parcial,disidencia,disid_parcial
 331_p1715,MAQUEDA,disid_parcial,disidencia,disid_parcial
+331_p549,HIGHTON DE NOLASCO,mayoria,mayoria,disidencia
+331_p549,MAQUEDA,mayoria,mayoria,disidencia
+331_p549,PETRACCHI,mayoria,mayoria,disidencia
 332_p1078,ARGIBAY,disid_parcial,disidencia,disid_parcial
 332_p1078,PETRACCHI,disid_parcial,disidencia,disid_parcial
 332_p111,ARGIBAY,disid_parcial,disidencia,disid_parcial
@@ -177,6 +181,9 @@ caso_id_canonico,juez,sj,corpus_h221,corpus_vigente
 347_p368,ROSATTI,disid_parcial,disidencia,disid_parcial
 347_p412,MAQUEDA,mayoria,,mayoria
 347_p474,ROSENKRANTZ,disid_parcial,disidencia,disid_parcial
+347_p520,LORENZETTI,voto,,voto
+347_p520,MAQUEDA,mayoria,,mayoria
+347_p520,ROSENKRANTZ,mayoria,,mayoria
 347_p818,MAQUEDA,mayoria,,mayoria
 348_p113,GARCIA MANSILLA,voto,,voto
 348_p1242,LORENZETTI,mayoria,,mayoria

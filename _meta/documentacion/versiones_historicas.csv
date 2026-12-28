@@ -97,3 +97,5 @@ CODEBOOK.md,parser,56.0,393 rulings that changed at v56.0,cuántos fallos cambia
 CODEBOOK.md,parser,56.0,at parser v56.0 four rows went,filas de tipo_voto_sep que cambiaron en la 56.0 (H267)
 CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 salió de la lista (H267)
 CODEBOOK.md,kappa_confiabilidad,0.2,`kappa_confiabilidad.py` (v0.2),desde cuándo cuenta solo las filas que son fallo (H244); la 0.3 (H273) toma kappa de comunes.py con el mismo cálculo
+CODEBOOK.md,parser,56.0,Figures as of parser v56.0 (H274;,con qué parser se calcularon los κ contra sjconsulta (H274); kappas_vigentes.py controla que sigan correspondiendo a los datos
+CODEBOOK.md,parser,56.0,recomputed on parser v56.0,nota de la versión 21.2 del CODEBOOK (H274)

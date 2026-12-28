@@ -11,7 +11,7 @@ Uso:
 Escribe output/validacion/kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y
 output/validacion/kappa_disposicion_via_sj_matriz.csv (matriz de confusión por eje).
 """
-__version__ = "0.3"  # H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
+__version__ = "0.4"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
 import argparse, csv, random
 from collections import Counter
 from pathlib import Path
@@ -109,6 +109,8 @@ def main():
     with (out / "kappa_disposicion_via_sj_matriz.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["eje", "corpus", "sj", "n"], lineterminator="\n"); w.writeheader()
         w.writerows(sorted(mat, key=lambda r: (r["eje"], -r["n"])))
+    import kappas_vigentes; kappas_vigentes.anotar("kappa_disposicion_via_sj.csv")
+
 
 if __name__ == "__main__":
     main()
