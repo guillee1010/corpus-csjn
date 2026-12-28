@@ -9,7 +9,13 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `CODEBOOK.md` 21.2→21.3 (§9.1). README y README de Dataverse al día. Los trece CSV no cambian.
 - Adenda: los cinco κ contra sjconsulta toman kappa de `comunes.py` (`kappa_sjconsulta.py` 0.7, `kappa_sjconsulta_posiciones.py` 0.6, `kappa_disposicion_via_sj.py` 0.6, `kappa_inconstitucionalidad.py` 0.5, `kappa_via_sjconsulta.py` 0.5) y se recalculan con el parser 56.2, con los mismos números. La versión del CODEBOOK de este cambio es la 21.5 (21.4→21.5), porque H275 y H273 tomaron la 21.3 y la 21.4.
 - Adenda: `comparar_fuentes_sjconsulta.py` 0.1→0.2 corre en Windows (hijos con `PYTHONUTF8=1`) y retoma después de un corte.
+- Adenda: con H270 en main, la versión del CODEBOOK de este cambio es la 22.1 (22.0→22.1).
 
+## H270 (2026-12-28)
+
+- `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.
+- Las otras 42 columnas de `csjn_casos.csv` y los otros doce CSV, idénticos. Golden y sello al día.
+- `CODEBOOK.md` 21.1→22.0 (§2, §3 y límite conocido 6). README y tablas de `_meta/documentacion/` al día. B034 suma la causa de sus 3 fechas vacías.
 ## H272 (2026-12-28)
 
 - `MAPA.md` nombra `_meta/jueces/correcciones_posiciones.csv` entre los insumos de `parser.py`. El encabezado de `kappa_confiabilidad.py` da el comando vigente. `scripts/auxiliares/README.md`, nuevo, con las herramientas de uso manual de esa carpeta. Sin cambio de datos.

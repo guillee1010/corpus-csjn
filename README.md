@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v56.2
+- **Versión del parser:** v57.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
 - **Zonas de texto:** 138.120
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.174
-- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H273 sobre el dataset de parser v56.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H270 sobre el dataset de parser v57.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `56.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.2` · derivar_recursos `1.1` · derivar_dictamen `1.2` · derivar_inconstitucionalidad `2.1` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
+Versiones de la cadena: parser `57.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.2` · derivar_recursos `1.1` · derivar_dictamen `1.2` · derivar_inconstitucionalidad `2.1` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
 
 ### Validación
 
@@ -59,7 +59,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
 | Norma declarada inconstitucional | 5.244 | 99,4 % | **0,898** |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v56.2, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v57.0, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 
@@ -145,7 +145,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.9)
-│   │   ├── parser.py                  ← parser principal (v56.2)
+│   │   ├── parser.py                  ← parser principal (v57.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)

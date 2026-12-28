@@ -10,6 +10,7 @@ csjn_casos.csv,linea_inicio,csjn_casos.csv,casos
 csjn_casos.csv,linea_fin,csjn_casos.csv,casos
 csjn_casos.csv,linea_fin_real,csjn_casos.csv,casos
 csjn_casos.csv,date,csjn_casos.csv,fallos
+csjn_casos.csv,date_iso,csjn_casos.csv,fallos
 csjn_casos.csv,tribunal_origen,csjn_casos.csv,fallos
 csjn_casos.csv,tribunal_origen_status,csjn_casos.csv,fallos
 csjn_casos.csv,is_originaria,csjn_casos.csv,fallos

@@ -1,4 +1,4 @@
-# kappa_disposicion_via_sj v0.6 · parser v56.2 · fuente tabla publicada · boot 2000 seed 224
+# kappa_disposicion_via_sj v0.6 · parser v57.0 · fuente tabla publicada · boot 2000 seed 224
 eje,n,acuerdo,kappa,ic95_inf,ic95_sup,fuera_de_tabla
 disposicion,3140,0.9503,0.9322,0.9218,0.9423,144
 fondo_binario,2998,0.9763,0.9461,0.9335,0.9583,0
