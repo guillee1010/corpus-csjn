@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H279 (2026-12-28)
+
+- `correr_candados.py` 0.13→0.14. Cada candado muestra, además de los segundos, el porcentaje que lleva y cuánto le falta, y al final del renglón el porcentaje y lo que falta de toda la corrida. Las estimaciones salen de lo que tardó cada candado la última vez que dio PASS en ese disco (`output/_tmp_tiempos_candados/tiempos.json`, local e ignorado por git). En la regresión se corrigen con el segundo en que llegó a cada paso. La primera corrida, sin tiempos guardados, muestra los segundos y el porcentaje de pasos de la regresión. Mismos comandos, mismo orden y mismo criterio de PASS.
+- Medido y descartado: correr los quince candados rápidos mientras corre la regresión. Con cuatro núcleos se pelean el procesador con ella y la corrida entera tarda lo mismo (82,1 s contra 81,7 s y 82,7 s contra 79,1 s). Quedan uno detrás del otro.
+- README con la versión nueva.
+
 ## H277 (2026-12-28)
 
 - Acordadas de la CSJN a `.md`. `scripts/auxiliares/medir_acordadas.py` 0.1 y `scripts/auxiliares/convertir_acordadas.py` 0.2, nuevos, de uso manual y fuera de la cadena. No cambia ningún CSV, el sello ni `corpus/`.

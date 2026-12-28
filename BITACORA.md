@@ -23287,3 +23287,31 @@ La confianza sola no separa las desvaídas a máquina de las manuscritas, y tamp
 - **Versiones:** `medir_acordadas.py` 0.1 y `convertir_acordadas.py` 0.2, nuevos.
 
 **Commits:** 1.
+
+## H279 — El porcentaje y lo que falta de cada candado (2026-12-28)
+
+El operador pidió, después de H276 (el parser y los derivers en varios procesos), dos cosas de `correr_candados.py`: que corra más rápido ("el check regression está tardando 60 segundos") y que muestre, además de los segundos, el porcentaje de avance de cada candado y cuánto falta. La parte de la velocidad que toca a los derivers va en H278 (PR aparte). Acá quedan las otras dos.
+
+### H279-01 — Los candados rápidos durante la regresión, medido y descartado
+
+Idea: correr los quince candados rápidos (unos 13 s uno detrás del otro) mientras corre la regresión, que tarda casi todo el resto. Se armó y se midió en el clon de trabajo (cuatro núcleos), sobre el mismo main (a1cef6b), corrida entera con `--forzar-regresion`:
+
+| Corrida | Uno detrás del otro (s) | Rápidos durante la regresión (s) |
+| --- | --- | --- |
+| 1 | 82,7 | 79,1 |
+| 2 | 82,1 | 81,7 |
+
+- Con los rápidos al lado, la regresión pasó de unos 70 s a 79–81 s, porque el parser y los derivers ya usan todos los núcleos y los rápidos les sacan procesador. La ganancia queda dentro de lo que varía de una corrida a otra.
+- Decisión: no se incorpora. Los candados siguen uno detrás del otro, la regresión al final.
+
+### H279-02 — Porcentaje y lo que falta
+
+- `correr_candados.py` 0.13→0.14. El renglón de avance muestra `[k/16] candado  segundos  porcentaje  faltan X`, con el paso de la regresión (tomos del parser, derivers listos), y al final `total P %, faltan Y`.
+- De dónde salen: cuando un candado da PASS se guarda lo que tardó en `output/_tmp_tiempos_candados/tiempos.json` (local, ignorado por git). En la regresión se guarda además el segundo en que llegó a cada paso. Lo que falta de la regresión se recalcula en cada paso con esa proporción, así se corrige si esta vez va más rápido o más lento. El porcentaje no llega a 100 % hasta que el candado termina.
+- Sin tiempos guardados (la primera corrida en un disco, o un candado nuevo) muestra solo los segundos, y la regresión el porcentaje de pasos, como en 0.13. El total aparece cuando todos los candados que faltan tienen tiempo guardado.
+- Probado en el clon de trabajo con consola simulada de 140 columnas: 16 PASS con `--forzar-regresion`, la regresión en 77 s y la estimación de lo que faltaba bajando parejo (a los 6 s, 8 % y 1 min 05 s; a los 41 s, 53 % y 36 s; a los 69 s, 91 % y 6 s). Sin tiempos guardados, `--solo doc,b206` muestra solo los segundos y deja guardados los dos tiempos. Con la salida a un archivo no muestra el avance.
+
+**Commits:** 1 (correr_candados 0.14, README, CHANGELOG y BITACORA).
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `correr_candados.py` 0.14.
