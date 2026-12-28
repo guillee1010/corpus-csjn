@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H276 (2026-12-28)
+
+- `parser.py` 57.1→57.2 (mejora 4 de la auditoría del 27/12): los 46 archivos de tomo se procesan en varios procesos a la vez, tantos como núcleos tenga la máquina. `--procesos N` fija la cantidad y `--procesos 1` los procesa uno detrás del otro, como antes. Los cinco CSV del parser salen iguales byte por byte. En el clon de trabajo (cuatro núcleos), el parser pasa de 104 s a 33 s y la cadena completa de unos 160 s a 97 s.
+- `scripts/tests/test_parser_en_paralelo.py`, nuevo: tres tomos chicos en paralelo contra uno detrás del otro, y un error dentro de un proceso vuelve sin colgar la corrida.
+- CODEBOOK 22.2→22.3, README y MAPA con la versión nueva. El sello cambia solo en la versión del parser.
+
 ## H269 (2026-12-28)
 
 - Los κ contra sjconsulta leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv` y se repiten desde un clon. Dan las mismas cuentas y el mismo κ que el cache; cambian los intervalos en el cuarto decimal y la inconstitucionalidad tiene n 5.244 (era 5.245).

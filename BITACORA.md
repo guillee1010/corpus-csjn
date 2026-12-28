@@ -23135,3 +23135,45 @@ Medición (pedido del operador: "todo se tiene que medir"), en el clon de trabaj
 - Las tres etapas iniciales corridas en los dos árboles (catálogo, páginas y cruce): los trece archivos de `output/catalogo/`, `output/mapa/` y `output/localizacion/` salen iguales byte por byte entre sí y con los del repositorio. 3,3 s en los dos.
 - `correr_pipeline.py` completo en los dos árboles: gate [CLEAN] y los trece CSV de `output/parser/` iguales byte por byte (mismo sha256). 162,9 s con la 57.0 y 156,2 s con la 57.1; la diferencia es ruido de la máquina, el código que sale no corría.
 - Re-sello: `_manifest.json` cambia solo la fecha, el commit y las versiones de los tres scripts; los sha256 y las filas de los 76 artefactos no cambian. CODEBOOK 22.1→22.2 y README con la versión nueva; tres menciones de versión pasan a `versiones_historicas.csv`.
+
+## H276 — El parser en varios procesos (2026-12-28)
+
+**Objetivo:** la mejora 4 de la auditoría del 27/12 (commit c32b5df, parser v55.1), sobre el parser 57.1. La auditoría probó con dos procesos, sin tocar el repositorio, que el parser bajaba de 87,5 s a 46,8 s con los cinco CSV idénticos.
+
+### H276-01 — Qué comparten los archivos
+
+- `main()` procesa los 46 archivos de tomo uno detrás del otro con `procesar_archivo`, que recibe el archivo, sus fallos, sus encabezados de página, `primer_token_por_caso` y `siguiente_caso`. Los dos diccionarios los arma `main()` antes del recorrido y `procesar_archivo` solo los lee.
+- Lo único que `procesar_archivo` deja afuera de lo que devuelve es `_CORRECCIONES_USADAS`, el registro de las filas de `correcciones_posiciones.csv` ya aplicadas (B198), que `main()` controla al final.
+- Para descartar que un archivo dependa de lo que dejó el anterior, se corrió cada archivo en un proceso nuevo (arranque "spawn"): los cinco CSV salen iguales al golden.
+
+### H276-02 — Qué cambia
+
+- `parser.py` 57.1→57.2 (MINOR, mismo schema y la misma salida). `main()` reparte los archivos entre varios procesos (`_procesar_en_paralelo`), los más grandes primero, y arma la salida en el orden de siempre, por nombre de archivo. Cada proceso devuelve también sus correcciones usadas, que se juntan antes del control. `procesar_archivo` no cambia.
+- Por defecto, tantos procesos como núcleos informe el sistema, sin pasar la cantidad de archivos. `--procesos N` fija la cantidad; `--procesos 1` corre el recorrido de siempre, que imprime lo mismo que antes. En paralelo, cada archivo que termina muestra el avance (cuántos van, porcentaje y segundos) y el resumen final es el mismo.
+- Los procesos arrancan con "spawn" en todos los sistemas, el único que tiene Windows, así la corrida es la misma en el disco del operador y en Linux.
+- Un `sys.exit` dentro de un proceso del pool lo deja colgado. `_procesar_en_proceso` lo atrapa (también cualquier excepción) y lo devuelve; `main()` frena con el mismo mensaje y sin escribir ningún CSV. Probado con una fila de `correcciones_posiciones.csv` que no coincide (frena en el proceso) y con una que no se aplica (frena al final): los dos dan el FATAL de siempre, código 1 y ningún CSV.
+- `scripts/tests/test_parser_en_paralelo.py`, nuevo (4 tests, 5 s): tres tomos chicos en paralelo dan lo mismo que uno detrás del otro, también las correcciones usadas; un `sys.exit` y una excepción dentro de un proceso vuelven sin colgar.
+
+### H276-03 — Resultado
+
+Clon de trabajo en Linux, cuatro núcleos, Python 3.13.18. Los cinco CSV del parser iguales byte por byte al golden en todas las corridas.
+
+| Corrida | Segundos | Memoria (pico, MB) |
+| --- | --- | --- |
+| `main` (57.1) | 104 | — |
+| 57.2, 1 proceso | 100 | 345 |
+| 57.2, 2 procesos | 55 | 408 |
+| 57.2, 4 procesos (por defecto en esta máquina) | 33 | 512 |
+| 57.2, 8 procesos (medido sobre la 57.0) | 33 | 693 |
+
+- Con ocho procesos en cuatro núcleos no gana más. En el disco del operador la cantidad por defecto es la de sus núcleos.
+- `correr_pipeline.py` completo: 97 s, gate [CLEAN] y manifest verificado (H272 midió entre 156 y 163 s con la 57.1).
+
+### H276 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV y el golden sin cambio.
+- **Versiones:** `parser.py` 57.2. CODEBOOK 22.3, README y MAPA al día.
+- **Sello:** `_manifest.json` re-sellado con `generar_manifiesto.py`; cambian solo la fecha, el commit y la versión del parser.
+- **Deuda:** sin cambios.
+
+**Commits:** 1.

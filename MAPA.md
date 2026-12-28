@@ -123,6 +123,12 @@ cadena solo si las dos cosas siguen iguales, y si no la corre y dice qué cambi�
 último: compara README, CODEBOOK y MAPA con los datos; en `--regolden` un fallo frena
 la corrida con el golden y el sello ya hechos, en la corrida normal solo informa.
 
+**El parser en varios procesos** (H276): `parser.py` procesa los archivos de tomo en varios
+procesos a la vez, tantos como núcleos tenga la máquina, y arma la salida en el orden de
+siempre, así los cinco CSV salen iguales byte por byte. `--procesos N` fija la cantidad y
+`--procesos 1` los procesa uno detrás del otro, como antes, para comparar. El orquestador y
+`check_regresion.py` lo corren con la cantidad por defecto.
+
 **Corpus-drift** (H231): si hay `.md` en `corpus/` fuera del universo `source_file`,
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
