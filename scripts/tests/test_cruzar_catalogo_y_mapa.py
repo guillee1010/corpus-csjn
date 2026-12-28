@@ -8,7 +8,7 @@ Tests sintéticos del cruce. No requiere los CSVs reales.
 
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
 
 from cruzar_catalogo_y_mapa import cruzar, resumir
 
@@ -31,26 +31,28 @@ def _cat_row(tomo, pg_ini, pg_fin, caso_id="caso", nombres="X", n_nombres=1, n_a
 # ---------------------------------------------------------------------------
 
 def test_cruce_ok_simple():
-    """Caso típico: dos fallos consecutivos en el mismo archivo."""
+    """Caso típico: dos fallos consecutivos en el mismo archivo.
+
+    pagina_fin es la página donde empieza el fallo siguiente (así lo arma
+    construir_catalogo): el fallo termina en el renglón anterior al
+    encabezado de esa página.
+    """
     cat = [
-        _cat_row(329, 5, 8, "329_p5"),
-        _cat_row(329, 9, 11, "329_p9"),
+        _cat_row(329, 5, 9, "329_p5"),
+        _cat_row(329, 9, 12, "329_p9"),
     ]
     mapa = {
         (329, 5): ('a.md', 39),
         (329, 9): ('a.md', 175),
-        (329, 12): ('a.md', 244),  # header de la página siguiente al fallo 9-11
+        (329, 12): ('a.md', 244),  # encabezado de la página donde empieza el fallo siguiente
     }
     n_lineas = {'a.md': 1000}
-    res = cruzar(cat, mapa, n_lineas)
+    res = cruzar(cat, mapa, {}, n_lineas)
     assert len(res) == 2
-    # Primer fallo: termina antes del header de página 9 (no de 8+1=9, sí)
-    # pagina_fin=8, pagina_fin+1=9, header en línea 175 → linea_fin=174
     assert res[0]['linea_inicio'] == 39
     assert res[0]['linea_fin'] == 174
     assert res[0]['status'] == 'ok'
     assert res[0]['archivo'] == 'a.md'
-    # Segundo: pagina_fin=11, header de 12 en línea 244 → linea_fin=243
     assert res[1]['linea_inicio'] == 175
     assert res[1]['linea_fin'] == 243
     assert res[1]['status'] == 'ok'
@@ -60,8 +62,7 @@ def test_cruce_ok_simple():
 def test_pagina_no_en_mapa():
     """Fallo del catálogo cuya pagina_inicio no está en el mapa."""
     cat = [_cat_row(329, 5001, 5004, "329_p5001")]
-    mapa = {}  # vacío
-    res = cruzar(cat, mapa, {})
+    res = cruzar(cat, {}, {}, {})
     assert len(res) == 1
     assert res[0]['status'] == 'pagina_no_en_mapa'
     assert res[0]['archivo'] == ''
@@ -71,53 +72,82 @@ def test_pagina_no_en_mapa():
 
 
 def test_ultimo_del_tomo_con_corpus():
-    """Último fallo del tomo (pagina_fin None): linea_fin = última del archivo."""
+    """Último fallo del tomo (pagina_fin vacía), sin índice de nombres:
+    linea_fin = última línea del archivo."""
     cat = [_cat_row(329, 4900, None, "329_p4900")]
     mapa = {(329, 4900): ('z.md', 50000)}
     n_lineas = {'z.md': 60000}
-    res = cruzar(cat, mapa, n_lineas)
+    res = cruzar(cat, mapa, {}, n_lineas)
     assert res[0]['status'] == 'ultimo_del_tomo'
     assert res[0]['linea_inicio'] == 50000
     assert res[0]['linea_fin'] == 59999
     print("OK test_ultimo_del_tomo_con_corpus")
 
 
+def test_ultimo_del_tomo_cortado_en_indice():
+    """Último fallo del tomo con el índice de nombres del archivo:
+    termina en el renglón anterior al índice, no al final del archivo."""
+    cat = [_cat_row(329, 4900, None, "329_p4900")]
+    mapa = {(329, 4900): ('z.md', 50000)}
+    n_lineas = {'z.md': 60000}
+    res = cruzar(cat, mapa, {}, n_lineas, {'z.md': 55000})
+    assert res[0]['status'] == 'ok_cortado_en_indice'
+    assert res[0]['linea_fin'] == 54999
+    print("OK test_ultimo_del_tomo_cortado_en_indice")
+
+
 def test_ultimo_del_tomo_sin_corpus():
     """Último fallo pero sin corpus disponible: linea_fin queda vacía."""
     cat = [_cat_row(329, 4900, None, "329_p4900")]
     mapa = {(329, 4900): ('z.md', 50000)}
-    res = cruzar(cat, mapa, {})  # n_lineas vacío
+    res = cruzar(cat, mapa, {}, {})
     assert res[0]['status'] == 'ultimo_del_tomo_sin_fin'
     assert res[0]['linea_inicio'] == 50000
     assert res[0]['linea_fin'] == ''
     print("OK test_ultimo_del_tomo_sin_corpus")
 
 
-def test_pagina_fin_no_en_mapa():
-    """pagina_fin+1 no aparece como header (caso de OCR sucio o gap)."""
-    cat = [_cat_row(329, 100, 105, "329_p100")]
+def test_pagina_fin_redirigida():
+    """pagina_fin no aparece como encabezado (hoja sin número, OCR sucio):
+    se usa la próxima página detectada del mismo archivo."""
+    cat = [_cat_row(329, 100, 106, "329_p100")]
     mapa = {(329, 100): ('a.md', 5000)}
-    # No hay header de página 106, ni siguiente
-    n_lineas = {'a.md': 7000}
-    res = cruzar(cat, mapa, n_lineas)
+    por_archivo = {(329, 'a.md'): [(5000, 100), (5400, 104), (5900, 107)]}
+    res = cruzar(cat, mapa, por_archivo, {'a.md': 7000})
+    assert res[0]['status'] == 'ok_pg_fin_redirigida'
+    assert res[0]['linea_fin'] == 5899
+    print("OK test_pagina_fin_redirigida")
+
+
+def test_pagina_fin_no_en_mapa():
+    """pagina_fin no aparece, no hay página posterior en el archivo y no se
+    conocen el índice ni el largo del archivo: linea_fin queda vacía."""
+    cat = [_cat_row(329, 100, 106, "329_p100")]
+    mapa = {(329, 100): ('a.md', 5000)}
+    por_archivo = {(329, 'a.md'): [(5000, 100)]}
+    res = cruzar(cat, mapa, por_archivo, {})
     assert res[0]['status'] == 'pagina_fin_no_en_mapa'
-    assert res[0]['linea_fin'] == 6999  # última línea del archivo como fallback
+    assert res[0]['linea_fin'] == ''
+    # Con el largo del archivo, cae a la última línea
+    res = cruzar(cat, mapa, por_archivo, {'a.md': 7000})
+    assert res[0]['status'] == 'ultimo_del_tomo'
+    assert res[0]['linea_fin'] == 6999
     print("OK test_pagina_fin_no_en_mapa")
 
 
 def test_fallo_cruza_archivos():
-    """Fallo cuya pagina_inicio está en un archivo y pagina_fin+1 en otro."""
-    cat = [_cat_row(343, 1455, 1456, "343_p1455")]
+    """La página del fallo siguiente está en otro archivo: el fallo termina
+    con la última línea de su propio archivo."""
+    cat = [_cat_row(343, 1455, 1457, "343_p1455")]
     mapa = {
         (343, 1455): ('343-2.md', 29900),
-        (343, 1457): ('343-3.md', 60),  # siguiente fallo está en otro archivo
+        (343, 1457): ('343-3.md', 60),
     }
     n_lineas = {'343-2.md': 30000, '343-3.md': 25000}
-    res = cruzar(cat, mapa, n_lineas)
+    res = cruzar(cat, mapa, {}, n_lineas)
     assert res[0]['status'] == 'fallo_cruza_archivos'
     assert res[0]['archivo'] == '343-2.md'
     assert res[0]['linea_inicio'] == 29900
-    # Termina con la última línea del archivo de inicio
     assert res[0]['linea_fin'] == 29999
     print("OK test_fallo_cruza_archivos")
 
@@ -152,7 +182,7 @@ def test_resumir_estructura():
 def test_pipeline_mixto():
     """Catálogo con fallos en varios estados, todos en el mismo run."""
     cat = [
-        _cat_row(329, 5, 8, "329_p5"),               # ok
+        _cat_row(329, 5, 9, "329_p5"),               # ok
         _cat_row(329, 9, None, "329_p9"),            # último del tomo
         _cat_row(329, 5001, 5004, "329_p5001"),      # huérfano
     ]
@@ -161,7 +191,7 @@ def test_pipeline_mixto():
         (329, 9): ('a.md', 175),
     }
     n_lineas = {'a.md': 1000}
-    res = cruzar(cat, mapa, n_lineas)
+    res = cruzar(cat, mapa, {}, n_lineas)
     assert res[0]['status'] == 'ok'
     assert res[1]['status'] == 'ultimo_del_tomo'
     assert res[2]['status'] == 'pagina_no_en_mapa'
@@ -179,7 +209,9 @@ if __name__ == '__main__':
         test_cruce_ok_simple,
         test_pagina_no_en_mapa,
         test_ultimo_del_tomo_con_corpus,
+        test_ultimo_del_tomo_cortado_en_indice,
         test_ultimo_del_tomo_sin_corpus,
+        test_pagina_fin_redirigida,
         test_pagina_fin_no_en_mapa,
         test_fallo_cruza_archivos,
         test_resumir_estructura,
