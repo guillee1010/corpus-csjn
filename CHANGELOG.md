@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H270 (2026-12-28)
+
+- `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.
+- Las otras 42 columnas de `csjn_casos.csv` y los otros doce CSV, idénticos. Golden y sello al día.
+- `CODEBOOK.md` 21.1→22.0 (§2, §3 y límite conocido 6). README y tablas de `_meta/documentacion/` al día. B034 suma la causa de sus 3 fechas vacías.
+
 ## H266 (2026-12-28)
 
 - `output/externos/csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_fallos_historico.csv`: `analisis_fecha_carga` y `analisis_fecha_modificacion` corregidas en 7.504 y 2.424 filas. Daban todas 1976 o 1970. Las demás columnas y los trece CSV no cambian.
