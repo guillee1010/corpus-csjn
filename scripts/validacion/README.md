@@ -153,6 +153,16 @@ o fuera de la comparación (comparado, SJ sin votos, conjueces, misma página, c
 
 v0.4 (M84): `--salida DIR` escribe los cuatro archivos en otra carpeta y no pisa los de `output/validacion/`.
 
+v0.5 (H274): anota en `kappa_huellas.csv` la huella de los datos que usó (`kappas_vigentes.py`).
+
+v0.6 (H269, mejora 10 de la auditoría del 27/12): por defecto lee la tabla publicada
+`output/externos/csjn_sjconsulta_fallos.csv` (con `sjconsulta_publicada.py`), así el κ se repite desde un clon. El cache
+sigue con `--cache DIR`; solo en ese modo se reescribe `sjconsulta_manifest.csv`, que describe el cache. Con la tabla, su
+sha256 va en el encabezado. El encabezado dice también la versión del parser. Con el parser de cada publicación anterior
+(v47.15 para este archivo) la tabla da las mismas cuentas y el mismo κ; los intervalos cambian en el cuarto decimal
+porque el bootstrap toma los fallos en otro orden, y en la cobertura un fallo de 2006-2014 pasa de `sj_sin_votos` a
+`sin_par_en_sj`.
+
 v0.3 (H244-22, B198, pedido del operador): mide al parser. Antes de comparar deshace las correcciones de
 `_meta/jueces/correcciones_posiciones.csv` con `cruce_sjconsulta.posiciones_del_parser()` (que usan también el cruce y
 `kappa_sjconsulta_posiciones.py`), así la cifra publicada no cambia con la tabla. Con `--dataset` compara la salida
@@ -260,13 +270,36 @@ informe, `validar_full_bench_sjconsulta.txt`, en la carpeta del cache. CLI: `[--
 
 ### `kappa_disposicion_via_sj.py` *(H224, M66)*
 κ de Cohen con IC 95% bootstrap de `disposicion`, `via_recurso` y `es_queja` (`csjn_casos_recursos.csv`)
-contra `sentido` y `tipo_recurso` de sjconsulta. Lee `casos_sjconsulta.csv` del cache local (sin datos de
-funcionarios). Las tablas de equivalencia están al principio del script y son decisión del operador.
-Salidas `output/validacion/kappa_disposicion_via_sj.csv` y `kappa_disposicion_via_sj_matriz.csv`.
+contra `sentido` y `tipo_recurso` de sjconsulta. Desde la v0.5 (H269) lee la tabla publicada; `--sj` sigue leyendo
+`casos_sjconsulta.csv` del cache local. Con el parser 49.0 las dos fuentes dan los dos archivos idénticos. Las tablas de
+equivalencia están al principio del script y son decisión del operador.
+Salidas `output/validacion/kappa_disposicion_via_sj.csv` y `kappa_disposicion_via_sj_matriz.csv` (o `--salida`), con la
+versión del parser y la fuente en la primera línea.
+
+### `kappa_inconstitucionalidad.py` *(H258, M87)*
+κ de `inconstitucionalidad` contra la marca de SJ. Desde la v0.4 (H269) lee la tabla publicada; `--sj` sigue leyendo
+`casos_sjconsulta.csv` del cache. Con las dos fuentes da el mismo κ y las mismas cuentas, con un fallo menos en la tabla
+(5.244 contra 5.245), una página que en el cache tomaba la marca del grupo de sumarios sin análisis.
+
+### `sjconsulta_publicada.py` *(H269)*
+Lectura de `output/externos/csjn_sjconsulta_fallos.csv` para los κ: los fallos de SJ (filas `fallo`), los fallos de SJ
+por página (se cuentan solo esas filas, como en el cache; la columna `fallos_sj_misma_pagina` de la tabla cuenta también
+los sumarios sin análisis) y una fila por página con las columnas de `casos_sjconsulta.csv`. No escribe nada.
+
+### `comparar_fuentes_sjconsulta.py` *(H269)*
+Corre los κ contra SJ con el cache y con la tabla publicada en carpetas temporales y lista lo que difiere, sin contar
+los intervalos. No toca `output/validacion/`. Necesita el cache v03 y su `casos_sjconsulta.csv`, así que se corre en el
+disco del operador. Muestra el avance paso por paso.
+
+```powershell
+python scripts\validacion\comparar_fuentes_sjconsulta.py
+```
 
 ### `kappa_sjconsulta_posiciones.py` *(H224, M66)*
-κ de posiciones juez × fallo contra SJ recomputado sobre el `csjn_casos.csv` vigente, desde `posiciones_AAAA.csv`
-del cache (bloque de votos de SJ, sin funcionarios). Reusa `pos_sj`/`cat_corpus`/`norm` y `kappa`/`boot`.
+κ de posiciones juez × fallo contra SJ recomputado sobre el `csjn_casos.csv` vigente. Hasta la v0.3 leía
+`posiciones_AAAA.csv` del cache; desde la v0.5 (H269) lee la tabla publicada, con las reglas de `kappa_sjconsulta.py`, y
+el brazo A sale de `csjn_casos.csv` en el commit de H221 (8185ef7), comprobado con las 194 filas de cambios publicadas con
+la v47.14 y con el brazo A de H235 (2.478 fallos, κ 0,9598). Reusa `pos_sj`/`cat_corpus`/`norm` y `kappa`/`boot`.
 Brazo A (posiciones guardadas en H221) reproducía `kappa_sjconsulta.csv` de H221 (2480 fallos, 10.281 posiciones, κ 0,9598).
 v0.2 (H235): aplica a los dos brazos las reglas de `kappa_sjconsulta.py` v0.2 (lee `fallos_sj_misma_pagina` de
 `casos_sjconsulta.csv`); la columna del brazo B en el archivo de cambios pasa de `corpus_v433` a `corpus_vigente`,

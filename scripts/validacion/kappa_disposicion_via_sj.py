@@ -6,17 +6,24 @@ Segundo codificador externo para los ejes de recursos (`csjn_casos_recursos.csv`
 lectura). Las tablas de equivalencia de abajo son DECISIÓN DEL OPERADOR (propuesta H224): una etiqueta
 de SJ que no figura en la tabla deja el par fuera del cálculo y se informa.
 
+v0.5 (H269): por defecto lee la tabla publicada (output/externos/csjn_sjconsulta_fallos.csv, por medio de
+sjconsulta_publicada.por_caso), así se repite desde un clon. --sj sigue leyendo el casos_sjconsulta.csv del cache.
+Medido en H269 con el parser 49.0, el de la publicación anterior: las dos fuentes dan los dos archivos idénticos.
+
 Uso:
-  python scripts/validacion/kappa_disposicion_via_sj.py [--sj RUTA] [--boot 2000]
-Escribe output/validacion/kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y
-output/validacion/kappa_disposicion_via_sj_matriz.csv (matriz de confusión por eje).
+  python scripts/validacion/kappa_disposicion_via_sj.py [--sj RUTA] [--boot 2000] [--salida DIR]
+Escribe kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y kappa_disposicion_via_sj_matriz.csv (matriz de
+confusión por eje) en output/validacion/ o en --salida. La primera línea de cada uno dice la versión del parser y la
+fuente.
 """
-__version__ = "0.4"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
-import argparse, csv, random
+__version__ = "0.5"  # H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea de los dos archivos // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
+import argparse, csv, json, random, sys
 from collections import Counter
 from pathlib import Path
 csv.field_size_limit(2**31 - 1)
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "scripts/validacion"))
+import sjconsulta_publicada as sp  # noqa: E402  (v0.4)
 
 # --- equivalencias (propuesta H224; cambiar acá y re-correr) ---
 DISP_CORPUS = {
@@ -68,10 +75,13 @@ def ic(pares, boot, seed=224):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sj", default=str(RAIZ / "scripts/diagnostico/sjconsulta/casos_sjconsulta.csv"))
+    ap.add_argument("--sj", help="casos_sjconsulta.csv del cache (unir_sjconsulta.py); sin esta opción se lee la tabla publicada")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--salida", default=str(RAIZ / "output/validacion"))
     a = ap.parse_args()
-    SJ = {r["caso_id_canonico"]: r for r in csv.DictReader(open(a.sj, encoding="utf-8"))}
+    SJ = {r["caso_id_canonico"]: r for r in csv.DictReader(open(a.sj, encoding="utf-8"))} if a.sj else sp.por_caso()
+    parser = json.loads((RAIZ / "output/parser/_manifest.json").read_text(encoding="utf-8"))["pipeline_scripts"]["parser.py"]
+    meta = f"# kappa_disposicion_via_sj v{__version__} · parser v{parser} · fuente {'casos_sjconsulta.csv del cache' if a.sj else 'tabla publicada'} · boot {a.boot} seed 224\n"
     fallo = {c["caso_id_canonico"] for c in csv.DictReader((RAIZ / "output/parser/csjn_casos.csv").open(encoding="utf-8", newline="")) if c["tipo_entrada"] == "fallo"}
     rec = {r["caso_id_canonico"]: r for r in csv.DictReader((RAIZ / "output/parser/csjn_casos_recursos.csv").open(encoding="utf-8", newline=""))}
     ks = sorted(k for k in SJ if k in fallo and SJ[k].get("fallos_sj_misma_pagina", "1") == "1")
@@ -103,14 +113,16 @@ def main():
         print(f"  {eje:12s} n {len(P):5d} · acuerdo {po*100:5.1f}% · κ {k:.3f} [{lo:.3f}; {hi:.3f}]" + (f" · fuera de tabla {sum(fuera.values())}: {dict(fuera.most_common(5))}" if fuera else ""))
         filas.append({"eje": eje, "n": len(P), "acuerdo": round(po, 4), "kappa": round(k, 4), "ic95_inf": round(lo, 4), "ic95_sup": round(hi, 4), "fuera_de_tabla": sum(fuera.values())})
         for (x, y), v in Counter(P).items(): mat.append({"eje": eje, "corpus": x, "sj": y, "n": v})
-    out = RAIZ / "output/validacion"
+    out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     with (out / "kappa_disposicion_via_sj.csv").open("w", encoding="utf-8", newline="") as fh:
+        fh.write(meta)
         w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
     with (out / "kappa_disposicion_via_sj_matriz.csv").open("w", encoding="utf-8", newline="") as fh:
+        fh.write(meta)
         w = csv.DictWriter(fh, fieldnames=["eje", "corpus", "sj", "n"], lineterminator="\n"); w.writeheader()
         w.writerows(sorted(mat, key=lambda r: (r["eje"], -r["n"])))
-    import kappas_vigentes; kappas_vigentes.anotar("kappa_disposicion_via_sj.csv")
-
+    if out.resolve() == (RAIZ / "output/validacion").resolve():   # v0.4 (H274)
+        import kappas_vigentes; kappas_vigentes.anotar("kappa_disposicion_via_sj.csv")
 
 if __name__ == "__main__":
     main()

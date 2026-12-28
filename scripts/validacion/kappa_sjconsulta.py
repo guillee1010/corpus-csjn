@@ -28,7 +28,7 @@ Uso:
 --salida (v0.4) escribe los cuatro archivos en otra carpeta y deja sin tocar los de output/validacion/. La usa
 sjconsulta_sin_funcionarios.py para comparar el κ del cache completo con el de la copia sin funcionarios.
 """
-__version__ = "0.5"  # H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
+__version__ = "0.6"  # H269: por defecto lee la tabla publicada (output/externos/csjn_sjconsulta_fallos.csv, módulo sjconsulta_publicada); el cache v03 queda con --cache; el encabezado dice la fuente y la versión del parser; mismo cálculo // 0.5 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.4 M84: --salida, para escribir en otra carpeta sin pisar output/validacion/; sin cambio de cálculo // 0.3 H244-22: mide al parser, con las correcciones de B198 deshechas (cx.posiciones_del_parser); --dataset mide la salida corregida, otra cifra con su propio nombre // 0.2 H235 (M72, D6 a; M69, D5 a): excluye las páginas con más de un fallo de SJ, nombres con norm_juez, separa conjuntos_distintos en sin_posiciones_corpus y panel_distinto, κ estricto, archivo de cobertura // 0.1 H221
 import argparse, csv, glob, hashlib, json, random, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -40,6 +40,7 @@ csv.field_size_limit(2**31 - 1)
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import cruce_sjconsulta as cx  # noqa: E402  (fuente única de la equivalencia)
+import sjconsulta_publicada as sp  # noqa: E402  (v0.6: la tabla publicada)
 
 RAIZ = AQUI.parents[1]
 OUT = RAIZ / "output" / "validacion"
@@ -68,51 +69,66 @@ def boot(fallos, reps, rng):
 
 def main():
     ap = argparse.ArgumentParser(description="κ corpus × sjconsulta (M66)")
-    ap.add_argument("--cache", default=str(cx.CACHE_DEFAULT))
+    ap.add_argument("--cache", help="carpeta del cache v03 (sj_*_v03.json); sin esta opción se lee la tabla publicada")
+    ap.add_argument("--tabla", default=str(sp.TABLA), help="tabla publicada de sjconsulta (v0.6, por defecto)")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--salida", default=str(OUT), help="carpeta donde se escriben los archivos (por defecto output/validacion/)")
     ap.add_argument("--dataset", action="store_true",
                     help="κ del dataset: compara la salida con las correcciones de B198 aplicadas (por defecto, κ del parser)")
     a = ap.parse_args()
-    cache = Path(a.cache)
-    archivos = sorted(glob.glob(str(cache / "sj_*_v03.json")))
-    if not archivos: sys.exit(f"ERROR: no hay sj_*_v03.json en {cache}")
-
-    # manifiesto
-    man, regs = [], []
-    for p in archivos:
-        b = Path(p).read_bytes()
-        rr = json.loads(b.decode("utf-8"))
-        regs += rr
-        man.append({"archivo": Path(p).name, "sha256": hashlib.sha256(b).hexdigest(),
-                    "bytes": len(b), "registros": len(rr)})
-
+    # v0.6: dos fuentes con la misma forma, una lista de fallos de SJ (caso del corpus, fecha, bloques de voto) y el
+    # conteo de fallos de SJ por página. Sin --cache se lee la tabla publicada.
     casos = list(csv.DictReader(cx.CASOS.open(encoding="utf-8", newline="")))
     idx = {tuple(map(int, c["caso_id_canonico"].split("_p"))): c for c in casos}
-    pf = defaultdict(list)
-    for r in regs: pf[r["id_fallo"]].append(r)
-    col = cx.colisiones_pagina(regs)   # v0.2
+    man, sj_fallos = [], []
+    if a.cache:
+        cache = Path(a.cache)
+        archivos = sorted(glob.glob(str(cache / "sj_*_v03.json")))
+        if not archivos: sys.exit(f"ERROR: no hay sj_*_v03.json en {cache}")
+        regs = []
+        for p in archivos:
+            b = Path(p).read_bytes()
+            rr = json.loads(b.decode("utf-8"))
+            regs += rr
+            man.append({"archivo": Path(p).name, "sha256": hashlib.sha256(b).hexdigest(),
+                        "bytes": len(b), "registros": len(rr)})
+        pf = defaultdict(list)
+        for r in regs: pf[r["id_fallo"]].append(r)
+        col = cx.colisiones_pagina(regs)   # v0.2
+        for ss in pf.values():
+            s = ss[0]
+            c = idx.get((s["tomo"], s["pagina"])) if s.get("tomo") else None
+            if c: sj_fallos.append((c, s.get("fecha"), s.get("an_votos") or []))
+        fuente = f"{len(archivos)} archivos de {cache.name}/ (cache v03, datos locales, no versionados)"
+    else:
+        tabla = Path(a.tabla)
+        b = tabla.read_bytes()
+        filas = sp.fallos(tabla)
+        man.append({"archivo": tabla.name, "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "registros": len(filas)})
+        col = sp.misma_pagina(filas)
+        for s in filas:
+            c = idx.get(tuple(map(int, s["caso_id_canonico"].split("_p")))) if s["caso_id_canonico"] else None
+            if c: sj_fallos.append((c, s["fecha"], sp.votos(s)))
+        fuente = f"tabla publicada {tabla.name}"
+    parser = json.loads((RAIZ / "output/parser/_manifest.json").read_text(encoding="utf-8"))["pipeline_scripts"]["parser.py"]
 
     por_anio = defaultdict(list)    # año -> [Counter por fallo], jueces presentes en las dos fuentes
     estr_anio = defaultdict(list)   # año -> [Counter por fallo], estricto (v0.2)
     igual, distinto, sin_pos = Counter(), Counter(), Counter()
     excl_conj, excl_pag = defaultdict(set), defaultdict(set)
     destino = {}                    # caso_id_canonico -> motivo (para la cobertura)
-    for ss in pf.values():
-        s = ss[0]
-        c = idx.get((s["tomo"], s["pagina"])) if s.get("tomo") else None
-        if not c: continue
+    for c, fecha_sj, votos_sj in sj_fallos:
         cid = c["caso_id_canonico"]
-        if not s.get("an_votos"):
+        if not votos_sj:
             destino.setdefault(cid, "sj_sin_votos"); continue
-        try: y = datetime.strptime(s["fecha"], "%d/%m/%Y").year
+        try: y = datetime.strptime(fecha_sj, "%d/%m/%Y").year
         except (TypeError, ValueError): continue
-        if any("CONJUE" in cx.norm(m) for v in s["an_votos"] for m in v["ministros"]):
+        if any("CONJUE" in cx.norm(m) for v in votos_sj for m in v["ministros"]):
             excl_conj[y].add(cid); destino[cid] = "conjueces"; continue
         if col[cid] > 1:            # v0.2: página con más de un fallo de SJ (M72, D6 a)
             excl_pag[y].add(cid); destino[cid] = "misma_pagina"; continue
-        sj = cx.pos_sj(s["an_votos"])
+        sj = cx.pos_sj(votos_sj)
         if a.dataset:
             try: co_raw = json.loads(c["posiciones"] or "{}")
             except json.JSONDecodeError: co_raw = {}
@@ -129,7 +145,7 @@ def main():
 
     rng = random.Random(a.seed); rng_e = random.Random(a.seed)
     filas, matriz = [], []
-    print(f"kappa_sjconsulta v{__version__} · cruce v{cx.__version__} · {len(archivos)} archivos · boot {a.boot} · seed {a.seed}\n")
+    print(f"kappa_sjconsulta v{__version__} · cruce v{cx.__version__} · parser v{parser} · {fuente} · boot {a.boot} · seed {a.seed}\n")
     print("  año  · fallos · posiciones · coinciden · acuerdo · κ      · IC95% (bootstrap por fallo) · panel igual/distinto · sin posiciones · κ estricto · conjueces · misma página")
     anios = sorted(set(por_anio) | set(estr_anio) | set(sin_pos) | set(excl_conj) | set(excl_pag))
     def r4(x): return round(x, 4) if x is not None else ""
@@ -189,14 +205,16 @@ def main():
             if meta: fh.write(f"# {meta}\n")
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     gen = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    meta = f"generado {gen} · {'κ del dataset (correcciones de B198 aplicadas)' if a.dataset else 'κ del parser (correcciones de B198 deshechas)'} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}"
+    meta = (f"generado {gen} · {'κ del dataset (correcciones de B198 aplicadas)' if a.dataset else 'κ del parser (correcciones de B198 deshechas)'} · parser v{parser}"
+            f" · fuente {'cache v03' if a.cache else 'tabla publicada ' + man[0]['archivo'] + ' sha256 ' + man[0]['sha256'][:12]} · kappa_sjconsulta v{__version__} · cruce_sjconsulta v{cx.__version__} · boot {a.boot} seed {a.seed}")
     esc("kappa_sjconsulta.csv", filas, meta)
     esc("kappa_sjconsulta_matriz.csv", matriz, meta)
     esc("kappa_sjconsulta_cobertura.csv", filas_cob, meta)
-    esc("sjconsulta_manifest.csv", man, f"generado {gen} · {len(archivos)} archivos de {cache.name}/ (datos locales, no versionados)")
-    if salida.resolve() == Path(OUT).resolve() and not a.dataset:
+    if a.cache:   # v0.6: el manifiesto describe el cache; con la tabla publicada su huella va en el encabezado
+        esc("sjconsulta_manifest.csv", man, f"generado {gen} · {fuente}")
+    if salida.resolve() == Path(OUT).resolve() and not a.dataset:   # v0.5 (H274)
         import kappas_vigentes; kappas_vigentes.anotar("kappa_sjconsulta.csv")
-    print(f"\nEscritos en {salida}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv · sjconsulta_manifest.csv")
+    print(f"\nEscritos en {salida}: kappa_sjconsulta.csv · kappa_sjconsulta_matriz.csv · kappa_sjconsulta_cobertura.csv" + (" · sjconsulta_manifest.csv" if a.cache else ""))
 
 if __name__ == "__main__":
     main()

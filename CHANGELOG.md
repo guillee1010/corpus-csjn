@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H269 (2026-12-28)
+
+- Los κ contra sjconsulta leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv` y se repiten desde un clon. Dan las mismas cuentas y el mismo κ que el cache; cambian los intervalos en el cuarto decimal y la inconstitucionalidad tiene n 5.244 (era 5.245).
+- `sjconsulta_publicada.py` 0.1 y `comparar_fuentes_sjconsulta.py` 0.1, nuevos. `kappa_sjconsulta.py` 0.5→0.6, `kappa_sjconsulta_posiciones.py` 0.4→0.5, `kappa_disposicion_via_sj.py` 0.4→0.5, `kappa_inconstitucionalidad.py` 0.3→0.4, `kappas_vigentes.py` 0.1→0.2. El cache sigue con `--cache` o `--sj`.
+- `CODEBOOK.md` 21.2→21.3 (§9.1). README y README de Dataverse al día. Los trece CSV no cambian.
+
 ## H273 (2026-12-28)
 
 - `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.

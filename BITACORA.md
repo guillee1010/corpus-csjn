@@ -22902,3 +22902,40 @@ Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcula
 - **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
 
 **Commits:** 1.
+
+## H269 — Los κ contra sjconsulta desde la tabla publicada (2026-12-28)
+
+**Objetivo:** mejora 10 de la auditoría del 27/12/2026. Los cuatro κ que leían el cache v03 del disco del operador (posiciones, posiciones por año, disposición y fondo, inconstitucionalidad) leen la tabla publicada `output/externos/csjn_sjconsulta_fallos.csv`, así cualquiera los repite desde un clon. La mejora 2, el recálculo con el parser 56.0 y el candado, entró antes como H274. El operador aprobó la propuesta.
+
+### H269-01 — La tabla publicada da lo mismo que el cache
+
+Se repitió cada κ desde la tabla con el parser vigente en la fecha de su publicación, en copias del repositorio en esos commits, y con el 56.0 contra lo que H274 calculó con el cache.
+
+- Posiciones, parser 47.15 (ff5bd6c): 2.491 fallos, 10.356 posiciones, 10.326 coinciden, κ 0,9891, igual que lo publicado. Con el 56.0: 2.492, 10.359, 10.324 y 0,9873, igual que H274.
+- Disposición, parser 49.0 (45c15c6): los dos archivos salen idénticos. Con el 56.0, iguales a los de H274 salvo el renglón de encabezado nuevo.
+- Inconstitucionalidad (e11ddbb y 56.0): mismo κ y mismas cuentas, con n 5.244 contra 5.245.
+- Brazo A de `kappa_sjconsulta_posiciones.py`: el `csjn_casos.csv` del commit de H221 (8185ef7) da las 194 filas de cambios publicadas con la v47.14 y el brazo A de H235 (2.478 fallos, κ 0,9598). Con el 56.0 el archivo de cambios sale igual al de H274.
+- Los intervalos cambian en el cuarto decimal (posiciones [0,9817; 0,9925] contra [0,9813; 0,9926] de H274) porque el bootstrap toma los fallos en otro orden.
+
+Dos diferencias, las dos de una sola página. En el cache los sumarios sin análisis no tienen id_fallo y quedaban en un solo grupo, que tomaba el tomo y la página de su primer sumario. Por eso en la cobertura un fallo de 2006-2014 pasa de `sj_sin_votos` a `sin_par_en_sj` y en inconstitucionalidad la tabla tiene un fallo menos.
+
+La columna `fallos_sj_misma_pagina` de la tabla cuenta también los sumarios sin análisis y daría 41 exclusiones en lugar de 21. Los κ cuentan solo las filas `fallo` de cada página, como el cache.
+
+### H269-02 — Los scripts
+
+- `sjconsulta_publicada.py` 0.1, nuevo: lectura de la tabla para los κ.
+- `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5 y `kappa_inconstitucionalidad.py` 0.4 leen la tabla por defecto. `kappa_sjconsulta.py` sigue leyendo el cache con `--cache` y los de disposición e inconstitucionalidad con `--sj`; el de posiciones lee solo la tabla. Todos escriben la versión del parser y la fuente en el encabezado de sus archivos, aceptan `--salida` y anotan la huella solo cuando escriben en `output/validacion/`.
+- `sjconsulta_manifest.csv` describe el cache y solo se reescribe con `--cache`. Con la tabla, su sha256 va en el encabezado de `kappa_sjconsulta.csv`.
+- `kappas_vigentes.py` 0.2: la huella de esos cuatro κ suma las columnas de la tabla que usan, y los comandos para recalcularlos ya no piden el cache.
+- `comparar_fuentes_sjconsulta.py` 0.1, nuevo: corre los κ con las dos fuentes en carpetas temporales y lista lo que difiere fuera de los intervalos. Se corre en el disco del operador, que tiene el cache.
+- La función kappa queda la de cada script; la pasa al módulo común quien hace la mejora 9.
+
+La brecha de la vía contra el análisis de SJ, que README y CODEBOOK daban como 187 fallos (H224), es hoy de 21 (20 extraordinarios y 1 ordinario).
+
+### H269 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Pendiente del operador:** correr `comparar_fuentes_sjconsulta.py` en su disco antes de fusionar.
+- **Versiones:** `kappa_sjconsulta.py` 0.6, `kappa_sjconsulta_posiciones.py` 0.5, `kappa_disposicion_via_sj.py` 0.5, `kappa_inconstitucionalidad.py` 0.4, `kappas_vigentes.py` 0.2, `sjconsulta_publicada.py` 0.1, `comparar_fuentes_sjconsulta.py` 0.1, CODEBOOK 21.3.
+
+**Commits:** 1.
