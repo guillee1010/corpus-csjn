@@ -57,6 +57,11 @@ Controles (todo tiene que dar IGUAL o 0 para que el resultado sea BIEN)
      cuatro archivos con el v03 original y con el limpio, salvo la línea de fecha y los sha256 del manifiesto.
      Se informa además si la corrida con el original coincide con lo publicado en output/validacion/.
 
+Sumarios repetidos (v0.10): los sumarios viejos sin mes en la fecha salen en cualquier mes que se pida y quedan en más
+de un archivo. En la tabla y en la cobertura cuenta solo la primera aparición, en el orden en que se leen los archivos;
+los controles 1 a 3 los siguen mirando todos. Cada repetición se compara con la primera (la fila que daría ese sumario
+solo) y sumarios_repetidos.csv dice si es igual. La suma de n_sumarios de la tabla tiene que dar los sumarios distintos.
+
 Uso, desde la raíz del repo:
   python scripts/validacion/sjconsulta_sin_funcionarios.py
   python scripts/validacion/sjconsulta_sin_funcionarios.py --sin-kappa          sin los controles 5 y 6
@@ -79,8 +84,8 @@ el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, p
 
 Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.9"  # M84: --medir-caratulas --ejemplos N muestra en pantalla, y en ningún archivo, N pares de ejemplo (pública e interna) por ruta y clase distinta de las carátulas del propio sumario, elegidos al azar con semilla fija (pedido del operador, para decidir qué carátula sale) // 0.8 M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
-import argparse, csv, json, re, shutil, subprocess, sys, time
+__version__ = "0.10"  # H282 (M84): un sumario que está en más de un archivo cuenta una sola vez en la tabla y en la cobertura; se compara cada repetición con la primera y se controla que la tabla sume los sumarios distintos // 0.9 M84: --medir-caratulas --ejemplos N muestra en pantalla, y en ningún archivo, N pares de ejemplo (pública e interna) por ruta y clase distinta de las carátulas del propio sumario, elegidos al azar con semilla fija (pedido del operador, para decidir qué carátula sale) // 0.8 M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+import argparse, csv, hashlib, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -227,7 +232,7 @@ def escribir_csv(ruta, filas):
     with Path(ruta).open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]), lineterminator="\n"); w.writeheader(); w.writerows(filas)
 
-VERSION_PARCIAL = "0.4"   # sube solo cuando cambia lo que se calcula por archivo (procesar_archivo y lo que llama)
+VERSION_PARCIAL = "0.10"   # sube solo cuando cambia lo que se calcula por archivo (procesar_archivo y lo que llama)
 RE_LARGO = re.compile(rb'"[A-Za-z0-9+/=\\]{%d,}"' % LARGO_MAX)
 
 def leer_crudo(ruta, entero):
@@ -321,12 +326,24 @@ def diferencias_tabla(filas_o, filas_l):
     return out
 
 
-def procesar_archivo(ruta, copia, entero):
+def huella(limpio):
+    """(v0.10) Resumen de lo que un sumario aporta a la tabla: su clave y la fila que daría él solo. No se compara el
+    registro crudo porque el sitio manda algunos objetos enteros la primera vez y después solo su id."""
+    sola = {}; tf.sumar(sola, limpio)
+    return hashlib.sha256(json.dumps(sorted((str(k), f) for k, f in sola.items()), ensure_ascii=False, sort_keys=True)
+                          .encode("utf-8")).hexdigest()[:16]
+
+def ya_contados(ids, vistos):
+    """(v0.10) Los sumarios de un archivo que ya estaban en un archivo anterior. De esto depende su resultado parcial."""
+    return sorted({i for i in ids if i is not None and i in vistos}, key=str)
+
+def procesar_archivo(ruta, copia, entero, vistos=frozenset()):
     """Controles 1 a 3 y las filas de la tabla (original y limpia) de UN archivo crudo. Si `copia`, graba ahí la copia
-    limpia. Devuelve el resultado parcial, que se puede grabar como JSON."""
+    limpia. Los sumarios de `vistos` (los de los archivos anteriores) pasan los controles y no suman a la tabla.
+    Devuelve el resultado parcial, que se puede grabar como JSON."""
     regs, omitidos, peso = leer_crudo(ruta, entero)
     falta, distinto, claves, valores, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter()
-    filas_o, filas_l, limpios, difs = {}, {}, [], []
+    filas_o, filas_l, limpios, difs, huellas, aca = {}, {}, [], [], [], set()
     for reg in regs:
         limpio = limpiar_crudo(reg)
         if copia: limpios.append(limpio)
@@ -338,10 +355,13 @@ def procesar_archivo(ruta, copia, entero):
                 aplanar_dif[k] += 1
                 difs += [fila_diferencia("aplanar", ruta.name, reg.get("id_sumario"), r, x, y)
                          for r, x, y in hojas_distintas(a[k], b.get(k, NO_ESTA), k)]
-        tf.sumar(filas_o, reg); tf.sumar(filas_l, limpio)
+        i = reg.get("id_sumario"); huellas.append(huella(limpio))
+        if i is not None and (i in vistos or i in aca): continue
+        aca.add(i); tf.sumar(filas_o, reg); tf.sumar(filas_l, limpio)
     if copia: cx.grabar(copia, limpios, None)
     par = lambda c: [[*k, n] if isinstance(k, tuple) else [k, n] for k, n in c.items()]
     return {"firma": firma(ruta, entero), "sumarios": len(regs), "ids": [r.get("id_sumario") for r in regs],
+            "huellas": huellas, "ya_contados": ya_contados([r.get("id_sumario") for r in regs], vistos),
             "omitidos": omitidos, "omitidos_bytes": peso, "falta": par(falta), "distinto": par(distinto), "claves": par(claves),
             "valores": par(valores), "aplanar": par(aplanar_dif), "diferencias": difs,
             "filas_o": [[list(k), f] for k, f in filas_o.items()], "filas_l": [[list(k), f] for k, f in filas_l.items()]}
@@ -385,22 +405,25 @@ class Avance:
 
 def repetidos_donde(donde, revision, p):
     """(v0.6) Dónde están los sumarios que aparecen en más de un archivo: por par de carpetas y por año del mes de
-    cada aparición. Escribe revision/sumarios_repetidos.csv (id_sumario, veces, archivos). Solo números de sumario
-    y nombres de archivo, ningún dato de persona."""
+    cada aparición. Escribe revision/sumarios_repetidos.csv (id_sumario, veces, iguales, archivos). Solo números de
+    sumario y nombres de archivo, ningún dato de persona. (v0.10) `donde` trae también la huella de cada aparición:
+    `iguales` es 1 si todas aportan lo mismo a la tabla."""
     rep = {i: l for i, l in donde.items() if len(l) > 1}
     por_par, por_anio, mismo_mes = Counter(), Counter(), 0
     for l in rep.values():
-        por_par[" y ".join(sorted({c for c, _ in l}))] += 1
-        anios = sorted({m[:4] for _, m in l})
+        por_par[" y ".join(sorted({c for c, _, _ in l}))] += 1
+        anios = sorted({m[:4] for _, m, _ in l})
         por_anio[anios[0] if len(anios) == 1 else f"{anios[0]} a {anios[-1]}"] += 1
-        mismo_mes += len(set(l)) < len(l)
+        mismo_mes += len({(c, m) for c, m, _ in l}) < len(l)
     p(f"  sumarios repetidos {len(rep)} · por carpetas: {dict(por_par.most_common())}"
       f" · el mismo archivo más de una vez: {mismo_mes}")
     p(f"  por año del archivo (un año, o del primero al último): {dict(sorted(por_anio.items()))}")
+    distintas = sum(len({h for _, _, h in l}) > 1 for l in rep.values())
+    p(f"  repetidos que no aportan lo mismo en todas sus apariciones (queda la primera): {distintas}")
     with open(revision / "sumarios_repetidos.csv", "w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, lineterminator="\n"); w.writerow(["id_sumario", "veces", "archivos"])
+        w = csv.writer(fh, lineterminator="\n"); w.writerow(["id_sumario", "veces", "iguales", "archivos"])
         for i, l in sorted(rep.items(), key=lambda x: str(x[0])):
-            w.writerow([i, len(l), " | ".join(f"{c}/{m}" for c, m in l)])
+            w.writerow([i, len(l), int(len({h for _, _, h in l}) == 1), " | ".join(f"{c}/{m}" for c, m, _ in l)])
 
 def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     """Controles 1 a 4 sobre los crudos, la tabla limpia y la cobertura por año. Cada archivo deja su resultado en
@@ -412,7 +435,7 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     avance = Avance(sum(len(a) for _, a in lista), total)
     falta, distinto, claves, valores, aplanar_dif = Counter(), Counter(), Counter(), Counter(), Counter()
     filas_o, filas_l, ids, omitidos, peso, sumarios, reusados, difs = {}, {}, Counter(), 0, 0, 0, 0, []
-    donde = {}   # (v0.6) id_sumario -> [(carpeta, mes)], para ubicar los repetidos
+    donde = {}   # (v0.6) id_sumario -> [(carpeta, mes, huella)], para ubicar y comparar los repetidos
     for carpeta, archivos in lista:
         parcial = revision / "_parcial" / carpeta.name; parcial.mkdir(parents=True, exist_ok=True)
         if copiar: (destino / carpeta.name).mkdir(parents=True, exist_ok=True)
@@ -421,15 +444,15 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
             if guardado.exists():
                 try:
                     r = ds._json(guardado)
-                    if r.get("firma") != firma(ruta, copiar): r = None
-                except (ValueError, OSError): r = None
+                    if r.get("firma") != firma(ruta, copiar) or r["ya_contados"] != ya_contados(r["ids"], donde): r = None
+                except (ValueError, OSError, KeyError): r = None
             reusado = r is not None
             if r is None:
-                r = procesar_archivo(ruta, destino / carpeta.name / ruta.name if copiar else None, copiar)
+                r = procesar_archivo(ruta, destino / carpeta.name / ruta.name if copiar else None, copiar, donde)
                 cx.grabar(guardado, r, None)     # entero o nada: un corte no deja un parcial a medias
             reusados += reusado
             sumarios += r["sumarios"]; omitidos += r["omitidos"]; peso += r["omitidos_bytes"]; ids.update(r["ids"])
-            for i in r["ids"]: donde.setdefault(i, []).append((carpeta.name, mes))
+            for i, h in zip(r["ids"], r["huellas"]): donde.setdefault(i, []).append((carpeta.name, mes, h))
             falta.update(contador(r["falta"], 2)); distinto.update(contador(r["distinto"], 1))
             claves.update(contador(r["claves"], 1)); valores.update(contador(r["valores"], 2))
             aplanar_dif.update(contador(r["aplanar"], 1)); difs += r["diferencias"]
@@ -443,10 +466,12 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
     tf.terminar(filas_o); tf.terminar(filas_l)
     tf.cruzar(filas_o, casos); tf.cruzar(filas_l, casos)
 
-    repetidos = sum(n - 1 for n in ids.values() if n > 1)
+    repetidos = sum(n - 1 for i, n in ids.items() if i is not None and n > 1)
+    en_tabla = sum(f["n_sumarios"] for f in filas_l.values()); cierra = en_tabla == sumarios - repetidos
     p(f"  sumarios {sumarios} · en más de un archivo {repetidos} · filas de la tabla {len(filas_l)}"
       f" · archivos reusados de una corrida anterior {reusados}")
-    repetidos_donde(donde, revision, p)
+    p(f"  sumarios distintos {sumarios - repetidos} · sumarios contados en la tabla {en_tabla}: {'IGUAL' if cierra else 'DISTINTO'}")
+    repetidos_donde({i: l for i, l in donde.items() if i is not None}, revision, p)
     p(f"  PDF en base64 salteados al leer, en el original y en la copia por igual: {omitidos} ({peso / 1e9:.2f} GB)"
       + (" (con --copiar-crudos se leen enteros)" if not copiar else ""))
     otro = {k: n for k, n in falta.items() if k[1] not in CLASES_BIEN}
@@ -495,7 +520,7 @@ def procesar_crudos(carpetas, destino, revision, casos, copiar, desde_anio, p):
         for k in ("filas", "sumarios", "con_votos", "con_sentido", "con_secretaria", "con_voces_analisis"): c[k] += f[k]
     for d, c in dec.items():
         p(f"  {d}: {c['filas']} · {c['sumarios']} · {c['con_votos']} · {c['con_sentido']} · {c['con_secretaria']} · {c['con_voces_analisis']}")
-    return not otro and not distinto and not otras
+    return not otro and not distinto and not otras and cierra
 
 
 # ------------------------------------------------------------------------------------------- v03, κ y unir

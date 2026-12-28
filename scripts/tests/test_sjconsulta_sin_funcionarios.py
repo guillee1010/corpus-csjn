@@ -261,3 +261,51 @@ def test_ejemplos_solo_en_pantalla(tmp_path, monkeypatch, capsys):
     assert "interna: CARATULA INTERNA" in salida and "caratulaLex · distinta" in salida
     for f in (tmp_path / "rev").rglob("*"):
         if f.is_file(): assert "CARATULA INTERNA" not in f.read_text(encoding="utf-8")
+
+
+def _con_repetidos(tmp_path, monkeypatch):
+    """Dos sumarios viejos de dos fallos, en los archivos de enero y de febrero de 1864. En febrero uno es igual y el
+    otro trae otra página."""
+    v04, hist, v03 = _carpetas(tmp_path)
+    x, y = sin_analisis(21), sin_analisis(22)
+    for c, doc in ((x, 7021), (y, 7022)):                          # dos documentos: dos filas
+        c["fechaString"] = "1864"; c["documentoSumario"]["id"] = doc
+    otra = json.loads(json.dumps(y)); otra["pagina"] = 999
+    escribe = lambda mes, regs: (hist / f"sj_{mes}_crudo.json").write_text(json.dumps(ds.limpiar_pagina(regs), ensure_ascii=False), encoding="utf-8")
+    escribe("186401", [x, y]); escribe("186402", [x, otra])
+    monkeypatch.setattr(sys, "argv", ["x", "--crudos", str(v04), str(hist), "--v03", str(v03), "--destino",
+                                      str(tmp_path / "out"), "--revision", str(tmp_path / "rev"), "--sin-kappa"])
+    return hist
+
+
+def _historico(tmp_path):
+    return [f for f in csv.DictReader(open(tmp_path / "out" / "fallos_sjconsulta_historico.csv", encoding="utf-8")) if f["fecha"] == "1864"]
+
+
+def test_un_sumario_repetido_cuenta_una_vez(tmp_path, monkeypatch, capsys):
+    """(v0.10, M84) La tabla suma los sumarios distintos, queda la primera aparición y se avisa si otra no es igual."""
+    import tabla_fallos_sjconsulta as tf
+    hist = _con_repetidos(tmp_path, monkeypatch)
+    assert sf.main() == 0
+    salida = capsys.readouterr().out
+    assert "sumarios distintos 6 · sumarios contados en la tabla 6: IGUAL" in salida
+    assert "no aportan lo mismo en todas sus apariciones (queda la primera): 1" in salida
+    filas = _historico(tmp_path)
+    assert sum(int(f["n_sumarios"]) for f in filas) == 2 and "999" not in {f["pagina"] for f in filas}
+    cob = list(csv.DictReader(open(tmp_path / "out" / "cobertura_por_anio_historico.csv", encoding="utf-8")))
+    assert [f["sumarios"] for f in cob if f["anio"] == "1864"] == ["2"]
+    rep = {f["id_sumario"]: f for f in csv.DictReader(open(tmp_path / "rev" / "sumarios_repetidos.csv", encoding="utf-8"))}
+    assert (rep["21"]["iguales"], rep["22"]["iguales"]) == ("1", "0") and rep["21"]["archivos"] == "hist/186401 | hist/186402"
+    assert sum(f["n_sumarios"] for f in tf.armar(hist)[0].values()) == 3        # 1864 y el de 1950: igual en la otra vía
+
+
+def test_un_parcial_se_rehace_si_cambia_lo_ya_contado(tmp_path, monkeypatch, capsys):
+    """(v0.10) Lo que un archivo suma depende de los anteriores: si enero deja de traer un sumario, febrero se rehace."""
+    hist = _con_repetidos(tmp_path, monkeypatch)
+    assert sf.main() == 0 and sf.main() == 0
+    assert "archivos reusados de una corrida anterior 5" in capsys.readouterr().out
+    (hist / "sj_186401_crudo.json").unlink()
+    assert sf.main() == 0
+    salida = capsys.readouterr().out
+    assert "archivos reusados de una corrida anterior 3" in salida and "sumarios distintos 6 " in salida
+    assert "999" in {f["pagina"] for f in _historico(tmp_path)}

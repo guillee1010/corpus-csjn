@@ -46,7 +46,7 @@ AAAAMMDD), que se publica como día, sin convertir la hora.
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_fallos_sjconsulta.py [--cache DIR] [--casos CSV]
 """
-__version__ = "0.5"  # H266 (M84): las fechas de carga del análisis se leen como AAAAMMDDHHMM o AAAAMMDD, que es como las manda el sitio (antes, como milisegundos: daban todas 1976 o 1970); un número con otra forma frena // 0.4 M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
+__version__ = "0.6"  # H282 (M84): un sumario que está en más de un archivo cuenta una sola vez, la primera // 0.5 H266 (M84): las fechas de carga del análisis se leen como AAAAMMDDHHMM o AAAAMMDD, que es como las manda el sitio (antes, como milisegundos: daban todas 1976 o 1970); un número con otra forma frena // 0.4 M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
 import argparse, csv, json, sys
 from collections import Counter
 from datetime import datetime
@@ -226,12 +226,15 @@ def terminar(filas):
     return filas
 
 def armar(cache):
-    """{clave de fila: fila} recorriendo la carpeta mes por mes."""
-    filas = {}
+    """{clave de fila: fila} recorriendo la carpeta mes por mes. (v0.6) Un sumario que está en más de un archivo (los
+    que no tienen mes en la fecha salen en cualquier mes que se pida) se suma una sola vez."""
+    filas, vistos = {}, set()
     archivos = ds._archivos(cache, ds.SUFIJO)
     for mes, ruta in sorted(archivos.items()):
         for reg in ds._json(ruta):
-            sumar(filas, reg)
+            i = reg.get("id_sumario")
+            if i is not None and i in vistos: continue
+            vistos.add(i); sumar(filas, reg)
     return terminar(filas), len(archivos)
 
 def cruzar(filas, casos_csv):
