@@ -22573,3 +22573,40 @@ La revisión de H262 sobre el archivo histórico entero no encontró usuarios, m
 - **Versiones:** sin cambios de scripts. CODEBOOK 20.3.
 
 **Commits:** 1.
+
+## H264 — Validación ciega de M19 y M20 con una muestra fresca (2026-12-27)
+
+**Objetivo:** medir el error de `es_revision_fondo`, `disposicion`, `reenvia` y `parte_ganadora` sobre fallos que nunca se usaron para ajustar el programa (M19, M20).
+
+### H264-01 — Muestra y protocolo
+
+Decisión del operador, el 27/12/2026: probar una validación a ciegas con un modelo de lenguaje como segundo codificador automatizado, sin que dependa de una lectura suya a mano.
+
+- Marco: los 5.737 fallos del parser 55.1 menos la unión del frame M20 y del Marco A (308 casos, 303 de ellos hoy son fallos). Quedan 5.434.
+- Muestreo simple al azar, n = 380, semilla 20261228 (`sortear.py`). Se esperaban unas 200 revisiones de fondo por el 53,7% del agregado del programa, y salieron 204.
+- El texto de cada fallo sale del `.md` del tomo por las líneas de la localización, con margen (`paquetes.py`). Es la única salida del programa que se usó antes de codificar.
+- Protocolo y consigna registrados antes de codificar (`PROTOCOLO.md`, `CONSIGNA.md`), con las definiciones de `CODEBOOK_M20.md` y del CODEBOOK 20.3. Antes de codificar se vieron los κ agregados de M20, ningún valor por fallo.
+- Codificación en 10 lotes de 38 en paralelo, con la misma consigna y solo sus paquetes, el 27/12/2026 entre las 21:38 y las 21:42. Codificación congelada con su sha256 antes de abrir `csjn_casos_recursos.csv` (`CONGELADO.txt`).
+
+### H264-02 — Resultado
+
+κ contra el parser 55.1 (`comparar.py`, bootstrap 5.000, semilla 42):
+
+- `es_revision_fondo`: 0,910 [0,867–0,947], n 380, 17 desacuerdos. Con el criterio del gold M20 (toda originaria = no), 0,916.
+- `disposicion`: 0,932 [0,885–0,970], n 193 de fondo en los dos, 9 desacuerdos.
+- `reenvia`: 0,915 [0,853–0,968], n 193, 8 desacuerdos.
+- `parte_ganadora` binaria: 0,982 [0,938–1,000], n 173, 1 desacuerdo. Al colapsar a binario queda pegada al verbo.
+- Sin los 115 fallos de la muestra que aparecen en otras lecturas del repo, los valores casi no cambian.
+
+Relectura de los 35 desacuerdos ya viendo el programa, sin cambiar el código ciego (`adjudicacion_n380.csv`): 18 del programa, 2 del codificador y 15 de frontera o de criterio. Los errores del programa que se repiten van a deuda nueva: B219 (reposiciones y nulidades de la concesión como fondo, 5), B220 (deja sin efecto y devuélvase sin reenvío, 4), B221 (originarias de fondo con `disposicion = no_fondo`, 3) y B222 (revoca y rechaza la demanda del recurrente, 1). La muestra no se usa para ajustar el programa.
+
+Límites declarados: el codificador es un modelo de lenguaje parecido al que ayudó a escribir el programa y sus errores pueden coincidir; no hay lectura humana de esta muestra; `nulidad` y `modifica` no se pueden validar con este n.
+
+### H264 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** M19 y M20 con la muestra fresca; M20 pasa a parcial. Nuevas B219, B220, B221 y B222.
+- **Archivos:** `estadisticas/validacion/fresca_n380/` (protocolo, consigna, resultados, muestra, codificación ciega, κ, desacuerdos, adjudicación y los tres scripts).
+- **Versiones:** sin cambios de scripts del pipeline. CODEBOOK 20.3 sin cambio.
+
+**Commits:** 1.

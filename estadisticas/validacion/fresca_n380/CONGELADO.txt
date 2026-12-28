@@ -1,0 +1,2 @@
+congelado 27/12/2026 21:42 sha256 8acfbde6380151fd94274c56206de2760f5dcab408532d2d585b8a6ddb20a7f0
+En el repo los CSV quedan con fin de línea LF; sha256 de codificacion_ciega_n380.csv con LF: 9aa4999c9dfc336aaa45bd8e1e2ae3aba342a51fbe02fcd6e784d676a411880d (mismo contenido).
