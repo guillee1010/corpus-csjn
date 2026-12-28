@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H275 (2026-12-28)
+
+- `parser.py` 56.0→56.1 (B223): los renglones del título de un voto no se anclan como firma. Eran 860 títulos en 736 fallos, y en 43 el texto entero del voto quedaba en zona firma. Sale la guarda `_pegada_a_titulo` de la v56.0.
+- `csjn_casos_zonas.csv`: 138.971→138.120 filas; 4.853 renglones pasan de firma a voto_separado en 736 fallos. Los otros doce CSV, sin cambio.
+- `CODEBOOK.md` 21.2→21.3: zona `firma` y límite conocido 7. README y tablas de `_meta/documentacion/` al día.
+- Deuda: B223 parcial con la causa corregida, nueva B225 ("Considerando que:" no se lee como comienzo del considerando, 22 fallos).
+
 ## H273 (2026-12-28)
 
 - `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
