@@ -37,7 +37,7 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
-- **Zonas de texto:** 138.971
+- **Zonas de texto:** 138.120
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.174
 - **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H270 sobre el dataset de parser v57.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
@@ -196,7 +196,7 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.971)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.120)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
 │   │   ├── csjn_casos_normas.csv      ← normas citadas (15.174, extractor)
