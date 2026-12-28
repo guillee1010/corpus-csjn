@@ -22610,3 +22610,16 @@ Límites declarados: el codificador es un modelo de lenguaje parecido al que ayu
 - **Versiones:** sin cambios de scripts del pipeline. CODEBOOK 20.3 sin cambio.
 
 **Commits:** 1.
+
+## H264 — Adenda: B219 a B222 medidas en el corpus (2026-12-27)
+
+Pedido del operador después de fusionar H264: medir en todo el corpus cuántos fallos tiene cada deuda nueva. Búsqueda en el considerando y el dispositivo y lectura de cada candidato, sobre el parser 55.1. Casos en `estadisticas/validacion/fresca_n380/medicion_corpus_B219_B222.csv`.
+
+- B219: al menos 15 fallos (13 reposiciones o recursos contra resoluciones de la Corte o del secretario y 2 nulidades del auto de concesión). La búsqueda de la concesión es floja.
+- B220: unos 59 fallos (29 con orden de volver para algo concreto, 22 que dejan sin efecto o anulan y dicen solo "devuélvase" y 8 que remiten para que siga el trámite). De los 85 candidatos con "devuélvase", en 34 la Corte resuelve ella misma.
+- B221: 17 fallos exactos, todos originarios que deciden la demanda.
+- B222: 3 fallos seguros entre los 58 que revocan y rechazan la demanda, más 2 con recursos de las dos partes.
+
+Sin cambios en los datos ni en los scripts.
+
+**Commits:** 1.
