@@ -94,3 +94,5 @@ CODEBOOK.md,parser,56.0,"since parser v56.0 (H267, B214), at the first line",des
 CODEBOOK.md,parser,56.0,"(B214, B155; parser v56.0, H267)",límite conocido sobre la frontera del pie (H267)
 CODEBOOK.md,parser,56.0,at parser v56.0 four rows,filas de tipo_voto_sep que cambiaron en la 56.0 (H267)
 CODEBOOK.md,parser,56.0,left the list at parser v56.0,cuándo 348_p1553 salió de la lista (H267)
+CODEBOOK.md,parser,56.0,Figures as of parser v56.0 (H274,versión con que se recalcularon los κ contra sjconsulta; date_iso de la 57.0 no toca sus columnas (H270)
+CODEBOOK.md,parser,56.0,recomputed on parser v56.0,nota de la versión 21.2 del CODEBOOK (H274)

@@ -7,6 +7,9 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.
 - Las otras 42 columnas de `csjn_casos.csv` y los otros doce CSV, idénticos. Golden y sello al día.
 - `CODEBOOK.md` 21.1→22.0 (§2, §3 y límite conocido 6). README y tablas de `_meta/documentacion/` al día. B034 suma la causa de sus 3 fechas vacías.
+## H273 (2026-12-28)
+
+- `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
 
 ## H266 (2026-12-28)
 

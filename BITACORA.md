@@ -22849,6 +22849,58 @@ Que `generar_tablero_deuda.py` avise cuando una deuda tiene `magnitud_sesion` po
 
 **Commits:** 1.
 
+## H273 — derivar_dictamen limpia cada texto una sola vez (2026-12-28)
+
+**Objetivo:** la mejora 6 de la auditoría del 27/12 (commit c32b5df, parser v55.1), sobre el parser 56.0.
+
+### H273-01 — Medición
+
+La auditoría midió que `limpiar()` corre cuatro veces por fallo y que un tercio de las veces lo hace sobre un texto ya limpio. En el código, el considerando de cada fallo se limpiaba en `oraciones()`, en `palabras_propias()` llamada desde `leer_considerandos()` y otra vez en `palabras_propias()` llamada desde `usar()` cuando el dispositivo es de conformidad. La parte resolutiva y el dictamen se limpian una vez cada uno. En el clon de trabajo (cuatro núcleos, Python 3.13.18, pandas 3.0.5) `derivar_dictamen.py` 1.0 tardó 26,4 s.
+
+### H273-02 — Qué cambia
+
+- `derivar_dictamen.py` 1.0→1.1. `usar()` limpia el considerando una vez y les pasa el texto limpio a `leer_considerandos(limpio, propias)` y a `palabras_propias(limpio)`, y `leer_considerandos` a `oraciones(limpio)`. Ninguna regla cambia. Ningún otro script importa esas tres funciones (`derivar_inconstitucionalidad.py` importa solo `limpiar` y tiene su propia `oraciones`).
+- Se eligió pasar el texto limpio en vez de recordar el resultado de `limpiar()`, que fue lo que probó la auditoría, porque deja a la vista qué recibe cada función.
+
+### H273-03 — Resultado
+
+- De 26,4 s a entre 18,6 y 20,8 s en tres corridas.
+- `csjn_casos_dictamen.csv` byte por byte igual con el parser 55.1 y con el 56.0. `correr_pipeline.py --solo-derivers` dio [CLEAN] en los trece CSV. El sello cambia solo en la versión de `derivar_dictamen.py`.
+
+### H273 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV y el golden sin cambio.
+- **Versiones:** `derivar_dictamen.py` 1.1. README al día.
+- **Sello:** `_manifest.json` re-sellado a mano con `generar_manifiesto.py`, 76 artefactos [CLEAN].
+- **Deuda:** sin cambios.
+
+**Commits:** 1 (derivar_dictamen 1.1, sello, README, CHANGELOG y BITACORA).
+
+## H274 — Los κ contra sjconsulta, sobre el parser vigente (2026-12-28)
+
+**Objetivo:** mejora 2 de la auditoría del 27/12/2026. El κ de posiciones, el número principal de la validación, era el del parser v47.14. Volver a calcularlo y que no vuelva a quedar viejo sin aviso.
+
+### H274-01 — Recálculo
+
+Los cinco κ contra sjconsulta, con el parser 56.0 y el cache v03 sin la capa funcionarial. H262 probó que ese cache da lo mismo que el original, por eso `sjconsulta_manifest.csv` no cambia.
+
+- Posiciones, de 0,9891 a 0,9873 [0,9813; 0,9926], en 10.359 posiciones de 2.492 fallos. Modo estricto, 0,9845.
+- Disposición, de 0,9282 a 0,9322. Fondo, de 0,9388 a 0,9461. Vía contra `tipo_recurso`, de 0,6185 a 0,8406.
+- Vía, queja y originarias contra `csjn_casos_sjconsulta.csv` e inconstitucionalidad, iguales.
+
+La auditoría suponía que el de posiciones no iba a bajar. Bajó por cinco posiciones de dos fallos, 330_p2414 (Argibay y Zaffaroni) y 331_p549 (Highton de Nolasco, Maqueda y Petracchi). Remiten a su disidencia dentro del voto común y desde H252 el corpus los publica en disidencia (B179). sjconsulta los carga en la mayoría. Es una diferencia de criterio y queda dicha en el CODEBOOK. Los otros tres cambios (347_p520) coinciden con sjconsulta.
+
+### H274-02 — El candado
+
+`scripts/validacion/kappas_vigentes.py`, nuevo, es el candado `kappas` de `correr_candados.py` 0.11, que pasa a tener 16. Cada script de κ anota en `output/validacion/kappa_huellas.csv` la huella de las columnas del corpus que usó y la versión del parser. El candado falla si esas columnas cambiaron. La auditoría proponía comparar la versión del parser. Se compara el dato, porque con la versión cada cambio del parser obligaría a recalcular aunque no toque nada de lo que el κ mide.
+
+Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcular los de posiciones, disposición e inconstitucionalidad necesita el cache del operador.
+
+### H274 — Estado final
+
+- **Corpus:** los trece CSV, el golden y el manifiesto sin cambio.
+- **Versiones:** `kappa_sjconsulta.py` 0.5, `kappa_sjconsulta_posiciones.py` 0.4, `kappa_disposicion_via_sj.py` 0.4, `kappa_inconstitucionalidad.py` 0.3, `kappa_via_sjconsulta.py` 0.4, `correr_candados.py` 0.11, CODEBOOK 21.2.
+
 ## H270 — La fecha del fallo en AAAA-MM-DD (2026-12-28)
 
 **Objetivo:** mejora 11 de la auditoría del 27/12/2026. Una columna nueva con la fecha del fallo en formato AAAA-MM-DD, para ordenar y para las regresiones, sin tocar `date`, que guarda la fecha como está impresa.
