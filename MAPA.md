@@ -58,7 +58,8 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 - suplemento: `_meta/catalogo_suplemento_editorial.csv`, fe de erratas del catálogo (H189), con `--suplemento`.
 - tablas de jueces: `_meta/jueces/jueces_csjn.csv` (patrones de los jueces desde B153, H191, variantes que se leen solo en el
   encabezado del voto desde la v47.13, B188, y períodos de los titulares desde la v46.0, H243) y `_meta/jueces/is_full_bench_vacio.csv`
-  (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0). `parser.py` las lee
+  (fallos con `is_full_bench` vacío por adjudicación, B186, desde la v46.0) y `_meta/jueces/correcciones_posiciones.csv`
+  (posiciones que el tomo corrige contra la firma impresa, leídas una por una, B198, desde H244). `parser.py` las lee
   al importarse, sin argumento. Si falta alguna, frena.
 - vocabularios: `_meta/vocab_materia/` (`indice_normas`, `vocab_keywords`, `vocab_partes`,
   `vocab_objeto`, `vocab_coocurrencia`, `vocab_voces`, `vocab_terminos`, `vocab_originarias`), con `--vocab-dir`.
@@ -149,7 +150,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `construir_catalogo.py` | `corpus/*.md`, `_meta/catalogo_suplemento_editorial.csv` (`--suplemento`) | `catalogo.csv`, `secciones_indices.csv` | etapa |
 | `detectar_paginas.py` | `corpus/*.md`, `catalogo.csv` (obligatorio desde v1.02, argv) | `mapa_paginas.csv` + sidecars | etapa |
 | `cruzar_catalogo_y_mapa.py` | `catalogo.csv`, `mapa_paginas.csv`, `corpus/*.md`, `secciones_indices.csv` (los dos últimos opcionales, argv) | `fallos_localizados.csv` (+ `_huerfanos`, `_resumen`, `_log.txt`) | etapa |
-| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md`, `_meta/jueces/jueces_csjn.csv`, `_meta/jueces/is_full_bench_vacio.csv` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
+| `parser.py` | `fallos_localizados.csv`, `mapa_paginas.csv`, `corpus/*.md`, `_meta/jueces/jueces_csjn.csv`, `_meta/jueces/is_full_bench_vacio.csv`, `_meta/jueces/correcciones_posiciones.csv` | `csjn_casos`, `_textos`, `_votos`, `_zonas`, `_editorial` | etapa |
 | `extraer_epilogos.py` | `csjn_casos.csv`, `csjn_casos_zonas.csv`, `corpus/*.md` | `csjn_casos_epilogo.csv` | etapa |
 | `derivar_partes.py` | `csjn_casos.csv`, `csjn_casos_epilogo.csv` | `csjn_casos_partes.csv` | etapa |
 | `extraer_normas.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_votos.csv` (+ `_norm` importado de `derivar_materia`) | `csjn_casos_normas.csv` | etapa (M59, H209) |

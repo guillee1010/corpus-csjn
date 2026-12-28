@@ -2,6 +2,10 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H272 (2026-12-28)
+
+- `MAPA.md` nombra `_meta/jueces/correcciones_posiciones.csv` entre los insumos de `parser.py`. El encabezado de `kappa_confiabilidad.py` da el comando vigente. `scripts/auxiliares/README.md`, nuevo, con las herramientas de uso manual de esa carpeta. Sin cambio de datos.
+
 ## H275 (2026-12-28)
 
 - `parser.py` 56.0→56.1 (B223): los renglones del título de un voto no se anclan como firma. Eran 860 títulos en 736 fallos, y en 43 el texto entero del voto quedaba en zona firma. Sale la guarda `_pegada_a_titulo` de la v56.0.
