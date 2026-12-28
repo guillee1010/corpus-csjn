@@ -6,12 +6,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p19,Claudia Mathieu,,,,no,epilogo,epilogo:recurso
 329_p20,Ferrocarriles Metropolitanos S.A.,,,,no,epilogo,epilogo:recurso
 329_p28,Club de Estudiantes de La Plata,,,,no,caratula,caratula:recurso
-329_p40,,,,,,sin_epilogo,sin_zona
-329_p47,,,,,,sin_epilogo,sin_zona
-329_p49,,,,,,sin_epilogo,sin_zona
-329_p53,,,,,,sin_epilogo,sin_zona
-329_p59,,,,,,sin_epilogo,sin_zona
-329_p78,,,,,,sin_epilogo,sin_zona
+329_p40,,,,,,epilogo,sin_marcador_recurso
+329_p47,,,,,,epilogo,sin_marcador_recurso
+329_p49,,,,,,epilogo,sin_marcador_recurso
+329_p53,,,,,,epilogo,sin_marcador_recurso
+329_p59,,,,,,epilogo,sin_marcador_recurso
+329_p78,,,,,,epilogo,sin_marcador_recurso
 329_p80,,,,,,sin_epilogo,sin_zona
 329_p83,,,,,,sin_epilogo,sin_zona
 329_p85,,,,,,sin_epilogo,sin_zona
@@ -37,11 +37,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p187,Partido de la Revolución Democrática,penal,,,no,epilogo,epilogo:recurso
 329_p201,Administración Nacional de Medicamentos Alimentos y Tecnología Médica (A.N.M.A.T.),,,,no,epilogo,epilogo:recurso
 329_p206,Andrés Sanguinetti y Matías Sporleder,por_derecho_propio,,,no,epilogo,epilogo:recurso
-329_p212,,,,,,sin_epilogo,sin_zona
-329_p215,,,,,,sin_epilogo,sin_zona
+329_p212,,,,,,epilogo,sin_marcador_recurso
+329_p215,,,,,,epilogo,sin_marcador_recurso
 329_p218,,,,,,epilogo,sin_marcador_recurso
-329_p222,,,,,,sin_epilogo,sin_zona
-329_p224,,,,,,sin_epilogo,sin_zona
+329_p222,,,,,,epilogo,sin_marcador_recurso
+329_p224,,,,,,epilogo,sin_marcador_recurso
 329_p229,,,,,,sin_epilogo,sin_zona
 329_p231,,,,,,sin_epilogo,sin_zona
 329_p234,,,,,,sin_epilogo,sin_zona
@@ -64,8 +64,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p330,Juan Apkarian y Finap S.A.,,,,no,epilogo,epilogo:recurso
 329_p335,"Fibracentro S.A. e Hilandería Chilavert Comercial, Industrial, Financiera e Inmobiliaria Sociedad Anónima",demandada,,,no,epilogo,epilogo:recurso
 329_p342,Yacht Club Argentino,,,,no,epilogo,epilogo:recurso
-329_p349,,,,,,sin_epilogo,sin_zona
-329_p353,,,,,,sin_epilogo,sin_zona
+329_p349,,,,,,epilogo,sin_marcador_recurso
+329_p353,,,,,,epilogo,sin_marcador_recurso
 329_p358,,,,,,epilogo,sin_marcador_recurso
 329_p370,,,,,,sin_epilogo,sin_zona
 329_p373,,,,,,sin_epilogo,sin_zona
@@ -92,12 +92,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p518,Luis Alberto Reinoso,penal,,,no,epilogo,epilogo:recurso
 329_p526,Héctor Darío y Hugo Jacobo Schvartzman),penal,,,no,epilogo,epilogo:recurso
 329_p530,"Cámara Nº 1 de la Provincia de Mendoza, del imputado Rufino Ismael Salto",penal,,,no,epilogo,epilogo:recurso
-329_p537,,,,,,sin_epilogo,sin_zona
-329_p542,,,,,,sin_epilogo,sin_zona
-329_p545,,,,,,sin_epilogo,sin_zona
-329_p548,,,,,,sin_epilogo,sin_zona
+329_p537,,,,,,epilogo,sin_marcador_recurso
+329_p542,,,,,,epilogo,sin_marcador_recurso
+329_p545,,,,,,epilogo,sin_marcador_recurso
+329_p548,,,,,,epilogo,sin_marcador_recurso
 329_p551,,,,,,epilogo,sin_marcador_recurso
-329_p553,,,,,,sin_epilogo,sin_zona
+329_p553,,,,,,epilogo,sin_marcador_recurso
 329_p560,,,,,,epilogo,sin_marcador_recurso
 329_p565,,,,,,sin_epilogo,sin_zona
 329_p568,,,,,,sin_epilogo,sin_zona
@@ -106,8 +106,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p576,,,,,,sin_epilogo,sin_zona
 329_p584,Carlos D’Amore y otro,,Carlos D’Amore y otro,,no,epilogo,epilogo:recurso+traslado
 329_p595,Ente Nacional Regulador de la Electricidad de la Provincia de Santiago del Estero,,Transnoa S.A.,,no,epilogo,epilogo:recurso+traslado
-329_p617,,,,,,sin_epilogo,sin_zona
-329_p619,,,,,,sin_epilogo,sin_zona
+329_p617,,,,,,epilogo,sin_marcador_recurso
+329_p619,,,,,,epilogo,sin_marcador_recurso
 329_p620,Raúl Enrique Scheller,,,,no,epilogo,epilogo:recurso
 329_p622,,,,,,sin_epilogo,sin_zona
 329_p623,Administración Federal de Ingresos Públicos (demandada),demandada,,,no,caratula,caratula:recurso
@@ -127,22 +127,22 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p730,contador Osvaldo Juan Guistozzi,,,,no,epilogo,epilogo:recurso
 329_p734,Subterráneos de Buenos Aires Sociedad del Estado,demandada,,,no,epilogo,epilogo:recurso
 329_p741,Nicola Vidic y Mitrocarga S.A.,,,,no,epilogo,epilogo:recurso
-329_p743,,,,,,sin_epilogo,sin_zona
+329_p743,,,,,,epilogo,sin_marcador_recurso
 329_p752,,,,,,epilogo,sin_marcador_recurso
 329_p753,,,,,,sin_epilogo,sin_zona
 329_p755,,,,,,epilogo,sin_marcador_recurso
-329_p759,,,,,,sin_epilogo,sin_zona
+329_p759,,,,,,epilogo,sin_marcador_recurso
 329_p772,,,,,,epilogo,sin_marcador_recurso
-329_p776,,,,,,sin_epilogo,sin_zona
-329_p780,,,,,,sin_epilogo,sin_zona
-329_p783,,,,,,sin_epilogo,sin_zona
+329_p776,,,,,,epilogo,sin_marcador_recurso
+329_p780,,,,,,epilogo,sin_marcador_recurso
+329_p783,,,,,,epilogo,sin_marcador_recurso
 329_p789,,,,,,epilogo,sin_marcador_recurso
 329_p792,,,,,,epilogo,sin_marcador_recurso
-329_p803,,,,,,sin_epilogo,sin_zona
-329_p805,,,,,,sin_epilogo,sin_zona
+329_p803,,,,,,epilogo,sin_marcador_recurso
+329_p805,,,,,,epilogo,sin_marcador_recurso
 329_p809,,,,,,sin_epilogo,sin_zona
 329_p833,,,,,,epilogo,sin_marcador_recurso
-329_p838,,,,,,sin_epilogo,sin_zona
+329_p838,,,,,,epilogo,sin_marcador_recurso
 329_p840,,,,,,sin_epilogo,sin_zona
 329_p845,,,,,,sin_epilogo,sin_zona
 329_p847,,,,,,sin_epilogo,sin_zona
@@ -162,10 +162,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p909,Gustavo Damián Martínez,,,,no,epilogo,epilogo:recurso
 329_p926,José María Bacigalupo,,,,no,epilogo,epilogo:recurso
 329_p928,Y.P.F. S.A.,,,,no,epilogo,epilogo:recurso
-329_p937,,,,,,sin_epilogo,sin_zona
-329_p942,,,,,,sin_epilogo,sin_zona
+329_p937,,,,,,epilogo,sin_marcador_recurso
+329_p942,,,,,,epilogo,sin_marcador_recurso
 329_p951,,,,,,epilogo,sin_marcador_recurso
-329_p955,,,,,,sin_epilogo,sin_zona
+329_p955,,,,,,epilogo,sin_marcador_recurso
 329_p959,Ana Carolina Rodríguez,,,,no,epilogo,epilogo:recurso
 329_p963,Administración Federal de Ingresos Públicos – Dirección General Impositiva,,,,no,epilogo,epilogo:recurso
 329_p972,"presidente de Fexis S.A., Marcelo Marcarian",,presidente de la Comisión Nacional de Defensa de la Competencia Ismael F. G. Malis,,no,epilogo,epilogo:recurso+traslado
@@ -180,11 +180,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1007,Hugo Antonio Robles y otros,,,,no,epilogo,epilogo:recurso
 329_p1012,Juan Carlos Randazo,,,,no,epilogo,epilogo:recurso
 329_p1019,,,,,,sin_epilogo,sin_zona
-329_p1022,,,,,,sin_epilogo,sin_zona
+329_p1022,,,,,,epilogo,sin_marcador_recurso
 329_p1024,,,,,,sin_epilogo,sin_zona
 329_p1028,,,,,,sin_epilogo,sin_zona
 329_p1030,,,,,,sin_epilogo,sin_zona
-329_p1033,,,,,,sin_epilogo,sin_zona
+329_p1033,,,,,,epilogo,sin_marcador_recurso
 329_p1035,,,,,,sin_epilogo,sin_zona
 329_p1040,Lotería Nacional S.E.,demandada,Rubén Abel Gulle,actora,no,epilogo,epilogo:recurso+traslado
 329_p1045,AFIP – DGI,,Transportes y Construcciones y Sociedad Anónima de Obras y Emprendimientos Ambientales Venturino,,no,epilogo,epilogo:recurso+traslado
@@ -199,7 +199,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1224,,,,,,epilogo,sin_marcador_recurso
 329_p1226,,,,,,epilogo,sin_marcador_recurso
 329_p1236,,,,,,sin_epilogo,sin_zona
-329_p1241,,,,,,sin_epilogo,sin_zona
+329_p1241,,,,,,epilogo,sin_marcador_recurso
 329_p1243,,,,,,sin_epilogo,sin_zona
 329_p1245,,,,,,sin_epilogo,sin_zona
 329_p1301,Correo Andreani S.A.,,Ministerio del Trabajo,,no,epilogo,epilogo:recurso+traslado
@@ -209,8 +209,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1307,,,,,,sin_epilogo,sin_zona
 329_p1309,,,,,,sin_epilogo,sin_zona
 329_p1310,,,,,,sin_epilogo,sin_zona
-329_p1311,,,,,,sin_epilogo,sin_zona
-329_p1317,,,,,,sin_epilogo,sin_zona
+329_p1311,,,,,,epilogo,sin_marcador_recurso
+329_p1317,,,,,,epilogo,sin_marcador_recurso
 329_p1324,,,,,,sin_epilogo,sin_zona
 329_p1328,,,,,,sin_epilogo,sin_zona
 329_p1330,,,,,,sin_epilogo,sin_zona
@@ -246,7 +246,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1501,Roberto Tito Aguirre,actora,,,no,epilogo,epilogo:recurso
 329_p1506,Fisco Nacional – Dirección General Impositiva,,,,no,epilogo,epilogo:recurso
 329_p1514,Claudio Marcelo Gómez,penal,,,no,epilogo,epilogo:nombre_recurrente
-329_p1521,,,,,,sin_epilogo,sin_zona
+329_p1521,,,,,,epilogo,sin_marcador_recurso
 329_p1522,María Margarita Dialeva Naredo,,,,no,epilogo,epilogo:recurso
 329_p1538,Guillermo José González,,,,no,epilogo,epilogo:recurso
 329_p1539,Ciro Alberto Pistone,actora,,,no,epilogo,epilogo:recurso
@@ -254,7 +254,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1554,,,,,,epilogo,sin_marcador_recurso
 329_p1568,,,,,,epilogo,sin_marcador_recurso
 329_p1586,,,,,,epilogo,sin_marcador_recurso
-329_p1603,,,,,,sin_epilogo,sin_zona
+329_p1603,,,,,,epilogo,sin_marcador_recurso
 329_p1609,,,,,,sin_epilogo,sin_zona
 329_p1611,,,,,,sin_epilogo,sin_zona
 329_p1619,Rosa Eustaquia D’Urso de Richetto,,ANSeS,,no,epilogo,epilogo:recurso+traslado
@@ -268,13 +268,13 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1669,,,,,,sin_epilogo,sin_zona
 329_p1671,,,,,,sin_epilogo,sin_zona
 329_p1672,,,,,,sin_epilogo,sin_zona
-329_p1673,,,,,,sin_epilogo,sin_zona
-329_p1675,,,,,,sin_epilogo,sin_zona
-329_p1684,,,,,,sin_epilogo,sin_zona
+329_p1673,,,,,,epilogo,sin_marcador_recurso
+329_p1675,,,,,,epilogo,sin_marcador_recurso
+329_p1684,,,,,,epilogo,sin_marcador_recurso
 329_p1690,,,,,,sin_epilogo,sin_zona
 329_p1693,,,,,,sin_epilogo,sin_zona
-329_p1696,,,,,,sin_epilogo,sin_zona
-329_p1699,,,,,,sin_epilogo,sin_zona
+329_p1696,,,,,,epilogo,sin_marcador_recurso
+329_p1699,,,,,,epilogo,sin_marcador_recurso
 329_p1703,Estado Nacional (Secretaría de Desarrollo Social de la Presidencia de la Nación),actora,Estado Nacional (Secretaría de Desarrollo Social de la Presidencia de la Nación),actora,si,epilogo,epilogo:recurso+traslado
 329_p1714,Banco Central de la República Argentina,,actora,actora,no,epilogo,epilogo:recurso+traslado
 329_p1715,La Caja Nacional de Ahorro y Seguro,demandada,perito Lic. en Seguros Jorge V. M. Oriol,,no,epilogo,epilogo:recurso+traslado
@@ -291,14 +291,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p1821,Rolando Omar Treyer,penal,,,no,epilogo,epilogo:recurso
 329_p1826,Antonio Gustavo Gómez,penal,,,no,epilogo,epilogo:recurso
 329_p1831,,,,,,epilogo,sin_marcador_recurso
-329_p1834,,,,,,sin_epilogo,sin_zona
-329_p1836,,,,,,sin_epilogo,sin_zona
-329_p1839,,,,,,sin_epilogo,sin_zona
-329_p1843,,,,,,sin_epilogo,sin_zona
-329_p1847,,,,,,sin_epilogo,sin_zona
-329_p1853,,,,,,sin_epilogo,sin_zona
+329_p1834,,,,,,epilogo,sin_marcador_recurso
+329_p1836,,,,,,epilogo,sin_marcador_recurso
+329_p1839,,,,,,epilogo,sin_marcador_recurso
+329_p1843,,,,,,epilogo,sin_marcador_recurso
+329_p1847,,,,,,epilogo,sin_marcador_recurso
+329_p1853,,,,,,epilogo,sin_marcador_recurso
 329_p1857,,,,,,epilogo,sin_marcador_recurso
-329_p1859,,,,,,sin_epilogo,sin_zona
+329_p1859,,,,,,epilogo,sin_marcador_recurso
 329_p1862,,,,,,epilogo,sin_marcador_recurso
 329_p1875,,,,,,epilogo,sin_marcador_recurso
 329_p1881,,,,,,sin_epilogo,sin_zona
@@ -337,14 +337,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2064,,,,,,sin_epilogo,sin_zona
 329_p2065,,,,,,sin_epilogo,sin_zona
 329_p2067,,,,,,sin_epilogo,sin_zona
-329_p2069,,,,,,sin_epilogo,sin_zona
-329_p2080,,,,,,sin_epilogo,sin_zona
-329_p2085,,,,,,sin_epilogo,sin_zona
+329_p2069,,,,,,epilogo,sin_marcador_recurso
+329_p2080,,,,,,epilogo,sin_marcador_recurso
+329_p2085,,,,,,epilogo,sin_marcador_recurso
 329_p2088,,,,,,sin_epilogo,sin_zona
 329_p2105,,,,,,epilogo,sin_marcador_recurso
 329_p2111,,,,,,epilogo,sin_marcador_recurso
-329_p2115,,,,,,sin_epilogo,sin_zona
-329_p2121,,,,,,sin_epilogo,sin_zona
+329_p2115,,,,,,epilogo,sin_marcador_recurso
+329_p2121,,,,,,epilogo,sin_marcador_recurso
 329_p2125,,,,,,epilogo,sin_marcador_recurso
 329_p2130,,,,,,sin_epilogo,sin_zona
 329_p2133,,,,,,sin_epilogo,sin_zona
@@ -375,8 +375,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2221,imputado Omar Emir Chabán,penal,,,no,epilogo,epilogo:recurso
 329_p2223,"Nélida del Carmen Pizarro de Fidalgo, Daniel Tarnopolsky, Angélica Paula Sosa de Mignone, Sara y Mauricio Brodsky, Gladys y Angel Lepiscopo y León Ferrari del Pardo, Marina Girondo y Horacio Verbitsky",,,,no,epilogo,epilogo:recurso
 329_p2224,Estado Nacional (Ministerio de Economía y Producción),,,,no,epilogo,epilogo:recurso
-329_p2226,,,,,,sin_epilogo,sin_zona
-329_p2231,,,,,,sin_epilogo,sin_zona
+329_p2226,,,,,,epilogo,sin_marcador_recurso
+329_p2231,,,,,,epilogo,sin_marcador_recurso
 329_p2240,,,,,,epilogo,sin_marcador_recurso
 329_p2244,,,,,,sin_epilogo,sin_zona
 329_p2248,,,,,,sin_epilogo,sin_zona
@@ -393,7 +393,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2293,,,,,,sin_epilogo,sin_zona
 329_p2296,,,,,,epilogo,sin_marcador_recurso
 329_p2312,,,,,,epilogo,sin_marcador_recurso
-329_p2314,,,,,,sin_epilogo,sin_zona
+329_p2314,,,,,,epilogo,sin_marcador_recurso
 329_p2316,,,,,,epilogo,sin_marcador_recurso
 329_p2342,,,,,,sin_epilogo,sin_zona
 329_p2344,,,,,,sin_epilogo,sin_zona
@@ -401,7 +401,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2351,Luis Juan Bartolomé Clara,,Estado Nacional,,no,epilogo,epilogo:recurso+traslado
 329_p2355,,,,,,sin_epilogo,sin_zona
 329_p2356,,,,,,epilogo,sin_marcador_recurso
-329_p2358,,,,,,sin_epilogo,sin_zona
+329_p2358,,,,,,epilogo,sin_marcador_recurso
 329_p2361,Olga Arrabal de Canals y otros,,Olga Arrabal de Canals y otros,,si,epilogo,epilogo:recurso+traslado
 329_p2367,"Omar M. Antiñir, Néstor I. Antiñir, Miguel A. Parra Sánchez",penal,Ricardo J. Mendaña,mp_fiscal,no,epilogo,epilogo:recurso+traslado
 329_p2413,"Balbuena, Enrique y otra",actora,,,no,epilogo,epilogo:recurso+indice:nombre_rol
@@ -413,11 +413,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2450,Elida Corazza de Schiavo y Luis Horacio Schiavo (padres de la víctima Flavia Verónica Schiavo),querellante,,,no,epilogo,epilogo:recurso
 329_p2459,Albino José Stefanolo –,penal,,,no,epilogo,epilogo:recurso
 329_p2465,,,,,,epilogo,sin_marcador_recurso
-329_p2467,,,,,,sin_epilogo,sin_zona
-329_p2469,,,,,,sin_epilogo,sin_zona
+329_p2467,,,,,,epilogo,sin_marcador_recurso
+329_p2469,,,,,,epilogo,sin_marcador_recurso
 329_p2479,,,,,,epilogo,sin_marcador_recurso
 329_p2485,,,,,,epilogo,sin_marcador_recurso
-329_p2492,,,,,,sin_epilogo,sin_zona
+329_p2492,,,,,,epilogo,sin_marcador_recurso
 329_p2496,,,,,,sin_epilogo,sin_zona
 329_p2498,Argentino Edelmar Ibarra,,,,no,epilogo,epilogo:recurso
 329_p2503,ANSeS,,José Hugo Muraco,,no,epilogo,epilogo:recurso+traslado
@@ -452,29 +452,29 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2672,,,,,,sin_epilogo,sin_zona
 329_p2674,Eva Weihmann,,,,no,epilogo,epilogo:recurso
 329_p2680,,,,,,epilogo,sin_marcador_recurso
-329_p2684,,,,,,sin_epilogo,sin_zona
-329_p2688,,,,,,sin_epilogo,sin_zona
-329_p2714,,,,,,sin_epilogo,sin_zona
+329_p2684,,,,,,epilogo,sin_marcador_recurso
+329_p2688,,,,,,epilogo,sin_marcador_recurso
+329_p2714,,,,,,epilogo,sin_marcador_recurso
 329_p2719,,,,,,epilogo,sin_marcador_recurso
 329_p2726,,,,,,epilogo,sin_marcador_recurso
-329_p2729,,,,,,sin_epilogo,sin_zona
+329_p2729,,,,,,epilogo,sin_marcador_recurso
 329_p2731,,,,,,sin_epilogo,sin_zona
-329_p2733,,,,,,sin_epilogo,sin_zona
-329_p2735,,,,,,sin_epilogo,sin_zona
-329_p2737,,,,,,sin_epilogo,sin_zona
-329_p2745,,,,,,sin_epilogo,sin_zona
-329_p2754,,,,,,sin_epilogo,sin_zona
+329_p2733,,,,,,epilogo,sin_marcador_recurso
+329_p2735,,,,,,epilogo,sin_marcador_recurso
+329_p2737,,,,,,epilogo,sin_marcador_recurso
+329_p2745,,,,,,epilogo,sin_marcador_recurso
+329_p2754,,,,,,epilogo,sin_marcador_recurso
 329_p2757,,,,,,epilogo,sin_marcador_recurso
 329_p2759,,,,,,epilogo,sin_marcador_recurso
 329_p2761,,,,,,epilogo,sin_marcador_recurso
-329_p2764,,,,,,sin_epilogo,sin_zona
-329_p2779,,,,,,sin_epilogo,sin_zona
+329_p2764,,,,,,epilogo,sin_marcador_recurso
+329_p2779,,,,,,epilogo,sin_marcador_recurso
 329_p2781,,,,,,sin_epilogo,sin_zona
-329_p2784,,,,,,sin_epilogo,sin_zona
-329_p2787,,,,,,sin_epilogo,sin_zona
+329_p2784,,,,,,epilogo,sin_marcador_recurso
+329_p2787,,,,,,epilogo,sin_marcador_recurso
 329_p2790,,,,,,sin_epilogo,sin_zona
 329_p2793,,,,,,sin_epilogo,sin_zona
-329_p2796,,,,,,sin_epilogo,sin_zona
+329_p2796,,,,,,epilogo,sin_marcador_recurso
 329_p2800,,,,,,sin_epilogo,sin_zona
 329_p2802,,,,,,sin_epilogo,sin_zona
 329_p2805,,,,,,sin_epilogo,sin_zona
@@ -482,7 +482,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2810,,,,,,sin_epilogo,sin_zona
 329_p2815,,,,,,sin_epilogo,sin_zona
 329_p2817,,,,,,sin_epilogo,sin_zona
-329_p2819,,,,,,sin_epilogo,sin_zona
+329_p2819,,,,,,epilogo,sin_marcador_recurso
 329_p2823,,,,,,sin_epilogo,sin_zona
 329_p2825,"señor Brizuela, Jorge Medardo",,ANSeS,,no,epilogo,epilogo:recurso+traslado
 329_p2827,Oscar Bobadilla,,,,no,epilogo,epilogo:recurso
@@ -505,8 +505,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p2907,"Nilda Argentina Quartucci y por el Dr. Oscar Tolettini, por su propio derecho",,,,si,epilogo,epilogo:recurso
 329_p2908,Elba Lidia Zarazola,,,,no,epilogo,epilogo:recurso
 329_p2910,,,,,,epilogo,sin_marcador_recurso
-329_p2911,,,,,,sin_epilogo,sin_zona
-329_p2916,,,,,,sin_epilogo,sin_zona
+329_p2911,,,,,,epilogo,sin_marcador_recurso
+329_p2916,,,,,,epilogo,sin_marcador_recurso
 329_p2920,,,,,,sin_epilogo,sin_zona
 329_p2922,,,,,,sin_epilogo,sin_zona
 329_p2925,,,,,,sin_epilogo,sin_zona
@@ -533,8 +533,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3053,Estado Nacional,,,,no,epilogo,epilogo:recurso
 329_p3054,Trainmet Seguros Sociedad Anónima,,,,no,epilogo,epilogo:recurso
 329_p3059,herederos de Juan José Riera,,,,no,epilogo,epilogo:recurso
-329_p3065,,,,,,sin_epilogo,sin_zona
-329_p3074,,,,,,sin_epilogo,sin_zona
+329_p3065,,,,,,epilogo,sin_marcador_recurso
+329_p3074,,,,,,epilogo,sin_marcador_recurso
 329_p3082,,,,,,sin_epilogo,sin_zona
 329_p3087,,,,,,sin_epilogo,sin_zona
 329_p3089,Adolfo Valentín Badaro,,,,si,epilogo,epilogo:recurso
@@ -551,14 +551,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3139,Rodrigo David Velardez,penal,,,no,epilogo,epilogo:recurso
 329_p3148,Dr. Héctor P. Iribarne,,,,no,epilogo,epilogo:recurso
 329_p3162,,,,,,epilogo,sin_marcador_recurso
-329_p3165,,,,,,sin_epilogo,sin_zona
-329_p3168,,,,,,sin_epilogo,sin_zona
+329_p3165,,,,,,epilogo,sin_marcador_recurso
+329_p3168,,,,,,epilogo,sin_marcador_recurso
 329_p3176,,,,,,epilogo,sin_marcador_recurso
-329_p3184,,,,,,sin_epilogo,sin_zona
-329_p3190,,,,,,sin_epilogo,sin_zona
+329_p3184,,,,,,epilogo,sin_marcador_recurso
+329_p3190,,,,,,epilogo,sin_marcador_recurso
 329_p3196,,,,,,sin_epilogo,sin_zona
 329_p3198,,,,,,sin_epilogo,sin_zona
-329_p3201,,,,,,sin_epilogo,sin_zona
+329_p3201,,,,,,epilogo,sin_marcador_recurso
 329_p3203,Nélida Beatriz Capurro,,,,no,epilogo,epilogo:recurso
 329_p3207,María Luján Durante de Mondot,,,,no,epilogo,epilogo:recurso
 329_p3211,Felipe José Monzo,,,,si,epilogo,epilogo:recurso
@@ -602,7 +602,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3593,Carmen Fontán y otros,,Sindicato de Luz y Fuerza de Tucumán,,no,epilogo,epilogo:recurso+traslado
 329_p3600,el,penal,,,no,epilogo,epilogo:recurso
 329_p3611,"M. Dodero Compañía General de Servicios Sociedad Anónima, Miguel Dodero, Carlos Alberto Montero y Fernando Gabriel Montero",,Juan Carlos Lopresti,,no,epilogo,epilogo:recurso+traslado
-329_p3616,,,,,,sin_epilogo,sin_zona
+329_p3616,,,,,,epilogo,sin_marcador_recurso
 329_p3617,Oscar Spinosa Melo,,Ministerio de Relaciones Exteriores,,no,epilogo,epilogo:recurso+traslado
 329_p3644,el,demandada,,,no,epilogo,epilogo:recurso
 329_p3649,"Marta Isabel Becerini, Gustavo Marcelo Bravo y Daniel Alfredo Bravo",,,,no,caratula,caratula:recurso
@@ -617,10 +617,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3764,Juan Carlos Rodríguez Martorelli,codemandada,,,no,epilogo,epilogo:recurso
 329_p3775,"Oscar Federico Spinosa Melo, Ignacio Pío y Nicolás Jacinto Spinosa Reyes",,,,no,epilogo,epilogo:recurso
 329_p3800,Universidad Nacional del Nordeste,actora,,,no,epilogo,epilogo:recurso
-329_p3806,,,,,,sin_epilogo,sin_zona
+329_p3806,,,,,,epilogo,sin_marcador_recurso
 329_p3834,,,,,,epilogo,sin_marcador_recurso
-329_p3839,,,,,,sin_epilogo,sin_zona
-329_p3843,,,,,,sin_epilogo,sin_zona
+329_p3839,,,,,,epilogo,sin_marcador_recurso
+329_p3843,,,,,,epilogo,sin_marcador_recurso
 329_p3846,,,,,,sin_epilogo,sin_zona
 329_p3848,Benigna Antonia Ferreiro;,,,,no,epilogo,epilogo:recurso
 329_p3851,Aurelio Eduardo Damelio,,,,no,epilogo,epilogo:recurso
@@ -628,18 +628,18 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p3863,,,,,,epilogo,sin_marcador_recurso
 329_p3869,,,,,,sin_epilogo,sin_zona
 329_p3871,Raquel Grinboim,,,,no,epilogo,epilogo:recurso
-329_p3872,,,,,,sin_epilogo,sin_zona
+329_p3872,,,,,,epilogo,sin_marcador_recurso
 329_p3879,,,,,,epilogo,sin_marcador_recurso
 329_p3884,,,,,,epilogo,sin_marcador_recurso
-329_p3890,,,,,,sin_epilogo,sin_zona
-329_p3894,,,,,,sin_epilogo,sin_zona
+329_p3890,,,,,,epilogo,sin_marcador_recurso
+329_p3894,,,,,,epilogo,sin_marcador_recurso
 329_p3905,,,,,,sin_epilogo,sin_zona
 329_p3908,,,,,,sin_epilogo,sin_zona
 329_p3910,,,,,,sin_epilogo,sin_zona
 329_p3912,,,,,,sin_epilogo,sin_zona
 329_p3914,,,,,,sin_epilogo,sin_zona
 329_p3917,,,,,,sin_epilogo,sin_zona
-329_p3925,,,,,,sin_epilogo,sin_zona
+329_p3925,,,,,,epilogo,sin_marcador_recurso
 329_p3928,,,,,,sin_epilogo,sin_zona
 329_p3931,,,,,,sin_epilogo,sin_zona
 329_p3932,,,,,,sin_epilogo,sin_zona
@@ -679,19 +679,19 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4134,Productos e Insumos de Fitness S.A. y Braxton International Corp. con el patrocinio letrado de los Dres. Martín Oyhanarte y Martín Oyhanarte (h),,,,no,epilogo,epilogo:recurso
 329_p4135,E.N.Tel,,,,no,epilogo,epilogo:recurso
 329_p4140,"demandada, ENCOTeSA (Empresa Nacional de Correos y Telégrafos S.A.), en su carácter de apoderada",demandada,,,no,epilogo,epilogo:recurso
-329_p4147,,,,,,sin_epilogo,sin_zona
+329_p4147,,,,,,epilogo,sin_marcador_recurso
 329_p4148,,,,,,sin_epilogo,sin_zona
-329_p4150,,,,,,sin_epilogo,sin_zona
-329_p4158,,,,,,sin_epilogo,sin_zona
-329_p4161,,,,,,sin_epilogo,sin_zona
-329_p4168,,,,,,sin_epilogo,sin_zona
-329_p4170,,,,,,sin_epilogo,sin_zona
+329_p4150,,,,,,epilogo,sin_marcador_recurso
+329_p4158,,,,,,epilogo,sin_marcador_recurso
+329_p4161,,,,,,epilogo,sin_marcador_recurso
+329_p4168,,,,,,epilogo,sin_marcador_recurso
+329_p4170,,,,,,epilogo,sin_marcador_recurso
 329_p4172,,,,,,epilogo,sin_marcador_recurso
 329_p4176,,,,,,epilogo,sin_marcador_recurso
 329_p4178,,,,,,sin_epilogo,sin_zona
 329_p4181,,,,,,sin_epilogo,sin_zona
 329_p4184,,,,,,sin_epilogo,sin_zona
-329_p4187,,,,,,sin_epilogo,sin_zona
+329_p4187,,,,,,epilogo,sin_marcador_recurso
 329_p4190,,,,,,sin_epilogo,sin_zona
 329_p4194,,,,,,sin_epilogo,sin_zona
 329_p4196,,,,,,sin_epilogo,sin_zona
@@ -709,7 +709,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4245,Héctor Enrique Ríos,penal,,,no,caratula,caratula:recurso
 329_p4248,"Carlos Schenone, por derecho propio",,,,no,epilogo,epilogo:recurso
 329_p4255,,,,,,epilogo,sin_marcador_recurso
-329_p4259,,,,,,sin_epilogo,sin_zona
+329_p4259,,,,,,epilogo,sin_marcador_recurso
 329_p4263,,,,,,epilogo,sin_marcador_recurso
 329_p4266,,,,,,epilogo,sin_marcador_recurso
 329_p4271,ANSeS,,,,no,epilogo,epilogo:recurso
@@ -732,19 +732,19 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4356,Patricia Rosalía Suárez,,,,no,epilogo,epilogo:recurso
 329_p4360,"Sindicato del Seguro de la República Argentina y la Obra Social de la Actividad del Seguro, Reaseguros, Capitalización y Ahorro y Préstamo para la Vivienda",,,,no,epilogo,epilogo:recurso
 329_p4369,,,,,,sin_epilogo,sin_zona
-329_p4370,,,,,,sin_epilogo,sin_zona
+329_p4370,,,,,,epilogo,sin_marcador_recurso
 329_p4372,,,,,,epilogo,sin_marcador_recurso
 329_p4375,,,,,,epilogo,sin_marcador_recurso
 329_p4379,,,,,,epilogo,sin_marcador_recurso
 329_p4383,,,,,,epilogo,sin_marcador_recurso
-329_p4385,,,,,,sin_epilogo,sin_zona
-329_p4390,,,,,,sin_epilogo,sin_zona
-329_p4394,,,,,,sin_epilogo,sin_zona
-329_p4396,,,,,,sin_epilogo,sin_zona
+329_p4385,,,,,,epilogo,sin_marcador_recurso
+329_p4390,,,,,,epilogo,sin_marcador_recurso
+329_p4394,,,,,,epilogo,sin_marcador_recurso
+329_p4396,,,,,,epilogo,sin_marcador_recurso
 329_p4403,,,,,,sin_epilogo,sin_zona
-329_p4406,,,,,,sin_epilogo,sin_zona
+329_p4406,,,,,,epilogo,sin_marcador_recurso
 329_p4409,,,,,,sin_epilogo,sin_zona
-329_p4412,,,,,,sin_epilogo,sin_zona
+329_p4412,,,,,,epilogo,sin_marcador_recurso
 329_p4414,,,,,,sin_epilogo,sin_zona
 329_p4416,,,,,,sin_epilogo,sin_zona
 329_p4418,,,,,,sin_epilogo,sin_zona
@@ -756,11 +756,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4438,Edesal S.A.,actora,,,no,epilogo,epilogo:recurso
 329_p4446,Abel Fleitas Ortiz de Rozas y Agustina Stabile,penal,,,no,epilogo,epilogo:recurso
 329_p4447,,,,,,sin_epilogo,sin_zona
-329_p4449,,,,,,sin_epilogo,sin_zona
-329_p4462,,,,,,sin_epilogo,sin_zona
-329_p4464,,,,,,sin_epilogo,sin_zona
-329_p4470,,,,,,sin_epilogo,sin_zona
-329_p4476,,,,,,sin_epilogo,sin_zona
+329_p4449,,,,,,epilogo,sin_marcador_recurso
+329_p4462,,,,,,epilogo,sin_marcador_recurso
+329_p4464,,,,,,epilogo,sin_marcador_recurso
+329_p4470,,,,,,epilogo,sin_marcador_recurso
+329_p4476,,,,,,epilogo,sin_marcador_recurso
 329_p4478,,,,,,sin_epilogo,sin_zona
 329_p4481,,,,,,sin_epilogo,sin_zona
 329_p4484,,,,,,sin_epilogo,sin_zona
@@ -807,11 +807,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4781,Marina Alejandra Canosa Liñeiro,,,,no,epilogo,epilogo:recurso
 329_p4783,R. A. T.,,,,no,epilogo,epilogo:nombre_recurrente
 329_p4789,,,,,,epilogo,sin_marcador_recurso
-329_p4804,,,,,,sin_epilogo,sin_zona
+329_p4804,,,,,,epilogo,sin_marcador_recurso
 329_p4808,,,,,,epilogo,sin_marcador_recurso
 329_p4811,,,,,,epilogo,sin_marcador_recurso
-329_p4815,,,,,,sin_epilogo,sin_zona
-329_p4817,,,,,,sin_epilogo,sin_zona
+329_p4815,,,,,,epilogo,sin_marcador_recurso
+329_p4817,,,,,,epilogo,sin_marcador_recurso
 329_p4822,,,,,,epilogo,sin_marcador_recurso
 329_p4826,,,,,,sin_epilogo,sin_zona
 329_p4829,,,,,,epilogo,sin_marcador_recurso
@@ -819,7 +819,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4843,,,,,,sin_epilogo,sin_zona
 329_p4845,,,,,,sin_epilogo,sin_zona
 329_p4848,,,,,,sin_epilogo,sin_zona
-329_p4851,,,,,,sin_epilogo,sin_zona
+329_p4851,,,,,,epilogo,sin_marcador_recurso
 329_p4855,,,,,,sin_epilogo,sin_zona
 329_p4857,Isabel Guadalupe Abero,,ANSeS,,no,epilogo,epilogo:recurso+traslado
 329_p4860,ANSeS,,María Estela Farías,,no,epilogo,epilogo:recurso+traslado
@@ -836,7 +836,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p4925,"Artemisi, Dante Leonardo",demandada,,,no,caratula,caratula:rol_causa
 329_p4928,La Colina S.A. y otros,demandada,,,no,epilogo,epilogo:recurso+indice:nombre_rol
 329_p4931,Romina Anahí Tejerina,,,,no,epilogo,epilogo:recurso
-329_p4944,,,,,,sin_epilogo,sin_zona
+329_p4944,,,,,,epilogo,sin_marcador_recurso
 329_p4979,,,,,,epilogo,sin_marcador_recurso
 329_p4981,,,,,,sin_epilogo,sin_zona
 329_p4983,,,,,,sin_epilogo,sin_zona
@@ -875,13 +875,13 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5139,"Daniel Ruiz y Myriam Adriana Molina, padre del menor M. R. M.",actora,,,no,epilogo,epilogo:recurso
 329_p5148,Toba S. A. Marítima Comercial y Financiera e Industrial,actora,,,no,epilogo,epilogo:recurso+indice:nombre_rol
 329_p5151,,,,,,epilogo,sin_marcador_recurso
-329_p5157,,,,,,sin_epilogo,sin_zona
+329_p5157,,,,,,epilogo,sin_marcador_recurso
 329_p5160,,,,,,sin_epilogo,sin_zona
-329_p5169,,,,,,sin_epilogo,sin_zona
+329_p5169,,,,,,epilogo,sin_marcador_recurso
 329_p5172,,,,,,epilogo,sin_marcador_recurso
 329_p5175,,,,,,epilogo,sin_marcador_recurso
-329_p5178,,,,,,sin_epilogo,sin_zona
-329_p5184,,,,,,sin_epilogo,sin_zona
+329_p5178,,,,,,epilogo,sin_marcador_recurso
+329_p5184,,,,,,epilogo,sin_marcador_recurso
 329_p5187,,,,,,sin_epilogo,sin_zona
 329_p5190,,,,,,sin_epilogo,sin_zona
 329_p5192,,,,,,sin_epilogo,sin_zona
@@ -903,9 +903,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5323,el,penal,,,no,epilogo,epilogo:recurso
 329_p5332,,,,,,sin_epilogo,sin_zona
 329_p5333,,,,,,epilogo,sin_marcador_recurso
-329_p5336,,,,,,sin_epilogo,sin_zona
+329_p5336,,,,,,epilogo,sin_marcador_recurso
 329_p5343,,,,,,epilogo,sin_marcador_recurso
-329_p5346,,,,,,sin_epilogo,sin_zona
+329_p5346,,,,,,epilogo,sin_marcador_recurso
 329_p5352,,,,,,epilogo,sin_marcador_recurso
 329_p5354,,,,,,sin_epilogo,sin_zona
 329_p5358,,,,,,sin_epilogo,sin_zona
@@ -927,7 +927,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5491,Héctor Patricio Salas,,,,no,epilogo,epilogo:recurso
 329_p5493,,,,,,sin_epilogo,sin_zona
 329_p5496,,,,,,sin_epilogo,sin_zona
-329_p5498,,,,,,sin_epilogo,sin_zona
+329_p5498,,,,,,epilogo,sin_marcador_recurso
 329_p5502,,,,,,epilogo,sin_marcador_recurso
 329_p5505,,,,,,sin_epilogo,sin_zona
 329_p5510,,,,,,sin_epilogo,sin_zona
@@ -939,7 +939,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5528,Ministerio del Interior,demandada,,,no,epilogo,epilogo:recurso+indice:nombre_rol
 329_p5531,Horacio José de Cristófaro,,,,no,epilogo,epilogo:recurso
 329_p5534,Estado Nacional,,,,no,epilogo,epilogo:recurso
-329_p5543,,,,,,sin_epilogo,sin_zona
+329_p5543,,,,,,epilogo,sin_marcador_recurso
 329_p5550,,,,,,sin_epilogo,sin_zona
 329_p5552,,,,,,sin_epilogo,sin_zona
 329_p5555,,,,,,sin_epilogo,sin_zona
@@ -967,8 +967,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5658,,,,,,sin_epilogo,sin_zona
 329_p5661,,,,,,epilogo,sin_marcador_recurso
 329_p5666,,,,,,epilogo,sin_marcador_recurso
-329_p5670,,,,,,sin_epilogo,sin_zona
-329_p5675,,,,,,sin_epilogo,sin_zona
+329_p5670,,,,,,epilogo,sin_marcador_recurso
+329_p5675,,,,,,epilogo,sin_marcador_recurso
 329_p5681,,,,,,sin_epilogo,sin_zona
 329_p5683,,,,,,sin_epilogo,sin_zona
 329_p5686,,,,,,sin_epilogo,sin_zona
@@ -980,7 +980,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5702,,,,,,sin_epilogo,sin_zona
 329_p5705,,,,,,sin_epilogo,sin_zona
 329_p5707,,,,,,sin_epilogo,sin_zona
-329_p5709,,,,,,sin_epilogo,sin_zona
+329_p5709,,,,,,epilogo,sin_marcador_recurso
 329_p5711,,,,,,sin_epilogo,sin_zona
 329_p5713,,,,,,sin_epilogo,sin_zona
 329_p5716,,,,,,sin_epilogo,sin_zona
@@ -1002,13 +1002,13 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p5776,Juan M. Romero Victorica,penal,,,no,epilogo,epilogo:recurso
 329_p5778,Estado Nacional,demandada,,,no,epilogo,epilogo:recurso
 329_p5789,Néstor Hugo Tabares y otros,,,,no,epilogo,epilogo:recurso
-329_p5791,,,,,,sin_epilogo,sin_zona
+329_p5791,,,,,,epilogo,sin_marcador_recurso
 329_p5793,,,,,,epilogo,sin_marcador_recurso
 329_p5798,,,,,,epilogo,sin_marcador_recurso
 329_p5809,,,,,,sin_epilogo,sin_zona
 329_p5814,,,,,,sin_epilogo,sin_zona
-329_p5826,,,,,,sin_epilogo,sin_zona
-329_p5829,,,,,,sin_epilogo,sin_zona
+329_p5826,,,,,,epilogo,sin_marcador_recurso
+329_p5829,,,,,,epilogo,sin_marcador_recurso
 329_p5836,,,,,,sin_epilogo,sin_zona
 329_p5837,,,,,,sin_epilogo,sin_zona
 329_p5839,,,,,,sin_epilogo,sin_zona
@@ -1047,13 +1047,13 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 329_p6019,Claudio Esteban Vega Giménez,penal,,,no,caratula,caratula:recurso
 329_p6030,,,,,,sin_epilogo,sin_zona
 329_p6032,,,,,,sin_epilogo,sin_zona
-329_p6033,,,,,,sin_epilogo,sin_zona
-329_p6038,,,,,,sin_epilogo,sin_zona
+329_p6033,,,,,,epilogo,sin_marcador_recurso
+329_p6038,,,,,,epilogo,sin_marcador_recurso
 329_p6042,,,,,,sin_epilogo,sin_zona
 329_p6044,,,,,,sin_epilogo,sin_zona
 329_p6047,,,,,,sin_epilogo,sin_zona
 329_p6050,,,,,,sin_epilogo,sin_zona
-329_p6053,,,,,,sin_epilogo,sin_zona
+329_p6053,,,,,,epilogo,sin_marcador_recurso
 329_p6056,,,,,,sin_epilogo,sin_zona
 329_p6058,,,,,,sin_epilogo,sin_zona
 329_p6060,,,,,,sin_epilogo,sin_zona
@@ -1067,7 +1067,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p5,Adidas Argentina S.A.,,,,no,epilogo,epilogo:recurso
 330_p16,concursada,,,,no,caratula,caratula:recurso
 330_p22,,,,,,sin_epilogo,sin_zona
-330_p24,,,,,,sin_epilogo,sin_zona
+330_p24,,,,,,epilogo,sin_marcador_recurso
 330_p26,,,,,,sin_epilogo,sin_zona
 330_p29,,,,,,sin_epilogo,sin_zona
 330_p32,,,,,,sin_epilogo,sin_zona
@@ -1089,11 +1089,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p85,Martín Schefer Lynch (Dra. Stella Maris Martínez,penal,,,no,epilogo,epilogo:recurso
 330_p88,Agustín Jorge Collantes y Raúl Rolando Romero Feris,,César Pedro Sotelo,penal,no,epilogo,epilogo:recurso+traslado
 330_p98,Municipalidad de General Pueyrredón,demandada,,,no,epilogo,epilogo:recurso
-330_p103,,,,,,sin_epilogo,sin_zona
+330_p103,,,,,,epilogo,sin_marcador_recurso
 330_p108,,,,,,epilogo,sin_marcador_recurso
-330_p111,,,,,,sin_epilogo,sin_zona
-330_p119,,,,,,sin_epilogo,sin_zona
-330_p120,,,,,,sin_epilogo,sin_zona
+330_p111,,,,,,epilogo,sin_marcador_recurso
+330_p119,,,,,,epilogo,sin_marcador_recurso
+330_p120,,,,,,epilogo,sin_marcador_recurso
 330_p124,,,,,,sin_epilogo,sin_zona
 330_p128,,,,,,sin_epilogo,sin_zona
 330_p130,Santos Castro,,,,no,epilogo,epilogo:recurso
@@ -1107,7 +1107,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p169,Estado Nacional – Ministerio de Economía y Producción,,,,no,caratula,caratula:recurso
 330_p170,,,,,,epilogo,sin_marcador_recurso
 330_p173,,,,,,epilogo,sin_marcador_recurso
-330_p178,,,,,,sin_epilogo,sin_zona
+330_p178,,,,,,epilogo,sin_marcador_recurso
 330_p182,,,,,,sin_epilogo,sin_zona
 330_p185,,,,,,sin_epilogo,sin_zona
 330_p187,,,,,,sin_epilogo,sin_zona
@@ -1130,10 +1130,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p235,,,,,,sin_epilogo,sin_zona
 330_p238,Alberto Fernando Esteban,,,,no,epilogo,epilogo:recurso
 330_p240,Mariano Gerpe,penal,,,no,epilogo,epilogo:recurso
-330_p243,,,,,,sin_epilogo,sin_zona
+330_p243,,,,,,epilogo,sin_marcador_recurso
 330_p246,,,,,,sin_epilogo,sin_zona
 330_p249,,,,,,sin_epilogo,sin_zona
-330_p251,,,,,,sin_epilogo,sin_zona
+330_p251,,,,,,epilogo,sin_marcador_recurso
 330_p261,Juan Carlos Cabrera,,,,no,epilogo,epilogo:recurso
 330_p284,Miguel Angel Osorio,mp_fiscal,,,no,epilogo,epilogo:recurso
 330_p287,,,,,,epilogo,sin_marcador_recurso
@@ -1168,12 +1168,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p519,Elvira Rosa Cervo,,,,no,caratula,caratula:recurso
 330_p520,"la apoderada del actor (Domingo Nazario Torea), Dra. María Isaura Marino",actora,,,no,epilogo,epilogo:recurso
 330_p524,Núñez y Cavanna S.A.,,,,no,epilogo,epilogo:recurso
-330_p529,,,,,,sin_epilogo,sin_zona
+330_p529,,,,,,epilogo,sin_marcador_recurso
 330_p530,,,,,,epilogo,sin_marcador_recurso
 330_p542,,,,,,epilogo,sin_marcador_recurso
 330_p547,,,,,,epilogo,sin_marcador_recurso
-330_p549,,,,,,sin_epilogo,sin_zona
-330_p555,,,,,,sin_epilogo,sin_zona
+330_p549,,,,,,epilogo,sin_marcador_recurso
+330_p555,,,,,,epilogo,sin_marcador_recurso
 330_p563,,,,,,sin_epilogo,sin_zona
 330_p607,,,,,,epilogo,sin_marcador_recurso
 330_p610,,,,,,epilogo,sin_marcador_recurso
@@ -1181,7 +1181,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p619,,,,,,epilogo,sin_marcador_recurso
 330_p623,,,,,,sin_epilogo,sin_zona
 330_p625,,,,,,sin_epilogo,sin_zona
-330_p628,,,,,,sin_epilogo,sin_zona
+330_p628,,,,,,epilogo,sin_marcador_recurso
 330_p631,,,,,,sin_epilogo,sin_zona
 330_p633,,,,,,sin_epilogo,sin_zona
 330_p635,,,,,,sin_epilogo,sin_zona
@@ -1200,16 +1200,16 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p745,,,,,,sin_epilogo,sin_zona
 330_p747,,,,,,epilogo,sin_marcador_recurso
 330_p748,,,,,,epilogo,sin_marcador_recurso
-330_p778,,,,,,sin_epilogo,sin_zona
+330_p778,,,,,,epilogo,sin_marcador_recurso
 330_p780,,,,,,epilogo,sin_marcador_recurso
 330_p785,,,,,,epilogo,sin_marcador_recurso
 330_p789,,,,,,sin_epilogo,sin_zona
-330_p798,,,,,,sin_epilogo,sin_zona
+330_p798,,,,,,epilogo,sin_marcador_recurso
 330_p801,,,,,,sin_epilogo,sin_zona
 330_p803,,,,,,sin_epilogo,sin_zona
 330_p807,,,,,,sin_epilogo,sin_zona
 330_p810,,,,,,sin_epilogo,sin_zona
-330_p811,,,,,,sin_epilogo,sin_zona
+330_p811,,,,,,epilogo,sin_marcador_recurso
 330_p816,,,,,,sin_epilogo,sin_zona
 330_p818,,,,,,sin_epilogo,sin_zona
 330_p822,Estado Nacional,,Susana María De Vega,,no,epilogo,epilogo:recurso+traslado
@@ -1244,8 +1244,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1094,Ramona del Carmen Fernández,,,,no,epilogo,epilogo:recurso
 330_p1095,Juan Carlos Aguirre y Juan Manuel Aguirre Taboada,penal,,,no,epilogo,epilogo:recurso
 330_p1100,,,,,,epilogo,sin_marcador_recurso
-330_p1103,,,,,,sin_epilogo,sin_zona
-330_p1110,,,,,,sin_epilogo,sin_zona
+330_p1103,,,,,,epilogo,sin_marcador_recurso
+330_p1110,,,,,,epilogo,sin_marcador_recurso
 330_p1114,,,,,,sin_epilogo,sin_zona
 330_p1135,,,,,,epilogo,sin_marcador_recurso
 330_p1158,,,,,,epilogo,sin_marcador_recurso
@@ -1273,7 +1273,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1250,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
 330_p1257,Gabriela Manrique,,,,no,epilogo,epilogo:recurso
 330_p1261,,,,,,epilogo,sin_marcador_recurso
-330_p1271,,,,,,sin_epilogo,sin_zona
+330_p1271,,,,,,epilogo,sin_marcador_recurso
 330_p1276,,,,,,epilogo,sin_marcador_recurso
 330_p1279,,,,,,epilogo,sin_marcador_recurso
 330_p1286,,,,,,sin_epilogo,sin_zona
@@ -1331,10 +1331,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1572,Lucrecia Beatriz Woodyatt Michel de Ulloa,,,,no,epilogo,epilogo:recurso
 330_p1578,la defensa de Fernando Daniel Vitabar Albornoz,,,,no,caratula,caratula:recurso
 330_p1580,"Carlos Francisco Zubiri, Mario José Castellucci y ‘Castellucci y Zubiri S.R.L.’",,,,no,caratula,caratula_via_letrado:recurso
-330_p1587,,,,,,sin_epilogo,sin_zona
+330_p1587,,,,,,epilogo,sin_marcador_recurso
 330_p1599,,,,,,sin_epilogo,sin_zona
 330_p1601,,,,,,sin_epilogo,sin_zona
-330_p1603,,,,,,sin_epilogo,sin_zona
+330_p1603,,,,,,epilogo,sin_marcador_recurso
 330_p1606,,,,,,sin_epilogo,sin_zona
 330_p1608,,,,,,sin_epilogo,sin_zona
 330_p1610,,,,,,sin_epilogo,sin_zona
@@ -1352,7 +1352,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1671,Celia Antinao,,Marcelo A. Di Cristófaro y otra,,no,epilogo,epilogo:recurso+traslado
 330_p1703,Silvia Beatriz Valicenti,,Banco Mercurio S.A.,,no,epilogo,epilogo:recurso+traslado
 330_p1708,Dirección Provincial de Vialidad,demandada,Dirección Provincial de Vialidad,demandada,si,epilogo,epilogo:recurso+traslado
-330_p1718,,,,,,sin_epilogo,sin_zona
+330_p1718,,,,,,epilogo,sin_marcador_recurso
 330_p1722,Federación Empresarios de Transporte Automotor de Pasajeros de Córdoba F.E.T.A.P.,actora,Ministerio de Trabajo y A.O.I.T.A.,,no,epilogo,epilogo:recurso+traslado+indice:nombre_rol
 330_p1733,Banco Bansud S.A.,,,,no,epilogo,epilogo:recurso
 330_p1740,"Martínez, Antonio L.",,la,demandada,no,epilogo,epilogo:recurso+traslado
@@ -1367,12 +1367,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1791,Minera El Desquite S.A.,penal,,,no,epilogo,epilogo:recurso
 330_p1802,,,,,,sin_epilogo,sin_zona
 330_p1804,,,,,,sin_epilogo,sin_zona
-330_p1807,,,,,,sin_epilogo,sin_zona
-330_p1814,,,,,,sin_epilogo,sin_zona
-330_p1817,,,,,,sin_epilogo,sin_zona
+330_p1807,,,,,,epilogo,sin_marcador_recurso
+330_p1814,,,,,,epilogo,sin_marcador_recurso
+330_p1817,,,,,,epilogo,sin_marcador_recurso
 330_p1820,,,,,,sin_epilogo,sin_zona
 330_p1823,,,,,,sin_epilogo,sin_zona
-330_p1827,,,,,,sin_epilogo,sin_zona
+330_p1827,,,,,,epilogo,sin_marcador_recurso
 330_p1829,,,,,,sin_epilogo,sin_zona
 330_p1832,,,,,,sin_epilogo,sin_zona
 330_p1836,,,,,,sin_epilogo,sin_zona
@@ -1387,7 +1387,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p1903,Jorge Raúl Insaurralde y otro,,,,no,epilogo,epilogo:recurso
 330_p1907,Mastellone Hermanos S.A.,,,,no,epilogo,epilogo:recurso
 330_p1910,Ernesto Ramos,actora,,,no,epilogo,epilogo:recurso
-330_p1915,,,,,,sin_epilogo,sin_zona
+330_p1915,,,,,,epilogo,sin_marcador_recurso
 330_p1918,,,,,,epilogo,sin_marcador_recurso
 330_p1925,,,,,,epilogo,sin_marcador_recurso
 330_p1927,,,,,,epilogo,sin_marcador_recurso
@@ -1405,7 +1405,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2033,Alfredo Mateo Palmer,,,,no,epilogo,epilogo:recurso
 330_p2040,Antonio Domingo Bussi,,,,no,epilogo,epilogo:recurso
 330_p2046,Antonio Domingo Bussi,,,,no,epilogo,epilogo:recurso
-330_p2047,,,,,,sin_epilogo,sin_zona
+330_p2047,,,,,,epilogo,sin_marcador_recurso
 330_p2049,,,,,,epilogo,sin_marcador_recurso
 330_p2059,,,,,,epilogo,sin_marcador_recurso
 330_p2061,,,,,,epilogo,sin_marcador_recurso
@@ -1438,7 +1438,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2249,Sanes S.A.,,Jor Corp S.A.,,no,epilogo,epilogo:recurso+traslado
 330_p2255,"Fisco Nacional, Administración Federal de Ingresos Públicos",demandada,,,no,epilogo,epilogo:recurso
 330_p2265,Yong Soo Kang,,,,no,epilogo,epilogo:recurso
-330_p2268,,,,,,sin_epilogo,sin_zona
+330_p2268,,,,,,epilogo,sin_marcador_recurso
 330_p2274,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
 330_p2277,"Carlos María Damel, abogado",penal,,,no,epilogo,epilogo:recurso
 330_p2284,Marcos Wernicke,por_derecho_propio,Marcos Wernicke,por_derecho_propio,no,epilogo,epilogo:recurso+traslado
@@ -1447,10 +1447,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2321,Cayetano Amarilla,,,,no,epilogo,epilogo:recurso
 330_p2323,BBVA Banco Francés S.A.,demandada,,,no,epilogo,epilogo:recurso
 330_p2327,Eduardo Emilio Romero,,,,no,epilogo,epilogo:recurso
-330_p2334,,,,,,sin_epilogo,sin_zona
+330_p2334,,,,,,epilogo,sin_marcador_recurso
 330_p2341,,,,,,sin_epilogo,sin_zona
 330_p2342,,,,,,sin_epilogo,sin_zona
-330_p2345,,,,,,sin_epilogo,sin_zona
+330_p2345,,,,,,epilogo,sin_marcador_recurso
 330_p2347,,,,,,sin_epilogo,sin_zona
 330_p2351,José Luís Peñalva Huanuco,,,,no,epilogo,epilogo:recurso
 330_p2361,"Carlod Alberto Rosza, Dres. Leonardo Alisis Lomuto y Carlos Caprarulo, y Luciano Gobbi, Dres. Leonardo Alisis Lomuto, Armando H. F. Chion, Rebeca Celina Benfield y Claudia Fernández",penal,,,no,epilogo,epilogo:recurso
@@ -1465,7 +1465,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2464,actor,actora,,,no,epilogo,epilogo:recurso
 330_p2470,,,,,,epilogo,sin_marcador_recurso
 330_p2478,,,,,,epilogo,sin_marcador_recurso
-330_p2491,,,,,,sin_epilogo,sin_zona
+330_p2491,,,,,,epilogo,sin_marcador_recurso
 330_p2494,,,,,,sin_epilogo,sin_zona
 330_p2498,Eduardo Manuel Serdoch,,,,no,epilogo,epilogo:recurso
 330_p2507,,,,,,epilogo,sin_marcador_recurso
@@ -1482,12 +1482,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2590,Obra Social del Personal Rural y Estibadores de la República Argentina,codemandada,,,no,epilogo,epilogo:recurso
 330_p2599,"Estado Nacional, Ministerio de Economía",,,,no,epilogo,epilogo:recurso
 330_p2610,,,,,,epilogo,sin_marcador_recurso
-330_p2617,,,,,,sin_epilogo,sin_zona
+330_p2617,,,,,,epilogo,sin_marcador_recurso
 330_p2626,,,,,,sin_epilogo,sin_zona
 330_p2628,,,,,,sin_epilogo,sin_zona
 330_p2630,,,,,,sin_epilogo,sin_zona
 330_p2632,condenado Carlos Corbo,penal,,,no,epilogo,epilogo:recurso
-330_p2637,,,,,,sin_epilogo,sin_zona
+330_p2637,,,,,,epilogo,sin_marcador_recurso
 330_p2639,Estado Nacional Ministerio de Justicia,demandada,,,no,epilogo,epilogo:recurso
 330_p2655,Rodolfo Schroh,actora,Estado Nacional,demandada,no,epilogo,epilogo:recurso+traslado
 330_p2658,Héctor Luis Amodio,,,,no,epilogo,epilogo:recurso
@@ -1498,7 +1498,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2730,la defensa de Marta Vieira Dos Santos,,,,no,caratula,caratula:recurso
 330_p2735,,,,,,sin_epilogo,sin_zona
 330_p2737,,,,,,epilogo,sin_marcador_recurso
-330_p2739,,,,,,sin_epilogo,sin_zona
+330_p2739,,,,,,epilogo,sin_marcador_recurso
 330_p2746,,,,,,epilogo,sin_marcador_recurso
 330_p2748,,,,,,epilogo,sin_marcador_recurso
 330_p2767,,,,,,sin_epilogo,sin_zona
@@ -1522,11 +1522,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p2915,Santa Iglesia del Señor,,,,no,epilogo,epilogo:recurso
 330_p2921,Konttrolar S.R.L. y otro,codemandada,,,no,epilogo,epilogo:recurso+indice:nombre_rol
 330_p2927,,,,,,epilogo,sin_marcador_recurso
-330_p2932,,,,,,sin_epilogo,sin_zona
+330_p2932,,,,,,epilogo,sin_marcador_recurso
 330_p2952,,,,,,sin_epilogo,sin_zona
 330_p2954,,,,,,sin_epilogo,sin_zona
 330_p2957,,,,,,sin_epilogo,sin_zona
-330_p2961,,,,,,sin_epilogo,sin_zona
+330_p2961,,,,,,epilogo,sin_marcador_recurso
 330_p2964,Administración Nacional de la Seguridad Social,,Rodolfo Bonino,,no,epilogo,epilogo:recurso+traslado
 330_p2968,María Luisa Zanichelli,,ANSeS,,no,epilogo,epilogo:recurso+traslado
 330_p2970,Sra. Lía Elena Balbín de Ferrer,,,,no,epilogo,epilogo:recurso
@@ -1546,7 +1546,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p3074,Juan F. Bueno Alves y otro,,,,no,epilogo,epilogo:recurso
 330_p3092,Cooperativa Telefónica y otros Servicios Públicos y Turísticos de San Martín de los Andes Limitada,,,,no,epilogo,epilogo:recurso
 330_p3098,Telefónica de Argentina S.A.,actora,,,no,epilogo,epilogo:recurso
-330_p3109,,,,,,sin_epilogo,sin_zona
+330_p3109,,,,,,epilogo,sin_marcador_recurso
 330_p3126,,,,,,epilogo,sin_marcador_recurso
 330_p3141,,,,,,sin_epilogo,sin_zona
 330_p3145,señora Beatriz Irma Adela Tarragno,,ANSeS,,no,epilogo,epilogo:recurso+traslado
@@ -1559,8 +1559,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p3422,Salvador Crocco,,,,si,epilogo,epilogo:recurso
 330_p3426,Estado Nacional,,,,no,epilogo,epilogo:recurso
 330_p3432,Federación Argentina de Cámaras y Asociaciones Psiquiátricas,,,,no,epilogo,epilogo:recurso
-330_p3444,,,,,,sin_epilogo,sin_zona
-330_p3447,,,,,,sin_epilogo,sin_zona
+330_p3444,,,,,,epilogo,sin_marcador_recurso
+330_p3447,,,,,,epilogo,sin_marcador_recurso
 330_p3455,,,,,,sin_epilogo,sin_zona
 330_p3458,Juan Ramón Juncos,,,,no,epilogo,epilogo:recurso
 330_p3461,ANSeS,,Angélica Tedín,,no,epilogo,epilogo:recurso+traslado
@@ -1575,7 +1575,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p3519,Banco de Central de la República Argentina (letrada apoderada Dra. Susana M. T. Suárez Gordillo),,,,no,epilogo,epilogo:recurso
 330_p3526,Manuel Noriega,penal,,,no,epilogo,epilogo:recurso
 330_p3537,,,,,,epilogo,sin_marcador_recurso
-330_p3546,,,,,,sin_epilogo,sin_zona
+330_p3546,,,,,,epilogo,sin_marcador_recurso
 330_p3549,,,,,,epilogo,sin_marcador_recurso
 330_p3552,,,,,,epilogo,sin_marcador_recurso
 330_p3557,Y.P.F. S.A.,,Fisco Nacional (Dirección General de Aduanas),,no,epilogo,epilogo:recurso+traslado
@@ -1585,7 +1585,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p3582,Fisco Nacional (AFIP),,Dras. Ana Cecilia Rego y María Concepción Saavedra (síndicos),,no,epilogo,epilogo:recurso+traslado
 330_p3589,Banco de la Ciudad de Buenos Aires,,,,no,epilogo,epilogo:recurso
 330_p3593,Marta Teresa Martorano,,,,no,epilogo,epilogo:recurso
-330_p3609,,,,,,sin_epilogo,sin_zona
+330_p3609,,,,,,epilogo,sin_marcador_recurso
 330_p3623,,,,,,sin_epilogo,sin_zona
 330_p3627,,,,,,sin_epilogo,sin_zona
 330_p3630,Estado Nacional,,,,no,epilogo,epilogo:recurso
@@ -1605,7 +1605,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p3758,Ferrocarriles Argentinos (en liquidación),,,,no,epilogo,epilogo:recurso
 330_p3764,Empresa Ferrocarriles Argentinos (en liquidación),,,,no,epilogo,epilogo:recurso
 330_p3771,Jorge Carlos Macellaro,,,,no,epilogo,epilogo:recurso
-330_p3773,,,,,,sin_epilogo,sin_zona
+330_p3773,,,,,,epilogo,sin_marcador_recurso
 330_p3777,,,,,,epilogo,sin_marcador_recurso
 330_p3784,,,,,,sin_epilogo,sin_zona
 330_p3787,Pablo Alfredo Fossati,,Banco Bansud S.A.,,no,epilogo,epilogo:recurso+traslado
@@ -1634,7 +1634,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4049,YPF Sociedad Anónima,,,,no,epilogo,epilogo:recurso
 330_p4055,,,,,,epilogo,sin_marcador_recurso
 330_p4062,,,,,,sin_epilogo,sin_zona
-330_p4064,,,,,,sin_epilogo,sin_zona
+330_p4064,,,,,,epilogo,sin_marcador_recurso
 330_p4071,,,,,,epilogo,sin_marcador_recurso
 330_p4076,,,,,,epilogo,sin_marcador_recurso
 330_p4081,,,,,,sin_epilogo,sin_zona
@@ -1646,7 +1646,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4113,Estado Nacional – Ministerio del Interior,,,,no,caratula,caratula:recurso
 330_p4129,Administración Federal de Ingresos Públicos – Dirección General Impositiva,,,,no,epilogo,epilogo:recurso
 330_p4134,,,,,,epilogo,sin_marcador_recurso
-330_p4144,,,,,,sin_epilogo,sin_zona
+330_p4144,,,,,,epilogo,sin_marcador_recurso
 330_p4160,Ministerio de Salud y Ambiente de la Nación,demandada,Mariana Soledad Barriera,actora,no,epilogo,epilogo:recurso+traslado
 330_p4170,Antonio Kepec Anzic,penal,,,no,epilogo,epilogo:recurso
 330_p4172,Fernando Daniel Vitabar Albornoz,,,,no,epilogo,epilogo:recurso
@@ -1704,7 +1704,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4509,Paola Tatiana Sandez Jofré,penal,,,no,epilogo,epilogo:recurso
 330_p4511,Martín Alberto Vogelius Matta,,,,no,epilogo,epilogo:recurso
 330_p4523,,,,,,epilogo,sin_marcador_recurso
-330_p4526,,,,,,sin_epilogo,sin_zona
+330_p4526,,,,,,epilogo,sin_marcador_recurso
 330_p4528,,,,,,sin_epilogo,sin_zona
 330_p4530,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
 330_p4534,Leonardo Herlein,penal,,,no,epilogo,epilogo:recurso
@@ -1725,7 +1725,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4664,Liliana Pérez de Conti y Oscar Conti,,,,no,epilogo,epilogo:recurso
 330_p4669,,,,,,epilogo,sin_marcador_recurso
 330_p4673,,,,,,epilogo,sin_marcador_recurso
-330_p4678,,,,,,sin_epilogo,sin_zona
+330_p4678,,,,,,epilogo,sin_marcador_recurso
 330_p4682,,,,,,epilogo,sin_marcador_recurso
 330_p4685,,,,,,sin_epilogo,sin_zona
 330_p4687,Raquel Irma Camnasio,,Administración Nacional de la Seguridad Social,,no,epilogo,epilogo:recurso+traslado
@@ -1750,14 +1750,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4796,"Aramayo, Gloria Serafina",actora,,,no,caratula,caratula_via_letrado:rol_causa
 330_p4797,Luis Alberto Juez y Elina R. Zanoni por la Alianza Frente Cívico,,,,no,epilogo,epilogo:recurso
 330_p4804,,,,,,epilogo,sin_marcador_recurso
-330_p4807,,,,,,sin_epilogo,sin_zona
+330_p4807,,,,,,epilogo,sin_marcador_recurso
 330_p4811,,,,,,epilogo,sin_marcador_recurso
 330_p4820,Jorge Pano Gergoff,,,,no,epilogo,epilogo:recurso
 330_p4824,Lidia Beatriz Mellicovsky,,,,no,epilogo,epilogo:recurso
 330_p4826,"Rodolfo Antonio Herrera, actor en autos, con el patrocinio letrado de los Dres. Carlos Irisarri y Juan J. Losinno",actora,,,no,epilogo,epilogo:recurso
 330_p4841,Rudesindo Bernardo Gorosito y María Cristina Silaur,,,,no,epilogo,epilogo:recurso
 330_p4848,,,,,,epilogo,sin_marcador_recurso
-330_p4851,,,,,,sin_epilogo,sin_zona
+330_p4851,,,,,,epilogo,sin_marcador_recurso
 330_p4858,,,,,,epilogo,sin_marcador_recurso
 330_p4862,Juana Ramona Andia,,Juana Ramona Andia,,si,epilogo,epilogo:recurso+traslado
 330_p4866,Adolfo Valentín Badaro,,,,no,epilogo,epilogo:recurso
@@ -1784,18 +1784,18 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 330_p4988,,,,,,epilogo,sin_marcador_recurso
 330_p5010,Superintendencia de Servicios de Salud,,,,no,epilogo,epilogo:recurso
 330_p5020,Javier Daniel Ciuffo,,,,no,caratula,caratula:recurso
-330_p5032,Procuración del Tesoro de la Nación,penal,,,no,epilogo,epilogo:recurso
+330_p5032,Procuración del Tesoro de la Nación,penal,Eduardo Cohen Arazi,actora,no,epilogo,epilogo:recurso+traslado
 330_p5052,Alcides Armando Domínguez,penal,,,no,epilogo,epilogo:recurso
 330_p5064,Estado Nacional (Ministerio de Economía y Producción),,Dolar S.A.,,no,epilogo,epilogo:recurso+traslado
 330_p5070,Estado Nacional,,actora,actora,no,epilogo,epilogo:recurso+traslado
 330_p5082,Julio Héctor Simón,penal,Félix Pablo Crous,penal,no,epilogo,epilogo:recurso+traslado
 330_p5088,Ramón Santiago Herrera,,,,no,epilogo,epilogo:recurso
-330_p5095,,,,,,sin_epilogo,sin_zona
+330_p5095,,,,,,epilogo,sin_marcador_recurso
 330_p5108,Miguel Angel Laskiewicsz,penal,el,penal,no,epilogo,epilogo:recurso+traslado
 330_p5111,BBVA Banco Francés S.A.,,actora,actora,no,epilogo,epilogo:recurso+traslado
 330_p5131,Francisco Manuso,actora,,,no,epilogo,epilogo:recurso
 330_p5139,"su esposo fallecido, todos con el patrocinio letrado del Dr. Daniel Roberto Schumacher",,,,no,epilogo,epilogo:recurso
-330_p5144,,,,,,sin_epilogo,sin_zona
+330_p5144,,,,,,epilogo,sin_marcador_recurso
 330_p5158,el,querellante,Héctor Torea,,si,epilogo,epilogo:recurso+traslado
 330_p5187,Carlos Enrique Tranamil,penal,,,no,epilogo,epilogo:recurso
 330_p5197,Ramón Amado Villagra,,,,no,epilogo,epilogo:recurso
@@ -1879,7 +1879,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p352,,,,,,sin_epilogo,sin_zona
 331_p355,,,,,,epilogo,sin_marcador_recurso
 331_p357,,,,,,sin_epilogo,sin_zona
-331_p360,,,,,,sin_epilogo,sin_zona
+331_p360,,,,,,epilogo,sin_marcador_recurso
 331_p364,,,,,,sin_epilogo,sin_zona
 331_p368,,,,,,sin_epilogo,sin_zona
 331_p371,Julio César Pizarro,,,,no,epilogo,epilogo:recurso
@@ -1888,7 +1888,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p382,,,,,,epilogo,sin_marcador_recurso
 331_p391,,,,,,epilogo,sin_marcador_recurso
 331_p400,,,,,,epilogo,sin_marcador_recurso
-331_p410,,,,,,sin_epilogo,sin_zona
+331_p410,,,,,,epilogo,sin_marcador_recurso
 331_p415,actora,actora,,,no,epilogo,epilogo:recurso
 331_p419,Carlos Alberto Oviedo,,,,no,epilogo,epilogo:recurso
 331_p422,Ricardo Constantino Cacchione,,,,no,epilogo,epilogo:recurso
@@ -1898,7 +1898,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p432,Nilda Eulalia Duarte,,ANSeS,,no,epilogo,epilogo:recurso+traslado
 331_p434,el,penal,,,no,caratula,caratula:recurso
 331_p436,,,,,,sin_epilogo,sin_zona
-331_p439,,,,,,sin_epilogo,sin_zona
+331_p439,,,,,,epilogo,sin_marcador_recurso
 331_p446,abogado Juan Carlos Palacios (h),,,,no,epilogo,epilogo:recurso
 331_p453,Sociedad Argentina de Autores y Compositores de Música,,Carlos Chamorro,,no,epilogo,epilogo:recurso+traslado
 331_p462,Ana María Montello,,Ana María de Felice,,no,epilogo,epilogo:recurso+traslado
@@ -1934,9 +1934,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p748,,,,,,sin_epilogo,sin_zona
 331_p752,,,,,,sin_epilogo,sin_zona
 331_p756,,,,,,sin_epilogo,sin_zona
-331_p760,,,,,,sin_epilogo,sin_zona
+331_p760,,,,,,epilogo,sin_marcador_recurso
 331_p765,Carlos Alberto Rossi y otros,,,,no,epilogo,epilogo:recurso
-331_p769,,,,,,sin_epilogo,sin_zona
+331_p769,,,,,,epilogo,sin_marcador_recurso
 331_p776,Elías Rafael Sauma,,,,no,epilogo,epilogo:recurso
 331_p781,Cencosud S.A,,,,no,caratula,caratula:recurso
 331_p789,Provincia de Jujuy,demandada,,,no,epilogo,epilogo:recurso
@@ -1947,7 +1947,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p819,María Leonor Ledesma,,,,no,epilogo,epilogo:recurso
 331_p831,Prevención Aseguradora de Riesgos del Trabajo S.A.,,,,no,epilogo,epilogo:recurso
 331_p843,"Filomena Amalia Durán de Pita, María Laura Pita y Carlos Ariel Pita",,,,no,epilogo,epilogo:recurso
-331_p846,,,,,,sin_epilogo,sin_zona
+331_p846,,,,,,epilogo,sin_marcador_recurso
 331_p851,,,,,,sin_epilogo,sin_zona
 331_p854,,,,,,sin_epilogo,sin_zona
 331_p856,,,,,,sin_epilogo,sin_zona
@@ -1970,7 +1970,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p1007,Adolfo José Nally,,,,no,epilogo,epilogo:recurso
 331_p1013,Universidad Nacional de General Sarmiento,demandada,,,no,epilogo,epilogo:recurso
 331_p1024,Susana Mirta Ferrari,,,,no,epilogo,epilogo:recurso
-331_p1028,,,,,,sin_epilogo,sin_zona
+331_p1028,,,,,,epilogo,sin_marcador_recurso
 331_p1036,Esther Gerónima Anselmi y Alejandro Hernán Crespo,,,,no,epilogo,epilogo:recurso
 331_p1040,Osvaldo Daniel Mazzei y Mónica Virginia Navarro,,Fecred S.A.,,no,epilogo,epilogo:recurso+traslado
 331_p1085,Dirección de Cultura y Educación de la Provincia de Buenos Aires,,,,no,epilogo,epilogo:recurso
@@ -2027,7 +2027,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p1486,,,,,,sin_epilogo,sin_zona
 331_p1488,la,actora,,,no,epilogo,epilogo:recurso
 331_p1496,Arturo Salvador Santopietro,,"Caja de Retiros, Jubilaciones y Pensiones de la Policía Federal",,no,epilogo,epilogo:recurso+traslado
-331_p1500,,,,,,sin_epilogo,sin_zona
+331_p1500,,,,,,epilogo,sin_marcador_recurso
 331_p1502,Asociación Argentina Distribuidores Representantes de Editoriales y de la Asociación de Distribuidores de Publicaciones al Interior,,,,no,caratula,caratula:recurso
 331_p1510,Siembra AFJP S.A.,demandada,actora,actora,no,epilogo,epilogo:recurso+traslado
 331_p1516,Banco de la Nación Argentina,demandada,,,no,epilogo,epilogo:recurso
@@ -2054,8 +2054,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p1674,,,,,,sin_epilogo,sin_zona
 331_p1676,,,,,,sin_epilogo,sin_zona
 331_p1679,,,,,,epilogo,sin_marcador_recurso
-331_p1690,,,,,,sin_epilogo,sin_zona
-331_p1701,,,,,,sin_epilogo,sin_zona
+331_p1690,,,,,,epilogo,sin_marcador_recurso
+331_p1701,,,,,,epilogo,sin_marcador_recurso
 331_p1712,Luncheon Tickets S.A.,,,,no,epilogo,epilogo:recurso
 331_p1715,Julio Mantecón Valdés,actora,,,no,epilogo,epilogo:recurso
 331_p1730,Hisin Inversora S.A.,coactora,"Sindicatura Plural de FIBRASUR S.A., Cristina Alicia Mattioni",demandada,no,epilogo,epilogo:recurso+traslado
@@ -2103,9 +2103,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p2174,actora,actora,,,no,epilogo,epilogo:recurso
 331_p2178,,,,,,epilogo,sin_marcador_recurso
 331_p2195,"Silvia Amanda Sevilla, por derecho propio",,,,no,epilogo,epilogo:recurso
-331_p2202,,,,,,sin_epilogo,sin_zona
+331_p2202,,,,,,epilogo,sin_marcador_recurso
 331_p2217,Ramón Antonio Villamayor,actora,Angela C. Hermosilla,mp_fiscal,si,epilogo,epilogo:recurso+traslado
-331_p2223,,,,,,sin_epilogo,sin_zona
+331_p2223,,,,,,epilogo,sin_marcador_recurso
 331_p2231,Instituto Nacional de Servicios Sociales para Jubilados y Pensionados,,,,no,epilogo,epilogo:recurso
 331_p2237,,,,,,epilogo,sin_marcador_recurso
 331_p2240,José R. Altamirano,actora,,,no,epilogo,epilogo:recurso
@@ -2118,9 +2118,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p2283,Lidia Beatriz Mellicovsky,,,,no,epilogo,epilogo:recurso
 331_p2285,la defensa de Raúl Enrique Scheller,,,,no,caratula,caratula:recurso
 331_p2287,,,,,,epilogo,sin_marcador_recurso
-331_p2290,,,,,,sin_epilogo,sin_zona
+331_p2290,,,,,,epilogo,sin_marcador_recurso
 331_p2293,Contreras Hermanos S.A.,actora,Yacimientos Petrolíferos Fiscales Sociedad del Estado,,no,epilogo,epilogo:recurso+traslado
-331_p2298,,,,,,sin_epilogo,sin_zona
+331_p2298,,,,,,epilogo,sin_marcador_recurso
 331_p2302,"señorita Valeria Zitelli y los señores Roque Eduardo Molas, Daniel Libardi y Silvestre Zitelli",,"Benjamín Ramón Capdevila, por su propio derecho",,no,epilogo,epilogo:recurso+traslado
 331_p2305,Fisco Nacional (AFIP),,Dynacorp S.A.,,no,epilogo,epilogo:recurso+traslado
 331_p2309,Eleonora Devoto,mp_defensa,Juan Martín Romero Victorica,mp_fiscal,no,epilogo,epilogo:recurso+traslado
@@ -2132,11 +2132,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p2343,Hugo Enrique Romano,,,,no,epilogo,epilogo:recurso
 331_p2353,Salvador Félix De Majo,actora,Salvador Félix De Majo,actora,si,epilogo,epilogo:recurso+traslado
 331_p2359,"síndico de la Asociación Técnico Constructora S.A., Dra. María Marta Vidal",,,,no,epilogo,epilogo:recurso
-331_p2363,,,,,,sin_epilogo,sin_zona
+331_p2363,,,,,,epilogo,sin_marcador_recurso
 331_p2366,SEGBA SA,,Gerardo Neumann,,no,epilogo,epilogo:recurso+traslado
 331_p2376,Gobierno de la República Federal de Alemania,,,,no,epilogo,epilogo:recurso
 331_p2382,Banco Central de la República Argentina,,,,no,epilogo,epilogo:recurso
-331_p2406,Estado Nacional – Ministerio de Justicia y Derechos Humanos,demandada,,,no,epilogo,epilogo:recurso
+331_p2406,Estado Nacional – Ministerio de Justicia y Derechos Humanos,demandada,Colegio Público de Abogados de la Capital Federal,actora,no,epilogo,epilogo:recurso+traslado
 331_p2449,acusado Rolando Alberto Lima,penal,Alberto Mario Tribugs,mp_fiscal,no,epilogo,epilogo:recurso+traslado
 331_p2453,Estado Nacional,,Wintershall Energía S.A.,,no,epilogo,epilogo:recurso+traslado
 331_p2462,,,,,,epilogo,sin_marcador_recurso
@@ -2152,11 +2152,11 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p2520,Laura Beatriz Pollastri,penal,,,no,epilogo,epilogo:recurso
 331_p2526,,,,,,sin_epilogo,sin_zona
 331_p2528,,,,,,epilogo,sin_marcador_recurso
-331_p2534,,,,,,sin_epilogo,sin_zona
+331_p2534,,,,,,epilogo,sin_marcador_recurso
 331_p2538,,,,,,sin_epilogo,sin_zona
 331_p2545,Colminsur S.A.,,,,no,epilogo,epilogo:recurso
 331_p2550,Y.P.F. S.A.,,"Eduardo Leomagno, consultor técnico de Y.P.F. S.A.",,no,epilogo,epilogo:recurso+traslado
-331_p2561,,,,,,sin_epilogo,sin_zona
+331_p2561,,,,,,epilogo,sin_marcador_recurso
 331_p2562,actora,actora,,,no,epilogo,epilogo:recurso
 331_p2567,Mario Ismael Ancewicz y Mónica Dzienciolki,,Sara Isabel Espejo Sola de Villamil,,no,epilogo,epilogo:recurso+traslado
 331_p2573,Estado Nacional,demandada,Rafael Angel González Díaz y otros,actora,no,epilogo,epilogo:recurso+traslado
@@ -2186,7 +2186,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 331_p2759,Mabel Irma Santípolo,actora,,,no,epilogo,epilogo:recurso
 331_p2765,Administración Nacional de Seguridad Social,demandada,,,no,epilogo,epilogo:recurso
 331_p2769,,,,,,epilogo,sin_marcador_recurso
-331_p2777,,,,,,sin_epilogo,sin_zona
+331_p2777,,,,,,epilogo,sin_marcador_recurso
 331_p2784,,,,,,epilogo,sin_marcador_recurso
 331_p2797,,,,,,epilogo,sin_marcador_recurso
 331_p2799,acusada María Julia Alsogaray y motivado por la,penal,Ministerio Público,penal,no,epilogo,epilogo:recurso+traslado
@@ -2234,7 +2234,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p212,,,,,,epilogo,sin_marcador_recurso
 332_p238,,,,,,sin_epilogo,sin_zona
 332_p244,,,,,,sin_epilogo,sin_zona
-332_p249,,,,,,sin_epilogo,sin_zona
+332_p249,,,,,,epilogo,sin_marcador_recurso
 332_p253,Siembra Seguros de Retiro S.A.,,,,no,epilogo,epilogo:recurso
 332_p271,,,,,,sin_epilogo,sin_zona
 332_p274,,,,,,sin_epilogo,sin_zona
@@ -2267,7 +2267,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p424,"Oscar Alberto Barravecchia, Marta Pagano y Adrián Barravecchia, en su calidad de ejecutados",,"Carlos Alberto Paterno y Francisco Callispo, en su calidad de ejecutantes",,no,epilogo,epilogo:recurso+traslado
 332_p426,Picapau S.R.L.,,Buttener S.A. Industria y Comercio,,no,epilogo,epilogo:recurso+traslado
 332_p433,Alejandro Carlos Biondini,,Jorge Alvarez Berlanda,mp_fiscal,no,epilogo,epilogo:recurso+traslado
-332_p459,,,,,,sin_epilogo,sin_zona
+332_p459,,,,,,epilogo,sin_marcador_recurso
 332_p460,Servicio Penitenciario Federal,,Nélida Haydee Viola de Castro,,no,epilogo,epilogo:recurso+traslado
 332_p466,Automotores Saavedra S.A.,actora,,,no,epilogo,epilogo:recurso
 332_p479,Estado Nacional,,,,no,epilogo,epilogo:recurso
@@ -2279,9 +2279,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p523,su hija menor de edad A. C,,,,no,epilogo,epilogo:recurso
 332_p525,Sistemas Electrónicos de Registración S.A.,,,,no,epilogo,epilogo:recurso
 332_p531,Y.P.F. S.A.,,,,no,epilogo,epilogo:recurso
-332_p548,,,,,,sin_epilogo,sin_zona
+332_p548,,,,,,epilogo,sin_marcador_recurso
 332_p552,,,,,,epilogo,sin_marcador_recurso
-332_p582,,,,,,sin_epilogo,sin_zona
+332_p582,,,,,,epilogo,sin_marcador_recurso
 332_p585,Guillermo César Márquez,,Ministerio de Cultura y Educación,,no,epilogo,epilogo:recurso+traslado
 332_p588,Antonio Guillermo Rodríguez,,Laura María Altuna,,no,epilogo,epilogo:recurso+traslado
 332_p591,Mario Visceglie,demandada,Juan Martín Cargnelutti,actora,no,epilogo,epilogo:recurso+traslado
@@ -2347,15 +2347,15 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p975,Telefónica de Argentina S.A.,,,,no,epilogo,epilogo:recurso
 332_p979,Banco Central de la República Argentina,demandada,,,no,epilogo,epilogo:recurso
 332_p985,,,,,,epilogo,sin_marcador_recurso
-332_p998,,,,,,sin_epilogo,sin_zona
-332_p1007,,,,,,sin_epilogo,sin_zona
-332_p1022,,,,,,sin_epilogo,sin_zona
+332_p998,,,,,,epilogo,sin_marcador_recurso
+332_p1007,,,,,,epilogo,sin_marcador_recurso
+332_p1022,,,,,,epilogo,sin_marcador_recurso
 332_p1029,,,,,,sin_epilogo,sin_zona
 332_p1035,,,,,,epilogo,sin_marcador_recurso
 332_p1039,Máximo José Agüero y Teresa Ovejero Cornejo de Agüero,,Banco de la Nación Argentina,,no,epilogo,epilogo:recurso+traslado
 332_p1060,,,,,,epilogo,sin_marcador_recurso
 332_p1071,"Segismundo Cortés, en su calidad de demandado y letrado en causa propia",demandada,"Equity Trust Company (Argentina) S.A., en su calidad de cesionario del crédito hipotecario",,no,epilogo,epilogo:recurso+traslado
-332_p1074,,,,,,sin_epilogo,sin_zona
+332_p1074,,,,,,epilogo,sin_marcador_recurso
 332_p1078,Cattorini Hnos. S.A.I.C.F.,demandada,,,no,epilogo,epilogo:recurso
 332_p1082,Alico Cía. de Seguros S.A. –,demandada,"Vaisman, Víctor Gabriel y Gabriela Ivone Viñuela",,no,epilogo,epilogo:recurso+traslado
 332_p1085,Carlos María de la Cruz,demandada,,,no,epilogo,epilogo:recurso
@@ -2381,7 +2381,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p1210,,,,,,sin_epilogo,sin_zona
 332_p1276,Central Costanera S.A.,,actora,actora,no,epilogo,epilogo:recurso+traslado
 332_p1280,,,,,,epilogo,sin_marcador_recurso
-332_p1288,,,,,,sin_epilogo,sin_zona
+332_p1288,,,,,,epilogo,sin_marcador_recurso
 332_p1290,,,,,,sin_epilogo,sin_zona
 332_p1293,,,,,,sin_epilogo,sin_zona
 332_p1298,Administración Nacional de la Seguridad Social,demandada,,,no,epilogo,epilogo:recurso
@@ -2402,10 +2402,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p1406,Ramón Sánchez,actora,,,no,epilogo,epilogo:recurso
 332_p1413,Diego Gerardo Schiavone,actora,,,no,epilogo,epilogo:recurso
 332_p1422,,,,,,epilogo,sin_marcador_recurso
-332_p1430,,,,,,sin_epilogo,sin_zona
+332_p1430,,,,,,epilogo,sin_marcador_recurso
 332_p1433,,,,,,epilogo,sin_marcador_recurso
 332_p1445,,,,,,sin_epilogo,sin_zona
-332_p1447,,,,,,sin_epilogo,sin_zona
+332_p1447,,,,,,epilogo,sin_marcador_recurso
 332_p1453,,,,,,sin_epilogo,sin_zona
 332_p1457,,,,,,sin_epilogo,sin_zona
 332_p1460,,,,,,epilogo,sin_marcador_recurso
@@ -2438,12 +2438,12 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p1736,,,,,,sin_epilogo,sin_zona
 332_p1738,,,,,,sin_epilogo,sin_zona
 332_p1741,,,,,,sin_epilogo,sin_zona
-332_p1743,,,,,,sin_epilogo,sin_zona
+332_p1743,,,,,,epilogo,sin_marcador_recurso
 332_p1759,Defensor del Pueblo de la Nación,,Aguas Argentinas S.A.,,no,epilogo,epilogo:recurso+traslado
 332_p1769,Guillermo Gabriel Prieto,,"la letrada de la querellante, Dra. Alcira E. Ríos",querellante,no,epilogo,epilogo:recurso+traslado
 332_p1823,Aeropuertos Argentina 2000 S.A.,,Aerolíneas Argentinas S.A. (ARSA),,no,epilogo,epilogo:recurso+traslado
 332_p1835,Emiliano Matías Prieto,,,,no,epilogo,epilogo:recurso
-332_p1910,,,,,,sin_epilogo,sin_zona
+332_p1910,,,,,,epilogo,sin_marcador_recurso
 332_p1914,ANSeS,demandada,Alberto José Elliff,actora,no,epilogo,epilogo:recurso+traslado
 332_p1928,Sara Reguera,actora,ANSeS,demandada,no,epilogo,epilogo:recurso+traslado
 332_p1933,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
@@ -2454,7 +2454,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p2033,Eduardo Luis Duhalde,,,,no,epilogo,epilogo:recurso
 332_p2043,Disco S.A.,,,,no,epilogo,epilogo:recurso
 332_p2068,"actora, por su propio derecho",actora,,,no,epilogo,epilogo:recurso
-332_p2088,,,,,,sin_epilogo,sin_zona
+332_p2088,,,,,,epilogo,sin_marcador_recurso
 332_p2091,,,,,,epilogo,sin_marcador_recurso
 332_p2094,,,,,,epilogo,sin_marcador_recurso
 332_p2099,Dr. Néstor Federico Bertoni,penal,,,no,epilogo,epilogo:recurso
@@ -2472,7 +2472,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p2208,Angel Eduardo Maza,,Fiscal General Dr. Claudio José Ana,penal,no,epilogo,epilogo:recurso+traslado
 332_p2228,Dirección General de Aduanas,,,,no,epilogo,epilogo:recurso
 332_p2237,Fisco Nacional (Dirección General de Aduanas),,Sancor Cooperativas Unidas Limitada,,no,epilogo,epilogo:recurso+traslado
-332_p2250,,,,,,sin_epilogo,sin_zona
+332_p2250,,,,,,epilogo,sin_marcador_recurso
 332_p2265,,,,,,epilogo,sin_marcador_recurso
 332_p2280,Asociación de Trabajadores de la Sanidad Argentina de Bahía Blanca,demandada,,,no,epilogo,epilogo:recurso
 332_p2288,Vicente Caferra,actora,Ejército Argentino,demandada,no,epilogo,epilogo:recurso+traslado
@@ -2487,9 +2487,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 332_p2425,Eduardo Emilio Sosa,,,,no,epilogo,epilogo:recurso
 332_p2435,Compañía Argentina de Comodoro Rivadavia y Explotación de Petróleo S.A.,,Cri Holding Inc,,no,epilogo,epilogo:recurso+traslado
 332_p2441,,actora,,,no,caratula,caratula:rol_sin_nombre
-332_p2446,,,,,,sin_epilogo,sin_zona
+332_p2446,,,,,,epilogo,sin_marcador_recurso
 332_p2454,Elsa Arcuri Rojas,actora,,,no,epilogo,epilogo:recurso
-332_p2463,,,,,,sin_epilogo,sin_zona
+332_p2463,,,,,,epilogo,sin_marcador_recurso
 332_p2468,Javier Esteban Jane y María Laura Bergamasco,,,,no,epilogo,epilogo:recurso
 332_p2481,Francisco Javier Matus Asón,actora,Estado Nacional,demandada,no,epilogo,epilogo:recurso+traslado
 332_p2487,Cámara Industrial de Laboratorios Farmacéuticos,,,,no,caratula,caratula:recurso
@@ -2583,7 +2583,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 333_p264,Universidad Nacional de Río Cuarto,demandada,,,no,epilogo,epilogo:recurso
 333_p273,Estado Nacional,demandada,,,no,epilogo,epilogo:recurso
 333_p280,,,,,,sin_epilogo,sin_zona
-333_p287,,,,,,sin_epilogo,sin_zona
+333_p287,,,,,,epilogo,sin_marcador_recurso
 333_p290,,,,,,sin_epilogo,sin_zona
 333_p294,,,,,,sin_epilogo,sin_zona
 333_p296,,,,,,sin_epilogo,sin_zona
@@ -2615,7 +2615,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 333_p519,Jorge Rafael Videla,penal,"Luis Hipólito Alem (Subsecretario de Protección de Derechos Humanos de la Secretaría de Derechos Humanos del Ministerio de Justicia, Seguridad, y Derechos Humanos de la Nación) y por el",penal,no,epilogo,epilogo:recurso+traslado
 333_p527,Estado Nacional – Ministerio de Defensa – Armada Argentina,demandada,,,no,epilogo,epilogo:recurso
 333_p530,Tecno Sudamericana S.A.,,,,no,epilogo,epilogo:recurso
-333_p535,,,,,,sin_epilogo,sin_zona
+333_p535,,,,,,epilogo,sin_marcador_recurso
 333_p538,,,,,,epilogo,sin_marcador_recurso
 333_p561,,,,,,epilogo,sin_marcador_recurso
 333_p563,,,,,,sin_epilogo,sin_zona
@@ -2659,7 +2659,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 333_p866,Cristian Andrés o Cristian Daniel Estévez,penal,,,no,epilogo,epilogo:recurso
 333_p914,"Gómez, José Mario y otro’ y por Elizabeth Dávalos Zuazo y José Mario Gómez en la causa M.1266.XLIV ‘Metzger, Hugo Alberto c/ Gómez, José Mario’",demandada,,,no,caratula,caratula:rol_causa
 333_p917,la defensa de Mariano Ezequiel Nievas,,,,no,caratula,caratula:recurso
-333_p924,,,,,,sin_epilogo,sin_zona
+333_p924,,,,,,epilogo,sin_marcador_recurso
 333_p927,"Vanesa Maricel López, Dr. Pedro Pablo Pusineri",penal,,,no,epilogo,epilogo:recurso
 333_p935,Intercorp S.R.L.,demandada,AFIP,actora,no,epilogo,epilogo:recurso+traslado
 333_p993,Estado Nacional (Ministerio de Economía Obras y Servicios Públicos y Administración Federal de Ingresos Públicos),,,,no,epilogo,epilogo:recurso
@@ -2671,7 +2671,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 333_p1088,,,,,,epilogo,sin_marcador_recurso
 333_p1130,,,,,,sin_epilogo,sin_zona
 333_p1133,Estado Nacional,demandada,Marta Cristina Longombardo y Marcela Fátima Menem,actora,no,epilogo,epilogo:recurso+traslado
-333_p1140,,,,,,sin_epilogo,sin_zona
+333_p1140,,,,,,epilogo,sin_marcador_recurso
 333_p1143,"Pública Oficial Laura Beatriz Pollastri, a favor de C. J. P",mp_defensa,,,no,epilogo,epilogo:recurso
 333_p1147,Universidad Nacional de Córdoba,demandada,Gabriela Beatriz Quiroga,actora,no,epilogo,epilogo:recurso+traslado
 333_p1152,Estado Nacional – Estado Mayor General del Ejército,demandada,Rosa Patricia Rivera,actora,no,epilogo,epilogo:recurso+traslado
@@ -2766,7 +2766,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 333_p2040,Hermes Oscar Rodríguez,penal,Pedro Narvaiz,mp_fiscal,no,epilogo,epilogo:recurso+traslado
 333_p2044,Mercante Hnos,,Y.P.F. SA,,no,epilogo,epilogo:recurso+traslado
 333_p2052,,,,,,sin_epilogo,sin_zona
-333_p2055,,,,,,sin_epilogo,sin_zona
+333_p2055,,,,,,epilogo,sin_marcador_recurso
 333_p2061,Ferrocarriles Metropolitanos S.A.,demandada,,,no,epilogo,epilogo:recurso
 333_p2065,BBVA Banco Francés S.A.,,,,no,epilogo,epilogo:recurso
 333_p2073,Auditoría General de la Nación,demandada,Juan Manuel Acuña y otros,actora,no,epilogo,epilogo:recurso+traslado
@@ -2817,7 +2817,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 334_p128,AFIP – DGA,,Expreso Brújula Sociedad Anónima de Transporte y Turismo,,no,epilogo,epilogo:recurso+traslado
 334_p139,Gobierno de la Ciudad de Bs. As,,Global Crossing Argentina SA,,no,epilogo,epilogo:recurso+traslado
 334_p144,,,,,,epilogo,sin_marcador_recurso
-334_p156,"Peugeot Citroen Argentina y de Circulo de Inversores S.A. de Ahorro para fines determinados, con el patrocinio de los Dres. Ricardo R. Gil Lavedra Recurso de hecho interpuesto por Peugeot Citroen Argentina y de Círculo de Inversores S.A., de ahorro para fines determinados, representado por el Dr. Gonzalo J. Fontana, con el patrocinio letrado de los Dres. Ricardo Gil Lavedra y Gustavo Bossert",,,,no,epilogo,epilogo:recurso
+334_p156,"Peugeot Citroen Argentina y de Circulo de Inversores S.A. de Ahorro para fines determinados, con el patrocinio de los Dres. Ricardo R. Gil Lavedra",,Rot Automotores S.A.,,no,epilogo,epilogo:recurso+traslado
 334_p173,"Héctor Daniel Tissera, por derecho propio",,Dirección General de Aduanas,,no,epilogo,epilogo:recurso+traslado
 334_p178,el apoderado de la demandada Francisco Javier Iraola,demandada,el apoderado de la actora Dr. Guillermo Cabanellas (h),actora,no,epilogo,epilogo:recurso+traslado
 334_p187,SADAIC,,,,no,epilogo,epilogo:recurso
@@ -2873,7 +2873,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 334_p591,Alberto Jorge Rinaldi y Arce,,,,no,epilogo,epilogo:recurso
 334_p592,,,,,,sin_epilogo,sin_zona
 334_p596,,,,,,epilogo,sin_marcador_recurso
-334_p626,,,,,,sin_epilogo,sin_zona
+334_p626,,,,,,epilogo,sin_marcador_recurso
 334_p666,Interpol Moscú,penal,,,no,epilogo,epilogo:recurso
 334_p681,Estado Nacional (Ministerio de Economía y Finanzas Públicas),,Direct TV Argentina S.A.,,no,epilogo,epilogo:recurso+traslado
 334_p690,"Estado Nacional, Ejército Argentino, co",demandada,Tecniper SRL,,no,epilogo,epilogo:recurso+traslado
@@ -2927,7 +2927,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 334_p1043,Frigorífico Litoral Argentino S.A.,actora,,,no,epilogo,epilogo:recurso
 334_p1047,Metrovías S.A.,,Fisco Nacional,,no,epilogo,epilogo:recurso+traslado
 334_p1054,"José Luis Zeballos, representado por el Dr. Mario Luis Coriolano",penal,,,no,epilogo,epilogo:recurso
-334_p1063,,,,,,sin_epilogo,sin_zona
+334_p1063,,,,,,epilogo,sin_marcador_recurso
 334_p1070,,,,,,sin_epilogo,sin_zona
 334_p1074,Periopontis S.A.,actora,Estado Nacional,demandada,no,epilogo,epilogo:recurso+traslado
 334_p1081,Estado Nacional – Dirección Nacional del Servicio Penitenciario Federal,demandada,,,no,epilogo,epilogo:recurso
@@ -3100,7 +3100,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 337_p1108,Carlos A. Oehler,actora,,,no,epilogo,epilogo:recurso
 337_p1117,Asociación de Editores de Diarios de Buenos Aires (AEDBA),,Estado Nacional- Ministerio de Economía y Finanzas Públicas-,,no,epilogo,epilogo:recurso+traslado
 337_p1136,Estado Nacional,,,,no,epilogo,epilogo:recurso
-337_p1142,,,,,,sin_epilogo,sin_zona
+337_p1142,,,,,,epilogo,sin_marcador_recurso
 337_p1152,José Manuel Moyano Nores,actora,,,no,epilogo,epilogo:recurso
 337_p1174,María Belén Rodríguez,,Google Inc,,no,epilogo,epilogo:recurso+traslado
 337_p1217,,,,,,sin_epilogo,sin_zona
@@ -3149,7 +3149,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 338_p123,Celulosa Campana S.A.,,,,no,epilogo,epilogo:recurso
 338_p130,Carlos Alberto Dávila Lerma,,,,no,epilogo,epilogo:recurso
 338_p134,"Lindow de Anguio, Isabel",actora,,,no,caratula,caratula:rol_causa
-338_p141,,,,,,sin_epilogo,sin_zona
+338_p141,,,,,,epilogo,sin_marcador_recurso
 338_p148,Alicia Estela Vergara,,,,no,epilogo,epilogo:recurso
 338_p155,Consejo Profesional de Ingeniería Agronómica,demandada,,,no,epilogo,epilogo:recurso
 338_p161,Estado Nacional –Ministerio del Interior y Transporte—,demandada,,,no,epilogo,epilogo:recurso
@@ -3172,7 +3172,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 338_p340,Milton Pedraza Macedo,,,,no,epilogo,epilogo:recurso
 338_p342,Claudio Torres García,penal,,,no,epilogo,epilogo:recurso
 338_p349,Mabel Concepción Zozzia,,,,no,epilogo,epilogo:recurso
-338_p353,,,,,,sin_epilogo,sin_zona
+338_p353,,,,,,epilogo,sin_marcador_recurso
 338_p362,,,,,,epilogo,sin_marcador_recurso
 338_p386,"Héctor Abel Rosenzvit, Darío Javier Rosenzvit y Gabriel Orlando Rosenzvit",,,,no,epilogo,epilogo:recurso
 338_p399,Alberto Salas,,,,no,epilogo,epilogo:recurso
@@ -3248,7 +3248,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 338_p942,"A. M. M. de G., M. R. G., G. S. G. y E. G. G.",actora,Ministerio de Salud de la Nación,,no,epilogo,epilogo:recurso+traslado
 338_p949,Estado Nacional (Dirección de Administración Financiera del Consejo de la Magistratura),demandada,Isabel Elvira Remaggi,actora,no,epilogo,epilogo:recurso+traslado
 338_p952,Giuseppe Di Natale –querellante-,querellante,,,no,epilogo,epilogo:recurso
-338_p959,,,,,,sin_epilogo,sin_zona
+338_p959,,,,,,epilogo,sin_marcador_recurso
 338_p962,,,,,,epilogo,sin_marcador_recurso
 338_p991,María Angélica Lamborghini,actora,Estado Nacional,demandada,no,epilogo,epilogo:recurso+traslado
 338_p993,,,,,,epilogo,sin_marcador_recurso
@@ -3302,7 +3302,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 338_p1538,Alejandro Saravia,mp_fiscal,,,no,epilogo,epilogo:recurso
 338_p1545,"Ministerio de Trabajo, Empleo y Seguridad Social",,Societé Air France S.A.,,no,epilogo,epilogo:recurso+traslado
 338_p1551,Saúl Eduardo Mankevich Lifschitz,,,,no,epilogo,epilogo:recurso
-338_p1575,,,,,,sin_epilogo,sin_zona
+338_p1575,,,,,,epilogo,sin_marcador_recurso
 338_p1583,Alberto Gómez y otros,coactora,Estado Nacional,demandada,no,epilogo,epilogo:recurso+traslado
 339_p61,Adrián Francisco Deprati,actora,Adrián Francisco Deprati,,si,epilogo,epilogo:recurso+traslado
 339_p79,Aseguradora de Créditos y Garantías SA,,,,no,epilogo,epilogo:recurso
@@ -3325,7 +3325,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p179,Emiliano Armando Coronel y Matías Germán Mateyka,penal,,,no,epilogo,epilogo:recurso
 339_p180,"José Humberto Eladio Fernández, con la asistencia del Dr. Erik N. Griotto, Asesor Letrado Penal del 13° Turno de la ciudad de Córdoba",,,,no,epilogo,epilogo:recurso
 339_p181,Presidenta de la Cámara de Diputados de la Provincia de La Pampa Dra. Norma Haydeé Durango,,,,no,epilogo,epilogo:recurso
-339_p183,,,,,,sin_epilogo,sin_zona
+339_p183,,,,,,epilogo,sin_marcador_recurso
 339_p185,"Luis Ángel Gallardo, Horacio Raúl Llama, Mirtha Susana Tedesco, Gladis Mabel Bruno, Ramón Eduardo Cobanera, Pedro Antonio Gómez, Juan Carlos Tessitore, Matías Marino, Marcelo Héctor Juárez y Ricardo Eduardo López",actora,,,no,epilogo,epilogo:recurso
 339_p186,Gabriela Baigún,penal,,,no,epilogo,epilogo:recurso
 339_p189,Cristina Guzmán,actora,,,no,epilogo,epilogo:recurso
@@ -3373,7 +3373,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p414,Estado Nacional – Ministerio de Economía y Producción,,,,no,epilogo,epilogo:recurso
 339_p419,Aída Acosta y otros –,actora,,,no,epilogo,epilogo:recurso
 339_p423,Centro de Educación Médica e Investigaciones Clínicas Norberto Quino (CEMIC),demandada,,,no,epilogo,epilogo:recurso
-339_p428,,,,,,sin_epilogo,sin_zona
+339_p428,,,,,,epilogo,sin_marcador_recurso
 339_p429,,,,,,sin_epilogo,sin_zona
 339_p432,Provincia de Tucumán,demandada,,,no,epilogo,epilogo:recurso
 339_p434,Grupo Posadas S.A.,,Administración Federal de Ingresos Públicos – Dirección General Impositiva,,no,epilogo,epilogo:recurso+traslado
@@ -3419,7 +3419,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p646,"demandada, con el patrocinio letrado del Dr. Jorge Juan Pablo Vincent",,,,no,epilogo,epilogo:recurso
 339_p648,Obra Social Conductores de Transporte Colectivo Pasajeros,demandada,,,no,epilogo,epilogo:recurso
 339_p649,Sixto Axel Suárez,actora,,,no,epilogo,epilogo:recurso
-339_p652,,,,,,sin_epilogo,sin_zona
+339_p652,,,,,,epilogo,sin_marcador_recurso
 339_p656,César Armando Pace,penal,,,no,epilogo,epilogo:recurso
 339_p658,F. H. R.,,,,no,epilogo,epilogo:recurso
 339_p662,Ramiro R. Rodríguez Bosch,mp_fiscal,,,no,epilogo,epilogo:recurso
@@ -3484,7 +3484,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1168,Paola Azucena Cejas,,,,no,epilogo,epilogo:recurso
 339_p1171,"Roberto Simón Siminian, letrado patrocinante de la",actora,,,no,epilogo,epilogo:recurso
 339_p1172,,,,,,epilogo,sin_marcador_recurso
-339_p1188,,,,,,sin_epilogo,sin_zona
+339_p1188,,,,,,epilogo,sin_marcador_recurso
 339_p1192,Raúl Daniel Fadel y Gonzalo Javier Leal,penal,,,no,epilogo,epilogo:recurso
 339_p1193,,,,,,sin_epilogo,sin_zona
 339_p1195,,,,,,epilogo,sin_marcador_recurso
@@ -3495,7 +3495,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1207,Banco Central de la República Argentina,,,,no,epilogo,epilogo:recurso
 339_p1208,Brian Ruiz,,,,no,epilogo,epilogo:recurso
 339_p1215,,,,,,sin_epilogo,sin_zona
-339_p1218,,,,,,sin_epilogo,sin_zona
+339_p1218,,,,,,epilogo,sin_marcador_recurso
 339_p1219,,,,,,epilogo,sin_marcador_recurso
 339_p1223,"Estado Nacional; y por el Ente Nacional Regulador de la Electricidad, representado por el doctor Diego Juan Avaca, con el patrocinio letrado del doctor Enrique M. Sosa, en su calidad de apoderado",,"Club Social y Deportivo 12 de Octubre de Quilmes, con el patrocinio letrado de la doctora Mónica Alejandra Santi; Enrique Marcelo Honores –Secretario General de la Defensoría del Pueblo de la Provincia de Buenos Aires-, con el patrocinio letrado del doctor Gabriel Raúl Tubio; y Jorge Landau, en representación del Partido Justicialista de la Provincia de Buenos Aires, con el patrocinio letrado del doctor Eduardo Gustavo Adolfo López Wesselhoefft",penal,si,epilogo,epilogo:recurso+traslado
 339_p1254,,,,,,sin_epilogo,sin_zona
@@ -3516,7 +3516,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1331,,,,,,epilogo,sin_marcador_recurso
 339_p1336,,,,,,sin_epilogo,sin_zona
 339_p1339,,,,,,sin_epilogo,sin_zona
-339_p1341,,,,,,sin_epilogo,sin_zona
+339_p1341,,,,,,epilogo,sin_marcador_recurso
 339_p1342,Ricardo Oscar Sáenz,mp_fiscal,,,no,epilogo,epilogo:recurso
 339_p1349,Yael S. Bendel,penal,,,no,epilogo,epilogo:recurso
 339_p1351,,,,,,sin_epilogo,sin_zona
@@ -3535,7 +3535,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1397,,,,,,sin_epilogo,sin_zona
 339_p1400,Dirección General de Aduanas,,,,no,epilogo,epilogo:recurso
 339_p1414,,,,,,sin_epilogo,sin_zona
-339_p1417,,,,,,sin_epilogo,sin_zona
+339_p1417,,,,,,epilogo,sin_marcador_recurso
 339_p1419,,,,,,sin_epilogo,sin_zona
 339_p1420,Administración Federal de Ingresos Públicos,,,,no,epilogo,epilogo:recurso
 339_p1423,María Rita Custet Llambí,actora,,,no,epilogo,epilogo:recurso
@@ -3571,7 +3571,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1591,,,,,,sin_epilogo,sin_zona
 339_p1592,M. V. C.,,,,no,epilogo,epilogo:recurso
 339_p1593,Roque Ricardo Rivas,actora,Universidad Nacional de Mar del Plata,demandada,no,epilogo,epilogo:recurso+traslado
-339_p1599,,,,,,sin_epilogo,sin_zona
+339_p1599,,,,,,epilogo,sin_marcador_recurso
 339_p1601,,,,,,sin_epilogo,sin_zona
 339_p1603,,,,,,sin_epilogo,sin_zona
 339_p1605,,,,,,sin_epilogo,sin_zona
@@ -3584,7 +3584,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1635,Asociación de Funcionarios Judiciales de la Provincia de Mendoza,demandada,,,no,epilogo,epilogo:recurso
 339_p1642,,,,,,sin_epilogo,sin_zona
 339_p1644,,,,,,sin_epilogo,sin_zona
-339_p1648,,,,,,sin_epilogo,sin_zona
+339_p1648,,,,,,epilogo,sin_marcador_recurso
 339_p1651,,,,,,sin_epilogo,sin_zona
 339_p1654,,,,,,sin_epilogo,sin_zona
 339_p1656,,,,,,sin_epilogo,sin_zona
@@ -3606,14 +3606,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1709,,,,,,sin_epilogo,sin_zona
 339_p1711,,,,,,sin_epilogo,sin_zona
 339_p1713,,,,,,sin_epilogo,sin_zona
-339_p1715,,,,,,sin_epilogo,sin_zona
+339_p1715,,,,,,epilogo,sin_marcador_recurso
 339_p1717,,,,,,sin_epilogo,sin_zona
 339_p1720,Carlos Alberto Silva,codemandada,,,no,epilogo,epilogo:recurso
 339_p1722,Estado Nacional –Ministerio de Economía y Finanzas Públicas – Ex Caja Nacional de Ahorro y Seguro–,codemandada,,,no,epilogo,epilogo:recurso
 339_p1727,Estado Nacional (Obra Social del Poder Judicial),,,,no,epilogo,epilogo:recurso
 339_p1732,,,,,,epilogo,sin_marcador_recurso
 339_p1742,"M. R. D. C., con el patrocinio letrado del Dr. Martín Rico",,"sus hijos G. E. B. y A. O. B., con el patrocinio letrado del Dr. Martín Rico",penal,si,epilogo,epilogo:recurso+traslado
-339_p1750,,,,,,sin_epilogo,sin_zona
+339_p1750,,,,,,epilogo,sin_marcador_recurso
 339_p1751,,,,,,sin_epilogo,sin_zona
 339_p1754,Banco Central de la República Argentina,,,,no,epilogo,epilogo:recurso
 339_p1760,,,,,,sin_epilogo,sin_zona
@@ -3631,9 +3631,9 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 339_p1819,"Marcelo Rodríguez, querellante, con la asistencia letrada del Dr. Daniel Bladimiro Fedel",querellante,,,no,epilogo,epilogo:recurso
 339_p1820,Carlos Manuel Garrido,,,,no,epilogo,epilogo:recurso
 339_p1831,,,,,,sin_epilogo,sin_zona
-339_p1834,,,,,,sin_epilogo,sin_zona
+339_p1834,,,,,,epilogo,sin_marcador_recurso
 340_p7,,,,,,sin_epilogo,sin_zona
-340_p10,,,,,,sin_epilogo,sin_zona
+340_p10,,,,,,epilogo,sin_marcador_recurso
 340_p11,,,,,,sin_epilogo,sin_zona
 340_p14,Gustavo José Cosentino y otros,,Estado Nacional,,si,epilogo,epilogo:recurso+traslado
 340_p21,Esther Clotilde Díaz,actora,,,no,epilogo,epilogo:recurso
@@ -3644,16 +3644,16 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p37,,,,,,sin_epilogo,sin_zona
 340_p39,,,,,,sin_epilogo,sin_zona
 340_p44,,,,,,sin_epilogo,sin_zona
-340_p47,,,,,,sin_epilogo,sin_zona
+340_p47,,,,,,epilogo,sin_marcador_recurso
 340_p72,Jorge Raúl Miniño,actora,,,no,epilogo,epilogo:recurso
-340_p76,,,,,,sin_epilogo,sin_zona
+340_p76,,,,,,epilogo,sin_marcador_recurso
 340_p82,,,,,,sin_epilogo,sin_zona
 340_p85,Fiscalía de Estado de la Provincia de Buenos Aires,,,,no,epilogo,epilogo:recurso
 340_p88,"Rubén Héctor Giustiniani, Silvia Augsburger y Claudio Fabián Pablo Oliver",,,,no,epilogo,epilogo:recurso
 340_p93,Rita Ethel Meringer,,,,no,epilogo,epilogo:recurso
 340_p95,,,,,,sin_epilogo,sin_zona
 340_p98,Zheng Jinlian,,,,no,epilogo,epilogo:recurso
-340_p101,,,,,,sin_epilogo,sin_zona
+340_p101,,,,,,epilogo,sin_marcador_recurso
 340_p103,"Ente Nacional de Comunicaciones, con el patrocinio del Dr. Juan José Etala (h)",,,,no,epilogo,epilogo:recurso
 340_p113,"M. B. F., por derecho propio",,,,no,epilogo,epilogo:recurso
 340_p114,Las Lomas S.A.,,,,no,epilogo,epilogo:recurso
@@ -3662,7 +3662,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p122,"Obra Social de la Actividad de Seguros, Reaseguros, Capitalización y Ahorro y Préstamo para la Vivienda",,Geren Salud S.A.,,no,epilogo,epilogo:recurso+traslado
 340_p124,,,,,,sin_epilogo,sin_zona
 340_p126,Liderar Cía. General de Seguros S.A. citada en garantía,,Alejandra Noemí Leiva,,no,epilogo,epilogo:recurso+traslado
-340_p128,,,,,,sin_epilogo,sin_zona
+340_p128,,,,,,epilogo,sin_marcador_recurso
 340_p130,"Benegas, Horacio René y otro",actora,,,no,caratula,caratula_via_letrado:rol_causa
 340_p131,Sergio Luis De Cillis,,,,no,epilogo,epilogo:recurso
 340_p136,,,,,,sin_epilogo,sin_zona
@@ -3692,8 +3692,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p387,Diana Della Bruna,,Hugo Miguel Fonteina,mp_fiscal,no,epilogo,epilogo:recurso+traslado
 340_p391,,,,,,sin_epilogo,sin_zona
 340_p394,,,,,,sin_epilogo,sin_zona
-340_p397,,,,,,sin_epilogo,sin_zona
-340_p400,,,,,,sin_epilogo,sin_zona
+340_p397,,,,,,epilogo,sin_marcador_recurso
+340_p400,,,,,,epilogo,sin_marcador_recurso
 340_p403,Yan Feng,,,,no,epilogo,epilogo:recurso
 340_p406,,,,,,sin_epilogo,sin_zona
 340_p411,ANSeS,demandada,Alberto Gualtieri,actora,no,epilogo,epilogo:recurso+traslado
@@ -3764,10 +3764,10 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p808,,,,,,sin_epilogo,sin_zona
 340_p810,Juan Manuel Nelson,,,,no,epilogo,epilogo:recurso
 340_p812,,,,,,sin_epilogo,sin_zona
-340_p815,,,,,,sin_epilogo,sin_zona
+340_p815,,,,,,epilogo,sin_marcador_recurso
 340_p819,,,,,,sin_epilogo,sin_zona
 340_p822,,,,,,sin_epilogo,sin_zona
-340_p824,,,,,,sin_epilogo,sin_zona
+340_p824,,,,,,epilogo,sin_marcador_recurso
 340_p827,,,,,,sin_epilogo,sin_zona
 340_p829,,,,,,sin_epilogo,sin_zona
 340_p832,Ricardo Gustavo Wechsler,mp_fiscal,,,no,epilogo,epilogo:recurso
@@ -3777,7 +3777,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p853,,,,,,sin_epilogo,sin_zona
 340_p858,,,,,,sin_epilogo,sin_zona
 340_p861,EDEFOR S.A.,actora,,,no,epilogo,epilogo:recurso
-340_p863,,,,,,sin_epilogo,sin_zona
+340_p863,,,,,,epilogo,sin_marcador_recurso
 340_p864,,,,,,sin_epilogo,sin_zona
 340_p866,,,,,,sin_epilogo,sin_zona
 340_p868,,,,,,sin_epilogo,sin_zona
@@ -3866,7 +3866,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p1513,Fisco Nacional (AFIP–DGI),,Consorcio de Empresas Mendocinas Para Potrerillos S.A.,actora,no,epilogo,epilogo:recurso+traslado
 340_p1542,"Ariel Ricardo Mansi, actor en autos, letrado",por_derecho_propio,Universidad de Buenos Aires,demandada,no,epilogo,epilogo:recurso+traslado
 340_p1547,,,,,,sin_epilogo,sin_zona
-340_p1551,,,,,,sin_epilogo,sin_zona
+340_p1551,,,,,,epilogo,sin_marcador_recurso
 340_p1554,Unidad de Información Financiera,,,,no,epilogo,epilogo:recurso
 340_p1557,Banco de la Provincia de Córdoba S.A. y Otros,actora,,,no,epilogo,epilogo:recurso+indice:nombre_rol
 340_p1570,,,,,,epilogo,sin_marcador_recurso
@@ -3880,7 +3880,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p1663,Fisco Nacional -AFIP/DGI-,,,,no,epilogo,epilogo:recurso
 340_p1671,,,,,,epilogo,sin_marcador_recurso
 340_p1675,Juan Carlos Eiris,actora,Transporte Larrazábal C.I.S.A.,codemandada,si,epilogo,epilogo:recurso+traslado
-340_p1677,,,,,,sin_epilogo,sin_zona
+340_p1677,,,,,,epilogo,sin_marcador_recurso
 340_p1680,,,,,,epilogo,sin_marcador_recurso
 340_p1686,"sumariada, Caja Popular de Ahorros de la Provincia de Tucumán",,,,no,epilogo,epilogo:recurso
 340_p1688,,,,,,epilogo,sin_marcador_recurso
@@ -3902,7 +3902,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 340_p1973,Consumidores Financieros Asociación Civil para su Defensa,actora,Prudencia Compañía Argentina de Seguros Generales S.A.,,no,epilogo,epilogo:recurso+traslado
 340_p1976,Pascual Alejandro D’Aquila,actora,Policía Federal Argentina,demandada,no,epilogo,epilogo:recurso+traslado
 340_p1982,,,,,,sin_epilogo,sin_zona
-340_p1993,,,,,,sin_epilogo,sin_zona
+340_p1993,,,,,,epilogo,sin_marcador_recurso
 340_p1995,Obra Social del Poder Judicial de la Nación,,,,no,epilogo,epilogo:recurso
 340_p2000,Héctor Manuel García Méndez,por_derecho_propio,,,no,epilogo,epilogo:recurso
 340_p2001,Walter Cortés y Víctor Carcar,,,,no,epilogo,epilogo:recurso
@@ -3945,7 +3945,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p266,A.M.D.L.V.,,,,no,epilogo,epilogo:recurso
 341_p273,"M., V. R.",,,,no,epilogo,epilogo:recurso
 341_p274,Valeria Fernanda Tejera,,Administración Nacional de la Seguridad Social,,no,epilogo,epilogo:recurso+traslado
-341_p287,,,,,,sin_epilogo,sin_zona
+341_p287,,,,,,epilogo,sin_marcador_recurso
 341_p289,,,,,,epilogo,sin_marcador_recurso
 341_p307,,,,,,sin_epilogo,sin_zona
 341_p311,Superintendencia de Riesgos del Trabajo,,,,no,epilogo,epilogo:recurso
@@ -3960,7 +3960,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p336,Rodolfo Gustavo Salgado,querellante,Osvaldo Quiroga y Francisco D’Aloia,penal,no,epilogo,epilogo:recurso+traslado
 341_p410,,,,,,sin_epilogo,sin_zona
 341_p413,Chunfa Yan,,,,no,epilogo,epilogo:recurso
-341_p414,,,,,,sin_epilogo,sin_zona
+341_p414,,,,,,epilogo,sin_marcador_recurso
 341_p416,REMAR Argentina Asociación Civil,demandada,,,no,epilogo,epilogo:recurso
 341_p422,Lautaro Ríos,por_derecho_propio,,,no,epilogo,epilogo:recurso
 341_p424,María Cristina Martínez Córdoba,penal,,,no,epilogo,epilogo:recurso
@@ -3987,7 +3987,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p572,María Marcela De Los Ríos,por_derecho_propio,,,no,epilogo,epilogo:recurso
 341_p573,Loreal Argentina S.A.,,,,no,epilogo,epilogo:recurso
 341_p581,Administración Federal de Ingresos Públicos – Dirección General Impositiva,,Orbis Mertig San Luis S.A.,,no,epilogo,epilogo:recurso+traslado
-341_p584,,,,,,sin_epilogo,sin_zona
+341_p584,,,,,,epilogo,sin_marcador_recurso
 341_p585,OSDE (Organización de Servicios Directos Empresarios),,,,no,epilogo,epilogo:recurso
 341_p590,A. M. M.,demandada,,,no,epilogo,epilogo:recurso
 341_p592,Antonio Gómez,penal,,,no,epilogo,epilogo:recurso
@@ -3995,7 +3995,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p600,Ricardo Gustavo Wechsler,mp_fiscal,,,no,epilogo,epilogo:recurso
 341_p605,Fiscalía de Estado de la Provincia de Buenos Aires,,"Clelia Vouilloz, Guillermo E. Valiente, José Manuel De las Heras, Ángel María De las Heras, María Rafaela Curti, Juan Antonio Fernández y Zulema Puebla",,no,epilogo,epilogo:recurso+traslado
 341_p611,,,,,,sin_epilogo,sin_zona
-341_p619,,,,,,sin_epilogo,sin_zona
+341_p619,,,,,,epilogo,sin_marcador_recurso
 341_p623,Banco Central de la República Argentina,,,,no,epilogo,epilogo:recurso
 341_p631,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
 341_p648,"Protección Mutual de Seguros del Transporte Público de Pasajeros, citada en garantía",,,,no,epilogo,epilogo:recurso
@@ -4031,7 +4031,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p892,Estado Nacional,,,,no,epilogo,epilogo:recurso
 341_p898,"Carlos Ernesto Vila Llanos, por propio derecho y patrocinio letrado",,,,no,epilogo,epilogo:recurso
 341_p912,Partido Ciudad Futura,,,,no,epilogo,epilogo:recurso
-341_p914,,,,,,sin_epilogo,sin_zona
+341_p914,,,,,,epilogo,sin_marcador_recurso
 341_p915,Kleppe SA,,,,no,epilogo,epilogo:recurso
 341_p919,Estado Nacional (Ministerio de Justicia y Derechos Humanos de la Nación),,,,no,epilogo,epilogo:recurso
 341_p925,,,,,,sin_epilogo,sin_zona
@@ -4058,7 +4058,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 341_p1148,,,,,,epilogo,sin_marcador_recurso
 341_p1179,Roberto Eduardo Pagano,,Protección Mutual de Seguros del Transporte Público de Pasajeros,,no,epilogo,epilogo:recurso+traslado
 341_p1189,Forest Vacation Club S.A.,demandada,,,no,epilogo,epilogo:recurso
-341_p1191,,,,,,sin_epilogo,sin_zona
+341_p1191,,,,,,epilogo,sin_marcador_recurso
 341_p1192,,,,,,sin_epilogo,sin_zona
 341_p1195,"Banco Comercial Fondo de Recuperación Patrimonial Bancario, actora",actora,,,no,epilogo,epilogo:recurso
 341_p1202,,,,,,sin_epilogo,sin_zona
@@ -4194,7 +4194,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 342_p507,"Fernando Ángel Baravalle, la concursada",,,,no,epilogo,epilogo:recurso
 342_p509,,,,,,sin_epilogo,sin_zona
 342_p526,"María Julia Colombo, abogada",por_derecho_propio,,,no,epilogo,epilogo:recurso
-342_p533,,,,,,sin_epilogo,sin_zona
+342_p533,,,,,,epilogo,sin_marcador_recurso
 342_p574,"Cehtac SRL y Fernando Miguel Pérez Ferro, por su propio derecho, representados por el Dr. José Francisco Moglio",,,,no,epilogo,epilogo:recurso
 342_p575,Ricardo G. Wechsler,mp_fiscal,,,no,epilogo,epilogo:recurso
 342_p580,Mario Antonio Camicia,,,,no,epilogo,epilogo:recurso
@@ -4225,7 +4225,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 342_p832,Estado Nacional (Ministerio de Defensa),,,,no,epilogo,epilogo:recurso
 342_p852,Central de Granos SRL,,,,no,epilogo,epilogo:recurso
 342_p853,AFSCA,demandada,,,no,epilogo,epilogo:recurso
-342_p860,,,,,,sin_epilogo,sin_zona
+342_p860,,,,,,epilogo,sin_marcador_recurso
 342_p863,"Cirillo, Antonio",actora,,,no,caratula,caratula:rol_causa
 342_p867,1) Unilever de Argentina S.A.,,,,no,epilogo,epilogo:recurso
 342_p875,el,penal,,,no,epilogo,epilogo:recurso
@@ -4377,7 +4377,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p28,"Estado Nacional – Ministerio de Planificación Federal, Inversión Pública y Servicios",,ACIE (UTE),actora,no,epilogo,epilogo:recurso+traslado
 343_p33,,,,,,epilogo,sin_marcador_recurso
 343_p35,La Segunda ART S.A.,actora,,,no,epilogo,epilogo:recurso
-343_p37,,,,,,sin_epilogo,sin_zona
+343_p37,,,,,,epilogo,sin_marcador_recurso
 343_p38,doctores Carlos Alberto Anzorreguy y Jorge Eduardo Anzorreguy,,,,no,caratula,caratula_via_letrado:recurso
 343_p42,Alianza Frente Patriota Bandera Vecinal,,,,no,epilogo,epilogo:recurso
 343_p47,Omar Alejandro Medina,penal,,,no,epilogo,epilogo:recurso
@@ -4407,7 +4407,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p181,,,,,,sin_epilogo,sin_zona
 343_p184,"Segunda Manuela Rea, Lucindo Aníbal Paz, Rosa Mercedes Contreras, Luis Alberto Paz y Nilda Beatriz González",actora,,,no,epilogo,epilogo:recurso
 343_p193,Valentín Temes Coto,,,,no,epilogo,epilogo:recurso
-343_p195,,,,,,sin_epilogo,sin_zona
+343_p195,,,,,,epilogo,sin_marcador_recurso
 343_p264,J. C. C.,actora,,,no,epilogo,epilogo:recurso
 343_p283,,,,,,epilogo,sin_marcador_recurso
 343_p300,,,,,,sin_epilogo,sin_zona
@@ -4497,7 +4497,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p1096,"Pablo Daniel Bertuzzi y Leopoldo Oscar Bruglia, ambos",por_derecho_propio,,,no,epilogo,epilogo:recurso
 343_p1109,Municipalidad de Marcos Paz,demandada,,solo_letrado,no,epilogo,epilogo:recurso+traslado
 343_p1121,la,actora,Telefónica de Argentina S.A.,codemandada,no,epilogo,epilogo:recurso+traslado
-343_p1123,,,,,,sin_epilogo,sin_zona
+343_p1123,,,,,,epilogo,sin_marcador_recurso
 343_p1126,Jorge Luis Battistessa y Ana María Jovic de Battistessa,,,,no,epilogo,epilogo:recurso
 343_p1129,Bunge Argentina SA,actora,,,no,epilogo,epilogo:recurso
 343_p1135,Galeno Aseguradora de Riesgos del Trabajo S.A.,,,,no,epilogo,epilogo:recurso
@@ -4514,7 +4514,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p1239,Estado Nacional,demandada,,,no,epilogo,epilogo:recurso
 343_p1246,Google LLC,,,,no,epilogo,epilogo:recurso
 343_p1247,síndicos Alberto Alejandro Boveda y Gustavo Dante Burgos,,,,no,epilogo,epilogo:recurso
-343_p1254,,,,,,sin_epilogo,sin_zona
+343_p1254,,,,,,epilogo,sin_marcador_recurso
 343_p1259,Federación Argentina de Entidades Empresarias del Autotransporte de Cargas,actora,"Estado Nacional – Ministerio del Interior, Obras Públicas y Vivienda",demandada,no,epilogo,epilogo:recurso+traslado
 343_p1277,Asociart S.A. Aseguradora de Riegos del Trabajo,,,,no,epilogo,epilogo:recurso
 343_p1281,AFIP,demandada,,,no,epilogo,epilogo:recurso
@@ -4570,7 +4570,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p1805,C.M.M,,,,no,epilogo,epilogo:recurso
 343_p1823,Ricardo Yurka,,,,no,epilogo,epilogo:recurso
 343_p1827,Teresa del Valle Ferreyra y Francisco Fernando Ferreyra,,,,no,epilogo,epilogo:recurso
-343_p1836,,,,,,sin_epilogo,sin_zona
+343_p1836,,,,,,epilogo,sin_marcador_recurso
 343_p1841,"Ministerio de Trabajo, Empleo y Seguridad Social",,Ricardo Alfredo Raffo,,no,epilogo,epilogo:recurso+traslado
 343_p1853,M. B.,penal,,,no,epilogo,epilogo:recurso
 343_p1854,Banco de la Nación Argentina,,,,no,epilogo,epilogo:recurso
@@ -4601,7 +4601,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 343_p2158,la,actora,,,no,epilogo,epilogo:recurso
 343_p2161,Luis Francisco Espitia Salazar,,,,no,epilogo,epilogo:recurso
 343_p2176,Obra Social de Conductores Camioneros y Personal del Transporte Automotor de Cargas,demandada,Silvana Andrea Romero,actora,no,epilogo,epilogo:recurso+traslado
-343_p2181,,,,,,sin_epilogo,sin_zona
+343_p2181,,,,,,epilogo,sin_marcador_recurso
 343_p2184,Akapol S.A.,,,,no,epilogo,epilogo:recurso
 343_p2211,Gente Grossa S.R.L.,demandada,"María Cecilia Pando de Mercado, actora por derecho propio",actora,no,epilogo,epilogo:recurso+traslado
 343_p2243,Javier Augusto De Luca,mp_fiscal,,,no,epilogo,epilogo:recurso
@@ -4669,8 +4669,8 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 344_p653,,,,,,epilogo,sin_marcador_recurso
 344_p660,,,,,,epilogo,sin_marcador_recurso
 344_p666,Consejo de la Ingeniería de la Provincia de La Rioja,demandada,,,no,epilogo,epilogo:recurso
-344_p668,,,,,,sin_epilogo,sin_zona
-344_p672,,,,,,sin_epilogo,sin_zona
+344_p668,,,,,,epilogo,sin_marcador_recurso
+344_p672,,,,,,epilogo,sin_marcador_recurso
 344_p675,Estado Nacional – Ejército Argentino,demandada,actores,actora,no,epilogo,epilogo:recurso+traslado
 344_p684,,,,,,sin_epilogo,sin_zona
 344_p689,,,,,,sin_epilogo,sin_zona
@@ -4705,7 +4705,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 344_p1030,Gisela Denisa Romero,actora,INC S.A.,codemandada,no,epilogo,epilogo:recurso+traslado
 344_p1033,,,,,,epilogo,sin_marcador_recurso
 344_p1042,Cooperativa de Trabajo Perfil Ltda,actora,,,no,epilogo,epilogo:recurso
-344_p1043,,,,,,sin_epilogo,sin_zona
+344_p1043,,,,,,epilogo,sin_marcador_recurso
 344_p1047,Dino Mattioli S.A.I.C,,,,no,caratula,caratula:recurso
 344_p1049,,,,,,sin_epilogo,sin_zona
 344_p1050,María Cristina Burzmiñski,,,,no,epilogo,epilogo:recurso
@@ -4726,7 +4726,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 344_p1235,,,,,,epilogo,sin_marcador_recurso
 344_p1245,,,,,,sin_epilogo,sin_zona
 344_p1252,,,,,,sin_epilogo,sin_zona
-344_p1253,,,,,,sin_epilogo,sin_zona
+344_p1253,,,,,,epilogo,sin_marcador_recurso
 344_p1259,Estado Nacional – Gendarmería Nacional,,,,no,epilogo,epilogo:recurso
 344_p1260,La Voz del Interior S.A.,actora,Estado Provincial,penal,no,epilogo,epilogo:recurso+traslado
 344_p1266,"Esteban Matrángulo, actor",actora,Administración Federal de Ingresos Públicos,,no,epilogo,epilogo:recurso+traslado
@@ -4767,7 +4767,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 344_p1675,"Rodolfo Aníbal Méndez, Inés Carmen Méndez y María Matilde Barreiro",demandada,,,no,epilogo,epilogo:recurso
 344_p1685,Administración Nacional de la Seguridad Social,,,,no,epilogo,epilogo:recurso
 344_p1695,José Darío Corvalán,actora,,,no,epilogo,epilogo:recurso
-344_p1701,,,,,,sin_epilogo,sin_zona
+344_p1701,,,,,,epilogo,sin_marcador_recurso
 344_p1703,Estado Nacional – Ministerio de Economía y Finanzas Públicas-,demandada,,,no,epilogo,epilogo:recurso
 344_p1711,"Federico José Colombres y otro, la actora",actora,,,no,epilogo,epilogo:recurso
 344_p1716,Javier Augusto De Luca,mp_fiscal,,,no,epilogo,epilogo:recurso
@@ -4775,7 +4775,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 344_p1757,F.N.P (CIV 13611/2019/5/RH3) y por S.B.T (CIV 13611/2019/6/RH4),,,,si,caratula,caratula:recurso
 344_p1763,,,,,,epilogo,sin_marcador_recurso
 344_p1769,Telmex Argentina S.A.,,Gobierno de la Ciudad Autónoma de Buenos Aires,,no,epilogo,epilogo:recurso+traslado
-344_p1783,,,,,,sin_epilogo,sin_zona
+344_p1783,,,,,,epilogo,sin_marcador_recurso
 344_p1785,Julio César Vallejos y Angélica Olivo,,,,no,epilogo,epilogo:recurso
 344_p1788,Rosa Elisabe Giménez,,,,no,epilogo,epilogo:recurso
 344_p1810,Administración Federal de Ingresos Públicos,,INC S.A.,,no,epilogo,epilogo:recurso+traslado
@@ -4967,7 +4967,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 345_p186,,,,,,no_aplica,tipo_entrada=sumario_con_link
 345_p187,Sandra Beatriz Gutrejde,,,,no,epilogo,epilogo:recurso
 345_p189,Julián Horacio Langevin,mp_defensa,,,no,epilogo,epilogo:recurso
-345_p191,,,,,,sin_epilogo,sin_zona
+345_p191,,,,,,epilogo,sin_marcador_recurso
 345_p197,,,,,,sin_epilogo,sin_zona
 345_p202,,,,,,no_aplica,tipo_entrada=sumario_con_link
 345_p203,,,,,,no_aplica,tipo_entrada=sumario_con_link
@@ -5083,14 +5083,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 345_p1084,,,,,,no_aplica,tipo_entrada=sumario_con_link
 345_p1085,,,,,,no_aplica,tipo_entrada=sumario_con_link
 345_p1086,Charles Funez López,actora,Dirección Nacional de Migraciones,demandada,no,epilogo,epilogo:recurso+traslado
-345_p1098,,,,,,sin_epilogo,sin_zona
+345_p1098,,,,,,epilogo,sin_marcador_recurso
 345_p1100,,,,,,no_aplica,tipo_entrada=sumario_con_link
 345_p1101,Ricardo Sixto Ansonnaud,,,,no,epilogo,epilogo:recurso
 345_p1111,,solo_letrado,,,no,epilogo,epilogo:recurso
 345_p1113,Maltería Pampa S.A,actora,Dirección General de Aduanas,demandada,no,epilogo,epilogo:recurso+traslado
 345_p1114,Dirección Nacional de Migraciones,demandada,Claudia Lucía Zuluaga Celemín,actora,no,epilogo,epilogo:recurso+traslado
 345_p1123,,,,,,no_aplica,tipo_entrada=sumario_con_link
-345_p1125,,,,,,sin_epilogo,sin_zona
+345_p1125,,,,,,epilogo,sin_marcador_recurso
 345_p1127,YPF S.A. e YPF Gas S.A.,,,,no,epilogo,epilogo:recurso
 345_p1138,Experta ART S.A.,,,,no,epilogo,epilogo:recurso
 345_p1140,"G. O. y M. R., letrados en causa propia",,,,no,epilogo,epilogo:recurso
@@ -5190,7 +5190,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 346_p247,,,,,,no_aplica,tipo_entrada=sumario_con_link
 346_p249,"Stella Maris Muñoz, Leila Nahir Novisky y Camila Aime Novisky",,,,si,epilogo,epilogo:recurso
 346_p253,,,,,,no_aplica,tipo_entrada=sumario_editorial
-346_p254,,,,,,sin_epilogo,sin_zona
+346_p254,,,,,,epilogo,sin_marcador_recurso
 346_p256,,,,,,no_aplica,tipo_entrada=sumario_con_link
 346_p257,Establecimiento General de Café S.R.L.,demandada,,,no,epilogo,epilogo:recurso
 346_p259,"Federación Patronal Seguros S.A., citada en garantía",,,,no,epilogo,epilogo:recurso
@@ -5421,7 +5421,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 347_p500,Administración de Parques Nacionales,actora,,,no,epilogo,epilogo:recurso
 347_p507,Ana Helena Díaz Cano,mp_fiscal,,,no,epilogo,epilogo:recurso
 347_p512,"Jorge Alberto Schneckenburger Milanta, con la asistencia del doctor Rubén Vicente Alliaud",,,,no,epilogo,epilogo:recurso
-347_p520,,,,,,sin_epilogo,sin_zona
+347_p520,,,,,,epilogo,sin_marcador_recurso
 347_p540,"Antonia Ester Balsells, actora",actora,,,no,epilogo,epilogo:recurso
 347_p545,María Florencia Noto Cordero,,,,no,epilogo,epilogo:recurso
 347_p547,P.R.,actora,,,no,epilogo,epilogo:recurso
@@ -5461,14 +5461,14 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 347_p818,Rafael Ariel Armani,actora,Fiscalía de Estado de la Provincia de Buenos Aires,demandada,no,epilogo,epilogo:recurso+traslado
 347_p823,,,,,,no_aplica,tipo_entrada=sumario_con_link
 347_p824,Fulgencio Jiménez Pereira,actora,,,no,epilogo,epilogo:recurso
-347_p833,,,,,,sin_epilogo,sin_zona
+347_p833,,,,,,epilogo,sin_marcador_recurso
 347_p843,Rubén Darío Ordoñez,,,,no,epilogo,epilogo:recurso
 347_p856,Guillermo Cicchetti,penal,,,si,epilogo,epilogo:recurso
 347_p863,"Julio Miguel De Vido, con la asistencia técnica de los Dres. Maximiliano Rusconi y Hugo Gabriel Palmeiro",,,,no,epilogo,epilogo:recurso
 347_p876,Swiss Medical ART S.A.,demandada,,,no,epilogo,epilogo:recurso
 347_p880,Claudio Marcelo Baz Barboza,penal,Dirección Nacional de Migraciones,,no,epilogo,epilogo:recurso+traslado
 347_p893,,,,,,sin_epilogo,sin_zona
-347_p903,,,,,,sin_epilogo,sin_zona
+347_p903,,,,,,epilogo,sin_marcador_recurso
 347_p905,"General de la Provincia del Chubut, Dr. Jorge Luis Miquelarena",mp_fiscal,,,no,epilogo,epilogo:recurso
 347_p917,"parte demandada, Christian Daniel Almada Benítez",demandada,Dirección Nacional de Migraciones,,no,epilogo,epilogo:recurso+traslado
 347_p924,M. B. P.,,,,no,epilogo,epilogo:recurso
@@ -5523,7 +5523,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 347_p1363,Estado Nacional (Ministerio de Energía y Minería de la Nación),demandada,,,no,epilogo,epilogo:recurso
 347_p1375,,,,,,no_aplica,tipo_entrada=sumario_con_link
 347_p1376,,,,,,no_aplica,tipo_entrada=sumario_con_link
-347_p1377,,,,,,sin_epilogo,sin_zona
+347_p1377,,,,,,epilogo,sin_marcador_recurso
 347_p1378,,,,,,no_aplica,tipo_entrada=sumario_con_link
 347_p1381,,,,,,no_aplica,tipo_entrada=sumario_con_link
 347_p1383,,,,,,no_aplica,tipo_entrada=sumario_con_link
@@ -5610,7 +5610,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 348_p56,A. S.,actora,,,no,epilogo,epilogo:recurso
 348_p59,"Estado Nacional - Ministerio de Agricultura, Ganadería y Pesca",demandada,Cámara de Frigoríficos Exportadores de Pescado de Río y Afines de la Provincia de Santa Fe,actora,no,epilogo,epilogo:recurso+traslado
 348_p60,,,,,,no_aplica,tipo_entrada=sumario_con_link
-348_p61,,,,,,sin_epilogo,sin_zona
+348_p61,,,,,,epilogo,sin_marcador_recurso
 348_p78,Julio César Zamora y Miguel Angel Dellavecchia,,,,no,epilogo,epilogo:recurso
 348_p80,Julio César Perini,por_derecho_propio,,,no,epilogo,epilogo:recurso
 348_p82,,,,,,no_aplica,tipo_entrada=sumario_con_link
@@ -5683,7 +5683,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 348_p533,,,,,,no_aplica,tipo_entrada=sumario_con_link
 348_p534,Refinería del Norte S.A.,,,,no,epilogo,epilogo:recurso
 348_p563,Lidia Beatriz Lamante,,DGA,,no,epilogo,epilogo:recurso+traslado
-348_p569,,,,,,sin_epilogo,sin_zona
+348_p569,,,,,,epilogo,sin_marcador_recurso
 348_p576,Fisco Nacional (AFIP),,,,no,epilogo,epilogo:recurso
 348_p589,Administración Federal de Ingresos Públicos (Dirección General Impositiva),,Manuel Alberto Courel,,no,epilogo,epilogo:recurso+traslado
 348_p611,Justo José Ilarraz,,querellantes,querellante,no,epilogo,epilogo:recurso+traslado
@@ -5711,7 +5711,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 348_p802,"Facundo Ariel Cáceres Carrera, por su propio derecho",penal,Ford Argentina S.C.A.,penal,si,epilogo,epilogo:recurso+traslado
 348_p805,Fisco Nacional (AFIP),,,,no,epilogo,epilogo:recurso
 348_p807,Estado Nacional – Vicejefatura de Gabinete de Interior,demandada,,,no,epilogo,epilogo:recurso
-348_p809,,,,,,sin_epilogo,sin_zona
+348_p809,,,,,,epilogo,sin_marcador_recurso
 348_p811,Adrián Juan Maggiani,,,,no,epilogo,epilogo:recurso
 348_p813,,,,,,epilogo,sin_marcador_recurso
 348_p821,América TV S.A.,,,,no,epilogo,epilogo:recurso
@@ -5852,7 +5852,7 @@ caso_id_canonico,recurrente,recurrente_rol,recurrido,recurrido_rol,multi_recurre
 349_p15,"L. R. G., en su calidad de querellante",querellante,,,no,epilogo,epilogo:recurso
 349_p20,Marcela Adriana Ceriani,por_derecho_propio,,,no,epilogo,epilogo:recurso
 349_p22,Dirección Nacional de Migraciones,demandada,Lan Airlines SA,actora,no,epilogo,epilogo:recurso+traslado
-349_p25,,,,,,sin_epilogo,sin_zona
+349_p25,,,,,,epilogo,sin_marcador_recurso
 349_p28,Dmitri Lavrentiev,penal,,,no,epilogo,epilogo:recurso
 349_p34,Asociart S.A. Aseguradora de Riesgos del Trabajo -demandada-,demandada,,,no,epilogo,epilogo:recurso
 349_p40,MTV Networks Argentina S.R.L.,demandada,,,no,epilogo,epilogo:recurso

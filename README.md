@@ -33,16 +33,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v55.1
+- **Versión del parser:** v56.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
-- **Votos individuales:** 28.170
-- **Zonas de texto:** 138.855
+- **Votos individuales:** 28.169
+- **Zonas de texto:** 138.971
 - **Zonas editoriales:** 152
-- **Normas citadas:** 15.177
-- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H259 sobre el dataset de parser v55.1; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 15.174
+- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H267 sobre el dataset de parser v56.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `55.1` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
+Versiones de la cadena: parser `56.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.1` · derivar_recursos `1.1` · derivar_dictamen `1.0` · derivar_inconstitucionalidad `2.0` · clasificador_disposicion `1.21` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.9` · generar_manifiesto `1.18` · correr_pipeline `1.9`.
 
 ### Validación
 
@@ -113,7 +113,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Partes (recurrente / recurrido)
 
-`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 394 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.166. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.444 / 5.737 fallos (77,5 %).
+`derivar_partes` (deriva del epílogo + carátula). Rol del recurrente (10 valores): `actora` 591 · `demandada` 517 · `penal` 394 · `mp_fiscal` 90 · `por_derecho_propio` 45 · `codemandada` 35 · `querellante` 25 · `mp_defensa` 14 · `solo_letrado` 10 · `coactora` 7 · sin rol 4.166. Cobertura del epílogo (`csjn_casos_epilogo.csv`): `ok` 4.736 / 5.737 fallos (82,6 %).
 
 ### Outcome (legacy)
 
@@ -125,7 +125,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `unanime` 3.508 (61,1 %) · `disidencia` 1.151 (20,1 %) · `segun_su_voto` 766 (13,4 %) · `mixed` 312 (5,4 %) · `sin_firma` 0 (+ 171 sumarios). `division_por_cuestiones` (desde v53.0) vale 1 en 5 fallos: la Corte divide la decisión en puntos y en cada uno votan todos, también el que perdió en el anterior.
 
-`posicion` (votos): `mayoria` 24.225 · `según su voto` 1.600 · `en disidencia` 2.055 · `en disidencia parcial` 290. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0). Si se remite a una disidencia queda en disidencia (desde v55.0); si se remite a un voto, la posición no cambia. Las excepciones leídas en el tomo están en `_meta/jueces/correcciones_posiciones.csv` (B179, CODEBOOK §11).
+`posicion` (votos): `mayoria` 24.224 · `según su voto` 1.600 · `en disidencia` 2.055 · `en disidencia parcial` 290. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0). Si se remite a una disidencia queda en disidencia (desde v55.0); si se remite a un voto, la posición no cambia. Las excepciones leídas en el tomo están en `_meta/jueces/correcciones_posiciones.csv` (B179, CODEBOOK §11).
 
 ## Estructura del repositorio
 
@@ -145,7 +145,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.9)
-│   │   ├── parser.py                  ← parser principal (v55.1)
+│   │   ├── parser.py                  ← parser principal (v56.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -195,11 +195,11 @@ corpus-csjn/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
-│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.170)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.855)
+│   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.971)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.177, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.174, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_voces.csv       ← voces de los sumarios impresos en el tomo
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)

@@ -2,6 +2,16 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H267 (2026-12-28)
+
+- `parser.py` 55.1→56.0 (B214, B155, B160): el pie editorial empieza donde termina la última firma. El primer renglón posterior que no puede ser de una firma abre la zona `epilogo`, diga lo que diga, si después no queda nada del fallo. `collect_firma_lines` frena en ese renglón. El último renglón de una firma partida es firma y no título de sumario.
+- `csjn_casos.csv`: `word_count` baja en 388 fallos, `wc_mayoria` en 301, `wc_votos` en 87; `jueces_desconocidos` lleno de 153 a 58; 348_p1553 pasa de 5 a 4 jueces.
+- `csjn_casos_votos.csv`: 28.170→28.169 filas; `texto_voto` y `wc_voto` en 129 filas de 86 fallos; `tipo_voto_sep` de D a indeterminado en 4.
+- `csjn_casos_textos.csv`: `firma_raw` en 100 fallos. `csjn_casos_zonas.csv`: 138.855→138.971 filas, 511 fallos.
+- `csjn_casos_epilogo.csv`: 393 fallos, sin_zona de 1.293 a 1.001. `csjn_casos_partes.csv`: 292 fallos cambian la fuente y hay 3 recurridos nuevos. `csjn_casos_normas.csv`: 15.177→15.174. `csjn_casos_recursos.csv`: 1 fallo.
+- `CODEBOOK.md` 20.3→21.0: definición nueva de la zona `epilogo`, `firma_raw`, `jueces_desconocidos` y límite conocido 7. README y tablas de `_meta/documentacion/` al día.
+- Deuda: B155 cerrada, B214 parcial, nuevas B223 y B224, D34.
+
 ## H265 (2026-12-27)
 
 - `correr_pipeline.py` 1.8→1.9: la cadena corre una sola vez por corrida. El gate compara con el golden lo que la corrida acaba de escribir en `output/parser/`. En `--solo-derivers` sigue corriéndola aparte. `--regolden` congela lo producido sin correr la cadena si nada de lo que ella lee cambió desde la última corrida completa (huella sha256 en `output/_tmp_corrida_cadena/`, fuera de git). `--forzar-cadena`, nuevo.

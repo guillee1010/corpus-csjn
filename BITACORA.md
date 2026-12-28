@@ -22678,3 +22678,86 @@ Recomendación al operador sobre el uso, sin cambio de código. Después de un `
 - **Deuda:** sin cambios.
 
 **Commits:** 1.
+
+## H267 — La frontera entre la firma y el pie editorial (2026-12-28)
+
+**Objetivo:** mejoras 7 y 8 de la auditoría del 27/12/2026 (sobre el commit c32b5df, parser 55.1): el epílogo dentro del último voto (B214) y dentro de `firma_raw` (B155). Diagnóstico, propuesta, prueba sobre el corpus entero y, con la aprobación del operador, el cambio en el parser. H265 y H266 son de otros hilos.
+
+### H267-01 — Las cifras de la auditoría, reproducidas
+
+Sobre el clon de main (0056e5c y después 5b4fd11; el parser y los trece CSV no cambiaron entre los dos). La cadena corrida en una carpeta aparte dio los trece CSV byte por byte iguales a los publicados.
+
+- Filas de voto con alguno de los siete rótulos de la auditoría: 37 en 21 fallos, no 44 en 26. Los otros cinco fallos de su lista tienen pie con rótulos que no están entre los siete ("Parte ejecutante:" en 342_p533, 343_p1836, 344_p668 y 344_p1043; "Nombre de la actor:" en 329_p5157).
+- `jueces_desconocidos` lleno en 153 fallos. Coincide.
+- `firma_raw` con rótulos de pie: 62 con los siete rótulos y 88 con una lista más amplia (la auditoría dice 85). Por estructura son 100.
+- `epilogo_status` sin_zona en 1.293 de 5.737 fallos. Coincide.
+
+### H267-02 — Clases
+
+Leídos en el tomo los 26 fallos de la lista y los 153 con `jueces_desconocidos`.
+
+- B214. 23 de los 26 tienen un pie cuyo rótulo no está en `RE_EPILOGO_MARKER`, casi todos de competencia originaria ("Nombre de la actora:", "Actor:", "Parte ejecutante:", "Demanda promovida por"); el pie queda en zona firma y entra al último voto. En 2 (329_p5184, 330_p3444) el último renglón de la firma ("LORENZETTI.") se lee como título de sumario y el pie queda en zona sumario. 329_p3027 es otra cosa, un fallo transcripto en nota con su pie en el medio del bloque.
+- B155. En 100 fallos `firma_raw` trae renglones del pie. En 90 el renglón tiene una raya ("Estado Nacional – Ministerio…") que el colector lee como separador de jueces; en 10 la firma no cierra en un apellido de la lista seguido de punto y el colector no aplica su freno. En 77 de los 100 el zonificador ya marcaba ese renglón como epílogo y el colector no lo miraba. De los 153 fallos con `jueces_desconocidos`, 95 lo tienen por el pie y 58 por pedazos de firmas verdaderas que la tabla de jueces no lee.
+- Más casos que los que encuentran los rótulos. Mirando qué hay después de la última firma, 495 fallos tenían renglones que no eran epílogo, 130 con votos y 365 sin votos, con 138 comienzos distintos. Por eso se descartó sumar rótulos.
+
+Buscada la idea antes de proponer: no está en `deuda/INTENTOS_DESCARTADOS.md` ni en `DEUDA_CERRADA.md`. B117 (H184) había cerrado el caso contrario, una lista de rótulos demasiado ancha que abría epílogos en el medio del considerando. B155 y B160 ya proponían frenar el colector en el pie.
+
+### H267-03 — La regla
+
+El pie empieza donde termina la última firma. Tres piezas en `parser.py`, con un solo predicado, `_renglon_fuera_de_firma` (un marcador de pie, dos puntos o prosa en minúscula una vez quitados los calificadores, con `_firma_nucleo` y `_firma_residuo_es_prosa` de B148):
+
+1. `_inicio_pie_por_posicion`, en el zonificador: el primer renglón posterior a la última firma que no puede ser de una firma abre la zona `epilogo`, si no es ya un ancla y si después no queda nada del fallo (título de voto, considerando, vistos, dispositivo, apertura o fecha). El segundo renglón del título de un voto, que se ancla como firma en 714 de 2.902 títulos, no cuenta como última firma.
+2. `collect_firma_lines` frena en ese mismo renglón.
+3. El último renglón de una firma partida se ancla como firma con `_es_continuacion_firma` (B019), antes de la prueba de título de sumario.
+
+### H267-04 — La objeción del operador y la prueba de ceguera
+
+La primera versión no tenía la condición de la pieza 1. El operador no la aprobó: la firma puede no detectarse, después de una firma pueden seguir disidencias y recordaba distintos estilos de firma según la época. Medido:
+
+- De 2.205 fallos con votos, en 5 el último voto no tiene firma detectada después de su título. Fallos sin ninguna firma, 0.
+- Hay zona epílogo antes de un título de voto en 6 fallos: dos fallos en un mismo bloque (329_p1066, 329_p3027, 329_p6087, 330_p1309, 330_p4263) y el falso epílogo de 340_p437.
+- En 64 fallos, después de una firma que no es la última viene texto de un voto o de otra resolución que el parser no reconoce como tal y queda en zona firma ("Autos y Vistos:", "Considerando que:"). Deuda nueva, B223.
+- Estilos de firma por tomo, medidos sobre `firma_raw`: mayúsculas con raya larga en 329 y 330; nombre y apellido desde el 331; raya corta en la mitad del 339, todo el 344 y parte del 345 y el 346; apellido primero, del sello de la firma digital, en fallos con conjueces de los tomos 344 a 348 (B187, H228). En los tomos 335 y 336 las firmas son una imagen (B098, B099).
+- Prueba de ceguera: se quitaron las anclas de la última firma de cada uno de los 5.737 fallos y se aplicó la regla. Sin la condición no hace nada en 5.707 y corta texto del fallo en 30 (votos enteros que empiezan con "Considerando que:", entre otros). Con la condición no hace nada en 5.732 y corta en 5 (347_p128, 347_p178, 329_p789, 341_p1717, 341_p169). En la primera corrida de la prueba, sin la exclusión del segundo renglón de los títulos, la regla había cortado el voto de 347_p1495.
+
+La condición cuesta tres fallos: 329_p2949 y 333_p538 (pie seguido de otro fallo en el mismo bloque) y 334_p1504 (deuda nueva, B224). No se pudo probar en los tomos 335 y 336, que no están en el mapa de páginas, ni en tomos anteriores a 2006.
+
+### H267-05 — Resultado (parser 56.0)
+
+Los trece CSV de `correr_pipeline.py --consciente` son byte por byte iguales a los de la prueba. Leídos los 393 fallos que cambian de zona, las 129 filas de voto y las 100 firmas.
+
+- `csjn_casos.csv`: `word_count` baja en 388 fallos (14.482 palabras, mediana 27), `wc_mayoria` en 301 y `wc_votos` en 87. `jueces_desconocidos` lleno pasa de 153 a 58. En 348_p1553 deja de contarse como juez al letrado Belluscio del pie: `n_jueces` 5 a 4, `n_titulares` 2 a 1, `is_full_bench` de vacío a 0 y `titulares_ausentes` con Rosenkrantz y Lorenzetti.
+- `csjn_casos_votos.csv`: 28.170 a 28.169 filas (sale la de Belluscio en 348_p1553). `texto_voto` y `wc_voto` cambian en 129 filas de 86 fallos, y en todas el texto nuevo es el comienzo exacto del viejo. `tipo_voto_sep` pasa de D a indeterminado en 4 filas (330_p251, 330_p2334 y dos de 337_p1142), con `fragmenta_ratio` y `punto_divergencia`: eran D porque el texto ajeno las llevaba arriba de las 1.500 palabras.
+- `csjn_casos_textos.csv`: `firma_raw` se acorta en 100 fallos; en los 100 la firma nueva es el comienzo de la vieja.
+- `csjn_casos_zonas.csv`: 138.855 a 138.971 filas, 511 fallos. En 393 un tramo pasa a epílogo y en 143 el último renglón de la firma pasa de sumario a firma.
+- `csjn_casos_epilogo.csv`: 393 fallos; 292 pasan de sin_zona a ok y 101 ganan renglones. Quedan 1.001 sin_zona, de los cuales 933 terminan en la firma con el caso siguiente a continuación.
+- `csjn_casos_partes.csv`: 292 fallos cambian `partes_fuente` (289 de sin_zona a sin_marcador_recurso). Tres recurridos nuevos (330_p5032, 331_p2406, 334_p156). Ningún recurrente nuevo.
+- `csjn_casos_normas.csv`: 15.177 a 15.174 filas; salen tres leyes del ámbito voto que estaban en el texto ajeno (337_p1142, 344_p1043, 344_p1253).
+- `csjn_casos_recursos.csv`: 338_p1084, `acceso_mixto` de no a si.
+- Sin cambio: dictamen, editorial, inconstitucionalidad, materia y voces.
+
+Qué pasa a epílogo en los 393: el pie en 375 (en 6, con material del caso siguiente o una hoja del tomo detrás) y otra cosa en 18. Hoja o índice del tomo en 9, carátula o sumario del caso siguiente en 8, y en 330_p4879 dos notas al pie del voto de Zaffaroni impresas después de la firma, que salen de `texto_voto`. 15 de los 18 pasan a `epilogo_status` ok. Quedan dos pies dentro de un voto, 329_p3027 y 340_p1982, y 52 fallos con algo después de la última firma que no es epílogo (18 carátulas del caso siguiente en iniciales o mayúsculas, anexos, hojas del tomo y 5 votos que son texto de jueces). Lista completa en `deuda/B214.md`.
+
+Observación fuera del alcance: el punto 17 de Known Limitations del CODEBOOK cuenta veinticuatro fallos con `is_full_bench` vacío y los datos tienen 13. Se corrigió solo la mención de 348_p1553.
+
+### H267-06 — Decisiones del operador
+
+- D34. Aprobó la regla con la condición después de ver la prueba de ceguera, y el regolden con los costos a la vista (los 18 fallos, las notas de 330_p4879, las cuatro filas de `tipo_voto_sep` y 334_p1504 sin arreglar). Sin guardas para esos casos.
+- Dos PR separados: este y, después, el de "Considerando que:" (B223).
+
+### H267 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Sin firma:** 0.
+- **Versiones:** `parser.py` 56.0. `CODEBOOK.md` 21.0. Las demás, sin cambio.
+- **Deuda:** B155 cerrada. B214 parcial. B160 sin la parte del colector. B212, M29 y M31 con lo medido. Nuevas B223 y B224. B050 y B051 son del auditor (`auditar_fallo.py`) y no se tocaron.
+- **Golden y sello:** trece CSV congelados con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
+- **Scripts de la prueba:** en la carpeta de trabajo de la sesión, sin versionar. La planilla con la adjudicación caso por caso se entregó al operador.
+
+**Outputs canónicos:**
+- `output/parser/csjn_casos.csv` — 5.894 filas.
+- `output/parser/csjn_casos_votos.csv` — 28.169 filas.
+- `output/parser/csjn_casos_zonas.csv` — 138.971 segmentos.
+- `output/parser/csjn_casos_normas.csv` — 15.174 filas.
+- `output/parser/csjn_casos_textos.csv`, `csjn_casos_epilogo.csv`, `csjn_casos_partes.csv` y `csjn_casos_recursos.csv` — mismas filas, con los cambios de H267-05.
+
+**Commits:** 1 (parser 56.0, los ocho CSV que cambian con su golden y el sello, CODEBOOK 21.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
