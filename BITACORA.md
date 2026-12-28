@@ -23409,3 +23409,24 @@ Un modelo propio necesitaría unas 100 páginas transcriptas de manos distintas 
 - **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
 
 **Commits:** 1.
+
+## H281 — El rescate día por día de sjconsulta muestra el avance (2026-12-28)
+
+El operador terminó en su disco la descarga histórica de sumarios de 1970 a 1868 (103 años, lo declarado igual a lo descargado en todos, ningún año sin grabar; la carpeta `sjconsulta_historico` quedó de 1863 a 2005) y volvió a correr `descargar_sjconsulta.py 2005 1867` para reintentar los tres huecos que marcó el chequeo: 03/2005 y 09/1994 (en `faltantes.csv`) y 12/1867 (sin archivo). En 03/2005 el sitio dio error 500 por mes, entregó la primera quincena (149 de 149) y la semana del 15 al 21 (35 de 35), falló por semanas y pasó al rescate día por día. Ahí la pantalla quedó quieta y el operador preguntó: "y porque no aparece cada dia?".
+
+### H281-01 — Causa y cambio
+
+- Causa, leída en el código: los renglones por mes, quincena y semana los imprime `descargar()` de `cruce_sjconsulta.py`. `rescatar_mes()` llama a `bajar()`, que no imprime, y recién escribe un renglón al terminar los 31 días. Es un tramo de varios minutos sin avance, lo que el operador ya marcó como error de diseño en los scripts largos.
+- `descargar_sjconsulta.py` 0.4→0.5: `rescatar_mes()` imprime un renglón por día, con el mismo formato de los otros tramos más el día y el total de días: `03/2005 día 25 de 31: total declarado 23 · descargados 21 · faltan 2`. Si el sitio no entrega el día, lo dice con el error. No cambia qué se pide, qué se guarda ni qué se anota en `faltantes.csv`.
+- Test nuevo en `test_descarga_sitio_falso.py` (`test_el_rescate_muestra_un_renglon_por_dia`): un renglón por día y en orden, "faltan" solo en el día con pérdida, y las cantidades iguales a las que quedan en `faltantes.csv`. Los 28 tests de la descarga pasan.
+- Probado contra el sitio falso de los tests. No se corrió contra el sitio real, que no se alcanza desde el clon de trabajo; la primera corrida real es la del operador.
+- Queda sin tocar: el chequeo del final sigue sin mostrar avance (unos 20 minutos en la carpeta histórica) y los meses ya bajados se leen enteros del disco para contarlos.
+
+### H281 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `descargar_sjconsulta.py` 0.5. README de `scripts/validacion/` al día.
+- **Deuda:** sin cambios. El resultado del reintento de los tres meses no está en esta entrada: la corrida seguía en curso.
+- **Decisiones del operador:** pidió el renglón por día y que el cambio vaya en un PR que no se fusiona sin su orden.
+
+**Commits:** 1 (descargar_sjconsulta 0.5, test, README y BITACORA).

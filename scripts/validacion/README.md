@@ -51,6 +51,8 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
 - Reusa la descarga de `cruce_sjconsulta.py` (v0.7: `descargar` y `cargar_mes` aceptan un limpiador por página, un
   sufijo, una carpeta y `indent`; sin esos argumentos hacen lo mismo que antes). Retoma solo: no vuelve a pedir un mes
   que ya tiene su `sj_AAAAMM_crudo.json`.
+- v0.5 (H281): mientras rescata un mes día por día muestra un renglón por día (`03/2005 día 25 de 31: total declarado 23 ·
+  descargados 21 · faltan 2`). Antes no imprimía nada hasta terminar el mes. No cambia qué pide, qué guarda ni qué anota.
 - v0.4 (H245): `2004 1863` va de lo más nuevo a lo más viejo; el mes que el sitio no entrega se rescata día por día, con
   lo perdido en `faltantes.csv`; un tramo incompleto es un error; los años sin día ni mes se piden una sola vez
   (`sj_AAAA00_crudo.json`); frena ante un rechazo o tres períodos seguidos sin bajar.

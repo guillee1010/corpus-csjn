@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_descarga_sitio_falso.py — M66
 
-Prueba la descarga de sumarios (cruce_sjconsulta.py 0.9 y descargar_sjconsulta.py 0.4) contra un servidor local que imita
+Prueba la descarga de sumarios (cruce_sjconsulta.py 0.9 y descargar_sjconsulta.py 0.5) contra un servidor local que imita
 al sitio y a sus fallas: registros que no puede entregar, respuestas truncadas, totales que no coinciden con lo que
 entrega, fechas sin día ni mes, sesiones, rechazos y cortes de conexión. No hace pedidos al sitio real.
 
@@ -113,6 +113,21 @@ def test_un_total_que_no_coincide_no_pasa_por_completo(sitio, tmp_path):
     with pytest.raises(RuntimeError, match="incompleto"): cx.bajar("01/03/2005", "31/03/2005")
     ds.rescatar_mes(2005, 3, tmp_path)
     assert len(ids(tmp_path / "sj_200503_crudo.json")) == 12 and (tmp_path / "faltantes.csv").exists()
+
+
+def test_el_rescate_muestra_un_renglon_por_dia(sitio, tmp_path, capsys):
+    sitio["datos"] = {**anio_con_dias(2005), **{900 + k: dia(2005, 3, 25) for k in range(23)}}
+    sitio["rotos"] = {911: "500"}
+    ds.rescatar_mes(2005, 3, tmp_path)
+    renglones = [x for x in capsys.readouterr().out.splitlines() if " día " in x and " de 31:" in x]
+    assert [int(re.search(r"día (\d+) de 31:", x)[1]) for x in renglones] == list(range(1, 32))   # uno por día, en orden
+    assert renglones[0] == "  03/2005 día 1 de 31: total declarado 1 · descargados 1"
+    assert renglones[1] == "  03/2005 día 2 de 31: total declarado 0 · descargados 0"
+    m = re.fullmatch(r"  03/2005 día 25 de 31: total declarado (\d+) · descargados (\d+) · faltan (\d+)", renglones[24])
+    assert m and int(m[1]) == 23 and int(m[1]) - int(m[2]) == int(m[3]) > 0
+    assert [i + 1 for i, x in enumerate(renglones) if "faltan" in x] == [25]                       # solo el día con pérdida
+    fila = list(csv.DictReader((tmp_path / "faltantes.csv").open(encoding="utf-8")))
+    assert [(x["dia"], x["declarados"], x["guardados"]) for x in fila] == [("25", m[1], m[2])]     # lo mismo que se anota
 
 
 def test_anio_sin_dia_ni_mes_se_pide_una_vez(sitio, tmp_path):
