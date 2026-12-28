@@ -70,7 +70,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.4 lee esa carpeta y escribe en ella
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.5 lee esa carpeta y escribe en ella
   `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
   `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
   expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y

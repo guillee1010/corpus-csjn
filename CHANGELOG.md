@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H266 (2026-12-28)
+
+- `output/externos/csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_fallos_historico.csv`: `analisis_fecha_carga` y `analisis_fecha_modificacion` corregidas en 7.504 y 2.424 filas. Daban todas 1976 o 1970. Las demás columnas y los trece CSV no cambian.
+- `tabla_fallos_sjconsulta.py` 0.4→0.5 lee esas fechas como las manda el sitio. `fechas_carga_sjconsulta.py` 0.1, nuevo, corrige las tablas ya publicadas. `CODEBOOK.md` 21.0→21.1 (§9.3).
+
 ## H267 (2026-12-28)
 
 - `parser.py` 55.1→56.0 (B214, B155, B160): el pie editorial empieza donde termina la última firma. El primer renglón posterior que no puede ser de una firma abre la zona `epilogo`, diga lo que diga, si después no queda nada del fallo. `collect_firma_lines` frena en ese renglón. El último renglón de una firma partida es firma y no título de sumario.

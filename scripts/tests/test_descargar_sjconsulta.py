@@ -73,7 +73,7 @@ def crudo(id_sumario, exp_completo=True, exp_id=500):
         "fechaString": "11/03/2025", "orden": 1, "autos": "A., B. c/ C. s/ despido", "caratulaWeb": "A., B. c/ C. s/ despido",
         "caratulaLex": "CARATULA INTERNA", "numeroExpediente": "CNT 123/2020", "sentenciaArbitraria": True,
         "inconstitucional": False, "holding": 1, "voces": "DESPIDO - ARBITRARIEDAD", "texto": "Texto del sumario.",
-        "linkDocumento": "/sjconsulta/documentos/ver.html?id=1", "fechaCreacion": 1741651200000, "fechaModificacion": None,
+        "linkDocumento": "/sjconsulta/documentos/ver.html?id=1", "fechaCreacion": 202503111519, "fechaModificacion": None,
         "documentosDTO": [{"etiqueta": "x", "fecha": "11/03/2025", "id": 1, "link": "/x", "tipo": "F", "tipoDocumento": "FALLO"}],
         "citasRex": [], "obsMigra": None,
         "notas": [{"texto": "nota", "usuarioCreacion": persona()}], "referencias": [], "suplementos": [],
@@ -84,7 +84,7 @@ def crudo(id_sumario, exp_completo=True, exp_id=500):
         "analisisDocumental": {
             "id": 77, "expediente": exp_id, "identificacionExpediente": "CNT 123/2020", "caratula": "CARATULA INTERNA",
             "caratulaFallo": None, "observaciones": "OBSERVACION LIBRE", "comentarios": None,
-            "fechaCreacion": 1742428800000, "fechaModificacion": 1742515200000,
+            "fechaCreacion": 202503190912, "fechaModificacion": 202503202315,
             "amicue_curie": "N", "art11Acordada4": "N", "articulo16Ley48": "S", "audPublica": "N", "cambiaJurisp": "N",
             "citaDoctrina": "N", "citaExtranjera": "N", "sentenciaModelo": "N", "inconstitucional": False, "chequeoVoto": "S",
             "competencia": tabla("APELADA"), "materiaSecretaria": tabla("LABORAL"), "materias": [tabla("LABORAL")],
@@ -140,7 +140,7 @@ def test_se_graba_el_registro_entero_menos_cuil_mail_y_cuenta():
     a = reg["crudo"]["analisisDocumental"]
     assert a["usuarioCreacion"] == {"apellido": APE, "nombre": NOM, "cargo": "ESCRIBIENTE", "codigo": COD, "estado": "A",
                                     "id": 7, "notificacion": False, "fechaCreacion": 1, "fechaModificacion": None}
-    assert a["reciboEntrada"]["codigoUsuario"] == COD and a["fechaCreacion"] == 1742428800000
+    assert a["reciboEntrada"]["codigoUsuario"] == COD and a["fechaCreacion"] == 202503190912
     assert reg["crudo"]["caratulaLex"] == "CARATULA INTERNA" and a["observaciones"] == "OBSERVACION LIBRE"
     assert a["reciboEntrada"]["reciboEntradaExpedientes"][0]["expediente"]["caratula"] == "CARATULA INTERNA"
     assert a["recusExcus"][0]["tipo"] == "EXCUSACION" and a["falloDestacado"]["resumen"]["resumen"] == "Resumen del destacado"
@@ -162,7 +162,7 @@ def test_aplanar_da_los_campos_y_sirve_al_cruce():
     assert f["an_cuestiones_federales"] == ["ARBITRARIEDAD"] and f["an_competencia"] == "APELADA"
     assert f["an_normas"][0]["norma"] == "LEY" and f["an_normas"][0]["numero"] == 20744 and f["an_normas"][0]["articulo"] == "245"
     assert f["an_marcas"]["art16_ley48"] == "S" and f["an_destacado"] is True
-    assert f["an_fecha_carga"] == 1742428800000 and f["fecha_carga"] == 1741651200000
+    assert f["an_fecha_carga"] == 202503190912 and f["fecha_carga"] == 202503111519
     assert f["an_votos"][0]["pagina"] == 100 and f["an_votos"][0]["ministros_tipo"] == ["TITULAR", "TITULAR"]
     assert cx.pos_sj(f["an_votos"]) == {"ROSATTI": "mayoria", "ROSENKRANTZ": "mayoria", "LORENZETTI": "disidencia"}
     plano = json.dumps(f, ensure_ascii=False)
