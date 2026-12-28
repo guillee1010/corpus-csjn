@@ -2,6 +2,10 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H273 (2026-12-28)
+
+- `derivar_dictamen.py` 1.0→1.1 (mejora 6 de la auditoría del 27/12): `usar()` limpia el considerando una sola vez y lo pasa limpio a `leer_considerandos`, `oraciones` y `palabras_propias`. De 26,4 s a unos 20 s en el clon de trabajo. `csjn_casos_dictamen.csv` byte por byte igual; el sello cambia solo en la versión.
+
 ## H266 (2026-12-28)
 
 - `output/externos/csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_fallos_historico.csv`: `analisis_fecha_carga` y `analisis_fecha_modificacion` corregidas en 7.504 y 2.424 filas. Daban todas 1976 o 1970. Las demás columnas y los trece CSV no cambian.

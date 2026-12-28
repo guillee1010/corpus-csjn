@@ -22848,3 +22848,30 @@ Que `generar_tablero_deuda.py` avise cuando una deuda tiene `magnitud_sesion` po
 - **Deuda:** 151 a 129 abiertas (19 cerradas o descartadas y 3 fundidas). Sin verificar, 44 a 14.
 
 **Commits:** 1.
+
+## H273 — derivar_dictamen limpia cada texto una sola vez (2026-12-28)
+
+**Objetivo:** la mejora 6 de la auditoría del 27/12 (commit c32b5df, parser v55.1), sobre el parser 56.0.
+
+### H273-01 — Medición
+
+La auditoría midió que `limpiar()` corre cuatro veces por fallo y que un tercio de las veces lo hace sobre un texto ya limpio. En el código, el considerando de cada fallo se limpiaba en `oraciones()`, en `palabras_propias()` llamada desde `leer_considerandos()` y otra vez en `palabras_propias()` llamada desde `usar()` cuando el dispositivo es de conformidad. La parte resolutiva y el dictamen se limpian una vez cada uno. En el clon de trabajo (cuatro núcleos, Python 3.13.18, pandas 3.0.5) `derivar_dictamen.py` 1.0 tardó 26,4 s.
+
+### H273-02 — Qué cambia
+
+- `derivar_dictamen.py` 1.0→1.1. `usar()` limpia el considerando una vez y les pasa el texto limpio a `leer_considerandos(limpio, propias)` y a `palabras_propias(limpio)`, y `leer_considerandos` a `oraciones(limpio)`. Ninguna regla cambia. Ningún otro script importa esas tres funciones (`derivar_inconstitucionalidad.py` importa solo `limpiar` y tiene su propia `oraciones`).
+- Se eligió pasar el texto limpio en vez de recordar el resultado de `limpiar()`, que fue lo que probó la auditoría, porque deja a la vista qué recibe cada función.
+
+### H273-03 — Resultado
+
+- De 26,4 s a entre 18,6 y 20,8 s en tres corridas.
+- `csjn_casos_dictamen.csv` byte por byte igual con el parser 55.1 y con el 56.0. `correr_pipeline.py --solo-derivers` dio [CLEAN] en los trece CSV. El sello cambia solo en la versión de `derivar_dictamen.py`.
+
+### H273 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV y el golden sin cambio.
+- **Versiones:** `derivar_dictamen.py` 1.1. README al día.
+- **Sello:** `_manifest.json` re-sellado a mano con `generar_manifiesto.py`, 76 artefactos [CLEAN].
+- **Deuda:** sin cambios.
+
+**Commits:** 1 (derivar_dictamen 1.1, sello, README, CHANGELOG y BITACORA).
