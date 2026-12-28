@@ -7,6 +7,10 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `parser.py` 56.0→57.0: columna nueva `date_iso` al final de `csjn_casos.csv` (43 columnas), la fecha de `date` en AAAA-MM-DD. Valor en 5.734 de los 5.737 fallos; vacía en los 3 sin fecha (B034) y en las 157 entradas que no son fallo. `date` no cambia.
 - Las otras 42 columnas de `csjn_casos.csv` y los otros doce CSV, idénticos. Golden y sello al día.
 - `CODEBOOK.md` 21.1→22.0 (§2, §3 y límite conocido 6). README y tablas de `_meta/documentacion/` al día. B034 suma la causa de sus 3 fechas vacías.
+## H272 (2026-12-28)
+
+- `MAPA.md` nombra `_meta/jueces/correcciones_posiciones.csv` entre los insumos de `parser.py`. El encabezado de `kappa_confiabilidad.py` da el comando vigente. `scripts/auxiliares/README.md`, nuevo, con las herramientas de uso manual de esa carpeta. Sin cambio de datos.
+
 ## H275 (2026-12-28)
 
 - `parser.py` 56.0→56.1 (B223): los renglones del título de un voto no se anclan como firma. Eran 860 títulos en 736 fallos, y en 43 el texto entero del voto quedaba en zona firma. Sale la guarda `_pegada_a_titulo` de la v56.0.

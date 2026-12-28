@@ -6,10 +6,10 @@ Mide la concordancia corregida por azar entre la prediccion del parser y el gold
 NO es kappa de doble codificacion (esa valida la reproducibilidad del codebook, requiere 2da codificacion).
 
 Uso (PowerShell):
-  python scripts\\diagnostico\\kappa_confiabilidad.py `
-    --gold .\\ruta\\planilla_M20_LIMPIA_n300__rebuild.xlsx `
-    --recursos .\\output\\parser\\csjn_casos_recursos.csv `
-    --out .\\output\\confiabilidad\\kappa_resultados.csv
+  python scripts\\validacion\\kappa_confiabilidad.py `
+    --gold scripts\\validacion\\golds\\planilla_M20_57GOLD_parte_limpia.xlsx `
+    --recursos output\\parser\\csjn_casos_recursos.csv `
+    --out output\\validacion\\kappa_resultados_parte.csv
 
 Requiere: pandas, numpy, openpyxl (si el gold es .xlsx).
 
