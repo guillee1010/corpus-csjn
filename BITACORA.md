@@ -22816,3 +22816,35 @@ En 5.366 filas la carga es de 2012, también en fallos muy anteriores. En esas f
 - **Versiones:** `tabla_fallos_sjconsulta.py` 0.5, `fechas_carga_sjconsulta.py` 0.1, CODEBOOK 21.1.
 
 **Commits:** 1.
+
+## H271 — Triage de las deudas sin verificar anteriores a H100 (2026-12-28)
+
+**Objetivo:** mejora 12 de la auditoría del 27/12/2026. Medir con el parser vigente las deudas que llevaban la marca de sin verificar desde una sesión anterior a H100 y dejar el tablero diciendo lo que hoy es cierto.
+
+### H271-01 — El universo y cómo se midió
+
+31 deudas con `sin_verificar_desde` entre H014 y H100 (la auditoría contó 30 porque dejó afuera a B105, que es de H100). Quedan fuera de este lote las 6 marcadas `registro(05/2026)`. Se midió primero con la v55.1 y, cuando entró H267, se repitió todo con la v56.0 sobre los CSV publicados y el corpus. Cambiaron tres cifras y ninguna propuesta (B020, 52 a 44 pares en que el anterior cuenta renglones del siguiente; B096, 29 a 31 epílogos; B104, 2.553 a 2.546 votos con encabezados). Para las deudas del auditor se corrió `auditar_fallo.py` sobre los 5.894 casos, resolviendo cada caso por su `caso_id_canonico`.
+
+El operador aprobó la propuesta entera antes de este commit.
+
+### H271-02 — Lo que se cerró
+
+- B021, B023, B024, B044, B048, B057, B061, B097 y M17 se cierran. Dan 0 con la v56.0 o ya estaban arregladas. B048 (fin del fallo cortado a mitad del considerando o antes del dispositivo) era el 56 % de una muestra de 80 en H026 y hoy da 0 en los 5.894 casos. B024 deja su resto, los encabezados de página que wc_mayoria cuenta (1,71 %), en B104.
+- B050 y B053 se descartan. La hipótesis de B050 da 0 y B053 quedó superada por el zonificador.
+- Ocho deudas del auditor se descartan, cada una con lo que decía en su motivo. B040 (votos del fallo anterior arrastrado), B049 (carátula partida), B051 (el último voto se come el epílogo), B052 (media carátula), B056 (cuerpo de mayoría no detectado), VIS001 (separar el residuo inicial del final), VIS002 (epílogo como span propio) y VIS003 (rangos en --pagina). El auditor arranca en la línea del catálogo y no en la que fija el parser en 5.881 de 5.894 casos, así que no reproduce el bloque publicado, y ninguna de las ocho toca un CSV. El script queda como está.
+- Se funden B022 en B020, B043 en B018 y VIS004 en B104.
+
+### H271-03 — Lo que sigue abierto con cifra nueva
+
+B020 (116 pares solapados, en 26 los mismos renglones se cuentan en los dos fallos; pasa a tocar la tesis), B026 (792 vacíos en 329 y 330, 326 con carátula NOMBRE V. NOMBRE), B058 (la causa es un carácter U+001F en dos .md; pasa a herramientas), B095 (25 casos, 4 con más de 100 palabras de residuo), B096 (queda la nota HOJA COMPLEMENTARIA en 31 epílogos y 2 votos; título nuevo), B104 (620 considerandos y 574 votos con una palabra partida por un encabezado; pasa a tocar la tesis), B105 (unos 4 por_ello sin dispositivo) y M10 (10 fallos, eran 64). M02 sigue sin verificar porque lo que nombra puede estar solo en el disco del operador.
+
+### H271-04 — Propuesta sin hacer
+
+Que `generar_tablero_deuda.py` avise cuando una deuda tiene `magnitud_sesion` posterior a `sin_verificar_desde`. Con los archivos de hoy avisaría solo por B123. Espera la decisión del operador.
+
+### H271 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV, el golden y el manifiesto sin cambio.
+- **Deuda:** 151 a 129 abiertas (19 cerradas o descartadas y 3 fundidas). Sin verificar, 44 a 14.
+
+**Commits:** 1.
