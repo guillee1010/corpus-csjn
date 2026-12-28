@@ -22927,11 +22927,11 @@ Queda afuera el κ contra la codificación manual. Hasta la mejora 10, recalcula
   - 332_p2250 `inconst_frase`: "decretosleyes 7290/67" pasa a "decretos-leyes 7290/67".
   - 338_p724 `inconst_frase`: "decretoley 1285/58" pasa a "decreto-ley 1285/58". `inconst_nivel` sigue nacional.
   - 339_p658 `causa_inadmisibilidad`: de `INADMISIBLE_REMITE_DICTAMEN` a `FALTA_SENTENCIA_DEFINITIVA`. Leído: la Corte desestima la queja y remite al dictamen en la cuestión de competencia; el capítulo II del dictamen dice que "las decisiones en materia de competencia no constituyen fallos definitivos en los términos del artículo 14 de la ley 48" y el III opina que la queja debe desestimarse. La unión vieja pegaba "-II- Es" y el clasificador no encontraba el capítulo de la opinión. Adjudicado con el operador antes del regolden.
-- La auditoría contó cuatro frases. Las otras dos, 338_p1084 ("importado- determina") y 347_p552 ("Estado Nacional- es la autoridad"), son cierres de inciso con guion y quedan en B225 (H273-07).
+- La auditoría contó cuatro frases. Las otras dos, 338_p1084 ("importado- determina") y 347_p552 ("Estado Nacional- es la autoridad"), son cierres de inciso con guion y quedan en B226 (H273-07).
 - Clave ciega M20: `build_m20.py` da el mismo archivo con este cambio y sin él (sobre main, commit 174afeb). Ese archivo difiere en 35 filas del `M20_clave_parser_n300.csv` versionado, que no se regenera desde la H181 (parser v33.0); la diferencia es anterior a este cambio y la clave versionada no se toca. `kappa_confiabilidad.py` da el mismo `kappa_resultados_parte.csv` que el publicado. `analizar_validacion_M20.py` y las siete tablas de la consulta, iguales. `analizar_validacion.py`, igual salvo "no definido" en lugar de "nan" en queja_resultado (n = 1); el orden de los empates de su tabla de valores ya cambiaba de una corrida a otra por la semilla del hash, sin relación con este cambio.
 - `--regolden` congeló los trece CSV y re-selló el manifiesto. `CODEBOOK.md` a 21.3 con `actualizar_codebook.py --subir` (21.2 la tomó H274, que entró antes); README, MAPA y las tablas de `_meta/documentacion/` al día.
 
-### H273-07 — Deuda nueva B225
+### H273-07 — Deuda nueva B226
 
 En los `.md` el corte de palabra va al final del renglón y el guion que cierra un inciso va en medio. El parser junta los renglones antes de unir los cortes y en el texto unido las dos cosas se escriben igual. Hay 11.854 guiones en medio del renglón seguidos de minúscula (casi todos en los tomos 337 a 349) y 189.790 a fin de renglón. En una muestra de 40 de los tomos 338 a 349 los 40 eran cierres de inciso. El arreglo de fondo es unir renglón por renglón antes de juntar; no se diseñó.
 
@@ -22940,10 +22940,10 @@ En los `.md` el corte de palabra va al final del renglón y el guion que cierra 
 - **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
 - **Versiones:** `parser.py` 56.1, `clasificador_causa.py` 0.10, `clasificador_disposicion.py` 1.22, `derivar_materia.py` 6.2, `derivar_dictamen.py` 1.2, `derivar_inconstitucionalidad.py` 2.1, `comunes.py` 1.0. `CODEBOOK.md` 21.3.
 - **Golden y sello:** trece CSV congelados con `--regolden`; `_manifest.json` re-sellado, 76 artefactos [CLEAN].
-- **Deuda:** nueva B225.
+- **Deuda:** nueva B226.
 
 **Outputs canónicos:**
 - `output/parser/csjn_casos_recursos.csv` — 5.894 filas, una celda cambia.
 - `output/parser/csjn_casos_inconstitucionalidad.csv` — 157 filas, dos celdas cambian.
 
-**Commits:** 1 (comunes.py y su test, los scripts que lo toman, la regla de 338:724, los dos CSV con su golden y el sello, B225, CODEBOOK 21.3, README, MAPA, tablas de documentación, CHANGELOG y BITACORA).
+**Commits:** 1 (comunes.py y su test, los scripts que lo toman, la regla de 338:724, los dos CSV con su golden y el sello, B226, CODEBOOK 21.3, README, MAPA, tablas de documentación, CHANGELOG y BITACORA).
