@@ -28,10 +28,12 @@ El cargo no importa: "procurador" cubre general, fiscal, adjunto, subrogante, su
 
 Uso: python scripts/pipeline/derivar_dictamen.py [--casos CSV] [--textos CSV] [--recursos CSV] [--output CSV]
 """
-__version__ = "1.1"  # H273 (mejora 6 de la auditoría del 27/12): usar() limpia el considerando una sola vez y se lo pasa ya limpio a leer_considerandos, oraciones y palabras_propias, que antes lo limpiaban cada una (hasta tres veces por fallo). Misma salida. // 1.0 H250 (M81, D11)
+__version__ = "1.2"  # H273 (mejora 9 de la auditoría del 27/12): limpiar() une las palabras cortadas con unir_cortes() de comunes.py, que exige el espacio después del guion; ya no pega "decreto-ley", "14-bis" ni "co-demandada". csjn_casos_dictamen.csv no cambia; cambian dos frases de csjn_casos_inconstitucionalidad.csv, que usa limpiar(). // 1.1 H273 (mejora 6 de la auditoría del 27/12): usar() limpia el considerando una sola vez y se lo pasa ya limpio a leer_considerandos, oraciones y palabras_propias, que antes lo limpiaban cada una (hasta tres veces por fallo). Misma salida. // 1.0 H250 (M81, D11)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
+
+from comunes import unir_cortes
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
 csv.field_size_limit(2**31 - 1)
@@ -51,8 +53,8 @@ RE_BANNER = re.compile(
 
 
 def limpiar(s):
-    """Une las palabras cortadas por guion o por el OCR y saca los encabezados de página."""
-    s = re.sub(r"(\w)(?:\u00ad|-)\s*(?=[a-záéíóúñ])", r"\1", s).replace("\u00ad", "")
+    """Une las palabras cortadas por guion (unir_cortes) o por el OCR y saca los encabezados de página."""
+    s = unir_cortes(s)
     s = re.sub(r"\s+", " ", RE_BANNER.sub(" ", s))
     for a, b in (("dic", "t[aá]m"), ("dicta", "m[ie]n"), ("pro", "cura"), ("procu", "ra"), ("procura", "d")):
         s = re.sub(rf"(?i)\b({a}) ({b})", r"\1\2", s)

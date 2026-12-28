@@ -3,7 +3,13 @@
 Uso:  python analizar_validacion_M20.py [planilla_codificada.csv] [clave_parser.csv]
 Mismo espíritu que analizar_validacion.py (M19): precision/recall por valor + Wilson 95%.
 Corre DESPUÉS de codificar la planilla ciega. Filtra a filas codificadas."""
-import sys, math, pandas as pd
+import sys, pandas as pd
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+from comunes import wilson  # noqa: E402
+
+__version__ = "1.1"  # H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12), con el mismo Z; misma salida. // 1.0 H119
 
 PLAN  = sys.argv[1] if len(sys.argv)>1 else "planilla_M20_codificar.xlsx"
 CLAVE = sys.argv[2] if len(sys.argv)>2 else "M20_clave_parser_n300.csv"
@@ -19,14 +25,6 @@ def leer(path):
                      "O en Excel: Guardar como → CSV UTF-8 y pasá ese .csv como argumento.")
     return pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
-def wilson(k, n):
-    if n == 0: return (float('nan'), float('nan'))
-    p = k/n; z2 = Z*Z
-    denom = 1 + z2/n
-    centre = (p + z2/(2*n)) / denom
-    half = (Z*math.sqrt(p*(1-p)/n + z2/(4*n*n))) / denom
-    return (max(0,centre-half), min(1,centre+half))
-
 def pr_por_valor(gold, pred, valores=None):
     g = list(gold); pr = list(pred)
     vals = valores or sorted(set(g) | set(pr))
@@ -39,7 +37,7 @@ def pr_por_valor(gold, pred, valores=None):
         prec = tp/(tp+fp) if (tp+fp) else float('nan')
         rec  = tp/(tp+fn) if (tp+fn) else float('nan')
         f1 = 2*prec*rec/(prec+rec) if (prec==prec and rec==rec and (prec+rec)>0) else float('nan')
-        rlo,rhi = wilson(tp, tp+fn)
+        rlo,rhi = wilson(tp, tp+fn, Z)
         rows.append((v, sup, prec, rec, f1, rlo, rhi))
     return rows
 
