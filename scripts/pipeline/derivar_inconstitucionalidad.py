@@ -38,7 +38,7 @@ Con --revisar TOMO no escribe nada: lista los fallos de ese tomo que hay que lee
 la regla marca y los que nombran una inconstitucionalidad en la parte resolutiva o en un sumario sin que la regla los
 tome. En un tomo nuevo la regla sola no alcanza.
 """
-__version__ = "2.0"  # H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
+__version__ = "2.1"  # H273 (mejora 9 de la auditoría del 27/12): la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley ("decreto-ley 1285/58", nacional, 338_p724), que limpiar() ya no pega desde derivar_dictamen 1.2. // 2.0 H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
@@ -209,9 +209,10 @@ RE_PROVINCIAL = re.compile(
     r"|\b(?:Buenos Aires|C[oó]rdoba|Santa Fe|Mendoza|Tucum[aá]n|Entre R[ií]os|Salta|Chaco|Corrientes|Misiones|San Juan|Jujuy|R[ií]o Negro"
     r"|Formosa|Neuqu[eé]n|Chubut|San Luis|Catamarca|La Rioja|La Pampa|Santa Cruz|Santiago del Estero|Tierra del Fuego)\b")
 # "ley 10.606, de la Provincia de Buenos Aires"; las de hasta cuatro cifras son provinciales, salvo las antiguas nacionales
+# y los decretos-leyes, que se numeran aparte ("decreto-ley 1285/58" es nacional; los provinciales están en RE_PROVINCIAL)
 RE_LEY_PROVINCIAL = re.compile(
     r"\b(?:ley(?:es)?|decretos?) (?:N[º°] ?)?[\d./]+(?: y [\d./]+)?,?(?: \([^)]*\),?)? (?:de|del|de la) (?:Provincia|Pcia)"
-    r"|\bley(?:es)? (?:N[º°] ?)?(?!48\b|346\b|9688\b|9\.688\b|4055\b)\d{1,4}\b(?![.\d])|modificatoria del art[^;]{0,20} de la ley provincial")
+    r"|(?<!decreto[- ])(?<!decretos[- ])\bley(?:es)? (?:N[º°] ?)?(?!48\b|346\b|9688\b|9\.688\b|4055\b)\d{1,4}\b(?![.\d])|modificatoria del art[^;]{0,20} de la ley provincial")
 RE_NACIONAL = re.compile(
     r"\bley(?:es)? (?:N[º°] ?)?(?:1[0-9]|2[0-9])\.?\d{3}\b|C[oó]digo (?:Penal|Civil|Aduanero|Electoral|Procesal Penal de la Naci|Procesal Penal Federal)|L\.?C\.?T"
     r"|\bPoder Ejecutivo Nacional|de la Naci[oó]n\b|Ley de (?:Contrato|Riesgos)|\bAFIP|\bANSeS|normas de emergencia", re.I)

@@ -19,10 +19,14 @@ para votos. Si la planilla todavia no tiene filas codificadas, lo informa y cort
 AMBIGUO: una celda cod_* con valor 'AMBIGUO' es indeterminacion del .md (OCR), no
 error del parser; se cuenta aparte, fuera del denominador de exactitud.
 """
-import argparse, csv, math
+import argparse, csv, sys
 from collections import Counter, defaultdict
+from pathlib import Path
 
-__version__ = "1.1"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "pipeline"))
+from comunes import kappa, wilson  # noqa: E402
+
+__version__ = "1.2"  # H273: kappa y wilson salen de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12). Mismos números; el κ que no está definido (una sola categoría) se escribe "no definido" en vez de "nan". // 1.1
 
 RESIDUALES = {"", "otro", "indeterminado"}
 AMB = "AMBIGUO"
@@ -31,28 +35,6 @@ AMB = "AMBIGUO"
 def cargar(path):
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def wilson(k, n, z=1.96):
-    if n == 0:
-        return (float("nan"), float("nan"), float("nan"))
-    p = k / n
-    den = 1 + z * z / n
-    centro = (p + z * z / (2 * n)) / den
-    medio = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return p, max(0.0, centro - medio), min(1.0, centro + medio)
-
-
-def kappa(pares):
-    """Cohen's kappa sobre lista de (a, b)."""
-    n = len(pares)
-    if n == 0:
-        return float("nan")
-    po = sum(1 for a, b in pares if a == b) / n
-    ca, cb = Counter(a for a, _ in pares), Counter(b for _, b in pares)
-    cats = set(ca) | set(cb)
-    pe = sum((ca[c] / n) * (cb[c] / n) for c in cats)
-    return (po - pe) / (1 - pe) if pe != 1 else float("nan")
 
 
 def pares_columnas(planilla_row, clave_row):
@@ -99,7 +81,8 @@ def main():
         amb = [x for x in filas if x[0] == AMB]
         evals = [x for x in filas if x[0] != AMB]
         aciertos = sum(1 for cod, par in evals if cod == par)
-        p, lo, hi = wilson(aciertos, len(evals))
+        p = aciertos / len(evals) if evals else float("nan")
+        lo, hi = wilson(aciertos, len(evals))
         w("\n=== %s ===" % col)
         w("  codificadas %d (ambiguas %d, evaluables %d)" % (len(filas), len(amb), len(evals)))
         w("  exactitud %.1f%%  IC95 Wilson [%.1f, %.1f]"
@@ -134,7 +117,8 @@ def main():
                      for r in plan if r[idc] in plan2
                      and r.get(ck, "").strip() and plan2[r[idc]].get(ck, "").strip()]
             if pares:
-                w("  %-24s kappa %.3f  (n=%d)" % (col, kappa(pares), len(pares)))
+                k = kappa(pares).kappa
+                w("  %-24s kappa %s  (n=%d)" % (col, "no definido" if k is None else "%.3f" % k, len(pares)))
 
     for ec, etiq in (("cod_caratula_ok", "caratula"), ("cod_fecha_ok", "fecha")):
         if ec in plan[0]:

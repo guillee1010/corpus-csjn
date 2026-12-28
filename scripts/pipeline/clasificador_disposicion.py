@@ -17,7 +17,8 @@ v1.01 — norm() ahora des-hifena el soft-hyphen (\u00ad) de fin de línea del O
         REQUIERE regenerar la clave (build_m20) y re-sellar antes de cerrar.
 """
 import re
-__version__ = "1.21"
+from comunes import unir_cortes
+__version__ = "1.22"  # H273 (mejora 9 de la auditoría del 27/12): norm() une las palabras cortadas con unir_cortes() de comunes.py; misma salida.
 
 # v1.18 (B143-extensión — H181, unidad C). El pe completo de Pereyra 348_p1352
 # (destapado por M21 Fase 3, parser v25.0) muestra «se deja sin efecto todo lo
@@ -263,9 +264,7 @@ RE_RUNNING_HEAD = re.compile(
 
 def norm(s):
     s = s or ""
-    s = re.sub(r"(\w)\u00ad\s*(\w)", r"\1\2", s)   # des-hifena el soft-hyphen de fin de linea ('re­ curso' -> 'recurso')
-    s = re.sub(r"\u00ad", "", s)                    # limpia soft-hyphens sueltos restantes
-    s = re.sub(r"(\w)-\s+(\w)", r"\1\2", s)         # des-hifena el guion normal
+    s = unir_cortes(s)                              # v1.22: palabras cortadas con guion o guion blando ('re­ curso' -> 'recurso'), comunes.py
     s = RE_RUNNING_HEAD.sub(" ", s)                 # v1.05: enmascara el banner editorial (terna) -> recupera interpolados
     return re.sub(r"\s+", " ", s).strip()
 

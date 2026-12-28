@@ -6,13 +6,17 @@ titular en funciones, no firma. Las demás funciones agregan esa tabla.
 
 H244-35 (pedido del operador): herramienta de análisis por juez y año.
 """
-__version__ = "0.3"  # H244-35: fallos_con_deuda() junta los fallos con deuda abierta del parser (is_full_bench_vacio, líneas de base de M68 y M71, B204) para la casilla que los excluye; firmas() ya no los saltea por su cuenta. // 0.2: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
+__version__ = "0.4"  # H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.3 H244-35: fallos_con_deuda() junta los fallos con deuda abierta del parser (is_full_bench_vacio, líneas de base de M68 y M71, B204) para la casilla que los excluye; firmas() ya no los saltea por su cuenta. // 0.2: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
 
 import json
-import math
 from itertools import combinations
 
 import pandas as pd
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+from comunes import wilson  # noqa: E402
 
 ESTADOS = ["mayoria", "según su voto", "en disidencia", "en disidencia parcial", "no firma"]
 ANIOS_SIN_DATOS = ["2012", "2013"]   # tomos 335 y 336, fuera del corpus
@@ -27,16 +31,6 @@ FIRMA_DUDOSA = {
     "347_p520": "se lee la firma del resolutorio de la excusación de Rosatti (B205)",
     "348_p1553": "Belluscio es el abogado del epílogo (B204)",
 }
-
-
-def wilson(k, n, z=1.96):
-    if not n:
-        return float("nan"), float("nan")
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return c - h, c + h
 
 
 def pct(k, n):

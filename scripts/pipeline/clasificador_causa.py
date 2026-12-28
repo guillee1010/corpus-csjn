@@ -71,7 +71,7 @@ NO modificar sin re-validar contra el gold/A/B.
 """
 import re
 
-__version__ = "0.9"  # H250 (M27): lectura de los 457 rechazos que faltaban; la acordada 4/2007 y el art. 280 solo son la causa si los aplica la Corte; el 280 parcial no borra lo que se contesta. 0.8: H250 (M27): rechazo_que_contesta separa los dos usos de "se desestima"; la opinión del dictamen empieza en el capítulo II si ahí ya opina. 0.7: H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
+__version__ = "0.10"  # H273 (mejora 9 de la auditoría del 27/12): _unhyphenate es unir_cortes() de comunes.py, que no pega "-II- Es"; el capítulo de la opinión del dictamen se encuentra en 339_p658 (causa de INADMISIBLE_REMITE_DICTAMEN a FALTA_SENTENCIA_DEFINITIVA). 0.9: H250 (M27): lectura de los 457 rechazos que faltaban; la acordada 4/2007 y el art. 280 solo son la causa si los aplica la Corte; el 280 parcial no borra lo que se contesta. 0.8: H250 (M27): rechazo_que_contesta separa los dos usos de "se desestima"; la opinión del dictamen empieza en el capítulo II si ahí ya opina. 0.7: H250 (M27): lee en el dictamen la causa de los rechazos que remiten a él. 0.6: causas del tratado que quedaban en el residual
 
 # disposiciones de FONDO (verbo de mérito) — espejo de clasificador_disposicion._FONDO.
 # Se replica como literal para no acoplar el import a la firma; si _FONDO cambia allá,
@@ -79,9 +79,8 @@ __version__ = "0.9"  # H250 (M27): lectura de los 457 rechazos que faltaban; la 
 _DISP_FONDO = {"revoca", "deja_sin_efecto", "nulidad", "confirma", "modifica",
                "grant_remand_implicito"}
 
-# ── normalización VERBATIM del parser (_unhyphenate L431 + whitespace) ─────────
-def _unhyphenate(text: str) -> str:
-    return re.sub(r"(\w)[­\u00ad-]\s+(\w)", r"\1\2", text)
+# ── normalización: la misma unión de palabras cortadas que el parser (comunes.unir_cortes) + whitespace ─────────
+from comunes import unir_cortes as _unhyphenate  # noqa: E402
 
 # el encabezado de página del tomo cae a veces en medio de una palabra ("sustancial- 647 DE JUSTICIA DE LA NACIÓN 337 mente")
 _RE_ENCABEZADO = re.compile(r"\s*(?:\b\d{1,6}\s+)?(?:FALLOS DE LA CORTE SUPREMA|DE JUSTICIA DE LA NACI[OÓ]N)(?:\s+\d{1,6}\b)?\s*")

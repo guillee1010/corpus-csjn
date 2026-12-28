@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 104.
+Intentos registrados: 105.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -71,6 +71,7 @@ Intentos registrados: 104.
 | [B214](B214.md) | abierta | H267 | Abrir el pie en el primer renglón sin forma de firma después de la última firma, sin más condición | Depende de que la última firma se detecte. Escondiéndola en los 5.737 fallos, corta texto del fallo en 30 (votos enteros que empiezan con "Considerando que:"). En la primera corrida cortó el voto de 347_p1495 | BITACORA H267 (H267-04) |
 | [B218](B218.md) | abierta | H250 | Recalcular `outcome` sobre el texto entero | Cambia 31 y la mitad mal, porque toma decisiones accesorias (338_p993, rechaza la demanda y levanta la cautelar) | BITACORA H250-16 |
 | [B224](B224.md) | abierta | H267 | Dejar que la regla del pie de B214 abra el epílogo en "(*) Dicha sentencia dice así:" | Sin la condición de B214 el voto terminaba ahí, pero la condición (después no queda nada del fallo) es la que protege a la regla cuando la firma no se detecta, y la transcripción trae anclas de fallo. No es un pie | BITACORA H267 (H267-04) |
+| [B225](B225.md) | abierta | H273 | Distinguir el cierre del inciso en el texto unido de `csjn_casos_textos.csv` (unir_cortes con espacio y minúscula) | En el texto unido el corte "confir- mó" y el cierre "importado- determina" se escriben igual; ninguna regla sobre ese texto los separa | BITACORA H273 (adenda de la mejora 9) |
 | M14 | cerrada | H087 | Meter la versión del parser dentro del CSV (columna por fila o línea de encabezado) | Los bytes del archivo pasarían a depender de __version__. Cada bump dispararía una regresión espuria y el golden dejaría de distinguir cambios reales | BITACORA H087 (H087-01) |
 | M14 | cerrada | H088 | Derivar el corpus del manifiesto con un glob de LibroVol*.md o con una lista armada a mano | El glob sellaría los tomos parqueados y la lista a mano (50 nombres, 3 convenciones) es frágil. El set se deriva de la columna source_file | BITACORA H088 (H088-02) |
 | M15 | cerrada | H106 | Subir el límite de truncado de considerando_text en el CSV (2000 caracteres) | El parser clasifica sobre el .md completo y el corte a 2000 está solo en lo que se escribe. La subdetección era de las herramientas que leen el CSV (el PoC daba 229 flips y el parser real 246) | BITACORA H106 |

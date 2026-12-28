@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 129 archivos en `deuda/` (71 abiertas, 8 diseñadas, 32 parciales, 7 en validación, 11 diferidas).
+- Deuda abierta: 130 archivos en `deuda/` (72 abiertas, 8 diseñadas, 32 parciales, 7 en validación, 11 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -158,9 +158,9 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (80)
+### El resto, por componente (81)
 
-#### parser (41)
+#### parser (42)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -199,6 +199,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B214](deuda/B214.md) | El último voto se lleva texto ajeno cuando el pie o el caso siguiente no tienen un marcador que el parser lea | parcial | `texto_voto`, `wc_voto`, `wc_votos`, `wc_mayoria`, `word_count`, `epilogo_status`, `epilogo_text` | parser 56.0: el pie sale de 129 filas de voto en 86 fallos y de wc_mayoria en 301; quedan 2 pies dentro de un voto (329_p3027, 340_p1982), 18 fallos con texto que no es pie en la zona epílogo, 52 con algo después de la última firma y el falso epílogo de 340_p437 (v56.0, H267) |  |  |
 | [B223](deuda/B223.md) | Texto de un voto o de otra resolución queda en zona firma cuando su comienzo no es un ancla | abierta |  | 64 fallos, 4.898 renglones en zona firma que no son firma, antes de la última firma del bloque (v56.0, H267) |  |  |
 | [B224](deuda/B224.md) | Una sentencia de otro tribunal transcripta en nota queda dentro de los votos (334_p1504) | abierta | `texto_voto`, `wc_voto`, `wc_votos`, `word_count` | 1 fallo: 27.052 palabras de la sentencia de la Corte Interamericana en el caso Bueno Alves dentro de los votos de Fayt y Argibay (v56.0, H267) |  |  |
+| [B225](deuda/B225.md) | El guion que cierra un inciso se une como si fuera un corte de palabra | abierta | `inconst_frase` | 11.854 guiones en medio del renglón seguidos de minúscula en los .md de corpus/ (casi todos en los tomos 337 a 349); en lo publicado, 2 frases de inconst_frase (338_p1084 y 347_p552) (v56.1, H273) |  |  |
 | [M10](deuda/M10.md) | Zonificador: distinguir zonas de mayoría vs votos individuales | abierta |  | 10 fallos con el primer voto antes del dispositivo de la mayoría (v56.0, H271) |  |  |
 | [M31](deuda/M31.md) | Zonificación de epílogo (y de zonas en general): delimitación heurística floja = deuda de escalabilidad/modularidad | abierta, sin verificar desde H155 |  | sin medir |  |  |
 | [M40](deuda/M40.md) | Backlog de la auditoría REE H170: divergencias, robustez y elegancia del pipeline (D2-D6 / R2-R5 / E1-E2) | abierta |  | sin medir |  |  |
