@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H280 (2026-12-28)
+
+- Prueba de Kraken 7.3 sobre las acordadas manuscritas, en `estadisticas/validacion/kraken_acordadas/` (README, referencia de 108 renglones, resultados, `medir_kraken.py` 0.1 y `a_page_xml.py` 0.1). Fuera de la cadena: no cambia ningún CSV, el sello ni `corpus/`.
+- El mejor modelo público (Araucanía XIX NKFD) erra el 35,3 % de los caracteres y el 76,5 % de las palabras; Manu McFrench 41,2 % y McCATMuS 43,7 %. Un ajuste con 72 renglones no mejora en conjunto (41,2 % contra 42,9 %).
+- Deuda nueva M88 (acordadas manuscritas sin texto), diferida. `scripts/auxiliares/README.md` remite a la prueba.
+
 ## H279 (2026-12-28)
 
 - `correr_candados.py` 0.13→0.14. Cada candado muestra, además de los segundos, el porcentaje que lleva y cuánto le falta, y al final del renglón el porcentaje y lo que falta de toda la corrida. Las estimaciones salen de lo que tardó cada candado la última vez que dio PASS en ese disco (`output/_tmp_tiempos_candados/tiempos.json`, local e ignorado por git). En la regresión se corrigen con el segundo en que llegó a cada paso. La primera corrida, sin tiempos guardados, muestra los segundos y el porcentaje de pasos de la regresión. Mismos comandos, mismo orden y mismo criterio de PASS.

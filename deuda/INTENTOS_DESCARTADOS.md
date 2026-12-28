@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 107.
+Intentos registrados: 110.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -115,3 +115,6 @@ Intentos registrados: 107.
 | [M87](M87.md) | abierta | H258 | Regla sola, sin tabla de lecturas | Acierta 191 de los 235 fallos leídos y marca 36 de más | Entrada de este archivo |
 | [M87](M87.md) | abierta | H258 | Cargar la marca `inconstitucional` de sjconsulta | Sirve para medir y para encontrar qué leer, no para llenar el campo. Además le faltan 18 fallos y tiene 8 de más | Entrada de este archivo |
 | [M87](M87.md) | abierta | H260 | Una columna con el resultado sobre la norma (inválida, válida, no decide), probada con 38 fallos | El operador la descartó por complicada. El dato queda binario | BITACORA H260-01 |
+| [M88](M88.md) | abierta | H277 | OCR con Tesseract (`spa` de tessdata_best) | Confianza media de 25 a 48 en las manuscritas; texto inservible | BITACORA H277-02 |
+| [M88](M88.md) | abierta | H280 | Kraken 7.3 con tres modelos públicos (Araucanía XIX NKFD, Manu McFrench, McCATMuS) | El mejor erra el 35,3 % de los caracteres y el 76,5 % de las palabras | BITACORA H280-02 |
+| [M88](M88.md) | abierta | H280 | Araucanía ajustado con 72 renglones de otras manos | 41,2 % contra 42,9 % sin ajustar; mejora una mano del XIX y empeora la de 1937 | BITACORA H280-03 |

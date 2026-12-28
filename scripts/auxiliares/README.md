@@ -50,5 +50,7 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
   UB-Mannheim.TesseractOCR -e`) y `spa.traineddata` de tessdata_best en una carpeta propia
   (`--tessdata`). Escribe en `scripts/diagnostico/acordadas/md/`, retoma después de un corte y anota
   cada archivo en `conversion.csv`.
+  Las manuscritas tampoco las lee Kraken con los modelos públicos: la prueba está en
+  `estadisticas/validacion/kraken_acordadas/` (H280).
 - `auditar_sincro.ps1`: inventario de los scripts del disco y su sincronía con `_manifest.json`
   (PowerShell).
