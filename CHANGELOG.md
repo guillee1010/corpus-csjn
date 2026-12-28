@@ -8,6 +8,12 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - Medido y descartado: correr los quince candados rápidos mientras corre la regresión. Con cuatro núcleos se pelean el procesador con ella y la corrida entera tarda lo mismo (82,1 s contra 81,7 s y 82,7 s contra 79,1 s). Quedan uno detrás del otro.
 - README con la versión nueva.
 
+## H278 (2026-12-28)
+
+- Los derivers que leen cada fallo por separado reparten los fallos entre los núcleos: `derivar_recursos.py` 1.1→1.2, `derivar_dictamen.py` 1.2→1.3, `derivar_inconstitucionalidad.py` 2.1→2.2 y `derivar_materia.py` 6.2→6.3. `comunes.py` 1.0→1.1 suma `repartir()`. Los trece CSV y lo que imprimen salen iguales. Cada uno tiene `--procesos N`; `--procesos 1` los lee como antes.
+- En el clon de trabajo (cuatro núcleos): la regresión pasa de 74,6 s a 53,4 s y el orquestador de 83 s a 59 s.
+- Tests nuevos de `repartir()` en `test_comunes.py`. README y MAPA al día; el sello cambia solo en las versiones.
+
 ## H277 (2026-12-28)
 
 - Acordadas de la CSJN a `.md`. `scripts/auxiliares/medir_acordadas.py` 0.1 y `scripts/auxiliares/convertir_acordadas.py` 0.2, nuevos, de uso manual y fuera de la cadena. No cambia ningún CSV, el sello ni `corpus/`.

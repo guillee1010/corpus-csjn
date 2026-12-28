@@ -28,12 +28,12 @@ El cargo no importa: "procurador" cubre general, fiscal, adjunto, subrogante, su
 
 Uso: python scripts/pipeline/derivar_dictamen.py [--casos CSV] [--textos CSV] [--recursos CSV] [--output CSV]
 """
-__version__ = "1.2"  # H273 (mejora 9 de la auditoría del 27/12): limpiar() une las palabras cortadas con unir_cortes() de comunes.py, que exige el espacio después del guion; ya no pega "decreto-ley", "14-bis" ni "co-demandada". csjn_casos_dictamen.csv no cambia; cambian dos frases de csjn_casos_inconstitucionalidad.csv, que usa limpiar(). // 1.1 H273 (mejora 6 de la auditoría del 27/12): usar() limpia el considerando una sola vez y se lo pasa ya limpio a leer_considerandos, oraciones y palabras_propias, que antes lo limpiaban cada una (hasta tres veces por fallo). Misma salida. // 1.0 H250 (M81, D11)
+__version__ = "1.3"  # H276: los casos se reparten entre los núcleos (repartir() de comunes.py); --procesos 1 los lee uno detrás del otro, como antes. Misma salida. // 1.2 H273 (mejora 9 de la auditoría del 27/12): limpiar() une las palabras cortadas con unir_cortes() de comunes.py, que exige el espacio después del guion; ya no pega "decreto-ley", "14-bis" ni "co-demandada". csjn_casos_dictamen.csv no cambia; cambian dos frases de csjn_casos_inconstitucionalidad.csv, que usa limpiar(). // 1.1 H273 (mejora 6 de la auditoría del 27/12): usar() limpia el considerando una sola vez y se lo pasa ya limpio a leer_considerandos, oraciones y palabras_propias, que antes lo limpiaban cada una (hasta tres veces por fallo). Misma salida. // 1.0 H250 (M81, D11)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
 
-from comunes import unir_cortes
+from comunes import repartir, unir_cortes
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
 csv.field_size_limit(2**31 - 1)
@@ -193,19 +193,29 @@ def leer(ruta):
         return list(csv.DictReader(f))
 
 
-def derivar(casos, textos, recursos):
-    T = {r["caso_id_canonico"]: r for r in textos}
-    R = {r["caso_id_canonico"]: r for r in recursos}
-    for c in casos:
-        cid = c["caso_id_canonico"]
+def _filas(trozo):
+    """Una fila por caso de `trozo`, una lista de (caso, textos, disposición); los textos y la disposición
+    solo hacen falta en los fallos. Cada caso se lee solo, así que los trozos pueden ir a procesos distintos."""
+    filas = []
+    for c, t, disposicion in trozo:
         fila = dict.fromkeys(COLUMNAS, "")
-        fila["caso_id_canonico"] = cid
+        fila["caso_id_canonico"] = c["caso_id_canonico"]
         if c["tipo_entrada"] == "fallo":
-            t = T[cid]
             d = fila["dictamen_dispositivo"] = leer_dispositivo(t["por_ello_text"])
             fila["uso_dictamen"] = usar(d, t["considerando_text"])
-            fila["resultado_vs_dictamen"] = comparar(t["dictamen_text"], R[cid]["disposicion"], c["outcome"])
-        yield fila
+            fila["resultado_vs_dictamen"] = comparar(t["dictamen_text"], disposicion, c["outcome"])
+        filas.append(fila)
+    return filas
+
+
+def derivar(casos, textos, recursos, procesos=0):
+    """Las filas de csjn_casos_dictamen.csv, en el orden de `casos`. Desde 1.3 (H276) los casos se reparten
+    entre `procesos` procesos (0: los núcleos de la máquina; 1: acá mismo, uno detrás del otro)."""
+    T = {r["caso_id_canonico"]: r for r in textos}
+    R = {r["caso_id_canonico"]: r for r in recursos}
+    items = [(c, T[c["caso_id_canonico"]], R[c["caso_id_canonico"]]["disposicion"])
+             if c["tipo_entrada"] == "fallo" else (c, None, None) for c in casos]
+    return [f for trozo in repartir(_filas, items, procesos) for f in trozo]
 
 
 def main():
@@ -214,8 +224,10 @@ def main():
     ap.add_argument("--textos", default=PARSER / "csjn_casos_textos.csv")
     ap.add_argument("--recursos", default=PARSER / "csjn_casos_recursos.csv")
     ap.add_argument("--output", default=PARSER / "csjn_casos_dictamen.csv")
+    ap.add_argument("--procesos", type=int, default=0,
+                    help="procesos para repartir los casos; 0: los núcleos de la máquina; 1: uno detrás del otro")
     a = ap.parse_args()
-    filas = list(derivar(leer(a.casos), leer(a.textos), leer(a.recursos)))
+    filas = derivar(leer(a.casos), leer(a.textos), leer(a.recursos), a.procesos)
     with open(a.output, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, COLUMNAS, lineterminator="\n")
         w.writeheader()

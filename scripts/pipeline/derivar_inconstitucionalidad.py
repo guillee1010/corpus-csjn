@@ -38,13 +38,14 @@ Con --revisar TOMO no escribe nada: lista los fallos de ese tomo que hay que lee
 la regla marca y los que nombran una inconstitucionalidad en la parte resolutiva o en un sumario sin que la regla los
 tome. En un tomo nuevo la regla sola no alcanza.
 """
-__version__ = "2.1"  # H273 (mejora 9 de la auditoría del 27/12): la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley ("decreto-ley 1285/58", nacional, 338_p724), que limpiar() ya no pega desde derivar_dictamen 1.2. // 2.0 H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
+__version__ = "2.2"  # H276: la lectura de cada fallo (sumarios, regla y nivel) se reparte por tomo entre los núcleos (repartir() de comunes.py); las tablas de lecturas se aplican después, en el orden de siempre. --procesos 1 lee los tomos uno detrás del otro, como antes. Misma salida. // 2.1 H273 (mejora 9 de la auditoría del 27/12): la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley ("decreto-ley 1285/58", nacional, 338_p724), que limpiar() ya no pega desde derivar_dictamen 1.2. // 2.0 H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
 
 from extraer_voces import CON_DETALLE, SOLA, buscar_caratula, caratula, FIN, FRANJA
 from derivar_dictamen import limpiar
+from comunes import repartir
 
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
@@ -305,6 +306,20 @@ def aplicar_norma_leida(cid, norma, lectura):
     return lectura["norma_leida"]
 
 
+def _leer_tomos(grupos):
+    """Para cada (tomo, fallos) de `grupos`, lee el tomo una vez y devuelve, por fallo, (cid, (valor, fuente,
+    frase, nivel, sumarios)) según la regla, sin las tablas de lecturas."""
+    salida = []
+    for ruta, items in grupos:
+        lineas = [x.strip().replace("\u00ad", "-") for x in Path(ruta).read_text(encoding="utf-8").split("\n")]
+        for c, t, r, linea_inicio, linea_fin in items:
+            lista = sumarios(lineas, int(linea_inicio) - 1, int(linea_fin or linea_inicio), caratula(c))
+            valor, fuente, frase = regla(c, t, r, lista)
+            nivel = leer_nivel(frase, c) if valor else ""
+            salida.append((c["caso_id_canonico"], (valor, fuente, frase, nivel, lista)))
+    return salida
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--casos", default=PARSER / "csjn_casos.csv")
@@ -316,26 +331,31 @@ def main():
     ap.add_argument("--normas-leidas", default=RAIZ / "_meta" / "inconstitucionalidad" / "lecturas_tipo_de_norma.csv")
     ap.add_argument("--output", default=PARSER / "csjn_casos_inconstitucionalidad.csv")
     ap.add_argument("--revisar", metavar="TOMO", help="lista los fallos de ese tomo que hay que leer, sin escribir")
+    ap.add_argument("--procesos", type=int, default=0,
+                    help="procesos para repartir los tomos; 0: los núcleos de la máquina; 1: uno detrás del otro")
     a = ap.parse_args()
     textos = {r["caso_id_canonico"]: r for r in leer(a.textos)}
     recursos = {r["caso_id_canonico"]: r for r in leer(a.recursos)}
     lugar = {r["caso_id_canonico"]: r for r in leer(a.localizados) if r["linea_inicio"]}
     lecturas = {r["caso_id_canonico"]: r for r in leer(a.lecturas)}
     normas = {r["caso_id_canonico"]: r for r in leer(a.normas_leidas)}
-    tomos, filas, usadas = {}, [], set()
-    for c in leer(a.casos):
+    casos = [c for c in leer(a.casos) if not (a.revisar and c["tomo"] != a.revisar)]
+    # 2.2 (H276): la lectura de cada fallo (sumarios del tomo, regla y nivel) no depende de los demás. Se hace
+    # por tomo, repartida entre los núcleos; las tablas de lecturas se aplican después, acá, en el orden de siempre.
+    por_tomo = {}
+    for c in casos:
+        r = lugar.get(c["caso_id_canonico"])
+        if c["tipo_entrada"] == "fallo" and r:
+            por_tomo.setdefault(r["archivo"], []).append(
+                (c, textos[c["caso_id_canonico"]], recursos[c["caso_id_canonico"]], r["linea_inicio"], r["linea_fin"]))
+    grupos = [(a.corpus / archivo, items) for archivo, items in por_tomo.items()]
+    leido = {cid: x for parte in repartir(_leer_tomos, grupos, a.procesos) for cid, x in parte}
+    filas, usadas = [], set()
+    for c in casos:
         cid = c["caso_id_canonico"]
         valor = fuente = frase = nivel = norma = ""
-        if a.revisar and c["tomo"] != a.revisar:
-            continue
-        r = lugar.get(cid)
-        if c["tipo_entrada"] == "fallo" and r:
-            if r["archivo"] not in tomos:
-                texto = (a.corpus / r["archivo"]).read_text(encoding="utf-8")
-                tomos[r["archivo"]] = [x.strip().replace("\u00ad", "-") for x in texto.split("\n")]
-            lista = sumarios(tomos[r["archivo"]], int(r["linea_inicio"]) - 1, int(r["linea_fin"] or r["linea_inicio"]), caratula(c))
-            valor, fuente, frase = regla(c, textos[cid], recursos[cid], lista)
-            nivel = leer_nivel(frase, c) if valor else ""
+        if cid in leido:
+            valor, fuente, frase, nivel, lista = leido[cid]
             if a.revisar:
                 nombra = [x for x in [textos[cid]["por_ello_text"], *lista] if re.search(INC, RE_VIA.sub(" ", x), re.I)]
                 if valor or nombra:

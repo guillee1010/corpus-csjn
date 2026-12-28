@@ -64,15 +64,16 @@ from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revis
 from clasificador_via import via_recurso, completar_via, acceso_mixto, __version__ as VIA_VER
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
 from clasificador_causa import causa_y_fuente, rechazo_que_contesta, __version__ as CAUSA_VER
+from comunes import repartir
 
-__version__ = "1.1"  # H250 (M27): los rechazos que contestan la cuestión salen de inadmite. 1.0: H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "1.2"  # H276: los casos se reparten entre los núcleos en trozos seguidos (repartir() de comunes.py) y se juntan en el mismo orden; --procesos 1 los lee uno detrás del otro, como antes. Misma salida. 1.1: H250 (M27): los rechazos que contestan la cuestión salen de inadmite. 1.0: H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
 EPILOGO = ROOT / "output" / "parser" / "csjn_casos_epilogo.csv"
 OUT    = ROOT / "output" / "parser" / "csjn_casos_recursos.csv"
 
-def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
+def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO, procesos=0):
     casos = pd.read_csv(casos_path, dtype=str, keep_default_na=False)
     textos = pd.read_csv(textos_path, dtype=str, keep_default_na=False)[
         ["caso_id_canonico", "por_ello_text", "considerando_text", "dictamen_text"]]
@@ -83,7 +84,21 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
     epilogos = pd.read_csv(epilogo_path, dtype=str, keep_default_na=False)[["caso_id_canonico", "epilogo_text"]]
     df = df.merge(epilogos, on="caso_id_canonico", how="left")
     df["epilogo_text"] = df["epilogo_text"].fillna("")
+    # 1.2 (H276): las filas se leen cada una sola, así que se reparten entre los núcleos en trozos seguidos
+    # y se juntan en el mismo orden.
+    tam = -(-len(df) // max(1, min(len(df), 64)))
+    trozos = [df.iloc[i:i + tam].reset_index(drop=True) for i in range(0, len(df), tam)]
+    partes = [p for r in repartir(_derivar_trozos, trozos, procesos) for p in r]
+    return pd.concat(partes, ignore_index=True) if partes else _derivar_df(df)
 
+
+def _derivar_trozos(trozos):
+    return [_derivar_df(t) for t in trozos]
+
+
+def _derivar_df(df):
+    """Las columnas de csjn_casos_recursos.csv para las filas de `df` (casos ya unidos con sus textos y su
+    epílogo, con el índice desde 0)."""
     res = df["por_ello_text"].map(disposicion)
     out = pd.DataFrame({
         "caso_id_canonico": df["caso_id_canonico"],
@@ -153,10 +168,12 @@ def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--casos"); ap.add_argument("--textos"); ap.add_argument("--epilogo"); ap.add_argument("--out")
+    ap.add_argument("--procesos", type=int, default=0,
+                    help="procesos para repartir los casos; 0: los núcleos de la máquina; 1: uno detrás del otro")
     a = ap.parse_args()
     out = derivar(Path(a.casos) if a.casos else CASOS,
                   Path(a.textos) if a.textos else TEXTOS,
-                  Path(a.epilogo) if a.epilogo else EPILOGO)
+                  Path(a.epilogo) if a.epilogo else EPILOGO, a.procesos)
     dest = Path(a.out) if a.out else OUT
     out.to_csv(dest, index=False, lineterminator="\n")
     print(f"[derivar_recursos v{__version__} / disp v{CLF_VER} / via v{VIA_VER} / adm v{ADM_VER} / causa v{CAUSA_VER}]  {len(out)} filas -> {dest.name}")
