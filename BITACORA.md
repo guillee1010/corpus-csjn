@@ -23177,3 +23177,33 @@ Clon de trabajo en Linux, cuatro núcleos, Python 3.13.18. Los cinco CSV del par
 - **Deuda:** sin cambios.
 
 **Commits:** 1.
+
+## H276 — Adenda: el avance de los candados y la cantidad de procesos (2026-12-28)
+
+El operador corrió los 16 candados en su disco después de fusionar H276 (todos PASS, regresión incluida, 123,7 s) y marcó dos cosas del avance: que el contador pasó de 100 % y que antes mostraba el porcentaje y ahora solo los segundos. Preguntó también si conviene un tope de cuatro procesos.
+
+### H276-04 — El avance de la regresión
+
+- Causa medida: `correr_candados.py` cuenta los tomos del parser con un renglón que empieza "  LibroVol….md...". En paralelo, el parser 57.2 escribe "  [k/46,  p %,  s s] LibroVol….md: …" y el candado no contaba ninguno: el porcentaje quedaba en 0 % hasta que empezaban los derivers (corrida con consola simulada en el clon de trabajo).
+- `correr_candados.py` 0.11→0.12: cuenta los dos formatos. El porcentaje vuelve a subir durante el parser (9 %, 20 %, … 83 %) y sigue con los derivers y la comparación, al lado de los segundos.
+- El pase de 100 % no se repitió en el clon de trabajo. El cálculo frena en el paso anterior al último (98 % con 55 pasos). La explicación más probable, sin verificar, es un renglón más ancho que la ventana: se parte en dos, "\r" vuelve solo al comienzo del segundo y los números se pisan. El renglón de avance se corta ahora al ancho de la ventana.
+
+### H276-05 — Cantidad de procesos, medida
+
+En el clon de trabajo (cuatro núcleos), parser 57.2 contra el golden, cinco CSV iguales en todas:
+
+| Procesos | Segundos | Memoria total (MB) | Memoria de cada proceso (MB) |
+| --- | --- | --- | --- |
+| 1 | 128,5 | 345 | — |
+| 2 | 77,0 | 413 | 58 |
+| 3 | 50,2 | 451 | 58 |
+| 4 | 38,1 | 511 | 54 |
+| 6 | 40,8 | 593 | 53 |
+| 8 | 42,5 | 685 | 52 |
+
+- La máquina estaba más cargada que en H276-03 (un proceso, 128,5 s contra 100 s). Cada proceso usa unos 55 MB. El proceso principal, que junta los resultados, usa unos 350 MB con cualquier cantidad.
+- Con más procesos que núcleos no gana (6 y 8 en cuatro núcleos).
+- Tiempo de cada tomo, uno detrás del otro: 106,3 s en total; el más largo, 4,0 s (348-1 y 329.3). Con el reparto del parser (los más largos primero), el trabajo terminaría en unos 27 s con 4 procesos, 18 s con 6, 14 s con 8, 9 s con 12 y 7 s con 16. Es un cálculo sobre los tiempos medidos, sin el arranque de los procesos.
+- En la regresión del clon (cuatro núcleos), el parser tardó unos 39 s y los ocho derivers, que corren de a uno, unos 69 s.
+
+**Commits:** 1 (correr_candados 0.12, CHANGELOG y BITACORA).
