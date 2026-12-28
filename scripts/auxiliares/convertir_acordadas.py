@@ -6,11 +6,16 @@ Receta, elegida con la medición de medir_acordadas.py y las pruebas sobre la mu
                   de los tomos (pdf_to_md_v2.py), que en las acordadas parte los renglones.
   OCR             todas las demás (escaneos con o sin OCR de la Corte, texto dibujado): Tesseract en
                   castellano, modelo spa de tessdata_best, detección automática de la página (psm 3).
-                  La página se lee a la resolución de su escaneo; si no hay escaneo, a 300 dpi.
+                  La página se lee a la resolución de su escaneo, con tope de 300 dpi; si no hay
+                  escaneo, a 300 dpi. Las que traen texto con la codificación rota también van a OCR.
                   El OCR que ya traen 402 escaneos no se usa: sale palabra por palabra y con el orden cambiado.
-  sin .md         si la confianza media del OCR del archivo da menos de 55 o salen menos de 10 palabras.
-                  En la muestra, las manuscritas dieron entre 31 y 48 y las escritas a máquina entre 61 y 95.
-                  Se decide por archivo, no por año, y queda anotado en conversion.csv.
+  sin .md         las de 1965 o antes con confianza media del OCR menor que 65, y las que dan menos de 10
+                  palabras. Medido en la corrida completa de la 0.1: hasta 1965 las escritas a máquina
+                  dieron 79,5 o más y las manuscritas 56,3 o menos (dos de ellas, de 1955 y 1963, pasaban el
+                  umbral de 55 de la 0.1).
+  .md con aviso   desde 1966 no hay manuscritas: las 12 con confianza baja son copias a máquina
+                  desvaídas (vistas una por una). Van a .md con "calidad: baja" en el encabezado y
+                  estado md_confianza_baja en conversion.csv si la confianza da menos de 65.
 Versiones: las mejores al 28/12/2026, que no son las de los tomos. PyMuPDF 2.3 (los tomos siguen con
 1.27.2.3, por eso va en un entorno aparte) y el modelo spa de tessdata_best con sha256 e2c1ffda…ab2c.
 Tesseract: la última que haya para Windows (las pruebas se hicieron con 5.3.4; el modelo es el mismo).
@@ -22,7 +27,10 @@ Uso, desde la raíz del repo, con el Python del entorno de las acordadas:
 Opciones: --entrada DIR (default scripts/diagnostico/acordadas/) · --salida DIR (default <entrada>/md/) ·
 --tesseract RUTA (default el que esté en el PATH o C:\\Program Files\\Tesseract-OCR\\tesseract.exe) ·
 --tessdata DIR (carpeta con spa.traineddata de tessdata_best) · --hilos N (default núcleos menos uno) ·
---umbral N (default 55) · --limite N.
+--umbral N (default 65) · --anio-maquina N (default 1966, desde ese año todo va a .md) · --limite N ·
+--rehacer-02 (rehace solo lo que la 0.1 hizo distinto: escaneos de más de 300 dpi, nativas con el
+texto roto y las que cambian de estado con la regla nueva; saca esas filas de conversion.csv y las
+vuelve a hacer).
 
 Qué deja en la carpeta de salida (no va al repo):
   <id>.md          una por acordada legible: encabezado con id, año, número, tipo, fecha y método,
@@ -33,7 +41,7 @@ Qué deja en la carpeta de salida (no va al repo):
 Solo lee la carpeta de las acordadas. Muestra el avance (archivo, porcentaje, año, tiempo que falta) y
 retoma: lo que ya está en conversion.csv no se vuelve a hacer. Un corte pierde a lo sumo los archivos en curso.
 """
-__version__ = "0.1"  # 28/12/2026: primera versión, pedido del operador (pasar a .md las acordadas legibles con la mejor versión de cada herramienta)
+__version__ = "0.2"  # 28/12/2026: regla de decisión medida en la corrida completa de la 0.1: hasta 1965, sin .md si la confianza da menos de 65 (antes 55: entraban 2 manuscritas); desde 1966, todo a .md y con aviso de calidad baja si da menos de 65 (antes quedaban afuera 12 copias a máquina desvaídas); tope de 300 dpi para el OCR (a 400 dpi los escaneos a 600 perdían texto); las nativas con el texto roto (más del 10 % de caracteres de control) van a OCR; --rehacer-02 rehace solo los archivos que la 0.1 hizo distinto; si un archivo rehecho queda sin .md, se borra el .md viejo. Medido sobre la corrida completa de la 0.1 en el disco del operador // 0.1 28/12/2026: primera versión, pedido del operador (pasar a .md las acordadas legibles con la mejor versión de cada herramienta)
 
 import argparse, csv, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -88,15 +96,42 @@ def sha256(p):
     return h.hexdigest()
 
 
-def escala(page):
-    """Resolución a la que se lee la página: la de su escaneo más grande; si no hay, 300 dpi."""
+def escala_escaneo(page):
+    """Resolución del escaneo más grande de la página (px por punto), o None si no hay escaneo."""
     mejor = None
     for im in page.get_image_info():
         ancho = im["bbox"][2] - im["bbox"][0]
         if ancho > page.rect.width * 0.5 and (mejor is None or ancho > mejor[0]):
             mejor = (ancho, im["width"] / ancho if ancho else 0)
-    s = mejor[1] if mejor and mejor[1] else 300 / 72
-    return max(min(s, 400 / 72), 1.0)
+    return mejor[1] if mejor and mejor[1] else None
+
+
+def escala(page):
+    """Resolución a la que se lee la página: la de su escaneo, con tope de 300 dpi; si no hay, 300 dpi.
+    0.2: el tope era 400 dpi y en los escaneos a 600 dpi Tesseract perdía texto (14281: 8 palabras a
+    400 dpi, 253 a 300)."""
+    s = escala_escaneo(page) or 300 / 72
+    return max(min(s, 300 / 72), 1.0)
+
+
+def texto_roto(paginas):
+    """Texto del PDF con la codificación rota: más del 10 % de caracteres de control. En las nativas
+    medidas, 123233 da 66 % y las demás 0 %."""
+    t = "".join(paginas)
+    return bool(t) and sum(1 for ch in t if ord(ch) < 32 and ch not in "\n\t\r\f") / len(t) > 0.10
+
+
+def afectado_por_02(fitz, ruta):
+    """Si la 0.1 lo hizo distinto de como lo haría la 0.2: un escaneo de más de 300 dpi leído con OCR,
+    o una nativa con el texto roto."""
+    m = medir_pdf(ruta, fitz)
+    doc = fitz.open(ruta)
+    try:
+        if m["clase"] == "texto_nativo":
+            return texto_roto([p.get_text("text") for p in doc])
+        return any((escala_escaneo(p) or 0) > 300 / 72 + 0.01 for p in doc)
+    finally:
+        doc.close()
 
 
 def ocr_pagina(tess, tessdata, png):
@@ -127,7 +162,18 @@ def ocr_pagina(tess, tessdata, png):
     return "\n".join(renglones), confs
 
 
-def convertir(fitz, ruta, tess, tessdata, umbral, tmp):
+def decidir(metodo, palabras, conf, anio, umbral, anio_maquina):
+    """Estado del archivo según la regla de la 0.2."""
+    if palabras < 10:
+        return "sin_md_ocr_ilegible" if metodo == "ocr" else "sin_md_sin_texto"
+    if metodo != "ocr" or conf >= umbral:
+        return "md"
+    if anio.isdigit() and int(anio) >= anio_maquina:
+        return "md_confianza_baja"
+    return "sin_md_ocr_ilegible"
+
+
+def convertir(fitz, ruta, tess, tessdata, umbral, anio_maquina, anio, tmp):
     """Devuelve (fila parcial, texto o None)."""
     t0 = time.time()
     m = medir_pdf(ruta, fitz)
@@ -135,7 +181,7 @@ def convertir(fitz, ruta, tess, tessdata, umbral, tmp):
     doc = fitz.open(ruta)
     try:
         paginas, confs = [], []
-        if m["clase"] == "texto_nativo":
+        if m["clase"] == "texto_nativo" and not texto_roto([p.get_text("text") for p in doc]):
             fila["metodo"] = "texto_pdf"
             paginas = [p.get_text("text", sort=True).strip() for p in doc]
         else:
@@ -155,15 +201,9 @@ def convertir(fitz, ruta, tess, tessdata, umbral, tmp):
     palabras = sum(len(t.split()) for t in paginas)
     fila["palabras"] = palabras
     fila["confianza_media"] = round(sum(confs) / len(confs), 1) if confs else ""
-    if fila["metodo"] == "ocr" and (not confs or sum(confs) / len(confs) < umbral or palabras < 10):
-        fila["estado"] = "sin_md_ocr_ilegible"
-        texto = None
-    elif palabras < 10:
-        fila["estado"] = "sin_md_sin_texto"
-        texto = None
-    else:
-        fila["estado"] = "md"
-        texto = paginas
+    conf = sum(confs) / len(confs) if confs else 0
+    fila["estado"] = decidir(fila["metodo"], palabras, conf, anio, umbral, anio_maquina)
+    texto = paginas if fila["estado"].startswith("md") else None
     fila["segundos"] = round(time.time() - t0, 1)
     return fila, texto
 
@@ -175,6 +215,8 @@ def escribir_md(salida, id_, fila_listado, fila, paginas):
            f"metodo: {fila['metodo']}"]
     if fila["metodo"] == "ocr":
         enc.append(f"confianza_ocr: {fila['confianza_media']}")
+    if fila["estado"] == "md_confianza_baja":
+        enc.append("calidad: baja")
     enc += [f"receta: convertir_acordadas {__version__}", "---", ""]
     cuerpo = []
     for k, t in enumerate(paginas, 1):
@@ -184,6 +226,35 @@ def escribir_md(salida, id_, fila_listado, fila, paginas):
     tmp.replace(salida / f"{id_}.md")
 
 
+def rehacer_02(fitz, entrada, log, umbral, anio_maquina):
+    """Saca de conversion.csv las filas que la 0.2 haría distinto, para que se vuelvan a hacer."""
+    filas = list(csv.DictReader(log.open(encoding="utf-8", newline="")))
+    av, sacar = Avance("revisión 0.2", len(filas)), set()
+    for k, r in enumerate(filas, 1):
+        p = entrada / "archivos" / r["archivo"]
+        try:
+            conf = float(r["confianza_media"]) if r.get("confianza_media") else 0
+            nuevo_estado = decidir(r["metodo"], int(r["palabras"] or 0), conf, r["anio"], umbral, anio_maquina)
+            if nuevo_estado != r["estado"] or (p.exists() and afectado_por_02(fitz, p)):
+                sacar.add(r["id"])
+        except Exception:
+            sacar.add(r["id"])
+        av.mostrar(k, f"año {r['anio']} · a rehacer {len(sacar)}")
+    av.fin()
+    if not sacar:
+        print("Nada que rehacer.", flush=True)
+        return
+    tmp = log.with_name(log.name + ".part")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS)
+        w.writeheader()
+        for r in filas:
+            if r["id"] not in sacar:
+                w.writerow({c: r.get(c, "") for c in CAMPOS})
+    tmp.replace(log)
+    print(f"A rehacer con la 0.2: {num(len(sacar))} archivos (salen de conversion.csv y se vuelven a hacer).", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--entrada", type=Path, default=ENTRADA)
@@ -191,8 +262,10 @@ def main():
     ap.add_argument("--tesseract", type=Path)
     ap.add_argument("--tessdata", type=Path, required=True)
     ap.add_argument("--hilos", type=int, default=max((os.cpu_count() or 2) - 1, 1))
-    ap.add_argument("--umbral", type=float, default=55)
+    ap.add_argument("--umbral", type=float, default=65)
+    ap.add_argument("--anio-maquina", type=int, default=1966)
     ap.add_argument("--limite", type=int)
+    ap.add_argument("--rehacer-02", action="store_true")
     a = ap.parse_args()
     fitz = importar_pymupdf()
     tess = a.tesseract or (Path(shutil.which("tesseract")) if shutil.which("tesseract") else TESS_WIN)
@@ -210,7 +283,7 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     receta = {"cuando": datetime.now().isoformat(timespec="seconds"), "script": __version__,
               "pymupdf": fitz.VersionBind, "tesseract": vt[0] if vt else "?", "modelo_spa_sha256": sha,
-              "psm": 3, "umbral": a.umbral}
+              "psm": 3, "umbral": a.umbral, "anio_maquina": a.anio_maquina, "tope_dpi": 300, "rehacer_02": a.rehacer_02}
     with (salida / "receta.json").open("a", encoding="utf-8") as f:
         f.write(json.dumps(receta, ensure_ascii=False) + "\n")
     print(f"convertir_acordadas v{__version__} · PyMuPDF {fitz.VersionBind} · {receta['tesseract']} · "
@@ -225,6 +298,8 @@ def main():
     if a.limite:
         archivos = archivos[:a.limite]
     log = salida / "conversion.csv"
+    if a.rehacer_02 and log.exists():
+        rehacer_02(fitz, entrada, log, a.umbral, a.anio_maquina)
     hechos = {r["id"] for r in csv.DictReader(log.open(encoding="utf-8", newline=""))} if log.exists() else set()
     nuevo = not log.exists()
     pendientes = [p for p in archivos if p.stem not in hechos]
@@ -232,13 +307,17 @@ def main():
           f"faltan {num(len(pendientes))}", flush=True)
     av = Avance("acordadas", len(archivos))
     k = len(archivos) - len(pendientes)
-    cuenta = {"md": 0, "sin_md_ocr_ilegible": 0, "sin_md_sin_texto": 0, "error": 0}
+    cuenta = {"md": 0, "md_confianza_baja": 0, "sin_md_ocr_ilegible": 0, "sin_md_sin_texto": 0, "error": 0}
     with log.open("a", encoding="utf-8", newline="") as f, tempfile.TemporaryDirectory() as tmp, \
             ThreadPoolExecutor(max_workers=a.hilos) as pool:
         w = csv.DictWriter(f, fieldnames=CAMPOS)
         if nuevo:
             w.writeheader()
-        futuros = {pool.submit(convertir, fitz, p, tess, a.tessdata, a.umbral, tmp): p for p in pendientes}
+        def anio_de(p):
+            fl = listado.get(p.stem, {})
+            return anio_de_fila(fl) if fl else "?"
+        futuros = {pool.submit(convertir, fitz, p, tess, a.tessdata, a.umbral, a.anio_maquina, anio_de(p), tmp): p
+                   for p in pendientes}
         for fut in as_completed(futuros):
             p = futuros[fut]
             fl = listado.get(p.stem, {})
@@ -249,6 +328,8 @@ def main():
                 fila.update(parcial)
                 if texto is not None:
                     escribir_md(salida, p.stem, fl, fila, texto)
+                else:
+                    (salida / f"{p.stem}.md").unlink(missing_ok=True)
             except Exception as e:
                 fila.update({"estado": "error", "error": f"{type(e).__name__}: {e}"[:200]})
             w.writerow(fila)
