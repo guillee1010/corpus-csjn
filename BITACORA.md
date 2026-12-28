@@ -22623,3 +22623,9 @@ Pedido del operador después de fusionar H264: medir en todo el corpus cuántos 
 Sin cambios en los datos ni en los scripts.
 
 **Commits:** 1.
+
+## H264 — Adenda: avance de los candados (2026-12-27)
+
+El operador corrió los 15 candados después de fusionar H264 y el avance de la regresión marcó 101 %. `correr_candados.py` contaba 5 etapas de derivación y "diez CSV", fijos desde H244, y hoy la cadena tiene 8 etapas y 13 CSV. La v0.8 toma las dos cifras de `etapas_cadena()` de `correr_pipeline.py`, como `check_regresion.py`, y el porcentaje no pasa de 98 % hasta que termina. Mismos comandos y mismo criterio de PASS. Probado en una consola: la regresión llega a 98 % al comparar los 13 CSV y los 15 candados pasan.
+
+**Commits:** 1.

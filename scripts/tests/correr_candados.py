@@ -26,7 +26,7 @@ Sale con 0 si todos dan PASS y con 1 si alguno falla; de los que fallan muestra 
 que imprimieron. Un candado que no se corre por --solo o --sin no cuenta como PASS. El resumen
 lo marca como no corrido.
 """
-__version__ = "0.7"  # H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.8"  # H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import os
@@ -91,7 +91,13 @@ def candados(out):
 _RE_TOMO = re.compile(r"^\s+(LibroVol\S+\.md)\.\.\.")
 _RE_TOTAL_TOMOS = re.compile(r"^Archivos a procesar:\s*(\d+)")
 _RE_ETAPA = re.compile(r"^\[run:(\w+)\]")
-_DERIVERS = 5
+# Etapas de derivación y CSV de la cadena, de la única lista del orquestador (como check_regresion.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+import correr_pipeline as _cadena  # noqa: E402
+
+_ETAPA_PARSER, _ETAPAS_DERIVERS = _cadena.etapas_cadena()
+_DERIVERS = len(_ETAPAS_DERIVERS)
+_N_CSV = len({p.name for _, _, salidas in [_ETAPA_PARSER, *_ETAPAS_DERIVERS] for p in salidas})
 
 
 class Avance:
@@ -142,7 +148,7 @@ class Avance:
             self.detalle = f"derivers {self.derivers}/{_DERIVERS} ({m.group(1)})"
         if linea.lstrip().startswith("── Comparacion"):
             self.comparando = True
-            self.detalle = "comparando los diez CSV con el golden"
+            self.detalle = f"comparando los {_N_CSV} CSV con el golden"
         pasos = self.tomos_total + _DERIVERS + 1
         if self.comparando:
             hechos = self.tomos_total + _DERIVERS
@@ -150,6 +156,7 @@ class Avance:
             hechos = self.tomos_total + self.derivers - 1
         else:
             hechos = self.tomos
+        hechos = min(hechos, pasos - 1)
         self.mostrar(f"{100 * hechos // pasos:3d} %  {self.detalle}")
 
     def terminar(self, texto):
