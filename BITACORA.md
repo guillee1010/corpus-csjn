@@ -23594,3 +23594,35 @@ Los dos CSV salen de la corrida del operador con esa misma regla aplicada por un
 - **Decisiones del operador:** rescatar los demás fallos de ese acuerdo.
 
 **Commits:** 1.
+
+## H288 — Los acuerdos, a CSV, y el primer cruce con el corpus (2026-12-29)
+
+### H288-01 — La descarga quedó completa
+
+Con la 0.2 el operador bajó el 12/07/2016: 170 de los 171 fallos, falta la posición 34. Están las 570 fechas del calendario, 115.290 fallos, sin repetidos.
+
+### H288-02 — `tabla_acuerdos_sjconsulta.py` 0.1
+
+- Lee los `ac_AAAAMMDD_crudo.json` y escribe en la misma carpeta local `acuerdos_sjconsulta_fallos.csv` (un fallo por fila), `acuerdos_sjconsulta_fechas.csv` (una fila por fecha) y `tabla_acuerdos_informe.txt`.
+- No saca ningún campo del sitio. Siete no varían en ningún fallo (`analisis_publico` siempre S; `tipo_dictamen`, `fecha_modificacion` y `resumen` siempre vacías; `novedad`, `privado` y `tiene_control` siempre 0): el informe los lista y quitarlos queda a decisión del operador.
+- Arma `fecha_iso`, `anio`, `tomo`, `pagina`, `caso_id_canonico`, `en_corpus` y `cabecilla_texto`. De los valores cambia solo las entidades HTML, los saltos de línea y verdadero o falso por 1 o 0.
+- Muestra avance, porcentaje y tiempo. No usa varios núcleos: corrido sobre los datos reales (lectura por el montaje del disco del operador, sin escribir en él) tardó 11 segundos.
+
+### H288-03 — Medido sobre la descarga real (29/12/2026)
+
+- Fechas por día de la semana: martes 295, jueves 207, miércoles 44, viernes 18, lunes 6.
+- Fallos con tomo y página: 2.961, en 2.939 llaves distintas (44 comparten página).
+- Corpus, tomos 338 a 349: 2.756 entradas, 2.739 con par en acuerdos por tomo y página (99,4 %). Tomos 338 a 341, iguales uno a uno (1.013).
+- Sin par: 17 entradas del corpus (3 son `sumario_editorial`) y 7 fallos de acuerdos. Sin leer todavía. Uno parece el mismo fallo con otra página (Fernández, María Cristina: 342:1632 en acuerdos, 342_p1625 en el corpus).
+- Tomo 349: el corpus tiene 46 entradas y acuerdos, 239 fallos con página; 193 son posteriores a la última página convertida.
+- `id_analisis` contra `id_analisis_sj` de `csjn_sjconsulta_fallos.csv`: 3.749 fallos en las dos tablas, los 3.749 con el mismo tomo y página. De los 3.762 fallos con análisis de 2015 en adelante de la tabla de sumarios, 13 no están en acuerdos.
+
+### H288 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_acuerdos_sjconsulta.py` 0.1 (nuevo).
+- **Deuda:** sin cambios.
+- **Pendiente:** leer los 24 sin par; leer una muestra de los 23.991 fallos sin etiqueta en `inadmisible_competencia`; decidir qué se publica de esta tabla.
+- **Decisiones del operador:** pasar la descarga a CSV, con avance y tiempo.
+
+**Commits:** 1.
