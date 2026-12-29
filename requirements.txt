@@ -10,6 +10,10 @@ pandas
 numpy
 openpyxl
 
+# Solo para bajar los tableros de la Oficina de Estadísticas
+# (scripts/auxiliares/descargar_oficina_estadisticas.py). No hace falta para reproducir el dataset.
+requests
+
 # Solo para reconvertir los PDF de los tomos a los .md de corpus/
 # (scripts/auxiliares/pdf_to_md_v2.py). No hace falta para reproducir el dataset.
 # La versión va fija porque con PyMuPDF 1.28 o posterior la salida cambia

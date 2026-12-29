@@ -39,6 +39,10 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
   descargas crudas de sjconsulta en zstd). Pide Python 3.14. `--recuperar` descomprime un archivo.
 - `descargar_acordadas.py`: baja todas las acordadas del sitio de la CSJN a
   `scripts/diagnostico/acordadas/`, que el `.gitignore` ignora. `--sondear` prueba una página.
+- `descargar_oficina_estadisticas.py`: baja los tableros de Tableau de la Oficina de Estadísticas de la CSJN y
+  arma `output/externos/oficina_estadisticas/` (H294). Lo crudo queda en
+  `scripts/diagnostico/oficina_estadisticas/`, que el `.gitignore` ignora. Para bajar pide `requests`; con
+  `--solo-armar` rehace los CSV sin red.
 - `medir_acordadas.py`: solo lee las acordadas bajadas y mide, archivo por archivo, si traen texto,
   si son escaneos, si el escaneo tiene OCR y con qué resolución (H277). Arma una muestra por década
   y clase en un zip.

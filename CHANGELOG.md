@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H294 (2026-12-29)
+
+- `output/externos/oficina_estadisticas/`, nueva: 220 tablas de nueve informes de la Oficina de Estadísticas de la CSJN (anuarios 2024 y 2025, primeros semestres de 2025 y 2026, IWECS), con un índice por informe, `informes.csv` y `LEEME.md` (D36). Fuera del sello; los trece CSV no cambian.
+- `scripts/auxiliares/descargar_oficina_estadisticas.py` 0.1 y su test, nuevos. Lee los tableros sin navegador. Reemplaza a `estadisticas/export_tableau_playwright.py` (H083), que dejó de andar. `requirements.txt` suma `requests`, solo para esa bajada.
+- README de la raíz con la parte 3 de "Los datos".
+
 ## H290 (2026-12-29)
 
 - `output/externos/csjn_sjconsulta_acuerdos_fallos.csv` (115.290 filas, 34 columnas) y `csjn_sjconsulta_acuerdos_fechas.csv` (570 filas), nuevos: todos los fallos de cada fecha del calendario de acuerdos de sjconsulta, del 03/02/2015 al 22/12/2026, publicados en la colección de Fallos o no, sin la carátula del expediente (D35). Fuera del sello; los trece CSV no cambian. `CODEBOOK.md` 22.4→22.5 (§9.4).

@@ -8,7 +8,7 @@ Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumen
 
 ## Los datos
 
-Para usar los datos no hace falta leer los scripts. Son 20 archivos CSV en dos carpetas. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
 
 ### 1. Los fallos publicados en la colección Fallos
 
@@ -54,6 +54,23 @@ Una celda vacía quiere decir que la Secretaría no cargó el dato, no que la re
 | [`csjn_sjconsulta_fallos_historico.csv`](output/externos/csjn_sjconsulta_fallos_historico.csv) | Los sumarios y fallos de 1863 a 2005 (tomo, página, fecha y carátula). La clasificación de la Secretaría está solo en 2.735 de las 85.903 filas | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
 | [`csjn_sjconsulta_cobertura.csv`](output/externos/csjn_sjconsulta_cobertura.csv) y [`csjn_sjconsulta_cobertura_historico.csv`](output/externos/csjn_sjconsulta_cobertura_historico.csv) | Cuántas filas de las dos tablas anteriores tienen cada dato, año por año | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
 | [`csjn_casos_sjconsulta.csv`](output/externos/csjn_casos_sjconsulta.csv) | Qué secretaría de la Corte intervino en cada fallo de la parte 1 y cómo se lo clasificó (competencia, tipo de recurso, sentido y remisión) | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html), unida con la parte 1 | [`datos_sjconsulta_por_fallo.py`](scripts/analisis/datos_sjconsulta_por_fallo.py) |
+
+### 3. Las estadísticas oficiales de la Corte (Oficina de Estadísticas)
+
+Carpeta [`output/externos/oficina_estadisticas`](output/externos/oficina_estadisticas).
+
+**Origen.** Los [informes de la Oficina de Estadísticas de la Corte](https://www.csjn.gov.ar/transparencia/datos-estadisticos), que se publican en PDF y en tableros de Tableau. Los números son los de los tableros, pasados a tabla.
+
+Cuentan todo lo que ingresa y todo lo que se resuelve, no solo los fallos publicados. Son totales y no traen los casos uno por uno. **Para empezar, abrir el [`LEEME.md`](output/externos/oficina_estadisticas/LEEME.md).** Los produce [`descargar_oficina_estadisticas.py`](scripts/auxiliares/descargar_oficina_estadisticas.py).
+
+| Informe | Ingresados | Resueltos |
+|---|---|---|
+| Anuario 2025 | [carpeta](output/externos/oficina_estadisticas/anuario_2025_casos_ingresados) | [carpeta](output/externos/oficina_estadisticas/anuario_2025_casos_resueltos) |
+| Anuario 2024 | [carpeta](output/externos/oficina_estadisticas/anuario_2024_casos_ingresados) | [carpeta](output/externos/oficina_estadisticas/anuario_2024_casos_resueltos) |
+| Primer semestre de 2026 | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2026_casos_ingresados) | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2026_casos_resueltos) |
+| Primer semestre de 2025 | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2025_casos_ingresados) | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2025_casos_resueltos) |
+
+El informe temático sobre el IWECS, el sistema de presentación web de recursos, tiene [su propia carpeta](output/externos/oficina_estadisticas/informe_tematico_iwecs).
 
 ### El resto de los CSV
 
@@ -265,7 +282,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_dictamen.csv    ← uso del dictamen de la Procuración (deriver)
 │   │   └── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015
+│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales

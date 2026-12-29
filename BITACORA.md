@@ -23773,3 +23773,38 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - Sin cambios en los CSV, el golden, el sello ni los scripts.
 
 **Commits:** 1.
+
+## H294 — Los tableros de la Oficina de Estadísticas, a CSV (2026-12-29)
+
+**Objetivo:** tener en CSV los informes estadísticos de la Corte, que se publican en PDF y en Tableau. Completa lo que H083 dejó pendiente. La sesión empezó como H293 y tomó el número siguiente porque otra lo usó antes; los scripts de prueba quedaron en `scripts/diagnostico/H293/`.
+
+### H294-01 — Tableau se puede leer sin navegador
+
+- Corrección a H083-02. El 410 que H083 atribuyó a la sesión consumida sale de no devolver el encabezado `global-session-header`, que viene al abrir la sesión. Con él, `requests` lee todo desde el disco del operador. No apareció ningún captcha en unas 230 pantallas pedidas en el día.
+- La librería TableauScraper (0.1.29) ya no anda: busca la configuración en un lugar de la página que ahora viene vacío.
+- El nombre de la historia que va en cada pedido es el `sheetId` de la sesión y no la vista de la dirección. En el IWECS son distintos y con la vista el pedido vuelve con 200 y sin datos.
+- Si se pide la pantalla en la que el tablero ya está abierto, vuelve sin datos. El script la deja para el final.
+- El idioma de los totales y de los nombres de columna se fija en el pedido de datos iniciales (`locale`, `language`).
+
+### H294-02 — Qué se bajó
+
+- Nueve informes, 119 pantallas y 220 tablas. Los dos informes semestrales tienen una segunda pestaña, la de casos resueltos, que no estaba en la lista de partida; la encontró la sesión al revisar los libros. El script avisa si un libro publica una pestaña que no baja.
+- Diez gráficos de cinco pantallas vienen solo como imagen (duraciones de 2024 y 2025 y el mapa de ingresos de 2025). Tableau los dibuja en su servidor. No se forzó el envío de los datos. Están en los índices con estado `imagen`.
+- 18 tablas son de dos paneles. La bajada de mayo guardaba uno solo de cada campo y rellenaba con 0 lo que faltaba.
+- No hay nombres de particulares. Los presentantes vienen por categoría u organismo; los únicos nombres son los de ministros y conjueces.
+
+### H294-03 — Controles
+
+- Contra mayo, fila por fila: las 57 tablas de casos resueltos de 2025 están y ninguna cifra cambió, con el tablero publicado de nuevo el 22/12/2026. 53 son idénticas, tres suman el segundo panel y una suma una columna de porcentaje. Hay una tabla nueva (`Indicadores_de_casos_resueltos__total_c_filtros.csv`).
+- Contra los PDF: coinciden los totales de los anuarios 2024 y 2025, del primer semestre de 2025 y del IWECS. El primer semestre de 2026 no tiene PDF.
+- `estadisticas/output_estadistica/playwright_resueltos_2025/` no es una copia de `output_tableau/resueltos_2025/`: 50 tablas son idénticas, seis tienen el nombre de la pantalla siguiente y falta una.
+
+### H294 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `descargar_oficina_estadisticas.py` 0.1 (nuevo).
+- **Deuda:** sin cambios.
+- **Pendiente:** la limpieza de lo de mayo en `estadisticas/`, con el OK del operador; contrastar los totales por año con la tabla de acuerdos (pendiente de H290 y H291); decidir si van a Dataverse y al CODEBOOK.
+- **Decisiones del operador:** D36.
+
+**Commits:** 1.
