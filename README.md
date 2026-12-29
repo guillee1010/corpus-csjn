@@ -12,7 +12,11 @@ Para usar los datos no hace falta leer los scripts. Son 20 archivos CSV en dos c
 
 ### 1. Los fallos publicados en la colección Fallos
 
-Carpeta [`output/parser`](output/parser). Elaboración propia a partir de los tomos 329 a 349 (2006 a 2026), sin los tomos 335 y 336. Los archivos se unen por la columna `caso_id_canonico`, salvo `csjn_casos_editorial.csv`, que va por tomo. **Para empezar, abrir `csjn_casos.csv`.**
+Carpeta [`output/parser`](output/parser).
+
+**Origen.** Los [tomos de la colección Fallos](https://sjservicios.csjn.gov.ar/sj/tomosFallos.do?method=iniciar) en PDF que publica la Secretaría de Jurisprudencia de la Corte. Son los tomos 329 a 349 (2006 a 2026), sin el 335 y el 336. Los datos son elaboración propia a partir de ese texto.
+
+Los archivos se unen por la columna `caso_id_canonico`, salvo `csjn_casos_editorial.csv`, que va por tomo. **Para empezar, abrir `csjn_casos.csv`.**
 
 La tercera columna es para quien conoce la [Supreme Court Database (SCDB)](https://scdb.la.psu.edu/online-codebook), la base de la Corte Suprema de los Estados Unidos. La equivalencia es conceptual, no idéntica (CODEBOOK, capítulo 10).
 
@@ -36,16 +40,20 @@ De las 5.894 filas de `csjn_casos.csv`, 5.737 son fallos. Las otras 157 son entr
 
 ### 2. Lo que carga la Secretaría de Jurisprudencia de la Corte (sjconsulta)
 
-Carpeta [`output/externos`](output/externos). Son datos de la Corte, bajados de su sitio y pasados a tabla. Cubren universos distintos y no conviene sumarlos entre sí.
+Carpeta [`output/externos`](output/externos).
 
-| Archivo | Qué trae | Lo produce |
-|---|---|---|
-| [`csjn_sjconsulta_acuerdos_fallos.csv`](output/externos/csjn_sjconsulta_acuerdos_fallos.csv) | Qué fallos firmó la Corte en cada acuerdo desde 2015, publicados o no | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
-| [`csjn_sjconsulta_acuerdos_fechas.csv`](output/externos/csjn_sjconsulta_acuerdos_fechas.csv) | Qué acuerdos hubo desde 2015 y cuántos fallos se firmaron en cada uno | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
-| [`csjn_sjconsulta_fallos.csv`](output/externos/csjn_sjconsulta_fallos.csv) | Qué cargó la Secretaría de cada fallo desde 2006 | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
-| [`csjn_sjconsulta_fallos_historico.csv`](output/externos/csjn_sjconsulta_fallos_historico.csv) | Qué cargó la Secretaría de 1863 a 2005, casi todo sumarios | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
-| [`csjn_sjconsulta_cobertura.csv`](output/externos/csjn_sjconsulta_cobertura.csv) y [`csjn_sjconsulta_cobertura_historico.csv`](output/externos/csjn_sjconsulta_cobertura_historico.csv) | Qué datos cargó la Secretaría en cada año y cuántos | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
-| [`csjn_casos_sjconsulta.csv`](output/externos/csjn_casos_sjconsulta.csv) | Qué cargó la Secretaría de cada fallo de la parte 1 | [`datos_sjconsulta_por_fallo.py`](scripts/analisis/datos_sjconsulta_por_fallo.py) |
+**Origen.** El sitio de consulta de la [Secretaría de Jurisprudencia de la Corte](https://sj.csjn.gov.ar/sj/). Los datos los carga la Secretaría y acá están pasados a tabla. Salen de dos páginas del sitio que cubren universos distintos, así que no conviene sumarlos entre sí.
+
+Una celda vacía quiere decir que la Secretaría no cargó el dato, no que la respuesta sea no.
+
+| Archivo | Qué trae | Origen | Lo produce |
+|---|---|---|---|
+| [`csjn_sjconsulta_acuerdos_fallos.csv`](output/externos/csjn_sjconsulta_acuerdos_fallos.csv) | Qué fallos firmó la Corte en cada acuerdo desde 2015, publicados o no | Secretaría de Jurisprudencia, [Acuerdos](https://sjconsulta.csjn.gov.ar/sjconsulta/acuerdos/consulta.html) | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
+| [`csjn_sjconsulta_acuerdos_fechas.csv`](output/externos/csjn_sjconsulta_acuerdos_fechas.csv) | Qué acuerdos hubo desde 2015 y cuántos fallos se firmaron en cada uno | Secretaría de Jurisprudencia, [Acuerdos](https://sjconsulta.csjn.gov.ar/sjconsulta/acuerdos/consulta.html) | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
+| [`csjn_sjconsulta_fallos.csv`](output/externos/csjn_sjconsulta_fallos.csv) | Cómo clasificó la Secretaría cada fallo desde 2006 (materia, sentido de la decisión, tipo de recurso, normas y votos) | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_sjconsulta_fallos_historico.csv`](output/externos/csjn_sjconsulta_fallos_historico.csv) | Los sumarios y fallos de 1863 a 2005 (tomo, página, fecha y carátula). La clasificación de la Secretaría está solo en 2.735 de las 85.903 filas | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_sjconsulta_cobertura.csv`](output/externos/csjn_sjconsulta_cobertura.csv) y [`csjn_sjconsulta_cobertura_historico.csv`](output/externos/csjn_sjconsulta_cobertura_historico.csv) | Cuántas filas de las dos tablas anteriores tienen cada dato, año por año | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_casos_sjconsulta.csv`](output/externos/csjn_casos_sjconsulta.csv) | Qué secretaría de la Corte intervino en cada fallo de la parte 1 y cómo se lo clasificó (competencia, tipo de recurso, sentido y remisión) | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html), unida con la parte 1 | [`datos_sjconsulta_por_fallo.py`](scripts/analisis/datos_sjconsulta_por_fallo.py) |
 
 ### El resto de los CSV
 

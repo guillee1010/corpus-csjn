@@ -23764,3 +23764,12 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - **Decisiones del operador:** no mover carpetas; explicar los datos en el README de la raíz; los textos de las tablas y la columna de la SCDB.
 
 **Commits:** 1.
+
+### H293 — Adenda: el origen de cada dato en el README
+
+- Pedido del operador después de fusionar el PR 140: las descripciones de la parte 2 no decían qué traen los archivos ("qué cargó la Secretaría") y faltaba el origen.
+- "Los datos" dice ahora de qué página de la Secretaría de Jurisprudencia sale cada archivo, con el enlace: los tomos en PDF para los 13 de `output/parser`; Acuerdos y Sumarios, dos páginas con universos distintos, para los 7 de `output/externos`, en una columna "Origen".
+- Descripciones nuevas de los cinco archivos que salen de Sumarios y aclaración de que una celda vacía no quiere decir que no.
+- Sin cambios en los CSV, el golden, el sello ni los scripts.
+
+**Commits:** 1.
