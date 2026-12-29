@@ -6,6 +6,51 @@ Pipeline de extracción y análisis de fallos de la Corte Suprema de Justicia de
 
 Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
 
+## Los datos
+
+Para usar los datos no hace falta leer los scripts. Son 20 archivos CSV en dos carpetas. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+
+### 1. Los fallos publicados en la colección Fallos
+
+Carpeta [`output/parser`](output/parser). Elaboración propia a partir de los tomos 329 a 349 (2006 a 2026), sin los tomos 335 y 336. Los archivos se unen por la columna `caso_id_canonico`, salvo `csjn_casos_editorial.csv`, que va por tomo. **Para empezar, abrir `csjn_casos.csv`.**
+
+La tercera columna es para quien conoce la [Supreme Court Database (SCDB)](https://scdb.la.psu.edu/online-codebook), la base de la Corte Suprema de los Estados Unidos. La equivalencia es conceptual, no idéntica (CODEBOOK, capítulo 10).
+
+| Archivo | Qué trae | Equivalente aproximado en la SCDB | Lo produce |
+|---|---|---|---|
+| [`csjn_casos.csv`](output/parser/csjn_casos.csv) | Los datos generales de cada fallo (carátula, fecha, tomo, jueces, tribunal de origen) | La base por caso (*case-centered*) | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_casos_votos.csv`](output/parser/csjn_casos_votos.csv) | Qué votó cada juez en cada fallo | La base por juez (*justice-centered*), variable *vote* | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_casos_recursos.csv`](output/parser/csjn_casos_recursos.csv) | Qué decidió la Corte en cada fallo y por qué vía llegó el caso | *caseDisposition*, *partyWinning* y, para la vía, *jurisdiction* | [`derivar_recursos.py`](scripts/pipeline/derivar_recursos.py) |
+| [`csjn_casos_materia.csv`](output/parser/csjn_casos_materia.csv) | De qué materia es cada fallo | *issueArea* | [`derivar_materia.py`](scripts/pipeline/derivar_materia.py) |
+| [`csjn_casos_partes.csv`](output/parser/csjn_casos_partes.csv) | Quién recurrió y contra quién en cada fallo, cuando el tomo lo dice | *petitioner* y *respondent* | [`derivar_partes.py`](scripts/pipeline/derivar_partes.py) |
+| [`csjn_casos_inconstitucionalidad.csv`](output/parser/csjn_casos_inconstitucionalidad.csv) | Qué norma se declaró inconstitucional, en los fallos que lo declaran o confirman | *declarationUncon* | [`derivar_inconstitucionalidad.py`](scripts/pipeline/derivar_inconstitucionalidad.py) |
+| [`csjn_casos_normas.csv`](output/parser/csjn_casos_normas.csv) | Qué normas cita cada fallo | *lawType* y *lawSupp* | [`extraer_normas.py`](scripts/pipeline/extraer_normas.py) |
+| [`csjn_casos_dictamen.csv`](output/parser/csjn_casos_dictamen.csv) | Qué uso hizo la Corte del dictamen de la Procuración en cada fallo | — | [`derivar_dictamen.py`](scripts/pipeline/derivar_dictamen.py) |
+| [`csjn_casos_voces.csv`](output/parser/csjn_casos_voces.csv) | Qué voces le puso el tomo a cada fallo | — | [`extraer_voces.py`](scripts/pipeline/extraer_voces.py) |
+| [`csjn_casos_textos.csv`](output/parser/csjn_casos_textos.csv) | El texto de cada fallo (considerandos, parte dispositiva, firma y dictamen) | — | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_casos_epilogo.csv`](output/parser/csjn_casos_epilogo.csv) | El texto que sigue a las firmas en cada fallo | — | [`extraer_epilogos.py`](scripts/pipeline/extraer_epilogos.py) |
+| [`csjn_casos_zonas.csv`](output/parser/csjn_casos_zonas.csv) | En qué líneas del tomo está cada parte de cada fallo | — | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_casos_editorial.csv`](output/parser/csjn_casos_editorial.csv) | Qué partes del tomo no son fallos | — | [`parser.py`](scripts/pipeline/parser.py) |
+
+De las 5.894 filas de `csjn_casos.csv`, 5.737 son fallos. Las otras 157 son entradas en las que el tomo publica solo el sumario. Se distinguen por la columna `tipo_entrada`.
+
+### 2. Lo que carga la Secretaría de Jurisprudencia de la Corte (sjconsulta)
+
+Carpeta [`output/externos`](output/externos). Son datos de la Corte, bajados de su sitio y pasados a tabla. Cubren universos distintos y no conviene sumarlos entre sí.
+
+| Archivo | Qué trae | Lo produce |
+|---|---|---|
+| [`csjn_sjconsulta_acuerdos_fallos.csv`](output/externos/csjn_sjconsulta_acuerdos_fallos.csv) | Qué fallos firmó la Corte en cada acuerdo desde 2015, publicados o no | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
+| [`csjn_sjconsulta_acuerdos_fechas.csv`](output/externos/csjn_sjconsulta_acuerdos_fechas.csv) | Qué acuerdos hubo desde 2015 y cuántos fallos se firmaron en cada uno | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
+| [`csjn_sjconsulta_fallos.csv`](output/externos/csjn_sjconsulta_fallos.csv) | Qué cargó la Secretaría de cada fallo desde 2006 | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_sjconsulta_fallos_historico.csv`](output/externos/csjn_sjconsulta_fallos_historico.csv) | Qué cargó la Secretaría de 1863 a 2005, casi todo sumarios | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_sjconsulta_cobertura.csv`](output/externos/csjn_sjconsulta_cobertura.csv) y [`csjn_sjconsulta_cobertura_historico.csv`](output/externos/csjn_sjconsulta_cobertura_historico.csv) | Qué datos cargó la Secretaría en cada año y cuántos | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_casos_sjconsulta.csv`](output/externos/csjn_casos_sjconsulta.csv) | Qué cargó la Secretaría de cada fallo de la parte 1 | [`datos_sjconsulta_por_fallo.py`](scripts/analisis/datos_sjconsulta_por_fallo.py) |
+
+### El resto de los CSV
+
+Los demás CSV del repositorio son pasos intermedios, tablas que lee el pipeline, controles, mediciones y material de trabajo. No hacen falta para usar estos datos.
+
 ## Dataset publicado
 
 El corpus está disponible como dataset académico de acceso libre:
@@ -198,7 +243,7 @@ corpus-csjn/
 │   └── visor/                         ← visor de auditoría
 ├── output/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
-│   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 41 columnas)
+│   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 43 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
 │   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.120)
