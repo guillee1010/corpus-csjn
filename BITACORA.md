@@ -23569,3 +23569,28 @@ Los dos CSV salen de la corrida del operador con esa misma regla aplicada por un
 - **Decisiones del operador:** publicar 1863 a 1970; dejar los enlaces con su número `cache=`.
 
 **Commits:** 1.
+
+## H287 — Primera bajada de los acuerdos y el fallo que el sitio no puede entregar (2026-12-29)
+
+### H287-01 — La corrida del operador (28 y 29/12/2026, descargar_acuerdos_sjconsulta 0.1)
+
+- 569 de los 570 acuerdos del calendario, 115.120 fallos, sin repetidos ni fechas cruzadas. Fallos por año: 2015 8.904 · 2016 7.444 (sin el 12/07) · 2017 7.401 · 2018 6.813 · 2019 7.242 · 2020 6.294 · 2021 8.354 · 2022 8.045 · 2023 10.017 · 2024 12.517 · 2025 15.649 · 2026 16.440.
+- Traen tomo y página 2.954 (2,6 %). `inadmisibleCompetencia` viene vacío en 23.957 (20,8 %) y no se sabe qué son: hay que leer una muestra. `tipoDictamen` viene vacío en todos. `tieneVotos` recién es general desde 2017.
+- 59 fechas tienen menos de 15 fallos: no toda fecha del calendario es un acuerdo ordinario.
+
+### H287-02 — El 12/07/2016
+
+- El sitio da error 500 en toda página que incluya la posición 34 de los 171 fallos de ese día; las demás las entrega (probado en el navegador desde distintas posiciones). La 0.1 no grababa nada incompleto y descartaba el día entero.
+- La 0.2 corre el comienzo de la página hacia adelante y hacia atrás, baja los demás, graba el acuerdo y anota el hueco en `incompletos.json`. Solo ante un error 5xx; una respuesta truncada o un total que no cierra siguen sin grabarse. Si al esquivarlo no contesta ninguna página, lo toma por una caída y no graba.
+- Muestra "reintentando" en el renglón de avance: en la corrida un reintento silencioso pareció un script trabado.
+- Tests nuevos contra el sitio de mentira: registro roto en distintas posiciones, hueco que se cierra con `--rehacer` y caída del sitio.
+
+### H287 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `descargar_acuerdos_sjconsulta.py` 0.2.
+- **Deuda:** sin cambios.
+- **Pendiente:** que el operador corra la 0.2 para el 12/07/2016. Cruce de los acuerdos con el corpus, sin empezar.
+- **Decisiones del operador:** rescatar los demás fallos de ese acuerdo.
+
+**Commits:** 1.

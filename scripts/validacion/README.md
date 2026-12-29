@@ -143,7 +143,7 @@ Escribe en `scripts/diagnostico/sjconsulta_335_336/`, gitignoreada y **solo loca
 - `votos_tomo_335_336.py` contrasta esa tabla con lo que el tomo tiene escrito (encabezados de voto, atribuciones al pie
   de los sumarios y notas). No se conecta al sitio ni corrige; deja `contraste_tomo.csv` y `contraste_tomo.txt`.
 
-### `descargar_acuerdos_sjconsulta.py` *(H284)*
+### `descargar_acuerdos_sjconsulta.py` *(H284, H287)*
 Baja el listado de fallos de cada acuerdo de la Corte desde la consulta de acuerdos de sjconsulta, que empieza el
 03/02/2015. Cada acuerdo trae todos los fallos firmados ese día, los publicados en la colección de Fallos y los que no
 (remisiones, inadmisibles, competencias). Escribe en `scripts/diagnostico/sjconsulta_acuerdos/`, gitignoreada y **solo
@@ -155,7 +155,10 @@ toca los CSV canónicos.
   verificación reCAPTCHA del sitio y el script no la saltea. Tampoco pide el análisis ni el PDF de cada fallo.
 - Va del acuerdo más nuevo al más viejo y retoma solo. Un acuerdo se graba únicamente si llegaron todos los fallos que
   el sitio declara; el que no se pudo bajar queda en `faltantes.csv` y se reintenta en la corrida siguiente.
-- Muestra el avance dentro de cada acuerdo (fallos y porcentaje) y un renglón por acuerdo terminado.
+- Si el sitio tiene un fallo dañado y da error 5xx en toda página que lo incluya, lo esquiva, baja los demás y anota el
+  hueco en `incompletos.json`, que también sale en el chequeo. `--rehacer dd/mm/aaaa` vuelve a pedir ese acuerdo.
+- Muestra el avance dentro de cada acuerdo (fallos y porcentaje), avisa si está reintentando y deja un renglón por
+  acuerdo terminado.
 - Frena si el sitio rechaza, contesta una página en lugar del listado o no entrega 3 acuerdos seguidos.
 - `--chequeo` (sin conexión) cuenta lo que hay: acuerdos y fallos por año, cuántos fallos traen dato en cada campo y los
   valores de los campos de pocas categorías. Deja `chequeo_acuerdos.txt`.
