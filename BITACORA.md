@@ -23538,3 +23538,34 @@ Segundo script que pidió el operador en la misma sesión que H284: las resoluci
 - **Decisiones del operador:** dos scripts separados, acuerdos primero y resoluciones después.
 
 **Commits:** 1.
+
+## H286 — El histórico de sjconsulta, de 1863 a 2005 (2026-12-28)
+
+El operador corrió `sjconsulta_sin_funcionarios.py` 0.11 (H283) en su disco. Resultado BIEN en los seis controles, con el cruce y el κ iguales entre el cache original y el limpio (κ 0,9873). Después aprobó sumar 1863 a 1970 a lo publicado.
+
+### H286-01 — Los repetidos que diferían
+
+Los 525 sumarios repetidos que no aportaban lo mismo en todas sus apariciones (H283-02) se compararon uno por uno en el disco del operador, por lo que cada aparición da a la tabla. Lo único que cambia es `link_documento`, que lleva al final la hora del pedido (`cache=`). Sin ese número son idénticos los 525. El operador decidió dejar los enlaces como están.
+
+### H286-02 — Qué se publica
+
+- `output/externos/csjn_sjconsulta_fallos_historico.csv`: 85.903 filas (2.735 fallos con análisis y 83.168 grupos de sumarios sin análisis), 130.823 sumarios, los 143 años de 1863 a 2005 sin faltantes. Antes, 35.523 filas de 1971 a 2005.
+- Comparado con lo ya publicado: están todas las filas de 1971 a 2005 y no hay nuevas en esos años. Cambian el número `cache=` de 13 enlaces y `fallos_sj_misma_pagina` en 10 filas, porque ahora cuenta también las filas de los años anteriores.
+- De las 50.380 filas anteriores a 1971 casi ninguna tiene votos (303), sentido (4) ni secretaría distinta de MIGRACION (0).
+- En la tabla no hay valores con forma de mail ni de CUIL, ni claves de funcionarios. La palabra "usuario" aparece en carátulas y voces (asociaciones y derechos de usuarios).
+- La tabla desde 2006 de la misma corrida es igual a la publicada; no se toca.
+
+### H286-03 — El año vacío
+
+`tabla_fallos_sjconsulta.py` tomaba el año de las posiciones 7 a 10 de la fecha (dd/mm/aaaa). Cuando el sitio manda solo el año, `anio` quedaba vacío: 73.025 filas del histórico, 22.868 de ellas ya publicadas en H263. Además esas filas iban todas al principio del archivo. La v0.7 toma los cuatro últimos dígitos y ordena por año. La cobertura por año no tenía el error, porque usa otra función.
+
+Los dos CSV salen de la corrida del operador con esa misma regla aplicada por un script a `anio`, a `con_anio` y al orden de las filas; ningún otro valor cambia. La próxima corrida de `sjconsulta_sin_funcionarios.py` los tiene que dar iguales, salvo el `cache=` de los enlaces, y lee los crudos de nuevo porque cambió la versión de la tabla.
+
+### H286 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_fallos_sjconsulta.py` 0.7. CODEBOOK 22.4.
+- **Deuda:** M84 (datos de funcionarios y archivo histórico) sigue parcial; se cierran los puntos (b) y (c).
+- **Decisiones del operador:** publicar 1863 a 1970; dejar los enlaces con su número `cache=`.
+
+**Commits:** 1.

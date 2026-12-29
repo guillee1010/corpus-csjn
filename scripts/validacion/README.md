@@ -72,7 +72,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.6 lee esa carpeta y escribe en ella
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.7 lee esa carpeta y escribe en ella
   `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
   `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
   expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y
@@ -101,7 +101,7 @@ controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
   `cobertura_por_anio.csv` y `cobertura_por_anio_historico.csv` (por año: filas, sumarios y cuántas filas traen cada
   columna), `v03/` limpio con su `casos_sjconsulta.csv` y `kappa_limpio/`. Con `--copiar-crudos`, también la copia
   limpia de los crudos, que pesa casi lo mismo que los originales. La tabla y la cobertura desde 2006 son las que se
-  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262). Del histórico se publican las filas de 1971 a 2005 (`csjn_sjconsulta_fallos_historico.csv` y `csjn_sjconsulta_cobertura_historico.csv`, H263).
+  publican en `output/externos/` (`csjn_sjconsulta_fallos.csv` y `csjn_sjconsulta_cobertura.csv`, D29, H262). El histórico, de 1863 a 2005, va en `csjn_sjconsulta_fallos_historico.csv` y `csjn_sjconsulta_cobertura_historico.csv` (H263 y H286).
 - En `sjconsulta_revision/`: `informe_sin_funcionarios.txt`, `diferencias_original_limpia.csv` (cada valor que difiere
   entre la tabla original y la limpia; lo de funcionarios descripto, sin su valor), `sumarios_repetidos.csv` (los
   sumarios que están en más de un archivo y dónde) y `_parcial/`.

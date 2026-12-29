@@ -46,7 +46,7 @@ AAAAMMDD), que se publica como día, sin convertir la hora.
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_fallos_sjconsulta.py [--cache DIR] [--casos CSV]
 """
-__version__ = "0.6"  # H282 (M84): un sumario que está en más de un archivo cuenta una sola vez, la primera // 0.5 H266 (M84): las fechas de carga del análisis se leen como AAAAMMDDHHMM o AAAAMMDD, que es como las manda el sitio (antes, como milisegundos: daban todas 1976 o 1970); un número con otra forma frena // 0.4 M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
+__version__ = "0.7"  # H286 (M84): el año sale de los cuatro últimos dígitos de la fecha; antes quedaba vacío cuando el sitio manda solo el año, y esas filas iban todas al principio del archivo // 0.6 H282 (M84): un sumario que está en más de un archivo cuenta una sola vez, la primera // 0.5 H266 (M84): las fechas de carga del análisis se leen como AAAAMMDDHHMM o AAAAMMDD, que es como las manda el sitio (antes, como milisegundos: daban todas 1976 o 1970); un número con otra forma frena // 0.4 M84: unir_filas, para sumar filas armadas por separado (un archivo por vez); misma tabla // 0.3 M84: armar se parte en sumar y terminar, para armar la tabla con registros que no vienen de una carpeta; misma tabla, mismas salidas // 0.2 H241: los sumarios sin análisis se agrupan por documento y expediente (la v0.1 hacía 1.958 filas de más); votos por ministro (votosSumario y expedienteSumario.votos) y cadenas de votos del análisis; camara_origen pasa a llamarse expediente_fuero (es el prefijo del expediente); se quitan las columnas de paginaFallo (medido: no agrega ningún par); cobertura de votos por año y cruce con el corpus por tomo // 0.1 H241: primera versión
 import argparse, csv, json, sys
 from collections import Counter
 from datetime import datetime
@@ -153,7 +153,7 @@ def fila_inicial(reg):
         "id_fallo_sj": f["id_fallo"], "id_analisis_sj": f["an_id"], "id_documento_sj": doc.get("id"),
         "id_expediente_sj": exp_an if isinstance(exp_an, int) else _d(exp_an).get("id") or exs.get("id"),
         "caso_id_canonico": clave(tomo, pagina), "tomo": tomo, "pagina": pagina, "pagina_fallo": f["pagina_fallo"],
-        "fecha": f["fecha"], "anio": (f["fecha"] or "")[6:10], "autos": f["autos"], "caratula_web": f["caratula_web"],
+        "fecha": f["fecha"], "anio": (f["fecha"] or "")[-4:], "autos": f["autos"], "caratula_web": f["caratula_web"],
         "alias": etiqueta(c.get("alias")) or etiqueta(a.get("alias")),
         "expediente": f["expediente"], "expediente_analisis": f["an_expediente"], "n_sumarios": 0,
         "link_documento": f["link_documento"],
@@ -254,7 +254,7 @@ def _celda(v):
 
 def _orden(kv):
     k, f = kv; d = str(f["fecha"] or "")
-    return (d[6:10], d[3:5], d[0:2], str(k))
+    return (d[-4:], d[3:5], d[0:2], str(k)) if len(d) == 10 else (d[-4:], "", "", str(k))   # solo el año: al principio de su año
 
 def escribir(filas, destino):
     with Path(destino).open("w", encoding="utf-8", newline="") as fh:

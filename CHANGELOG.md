@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H286 (2026-12-28)
+
+- `output/externos/csjn_sjconsulta_fallos_historico.csv` (35.523→85.903 filas) y `csjn_sjconsulta_cobertura_historico.csv` (35→143 años): el histórico de sjconsulta sin datos de funcionarios va de 1863 a 2005. Fuera del sello; los trece CSV no cambian.
+- `tabla_fallos_sjconsulta.py` 0.6→0.7: `anio` sale también cuando la fecha es solo el año. Estaba vacío en 22.868 de las filas ya publicadas. `CODEBOOK.md` 22.3→22.4 (§9.3).
+
 ## H280 (2026-12-28)
 
 - Prueba de Kraken 7.3 sobre las acordadas manuscritas, en `estadisticas/validacion/kraken_acordadas/` (README, referencia de 108 renglones, resultados, `medir_kraken.py` 0.1 y `a_page_xml.py` 0.1). Fuera de la cadena: no cambia ningún CSV, el sello ni `corpus/`.
