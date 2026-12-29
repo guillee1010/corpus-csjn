@@ -72,7 +72,7 @@ todavía: los scripts de κ y de análisis siguen leyendo el `v03`.
   250 meses) dio 5.138 valores con arroba y ninguno era un mail: el catálogo viejo de materias escribe sus temas con
   una arroba adelante. `--inventario` lista los campos de la carpeta (nombres, tipos y cantidades, sin valores) en
   `inventario_v04.txt`.
-- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.5 lee esa carpeta y escribe en ella
+- Tabla por fallo: `scripts/analisis/tabla_fallos_sjconsulta.py` v0.6 lee esa carpeta y escribe en ella
   `fallos_sjconsulta.csv`, una fila por fallo de sjconsulta, sin datos de personas ni texto de sumarios, y
   `resumen_fallos_sjconsulta.txt`. Los sumarios sin análisis (1.958, casi todos de 2006) se agrupan por documento y
   expediente. Trae los votos de las dos maneras en que el sitio los codifica: por bloques (completos desde 2017) y
@@ -120,6 +120,9 @@ controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
 - v0.7 a v0.9: `--medir-caratulas` cuenta, por ruta, cómo son las carátulas internas frente a la pública del objeto que
   las contiene (vacía, igual, igual salvo puntuación, distinta con más, menos o las mismas iniciales) y escribe
   `caratulas_internas.csv` en la carpeta de revisión, sin textos. `--ejemplos N` muestra N pares solo en pantalla.
+- v0.10 (H282): un sumario que está en más de un archivo cuenta una sola vez en la tabla y en la cobertura, la primera.
+  Compara cada repetición con la primera (columna `iguales` de `sumarios_repetidos.csv`) y controla que la tabla sume los
+  sumarios distintos; si no cierra, el resultado es REVISAR.
 - Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
 
 ```powershell

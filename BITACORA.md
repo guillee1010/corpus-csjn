@@ -23430,3 +23430,26 @@ El operador terminó en su disco la descarga histórica de sumarios de 1970 a 18
 - **Decisiones del operador:** pidió el renglón por día y que el cambio vaya en un PR que no se fusiona sin su orden.
 
 **Commits:** 1 (descargar_sjconsulta 0.5, test, README y BITACORA).
+
+## H282 — Los sumarios repetidos de sjconsulta cuentan una sola vez (2026-12-28)
+
+El operador preguntó si se procesan los caches ampliados para armar los CSV ampliados. Lo publicado llega de 1971 en adelante (H262 y H263); la descarga de 1970 a 1868 terminó ese día (H281). Antes de armar la tabla había que resolver el punto (c) de M84: los sumarios que están en más de un archivo se sumaban más de una vez.
+
+### H282-01 — Causa y cambio
+
+- Causa: los sumarios viejos sin mes en la fecha salen en cualquier mes que se le pida al sitio y quedan en más de un archivo de la descarga. El chequeo del 28/12/2026 en el disco del operador dio 146.668 sumarios en la carpeta histórica y 130.823 distintos. `sjconsulta_sin_funcionarios.py` los ubicaba y avisaba, y la tabla los sumaba igual.
+- `sjconsulta_sin_funcionarios.py` 0.9→0.10: en la tabla y en la cobertura cuenta la primera aparición, en el orden en que se leen los archivos. Los controles 1 a 3 siguen mirando todos los registros.
+- No se saca nada a ciegas: cada repetición se compara con la primera por lo que aporta a la tabla, el informe dice cuántas no son iguales y `sumarios_repetidos.csv` suma la columna `iguales`.
+- Control nuevo: la suma de `n_sumarios` de la tabla tiene que dar los sumarios distintos. Si no da, el resultado es REVISAR.
+- Lo que suma un archivo depende de los anteriores, así que cada resultado parcial guarda qué sumarios ya estaban contados y se rehace si eso cambia. La primera corrida con esta versión lee todo de nuevo.
+- `tabla_fallos_sjconsulta.py` 0.5→0.6: la misma regla cuando arma la tabla desde una sola carpeta.
+- Dos tests nuevos en `test_sjconsulta_sin_funcionarios.py`. Son datos sintéticos; el efecto sobre los datos reales se mide con la corrida del operador.
+
+### H282 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`. Los CSV de `output/externos/` tampoco cambian todavía.
+- **Versiones:** `sjconsulta_sin_funcionarios.py` 0.10, `tabla_fallos_sjconsulta.py` 0.6. README de `scripts/validacion/` al día.
+- **Deuda:** M84 (datos de funcionarios y archivo histórico) sigue parcial; el punto (c) queda resuelto en el código y sin medir en el disco.
+- **Pendiente:** la corrida en el disco del operador y, con el resultado a la vista, su decisión de publicar 1863 a 1970.
+
+**Commits:** 1.
