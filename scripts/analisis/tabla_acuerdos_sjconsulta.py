@@ -7,6 +7,8 @@ fallos están en el corpus). No hace pedidos al sitio y no modifica los archivos
 Escribe en la misma carpeta local (ignorada por git), o en la que diga --salida:
   acuerdos_sjconsulta_fallos.csv   una fila por fallo: todos los fallos firmados en cada fecha del calendario de
                                    acuerdos, los publicados en la colección de Fallos y los que no.
+  acuerdos_sjconsulta_fallos_publicable.csv
+                                   la misma tabla sin la carátula del expediente (ver "Versión publicable").
   acuerdos_sjconsulta_fechas.csv   una fila por fecha del calendario: día de la semana, cantidad de fallos, cuántos
                                    tienen tomo y página, cuántos están en el corpus y cuántos no entrega el sitio.
   tabla_acuerdos_informe.txt       lo mismo que imprime: columnas con dato, columnas que no varían y el cruce con el
@@ -19,6 +21,7 @@ Columnas de la tabla por fallo. Primero las que arma este script:
   caso_id_canonico   <tomo>_p<pagina>, la llave del corpus; vacía si no tiene tomo y página
   en_corpus          1 si esa llave está en csjn_casos.csv, 0 si no; vacía si no hay tomo y página o no se leyó el corpus
   cabecilla_texto    cabecilla sin las etiquetas HTML
+  relevancia_asteriscos  cuántos asteriscos llenos trae html_relevancia (1, 2 o 3); vacía si no trae ninguno
 Después, los 30 campos del sitio con su nombre pasado a minúsculas con guion bajo (idAnalisis es id_analisis,
 materiaSecretaria es materia_secretaria, inadmisibleCompetencia es inadmisible_competencia, y así). NO SE SACA
 NINGUNO, tampoco los que vienen vacíos o iguales en todos los fallos: el informe dice cuáles son, y quitarlos es una
@@ -30,6 +33,19 @@ Qué se cambia de los valores, y nada más:
   - los saltos de línea dentro de un valor se cambian por un espacio, para que cada fallo ocupe un renglón;
   - verdadero y falso van como 1 y 0; lo que no viene, vacío.
 
+Versión publicable (v0.2). El listado trae dos carátulas, medidas el 29/12/2026 sobre los 115.290 fallos:
+  caratula        la del expediente, en el formato del sistema de gestión ("Recurso Queja Nº 1 - …", "Incidente Nº 1 -
+                  ACTOR: …"). Está en todos los fallos. De los 246 fallos del corpus que el tomo publica con iniciales
+                  (sin contar los N.N.), unos 47 la traen con nombre y apellido, casi todos de 2022 en adelante:
+                  amparos de salud, capacidad, guarda, restitución de menores, abuso sexual.
+  caratula_fallo  la de publicación. Está en 4.292 fallos. Coincide con `autos` de csjn_sjconsulta_fallos.csv en 1.511
+                  de los 1.519 fallos que están en las dos tablas, y trae iniciales donde el tomo las trae.
+La versión publicable es la tabla por fallo sin caratula (decisión D28: las carátulas internas no entran en ninguna
+tabla que se publique), sin cabecilla ni cabecilla_texto y sin html_relevancia (queda relevancia_asteriscos, que dice
+lo mismo sin HTML). Quedan caratula_fallo, alias y el número de expediente. Además deja vacío titulo cuando trae un
+pedazo de carátula ("c/" o "s/"; 6 de 2.277). Es la única que puede salir de la carpeta local, y publicarla es una
+decisión del operador.
+
 Llave con las otras tablas: id_analisis es el mismo identificador que id_analisis_sj de csjn_sjconsulta_fallos.csv
 (la tabla de sumarios). Medido el 29/12/2026: 3.749 fallos están en las dos tablas y los 3.749 coinciden en tomo y
 página; de los 3.762 fallos con análisis de 2015 en adelante de la tabla de sumarios, 13 no están en los acuerdos.
@@ -38,12 +54,12 @@ Avance: muestra los acuerdos leídos, el porcentaje, los fallos, el tiempo que l
 trabajo entre núcleos: medido el 29/12/2026 sobre los 570 acuerdos (115.290 fallos), lee y escribe todo en segundos, y
 repartirlo lo haría más complicado sin ganar nada.
 
-LA CARPETA ES SOLO LOCAL: los CSV no se versionan ni se publican. Qué se publica es una decisión aparte.
+LA CARPETA ES SOLO LOCAL: este script no versiona ni publica nada.
 
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_acuerdos_sjconsulta.py [--carpeta DIR] [--casos CSV] [--salida DIR]
 """
-__version__ = "0.1"  # H288: primera versión
+__version__ = "0.2"  # H289: versión publicable sin la carátula del expediente; relevancia_asteriscos
 import argparse, csv, html, json, re, sys, time
 from collections import Counter, defaultdict
 from datetime import date
@@ -55,7 +71,8 @@ csv.field_size_limit(2**31 - 1)
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETA = RAIZ / "scripts" / "diagnostico" / "sjconsulta_acuerdos"
 CASOS = RAIZ / "output" / "parser" / "csjn_casos.csv"
-DERIVADAS = ["fecha_iso", "anio", "tomo", "pagina", "caso_id_canonico", "en_corpus", "cabecilla_texto"]
+DERIVADAS = ["fecha_iso", "anio", "tomo", "pagina", "caso_id_canonico", "en_corpus", "cabecilla_texto",
+             "relevancia_asteriscos"]
 # Los campos del sitio, en el orden en que los manda (medido sobre la descarga del 29/12/2026). Uno nuevo se agrega al final.
 DEL_SITIO = ["idAnalisis", "identificadorExpediente", "fecha", "caratula", "materia", "hijos", "analisisPublico",
              "inadmisibleCompetencia", "materiaSecretaria", "tomoPagina", "tipoDictamen", "conReferidos", "numeroID",
@@ -63,6 +80,8 @@ DEL_SITIO = ["idAnalisis", "identificadorExpediente", "fecha", "caratula", "mate
              "fechaModificacion", "sentenciaArbitraria", "inconstitucional", "digital", "novedad", "privado",
              "tieneVotos", "tieneChequeoVoto", "tieneControl", "resumen"]
 SIN_CONVERTIR = {"cabecilla", "htmlRelevancia"}     # van como vienen, con su HTML
+NO_PUBLICAR = ["caratula", "cabecilla", "cabecilla_texto", "html_relevancia"]   # caratula: D28
+RE_CARATULA = re.compile(r"\b[cs]/")                # un título con "c/" o "s/" trae un pedazo de carátula
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 RE_TOMO = re.compile(r"^\s*Fallos:\s*(\d+)\s*:\s*(\d+)\s*$")
 RE_ETIQUETA = re.compile(r"<[^>]+>")
@@ -129,7 +148,8 @@ def armar(carpeta, corpus):
             for k in r:
                 if k not in campos: campos.append(k)
             fila = {"fecha_iso": iso, "anio": iso[:4], "tomo": "", "pagina": "", "caso_id_canonico": "", "en_corpus": "",
-                    "cabecilla_texto": sin_etiquetas(r.get("cabecilla"))}
+                    "cabecilla_texto": sin_etiquetas(r.get("cabecilla")),
+                    "relevancia_asteriscos": str((r.get("htmlRelevancia") or "").count("fa-asterisk fa-sm") or "")}
             m = RE_TOMO.match(r.get("tomoPagina") or "")
             if m:
                 con_tomo += 1
@@ -164,7 +184,18 @@ def escribir(ruta, columnas, filas, que):
     tmp.replace(ruta)
 
 
-def informe(columnas, filas, fechas, nuevos, corpus):
+def publicable(columnas, filas):
+    """La tabla por fallo sin las columnas con nombres. Devuelve (columnas, filas, títulos que quedaron vacíos)."""
+    cols = [c for c in columnas if c not in NO_PUBLICAR]
+    out, vaciados = [], 0
+    for f in filas:
+        g = {c: f.get(c, "") for c in cols}
+        if RE_CARATULA.search(g.get("titulo", "")): g["titulo"] = ""; vaciados += 1
+        out.append(g)
+    return cols, out, vaciados
+
+
+def informe(columnas, filas, fechas, nuevos, corpus, vaciados=0):
     out = [f"tabla_acuerdos_sjconsulta v{__version__} · {date.today().isoformat()}", "",
            f"Fechas del calendario: {len(fechas)} · fallos: {len(filas)}"]
     ids = Counter(f["id_analisis"] for f in filas)
@@ -188,6 +219,10 @@ def informe(columnas, filas, fechas, nuevos, corpus):
         if len(vals) == 1: fijas.append(f"{k} (siempre {next(iter(vals)) or 'vacía'})")
     out += ["", "Columnas que no varían en ningún fallo (siguen en la tabla; quitarlas es decisión del operador):"]
     out += [f"  {x}" for x in fijas] or ["  ninguna"]
+    out += ["", f"Versión publicable: {len(columnas) - len([c for c in columnas if c in NO_PUBLICAR])} columnas. "
+            f"Quedan afuera {', '.join(c for c in columnas if c in NO_PUBLICAR)}. Títulos con un pedazo de carátula que "
+            f"quedan vacíos: {vaciados}."]
+    if nuevos: out += ["  OJO: los campos nuevos del sitio entran en la versión publicable sin revisar. Mirarlos antes de publicar."]
     if corpus is None: return out + ["", "No se leyó csjn_casos.csv: en_corpus queda vacía y no hay cruce."]
     ac = defaultdict(list)
     for f in filas:
@@ -230,11 +265,13 @@ def main():
     print(f"  corpus: {len(corpus)} entradas de {a.casos}" if corpus is not None else f"  corpus: no está {a.casos}")
     columnas, filas, fechas, nuevos = armar(a.carpeta, corpus)
     escribir(salida / "acuerdos_sjconsulta_fallos.csv", columnas, filas, "escribiendo fallos")
+    cols_pub, filas_pub, vaciados = publicable(columnas, filas)
+    escribir(salida / "acuerdos_sjconsulta_fallos_publicable.csv", cols_pub, filas_pub, "escribiendo la publicable")
     escribir(salida / "acuerdos_sjconsulta_fechas.csv", list(fechas[0]), fechas, "escribiendo fechas")
-    txt = informe(columnas, filas, fechas, nuevos, corpus)
+    txt = informe(columnas, filas, fechas, nuevos, corpus, vaciados)
     (salida / "tabla_acuerdos_informe.txt").write_text("\n".join(txt) + "\n", encoding="utf-8", newline="\n")
     print("\n" + "\n".join(txt))
-    print(f"\nListo en {time.time() - t0:.0f} s. Quedaron en {salida}: acuerdos_sjconsulta_fallos.csv ({len(filas)} filas), "
+    print(f"\nListo en {time.time() - t0:.0f} s. Quedaron en {salida}: acuerdos_sjconsulta_fallos.csv y su versión publicable ({len(filas)} filas), "
           f"acuerdos_sjconsulta_fechas.csv ({len(fechas)} filas) y tabla_acuerdos_informe.txt.")
 
 
