@@ -23711,3 +23711,29 @@ Leídos en el disco del operador, con la tabla completa de acuerdos, `csjn_casos
 - **Decisiones del operador:** agregar la salvedad al CODEBOOK y dejar constancia en la deuda.
 
 **Commits:** 1.
+
+## H292 — Las resoluciones de la Corte, a CSV (2026-12-29)
+
+### H292-01 — La descarga del operador
+
+102.722 resoluciones, el total que declara el sitio, de 1996 a 2026, sin repetidas ni años fallidos. Tardó unas 3 horas y cuarto (`descargar_resoluciones_csjn.py` 0.1).
+
+### H292-02 — `tabla_resoluciones_csjn.py` 0.1
+
+- Escribe en la carpeta local la tabla completa (18 columnas, ningún campo del sitio afuera), la publicable (16, sin `detalle` ni `detalle_texto`), la de años y un informe. Usa las funciones de `tabla_acuerdos_sjconsulta.py`.
+- `detalle` nombra personas en unas 31.400 resoluciones, contadas por la forma del texto (29.737 de las 70.762 de Personal). Hay nombres también en contrataciones, convenios y obra social, y por eso sale entero de la publicable. Está vacío en 4.789, todas menos una de 2005 a 2008.
+- Probado leyendo el disco del operador y escribiendo afuera de él: 6 segundos.
+
+### H292-03 — Lo que falta en el sitio
+
+La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 15 números, 10 de ellos de 2024. En 2004 faltan 2.070 de 2.637, repartidos en todo el año; faltan 409 en 2005, 202 en 2006, 258 en 2007 y 106 en 2008. En 1996 faltan 1.514, porque el sitio empieza el 1/10. De 1997 a 2003 faltan 7. Dos números están mal cargados (24360 en 2008 y 8278 en 2011) y se cuentan aparte.
+
+### H292 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_resoluciones_csjn.py` 0.1 (nuevo).
+- **Deuda:** sin cambios.
+- **Pendiente:** que el operador corra la tabla en su disco y decida si la publicable va a `output/externos/`.
+- **Decisiones del operador:** armar la tabla completa y, medidos los nombres, una para publicar.
+
+**Commits:** 1.
