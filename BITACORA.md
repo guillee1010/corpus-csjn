@@ -23508,3 +23508,33 @@ El operador quiso bajar la base de Fallos completos de sjconsulta y después pid
 - **Decisiones del operador:** dos scripts separados, primero acuerdos. El tope de 5.000 resultados de Fallos completos no es un captcha.
 
 **Commits:** 1.
+
+## H285 — Descarga de las resoluciones de la Corte desde csjn.gov.ar (2026-12-28)
+
+Segundo script que pidió el operador en la misma sesión que H284: las resoluciones de `www.csjn.gov.ar/decisiones/resoluciones`, que ve útiles para el estudio administrativo de la Corte.
+
+### H285-01 — Cómo pide la página (leído en el navegador del operador, 28/12/2026)
+
+- No carga reCAPTCHA. La lista se pide con `POST resoluciones/data` en JSON, de a 20, con el token que trae la página en `var token` y el encabezado `X-CSRF-TOKEN`.
+- Cada resolución trae `docId`, `fecha`, `detalle`, `tipoDocId`, `nroDoc`, `nroExpe`, `pathTemas`, `descripcionTipo`, `descripcionTipoPlural` y `fechaCompleta`. El PDF de cada una está en `documentos/descargar?ID=<docId>`.
+- De los dos pares de campos de fecha del formulario, el que filtra es el de la búsqueda avanzada (`fechaDesde_a` y `fechaHasta_a`); con el otro el sitio devuelve todo.
+- El sitio declara 102.722 resoluciones. La página dice que van desde mayo de 2003, pero la última hoja es del 01/10/1996.
+- Pedido año por año, la suma da 102.722, sin diferencia: 1996 1.344 · 1997 4.130 · 1998 3.417 · 1999 2.241 · 2000 2.396 · 2001 2.113 · 2002 2.333 · 2003 2.522 · 2004 606 · 2005 2.198 · 2006 2.440 · 2007 2.758 · 2008 3.562 · 2009 4.531 · 2010 4.235 · 2011 4.174 · 2012 4.010 · 2013 3.762 · 2014 3.853 · 2015 3.991 · 2016 4.138 · 2017 4.349 · 2018 4.438 · 2019 4.416 · 2020 3.344 · 2021 3.377 · 2022 3.474 · 2023 3.596 · 2024 3.945 · 2025 3.424 · 2026 3.605. De 1985 a 1995 no hay ninguna. No se sabe por qué 2004 trae tan pocas.
+
+### H285-02 — `descargar_resoluciones_csjn.py` 0.1
+
+- Un archivo por año en `scripts/diagnostico/csjn_resoluciones/` (gitignoreada, solo local), con el registro entero de cada resolución. No baja los PDF.
+- Del año más nuevo al más viejo, hasta que lo bajado suma el total que declara el sitio. Avance dentro de cada año y un renglón por año con el porcentaje del total. Retoma solo. Un año incompleto no se graba y queda en `faltantes.csv`.
+- Si el sitio rechaza un pedido abre una sola sesión nueva, por si venció el token. Frena ante un segundo rechazo, una página sin token o tres años seguidos sin bajar.
+- `--chequeo` cuenta sin conectarse: resoluciones por año, campos con dato, tipo de documento y temas.
+- Ocho tests en `test_descargar_resoluciones_csjn.py`, contra un sitio de mentira. El pedido que arma el script se probó en el navegador y devolvió lo mismo que la página. El script no se corrió contra el sitio real: la primera corrida es la del operador.
+
+### H285 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `descargar_resoluciones_csjn.py` 0.1 (nuevo). README de `scripts/validacion/` y árbol del README al día.
+- **Deuda:** sin cambios.
+- **Pendiente:** la corrida en el disco del operador y la lectura del chequeo. Sin decidir: si se bajan los PDF y qué tabla sale de la carpeta, que nombra agentes y funcionarios.
+- **Decisiones del operador:** dos scripts separados, acuerdos primero y resoluciones después.
+
+**Commits:** 1.

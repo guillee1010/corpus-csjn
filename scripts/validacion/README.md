@@ -168,6 +168,31 @@ python scripts\validacion\descargar_acuerdos_sjconsulta.py 2026 2024
 python scripts\validacion\descargar_acuerdos_sjconsulta.py --chequeo
 ```
 
+### `descargar_resoluciones_csjn.py` *(H285)*
+Baja el listado de resoluciones de la Corte desde `www.csjn.gov.ar/decisiones/resoluciones` (resoluciones
+administrativas: contrataciones, pagos, personal, convenios). Medido el 28/12/2026: 102.722, de 1996 a 2026. Escribe en
+`scripts/diagnostico/csjn_resoluciones/`, gitignoreada y **solo local**: un archivo por año (`res_AAAA_crudo.json`) con
+el registro de cada resolución tal como lo manda el sitio. No toca los CSV canónicos.
+
+- Pide lo mismo que la página al pasar de hoja, de a 20, con el filtro de fechas de la búsqueda avanzada, un año por
+  vez. La página no tiene captcha. Cada pedido lleva el token que trae la página (`X-CSRF-TOKEN`).
+- No baja los PDF (`documentos/descargar?ID=<docId>`, más de cien mil archivos): es una decisión aparte.
+- Va del año más nuevo al más viejo y retoma solo. Un año se graba únicamente si llegaron todas las resoluciones que el
+  sitio declara; el que no se pudo bajar queda en `faltantes.csv`. Sin años en el comando, baja hasta que lo bajado suma
+  el total del sitio. `--rehacer AAAA` vuelve a pedir un año (el año en curso sigue sumando resoluciones).
+- Muestra el avance dentro de cada año y un renglón por año terminado, con el porcentaje del total del sitio.
+- Frena si el sitio rechaza, si la página ya no trae el token o si no entrega 3 años seguidos.
+- `--chequeo` (sin conexión) cuenta lo que hay: resoluciones por año, campos con dato, tipo de documento y temas. Deja
+  `chequeo_resoluciones.txt`.
+- Las resoluciones de personal nombran agentes y funcionarios: la carpeta no se publica.
+- Test con un sitio de mentira: `scripts/tests/test_descargar_resoluciones_csjn.py`.
+
+```powershell
+python scripts\validacion\descargar_resoluciones_csjn.py
+python scripts\validacion\descargar_resoluciones_csjn.py 2026 2020
+python scripts\validacion\descargar_resoluciones_csjn.py --chequeo
+```
+
 ### `kappa_sjconsulta.py` *(H221, M66)*
 Hace auditable la validación externa de votos. Recalcula desde el cache de `cruce_sjconsulta.py`
 (importa su lógica, no la duplica) los pares juez×fallo y escribe en `output/validacion/`:
