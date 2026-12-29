@@ -143,6 +143,31 @@ Escribe en `scripts/diagnostico/sjconsulta_335_336/`, gitignoreada y **solo loca
 - `votos_tomo_335_336.py` contrasta esa tabla con lo que el tomo tiene escrito (encabezados de voto, atribuciones al pie
   de los sumarios y notas). No se conecta al sitio ni corrige; deja `contraste_tomo.csv` y `contraste_tomo.txt`.
 
+### `descargar_acuerdos_sjconsulta.py` *(H284)*
+Baja el listado de fallos de cada acuerdo de la Corte desde la consulta de acuerdos de sjconsulta, que empieza el
+03/02/2015. Cada acuerdo trae todos los fallos firmados ese día, los publicados en la colección de Fallos y los que no
+(remisiones, inadmisibles, competencias). Escribe en `scripts/diagnostico/sjconsulta_acuerdos/`, gitignoreada y **solo
+local**: un archivo por acuerdo (`ac_AAAAMMDD_crudo.json`) con el registro de cada fallo tal como lo manda el sitio. No
+toca los CSV canónicos.
+
+- Pide lo mismo que el calendario al navegarlo: la lista de fechas, el acuerdo de cada día y su listado de a 10 fallos.
+- No pide la búsqueda libre de Fallos completos ni el PDF del acuerdo ("Descargar Acuerdo"): las dos pasan por la
+  verificación reCAPTCHA del sitio y el script no la saltea. Tampoco pide el análisis ni el PDF de cada fallo.
+- Va del acuerdo más nuevo al más viejo y retoma solo. Un acuerdo se graba únicamente si llegaron todos los fallos que
+  el sitio declara; el que no se pudo bajar queda en `faltantes.csv` y se reintenta en la corrida siguiente.
+- Muestra el avance dentro de cada acuerdo (fallos y porcentaje) y un renglón por acuerdo terminado.
+- Frena si el sitio rechaza, contesta una página en lugar del listado o no entrega 3 acuerdos seguidos.
+- `--chequeo` (sin conexión) cuenta lo que hay: acuerdos y fallos por año, cuántos fallos traen dato en cada campo y los
+  valores de los campos de pocas categorías. Deja `chequeo_acuerdos.txt`.
+- Usa las exclusiones de datos personales de `descargar_sjconsulta.py`.
+- Test con un sitio de mentira: `scripts/tests/test_descargar_acuerdos_sjconsulta.py`.
+
+```powershell
+python scripts\validacion\descargar_acuerdos_sjconsulta.py
+python scripts\validacion\descargar_acuerdos_sjconsulta.py 2026 2024
+python scripts\validacion\descargar_acuerdos_sjconsulta.py --chequeo
+```
+
 ### `kappa_sjconsulta.py` *(H221, M66)*
 Hace auditable la validación externa de votos. Recalcula desde el cache de `cruce_sjconsulta.py`
 (importa su lógica, no la duplica) los pares juez×fallo y escribe en `output/validacion/`:
