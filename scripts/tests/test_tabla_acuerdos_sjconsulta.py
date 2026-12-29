@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_tabla_acuerdos_sjconsulta.py — H288
+"""test_tabla_acuerdos_sjconsulta.py — H288, H289
 
 scripts/analisis/tabla_acuerdos_sjconsulta.py pasa a CSV la descarga de acuerdos, un fallo por fila. Con acuerdos
 sintéticos comprueba:
@@ -9,7 +9,9 @@ sintéticos comprueba:
   3. los valores cambian solo en lo que dice el encabezado del script (entidades, saltos de línea, 1 y 0, vacío);
   4. el cruce con el corpus cuenta los pares, lista los que no lo tienen y aparta el tomo sin terminar de convertir;
   5. frena ante una fecha cruzada o un tomoPagina con otra forma;
-  6. no modifica los archivos que lee, escribe con fin de línea Unix y funciona sin el corpus.
+  6. (v0.2) la versión publicable no trae la carátula del expediente ni un título con pedazo de carátula, y sí la de
+     publicación;
+  7. no modifica los archivos que lee, escribe con fin de línea Unix y funciona sin el corpus.
 
 Datos sintéticos y sin red: orienta, no reemplaza la corrida en el disco del operador.
 
@@ -43,9 +45,10 @@ def carpeta(tmp_path):
     d = tmp_path / "acuerdos"; d.mkdir()
     a = [fallo(1, "07/04/2020", tomoPagina="Fallos: 343:10", inadmisibleCompetencia="", sentenciaArbitraria=True,
                cabecilla='<p style="x">Procedente - Remisi&oacute;n<a href="http://interno/x?a=1&amp;b=2">ver</a></p>',
-               caratula="Pérez\r\nc/ Gómez &amp; Cía", campoNuevo="algo"),
+               caratula="Pérez\r\nc/ Gómez &amp; Cía", campoNuevo="algo", caratulaFallo="P., J. c/ G.", alias="Apodo",
+               titulo="Multa desproporcionada", htmlRelevancia="<i class='fa fa-asterisk fa-sm'></i><i class='fa fa-asterisk fa-sm'></i><i class='fa fa-asterisk o fa-sm'></i>"),
          fallo(2, "07/04/2020", inadmisibleCompetencia="Remisi&oacute;n"),
-         fallo(3, "07/04/2020", tomoPagina="Fallos: 343:55")]
+         fallo(3, "07/04/2020", tomoPagina="Fallos: 343:55", titulo="YMAD) c/ Pérez, Juan s/ ordinario", htmlRelevancia="")]
     b = [fallo(4, "22/12/2026", tomoPagina="Fallos: 343:900"), fallo(5, "22/12/2026", tomoPagina="Fallos: 349:700")]
     (d / "ac_20200407_crudo.json").write_text(json.dumps(a, ensure_ascii=False), encoding="utf-8")
     (d / "ac_20261222_crudo.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
@@ -77,6 +80,16 @@ def test_una_fila_por_fallo_con_todos_los_campos(carpeta, tmp_path, monkeypatch,
     assert (f["sentencia_arbitraria"], f["inconstitucional"], f["tipo_dictamen"], f["numero_id"], f["campo_nuevo"]) == ("1", "0", "", "1", "algo")
     assert filas[1]["inadmisible_competencia"] == "Remisión" and filas[1]["en_corpus"] == "" and filas[1]["tomo"] == ""
     assert filas[2]["en_corpus"] == "0" and filas[1]["campo_nuevo"] == ""
+    assert [x["relevancia_asteriscos"] for x in filas[:3]] == ["2", "", ""]
+    with (tmp_path / "out" / "acuerdos_sjconsulta_fallos_publicable.csv").open(encoding="utf-8", newline="") as h: pub = list(csv.DictReader(h))
+    texto = (tmp_path / "out" / "acuerdos_sjconsulta_fallos_publicable.csv").read_text(encoding="utf-8")
+    assert list(pub[0]) == [c for c in filas[0] if c not in ta.NO_PUBLICAR] and len(pub) == 5
+    assert not set(pub[0]) & {"caratula", "cabecilla", "cabecilla_texto", "html_relevancia"}
+    assert (pub[0]["caratula_fallo"], pub[0]["alias"]) == ("P., J. c/ G.", "Apodo")
+    assert "Pérez" not in texto and "Gómez" not in texto and "Caso 2" not in texto and "<" not in texto
+    assert [x["titulo"] for x in pub[:3]] == ["Multa desproporcionada", "", ""] and filas[2]["titulo"].startswith("YMAD")
+    assert pub[0]["identificador_expediente"] == "CSJ 1/2020" and pub[0]["relevancia_asteriscos"] == "2" and pub[0]["en_corpus"] == "1"
+    assert "Títulos con un pedazo de carátula que quedan vacíos: 1." in informe and "OJO: los campos nuevos" in informe
     assert fechas == [
         {"fecha_iso": "2020-04-07", "anio": "2020", "dia_semana": "martes", "n_fallos": "3", "n_con_tomo_pagina": "2", "n_en_corpus": "1", "n_que_el_sitio_no_entrega": "1"},
         {"fecha_iso": "2026-12-22", "anio": "2026", "dia_semana": "martes", "n_fallos": "2", "n_con_tomo_pagina": "2", "n_en_corpus": "0", "n_que_el_sitio_no_entrega": "0"}]

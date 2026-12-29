@@ -23626,3 +23626,29 @@ Con la 0.2 el operador bajó el 12/07/2016: 170 de los 171 fallos, falta la posi
 - **Decisiones del operador:** pasar la descarga a CSV, con avance y tiempo.
 
 **Commits:** 1.
+
+## H289 — Qué se puede publicar de la tabla de acuerdos (2026-12-29)
+
+### H289-01 — Las dos carátulas del listado, medidas
+
+El operador corrió `tabla_acuerdos_sjconsulta.py` 0.1 en su disco (115.290 filas) y preguntó si los CSV se suben. Medido sobre esa tabla, leyendo su disco sin escribir en él:
+
+- `caratula` está en todos los fallos y viene en el formato del sistema de gestión ("Recurso Queja Nº 1 - …", "Incidente Nº 1 - ACTOR: …"). De los 246 fallos del corpus que el tomo publica con iniciales (sin los N.N.), unos 47 la traen con nombre y apellido; leídos con las palabras tapadas, casi todos son de 2022 en adelante (amparos de salud, determinación de la capacidad, guarda, restitución de menores, abuso sexual). Un primer conteo por expresión regular había dado 105 y estaba inflado: no reconocía las iniciales en el formato del sistema de gestión ("M.,M.H", "P.A").
+- `caratula_fallo` está en 4.292 fallos y es la de publicación: igual a `autos` de `csjn_sjconsulta_fallos.csv` en 1.511 de los 1.519 fallos que están en las dos tablas, y con iniciales donde el tomo las trae.
+- `titulo` trae un pedazo de carátula en 6 de 2.277. `identificador_expediente` no trae palabras en ninguno (44 formas, todas de número). `html_relevancia` tiene tres valores con dato: 3 asteriscos llenos (210), 2 (827) y 1 (936).
+
+### H289-02 — `tabla_acuerdos_sjconsulta.py` 0.2
+
+- Escribe además `acuerdos_sjconsulta_fallos_publicable.csv`: la tabla por fallo sin `caratula` (D28), `cabecilla`, `cabecilla_texto` ni `html_relevancia`, y con `titulo` vacío cuando trae un pedazo de carátula. Quedan `caratula_fallo`, `alias` y el número de expediente. 33 columnas, unos 16 MB.
+- Columna nueva `relevancia_asteriscos` en las dos tablas.
+- El script no publica nada.
+
+### H289 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_acuerdos_sjconsulta.py` 0.2.
+- **Deuda:** sin cambios.
+- **Pendiente:** decidir si `caratula` entra en lo que se publica y llevar las tablas a `output/externos/`; leer los 24 sin par y la muestra de los fallos sin etiqueta.
+- **Decisiones del operador:** armar la versión para publicar. Objetó que se saque `caratula`: es la del acuerdo, que es público y se reparte por mail, y el sitio tiene que mostrar las publicables y no las del Lex. Sin decidir al cierre de esta entrada.
+
+**Commits:** 1.

@@ -164,12 +164,16 @@ toca los CSV canónicos.
   valores de los campos de pocas categorías. Deja `chequeo_acuerdos.txt`.
 - Usa las exclusiones de datos personales de `descargar_sjconsulta.py`.
 - Test con un sitio de mentira: `scripts/tests/test_descargar_acuerdos_sjconsulta.py`.
-- Tabla en CSV: `scripts/analisis/tabla_acuerdos_sjconsulta.py` v0.1 (H288) lee esa carpeta y escribe en ella
+- Tabla en CSV: `scripts/analisis/tabla_acuerdos_sjconsulta.py` v0.2 (H288, H289) lee esa carpeta y escribe en ella
   `acuerdos_sjconsulta_fallos.csv` (un fallo por fila, con los 30 campos del sitio sin sacar ninguno, más fecha, tomo,
   página, la llave del corpus y `en_corpus`), `acuerdos_sjconsulta_fechas.csv` (una fila por fecha del calendario) y
   `tabla_acuerdos_informe.txt` (columnas con dato, columnas que no varían y el cruce con el corpus tomo por tomo).
   Muestra el avance y tarda segundos. `id_analisis` es el mismo identificador que `id_analisis_sj` de la tabla de
   sumarios. Test: `scripts/tests/test_tabla_acuerdos_sjconsulta.py`.
+- Versión publicable (v0.2): `acuerdos_sjconsulta_fallos_publicable.csv` es la misma tabla sin `caratula` (la del
+  expediente, que trae nombres completos en casos que la Corte publica con iniciales; D28), sin `cabecilla` ni
+  `html_relevancia`. Quedan `caratula_fallo` (la de publicación), `alias` y el número de expediente. El script no
+  publica nada: llevarla a `output/externos/` es una decisión del operador.
 
 ```powershell
 python scripts\validacion\descargar_acuerdos_sjconsulta.py
