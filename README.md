@@ -177,6 +177,7 @@ corpus-csjn/
 │   │   ├── validar_full_bench_sjconsulta.py ← is_full_bench y titulares_ausentes contra SJ
 │   │   ├── sjconsulta_sin_funcionarios.py ← tabla de SJ por fallo sin los datos de quienes la cargan, y prueba de que no se pierde nada más
 │   │   ├── descargar_acuerdos_sjconsulta.py ← listado de fallos de cada acuerdo de la Corte desde 2015 (sjconsulta), a una carpeta local
+│   │   ├── descargar_resoluciones_csjn.py ← listado de resoluciones administrativas de la Corte desde 1996 (csjn.gov.ar), a una carpeta local
 │   │   ├── check_m55_quorum.py · validar_m68.py ← candados de quórum (M55) y de encabezado × posición (M68)
 │   │   ├── medir_b206.py · medir_b207.py ← medición de B206 (firma del fallo anterior) y B207 (sumario con fallo impreso)
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
