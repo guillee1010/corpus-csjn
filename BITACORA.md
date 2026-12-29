@@ -23677,3 +23677,37 @@ El operador corrió `tabla_acuerdos_sjconsulta.py` 0.1 en su disco (115.290 fila
 - **Decisiones del operador:** D35. Publicar la tabla por fallo sin la carátula del expediente y la tabla de fechas.
 
 **Commits:** 1.
+
+## H291 — Lectura de los 24 sin par del cruce con los acuerdos (2026-12-29)
+
+Leídos en el disco del operador, con la tabla completa de acuerdos, `csjn_casos.csv`, `csjn_sjconsulta_fallos.csv` y los tomos.
+
+### H291-01 — Las 17 entradas del corpus sin par en acuerdos
+
+- 11 tienen en SJ una fecha que no está en el calendario de acuerdos: 343_p1096 y 343_p1457 (Bertuzzi, 29/9 y 3/11/2020), 344_p653 y 344_p660 (GCBA c/ Estado Nacional, 19 y 20/4/2021), 344_p1831 (Bergerot, 16/7/2021), 345_p191 y 345_p197 (Colegio de Abogados de la Ciudad, 18/4/2022), 345_p281 (Olivieri, 16/5/2022; en el corpus es `sumario_editorial`), 347_p614 (Tabacalera Sarandí, 6/6/2024), 347_p1673 (Moliné O'Connor, 30/10/2024) y 348_p443 (Fernández de Kirchner, 4/6/2025). Todas las fechas están a cuatro días o menos de un día de acuerdo.
+- 346_p921 (Biosystems) tiene en SJ fecha 11/2/2014, anterior al calendario. La sesión lo había tomado por un error de fecha del parser y no lo es.
+- 343_p2011 (Marini, 10/12/2020) tiene fecha del calendario y no está en el listado de ese día.
+- 344_p2465 (Colorantes Industriales) está en el listado del 16/9/2021, sin tomo y página.
+- 342_p1625 (Fernández, María Cristina) está con otra página, 342:1632. Es uno de los siete de M76 (SJ registra el fallo con una página distinta de la del corpus).
+- 346_p1087 y 347_p109 son `sumario_editorial` sin registro en SJ.
+
+### H291-02 — El calendario no trae lo firmado fuera de acuerdo
+
+- El operador planteó que esos fallos pudieron firmarse antes e incluirse después en un acuerdo. Medido con el identificador del análisis, que es el mismo en la tabla de sumarios y en la de acuerdos: de los 3.762 fallos con análisis de 2015 en adelante de `csjn_sjconsulta_fallos.csv`, 13 no están en acuerdos bajo ninguna de las 570 fechas, y 12 de ellos tienen fecha fuera del calendario (los 11 de arriba y una queja del 29/3/2023 sin tomo). Tampoco aparecen por carátula en los 120 días siguientes.
+- Queda sin saber si se asientan en un acuerdo por otra vía que el calendario público no muestra. Para lo no publicado no hay segunda fuente.
+
+### H291-03 — Los 7 fallos de acuerdos sin par en el corpus
+
+- 342:1632 es el par de 342_p1625 (M76).
+- Los otros seis son fallos impresos en el tomo que el corpus tiene dentro del bloque de otra entrada, la deuda B192 (fallos que el catálogo no indexa): 345:208, 345:214, 345:395, 346:543 y 347:1764 ya estaban en B192 desde H230, y 346:486 es nuevo. Leído: el bloque de 346_p484 trae desde L18857 el fallo de Evolución Liberal del 16/5/2023. Constancia en `deuda/B192.md`, magnitud 7.
+- La sesión los había presentado al operador como errores nuevos del parser. No lo eran: Gate 2 del skill de apertura, leer la deuda antes de proponer.
+
+### H291 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** CODEBOOK 22.6 (§9.4). Ningún script cambia.
+- **Deuda:** B192 con la constancia y la magnitud en 7. M76 sin cambios.
+- **Pendiente:** leer una muestra de los 23.991 fallos sin etiqueta; contrastar el total por año con las estadísticas de la Corte; preguntar a un informante cómo se asientan los fallos firmados fuera de acuerdo.
+- **Decisiones del operador:** agregar la salvedad al CODEBOOK y dejar constancia en la deuda.
+
+**Commits:** 1.
