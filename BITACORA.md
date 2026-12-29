@@ -23478,3 +23478,33 @@ El operador corrió `sjconsulta_sin_funcionarios.py` 0.10 en su disco. La parte 
 - **Decisiones del operador:** pidió el arreglo en un PR.
 
 **Commits:** 1.
+
+## H284 — Descarga de los acuerdos de la Corte desde sjconsulta (2026-12-28)
+
+El operador quiso bajar la base de Fallos completos de sjconsulta y después pidió dos scripts, uno para la consulta de acuerdos y otro para las resoluciones de csjn.gov.ar, con prioridad para acuerdos: "en acuerdos están todos los fallos, es la estadística real, las remisiones, los 280, lo no publicado en Fallos".
+
+### H284-01 — Qué se puede pedir y qué no (leído en el navegador del operador, 28/12/2026)
+
+- Fallos completos (`fallos/consulta.html`): el botón Buscar llama a `buscar()`, que ejecuta `grecaptcha.enterprise.execute`, guarda el resultado en el campo oculto `g-recaptcha-response` y recién entonces manda el formulario a `fallos/buscar.html`. Leído en el código fuente de la página, que pegó el operador. No se arma ningún script para esa búsqueda. Aparte, la búsqueda tiene un tope de 5.000 resultados (la base declara 313.789).
+- Consulta de acuerdos (`acuerdos/consulta.html`): no carga reCAPTCHA. El calendario toma las fechas de `acuerdos/verFechasAcuerdos.html` (570 fechas, del 03/02/2015 al 22/12/2026; por año: 52, 51, 56, 47, 50, 45, 48, 43, 44, 47, 46 y 41). Cada día abre `fallos/consultaAcuerdo.html?fecha=dd/mm/aaaa` y el listado se pagina con `fallos/paginarFallos.html?jtStartIndex=N`, de a 10, sin verificación.
+- En la página del acuerdo, la única función que usa reCAPTCHA es `verAcuerdo` (el botón "Descargar Acuerdo", el PDF). El script no la usa.
+- Medido en dos acuerdos: el del 22/12/2026 declara 934 fallos y el del 03/02/2015, 90. Pasada la última página el sitio devuelve una lista vacía.
+- Campos de cada fallo: `idAnalisis`, `identificadorExpediente`, `fecha`, `caratula`, `materia`, `hijos`, `analisisPublico`, `inadmisibleCompetencia`, `materiaSecretaria`, `tomoPagina`, `tipoDictamen`, `conReferidos`, `numeroID`, `codigo`, `anioFallo`, `caratulaFallo`, `alias`, `cabecilla`, `htmlRelevancia`, `titulo`, `fechaModificacion`, `sentenciaArbitraria`, `inconstitucional`, `digital`, `novedad`, `privado`, `tieneVotos`, `tieneChequeoVoto`, `tieneControl`, `resumen`. Ninguno es de funcionarios. No se leyó qué significa cada uno.
+
+### H284-02 — `descargar_acuerdos_sjconsulta.py` 0.1
+
+- Un archivo por acuerdo en `scripts/diagnostico/sjconsulta_acuerdos/` (gitignoreada, solo local), con el registro entero de cada fallo y las exclusiones de `descargar_sjconsulta.py`.
+- Del acuerdo más nuevo al más viejo, con avance dentro de cada acuerdo y un renglón por acuerdo terminado. Retoma solo. Un acuerdo incompleto no se graba y queda en `faltantes.csv`.
+- Frena ante un rechazo, una página en lugar del listado o tres acuerdos seguidos sin bajar.
+- `--chequeo` cuenta sin conectarse: acuerdos y fallos por año, campos con dato y valores de los campos de pocas categorías.
+- Ocho tests en `test_descargar_acuerdos_sjconsulta.py`, contra un sitio de mentira. El script no se corrió contra el sitio real: el entorno de la sesión no llega a sjconsulta. La primera corrida real es la del operador.
+
+### H284 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `descargar_acuerdos_sjconsulta.py` 0.1 (nuevo). README de `scripts/validacion/` y árbol del README al día.
+- **Deuda:** D31 (bajar Fallos completos después de los sumarios) anotada en `deuda/DECISIONES.md`: la búsqueda libre no se baja con un script y los acuerdos cubren desde 2015; de 1994 a 2014 no hay vía.
+- **Pendiente:** la corrida en el disco del operador y la lectura del chequeo, antes de decidir qué tabla sale de ahí. El script de resoluciones (`csjn.gov.ar/decisiones/resoluciones`, 102.722 registros, sin captcha) queda para el PR siguiente.
+- **Decisiones del operador:** dos scripts separados, primero acuerdos. El tope de 5.000 resultados de Fallos completos no es un captcha.
+
+**Commits:** 1.
