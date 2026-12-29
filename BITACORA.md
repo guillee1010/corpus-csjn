@@ -23453,3 +23453,28 @@ El operador preguntó si se procesan los caches ampliados para armar los CSV amp
 - **Pendiente:** la corrida en el disco del operador y, con el resultado a la vista, su decisión de publicar 1863 a 1970.
 
 **Commits:** 1.
+
+## H283 — Una carpeta temporal bloqueada ya no corta la limpieza de sjconsulta (2026-12-28)
+
+El operador corrió `sjconsulta_sin_funcionarios.py` 0.10 en su disco. La parte de los crudos terminó y la corrida se cortó en la del cache v03, antes de los controles 5 y 6, con `PermissionError: [WinError 5] Access is denied` al borrar `sjconsulta_revision/_comparacion/kappa_original`.
+
+### H283-01 — Causa y cambio
+
+- Causa: `_comparacion/` era un resto de una corrida del 27/12/2026, con dos carpetas vacías (visto en el disco). El borrado del final ignora los errores y dejó las carpetas; el del comienzo no los ignora y corta. No se sabe por qué Windows no las deja borrar.
+- `sjconsulta_sin_funcionarios.py` 0.10→0.11: los dos borrados pasan por `vaciar_temporal()`. Una carpeta vacía que quede se vuelve a usar. Si queda un archivo, que se mezclaría con los nuevos, los controles 5 y 6 no se hacen, se dice cuál es y el resultado es REVISAR.
+- Dos tests nuevos en `test_sjconsulta_sin_funcionarios.py`, uno por caso. El bloqueo de Windows está simulado; la prueba real es la corrida del operador.
+
+### H283-02 — Lo que midió la corrida cortada (parte de los crudos)
+
+- Sumarios repetidos 9.703, todos en `sjconsulta_historico`; 525 no aportan lo mismo en todas sus apariciones y queda la primera. Falta leer qué difiere.
+- Controles 1 a 4: solo salieron claves de usuario y carátulas internas, y las diferencias que no son de funcionarios dan 0. Tabla limpia: 8.128 filas desde 2006 y 85.903 anteriores.
+
+### H283 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `sjconsulta_sin_funcionarios.py` 0.11. README de `scripts/validacion/` al día.
+- **Deuda:** M84 (datos de funcionarios y archivo histórico) sigue parcial.
+- **Pendiente:** los controles 5 y 6 en el disco del operador y la lectura de los 525 repetidos que difieren, antes de publicar 1863 a 1970.
+- **Decisiones del operador:** pidió el arreglo en un PR.
+
+**Commits:** 1.

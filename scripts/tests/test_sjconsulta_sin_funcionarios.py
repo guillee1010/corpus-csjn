@@ -309,3 +309,31 @@ def test_un_parcial_se_rehace_si_cambia_lo_ya_contado(tmp_path, monkeypatch, cap
     salida = capsys.readouterr().out
     assert "archivos reusados de una corrida anterior 3" in salida and "sumarios distintos 6 " in salida
     assert "999" in {f["pagina"] for f in _historico(tmp_path)}
+
+
+def _sin_borrar_carpetas(monkeypatch):
+    """Como Windows con una carpeta bloqueada: los archivos se borran y las carpetas no."""
+    def rmtree(ruta, ignore_errors=False, **_):
+        if not ignore_errors: raise PermissionError(5, "Access is denied", str(ruta))
+        for f in Path(ruta).rglob("*"):
+            if f.is_file(): f.unlink()
+    monkeypatch.setattr(sf.shutil, "rmtree", rmtree)
+
+
+def test_una_carpeta_temporal_vacia_y_bloqueada_no_corta(tmp_path, monkeypatch, capsys):
+    """(v0.11, H283) Quedan carpetas vacías de otra corrida que no se dejan borrar: los controles 5 y 6 corren igual."""
+    for c in ("kappa_original", "v03_original"): (tmp_path / "rev" / "_comparacion" / c).mkdir(parents=True)
+    _sin_borrar_carpetas(monkeypatch)
+    assert _correr(tmp_path, monkeypatch)[0] == 0
+    salida = capsys.readouterr().out
+    assert "5. casos_sjconsulta.csv con el original y con el limpio: IGUAL" in salida and "Resultado: BIEN" in salida
+
+
+def test_un_archivo_temporal_que_no_se_borra_frena(tmp_path, monkeypatch, capsys):
+    """(v0.11, H283) Un archivo viejo se mezclaría con los nuevos: no se comparan y el resultado es REVISAR."""
+    viejo = tmp_path / "rev" / "_comparacion" / "v03_original" / "sj_200001_v03.json"
+    viejo.parent.mkdir(parents=True); viejo.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(sf.shutil, "rmtree", lambda *a, **k: None)
+    assert _correr(tmp_path, monkeypatch)[0] == 1
+    salida = capsys.readouterr().out
+    assert "no se pudieron borrar 1 archivos" in salida and "Resultado: REVISAR" in salida

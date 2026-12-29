@@ -84,7 +84,7 @@ el JSON. El informe dice cuántos fueron. Con --copiar-crudos se leen enteros, p
 
 Avance (v0.2): un renglón con el mes, el archivo, el porcentaje de los MB y el tiempo que falta.
 """
-__version__ = "0.10"  # H282 (M84): un sumario que está en más de un archivo cuenta una sola vez en la tabla y en la cobertura; se compara cada repetición con la primera y se controla que la tabla sume los sumarios distintos // 0.9 M84: --medir-caratulas --ejemplos N muestra en pantalla, y en ningún archivo, N pares de ejemplo (pública e interna) por ruta y clase distinta de las carátulas del propio sumario, elegidos al azar con semilla fija (pedido del operador, para decidir qué carátula sale) // 0.8 M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
+__version__ = "0.11"  # H283 (M84): una carpeta temporal vacía que Windows no deja borrar ya no corta la corrida; si adentro queda algún archivo, frena y dice cuál // 0.10 H282 (M84): un sumario que está en más de un archivo cuenta una sola vez en la tabla y en la cobertura; se compara cada repetición con la primera y se controla que la tabla sume los sumarios distintos // 0.9 M84: --medir-caratulas --ejemplos N muestra en pantalla, y en ningún archivo, N pares de ejemplo (pública e interna) por ruta y clase distinta de las carátulas del propio sumario, elegidos al azar con semilla fija (pedido del operador, para decidir qué carátula sale) // 0.8 M84: --medir-caratulas compara cada carátula con la pública del objeto que la contiene (un fallo citado o un sumario referido tienen la suya) y no con la del sumario que se descargó, y dice si la diferencia es solo de puntuación, espacios o acentos // 0.7 M84: --medir-caratulas mide, sin escribir la copia, qué traen las tres claves de carátula que se sacan (caratulaLex, caratula, caratulaFallo) contra la carátula pública del mismo sumario (caratulaWeb): vacía, igual, distinta, y si la distinta tiene más o menos iniciales; solo cuentas, ningún valor (pedido del operador: no se saca nada sin medir) // 0.6 M84: dice dónde están los sumarios que aparecen en más de un archivo (carpeta y mes de cada aparición), por pares de carpetas y por año, y los lista en revision/sumarios_repetidos.csv (solo el número de sumario y los archivos); no cambia lo calculado por archivo // 0.5 M84: la tabla limpia y la cobertura se parten en desde 2006 (lo que se publica, decisión del operador) y el histórico; los resultados por archivo dependen de VERSION_PARCIAL y no de __version__, así que este cambio no obliga a releer todo // 0.4 M84: los controles 3 y 4 dicen qué difiere campo por campo y lo escriben en diferencias_original_limpia.csv (lo de funcionarios descripto, sin su valor); una diferencia que es solo de la capa funcionarial no cuenta como pérdida // 0.3 M84: graba un resultado por archivo en _parcial/ y una corrida nueva retoma desde ahí; saltea al leer los PDF en base64 (no los usa ningún control ni la tabla) salvo con --copiar-crudos; el tiempo que falta se calcula después de 5 archivos y 50 MB; frena si el destino está dentro de una carpeta que se lee; el v03 original se copia (ya no se vincula) para correr unir // 0.2 M84: muestra el avance de la lectura de los crudos (mes, archivo, % de los MB y tiempo que falta) y avisa antes de cada corrida de unir y del κ; no guarda la copia limpia en memoria si no se pide // 0.1 M84 (D10 b): primera versión. Copia limpia, tabla por fallo y cobertura por año, controles 1 a 6
 import argparse, csv, hashlib, json, re, shutil, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
@@ -535,6 +535,12 @@ def correr(cmd, p):
         p(f"  ERROR al correr {Path(cmd[1]).name}:\n{(r.stdout or '')[-1500:]}\n{(r.stderr or '')[-1500:]}")
     return r.returncode == 0
 
+def vaciar_temporal(tmp):
+    """Borra la carpeta temporal y devuelve los archivos que no se pudieron borrar. Una carpeta vacía que quede (Windows
+    puede negarse a borrarla) no molesta, porque se vuelve a usar; un archivo viejo sí, porque se mezclaría."""
+    shutil.rmtree(tmp, ignore_errors=True)
+    return sorted(f for f in tmp.rglob("*") if not f.is_dir()) if tmp.exists() else []
+
 def copiar_v03(origen, destino):
     """Copia de cada sj_*_v03.json de la carpeta original, para correr unir_sjconsulta.py (que escribe en la carpeta
     que lee) sin escribir nada en la original."""
@@ -566,7 +572,11 @@ def procesar_v03(v03, destino, revision, boot, con_kappa, p):
         p("5 y 6. No se corrieron (--sin-kappa)."); return bien
 
     tmp = revision / "_comparacion"
-    if tmp.exists(): shutil.rmtree(tmp)
+    quedan = vaciar_temporal(tmp)
+    if quedan:
+        p(f"  ERROR: no se pudieron borrar {len(quedan)} archivos de una corrida anterior en {tmp} (el primero, {quedan[0].name})."
+          " Cerrá lo que los tenga abiertos y volvé a correr. Los controles 5 y 6 no se hicieron.")
+        return False
     try:
         orig = tmp / "v03_original"; copiar_v03(v03, orig)
         p("  corriendo unir_sjconsulta.py con el original y con el limpio…")
@@ -596,7 +606,8 @@ def procesar_v03(v03, destino, revision, boot, con_kappa, p):
                     if total: p(f"   κ total con el limpio (anio,fallos,posiciones,coinciden,acuerdo,kappa,…): {total[0]}")
         return bien and igual_unir and all(iguales.values())
     finally:
-        if tmp.exists(): shutil.rmtree(tmp, ignore_errors=True)
+        quedan = vaciar_temporal(tmp)
+        if quedan: p(f"  AVISO: quedaron {len(quedan)} archivos temporales sin borrar en {tmp}; se pueden borrar a mano.")
 
 
 # ------------------------------------------- (v0.7) qué traen las carátulas que se sacan, contra la pública
