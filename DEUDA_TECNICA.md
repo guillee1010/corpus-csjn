@@ -231,7 +231,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B045](deuda/B045.md) | Frontera catalográfica mal puesta entre casos consecutivos | abierta |  | 5.152 de 5.668 fallos con arrastre etiquetado como residuo (H055) |  |  |
 | [B099](deuda/B099.md) | Tomo 336: construir_catalogo no detecta índice editorial | diferida |  | sin medir |  |  |
 | [B152](deuda/B152.md) | Colisión de página: dos fallos que arrancan en la misma página colapsan en una fila (Figueiredo c/ Malagoli) | abierta |  | 1 par de fallos (Figueiredo c/ Malagoli) (H189) | D27 |  |
-| [B192](deuda/B192.md) | Fallos impresos que el catálogo no indexa, absorbidos por el bloque de otra entrada | abierta |  | 6 fallos leídos (H227) |  |  |
+| [B192](deuda/B192.md) | Fallos impresos que el catálogo no indexa, absorbidos por el bloque de otra entrada | abierta |  | 7 fallos leídos (H291) |  |  |
 
 #### cruzador (1)
 
