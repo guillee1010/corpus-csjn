@@ -23737,3 +23737,30 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - **Decisiones del operador:** armar la tabla completa y, medidos los nombres, una para publicar.
 
 **Commits:** 1.
+
+## H293 — Los datos, explicados al comienzo del README (2026-12-29)
+
+**Objetivo:** que quien no conoce el proyecto encuentre los CSV y sepa qué trae cada uno.
+
+### H293-01 — Mudar las carpetas de `output/` por origen, medido y descartado
+
+- La medición del 29/12 no veía las rutas escritas en partes (`RAIZ / "output" / "parser"`). Las cuatro carpetas de la cadena las nombran 66 scripts y no 47; `output/parser`, 57 y no 40.
+- Variante mínima (`output/externos` a `output/sjconsulta`): 11 scripts, 7 de ellos en el código. Probada en una copia fuera del repo, con un módulo único de rutas: pasan 14 de los 15 candados rápidos y falla `kappas`, porque la huella de `kappa_huellas.csv` incluye la ruta del archivo. Variante completa: 66 scripts, el sello, la app y la lista de Dataverse.
+- Decisión del operador: no se mueve nada. El problema era encontrar los CSV y no dónde están.
+
+### H293-02 — Sección "Los datos" en el README
+
+- En git hay 259 CSV y los datasets son 20. El README nombraba `output/` por primera vez en la línea 49 y el árbol de carpetas empezaba en la 130.
+- Sección nueva después de la presentación: los 13 CSV de `output/parser` y los 7 de `output/externos`, con qué trae cada uno, el script que lo produce y, en los 13, el equivalente aproximado en la SCDB.
+- Cifras viejas corregidas: `csjn_casos.csv` tiene 43 columnas (el README decía 41 y el de `output/parser` 40); en el de `output/parser`, los votos son 28.169 (decía 28.170) y las zonas 138.120 (decía 138.855).
+- CODEBOOK: §10 suma partes, materia, normas y votos a las equivalencias con la SCDB (decía que las partes no estaban derivadas); §11 dice que falta el tipo de parte y no la parte; §9.4 dice que cada fila de la tabla de fechas es un acuerdo.
+
+### H293 — Estado final
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** CODEBOOK 22.7. Ningún script cambia.
+- **Deuda:** sin cambios.
+- **Pendiente:** `scripts/pipeline/comunes.py` no está en `_meta/dataverse/archivos_publicacion.txt` y lo importa la cadena desde H273; en una copia armada con esa lista `parser.py` no arranca. Sumarlo antes de la próxima subida a Dataverse. Agregar a la sección las estadísticas de Tableau y las resoluciones cuando estén.
+- **Decisiones del operador:** no mover carpetas; explicar los datos en el README de la raíz; los textos de las tablas y la columna de la SCDB.
+
+**Commits:** 1.

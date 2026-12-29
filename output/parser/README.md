@@ -6,10 +6,10 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 
 | Archivo | Registros | Descripción |
 |---------|-----------|-------------|
-| `csjn_casos.csv` | 5.894 | Dataset a nivel caso (40 columnas): carátula (índice y cuerpo), fecha, tomo, `apertura_tipo`, `outcome` (legacy), `voting_pattern`, `is_merit_decision`, `is_originaria`, `es_queja`, `queja_resultado`, `tipo_cuestion_federal`, word counts por zona, jueces, posiciones, `tribunal_origen`, localización |
+| `csjn_casos.csv` | 5.894 | Dataset a nivel caso (43 columnas): carátula (índice y cuerpo), fecha, tomo, `apertura_tipo`, `outcome` (legacy), `voting_pattern`, `is_merit_decision`, `is_originaria`, `es_queja`, `queja_resultado`, `tipo_cuestion_federal`, word counts por zona, jueces, posiciones, `tribunal_origen`, localización |
 | `csjn_casos_textos.csv` | 5.894 | Blobs de texto crudos por caso (`considerando_text`, `por_ello_text`, `firma_raw`), espejo 1:1, sin truncar |
-| `csjn_casos_votos.csv` | 28.170 | Dataset a nivel voto: un registro por juez por caso, con posición, `texto_voto`, `tipo_voto_sep`, `fragmenta_ratio`, `punto_divergencia` (`is_merit` denormalizado) |
-| `csjn_casos_zonas.csv` | 138.855 | Zonas de texto por caso: `zona` (dictamen, considerando, dispositiva, firma, voto, etc.), `segmento`, rangos de línea, word count |
+| `csjn_casos_votos.csv` | 28.169 | Dataset a nivel voto: un registro por juez por caso, con posición, `texto_voto`, `tipo_voto_sep`, `fragmenta_ratio`, `punto_divergencia` (`is_merit` denormalizado) |
+| `csjn_casos_zonas.csv` | 138.120 | Zonas de texto por caso: `zona` (dictamen, considerando, dispositiva, firma, voto, etc.), `segmento`, rangos de línea, word count |
 | `csjn_casos_editorial.csv` | 152 | Zonas editoriales por tomo: `subtipo`, rangos de línea y word count |
 | `csjn_casos_epilogo.csv` | 5.737 | Texto crudo de la zona epílogo por fallo (deriver, M29) |
 | `csjn_casos_partes.csv` | 5.894 | Recurrente / recurrido + rol (deriver, M29) |
