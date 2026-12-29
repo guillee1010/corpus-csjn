@@ -2,6 +2,10 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H290 (2026-12-29)
+
+- `output/externos/csjn_sjconsulta_acuerdos_fallos.csv` (115.290 filas, 34 columnas) y `csjn_sjconsulta_acuerdos_fechas.csv` (570 filas), nuevos: todos los fallos de cada fecha del calendario de acuerdos de sjconsulta, del 03/02/2015 al 22/12/2026, publicados en la colección de Fallos o no, sin la carátula del expediente (D35). Fuera del sello; los trece CSV no cambian. `CODEBOOK.md` 22.4→22.5 (§9.4).
+
 ## H286 (2026-12-28)
 
 - `output/externos/csjn_sjconsulta_fallos_historico.csv` (35.523→85.903 filas) y `csjn_sjconsulta_cobertura_historico.csv` (35→143 años): el histórico de sjconsulta sin datos de funcionarios va de 1863 a 2005. Fuera del sello; los trece CSV no cambian.
