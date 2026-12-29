@@ -204,11 +204,16 @@ el registro de cada resolución tal como lo manda el sitio. No toca los CSV can�
   `chequeo_resoluciones.txt`.
 - Las resoluciones de personal nombran agentes y funcionarios: la carpeta no se publica.
 - Test con un sitio de mentira: `scripts/tests/test_descargar_resoluciones_csjn.py`.
+- Tabla en CSV: `scripts/analisis/tabla_resoluciones_csjn.py` v0.1 (H292) escribe en la misma carpeta
+  `resoluciones_csjn.csv` (una fila por resolución, sin sacar ningún campo), `resoluciones_csjn_publicable.csv` (sin
+  `detalle`, que nombra personas), `resoluciones_csjn_anios.csv` (por año, con los números de resolución que el sitio no
+  publica) y `tabla_resoluciones_informe.txt`. No publica nada. Test: `scripts/tests/test_tabla_resoluciones_csjn.py`.
 
 ```powershell
 python scripts\validacion\descargar_resoluciones_csjn.py
 python scripts\validacion\descargar_resoluciones_csjn.py 2026 2020
 python scripts\validacion\descargar_resoluciones_csjn.py --chequeo
+python scripts\analisis\tabla_resoluciones_csjn.py
 ```
 
 ### `kappa_sjconsulta.py` *(H221, M66)*
