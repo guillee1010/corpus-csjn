@@ -15,7 +15,7 @@ The full variable dictionary, coded values, validation and known limitations are
 |---|---|---|
 | `dataverse/` | 4 | This README, the CODEBOOK, `MAPA.md` (pipeline dependency graph and run order) and `requirements.txt` (Python dependencies). |
 | `output/parser/` | 13 | **The dataset.** Twelve CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
-| `output/externos/` | 5 | What the Court's Secretaría de Jurisprudencia codes (sjconsulta), outside the seal: for each ruling of the corpus, and its table of rulings from 2006 on and from 1971 to 2005 (CODEBOOK §9.2 and §9.3). |
+| `output/externos/` | 5 | What the Court's Secretaría de Jurisprudencia codes (sjconsulta), outside the seal: for each ruling of the corpus, and its table of rulings from 2006 on and from 1863 to 2005 (CODEBOOK §9.2 and §9.3). |
 | `output/validacion/` | 10 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
@@ -61,7 +61,7 @@ The first position row compares the justices present in both sources, and the st
 
 ### What SJ codes, as companion files
 
-`output/externos/` has five files built from sjconsulta, the database the Court's Secretaría de Jurisprudencia (SJ) keeps. They are external sources: no value of the dataset is taken from them and they are not sealed by `_manifest.json`. `csjn_casos_sjconsulta.csv` gives five fields for each ruling of the corpus (CODEBOOK §9.2). `csjn_sjconsulta_fallos.csv` has one row for each ruling SJ loaded with a date from 2006 on, in the corpus or not, with what SJ codes about it: *secretaría*, direction of the decision, type of appeal, subject matter, norms, marks and the votes of each justice. `csjn_sjconsulta_cobertura.csv` counts, year by year, the rows that carry each column (CODEBOOK §9.3). `csjn_sjconsulta_fallos_historico.csv` and `csjn_sjconsulta_cobertura_historico.csv` do the same for 1971 to 2005, where most rows are summaries without SJ's analysis. The data of the staff who load the database and SJ's internal captions are removed, and a field-by-field comparison with the original records shows that nothing else changes.
+`output/externos/` has five files built from sjconsulta, the database the Court's Secretaría de Jurisprudencia (SJ) keeps. They are external sources: no value of the dataset is taken from them and they are not sealed by `_manifest.json`. `csjn_casos_sjconsulta.csv` gives five fields for each ruling of the corpus (CODEBOOK §9.2). `csjn_sjconsulta_fallos.csv` has one row for each ruling SJ loaded with a date from 2006 on, in the corpus or not, with what SJ codes about it: *secretaría*, direction of the decision, type of appeal, subject matter, norms, marks and the votes of each justice. `csjn_sjconsulta_cobertura.csv` counts, year by year, the rows that carry each column (CODEBOOK §9.3). `csjn_sjconsulta_fallos_historico.csv` and `csjn_sjconsulta_cobertura_historico.csv` do the same for 1863 to 2005, where most rows are summaries without SJ's analysis. The data of the staff who load the database and SJ's internal captions are removed, and a field-by-field comparison with the original records shows that nothing else changes.
 
 ## Quick start
 

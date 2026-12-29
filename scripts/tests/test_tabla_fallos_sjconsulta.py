@@ -177,3 +177,13 @@ def test_sin_corpus_y_sin_tocar_lo_que_lee(tmp_path, monkeypatch, capsys):
     filas, salida = _correr(tmp_path, monkeypatch, capsys, tmp_path / "no_existe.csv")
     assert filas[0]["en_corpus"] == "" and "Cruce con el corpus: no se hizo" in salida
     assert {p.name: p.read_bytes() for p in tmp_path.glob("sj_*_crudo.json")} == antes
+
+
+def test_fecha_de_solo_el_anio(tmp_path, monkeypatch, capsys):
+    """(v0.7, H286) El sitio manda solo el año en muchos fallos viejos: `anio` sale igual y la fila va en su año."""
+    casos = _carpeta(tmp_path)
+    regs = [sin_analisis(31, doc=91, exp=95), sin_analisis(32, doc=92, exp=96), sin_analisis(33, doc=93, exp=97)]
+    for r, f in zip(regs, ("1950", "27/09/1864", "1864")): r["fechaString"] = f
+    (tmp_path / "sj_186401_crudo.json").write_text(json.dumps(ds.limpiar_pagina(regs), ensure_ascii=False), encoding="utf-8")
+    filas, _ = _correr(tmp_path, monkeypatch, capsys, casos)
+    assert [(f["fecha"], f["anio"]) for f in filas[:3]] == [("1864", "1864"), ("27/09/1864", "1864"), ("1950", "1950")]
