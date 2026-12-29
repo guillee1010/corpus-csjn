@@ -29,8 +29,15 @@ Retoma solo: un acuerdo que ya tiene su archivo no se vuelve a pedir. Un acuerdo
 los fallos que el sitio declara. El que no se pudo bajar queda anotado en faltantes.csv y se reintenta en la corrida
 siguiente.
 
+Registro roto: a veces el sitio tiene un fallo dañado y contesta error 5xx en toda página que lo incluya (medido el
+29/12/2026: el fallo 34 de los 171 del 12/07/2016). El script corre el comienzo de la página hacia adelante y hacia
+atrás para esquivarlo, baja los demás y graba el acuerdo. El hueco queda a la vista en incompletos.json (fecha, total
+declarado, bajados y posiciones que faltan) y en el chequeo. Con --rehacer se vuelve a pedir ese acuerdo. Si al
+esquivarlo el sitio no contesta ninguna página, no es un registro roto sino una caída, y el acuerdo no se graba.
+
 Avance: mientras baja un acuerdo muestra la página, los fallos y el porcentaje de ese acuerdo. Al terminarlo deja un
-renglón con el acuerdo, cuántos van del total y los fallos acumulados de la corrida.
+renglón con el acuerdo, cuántos van del total y los fallos acumulados de la corrida. Si el sitio falla y se reintenta,
+lo dice en el mismo renglón.
 
 Cuándo frena: si el sitio rechaza (401, 403, 429), si contesta algo que no es el listado (un captcha, por ejemplo) o
 si tres acuerdos seguidos no se pudieron bajar. Lo ya bajado queda.
@@ -40,8 +47,8 @@ LA CARPETA ES SOLO LOCAL: no se versiona ni se publica. Qué sale de ahí y con 
 Sin verificar (se mide con --chequeo después de la primera corrida): qué significa cada campo, cuántos fallos hay por
 año y si la fecha de cada fallo coincide siempre con la del acuerdo. Endpoint no documentado: puede cambiar.
 """
-__version__ = "0.1"  # H284: primera versión
-import argparse, csv, http.cookiejar, json, sys, time, urllib.parse, urllib.request
+__version__ = "0.2"  # H287: esquiva el registro que el sitio no puede entregar y avisa cuando reintenta
+import argparse, csv, http.cookiejar, json, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -56,6 +63,7 @@ import descargar_sjconsulta as ds   # noqa: E402  exclusiones de datos personale
 CARPETA = cx.RAIZ / "scripts" / "diagnostico" / "sjconsulta_acuerdos"
 MAX_SEGUIDOS = 3
 INTENTOS = 3
+HOJA = 10             # fallos por página, lo fija el sitio
 # Campos de pocos valores distintos: el chequeo muestra sus valores con cantidades. Del resto, solo cuántos traen dato.
 CATEGORIAS = ("materiaSecretaria", "inadmisibleCompetencia", "tipoDictamen", "analisisPublico", "tieneVotos",
               "sentenciaArbitraria", "inconstitucional", "digital", "privado", "novedad", "conReferidos")
@@ -83,9 +91,10 @@ def fechas_del_sitio():
     return sorted({a_fecha(x) for x in lista}, reverse=True)
 
 
-def pagina(op, inicio):
+def pagina(op, inicio, intentos=INTENTOS, avisar_reintento=None):
     """Una página del listado del acuerdo abierto en la sesión. Devuelve (registros, total declarado)."""
-    for intento in range(INTENTOS):
+    for intento in range(intentos):
+        if intento and avisar_reintento: avisar_reintento(intento + 1)
         time.sleep(cx.PAUSA * (1 + 2 * intento))
         try:
             txt = cx._leer(op, urllib.request.Request(
@@ -100,31 +109,84 @@ def pagina(op, inicio):
                 raise ValueError(f"respuesta sin Result OK: {str(d.get('Message') if isinstance(d, dict) else d)[:80]}")
             return d.get("Records") or [], int(d.get("TotalRecordCount") or 0)
         except cx.FALLAS:
-            if intento == INTENTOS - 1: raise
+            if intento == intentos - 1: raise
+
+
+def esquivar(op, inicio, total):
+    """Rodea un registro que el sitio no puede entregar. Devuelve ({posición: registro}, dónde seguir, total declarado).
+
+    La página que empieza en `inicio` da error 5xx. Prueba desde las posiciones siguientes hasta pasar el registro roto
+    y después desde las anteriores, para recuperar los que lo preceden en la página. Si no contesta ninguna de las
+    anteriores (o, al comienzo de la lista, ninguna de las siguientes), el sitio está caído: vuelve a lanzar el error.
+    """
+    def probar(j):
+        try: return pagina(op, j, intentos=1)
+        except urllib.error.HTTPError as e:
+            if e.code < 500: raise
+            return None
+    hallados, sigue = {}, inicio + 1
+    while sigue <= inicio + HOJA and (total is None or sigue < total):
+        r = probar(sigue)
+        if r:
+            hallados.update({sigue + k: x for k, x in enumerate(r[0])}); total = r[1]
+            break
+        sigue += 1
+    atras = None
+    for j in range(inicio - 1, max(inicio - HOJA, 0) - 1, -1):
+        atras = probar(j)
+        if atras: hallados.update({j + k: x for k, x in enumerate(atras[0])}); break
+    if (inicio and not atras) or total is None: raise RuntimeError("el sitio no contesta ninguna página: no es un registro roto")
+    return hallados, max([sigue, *(k + 1 for k in hallados)]), total
 
 
 def bajar_acuerdo(f, avisar=None):
-    """Todos los fallos del acuerdo de la fecha f. Devuelve (registros, total declarado). Falla si llegan menos."""
+    """Los fallos del acuerdo de la fecha f. Devuelve (registros, total declarado, posiciones que el sitio no entrega).
+
+    Las posiciones cuentan desde 1. Falla si llegan menos fallos que los declarados por otro motivo que un registro roto.
+    """
     op = sesion()
     dia = f"{f:%d/%m/%Y}"
     cx._leer(op, urllib.request.Request(f"{cx.B}/fallos/consultaAcuerdo.html?fecha={urllib.parse.quote(dia, safe='')}",
                                         headers={"Referer": calendario()}), 60, "replace")
-    regs, vistos, i, total = [], set(), 0, None
+    por_pos, rotas, i, total = {}, set(), 0, None
     while total is None or i < total:
-        p, declarado = pagina(op, i)
-        if total is None: total = declarado
-        if not p: break
-        i += len(p)
-        for x in p:
-            x = ds.guardar(x)
-            clave = x.get("idAnalisis") or json.dumps(x, sort_keys=True, ensure_ascii=False)
-            if clave not in vistos: vistos.add(clave); regs.append(x)
-        if avisar: avisar(len(regs), total)
+        def reintento(n, i=i):
+            if avisar: avisar(len(por_pos), total or 0, f" · el sitio falla, reintentando ({n} de {INTENTOS})")
+        try:
+            p, declarado = pagina(op, i, avisar_reintento=reintento)
+            if total is None: total = declarado
+            if not p: break
+            nuevos, sigue = {i + k: x for k, x in enumerate(p)}, i + len(p)
+        except urllib.error.HTTPError as e:
+            if e.code < 500: raise
+            if avisar: avisar(len(por_pos), total or 0, " · hay un registro roto, lo esquivo")
+            nuevos, sigue, total = esquivar(op, i, total)
+            rotas |= {k for k in range(i, min(sigue, total)) if k not in nuevos}
+        for k, x in nuevos.items(): por_pos.setdefault(k, ds.guardar(x))
+        i = sigue
+        if avisar: avisar(len(por_pos), total)
     total = total or 0
-    if len(regs) < total: raise RuntimeError(f"incompleto, el sitio declara {total} y entregó {len(regs)}")
+    regs, vistos = [], set()
+    for k in sorted(por_pos):
+        x = por_pos[k]
+        clave = x.get("idAnalisis") or json.dumps(x, sort_keys=True, ensure_ascii=False)
+        if clave not in vistos: vistos.add(clave); regs.append(x)
+    if len(regs) + len(rotas) < total: raise RuntimeError(f"incompleto, el sitio declara {total} y entregó {len(regs)}")
     if regs and not any((x.get("fecha") or "").strip() == dia for x in regs):
         raise RuntimeError(f"ningún fallo trae la fecha {dia}: la sesión devolvió otra búsqueda")
-    return regs, total
+    return regs, total, sorted(k + 1 for k in rotas)
+
+
+def leer_incompletos(carpeta):
+    ruta = Path(carpeta) / "incompletos.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+
+
+def anotar_incompleto(carpeta, f, declarados, bajados, posiciones):
+    """Deja al día incompletos.json: suma el acuerdo con huecos o lo saca si esta vez llegó entero."""
+    d = leer_incompletos(carpeta); antes = dict(d); d.pop(f.isoformat(), None)
+    if posiciones: d[f.isoformat()] = {"declarados": declarados, "bajados": bajados, "posiciones_que_faltan": posiciones}
+    if d != antes: cx.grabar(Path(carpeta) / "incompletos.json", d)
 
 
 def anotar_faltante(carpeta, f, error):
@@ -157,10 +219,10 @@ def descargar(carpeta, desde=None, hasta=None, rehacer=()):
     for n, f in enumerate(pendientes, 1):
         rotulo = f"  acuerdo {n} de {len(pendientes)} ({100 * n // len(pendientes)} %) · {f:%d/%m/%Y}"
 
-        def avisar(van, total, rotulo=rotulo):
-            print(f"\r{rotulo}: {van} de {total} fallos ({100 * van // max(total, 1)} %)   ", end="", flush=True)
+        def avisar(van, total, nota="", rotulo=rotulo):
+            print(f"\r{rotulo}: {van} de {total} fallos ({100 * van // max(total, 1)} %){nota}".ljust(120), end="", flush=True)
         try:
-            regs, total = bajar_acuerdo(f, avisar)
+            regs, total, huecos = bajar_acuerdo(f, avisar)
         except cx.Rechazo as e:
             print(f"\n\nFRENO: {e}. No sigo pidiendo. Lo ya bajado queda en {carpeta}.")
             anotar_faltante(carpeta, f, f"rechazo: {e}"); fallidos.append(f); break
@@ -172,9 +234,11 @@ def descargar(carpeta, desde=None, hasta=None, rehacer=()):
             continue
         seguidos = 0; fallos += len(regs)
         cx.grabar(ruta_acuerdo(carpeta, f), regs, None)
+        anotar_incompleto(carpeta, f, total, len(regs), huecos)
+        estado = f"INCOMPLETO, el sitio no entrega {len(huecos)} de {total}" if huecos else "completo"
         minutos = (time.time() - t0) / 60
         resta = minutos / n * (len(pendientes) - n)   # estimación gruesa: supone acuerdos del mismo tamaño
-        print(f"\r{rotulo}: {len(regs)} fallos, completo · van {fallos} fallos en {minutos:.0f} min · "
+        print(f"\r{rotulo}: {len(regs)} fallos, {estado} · van {fallos} fallos en {minutos:.0f} min · "
               f"faltan unos {resta:.0f} min".ljust(120))
     if ds.QUITADAS: print(f"\nClaves que no se guardaron (nombre: veces): {dict(ds.QUITADAS)}")
     return fallidos
@@ -204,6 +268,11 @@ def chequear(carpeta):
         faltan = sorted(set(todas) - tengo)
         out += [f"Acuerdos del calendario: {len(todas)} · bajados: {len(tengo & set(todas))} · faltan: {len(faltan)}"]
         if faltan: out += ["  faltan: " + ", ".join(faltan[:40]) + (" …" if len(faltan) > 40 else "")]
+    inc = leer_incompletos(carpeta)
+    if inc:
+        out += [f"Acuerdos con fallos que el sitio no entrega (error 5xx): {len(inc)}"]
+        out += [f"  {f}: {d['bajados']} de {d['declarados']}, faltan las posiciones {', '.join(map(str, d['posiciones_que_faltan']))}"
+                for f, d in sorted(inc.items())]
     out += [f"Fallos en total: {total} · idAnalisis distintos: {len(ids)} · repetidos entre acuerdos: {total - len(ids)}",
             f"Fallos con fecha distinta de la del acuerdo: {otra_fecha}", "", "Por año (acuerdos · fallos):"]
     out += [f"  {a}: {por_anio[a]} · {fallos_anio[a]}" for a in sorted(por_anio, reverse=True)]

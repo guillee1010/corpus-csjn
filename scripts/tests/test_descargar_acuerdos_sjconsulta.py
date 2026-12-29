@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_descargar_acuerdos_sjconsulta.py — H284
 
-Prueba la descarga de acuerdos (descargar_acuerdos_sjconsulta.py 0.1) contra un servidor local que imita al calendario
+Prueba la descarga de acuerdos (descargar_acuerdos_sjconsulta.py 0.2) contra un servidor local que imita al calendario
 de acuerdos y a sus fallas: totales que no coinciden, respuestas truncadas, una sesión que devuelve otra búsqueda,
 rechazos y una página en lugar del listado. No hace pedidos al sitio real.
 
@@ -30,6 +30,7 @@ TAM = 10
 def sitio(monkeypatch):
     """e["acuerdos"] = {"dd/mm/aaaa": cantidad de fallos} · e["de_menos"], e["truncar"], e["rechazo"], e["pagina_html"], e["cruzada"]"""
     e = {"acuerdos": {}, "de_menos": {}, "truncar": {}, "rechazo": None, "pagina_html": False, "cruzada": False,
+         "rotos": {}, "caido_desde": None,
          "sesion": 0, "abiertos": {}, "pedidos": 0, "orden": []}
 
     class H(BaseHTTPRequestHandler):
@@ -51,6 +52,8 @@ def sitio(monkeypatch):
             if e["pagina_html"]: self.responder("<html>Verifique el Captcha</html>"); return
             dia = e["abiertos"][self.headers["Cookie"]]
             n, i = e["acuerdos"][dia], int(q["jtStartIndex"][0])
+            if any(i <= k < i + TAM for k in e["rotos"].get(dia, ())): self.send_error(500); return
+            if e["caido_desde"] is not None and i >= e["caido_desde"]: e["caido_desde"] = 0; self.send_error(500); return
             en_el_dia = "01/01/1999" if e["cruzada"] else dia
             recs = [{"idAnalisis": f"{dia}-{k}", "fecha": en_el_dia, "caratula": f"caso {k}", "materiaSecretaria": "Civil",
                      "nombreUsuario": "20-12345678-9"} for k in range(i, min(i + TAM, n))]
@@ -140,3 +143,30 @@ def test_chequeo_cuenta_sin_conectarse(sitio, tmp_path):
     assert "  2026: 1 · 31" in texto and "  2015: 1 · 23" in texto and "  Civil: 54" in texto
     assert "Fallos con fecha distinta de la del acuerdo: 0" in texto
     assert da.chequear(tmp_path / "vacia")[-1] == "No hay ningún acuerdo bajado."
+
+
+@pytest.mark.parametrize("n,rotos", [(171, [33]), (171, [30]), (171, [39]), (25, [24]), (12, [11]), (25, [0]), (60, [13, 45]), (60, [19, 20])])
+def test_esquiva_el_registro_roto_y_baja_los_demas(sitio, tmp_path, n, rotos):
+    sitio["acuerdos"] = {"12/07/2016": n}; sitio["rotos"] = {"12/07/2016": rotos}
+    assert da.descargar(tmp_path) == []
+    ids = [r["idAnalisis"] for r in leer(tmp_path / "ac_20160712_crudo.json")]
+    assert ids == [f"12/07/2016-{k}" for k in range(n) if k not in rotos]           # todos los demás, en orden
+    assert leer(tmp_path / "incompletos.json") == {"2016-07-12": {
+        "declarados": n, "bajados": n - len(rotos), "posiciones_que_faltan": [k + 1 for k in rotos]}}
+    assert not (tmp_path / "faltantes.csv").exists()
+
+
+def test_el_hueco_se_ve_y_se_borra_si_despues_llega_entero(sitio, tmp_path, capsys):
+    sitio["acuerdos"] = {"12/07/2016": 171}; sitio["rotos"] = {"12/07/2016": [33]}
+    da.descargar(tmp_path); salida = capsys.readouterr().out
+    assert "170 fallos, INCOMPLETO, el sitio no entrega 1 de 171" in salida and "reintentando (2 de 3)" in salida
+    assert "2016-07-12: 170 de 171, faltan las posiciones 34" in "\n".join(da.chequear(tmp_path))
+    sitio["rotos"] = {}; da.descargar(tmp_path, rehacer=[date(2016, 7, 12)])
+    assert len(leer(tmp_path / "ac_20160712_crudo.json")) == 171 and leer(tmp_path / "incompletos.json") == {}
+
+
+@pytest.mark.parametrize("desde", [0, 10, 20])
+def test_una_caida_del_sitio_no_se_toma_por_registro_roto(sitio, tmp_path, desde):
+    sitio["acuerdos"] = {"12/07/2016": 25}; sitio["caido_desde"] = desde
+    assert da.descargar(tmp_path) == [date(2016, 7, 12)]
+    assert not list(tmp_path.glob("ac_*")) and not (tmp_path / "incompletos.json").exists()
