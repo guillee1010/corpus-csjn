@@ -121,6 +121,7 @@ controles en `scripts/diagnostico/sjconsulta_revision/`, las dos gitignoreadas.
   las contiene (vacía, igual, igual salvo puntuación, distinta con más, menos o las mismas iniciales) y escribe
   `caratulas_internas.csv` en la carpeta de revisión, sin textos. `--ejemplos N` muestra N pares solo en pantalla.
 - v0.10 (H282): un sumario que está en más de un archivo cuenta una sola vez en la tabla y en la cobertura, la primera.
+- v0.11 (H283): una carpeta temporal vacía que Windows no deja borrar ya no corta la corrida. Si adentro queda un archivo de otra corrida, no hace los controles 5 y 6 y el resultado es REVISAR.
   Compara cada repetición con la primera (columna `iguales` de `sumarios_repetidos.csv`) y controla que la tabla sume los
   sumarios distintos; si no cierra, el resultado es REVISAR.
 - Test con registros sintéticos: `scripts/tests/test_sjconsulta_sin_funcionarios.py`.
