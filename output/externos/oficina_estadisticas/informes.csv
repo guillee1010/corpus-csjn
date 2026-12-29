@@ -1,0 +1,10 @@
+informe,titulo,url,fecha_publicacion,revision,fecha_bajada,pantallas,tablas,graficos_sin_datos
+anuario_2025_casos_resueltos,Anuario Estadístico. Casos resueltos 2025,https://public.tableau.com/views/CasosResueltos2025final/Resueltos,2026-12-22,5.7,2026-12-29,30,58,4
+anuario_2025_casos_ingresados,Anuario Estadístico. Casos ingresados 2025,https://public.tableau.com/views/Ingresos2025/INGRESOS,2026-04-13,2.5,2026-12-29,14,17,2
+anuario_2024_casos_resueltos,Anuario Estadístico 2024. Casos resueltos,https://public.tableau.com/views/Resueltos2024/Resueltos,2026-03-11,7.8,2026-12-29,24,47,4
+anuario_2024_casos_ingresados,Anuario Estadístico 2024. Casos ingresados,https://public.tableau.com/views/CasosIngresadosCSJN2024/INGRESOS,2026-03-11,1.9,2026-12-29,11,18,0
+informe_semestre_1_2025_casos_ingresados,Informe 1er Semestre 2025. Ingresos,https://public.tableau.com/views/INFORME1er_SEMESTRE2025/INGRESOS,2025-12-18,1.1,2026-12-29,7,10,0
+informe_semestre_1_2025_casos_resueltos,Informe 1er Semestre 2025. Resueltos,https://public.tableau.com/views/INFORME1er_SEMESTRE2025/Resueltos1erSemestre2025,2025-12-18,1.1,2026-12-29,9,22,0
+informe_semestre_1_2026_casos_ingresados,Informe 1er Semestre 2026. Ingresos,https://public.tableau.com/views/1er_Semestre2026/INGRESOS,2026-07-15,1.1,2026-12-29,8,11,0
+informe_semestre_1_2026_casos_resueltos,Informe 1er Semestre 2026. Resueltos,https://public.tableau.com/views/1er_Semestre2026/RESUELTOS,2026-07-15,1.1,2026-12-29,10,23,0
+informe_tematico_iwecs,Informe temático IWECS,https://public.tableau.com/views/InformeIWECS/InformeIWECS,2025-12-16,4.4,2026-12-29,6,14,0

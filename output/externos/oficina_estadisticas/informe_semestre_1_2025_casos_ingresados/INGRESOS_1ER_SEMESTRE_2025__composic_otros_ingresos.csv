@@ -1,0 +1,6 @@
+panel,Tipo caso fin-alias,REC(Exp con primarios.sav)-alias,AGR(min(1))-value,AGR(min(1))-alias,REC(Exp con primarios.sav)-[federated.0ov0ht80xinno611fvr3t1f2kahd].[pcto:cnt:Exp con primarios.sav_EB5A6B8825924A428271B4AC4F83118E:qk:6]-alias,RECDIST(Id Expediente)-alias
+1,CONFLICTOS DE COMPETENCIA,694,1,1,0.8069767441860464,
+1,ORIGINARIOS,132,1,1,0.15348837209302327,
+1,PRESENTAC. VARIAS,15,1,1,0.01744186046511628,
+1,QUEJA POR RETARDO DE JUSTICIA,19,1,1,0.022093023255813953,
+2,,,1,1,,850
