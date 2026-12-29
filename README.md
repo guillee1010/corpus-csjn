@@ -212,7 +212,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_dictamen.csv    ← uso del dictamen de la Procuración (deriver)
 │   │   └── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus y la tabla de SJ desde 2006
+│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales

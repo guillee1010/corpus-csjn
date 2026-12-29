@@ -23652,3 +23652,28 @@ El operador corrió `tabla_acuerdos_sjconsulta.py` 0.1 en su disco (115.290 fila
 - **Decisiones del operador:** armar la versión para publicar. Objetó que se saque `caratula`: es la del acuerdo, que es público y se reparte por mail, y el sitio tiene que mostrar las publicables y no las del Lex. Sin decidir al cierre de esta entrada.
 
 **Commits:** 1.
+
+## H290 — Los acuerdos se publican en `output/externos/` (2026-12-29)
+
+### H290-01 — La corrida y los controles
+
+- A pedido del operador, la tabla 0.2 se corrió en su disco desde esta sesión (21 segundos), con una copia del script de `main` porque su disco tenía la 0.1; el `git pull` y los candados en su disco quedan a su cargo. En la carpeta local quedó un archivo vacío de prueba, `.prueba_escritura`, que la sesión no pudo borrar.
+- Corrección a H289-02: la versión publicable tiene 34 columnas y no 33 (`relevancia_asteriscos` no estaba contada). Pesa 15,8 MB.
+- `caratula_fallo`, lo único con nombres que queda: está en 4.292 fallos (1.444 con tomo y página, 2.848 sin; de estos, 1.787 son de Competencia). En los 151 fallos que el tomo publica con iniciales y que la traen, trae iniciales en los 151. En 201 es idéntica a `caratula`, 180 de ellos con tomo y 132 de 2021.
+- Ninguna celda de la publicable trae HTML.
+
+### H290-02 — Qué se publicó
+
+- `output/externos/csjn_sjconsulta_acuerdos_fallos.csv`: copia sin cambios de `acuerdos_sjconsulta_fallos_publicable.csv` del disco del operador. 115.290 filas, 34 columnas.
+- `output/externos/csjn_sjconsulta_acuerdos_fechas.csv`: copia sin cambios de `acuerdos_sjconsulta_fechas.csv`. 570 filas, 7 columnas.
+- CODEBOOK 22.5 con la sección 9.4; README de Dataverse (siete archivos en `output/externos/`); dos filas en `cifras_documentadas.csv`; D35 en `deuda/DECISIONES.md`; CHANGELOG.
+
+### H290 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** CODEBOOK 22.5. Ningún script cambia.
+- **Deuda:** sin cambios.
+- **Pendiente:** leer los 24 sin par del cruce; leer una muestra de los 23.991 fallos sin etiqueta; contrastar el total por año con las estadísticas de la Corte; la publicación en Dataverse, que hace el operador.
+- **Decisiones del operador:** D35. Publicar la tabla por fallo sin la carátula del expediente y la tabla de fechas.
+
+**Commits:** 1.

@@ -174,6 +174,10 @@ toca los CSV canónicos.
   expediente, que trae nombres completos en casos que la Corte publica con iniciales; D28), sin `cabecilla` ni
   `html_relevancia`. Quedan `caratula_fallo` (la de publicación), `alias` y el número de expediente. El script no
   publica nada: llevarla a `output/externos/` es una decisión del operador.
+- Publicadas en H290 (D35), copiadas sin cambios desde la carpeta local: `acuerdos_sjconsulta_fallos_publicable.csv` es
+  `output/externos/csjn_sjconsulta_acuerdos_fallos.csv` y `acuerdos_sjconsulta_fechas.csv` es
+  `output/externos/csjn_sjconsulta_acuerdos_fechas.csv` (CODEBOOK §9.4). Para actualizarlas se corre la descarga, la
+  tabla y se copian de nuevo.
 
 ```powershell
 python scripts\validacion\descargar_acuerdos_sjconsulta.py
