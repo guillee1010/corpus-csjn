@@ -24046,3 +24046,31 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - **Pendiente:** contar cuántas acordadas perdieron texto, comparando la tinta de la hoja con las palabras leídas, si el operador lo quiere.
 
 **Commits:** 1.
+
+---
+
+## H300 — Históricos, acordadas y resoluciones en la consulta en línea (2026-12-30)
+
+**Objetivo:** primera parte de M89, que la consulta pública y el explorador tengan pestañas para los históricos, las acordadas y las resoluciones. Este bloque es el de la consulta pública.
+
+### H300-01 — Lo medido antes de programar
+
+- De las 77 columnas de `csjn_sjconsulta_fallos_historico.csv`, 10 están vacías, 12 traen un solo valor, 29 tienen dato en 2.739 filas o menos y 26 en más. Se muestran siete (fecha, tomo, página, carátula, voces, expediente y enlace). `caratula_web` es idéntica a `autos`.
+- Las 85.903 filas están en 46.329 páginas distintas de Fallos, así que una fila no es un fallo y la pestaña lo dice.
+- 46.028 enlaces de los históricos (`verDocumentoTomo.html`) abren una página que solo tiene escrita la dirección del PDF del tomo. Probado en el navegador. Con esa dirección se llega al PDF, y la app la arma con el tomo y la página de la fila. El CSV no se tocó.
+- Memoria en una copia local. La app 0.6 usaba 275 MB con una visita y 366 con cinco. La 0.7 usó 470 MB como máximo con las tres tablas abiertas por una persona. Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB (página con fecha de febrero de 2024).
+
+### H300-02 — La consulta pública (`app.py` 0.6→0.7)
+
+- Cuatro pestañas (Votos, Históricos, Acordadas y Resoluciones) con `st.tabs(bind="query-params")`, de Streamlit 1.65. Se ejecuta solo la pestaña abierta y cada una tiene su dirección (`?ver=Acordadas`). `requirements.txt` pide esa versión.
+- Módulos nuevos, `externos.py` 0.1 (leer y buscar, sin Streamlit) y `vista_externos.py` 0.1 (las tres pestañas).
+- No se ven, y siguen en los CSV, `id`, `anio`, `metodo` y `confianza_ocr` de las acordadas, e `id`, `anio`, `numero_sitio` y `tema_1` de las resoluciones.
+- Se mandan al navegador hasta 1.000 filas. La descarga trae el recorte entero.
+- El título pasa a ser “La Corte Suprema en datos”. El anterior queda como título de la pestaña Votos.
+- Votos no cambió. Las 15 tablas salen iguales a las de la versión 0.6, sin filtros y con un recorte de prueba.
+
+### H300 — Estado al cerrar este PR
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Tests:** `scripts/tests/test_externos.py`, nuevo (12). `scripts/tests/test_app_consulta.py`, ampliado (8).
+- **Deuda:** M89 sigue abierta. Falta el explorador, con los mismos módulos, y los demás CSV.

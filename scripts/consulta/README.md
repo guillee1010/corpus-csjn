@@ -2,7 +2,22 @@
 
 En línea, en beta: <https://corpus-csjn.streamlit.app/>
 
-Herramienta de análisis (H244-35) de los fallos de los tomos 329 a 349 (2006–2026), en pestañas, con filtros por año, integración, materia, vía, queja y decisión de mérito, y descarga de cada recorte:
+Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una tiene su dirección, por ejemplo <https://corpus-csjn.streamlit.app/?ver=Acordadas>, y se carga recién cuando se la abre.
+
+| Pestaña | Qué hay | Cómo se busca |
+|---|---|---|
+| Votos | Los fallos de los tomos 329 a 349 (2006–2026), con el análisis de cómo vota cada juez | Con los filtros de la barra lateral |
+| Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo | Por año, tomo, página y palabras de la carátula o de las voces |
+| Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer | Por año, número y palabras del resumen |
+| Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF | Por año, número, tema, subtema y palabras del resumen |
+
+En las tres últimas la búsqueda no distingue mayúsculas ni tildes y encuentra las filas que tienen todas las palabras. Se ven hasta 1.000 filas, lo más reciente primero, y la descarga trae el recorte entero con las columnas que se ven. Las columnas que no se ven están en los CSV de `output/externos/`.
+
+En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene escrita la dirección del PDF del tomo. La app arma esa dirección. El CSV queda como lo entrega el sitio.
+
+## La pestaña Votos
+
+Herramienta de análisis (H244-35), en pestañas, con filtros por año, integración, materia, vía, queja y decisión de mérito, y descarga de cada recorte:
 
 - **Por juez y año:** disidencia total y parcial, según su voto, firma de la cabeza en fallos divididos y no firma siendo titular, con conteos y porcentajes, por año o por integración, con gráfico.
 - **Comparar integraciones:** unanimidad, disenso, voto propio, mayoría absoluta, tribunal completo y mérito por composición de la Corte.
@@ -12,7 +27,16 @@ Herramienta de análisis (H244-35) de los fallos de los tomos 329 a 349 (2006–
 - **Conjueces:** cuándo y con cuántos titulares en funciones firman.
 - **Resumen:** las tablas agregadas de la versión anterior.
 
-Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_manifest.json` y `estadisticas/resultados/m67_mayoria_absoluta.csv` de la rama main en GitHub y muestra arriba el commit y la versión del parser que está leyendo. Los cálculos están en `analisis.py`, sin Streamlit.
+Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_manifest.json` y `estadisticas/resultados/m67_mayoria_absoluta.csv`, y muestra la versión del parser que está leyendo.
+
+## Los archivos
+
+- `app.py` arma la página y las cuatro pestañas. Lee la rama main en GitHub y muestra arriba el commit.
+- `analisis.py` tiene los cálculos de Votos, sin Streamlit.
+- `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
+- `vista_externos.py` dibuja esas tres pestañas. Recibe la función que abre los archivos, así que sirve también para el explorador.
+
+La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección. Con las tres tablas abiertas usó 470 MB de memoria como máximo (medido el 30/12/2026 en una copia local, con una persona). Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB.
 
 Es otra herramienta que `scripts/explorador`, que sirve para auditar el corte de fallos y firmas.
 
