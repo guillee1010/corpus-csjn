@@ -153,7 +153,7 @@ en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
 
 **Upstream (orden 1–3: catálogo, páginas, cruce) queda FUERA del orquestador v1:**
-se corre a mano, en ese orden. Los comandos exactos de las nueve etapas, con sus
+se corre a mano, en ese orden. Los comandos exactos de las doce etapas, con sus
 argumentos y todos desde la raíz, están en `README.md` (“Cómo reproducir el dataset”)
 y en el README del paquete de Dataverse (“Reproducing the dataset”). El orquestador
 necesita `scripts/tests/`, que no va en el paquete de Dataverse, así que ahí la cadena

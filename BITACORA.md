@@ -23981,3 +23981,31 @@ Propuesta del operador. La radicación de sjconsulta (`secretaria_sj`), con las 
 **Scripts creados:** ninguno en el repo.
 
 **Commits:** 1 (la bitácora y la deuda M80).
+
+## H298 — Cifras viejas en el README (2026-12-30)
+
+**Objetivo:** corregir seis inconsistencias internas del README encontradas al leerlo entero. Sesión de documentación, sin cambios en los datos.
+
+### H298-01 — Qué se midió y qué se corrigió
+
+- Sumarios. `tipo_entrada` da 157 (136 `sumario_con_link` y 21 `sumario_editorial`). El README decía 171 en dos lugares y el CODEBOOK en §11 punto 13. Corresponde a los 5.723 fallos del parser v47.0 (H244). Los arreglos posteriores llevaron los fallos a 5.737 (CODEBOOK, notas de las versiones 5.2 a 5.10) y esas tres menciones quedaron atrás. El candado no la veía porque es un número sin separador de miles y no estaba declarado.
+- Materia. El vacío (570) y `sin_clasificar` (399) están bien. El desglose del README no nombraba los 14 restantes, que son `sui_generis` (8) y `residual` (6). Se agregaron.
+- Cobertura de las posiciones. Los tres períodos suman 5.720 fallos y 2.490 comparados. Faltaba el cuarto grupo de `kappa_sjconsulta_cobertura.csv`, `sin_fecha_o_anterior`, con 17 fallos y 2 comparados. Leídos los 17 en `csjn_casos.csv`, nueve tienen fecha anterior a 2006, tres no tienen fecha y cinco la tienen sin el “de” antes del año (“23 de mayo 2006”), que `kappa_sjconsulta.py` no lee. No cambia ningún κ, solo el período en que se cuentan esos cinco.
+- Orquestador. Corre los pasos 5 a 11 del README, no 5 a 10. Las etapas con comando propio son doce (el README decía diez y el MAPA nueve).
+- La introducción de “Los datos” no nombraba la parte 5 y el esquema de la cadena no decía que materia usa las voces.
+
+### H298-02 — Las cifras corregidas quedan bajo el candado
+
+Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y C108). Con el 171 repuesto a propósito en una copia, `check_documentacion.py` frena.
+
+### H298 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** CODEBOOK 22.8. Ningún script cambia.
+- **Deuda:** no se abrió ni se cerró ninguna.
+- **Decisiones del operador:** aprobó corregir los seis puntos en un solo PR.
+- **Pendiente:** que `kappa_sjconsulta.py` tome el año de `date_iso`, así los cinco fallos con la fecha sin “de” entran en su período.
+
+**Scripts creados:** ninguno en el repo.
+
+**Commits:** 1.
