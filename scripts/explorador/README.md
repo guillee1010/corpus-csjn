@@ -10,10 +10,20 @@ divergían) ni escribe nada en `output/`. Herramienta no canónica
 
 ```
 cd corpus-csjn
+pip install -r scripts/consulta/requirements.txt
 streamlit run scripts/explorador/exploradorv8.py
 ```
 
-## Fuentes de datos (todas de `output/parser/`)
+El primer comando hace falta una sola vez. Desde la v8.3 el explorador necesita Streamlit 1.65 o posterior.
+
+## Pestañas de arriba
+
+- **Fallos:** el explorador de siempre, con los filtros de la barra lateral. Es lo que describe el resto de este archivo.
+- **Históricos**, **Acordadas** y **Resoluciones:** buscan en las tablas de `output/externos/`. Son conjuntos distintos de los fallos y no se suman. Usan los mismos módulos que la consulta en línea (`scripts/consulta/externos.py` y `vista_externos.py`) y se explican en `scripts/consulta/README.md`.
+
+Corre solo la pestaña abierta, así que cada tabla se carga recién cuando se la abre. El recorte de los fallos se conserva al pasar por otra pestaña.
+
+## Fuentes de datos de Fallos (todas de `output/parser/`)
 
 | CSV | Aporta | Join |
 |---|---|---|
@@ -168,6 +178,7 @@ por_ello / firma completos desde textos.csv), y **Votos y zonas**
 
 ## Historial
 
+- v8.3 (H300): pestañas de históricos, acordadas y resoluciones (M89).
 - v8/v8.1 (H186): sidecars del deriver, wcz_/nseg_ por zona, gramática de
   zonas (instrumento nuevo), tab Auditoría con muestreo y marcado,
   detalle en tabs, README. Fix post-smoke: namespace wcz_* por colisión

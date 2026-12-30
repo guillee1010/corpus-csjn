@@ -283,7 +283,7 @@ corpus-csjn/
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
 │   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.7, analisis.py, externos.py, vista_externos.py)
-│   ├── explorador/                    ← explorador Streamlit del corpus (exploradorv8.py)
+│   ├── explorador/                    ← explorador Streamlit del corpus, para auditar los fallos y buscar en históricos, acordadas y resoluciones (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
