@@ -16,7 +16,7 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.7"  # H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.8"  # H302: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos; en Históricos, el mismo gráfico y el de cada juez por año, de 1990 a 2005. // 0.7 H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import io
 import json
@@ -290,6 +290,7 @@ def main():
 
 def pestania_votos(st):
     import analisis as an
+    import vista_externos
 
     casos, man = st.cache_data(ttl=3600)(cargar)()
     casos = st.cache_data(ttl=3600)(an.preparar)(casos)
@@ -351,7 +352,7 @@ def pestania_votos(st):
                  for c in sorted(afectados["caso_id_canonico"])]), hide_index=True, width="stretch")
 
     titulares = (f[~f["conjuez"]].groupby("juez").size().sort_values(ascending=False))
-    pest = st.tabs(["Por juez y año", "Comparar integraciones", "Regla de mayoría y margen",
+    pest = st.tabs(["Por juez y año", "Unanimidad y disidencias", "Comparar integraciones", "Regla de mayoría y margen",
                     "Acuerdo entre pares", "Tamaño de la mayoría", "Conjueces", "Resumen"])
 
     # 1 ── por juez ────────────────────────────────────────────────────────────
@@ -385,8 +386,17 @@ def pestania_votos(st):
         st.dataframe(t, hide_index=True, width="stretch")
         _descarga(st, t, "por_juez.csv", "d1")
 
-    # 2 ── integraciones ───────────────────────────────────────────────────────
+    # 2 ── unanimidad ──────────────────────────────────────────────────────────
     with pest[1]:
+        _que_cuenta(st, "ver cómo cambia en el tiempo la proporción de fallos unánimes y de fallos divididos.",
+                    vista_externos.QUE_ES_CADA_CLASE)
+        t = an.division_anual(sel)
+        vista_externos.grafico_division(st, t)
+        st.dataframe(t, hide_index=True, width="stretch")
+        _descarga(st, t, "unanimidad_por_anio.csv", "d7")
+
+    # 3 ── integraciones ───────────────────────────────────────────────────────
+    with pest[2]:
         _que_cuenta(st, "comparar composiciones de la Corte entre sí (por ejemplo, la de cinco "
                     "con la de tres o cuatro jueces).",
                     "Integración es el conjunto de titulares en funciones a la fecha del fallo; "
@@ -410,8 +420,8 @@ def pestania_votos(st):
         st.dataframe(t, hide_index=True, width="stretch")
         _descarga(st, t, "integraciones.csv", "d2")
 
-    # 3 ── regla de mayoría ────────────────────────────────────────────────────
-    with pest[2]:
+    # 4 ── regla de mayoría ────────────────────────────────────────────────────
+    with pest[3]:
         _que_cuenta(st, "ver si la unanimidad, el disenso y los votos separados cambian según "
                     "cuántos jueces pueden no acompañar sin que se pierda la mayoría.",
                     "**Jueces en funciones:** titulares en funciones a la fecha del fallo (firmen o no). "
@@ -430,8 +440,8 @@ def pestania_votos(st):
         st.dataframe(r, hide_index=True, width="stretch")
         _descarga(st, r, "mayoria_por_anio.csv", "d3b")
 
-    # 4 ── acuerdo entre pares ─────────────────────────────────────────────────
-    with pest[3]:
+    # 5 ── acuerdo entre pares ─────────────────────────────────────────────────
+    with pest[4]:
         _que_cuenta(st, "ver qué jueces quedan del mismo lado de la decisión y cómo cambia "
                     "entre integraciones o períodos (usá los filtros de la izquierda).",
                     "Para cada par de titulares, los fallos del recorte que firmaron los dos. "
@@ -447,8 +457,8 @@ def pestania_votos(st):
                      hide_index=True, width="stretch")
         _descarga(st, pares, "acuerdo_pares.csv", "d4")
 
-    # 5 ── tamaño de la mayoría ────────────────────────────────────────────────
-    with pest[4]:
+    # 6 ── tamaño de la mayoría ────────────────────────────────────────────────
+    with pest[5]:
         _que_cuenta(st, "ver con cuántas firmas se arma el voto que encabeza cuando la Corte "
                     "no es unánime.",
                     "Fallos no unánimes del recorte. Cabeza de N: N jueces firman sin calificador el "
@@ -458,8 +468,8 @@ def pestania_votos(st):
         st.dataframe(t, hide_index=True, width="stretch")
         _descarga(st, t, "tamanio_mayoria.csv", "d5")
 
-    # 6 ── conjueces ───────────────────────────────────────────────────────────
-    with pest[5]:
+    # 7 ── conjueces ───────────────────────────────────────────────────────────
+    with pest[6]:
         _que_cuenta(st, "ver cuándo y con cuántos titulares en funciones la Corte se integra "
                     "con conjueces.",
                     "Con conjuez: firma al menos un conjuez. Titulares en funciones: los de la fecha "
@@ -470,8 +480,8 @@ def pestania_votos(st):
         st.dataframe(c, hide_index=True, width="stretch")
         _descarga(st, c, "conjueces.csv", "d6")
 
-    # 7 ── resumen ─────────────────────────────────────────────────────────────
-    with pest[6]:
+    # 8 ── resumen ─────────────────────────────────────────────────────────────
+    with pest[7]:
         _que_cuenta(st, "las cifras agregadas del recorte, para comparar con otras tablas "
                     "publicadas (por ejemplo, disidencia por juez con mínimo de firmados).",
                     "Las mismas definiciones de las otras pestañas, sumadas en todo el recorte. "

@@ -8,8 +8,9 @@ los nombres que ve quien consulta, lo más reciente primero.
     filas = buscar(tabla, desde=1990, hasta=2006, palabras="feria judicial")
     filas[columnas("acordadas")]
 """
-__version__ = "0.1"  # H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.2"  # H302: leer_votos(), los votos que carga la Secretaría de Jurisprudencia. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
+import json
 import re
 import unicodedata
 
@@ -49,6 +50,8 @@ TABLAS = {
         "orden": ["_anio", "Número"], "ascendente": [False, False],
     },
 }
+VOTOS = f"{CARPETA}/csjn_sjconsulta_votos.csv"
+ANIOS_VOTOS = f"{CARPETA}/csjn_sjconsulta_votos_anios.csv"
 ANIOS_RESOLUCIONES = f"{CARPETA}/resoluciones/csjn_resoluciones_anios.csv"
 NUMERICAS = ["Tomo", "Página", "Número"]
 RE_DIA = re.compile(r"^(\d\d)/(\d\d)/(\d{4})$")
@@ -122,6 +125,31 @@ def buscar(df, desde=None, hasta=None, palabras="", **iguales):
     for palabra in normalizar(palabras).split():
         sel &= df["_busca"].str.contains(palabra, regex=False)
     return df[sel]
+
+
+def leer_votos(origen):
+    """(casos, firmas) de la tabla de votos de sjconsulta, con las columnas que usa analisis.py.
+
+    casos tiene una fila por fallo y firmas una por fallo y juez, también los que no firman. La
+    disidencia parcial va con la total, porque la Secretaría las distingue solo en una parte de los
+    años. Los fallos cargados en bloques no dicen quién no firmó, y en ellos n_funciones va vacío.
+    """
+    d = pd.read_csv(origen, dtype=str, keep_default_na=False,
+                    usecols=["anio", "posiciones", "patron", "fuente"])
+    casos = pd.DataFrame({"caso_id_canonico": d.index, "anio": d["anio"], "voting_pattern": d["patron"]})
+    filas = []
+    for caso, anio, patron, pos, fuente in zip(d.index, d["anio"], d["patron"], d["posiciones"], d["fuente"]):
+        pos = json.loads(pos)
+        titulares = None if fuente == "bloques" else sum("(conjuez" not in j for j in pos)
+        filas += [(caso, anio, j, p.replace(" parcial", ""), patron, titulares, "(conjuez" in j) for j, p in pos.items()]
+    return casos, pd.DataFrame(filas, columns=["caso_id_canonico", "anio", "juez", "estado",
+                                               "voting_pattern", "n_funciones", "conjuez"])
+
+
+def cobertura_votos(origen):
+    """{año: qué parte de los fallos que lista la Secretaría tiene votos cargados}."""
+    a = pd.read_csv(origen, dtype={"anio": str})
+    return dict(zip(a["anio"], a["n_con_votos"] / a["n_fallos"]))
 
 
 def numeros_que_faltan(origen, desde, hasta):
