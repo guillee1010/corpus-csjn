@@ -23914,6 +23914,6 @@ El operador marcó que `.github/CONTRIBUTING.md` era muy restrictivo, porque sol
 
 ### H296 — Adenda: deuda nueva M89
 
-El operador pidió dejar anotado que, cuando termine la incorporación de las fuentes nuevas, hay que actualizar la consulta en línea (`scripts/consulta/app.py`) y el explorador (`scripts/explorador/exploradorv8.py`). Queda como M89, abierta. De los 13 CSV de `output/parser/` la primera lee 3 y el segundo 8. Ninguno lee `output/externos/`. Falta decidir qué se agrega a cada uno. Sin cambios en los CSV ni en los scripts.
+El operador pidió dejar anotado que, cuando termine la incorporación de las fuentes nuevas, hay que actualizar la consulta en línea (`scripts/consulta/app.py`) y el explorador (`scripts/explorador/exploradorv8.py`). Queda como M89, abierta. De los 13 CSV de `output/parser/` la primera lee 3 y el segundo 8. Ninguno lee `output/externos/`. Criterio del operador: las dos son aplicaciones de Streamlit y deberían permitir consultar todos los CSV, por ejemplo en pestañas distintas. Sin cambios en los CSV ni en los scripts.
 
-**Commits:** 1.
+**Commits:** 2.
