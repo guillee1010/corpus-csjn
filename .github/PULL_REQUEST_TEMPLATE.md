@@ -16,5 +16,5 @@
 - [ ] Corrí `python scripts/tests/correr_candados.py --sin regresion` y pegué el resultado. GitHub corre después todos los candados y los tests sobre este PR.
 - [ ] Si toqué el parser, un deriver, un clasificador o un vocabulario, corrí la regresión y expliqué las diferencias.
 - [ ] No edité a mano los CSV de `output/parser/`, el sello ni los `.md` de `corpus/`.
-- [ ] No incluí datos personales, claves ni material de terceros sin permiso.
+- [ ] No incluí datos personales ajenos a una fuente oficial y pública, claves ni material de terceros sin permiso.
 - [ ] Acepto que mi aporte se publique con las licencias del proyecto (MIT para el código, CC BY 4.0 para los datos y la documentación).

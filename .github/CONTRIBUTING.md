@@ -49,7 +49,7 @@ Un cambio en el parser modifica datos, por lo que es esperable que la regresión
 
 ### Qué no se acepta
 
-- Datos personales que no estén publicados en los tomos de Fallos, incluidos los nombres de funcionarios que aparecen en las descargas de sjconsulta.
+- Datos personales que no provengan de una fuente oficial y pública. Lo que la Corte publica en los tomos de Fallos o en su sitio se puede incluir, con el enlace a la fuente. Los nombres de quienes cargan los registros en sjconsulta no se incluyen, porque son datos internos del sistema y no parte de lo que la Corte publica como decisión.
 - Claves, tokens o contraseñas.
 - Material de terceros sin permiso para publicarlo.
 
