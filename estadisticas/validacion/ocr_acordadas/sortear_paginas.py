@@ -1,4 +1,4 @@
-"""sortear_paginas.py 0.1 (H298). Sortea las 30 páginas por década, y tres de reserva, entre los .md con OCR.
+"""sortear_paginas.py 0.1 (H299). Sortea las 30 páginas por década, y tres de reserva, entre los .md con OCR.
 
 Uso, desde la raíz del repo: python estadisticas/validacion/ocr_acordadas/sortear_paginas.py . muestra.csv
 Quedan afuera las 30 acordadas de la muestra de H295-03 y 155224, cuyo .md se había visto al abrir la sesión.

@@ -1,4 +1,4 @@
-"""controlar_fechas.py 0.1 (H298). Busca acordadas cuyo .md no es el que declara el sitio.
+"""controlar_fechas.py 0.1 (H299). Busca acordadas cuyo .md no es el que declara el sitio.
 
 Uso, desde la raíz del repo: python estadisticas/validacion/ocr_acordadas/controlar_fechas.py . > lista.txt
 Pide rapidfuzz. No escribe nada en el repo. Imprime:

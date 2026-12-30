@@ -1,4 +1,4 @@
-"""medir_ocr_acordadas.py 0.1 (H298). Mide los caracteres y las palabras mal leídos en los .md de las acordadas.
+"""medir_ocr_acordadas.py 0.1 (H299). Mide los caracteres y las palabras mal leídos en los .md de las acordadas.
 
 Uso: python medir_ocr_acordadas.py <referencia> <md> <muestra.csv> <paginas_por_decada.csv> <salida>
 Pide rapidfuzz.

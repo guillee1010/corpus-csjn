@@ -1,4 +1,4 @@
-# Cuánto se lee mal en los `.md` de las acordadas (H298)
+# Cuánto se lee mal en los `.md` de las acordadas (H299)
 
 Mide los caracteres y las palabras mal leídos en los 2.749 `.md` de acordadas que pasaron por OCR. `confianza_ocr` es lo que declara Tesseract, que no es lo mismo. No cambia ningún CSV del corpus, el sello ni `corpus/`.
 
