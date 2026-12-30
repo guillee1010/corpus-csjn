@@ -24008,4 +24008,41 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 
 **Scripts creados:** ninguno en el repo.
 
+## H299 — Cuánto se lee mal en las acordadas a máquina (2026-12-30)
+
+**Objetivo:** el porcentaje de caracteres y de palabras mal leídos en los `.md` de las acordadas. Hasta acá solo estaba la confianza que declara el OCR.
+
+### H299-01 — Muestra y transcripción
+
+- 30 páginas de 30 acordadas, sorteadas por década con la semilla 20261230, sin las 30 de H295-03. Los PDF salieron del respaldo del operador en Google Drive.
+- Transcriptas por un modelo, Claude, mirando la imagen y sin ver el `.md`. El operador le dio una lectura general a cinco, sorteadas, y dijo que dicen lo mismo y que las diferencias no cambian el sentido. No fue un control letra por letra.
+- `medir_kraken.py` no servía tal cual, porque lee imágenes con Kraken. `medir_ocr_acordadas.py` 0.1 toma sus criterios.
+
+### H299-02 — Resultado
+
+- Texto a máquina, con cada década pesada por sus páginas: 2,4 % de caracteres mal (1,3 a 3,7) y 6,7 % de palabras mal (4,6 a 9,0), contando tildes y puntuación. Sin eso, 4,2 % de palabras. De las palabras de cuatro letras o más, el 3,0 % no aparece al buscarla (1,6 a 4,8).
+- Los noventa y lo anterior tienen entre 7,6 % y 12,2 % de palabras mal. Desde 2000, entre 2,2 % y 4,6 %.
+- A mano salieron bien 2 de 40. Los sellos de firma tienen mal el 88 % de las palabras y el membrete en cursiva el 56 %. Salió un solo cuadro, con 11,4 %.
+- El OCR no escribe nunca º, ° ni ª en los 2.749 `.md`. "Art. 3º" puede quedar como "art. 39".
+
+### H299-03 — Texto que falta
+
+- El OCR saltea renglones enteros en algunas copias desvaídas y la confianza no lo muestra. 155377 (47/1972) tiene 77,5 y 17 palabras de una hoja llena.
+- 19 `.md` con OCR tienen menos de 60 palabras. Se miraron 9 contra el PDF y a las 9 les falta la mayor parte (155222, 154114, 155377, 155221, 155434, 155004, 155113, 154097 y 153634). La muestra de 30 no tomó ninguna de esas.
+
+### H299-04 — PDF equivocados
+
+- Comparados el mes y el año del texto con los del sitio en las 3.099 con `.md`. En 2.930 coincide lo que se pudo leer (el mes, el año o los dos), en 157 no se leyó ninguno y en 12 no coincidía. El día no se controló.
+- De las 12, ocho son errores del OCR o fechas de otra norma citada, dos son las ya conocidas (29/2005 y 30/2005), una es la 6/2006, que dice marzo por un error que corrigió la 7/2006, y una es nueva. La 3/2001 es del 27 de febrero y el sitio dice 27 de diciembre.
+- Comparados también los resúmenes con los textos. No se encontró ningún PDF cambiado. Cinco resúmenes del sitio no corresponden (23/1965 y 15, 16, 17 y 18 de 1967). La 1/1970 lleva el sello 51.
+- Las 1.595 manuscritas quedan sin revisar.
+
+### H299 — Estado final
+
+- **Acordadas:** `csjn_acordadas.csv` con siete observaciones nuevas (43 en total), armado con `tabla_acordadas_csjn.py` 0.1. Ninguna otra columna cambia y los `.md` tampoco. `LEEME.md` con la medición y los avisos.
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Medición:** `estadisticas/validacion/ocr_acordadas/`, nueva (referencia, resultados, `sortear_paginas.py`, `medir_ocr_acordadas.py` y `controlar_fechas.py`, los tres 0.1).
+- **Deuda:** sin cambios.
+- **Pendiente:** contar cuántas acordadas perdieron texto, comparando la tinta de la hoja con las palabras leídas, si el operador lo quiere.
+
 **Commits:** 1.

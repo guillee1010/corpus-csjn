@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H299 (2026-12-30)
+
+- `output/externos/acordadas/`: `csjn_acordadas.csv` suma siete observaciones (36→43), cinco resúmenes del sitio que no corresponden, una fecha mal cargada y un sello con otro número. `LEEME.md` dice cuánto se lee mal y qué texto falta. Los `.md` no cambian. Fuera del sello; los trece CSV no cambian.
+- `estadisticas/validacion/ocr_acordadas/`, nueva: 30 páginas transcriptas y la medición de caracteres y palabras mal leídos.
+
 ## H296 (2026-12-29)
 
 - `output/externos/resoluciones/`, nueva: `csjn_resoluciones.csv` (102.722 filas, 12 columnas), `csjn_resoluciones_anios.csv` (31 años) y `LEEME.md` (D38). Fuera del sello; los trece CSV no cambian.
