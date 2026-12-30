@@ -23917,3 +23917,67 @@ El operador marcó que `.github/CONTRIBUTING.md` era muy restrictivo, porque sol
 El operador pidió dejar anotado que, cuando termine la incorporación de las fuentes nuevas, hay que actualizar la consulta en línea (`scripts/consulta/app.py`) y el explorador (`scripts/explorador/exploradorv8.py`). Queda como M89, abierta. De los 13 CSV de `output/parser/` la primera lee 3 y el segundo 8. Ninguno lee `output/externos/`. Criterio del operador: las dos son aplicaciones de Streamlit y deberían permitir consultar todos los CSV, por ejemplo en pestañas distintas. Sin cambios en los CSV ni en los scripts.
 
 **Commits:** 2.
+
+## H297 — Los secretarios letrados en las acordadas y en las resoluciones de personal (2026-12-30)
+
+**Objetivo:** saber si las acordadas y las resoluciones de personal sirven para estudiar la burocracia de la Corte, en particular la permanencia de los secretarios letrados (H4 de la tesis). Sesión de diagnóstico, sin cambios en los datos.
+
+### H297-01 — El organigrama del sitio
+
+- Leídas las 56 dependencias de `csjn.gov.ar/institucional/organigrama`. El detalle de cada una aparece al hacer clic y trae la norma que el sitio le atribuye.
+- El campo de norma mezcla acordadas de estructura con acordadas que designan al titular. Las Secretarías Judiciales N° 4, 6 y 7 no traen ninguna. Las vocalías no citan acordada (dos citan la ley 16.895).
+- Las 21 acordadas que cita para las secretarías, la Oficina de Estadísticas y la Dirección de Comunicación están en `csjn_acordadas.csv` y tienen `.md`.
+
+### H297-02 — La historia de las secretarías judiciales
+
+Reconstruida desde la tabla de acordadas, el texto de los `.md` y cuatro manuscritas leídas a ojo desde el PDF del sitio.
+
+- 1/1863. Un secretario, un ujier y un ordenanza. El secretario hace de relator. Sus auxiliares son amovibles a su voluntad y cobran de él.
+- 125/1896. Reglamento interno de la Secretaría, de disciplina del personal. Una Secretaría con varios secretarios.
+- 214/1945. Tres secretarios por función, de superintendencia, de despacho y de interior.
+- Reglamento para la Justicia Nacional de 1952. Separa la Secretaría de Superintendencia (arts. 93 a 98) de las Secretarías Judiciales (arts. 99 a 102). Leído por resumen de dos copias web.
+- 5/1975 (Superintendencia Judicial pasa a ser la N° 3), 27/1985 y 28/1985 (se suprime Interior y se crean la N° 4 y la N° 5), 10/1990 y 13/1991 (laboral, que recibe el N° 6, y tributaria, N° 7), 53/1996 (suprime la N° 5), 24/2003 (la vuelve a crear), 1/2005 (la suprime), 17/2005 (derechos humanos a la N° 6), 18/2006 (tercera creación de la N° 5), 1/2012 (derechos humanos a la N° 5), 10/2014 (la N° 2 queda con lo previsional y lo civil pasa a la N° 1), 8/2015 y 36/2015 (ambiental y consumo), 18/2024 (penal especial).
+- La N° 5 no tiene acordada de supresión después de 2006. La resolución 207/2018 acepta la renuncia de su titular y la 979/2018 pasa a sus cinco agentes a las Secretarías N° 4 y N° 6 y a Bibliotecas. Es su última mención.
+- Sin resolver: cuándo reciben número la N° 1 y la N° 2 (entre 1945 y 1975) y si el reglamento del 3 de marzo de 1948 (acordada 1/1948, manuscrita) derogó a los anteriores.
+- Los PDF de las acordadas manuscritas están cortados por folio y no por acordada. El de la 125/1896 trae los folios 160 a 163, con el final del reglamento, la 126 y el comienzo de la 127. El comienzo del reglamento está en el PDF de la 123/1896. Visto en esos tres PDF, sin medir en el resto.
+
+### H297-03 — Paso 1, los secretarios letrados en las acordadas
+
+- Leídas las 146 acordadas que nombran el cargo, 108 por el resumen y 38 solo por el texto. Quedaron afuera la Procuración General (22 acordadas) y los prosecretarios letrados.
+- 76 personas identificadas como secretario letrado de la Corte. 51 tienen fecha de entrada (37 designaciones, 11 por la transformación de cargos de la 29/1975 y 3 traslados desde la Procuración por la 6/1988), todas de 1965 a 1990. 12 tienen entrada y salida. 10 tienen salida sin entrada.
+- El hueco de fuente va de mediados de 1990 a septiembre de 1996. Desde 1990 las designaciones salen por resolución (la acordada 18/1991 cita una de junio de 1990) y las resoluciones del sitio empiezan el 1/10/1996.
+- De 1959 a 1964 hay ocho acordadas manuscritas con resumen “Secretario letrado”, sin texto leído.
+- Las 12 con entrada y salida no sirven para medir duración, porque son las que se fueron pronto y dejaron rastro.
+- Marco normativo de la permanencia: 49/1971 (estabilidad), 49/1973 (art. 102 bis del Reglamento), 52/1986 (estabilidad a los seis meses, según su resumen), 30/1987 (ascenso directo en los cargos superiores y en los de confianza), 63/1990 (prosecretarios letrados de los ministros).
+
+### H297-04 — Paso 2, doscientos resúmenes de resoluciones de personal
+
+- Muestra de 200 con la semilla 20261230, cuarenta por tema (nombramientos, promociones, contratos, adscripciones y renuncias), sacados de las filas de cada tema ordenadas por `id`. Leídos uno por uno.
+- El cargo se lee en 36 y la dependencia en 114. Las dos cosas, en 27. La fecha de la resolución está en los 200 y la fecha desde la que rige casi nunca.
+- Por tema. Nombramientos, cargo en 21 y dependencia en 34. Promociones, 1 y 37. Contratos, 8 y 34. Adscripciones, 4 y 9. Renuncias, 2 y ninguna.
+- Sobre las 35.293 resoluciones de esos cinco temas, 290 nombran una vocalía de la Corte, 479 una secretaría judicial y 154 dicen secretario o prosecretario letrado. 3.672 no tienen resumen. En todo Personal (70.762), 468 nombran una vocalía de la Corte y 895 una secretaría judicial.
+- “Vocalía” nombra también a las de la Cámara de Casación y a las del Consejo de la Magistratura. Son 500 en los cinco temas, casi todas contratos. Un primer conteo de la sesión las había sumado a las de la Corte (721) y se corrigió.
+- Las vocalías de la Corte casi no aparecen antes de 2006.
+
+### H297-05 — Paso 3, si alcanza
+
+- No alcanza para medir la permanencia por persona. De 3.035 renuncias aceptadas, 19 dicen secretario o prosecretario letrado, y ninguna de las 40 leídas dice la oficina. De 49 personas que entraron por acordada hasta 1990, 16 reaparecen en las resoluciones y menos de diez tienen ahí la renuncia aceptada.
+- Alcanza para describir el movimiento de personal por oficina desde 2006.
+- Probados siete PDF de resoluciones. Los de 2014 en adelante tienen texto y traen cargo de origen, cargo de destino, dependencia y fecha desde la que rige. Los de 2000, 2006 y 2010 son imágenes sin texto.
+
+### H297-06 — La secretaría y la materia
+
+Propuesta del operador. La radicación de sjconsulta (`secretaria_sj`), con las fechas de las acordadas de H297-02, puede servir para calibrar `derivar_materia.py` o para segmentar por fechas el control contra la secretaría. Anotada en `deuda/M80.md` con lo medido. `secretaria_sj` tiene valor en 2.928 de los 5.737 fallos y el corte de la acordada 10/2014 se ve en los datos de la N° 2.
+
+### H297 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** sin cambios.
+- **Deuda:** M80 actualizada. No se abrió ninguna.
+- **Decisiones del operador:** ninguna anotada.
+- **Pendiente:** el texto de las 1.363 resoluciones que nombran una vocalía o una secretaría judicial, si el operador quiere medir la permanencia por persona. Las ocho manuscritas de 1959 a 1964. La tabla fechada de secretarías de M80.
+- **Nombres:** se usaron en la sesión solo para unir actos de una misma persona, sobre las tablas publicadas. No se guardó ninguna lista y este bloque no trae ninguno.
+
+**Scripts creados:** ninguno en el repo.
+
+**Commits:** 1 (la bitácora y la deuda M80).
