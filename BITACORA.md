@@ -24074,3 +24074,13 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
 - **Tests:** `scripts/tests/test_externos.py`, nuevo (12). `scripts/tests/test_app_consulta.py`, ampliado (8).
 - **Deuda:** M89 sigue abierta. Falta el explorador, con los mismos módulos, y los demás CSV.
+
+### H300 — Adenda: el explorador y la app pública
+
+- PR #152 fusionado (`db2b7d6`). Las cuatro pestañas de la app pública abiertas en el navegador, con los datos de ese commit.
+- Los enlaces armados al PDF del tomo abren en la página del fallo. Vistos 253:424 y 23:35.
+- `exploradorv8.py` v8.3, con pestañas de arriba Fallos, Históricos, Acordadas y Resoluciones y los mismos módulos que la consulta. Corre solo la abierta. El recorte de los fallos se conserva al pasar por otra pestaña y el enlace a un caso (`?caso=`) sigue abriendo ese caso.
+- El explorador no tenía test. `scripts/tests/test_explorador.py`, nuevo (6).
+- Memoria del explorador con las tres tablas abiertas, 851 MB como máximo, en una copia local. Corre en la computadora del operador, sin el límite de Streamlit.
+- Los tests de la consulta pasan también con Streamlit 1.65.0, el mínimo que pide `requirements.txt`.
+- **Pendiente de M89:** el resto de los CSV en las dos aplicaciones.

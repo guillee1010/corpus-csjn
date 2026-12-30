@@ -7,6 +7,7 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - `scripts/consulta/app.py` 0.6→0.7: pestañas de históricos, acordadas y resoluciones, cada una con su dirección (M89). Lo anterior pasa a la pestaña Votos, con las mismas cifras.
 - `scripts/consulta/externos.py` 0.1 (leer y buscar en esas tres tablas, sin Streamlit) y `scripts/consulta/vista_externos.py` 0.1, nuevos, con `scripts/tests/test_externos.py`.
 - `scripts/consulta/requirements.txt` pide Streamlit 1.65 o posterior.
+- `scripts/explorador/exploradorv8.py` v8.3: las mismas tres pestañas, con los mismos módulos. `scripts/tests/test_explorador.py`, nuevo.
 
 ## H299 (2026-12-30)
 

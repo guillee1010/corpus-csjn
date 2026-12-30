@@ -9,6 +9,11 @@ Cambios v8 respecto de v7 (diseño H186, cierra pendiente M16):\n  - v8.1 (misma
     con st.query_params al arranque; se limpia para no re-abrir pegajoso).
     Los ticks quedan intactos para multi-seleccion y descargas. Si los
     filtros activos excluyen el caso, aviso explicito (no falla en silencio).
+  - v8.3 (H300): pestanas de arriba Fallos / Historicos / Acordadas /
+    Resoluciones (M89). Las tres nuevas buscan en output/externos/ con los
+    modulos de la consulta publica (scripts/consulta/externos.py y
+    vista_externos.py). Corre solo la pestana abierta y el recorte de los
+    fallos se conserva al volver.
   - Capa de datos: left-join graceful de TODOS los sidecars del deriver
     (recursos, partes, epilogo, materia) sobre csjn_casos.csv. Schema
     verificado contra parser v26.1 (39 cols, sin causa_inadmisibilidad:
@@ -49,9 +54,14 @@ Uso:
 """
 
 import datetime
+import sys
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "consulta"))
+import externos  # noqa: E402
+import vista_externos  # noqa: E402
 
 # -- Config ------------------------------------------------------------------
 
@@ -1321,7 +1331,43 @@ def _generar_reporte(filtered: pd.DataFrame, seleccion: list) -> str:
 
 # -- Main --------------------------------------------------------------------
 
+PESTANIAS = {"Fallos": None, "Históricos": "historicos",
+             "Acordadas": "acordadas", "Resoluciones": "resoluciones"}
+
+
+@st.cache_resource(show_spinner="Cargando la tabla…")
+def load_externa(clave: str):
+    """Una sola copia de la tabla en memoria. Nadie la modifica."""
+    return externos.leer(clave, REPO_ROOT / externos.TABLAS[clave]["archivo"])
+
+
+def render_externa(clave: str):
+    # Streamlit olvida el valor de un filtro que no se dibuja. Reescribirlo
+    # conserva el recorte de los fallos mientras se mira otra pestana.
+    for k in list(st.session_state.keys()):
+        if k.startswith(FILTER_KEY_PREFIXES):
+            st.session_state[k] = st.session_state[k]
+    archivo = REPO_ROOT / externos.TABLAS[clave]["archivo"]
+    if not archivo.exists():
+        st.error(f"No se encontro: {archivo}")
+        return
+    vista_externos.mostrar(st, clave, load_externa(clave),
+                           lambda ruta: REPO_ROOT / ruta)
+
+
 def main():
+    # on_change="rerun" corre solo la pestana abierta.
+    tabs = st.tabs(list(PESTANIAS), key="ver", on_change="rerun")
+    for tab, clave in zip(tabs, PESTANIAS.values()):
+        if tab.open:
+            with tab:
+                if clave is None:
+                    render_fallos()
+                else:
+                    render_externa(clave)
+
+
+def render_fallos():
     if not CASOS_CSV.exists():
         st.error(f"No se encontro: {CASOS_CSV}")
         st.info(
