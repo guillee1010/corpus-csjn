@@ -3,24 +3,27 @@
 Lee los archivos res_AAAA_crudo.json que baja scripts/validacion/descargar_resoluciones_csjn.py (carpeta local
 scripts/diagnostico/csjn_resoluciones/). No hace pedidos al sitio y no modifica los archivos que lee.
 
-Escribe en la misma carpeta local (ignorada por git), o en la que diga --salida:
-  resoluciones_csjn.csv              una fila por resolución, con los diez campos del sitio y los que arma este script.
-  resoluciones_csjn_publicable.csv   la misma tabla sin detalle ni detalle_texto (ver "Versión publicable").
-  resoluciones_csjn_anios.csv        una fila por año: cuántas hay, el último número y cuántos números faltan.
+Escribe en output/externos/resoluciones/, o en la carpeta que diga --salida:
+  csjn_resoluciones.csv         lo que se publica: una fila por resolución, también las que nombran personas.
+  csjn_resoluciones_anios.csv   una fila por año: cuántas hay, el último número y cuántos números faltan.
+Y en la carpeta local (ignorada por git):
+  resoluciones_csjn.csv              la tabla completa, con los diez campos del sitio y los que arma este script.
   tabla_resoluciones_informe.txt     lo mismo que imprime.
 
-Columnas que arma el script:
-  fecha_iso, anio        la fecha de la resolución, AAAA-MM-DD, y su año (se controla contra el nombre del archivo)
-  numero                 el número, si nro_doc es un número solo; vacío si trae otra cosa ("1234/03", "12 -anexo-")
-  tema_1 … tema_4        path_temas partido en sus niveles ("Asuntos Administrativos", "Personal", "Licencias", …)
-  detalle_texto          detalle sin etiquetas ni entidades HTML
-Los campos del sitio van con su nombre en minúsculas y guion bajo (docId es doc_id). No se saca ninguno de la tabla
-completa. El PDF de cada resolución está en https://www.csjn.gov.ar/documentos/descargar?ID=<doc_id>.
+Columnas de lo que se publica:
+  id               el número de descarga del sitio
+  fecha, anio      la que declara el sitio (AAAA-MM-DD) y su año (se controla contra el nombre del archivo)
+  numero           el número de la resolución. "1514/04" es 1514 si el año es el de la fecha. Vacío si trae otra cosa
+  numero_sitio     el número tal como lo carga el sitio
+  resumen          el del sitio, sin las etiquetas HTML de los enlaces ni saltos de línea
+  expediente       el del sitio
+  tema_1 … tema_4  el tema del sitio, partido en sus niveles ("Asuntos Administrativos", "Personal", "Licencias", …)
+  enlace           el PDF en el sitio de la Corte
+No se publican los campos que repiten a otro (fechaCompleta, pathTemas y el detalle con etiquetas) ni los que valen lo
+mismo en todas (tipoDocId, descripcionTipo y su plural). Medido el 29/12/2026 sobre las 102.722.
 
-Versión publicable. detalle es el resumen de la resolución y nombra a las personas: medido el 29/12/2026 por la forma
-del texto, unas 31.400 de las 102.722, sobre todo en licencias, contratos, renuncias, bonificaciones y sanciones. Sale
-entero y en todos los temas, porque también hay nombres en contrataciones, convenios y obra social. Quedan la fecha,
-el número, el expediente y el tema. Publicarla es una decisión del operador.
+El resumen va completo, con los nombres que trae, por decisión del operador (D38): es información pública y publicada
+por la Corte.
 
 Números que faltan. La Corte numera las resoluciones de corrido en cada año. Un hueco en la numeración es una
 resolución que el sitio no publica (o publica con otro número); la descarga trae todas las que el sitio declara. Se
@@ -28,12 +31,10 @@ cuentan los números entre 1 y el último del año que no aparecen. Hay números
 2011): un número que pasa en más de un 10 % al percentil 99 del año se cuenta aparte, en numeros_fuera_de_serie, y no
 se toma como el último.
 
-LA CARPETA ES SOLO LOCAL: este script no versiona ni publica nada.
-
 Uso, desde la raíz del repo:
   python scripts/analisis/tabla_resoluciones_csjn.py [--carpeta DIR] [--salida DIR]
 """
-__version__ = "0.1"  # H292: primera versión
+__version__ = "0.2"  # H296: escribe lo que se publica en output/externos/resoluciones/; lee los números con el año ("1514/04"), que antes contaba como faltantes. 0.1 H292: primera versión
 import argparse, json, re, sys, time
 from collections import Counter, defaultdict
 from datetime import date
@@ -43,16 +44,26 @@ except Exception: pass
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tabla_acuerdos_sjconsulta import Avance, columna, escribir, sin_etiquetas  # noqa: E402
+from tabla_acordadas_csjn import ENLACE, limpiar  # noqa: E402
+from tabla_acuerdos_sjconsulta import Avance, columna, escribir  # noqa: E402
 
 CARPETA = RAIZ / "scripts" / "diagnostico" / "csjn_resoluciones"
+SALIDA = RAIZ / "output" / "externos" / "resoluciones"
 DEL_SITIO = ["docId", "fecha", "detalle", "tipoDocId", "nroDoc", "nroExpe", "pathTemas", "descripcionTipo",
              "descripcionTipoPlural", "fechaCompleta"]
 NIVELES = 4
 DERIVADAS = ["fecha_iso", "anio", "numero"] + [f"tema_{i}" for i in range(1, NIVELES + 1)] + ["detalle_texto"]
-NO_PUBLICAR = ["detalle", "detalle_texto"]
+PUBLICAR = {"id": "doc_id", "fecha": "fecha_iso", "anio": "anio", "numero": "numero", "numero_sitio": "nro_doc",
+            "resumen": "detalle_texto", "expediente": "nro_expe", **{f"tema_{i}": f"tema_{i}" for i in range(1, NIVELES + 1)}}
 RE_FECHA = re.compile(r"^(\d\d)/(\d\d)/(\d{4})$")
 RE_SALTO = re.compile(r"[\r\n]+")
+RE_NUMERO = re.compile(r"(\d+)(?:/(\d{4}|\d\d))?")
+
+
+def numero(nro, anio):
+    """El número de la resolución, o "" si no es un número solo ni un número con el año de la fecha."""
+    m = RE_NUMERO.fullmatch(nro)
+    return str(int(m[1])) if m and (not m[2] or m[2] in (anio, anio[2:])) else ""
 
 
 def armar(carpeta):
@@ -70,7 +81,7 @@ def armar(carpeta):
                 if k not in campos: campos.append(k)
             nro = (r.get("nroDoc") or "").strip()
             fila = {"fecha_iso": f"{m.group(3)}-{m.group(2)}-{m.group(1)}", "anio": m.group(3),
-                    "numero": str(int(nro)) if nro.isdigit() else "", "detalle_texto": sin_etiquetas(r.get("detalle"))}
+                    "numero": numero(nro, m.group(3)), "detalle_texto": limpiar(r.get("detalle"))}
             fila.update({f"tema_{i}": t.strip() for i, t in enumerate(temas, 1)})
             fila.update({columna(k): "" if v is None else RE_SALTO.sub(" ", str(v)).strip() for k, v in r.items()})
             filas.append(fila)
@@ -109,26 +120,27 @@ def informe(columnas, filas, anios, nuevos):
     out += ["", "Temas (hasta el tercer nivel):"]
     out += [f"  {' - '.join(x for x in t if x)}: {n}" for t, n in Counter(
         tuple(f.get(f"tema_{i}", "") for i in (1, 2, 3)) for f in filas).most_common()]
-    return out + ["", f"Versión publicable: sin {', '.join(NO_PUBLICAR)}."]
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser(description="pasa a CSV la descarga de resoluciones de la Corte")
-    ap.add_argument("--carpeta", default=str(CARPETA)); ap.add_argument("--salida", default=None)
+    ap.add_argument("--carpeta", default=str(CARPETA)); ap.add_argument("--salida", default=str(SALIDA))
     a = ap.parse_args()
-    salida = Path(a.salida or a.carpeta); salida.mkdir(parents=True, exist_ok=True)
+    local, salida = Path(a.carpeta), Path(a.salida); salida.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    print(f"tabla_resoluciones_csjn v{__version__} · lee {a.carpeta} · escribe en {salida}\n")
-    columnas, filas, nuevos = armar(a.carpeta)
+    print(f"tabla_resoluciones_csjn v{__version__} · lee {local} · escribe en {salida}\n")
+    columnas, filas, nuevos = armar(local)
     anios = por_anio(filas)
-    pub = [c for c in columnas if c not in NO_PUBLICAR]
-    escribir(salida / "resoluciones_csjn.csv", columnas, filas, "escribiendo la completa")
-    escribir(salida / "resoluciones_csjn_publicable.csv", pub, [{c: f.get(c, "") for c in pub} for f in filas], "escribiendo la publicable")
-    escribir(salida / "resoluciones_csjn_anios.csv", list(anios[0]), anios, "escribiendo años")
+    if len({f["doc_id"] for f in filas}) != len(filas): sys.exit("Hay ids repetidos. No sigo.")
+    escribir(local / "resoluciones_csjn.csv", columnas, filas, "escribiendo la completa")
+    escribir(salida / "csjn_resoluciones.csv", [*PUBLICAR, "enlace"], [
+        {**{k: f.get(v, "") for k, v in PUBLICAR.items()}, "enlace": ENLACE + f["doc_id"]} for f in filas], "escribiendo la que se publica")
+    escribir(salida / "csjn_resoluciones_anios.csv", list(anios[0]), anios, "escribiendo años")
     txt = informe(columnas, filas, anios, nuevos)
-    (salida / "tabla_resoluciones_informe.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+    (local / "tabla_resoluciones_informe.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
     print("\n" + "\n".join(txt))
-    print(f"\nListo en {time.time() - t0:.0f} s. {len(filas)} filas en resoluciones_csjn.csv y en la publicable, {len(anios)} en la de años.")
+    print(f"\nListo en {time.time() - t0:.0f} s. {len(filas)} filas en la completa y en la que se publica, {len(anios)} en la de años.")
 
 
 if __name__ == "__main__":

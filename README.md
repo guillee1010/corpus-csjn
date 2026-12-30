@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.7910%2FDVN%2FTJTVKW-blue)](https://doi.org/10.7910/DVN/TJTVKW)
 
-Fallos, acordadas y resoluciones de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, en formato de datos. El pipeline y las variables son de los fallos de los tomos 329 a 349 (2006 a 2026). De los fallos de 1863 a 2005 está el índice de sumarios de la Secretaría de Jurisprudencia, con tomo, página, fecha y carátula. Las acordadas (1863 a 2026) están en una tabla y en texto. De las resoluciones administrativas (1996 a 2026) está por ahora el programa que las baja y las pasa a tabla.
+Fallos, acordadas y resoluciones de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, en formato de datos. El pipeline y las variables son de los fallos de los tomos 329 a 349 (2006 a 2026). De los fallos de 1863 a 2005 está el índice de sumarios de la Secretaría de Jurisprudencia, con tomo, página, fecha y carátula. Las acordadas (1863 a 2026) están en una tabla y en texto. Las resoluciones administrativas (1996 a 2026) están en una tabla, con el resumen de cada una.
 
 Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
 
@@ -80,7 +80,13 @@ Carpeta [`output/externos/acordadas`](output/externos/acordadas).
 
 Son las 4.694 que el sitio tenía el 27 de diciembre de 2026, de 1863 a 2026. La [tabla](output/externos/acordadas/csjn_acordadas.csv) las trae todas, con fecha, número, resumen, expediente y enlace al PDF. El texto está en 3.099. Las otras 1.595 son manuscritas y no se pudieron leer. No son fallos y no se suman con ellos. **Para empezar, abrir el [`LEEME.md`](output/externos/acordadas/LEEME.md).** Las arma [`tabla_acordadas_csjn.py`](scripts/analisis/tabla_acordadas_csjn.py).
 
-Las resoluciones administrativas de la Corte todavía no están publicadas acá. Están los programas que las bajan ([`descargar_resoluciones_csjn.py`](scripts/validacion/descargar_resoluciones_csjn.py)) y las pasan a tabla ([`tabla_resoluciones_csjn.py`](scripts/analisis/tabla_resoluciones_csjn.py)).
+### 5. Las resoluciones administrativas de la Corte
+
+Carpeta [`output/externos/resoluciones`](output/externos/resoluciones).
+
+**Origen.** La página de [resoluciones](https://www.csjn.gov.ar/decisiones/resoluciones) del sitio de la Corte Suprema. Los datos de la tabla son los que declara el sitio.
+
+Son las 102.722 que el sitio tenía el 29 de diciembre de 2026, de octubre de 1996 a diciembre de 2026. Tratan de personal, contrataciones, partidas, vehículos, feriados y convenios. La [tabla](output/externos/resoluciones/csjn_resoluciones.csv) trae fecha, número, resumen, expediente, tema y enlace al PDF. El texto completo hay que verlo en el PDF. No son fallos ni acordadas y no se suman con ellos. **Para empezar, abrir el [`LEEME.md`](output/externos/resoluciones/LEEME.md).** Las baja [`descargar_resoluciones_csjn.py`](scripts/validacion/descargar_resoluciones_csjn.py) y las arma [`tabla_resoluciones_csjn.py`](scripts/analisis/tabla_resoluciones_csjn.py).
 
 ### El resto de los CSV
 
@@ -263,7 +269,7 @@ corpus-csjn/
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías) y tablas de datos externos
 │   │   ├── tabla_acordadas_csjn.py    ← arma output/externos/acordadas/ (tabla y .md)
-│   │   └── tabla_resoluciones_csjn.py ← pasa a CSV las resoluciones bajadas, en la carpeta local
+│   │   └── tabla_resoluciones_csjn.py ← arma output/externos/resoluciones/ (tabla y años)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
 │   │   ├── descargar_acordadas.py · medir_acordadas.py · convertir_acordadas.py ← bajan las acordadas (csjn.gov.ar), miden los PDF y los pasan a .md, en una carpeta local
 │   │   ├── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
@@ -295,7 +301,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_dictamen.csv    ← uso del dictamen de la Procuración (deriver)
 │   │   └── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863
+│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863; en resoluciones/, las resoluciones administrativas desde 1996
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales
