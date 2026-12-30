@@ -62,7 +62,7 @@ def test_los_votos_de_los_historicos_corren(app, cual):
     app.selectbox(key=f"votos_h_{'juez' if cual[0] == 'P' else 'division'}_desde").select("1995").run()
     assert not app.exception, [e.value for e in app.exception]
     assert app.dataframe[0].value["Año"].min() == "1995"
-    assert app.dataframe[0].value["Año"].max() == "2005"
+    assert app.dataframe[0].value["Año"].max() == "2026"
 
 
 def test_buscar_una_resolucion(app):

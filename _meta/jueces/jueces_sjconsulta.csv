@@ -1,21 +1,31 @@
-juez,patron,nota
-Argibay,ar[bg]i[bg]ay,
-Bacqué,bacque,
-Barra,barra,
-Belluscio,(?:augusto c\w* )?bel+us?cio,también Bellucio
-Boggiano,(?:antonio )?bog+i\w*o,también Boggino y Boggigano
-Bossert,(?:gustavo a )?bos+ert,también Bosssert
-Caballero,caballero,
-Cavagna Martínez,"cavagna(?:[ ,]+martinez)?",
-Fayt,(?:carlos s )?fayt?,también Fay
-Highton de Nolasco,(?:elena i )?h[io][gh]+ton ?(?:de ?nolas?[cx]o)?|de ?nolas?[cx]o,también Higton y Denolasco
-Levene,(?:ricardo )?levene,
-Lorenzetti,(?:ricardo l\w* )?lore[nz]+e[nt]+i,también Lorezentti
-López,(?:guillermo a f )?lopez,
-Maqueda,(?:juan carlos )?maqueda,
-Moliné O'Connor,(?:eduardo )?moline(?: ?[o0]? ?connor)?|[o0] connor,también Moliné a secas
-Nazareno,(?:julio s )?nazare?no,también Nazarno
-Oyhanarte,(?:julio )?oyhanarte,
-Petracchi,(?:enrique s\w* )?p[erty]+ac+h?i|petra,también Petracci y Pretacchi
-Vázquez,(?:adolfo r\w* )?va[sz]*quez,también Vaquez
-Zaffaroni,(?:e(?:ugenio)? raul )?zaf+a[fr]oni+,
+juez,patron,desde,hasta,nota
+Argibay,ar[bg]i[bg]ay,,,
+Bacqué,bacque,,,
+Barra,barra,1990,1993,
+Belluscio,(?:augusto c\w* )?bel+us?cio,,,también Bellucio
+Black,black,1983,1983,Corte anterior a diciembre de 1983
+Boggiano,(?:antonio )?bog+i\w*o,,,también Boggino y Boggigano
+Bossert,(?:gustavo a )?bos+ert,,,también Bosssert
+Caballero,caballero,1983,1990,
+Carrió,(?:genaro r?\w* )?carrio,1983,1985,
+Cavagna Martínez,"cavagna(?:[ ,]+martinez)?",,,
+Fayt,(?:carlos s )?fayt?,,,también Fay
+Frías,frias,1983,1983,Corte anterior a diciembre de 1983
+Gabrielli,gabrielli,1983,1983,Corte anterior a diciembre de 1983
+García Mansilla,garcia[ -]+mansilla,2025,2025,
+Guastavino,guastavino,1983,1983,Corte anterior a diciembre de 1983
+Highton de Nolasco,(?:elena i )?h[io][gh]+ton ?(?:de ?nolas?[cx]o)?|de ?nolas?[cx]o,,,también Higton y Denolasco
+Levene,(?:ricardo )?levene,,,
+Lorenzetti,(?:ricardo l\w* )?lore[nz]+e[nt]+i,,,también Lorezentti
+López,(?:guillermo a f )?lopez,,,
+Maqueda,(?:juan carlos )?maqueda,,,
+Moliné O'Connor,(?:eduardo )?moline(?: ?[o0]? ?connor)?|[o0] connor,,,también Moliné a secas
+Nazareno,(?:julio s )?nazare?no,,,también Nazarno
+Oyhanarte,(?:julio )?oyhanarte,,,
+Petracchi,(?:enrique s\w* )?p[erty]+ac+h?i|petra,,,también Petracci y Pretacchi
+Renom,renom,1983,1983,Corte anterior a diciembre de 1983
+Rosatti,rosatti,2016,,
+Rosenkrantz,rosenkrantz,2016,,
+Rossi,rossi,1983,1983,Corte anterior a diciembre de 1983
+Vázquez,(?:adolfo r\w* )?va[sz]*quez,1995,2005,también Vaquez
+Zaffaroni,(?:e(?:ugenio)? raul )?zaf+a[fr]oni+,,,

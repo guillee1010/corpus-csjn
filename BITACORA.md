@@ -24127,31 +24127,32 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 
 ---
 
-## H302 — Los votos de 1990 a 2005 en los históricos (2026-12-30)
+## H302 — Los votos que carga la Secretaría de Jurisprudencia, de 1983 a 2026 (2026-12-30)
 
-**Objetivo:** pedido del operador al ver la pestaña de los históricos. Sacar los votos, con el gráfico por juez y año que tiene el corpus, y un gráfico de unanimidad, votos concurrentes y disidencias.
+**Objetivo:** pedido del operador al ver la pestaña de los históricos. Sacar los votos, con el gráfico por juez y año que tiene el corpus, y un gráfico de unanimidad, votos concurrentes y disidencias. Pidió después que la tabla llegue hasta 2026 con la misma fuente.
 
 ### H302-01 — Lo que había
 
-- La tabla de los históricos transcribe los votos de 651 filas. Cuenta además 9.848 filas con `n_sumarios_con_votos`, que son votos cargados en el sumario (campo `votos`, con mayoría, voto, disidencia y abstención) y que ninguna tabla transcribía.
-- Leídos los 232 archivos de 1983 a 2005 de la descarga original, en el disco del operador. Traen votos 45.725 sumarios. De 1983 a 1989, dos fallos. De 1990, algo más de un tercio. De 1991 a 2005, el 98 %.
-- El operador pidió desde 1983. Con esta fuente no se puede. Haría falta leer los tomos.
+- La tabla de los históricos transcribe los votos de 651 filas y cuenta otras 9.848 con `n_sumarios_con_votos`, que son votos escritos en el sumario (mayoría, voto, disidencia y abstención) y que ninguna tabla transcribía.
+- Leídos los 232 archivos de 1983 a 2005 de la descarga original, en el disco del operador, más los de 2006. Traen votos 45.725 y 2.234 sumarios. De 1983 a 1989 casi no hay.
+- Desde 2006 los votos ya estaban en `csjn_sjconsulta_fallos.csv`, por ministro hasta 2011 y en bloques.
 
 ### H302-02 — La tabla
 
-- `votos_historicos_sjconsulta.py` 0.1. `extraer` muestra el avance, graba por mes y retoma. `tabla` arma `csjn_sjconsulta_votos_historico.csv`, con 9.338 fallos y 139 marcados en `revisar`.
-- Los marcados son casi todos errores de carga del sitio. En 94 hay un juez en dos posiciones y en 39 los sumarios de un fallo no coinciden.
-- Los apellidos se leen con `_meta/jueces/jueces_sjconsulta.csv`, que admite las erratas vistas (Bosssert, Pretacchi, Lorezentti).
-- Comprobación con 2006, el único año que está en las dos fuentes (`comparar`). En 536 fallos coinciden 3.125 de 3.135 posiciones (99,7 %).
+- `tabla_votos_sjconsulta.py` 0.1. `extraer` muestra el avance, graba por mes y retoma. `tabla` arma `csjn_sjconsulta_votos.csv` (16.374 fallos, 203 marcados en `revisar`) y la cobertura por año. Los bloques se leen con `pos_sj` de `cruce_sjconsulta.py`.
+- Cobertura. De 1991 a 2011, entre el 94 y el 100 %. Desde 2017, todos. En 1990, el 38 %. De 2012 a 2016, entre el 17 y el 37 %. De 1983 a 1989, 53 fallos.
+- Los marcados son casi todos errores de carga del sitio, un juez en dos posiciones o sumarios de un mismo fallo que no coinciden.
+- Los apellidos se leen con `_meta/jueces/jueces_sjconsulta.csv`, que admite las erratas vistas (Bosssert, Pretacchi, Lorezentti) y los años de quien fue conjuez antes que juez.
+- Contra el corpus (`comparar`), en 5.240 fallos de 2006 a 2026 coinciden 25.688 de 25.923 posiciones (99,1 %). En los sumarios de 2006, 99,7 %. Por ministro, 98,5 %. En bloques, 99,6 %. La lectura de las letras por ministro (M, V, D y A), que estaba sin medir, queda medida.
 
 ### H302-03 — Los gráficos
 
-- En Históricos, pestañas Buscar, Por juez y año, y Unanimidad y disidencias, con el período a elección. El gráfico por juez deja afuera los años con menos de 20 fallos firmados.
-- En Votos, la pestaña Unanimidad y disidencias. Los años sin datos (2012 y 2013) quedan vacíos.
+- En Históricos, pestañas Buscar, Por juez y año, y Unanimidad y disidencias, con el período a elección. En Votos, la pestaña Unanimidad y disidencias.
+- Los años incompletos no son una muestra al azar. En 2014 la unanimidad da 41 % con los fallos que cargó la Secretaría y 58 % en los tomos. Van más claros en el gráfico de unanimidad, con un aviso, y no están en las líneas de cada juez.
 - Las dos series no se unen, porque salen de fuentes distintas.
 
 ### H302 — Estado final
 
 - **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`. Los CSV que ya estaban en `output/externos/` tampoco cambian.
 - **Deuda:** M89 sigue abierta.
-- **Pendiente:** los votos de 1983 a 1989, que solo están en los tomos.
+- **Pendiente:** D32, que decide si se publican los votos de los tomos 335 y 336 ya bajados (389 fallos de 2012 y 2013). Con el mismo pedido al sitio se podrían completar 2014 a 2016, unos 720 fallos. Los votos de los fallos de los acuerdos (99.129 tienen la marca) y los de 1983 a 1989, que solo están en los tomos.

@@ -4,12 +4,13 @@ Recibe Streamlit y una función que abre un archivo del repo, así que sirve igu
 consulta en línea (lee GitHub) y para el explorador (lee el disco). La lectura y la
 búsqueda están en externos.py.
 """
-__version__ = "0.2"  # H302: en Históricos, los votos de 1990 a 2005, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.2"  # H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import analisis as an
 import externos as ex
 
-MINIMO = 20     # fallos firmados en el año para que el porcentaje de un juez vaya al gráfico
+MINIMO = 20     # fallos en el año (o firmados por el juez) para que el porcentaje vaya al gráfico
+COMPLETO = 0.8  # con menos votos cargados que esto, el año se dibuja más claro
 MAXIMO = 1000   # filas que se mandan al navegador; la descarga trae todas
 
 TEXTOS = {
@@ -20,7 +21,7 @@ TEXTOS = {
         "aviso": "**Una fila no es un fallo.** Un fallo puede tener varias filas, porque la Secretaría "
                  "carga sumarios. Casi todas las fechas anteriores a 1987 son solo el año. La "
                  "clasificación de la Secretaría (sentido, tipo de recurso) está solo en 2.735 "
-                 "filas y no se muestra acá. Los votos de 1990 a 2005 están en las otras dos pestañas.",
+                 "filas y no se muestra acá. Los votos están en las otras dos pestañas.",
         "palabras": "Palabras de la carátula o de las voces",
     },
     "acordadas": {
@@ -90,15 +91,19 @@ COLORES = {"light": ["#257de0", "#f47230", "#00b894", "#f2a600"],
            "dark": ["#338ced", "#e76624", "#00a888", "#d28e05"]}
 
 
-def grafico_division(st, t):
-    """Una columna por año con el porcentaje de cada clase. `t` sale de analisis.division_anual."""
+def grafico_division(st, t, incompletos=()):
+    """Una columna por año con el porcentaje de cada clase. `t` sale de analisis.division_anual.
+    Los años de `incompletos` van más claros."""
     import altair as alt
+    t = t[t["Fallos"] >= MINIMO]
     if not len(t):
+        st.caption(f"No hay ningún año con {MINIMO} fallos o más para graficar.")
         return
     clases = list(an.DIVISION.values())
     largo = t.melt(["Año", "Fallos"], [f"{c} (%)" for c in clases], "Clase", "Porcentaje")
     largo["Clase"] = largo["Clase"].str.removesuffix(" (%)")
     largo["orden"] = largo["Clase"].map(clases.index)
+    largo["Completo"] = ~largo["Año"].isin(list(incompletos))
     anios = [str(a) for a in range(int(t["Año"].min()), int(t["Año"].max()) + 1)]   # el año sin datos queda vacío
     tema = "dark" if getattr(st.context.theme, "type", None) == "dark" else "light"
     st.altair_chart(alt.Chart(largo).mark_bar(stroke="#191919" if tema == "dark" else "#ffffff", strokeWidth=1).encode(
@@ -107,11 +112,12 @@ def grafico_division(st, t):
         color=alt.Color("Clase:N", scale=alt.Scale(domain=clases, range=COLORES[tema]),
                         legend=alt.Legend(orient="top", title=None, labelLimit=300)),
         order=alt.Order("orden:Q"),
+        opacity=alt.condition("datum.Completo", alt.value(1), alt.value(0.45)),
         tooltip=["Año", "Clase", alt.Tooltip("Porcentaje:Q", format=".1f"), "Fallos"]), width="stretch")
 
 
 def cargar_votos(_abrir):
-    return ex.leer_votos(_abrir(ex.VOTOS_HISTORICOS))
+    return *ex.leer_votos(_abrir(ex.VOTOS)), ex.cobertura_votos(_abrir(ex.ANIOS_VOTOS))
 
 
 def _descarga(st, tabla, nombre):
@@ -120,20 +126,27 @@ def _descarga(st, tabla, nombre):
 
 
 def votos_historicos(st, abrir, que):
-    """Los votos de 1990 a 2005, `que` es "juez" o "division"."""
-    casos, firmas = st.cache_resource(ttl=3600, show_spinner="Cargando los votos…")(cargar_votos)(abrir)
+    """Los votos que carga la Secretaría. `que` es "juez" o "division"."""
+    casos, firmas, cobertura = st.cache_resource(ttl=3600, show_spinner="Cargando los votos…")(cargar_votos)(abrir)
     guardar = {"persist_state": "session"}
-    anios = [str(a) for a in range(1990, 2006)]
+    anios = sorted(casos["anio"].unique())
+    st.header(f"Votos según la Secretaría de Jurisprudencia, {anios[0]} a {anios[-1]}")
     c = st.columns(2)
-    desde = c[0].selectbox("Desde", anios, key=f"votos_h_{que}_desde", **guardar)
+    desde = c[0].selectbox("Desde", anios, index=anios.index("1990"), key=f"votos_h_{que}_desde", **guardar)
     hasta = c[1].selectbox("Hasta", anios, index=len(anios) - 1, key=f"votos_h_{que}_hasta", **guardar)
     casos, firmas = (x[(x["anio"] >= desde) & (x["anio"] <= hasta)] for x in (casos, firmas))
+    incompletos = [a for a in sorted(casos["anio"].unique()) if cobertura.get(a, 0) < COMPLETO]
     st.markdown(f"**{_n(len(casos), 'fallo', 'fallos')}** con votos cargados.")
+    if incompletos:
+        st.warning("Años incompletos, con la parte de los fallos que tiene votos cargados. "
+                   + ", ".join(f"{a} ({100 * cobertura.get(a, 0):.0f} %)" for a in incompletos)
+                   + ". No se sabe si los que faltan se parecen a los que están.")
     if que == "division":
         with st.expander("Qué cuenta"):
             st.markdown(QUE_ES_CADA_CLASE)
         t = an.division_anual(casos)
-        grafico_division(st, t)
+        grafico_division(st, t, incompletos)
+        st.caption(f"Más claros, los años incompletos. Los de menos de {MINIMO} fallos están solo en la tabla.")
     else:
         with st.expander("Qué cuenta"):
             st.markdown("- **Firmados:** fallos en que el juez está en la mayoría, vota por separado o disiente.\n"
@@ -141,8 +154,8 @@ def votos_historicos(st, abrir, que):
                         "- **Firma la cabeza en divididos:** en los fallos no unánimes que firmó, cuántas veces "
                         "formó la mayoría.\n"
                         "- **No firma:** los fallos en que la Secretaría lo anota entre los que no participan "
-                        "(ella los llama abstenciones). No dice el motivo.\n"
-                        "- La Secretaría no distingue la disidencia parcial de la total.")
+                        "(ella los llama abstenciones). No dice el motivo. Desde 2012 no carga ese dato.\n"
+                        "- La disidencia parcial cuenta como disidencia.")
         titulares = firmas[~firmas["conjuez"] & (firmas["estado"] != "no firma")].groupby("juez").size()
         titulares = titulares.sort_values(ascending=False)
         jueces = st.multiselect("Jueces", list(titulares.index), default=list(titulares.index[:9]),
@@ -153,20 +166,21 @@ def votos_historicos(st, abrir, que):
         if len(t):
             medida = st.selectbox("Gráfico", [x for x in t.columns if x.endswith("(%)")],
                                   key="votos_h_medida", **guardar)
-            st.line_chart(t[t["Firmados"] >= MINIMO].pivot(index="Año", columns="Juez", values=medida))
-            st.caption(f"El gráfico deja afuera los años en que un juez firma menos de {MINIMO} fallos. "
-                       "Están en la tabla.")
+            serie = t[(t["Firmados"] >= MINIMO) & ~t["Año"].isin(incompletos)]
+            serie = serie.pivot(index="Año", columns="Juez", values=medida)
+            st.line_chart(serie.reindex([str(a) for a in range(int(desde), int(hasta) + 1)]))   # el año sin datos corta la línea
+            st.caption(f"El gráfico deja afuera los años incompletos y aquellos en que un juez firma menos de "
+                       f"{MINIMO} fallos. Están en la tabla.")
     st.dataframe(t, hide_index=True, width="stretch")
     _descarga(st, t, f"historicos_{que}")
-    st.info("Los votos son los que carga la Secretaría de Jurisprudencia en sus sumarios. De 1991 a 2005 están en "
-            "casi todos los fallos publicados y de 1990 en poco más de un tercio. **Antes de 1990 no los cargó.** "
-            "No conviene unir esta serie con la de la pestaña de los fallos de 2006 en adelante, que sale de los tomos. "
-            "En los 536 fallos de 2006 que están en las dos, coincide la posición del 99,7 % de los jueces.")
+    st.info("Los votos son los que carga la Secretaría de Jurisprudencia en sjconsulta, y no los que lee este proyecto "
+            "en los tomos, que están en la pestaña de los fallos de 2006 en adelante. En los 5.240 fallos que están en "
+            "las dos fuentes coincide la posición del 99 % de los jueces. **Antes de 1990 la Secretaría cargó los votos "
+            "de muy pocos fallos.**")
 
 
 def mostrar(st, clave, tabla, abrir):
     """Dibuja la pestaña. `tabla` sale de externos.leer y `abrir(ruta)` da un archivo del repo."""
-    st.header(TEXTOS[clave]["titulo"])
     if clave != "historicos":
         return buscador(st, clave, tabla, abrir)
     pestanias = st.tabs(["Buscar", "Por juez y año", "Unanimidad y disidencias"], key="historicos_ver",
@@ -178,8 +192,9 @@ def mostrar(st, clave, tabla, abrir):
 
 
 def buscador(st, clave, tabla, abrir):
-    """Los filtros, la tabla y la descarga."""
+    """El título, los filtros, la tabla y la descarga."""
     t = TEXTOS[clave]
+    st.header(t["titulo"])
     st.caption(f"{t['origen']} Qué trae cada columna, en [la documentación]({ex.GITHUB}/{LEEME[clave]}). "
                f"El [CSV completo]({ex.GITHUB}/{ex.TABLAS[clave]['archivo']}) está en GitHub.")
 

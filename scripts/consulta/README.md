@@ -7,7 +7,7 @@ Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una t
 | Pestaña | Qué hay | Cómo se busca |
 |---|---|---|
 | Votos | Los fallos de los tomos 329 a 349 (2006–2026), con el análisis de cómo vota cada juez | Con los filtros de la barra lateral |
-| Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos de 1990 a 2005 | Por año, tomo, página y palabras de la carátula o de las voces |
+| Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos que carga la Secretaría | Por año, tomo, página y palabras de la carátula o de las voces |
 | Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer | Por año, número y palabras del resumen |
 | Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF | Por año, número, tema, subtema y palabras del resumen |
 
@@ -17,12 +17,12 @@ En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene e
 
 ## Los votos en Históricos
 
-De 1990 a 2005 la Secretaría dice en cada sumario quiénes forman la mayoría, quiénes votan por separado, quiénes disienten y quiénes no firman. Con eso hay dos pestañas, con el período a elección.
+La Secretaría de Jurisprudencia carga en sjconsulta cómo votó cada juez. Con eso hay dos pestañas, con el período a elección, de 1983 a 2026.
 
 - **Por juez y año:** el mismo gráfico que tiene Votos.
 - **Unanimidad y disidencias:** qué parte de los fallos de cada año es unánime, tiene voto concurrente, disidencia o las dos cosas.
 
-Salen de `output/externos/csjn_sjconsulta_votos_historico.csv`. Antes de 1990 la Secretaría no cargó los votos. La serie no se une con la de Votos, porque son fuentes distintas.
+Salen de `output/externos/csjn_sjconsulta_votos.csv`. Antes de 1990 la Secretaría cargó los votos de muy pocos fallos, y en 1990 y de 2012 a 2016, de menos de la mitad. La pantalla lo avisa. Esos años van más claros en el gráfico de unanimidad y no están en las líneas de cada juez. La serie no se une con la de Votos, porque son fuentes distintas.
 
 ## La pestaña Votos
 

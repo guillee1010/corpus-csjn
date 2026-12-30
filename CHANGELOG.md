@@ -4,8 +4,8 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 ## H302 (2026-12-30)
 
-- `output/externos/csjn_sjconsulta_votos_historico.csv`, nueva: cómo votó cada juez en 9.338 fallos, casi todos de 1990 a 2005, según la Secretaría de Jurisprudencia. Fuera del sello; los trece CSV no cambian.
-- `scripts/analisis/votos_historicos_sjconsulta.py` 0.1, su test y `_meta/jueces/jueces_sjconsulta.csv`, nuevos.
+- `output/externos/csjn_sjconsulta_votos.csv`, nueva: cómo votó cada juez en 16.374 fallos de 1983 a 2026, según la Secretaría de Jurisprudencia, con la cobertura por año en `csjn_sjconsulta_votos_anios.csv`. Fuera del sello; los trece CSV no cambian.
+- `scripts/analisis/tabla_votos_sjconsulta.py` 0.1, su test y `_meta/jueces/jueces_sjconsulta.csv`, nuevos.
 - `scripts/consulta/app.py` 0.7→0.8, `analisis.py` 0.4→0.5, `externos.py` y `vista_externos.py` 0.1→0.2: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos y en Históricos, y gráfico por juez y año en Históricos.
 
 ## H301 (2026-12-30)
