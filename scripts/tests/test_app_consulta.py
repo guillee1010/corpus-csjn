@@ -68,6 +68,19 @@ def test_los_votos_de_los_historicos_corren(app, cual):
     assert not app.exception, [e.value for e in app.exception]
 
 
+@pytest.mark.parametrize("pestania, total, tema", [("Acordadas", 4676, "Feria y días inhábiles"),
+                                                   ("Resoluciones", 102722, "Personal")])
+def test_por_anio_y_tema_corre(app, pestania, total, tema):
+    clave = pestania.lower()
+    app.session_state[f"{clave}_ver"] = "Por año y tema"
+    abrir(app, pestania)
+    assert app.dataframe[0].value["Total"].sum() == total
+    app.slider(key=f"{clave}_t_anios").set_range(2004, 2004)
+    app.selectbox(key=f"{clave}_t_tema").select(tema).run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert list(app.dataframe[0].value["Año"]) == [2004]
+
+
 def test_buscar_una_resolucion(app):
     abrir(app, "Resoluciones")
     app.selectbox(key="resoluciones_desde").select(2018)

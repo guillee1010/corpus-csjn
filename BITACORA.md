@@ -24168,3 +24168,35 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - Al publicar la 0.8 (PR #156) la app pública quedó con `app.py` nuevo y los otros módulos viejos en memoria. Votos daba error en Unanimidad y disidencias, y las pestañas siguientes no se dibujaban. Se arregló reiniciándola. `recargar_modulos()` compara la fecha de cada archivo y, si cambió, vuelve a cargar los cuatro módulos y vacía lo guardado.
 - Probado con un servidor corriendo, con `app.py` nuevo y los módulos de la 0.8 en memoria. Da el error y, al copiar los archivos nuevos, se arregla sin reiniciarlo.
 - **Corpus:** sin cambios en los datos. **Versiones:** `app.py` 0.9, `vista_externos.py` 0.3, `exploradorv8.py` 0.9 (antes 8.3; por pedido del operador se cuenta como la consulta y el archivo conserva su nombre). **Deuda:** M89 sigue abierta.
+
+---
+
+## H304 — Acordadas y resoluciones por año y por tema (2026-12-30)
+
+**Objetivo:** pedido del operador. Una pestaña en Acordadas y otra en Resoluciones que muestren el conjunto, con cuántas hay por año y de qué tratan.
+
+### H304-01 — El tema de las acordadas
+
+- El sitio no lo carga. Está solo el resumen. Leídos 204, doce por década, salieron ocho temas, y el operador los aprobó. La clase del resto se llama Otros, por pedido suyo, en vez de “Sin tema” (D40).
+- La prueba rápida anterior, con palabras sueltas, dejaba 1.255 sin ningún grupo y 1.146 en más de uno. Con patrones ordenados, donde gana el primero, cada acordada va en un solo tema y en Otros quedan 150 (3,2 %).
+- Los patrones están en `_meta/acordadas/temas.csv`, cada uno con un ejemplo que el test comprueba. El resultado va en `csjn_acordadas_temas.csv`. `csjn_acordadas.csv` no cambia.
+- En las cinco cuyo resumen no corresponde (23/1965 y 15 a 18/1967) se usa lo que dice `observacion`.
+
+### H304-02 — El error
+
+- Primera muestra de 200, leída sin ver el resultado, 172 coincidencias. Se corrigieron las reglas y se sorteó otra.
+- Segunda muestra de 200, 171 coincidencias (85,5 %, entre 80,0 y 89,7). Es la medida que se publica. La lectura la hizo un modelo, Claude, y no una persona.
+- Después se corrigieron siete reglas. La principal, “primer día hábil de”, mandaba a Feria las que fijan desde cuándo rige una norma. Cambiaron 24 acordadas. Con esas correcciones coinciden 180 en la misma muestra, que ya no sirve para medir.
+- Los desacuerdos están entre Personal, Organización y Reglamentos, en acordadas que tratan de dos cosas.
+
+### H304-03 — La pestaña
+
+- `scripts/consulta/vista_temas.py`, aparte de `vista_externos.py`, porque otra sesión trabajaba a la vez en las aplicaciones.
+- Un gráfico por año, de todas o de un tema, otro por tema y la tabla de los dos. Una sola función para las dos pestañas, que nunca se suman.
+- En Resoluciones el tema es el del sitio y los números que faltan van en gris (2.045 en 2004, 390 en 2005). Los 1.514 de 1996 son los anteriores al 1 de octubre, cuando empieza el sitio, que arranca en el número 1.515.
+
+### H304 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`. Los CSV que ya estaban en `output/externos/` tampoco cambian.
+- **Deuda:** M89 sigue abierta.
+- **Pendiente:** la pestaña con las estadísticas oficiales.

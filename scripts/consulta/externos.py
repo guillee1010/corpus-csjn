@@ -8,7 +8,7 @@ los nombres que ve quien consulta, lo más reciente primero.
     filas = buscar(tabla, desde=1990, hasta=2006, palabras="feria judicial")
     filas[columnas("acordadas")]
 """
-__version__ = "0.2"  # H302: leer_votos(), los votos que carga la Secretaría de Jurisprudencia. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.3"  # H304: anios_y_temas(), el año y el tema de cada acordada o resolución. // 0.2 H302: leer_votos(), los votos que carga la Secretaría de Jurisprudencia. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import json
 import re
@@ -52,6 +52,7 @@ TABLAS = {
 }
 VOTOS = f"{CARPETA}/csjn_sjconsulta_votos.csv"
 ANIOS_VOTOS = f"{CARPETA}/csjn_sjconsulta_votos_anios.csv"
+TEMAS_ACORDADAS = f"{CARPETA}/acordadas/csjn_acordadas_temas.csv"
 ANIOS_RESOLUCIONES = f"{CARPETA}/resoluciones/csjn_resoluciones_anios.csv"
 NUMERICAS = ["Tomo", "Página", "Número"]
 RE_DIA = re.compile(r"^(\d\d)/(\d\d)/(\d{4})$")
@@ -150,6 +151,17 @@ def cobertura_votos(origen):
     """{año: qué parte de los fallos que lista la Secretaría tiene votos cargados}."""
     a = pd.read_csv(origen, dtype={"anio": str})
     return dict(zip(a["anio"], a["n_con_votos"] / a["n_fallos"]))
+
+
+def anios_y_temas(clave, cargar, abrir):
+    """El año y el tema, una fila por acordada o por resolución.
+
+    El tema de las acordadas está en su propia tabla, que ya deja afuera los anexos y las repetidas.
+    """
+    if clave == "acordadas":
+        t = pd.read_csv(abrir(TEMAS_ACORDADAS), usecols=["anio", "tema"])
+        return t.rename(columns={"anio": "Año", "tema": "Tema"})
+    return cargar()[["_anio", "Tema"]].rename(columns={"_anio": "Año"})
 
 
 def numeros_que_faltan(origen, desde, hasta):

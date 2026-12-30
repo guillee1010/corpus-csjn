@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H304 (2026-12-30)
+
+- `output/externos/acordadas/csjn_acordadas_temas.csv`, nueva: un tema por acordada (4.676 filas), según las palabras del resumen. El `LEEME.md` de la carpeta trae la tabla y el error medido (D40). Fuera del sello; los trece CSV no cambian.
+- `scripts/analisis/tabla_temas_acordadas.py` 0.1, su test y `_meta/acordadas/temas.csv` (12 patrones), nuevos. `estadisticas/validacion/temas_acordadas/`, nueva: la muestra leída y la medida.
+- `scripts/consulta/vista_temas.py` 0.1, nuevo; `externos.py` 0.2→0.3 y `vista_externos.py` 0.3→0.4: pestaña Por año y tema en Acordadas y en Resoluciones, en la consulta y en el explorador.
+- `app.py` 0.9→0.10: suma ese módulo a los que se vuelven a cargar.
+
 ## H303 (2026-12-30)
 
 - `scripts/consulta/app.py` 0.8→0.9 y `vista_externos.py` 0.2→0.3: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período. La tabla de los históricos se carga recién al abrir el buscador.
