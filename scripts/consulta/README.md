@@ -8,8 +8,8 @@ Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una t
 |---|---|---|
 | Votos | Los fallos de los tomos 329 a 349 (2006–2026), con el análisis de cómo vota cada juez | Con los filtros de la barra lateral |
 | Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos que carga la Secretaría | Por año, tomo, página y palabras de la carátula o de las voces |
-| Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer | Por año, número y palabras del resumen |
-| Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF | Por año, número, tema, subtema y palabras del resumen |
+| Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer. En otra pestaña, cuántas hay por año y por tema | Por año, número y palabras del resumen |
+| Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF. En otra pestaña, cuántas hay por año y por tema | Por año, número, tema, subtema y palabras del resumen |
 
 En las tres últimas la búsqueda no distingue mayúsculas ni tildes y encuentra las filas que tienen todas las palabras. Se ven hasta 1.000 filas, lo más reciente primero, y la descarga trae el recorte entero con las columnas que se ven. Las columnas que no se ven están en los CSV de `output/externos/`.
 
@@ -23,6 +23,13 @@ La Secretaría de Jurisprudencia carga en sjconsulta cómo votó cada juez. Con 
 - **Unanimidad y disidencias:** qué parte de los fallos de cada año es unánime, tiene voto concurrente, disidencia o las dos cosas.
 
 Salen de `output/externos/csjn_sjconsulta_votos.csv`. Antes de 1990 la Secretaría cargó los votos de muy pocos fallos, que están en el CSV y no en la pantalla. En 1990 y de 2012 a 2016 el listado del sitio trae los de menos de la mitad. La pantalla los marca con un asterisco. Esos años van más apagados en el gráfico de unanimidad y no están en las líneas de cada juez. La serie no se une con la de Votos, porque son fuentes distintas.
+
+## Por año y tema, en Acordadas y en Resoluciones
+
+Un gráfico por año, de todas o de un tema, otro por tema y la tabla de los dos, con el período a elección.
+
+- **Acordadas:** el tema lo pone un programa por las palabras del resumen y se lee de `csjn_acordadas_temas.csv`. La pantalla dice cuánto coincide con una lectura.
+- **Resoluciones:** el tema es el que carga el sitio. Los números que faltan van en gris. Los nueve temas más frecuentes tienen su barra y los demás van juntos en una. La tabla los trae todos.
 
 ## La pestaña Votos
 
@@ -44,6 +51,7 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 - `app.py` arma la página y las cuatro pestañas. Lee la rama main en GitHub y muestra arriba el commit.
 - `analisis.py` tiene los cálculos de Votos, sin Streamlit.
 - `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
+- `vista_temas.py` dibuja Por año y tema.
 - `vista_externos.py` dibuja esas tres pestañas. Recibe la función que abre los archivos, así que sirve también para el explorador.
 
 Streamlit Cloud actualiza los archivos después de cada cambio en main y vuelve a correr `app.py`, pero deja en memoria los otros módulos. `recargar_modulos()` los vuelve a cargar cuando cambió su archivo. Un módulo nuevo de esta carpeta tiene que sumarse a la lista `MODULOS`.

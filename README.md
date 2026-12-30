@@ -79,7 +79,7 @@ Carpeta [`output/externos/acordadas`](output/externos/acordadas).
 
 **Origen.** La página de [acordadas](https://www.csjn.gov.ar/decisiones/acordadas) del sitio de la Corte Suprema. Los datos de la tabla son los que declara el sitio y el texto sale de los PDF que publica.
 
-Son las 4.694 que el sitio tenía el 27 de diciembre de 2026, de 1863 a 2026. La [tabla](output/externos/acordadas/csjn_acordadas.csv) las trae todas, con fecha, número, resumen, expediente y enlace al PDF. El texto está en 3.099. Las otras 1.595 son manuscritas y no se pudieron leer. No son fallos y no se suman con ellos. **Para empezar, abrir el [`LEEME.md`](output/externos/acordadas/LEEME.md).** Las arma [`tabla_acordadas_csjn.py`](scripts/analisis/tabla_acordadas_csjn.py).
+Son las 4.694 que el sitio tenía el 27 de diciembre de 2026, de 1863 a 2026. La [tabla](output/externos/acordadas/csjn_acordadas.csv) las trae todas, con fecha, número, resumen, expediente y enlace al PDF. El texto está en 3.099. Las otras 1.595 son manuscritas y no se pudieron leer. Otra [tabla](output/externos/acordadas/csjn_acordadas_temas.csv) dice el tema de cada una, que no lo carga la Corte. Lo pone un programa por las palabras del resumen. No son fallos y no se suman con ellos. **Para empezar, abrir el [`LEEME.md`](output/externos/acordadas/LEEME.md).** Las arma [`tabla_acordadas_csjn.py`](scripts/analisis/tabla_acordadas_csjn.py).
 
 ### 5. Las resoluciones administrativas de la Corte
 
@@ -271,6 +271,7 @@ corpus-csjn/
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías) y tablas de datos externos
 │   │   ├── tabla_votos_sjconsulta.py  ← arma la tabla de los votos que carga la Secretaría de Jurisprudencia
 │   │   ├── tabla_acordadas_csjn.py    ← arma output/externos/acordadas/ (tabla y .md)
+│   │   ├── tabla_temas_acordadas.py   ← el tema de cada acordada, por las palabras del resumen
 │   │   └── tabla_resoluciones_csjn.py ← arma output/externos/resoluciones/ (tabla y años)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
 │   │   ├── descargar_acordadas.py · medir_acordadas.py · convertir_acordadas.py ← bajan las acordadas (csjn.gov.ar), miden los PDF y los pasan a .md, en una carpeta local
@@ -284,7 +285,7 @@ corpus-csjn/
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
-│   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.9, analisis.py, externos.py, vista_externos.py)
+│   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.10, analisis.py, externos.py, vista_externos.py, vista_temas.py)
 │   ├── explorador/                    ← explorador Streamlit del corpus, para auditar los fallos y buscar en históricos, acordadas y resoluciones (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/

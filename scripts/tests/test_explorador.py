@@ -42,6 +42,13 @@ def test_cada_pestania_externa_corre_sola(app, pestania):
     assert not app.sidebar.checkbox
 
 
+@pytest.mark.parametrize("pestania", ["Acordadas", "Resoluciones"])
+def test_por_anio_y_tema_corre(app, pestania):
+    app.session_state[f"{pestania.lower()}_ver"] = "Por año y tema"
+    correr(app, pestania)
+    assert "Total" in app.dataframe[0].value
+
+
 def test_el_recorte_de_los_fallos_se_conserva(app):
     correr(app)
     app.sidebar.checkbox(key="f_solo_fallos").uncheck().run()

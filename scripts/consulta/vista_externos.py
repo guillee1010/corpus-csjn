@@ -4,10 +4,11 @@ Recibe Streamlit y una función que abre un archivo del repo, así que sirve igu
 consulta en línea (lee GitHub) y para el explorador (lee el disco). La lectura y la
 búsqueda están en externos.py.
 """
-__version__ = "0.3"  # H303: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período, y la tabla se carga recién al abrir el buscador. // 0.2 H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.4"  # H304: Acordadas y Resoluciones, con la pestaña Por año y tema (vista_temas.py). // 0.3 H303: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período, y la tabla se carga recién al abrir el buscador. // 0.2 H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import analisis as an
 import externos as ex
+import vista_temas
 
 MINIMO = 20     # fallos en el año (o firmados por el juez) para que el porcentaje vaya al gráfico
 COMPLETO = 0.8  # con menos votos cargados que esto, el año se dibuja más apagado
@@ -205,14 +206,19 @@ def votos_historicos(st, abrir, que):
 
 def mostrar(st, clave, cargar, abrir):
     """Dibuja la pestaña. `cargar()` da la tabla de externos.leer y `abrir(ruta)`, un archivo del repo."""
-    if clave != "historicos":
-        return buscador(st, clave, cargar(), abrir)
-    pestanias = st.tabs(["Por juez y año", "Unanimidad y disidencias", "Buscar"], key="historicos_ver",
-                        on_change="rerun")
-    for p, que in zip(pestanias, ["juez", "division", "buscar"]):
+    nombres = {"Buscar": "buscar", "Por año y tema": "temas"}
+    if clave == "historicos":
+        nombres = {"Por juez y año": "juez", "Unanimidad y disidencias": "division", "Buscar": "buscar"}
+    pestanias = st.tabs(list(nombres), key=f"{clave}_ver", on_change="rerun")
+    for p, que in zip(pestanias, nombres.values()):
         if p.open:
             with p:
-                buscador(st, clave, cargar(), abrir) if que == "buscar" else votos_historicos(st, abrir, que)
+                if que == "buscar":
+                    buscador(st, clave, cargar(), abrir)
+                elif que == "temas":
+                    vista_temas.por_anio_y_tema(st, clave, cargar, abrir)
+                else:
+                    votos_historicos(st, abrir, que)
 
 
 def buscador(st, clave, tabla, abrir):

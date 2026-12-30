@@ -14,6 +14,7 @@ Son las acordadas y nada más. No son los fallos, que están en `output/parser`,
 
 - `csjn_acordadas.csv` tiene una fila por documento del sitio. Son 4.694 documentos y 4.676 acordadas, porque algunas tienen sus anexos o una segunda versión en un archivo aparte.
 - `csjn_acordadas_manos.csv` dice qué mano escribió cada manuscrita de 1940 a 1965. Tiene 897 filas con `id`, `anio`, `numero`, `fecha`, `mano` y `dudosa` (1 si la mano no es segura).
+- `csjn_acordadas_temas.csv` dice el tema de cada una de las 4.676 acordadas, con `id`, `anio`, `numero` y `tema`. **No es un dato de la Corte.**
 - `md/` tiene el texto de 3.099, un archivo por documento. El nombre es el `id` de la tabla. Para llegar a una acordada se la busca en la tabla por `anio` y `numero` y se abre `md/<id>.md`.
 
 ## Columnas
@@ -71,6 +72,26 @@ La tabla dice entre qué fechas aparece cada letra. No dice quién era la person
 
 Las fechas son las del sitio y, como el silencio, no cuentan las dudosas. El silencio es el tiempo más largo entre dos acordadas seguidas de la misma mano. Las manos 16 y 18 se parecen mucho y pueden ser la misma.
 
+## El tema
+
+El sitio no carga el tema. Lo pone un programa que busca palabras en el resumen, con los patrones de `_meta/acordadas/temas.csv`. Se prueban en orden y gana el primero que coincide, así que cada acordada está en un solo tema aunque trate de dos cosas. En las cinco cuyo resumen no corresponde se usó `observacion`.
+
+| Tema | Acordadas |
+|---|---|
+| Personal, cargos y obra social | 1.381 |
+| Feria y días inhábiles | 941 |
+| Sueldos, presupuesto y montos | 548 |
+| Organización de los tribunales | 533 |
+| Reglamentos y trámite | 423 |
+| Conjueces y subrogancias | 325 |
+| Honores y adhesiones | 239 |
+| Presidencia de la Corte y otros poderes | 136 |
+| Otros | 150 |
+
+Otros junta las de asunto suelto y las que el resumen no permite ubicar, como las que solo dicen que modifican otra acordada.
+
+En una muestra de 200 al azar, el tema coincidió con el de la lectura en 171 (85,5 %, entre 80,0 y 89,7). La lectura la hizo un modelo, Claude, y no una persona. Después se corrigieron siete reglas. El detalle está en `estadisticas/validacion/temas_acordadas/`.
+
 ## Cuidado con el texto
 
 El texto es el que leyó el OCR, sin corregir.
@@ -106,6 +127,7 @@ Antes se habían comparado 30 documentos al azar con su PDF, repartidos por déc
 python scripts/auxiliares/descargar_acordadas.py
 python scripts/auxiliares/convertir_acordadas.py --tessdata CARPETA
 python scripts/analisis/tabla_acordadas_csjn.py
+python scripts/analisis/tabla_temas_acordadas.py
 ```
 
-Los dos primeros dejan los PDF y los `.md` en `scripts/diagnostico/acordadas/`, fuera del repositorio. El tercero arma esta carpeta, salvo `csjn_acordadas_manos.csv`, que se hizo leyendo los PDF y no sale de ningún script. `parte` y `observacion` salen de `_meta/acordadas/observaciones.csv`.
+Los dos primeros dejan los PDF y los `.md` en `scripts/diagnostico/acordadas/`, fuera del repositorio. El cuarto arma `csjn_acordadas_temas.csv` y el tercero el resto de la carpeta, salvo `csjn_acordadas_manos.csv`, que se hizo leyendo los PDF y no sale de ningún script. `parte` y `observacion` salen de `_meta/acordadas/observaciones.csv`.
