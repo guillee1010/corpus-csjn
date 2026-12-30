@@ -1,9 +1,9 @@
-# Explorador del Corpus CSJN — v8
+# Explorador del Corpus CSJN — v0.9 (beta)
 
 Visor Streamlit **read-only** sobre los outputs canónicos del pipeline.
 No recomputa lógica del parser (lección H045: los regex del visor
 divergían) ni escribe nada en `output/`. Herramienta no canónica
-(`scripts/explorador/`, versionada en git; desde H244 solo con la v8). Cierra el pendiente M16
+(`scripts/explorador/`, versionada en git; desde H244 con un solo archivo). Cierra el pendiente M16
 (modo auditoría-de-precisión + panel inline de textos completos).
 
 ## Uso
@@ -14,7 +14,7 @@ pip install -r scripts/consulta/requirements.txt
 streamlit run scripts/explorador/exploradorv8.py
 ```
 
-El primer comando hace falta una sola vez. Desde la v8.3 el explorador necesita Streamlit 1.65 o posterior.
+El primer comando hace falta una sola vez. El explorador necesita Streamlit 1.65 o posterior.
 
 ## Pestañas de arriba
 
@@ -178,6 +178,7 @@ por_ello / firma completos desde textos.csv), y **Votos y zonas**
 
 ## Historial
 
+- v0.9 (H303): Históricos abre en el gráfico por juez y año. La versión pasa a contarse como la de la consulta pública, así que la 0.9 es posterior a la 8.3. El archivo conserva su nombre.
 - v8.3 (H300): pestañas de históricos, acordadas y resoluciones (M89).
 - v8/v8.1 (H186): sidecars del deriver, wcz_/nseg_ por zona, gramática de
   zonas (instrumento nuevo), tab Auditoría con muestreo y marcado,

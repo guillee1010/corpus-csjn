@@ -4,13 +4,13 @@ Recibe Streamlit y una función que abre un archivo del repo, así que sirve igu
 consulta en línea (lee GitHub) y para el explorador (lee el disco). La lectura y la
 búsqueda están en externos.py.
 """
-__version__ = "0.2"  # H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.3"  # H303: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período, y la tabla se carga recién al abrir el buscador. // 0.2 H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import analisis as an
 import externos as ex
 
 MINIMO = 20     # fallos en el año (o firmados por el juez) para que el porcentaje vaya al gráfico
-COMPLETO = 0.8  # con menos votos cargados que esto, el año se dibuja más claro
+COMPLETO = 0.8  # con menos votos cargados que esto, el año se dibuja más apagado
 MAXIMO = 1000   # filas que se mandan al navegador; la descarga trae todas
 
 TEXTOS = {
@@ -91,9 +91,14 @@ COLORES = {"light": ["#257de0", "#f47230", "#00b894", "#f2a600"],
            "dark": ["#338ced", "#e76624", "#00a888", "#d28e05"]}
 
 
+def _con_asterisco(incompletos):
+    """Para el eje de los años, la expresión de Vega que les pone un asterisco a los incompletos."""
+    return f"indexof({list(incompletos)}, datum.value) >= 0 ? datum.value + '*' : datum.value"
+
+
 def grafico_division(st, t, incompletos=()):
     """Una columna por año con el porcentaje de cada clase. `t` sale de analisis.division_anual.
-    Los años de `incompletos` van más claros."""
+    Los años de `incompletos` van más apagados."""
     import altair as alt
     t = t[t["Fallos"] >= MINIMO]
     if not len(t):
@@ -107,13 +112,30 @@ def grafico_division(st, t, incompletos=()):
     anios = [str(a) for a in range(int(t["Año"].min()), int(t["Año"].max()) + 1)]   # el año sin datos queda vacío
     tema = "dark" if getattr(st.context.theme, "type", None) == "dark" else "light"
     st.altair_chart(alt.Chart(largo).mark_bar(stroke="#191919" if tema == "dark" else "#ffffff", strokeWidth=1).encode(
-        x=alt.X("Año:O", scale=alt.Scale(domain=anios), title=None, axis=alt.Axis(labelAngle=0, labelOverlap=True)),
+        x=alt.X("Año:O", scale=alt.Scale(domain=anios), title=None, axis=alt.Axis(
+            labelAngle=0, labelOverlap=True, labelExpr=_con_asterisco(incompletos))),
         y=alt.Y("Porcentaje:Q", title="% de los fallos del año", scale=alt.Scale(domain=[0, 100])),
         color=alt.Color("Clase:N", scale=alt.Scale(domain=clases, range=COLORES[tema]),
                         legend=alt.Legend(orient="top", title=None, labelLimit=300)),
         order=alt.Order("orden:Q"),
         opacity=alt.condition("datum.Completo", alt.value(1), alt.value(0.45)),
         tooltip=["Año", "Clase", alt.Tooltip("Porcentaje:Q", format=".1f"), "Fallos"]), width="stretch")
+
+
+def grafico_jueces(st, t, medida, anios, incompletos):
+    """Una línea por juez. El año sin datos corta la línea."""
+    import altair as alt
+    serie = t.pivot(index="Año", columns="Juez", values=medida).reindex(anios)
+    largo = serie.reset_index().melt("Año", var_name="Juez", value_name="valor")
+    grafico = alt.Chart(largo).mark_line(point=True).encode(
+        x=alt.X("Año:O", scale=alt.Scale(domain=anios), title=None,
+                axis=alt.Axis(labelOverlap=True, labelExpr=_con_asterisco(incompletos))),
+        y=alt.Y("valor:Q", title=medida),
+        color=alt.Color("Juez:N", legend=alt.Legend(orient="bottom", title=None, columns=6)),
+        tooltip=["Juez", "Año", alt.Tooltip("valor:Q", title=medida, format=".1f")])
+    # Con otra clave se dibuja de nuevo. Si se actualiza en el lugar, los nombres de la leyenda quedan encimados.
+    st.altair_chart(grafico, width="stretch", height=440,
+                    key="votos_h_grafico_" + "_".join([medida, anios[0], anios[-1], *serie.columns]))
 
 
 def cargar_votos(_abrir):
@@ -125,70 +147,72 @@ def _descarga(st, tabla, nombre):
                        f"{nombre}.csv", "text/csv", key=f"{nombre}_descarga", on_click="ignore")
 
 
+QUE_CUENTA_CADA_JUEZ = (
+    "- **Firmados:** fallos en que el juez está en la mayoría, vota por separado o disiente.\n"
+    "- **Disidencia y según su voto:** porcentaje sobre sus firmados. La disidencia parcial cuenta como "
+    "disidencia.\n"
+    "- **Firma la cabeza en divididos:** en los fallos no unánimes que firmó, cuántas veces formó la mayoría.\n"
+    "- **No firma:** los fallos en que la Secretaría lo anota entre los que no participan (ella los llama "
+    "abstenciones). No dice el motivo. Desde 2012 no carga ese dato.")
+
+
 def votos_historicos(st, abrir, que):
-    """Los votos que carga la Secretaría. `que` es "juez" o "division"."""
+    """Los votos que carga la Secretaría, con el gráfico arriba. `que` es "juez" o "division"."""
     casos, firmas, cobertura = st.cache_resource(ttl=3600, show_spinner="Cargando los votos…")(cargar_votos)(abrir)
     guardar = {"persist_state": "session"}
-    anios = sorted(casos["anio"].unique())
-    st.header(f"Votos según la Secretaría de Jurisprudencia, {anios[0]} a {anios[-1]}")
-    c = st.columns(2)
-    desde = c[0].selectbox("Desde", anios, index=anios.index("1990"), key=f"votos_h_{que}_desde", **guardar)
-    hasta = c[1].selectbox("Hasta", anios, index=len(anios) - 1, key=f"votos_h_{que}_hasta", **guardar)
+    por_anio = casos.groupby("anio").size()
+    primero, ultimo = int(por_anio[por_anio >= MINIMO].index.min()), int(por_anio.index.max())
+    st.header(f"Votos según la Secretaría de Jurisprudencia, {primero} a {ultimo}")
+    desde, hasta = map(str, st.slider("Años", primero, ultimo, (primero, ultimo), key="votos_h_anios", **guardar))
     casos, firmas = (x[(x["anio"] >= desde) & (x["anio"] <= hasta)] for x in (casos, firmas))
     incompletos = [a for a in sorted(casos["anio"].unique()) if cobertura.get(a, 0) < COMPLETO]
-    st.markdown(f"**{_n(len(casos), 'fallo', 'fallos')}** con votos cargados.")
-    if incompletos:
-        st.warning("Años incompletos, con la parte de los fallos que tiene votos cargados. "
-                   + ", ".join(f"{a} ({100 * cobertura.get(a, 0):.0f} %)" for a in incompletos)
-                   + ". No se sabe si los que faltan se parecen a los que están.")
     if que == "division":
-        with st.expander("Qué cuenta"):
-            st.markdown(QUE_ES_CADA_CLASE)
         t = an.division_anual(casos)
         grafico_division(st, t, incompletos)
-        st.caption(f"Más claros, los años incompletos. Los de menos de {MINIMO} fallos están solo en la tabla.")
     else:
-        with st.expander("Qué cuenta"):
-            st.markdown("- **Firmados:** fallos en que el juez está en la mayoría, vota por separado o disiente.\n"
-                        "- **Disidencia y según su voto:** porcentaje sobre sus firmados.\n"
-                        "- **Firma la cabeza en divididos:** en los fallos no unánimes que firmó, cuántas veces "
-                        "formó la mayoría.\n"
-                        "- **No firma:** los fallos en que la Secretaría lo anota entre los que no participan "
-                        "(ella los llama abstenciones). No dice el motivo. Desde 2012 no carga ese dato.\n"
-                        "- La disidencia parcial cuenta como disidencia.")
         titulares = firmas[~firmas["conjuez"] & (firmas["estado"] != "no firma")].groupby("juez").size()
         titulares = titulares.sort_values(ascending=False)
-        jueces = st.multiselect("Jueces", list(titulares.index), default=list(titulares.index[:9]),
-                                key=f"votos_h_jueces_{desde}_{hasta}", **guardar)
+        c = st.columns([3, 1])
+        jueces = c[0].multiselect("Jueces", list(titulares.index), default=list(titulares.index[:9]),
+                                  key=f"votos_h_jueces_{desde}_{hasta}", **guardar)
         t = an.serie_juez(firmas[~firmas["conjuez"]], jueces)
         t = t[[x for x in t.columns if not x.startswith("Disid. parcial")]].rename(
             columns=lambda x: x.replace("Disid. total", "Disidencia"))
         if len(t):
-            medida = st.selectbox("Gráfico", [x for x in t.columns if x.endswith("(%)")],
-                                  key="votos_h_medida", **guardar)
+            medida = c[1].selectbox("Gráfico", [x for x in t.columns if x.endswith("(%)")],
+                                    key="votos_h_medida", **guardar)
             serie = t[(t["Firmados"] >= MINIMO) & ~t["Año"].isin(incompletos)]
-            serie = serie.pivot(index="Año", columns="Juez", values=medida)
-            st.line_chart(serie.reindex([str(a) for a in range(int(desde), int(hasta) + 1)]))   # el año sin datos corta la línea
-            st.caption(f"El gráfico deja afuera los años incompletos y aquellos en que un juez firma menos de "
-                       f"{MINIMO} fallos. Están en la tabla.")
+            grafico_jueces(st, serie, medida, [str(a) for a in range(int(desde), int(hasta) + 1)], incompletos)
+    if incompletos:
+        st.markdown(
+            "\\* Años incompletos. El listado del sitio de la Corte informa los votos de solo una parte de los "
+            "fallos, " + ", ".join(f"{a} ({100 * cobertura.get(a, 0):.0f} %)" for a in incompletos) + ". "
+            + ("Van más apagados" if que == "division" else "Están en la tabla y no en el gráfico")
+            + ", porque no se sabe si los fallos que faltan se parecen a los cargados.")
+    pie = f"{_n(len(casos), 'fallo', 'fallos')} con votos cargados."
+    if que == "juez":
+        pie += f" Tampoco se grafican los años en que un juez firma menos de {MINIMO} fallos."
+    st.caption(pie)
+    with st.expander("Qué cuenta"):
+        st.markdown(QUE_ES_CADA_CLASE if que == "division" else QUE_CUENTA_CADA_JUEZ)
     st.dataframe(t, hide_index=True, width="stretch")
     _descarga(st, t, f"historicos_{que}")
     st.info("Los votos son los que carga la Secretaría de Jurisprudencia en sjconsulta, y no los que lee este proyecto "
             "en los tomos, que están en la pestaña de los fallos de 2006 en adelante. En los 5.240 fallos que están en "
             "las dos fuentes coincide la posición del 99 % de los jueces. **Antes de 1990 la Secretaría cargó los votos "
-            "de muy pocos fallos.**")
+            "de muy pocos fallos, que no están en esta pantalla y sí en el CSV.**")
 
 
-def mostrar(st, clave, tabla, abrir):
-    """Dibuja la pestaña. `tabla` sale de externos.leer y `abrir(ruta)` da un archivo del repo."""
+def mostrar(st, clave, cargar, abrir):
+    """Dibuja la pestaña. `cargar()` da la tabla de externos.leer y `abrir(ruta)`, un archivo del repo."""
     if clave != "historicos":
-        return buscador(st, clave, tabla, abrir)
-    pestanias = st.tabs(["Buscar", "Por juez y año", "Unanimidad y disidencias"], key="historicos_ver",
+        return buscador(st, clave, cargar(), abrir)
+    pestanias = st.tabs(["Por juez y año", "Unanimidad y disidencias", "Buscar"], key="historicos_ver",
                         on_change="rerun")
-    for p, que in zip(pestanias, ["buscar", "juez", "division"]):
+    for p, que in zip(pestanias, ["juez", "division", "buscar"]):
         if p.open:
             with p:
-                buscador(st, clave, tabla, abrir) if que == "buscar" else votos_historicos(st, abrir, que)
+                buscador(st, clave, cargar(), abrir) if que == "buscar" else votos_historicos(st, abrir, que)
 
 
 def buscador(st, clave, tabla, abrir):

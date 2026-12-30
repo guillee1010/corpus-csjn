@@ -17,12 +17,12 @@ En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene e
 
 ## Los votos en Históricos
 
-La Secretaría de Jurisprudencia carga en sjconsulta cómo votó cada juez. Con eso hay dos pestañas, con el período a elección, de 1983 a 2026.
+La Secretaría de Jurisprudencia carga en sjconsulta cómo votó cada juez. Con eso hay dos pestañas, y un deslizador para elegir el período, de 1990 a 2026. Históricos abre en la primera.
 
-- **Por juez y año:** el mismo gráfico que tiene Votos.
+- **Por juez y año:** el mismo gráfico que tiene Votos. Donde faltan años la línea se corta.
 - **Unanimidad y disidencias:** qué parte de los fallos de cada año es unánime, tiene voto concurrente, disidencia o las dos cosas.
 
-Salen de `output/externos/csjn_sjconsulta_votos.csv`. Antes de 1990 la Secretaría cargó los votos de muy pocos fallos, y en 1990 y de 2012 a 2016, de menos de la mitad. La pantalla lo avisa. Esos años van más claros en el gráfico de unanimidad y no están en las líneas de cada juez. La serie no se une con la de Votos, porque son fuentes distintas.
+Salen de `output/externos/csjn_sjconsulta_votos.csv`. Antes de 1990 la Secretaría cargó los votos de muy pocos fallos, que están en el CSV y no en la pantalla. En 1990 y de 2012 a 2016 el listado del sitio trae los de menos de la mitad. La pantalla los marca con un asterisco. Esos años van más apagados en el gráfico de unanimidad y no están en las líneas de cada juez. La serie no se une con la de Votos, porque son fuentes distintas.
 
 ## La pestaña Votos
 
@@ -45,6 +45,8 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 - `analisis.py` tiene los cálculos de Votos, sin Streamlit.
 - `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
 - `vista_externos.py` dibuja esas tres pestañas. Recibe la función que abre los archivos, así que sirve también para el explorador.
+
+Streamlit Cloud actualiza los archivos después de cada cambio en main y vuelve a correr `app.py`, pero deja en memoria los otros módulos. `recargar_modulos()` los vuelve a cargar cuando cambió su archivo. Un módulo nuevo de esta carpeta tiene que sumarse a la lista `MODULOS`.
 
 La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección. Con las tres tablas abiertas usó 470 MB de memoria como máximo (medido el 30/12/2026 en una copia local, con una persona). Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB.
 

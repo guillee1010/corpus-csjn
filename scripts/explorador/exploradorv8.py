@@ -14,6 +14,9 @@ Cambios v8 respecto de v7 (diseño H186, cierra pendiente M16):\n  - v8.1 (misma
     modulos de la consulta publica (scripts/consulta/externos.py y
     vista_externos.py). Corre solo la pestana abierta y el recorte de los
     fallos se conserva al volver.
+  - v0.9 (H303): la version pasa a contarse como la de la consulta publica,
+    por pedido del operador. Es posterior a la v8.3. Historicos abre en el
+    grafico por juez y ano.
   - Capa de datos: left-join graceful de TODOS los sidecars del deriver
     (recursos, partes, epilogo, materia) sobre csjn_casos.csv. Schema
     verificado contra parser v26.1 (39 cols, sin causa_inadmisibilidad:
@@ -63,10 +66,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "consulta"))
 import externos  # noqa: E402
 import vista_externos  # noqa: E402
 
+__version__ = "0.9"
+
 # -- Config ------------------------------------------------------------------
 
 st.set_page_config(
-    page_title="Corpus CSJN — Explorador v8",
+    page_title=f"Corpus CSJN — Explorador v{__version__} (beta)",
     page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -481,7 +486,7 @@ def render_sidebar(df_full: pd.DataFrame):
     df = df_full
     sb = st.sidebar
 
-    sb.header("⚖️ Corpus CSJN v8")
+    sb.header(f"⚖️ Corpus CSJN v{__version__} (beta)")
     placeholder_count = sb.empty()
 
     if sb.button("🧹 Limpiar filtros", use_container_width=True):
@@ -1287,7 +1292,7 @@ def _generar_reporte(filtered: pd.DataFrame, seleccion: list) -> str:
     marcas de la sesion y bloques crudos de los casos tickeados.
     Pensado como insumo directo de la sesion H siguiente."""
     hoy = datetime.date.today().isoformat()
-    L = [f"# Reporte de auditoria — explorador v8 ({hoy})", ""]
+    L = [f"# Reporte de auditoria — explorador v{__version__} (beta) ({hoy})", ""]
 
     L.append(f"**Seleccion:** {len(filtered):,} casos filtrados.")
     muestra = st.session_state.get("muestra_ids")
@@ -1351,7 +1356,7 @@ def render_externa(clave: str):
     if not archivo.exists():
         st.error(f"No se encontro: {archivo}")
         return
-    vista_externos.mostrar(st, clave, load_externa(clave),
+    vista_externos.mostrar(st, clave, lambda: load_externa(clave),
                            lambda ruta: REPO_ROOT / ruta)
 
 
@@ -1433,7 +1438,7 @@ def render_fallos():
         render_detail(filtered.loc[idx], votos_df, zonas_df, textos_df)
         return
 
-    st.title("⚖️ Explorador del Corpus CSJN v8")
+    st.title(f"⚖️ Explorador del Corpus CSJN · v{__version__} (beta)")
 
     tab_tabla, tab_resumen, tab_audit = st.tabs(
         ["📋 Tabla", "📊 Resumen", "🚩 Auditoría"]

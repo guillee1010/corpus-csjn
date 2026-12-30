@@ -16,8 +16,9 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.8"  # H302: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos; en Históricos, el mismo gráfico y el de cada juez por año, de 1990 a 2005. // 0.7 H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.9"  # H303: los módulos propios se vuelven a cargar cuando cambia su archivo, porque el servidor público los dejaba viejos en memoria hasta reiniciarlo; Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período. // 0.8 H302: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos; en Históricos, el mismo gráfico y el de cada juez por año, de 1990 a 2005. // 0.7 H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
+import importlib
 import io
 import json
 import os
@@ -261,13 +262,34 @@ PESTANIAS = {"Votos": None, "Históricos": "historicos", "Acordadas": "acordadas
              "Resoluciones": "resoluciones"}
 
 
+MODULOS = ["comunes", "analisis", "externos", "vista_externos"]   # cada uno después de los que usa
+
+
+def recargar_modulos():
+    """Vuelve a cargar los módulos propios si cambió algún archivo. True si lo hizo.
+
+    El servidor público actualiza los archivos y vuelve a correr app.py, pero deja en memoria los
+    módulos que ya había importado. Así la app quedó con partes de dos versiones (H302).
+    """
+    modulos = [importlib.import_module(n) for n in MODULOS]
+    huellas = {m.__name__: Path(m.__file__).stat().st_mtime_ns for m in modulos}
+    if all(getattr(m, "_huella", None) == huellas[m.__name__] for m in modulos):
+        return False
+    for m in modulos:
+        importlib.reload(m)._huella = huellas[m.__name__]
+    return True
+
+
 def main():
-    import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import streamlit as st
-    import vista_externos
 
     st.set_page_config(page_title=f"La Corte Suprema en datos v{__version__} (beta)", layout="wide")
+    if recargar_modulos():          # lo guardado puede tener la forma que le daba la versión anterior
+        st.cache_data.clear()
+        st.cache_resource.clear()
+    import vista_externos
+
     commit = st.cache_data(ttl=3600)(commit_main)()
     st.title(f"La Corte Suprema en datos · v{__version__} (beta)")
     st.markdown("Fallos, acordadas y resoluciones de la Corte Suprema argentina, de 1863 a 2026.")
@@ -284,8 +306,8 @@ def main():
                 pestania_votos(st)
             else:
                 # cache_resource guarda una sola copia de la tabla para todas las visitas. Nadie la modifica.
-                tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la tabla…")(cargar_externa)(clave)
-                vista_externos.mostrar(st, clave, tabla, abrir)
+                tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la tabla…")(cargar_externa)
+                vista_externos.mostrar(st, clave, lambda: tabla(clave), abrir)
 
 
 def pestania_votos(st):
