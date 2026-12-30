@@ -1,12 +1,12 @@
 ---
-name: Error en la consulta de votos (beta)
-about: Una cifra o un fallo de la app de consulta que parece mal
+name: Error en la consulta en línea (beta)
+about: Una cifra, un fallo, una acordada o una resolución de la app de consulta que parece mal
 title: "Consulta: "
 ---
 
-**Fallo o fallos** (por ejemplo, Fallos 343:536, o el caso_id 343_p536):
+**Fallo, acordada o resolución** (por ejemplo, Fallos 343:536, el caso_id 343_p536 o la acordada 4/2007):
 
-**Pestaña** (Por juez y año, Comparar integraciones, Regla de mayoría y margen, Acuerdo entre pares, Tamaño de la mayoría, Conjueces o Resumen):
+**Pestaña** (Históricos, Acordadas, Resoluciones o, dentro de Votos, Por juez y año, Comparar integraciones, Regla de mayoría y margen, Acuerdo entre pares, Tamaño de la mayoría, Conjueces o Resumen):
 
 **Filtros que tenías puestos** (años, integración, materia, vía, queja, mérito, y si estaba marcada la casilla de fallos con deuda):
 

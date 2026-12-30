@@ -269,7 +269,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M08](deuda/M08.md) | `_ordenar_y_validar` no implementa la validación que su nombre y docstring prometen | abierta |  | sin medir |  |  |
 | [M45](deuda/M45.md) | Explorador v8: adjudicar poblaciones de gramática de zonas | parcial |  | sin medir |  |  |
 | [M88](deuda/M88.md) | Acordadas manuscritas de la CSJN sin texto (1863–1965) | diferida |  | 1.595 acordadas sin .md (H277) |  |  |
-| [M89](deuda/M89.md) | La consulta en línea y el explorador no leen los datos nuevos | abierta |  | de los 13 CSV de output/parser/, app.py lee 3 y exploradorv8.py lee 8; ninguno lee output/externos/ (H296) |  |  |
+| [M89](deuda/M89.md) | La consulta en línea y el explorador no leen los datos nuevos | abierta |  | de los 13 CSV de output/parser/, app.py lee 3 y exploradorv8.py lee 8; de output/externos/, app.py lee los históricos, las acordadas y las resoluciones y exploradorv8.py ninguno (H298) |  |  |
 
 #### documentacion (5)
 

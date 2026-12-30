@@ -102,7 +102,7 @@ Licencia: CC-BY 4.0 para los datos y MIT para el código (ver [Licencias](#licen
 
 ## Consulta en línea (beta)
 
-<https://corpus-csjn.streamlit.app/> permite analizar los votos sin descargar nada: por juez, año e integración, regla de mayoría, acuerdo entre pares, conjueces. Lee la rama main de este repo y dice con qué versión del parser. Es una beta: los errores y las sugerencias se reciben como issues desde la misma app. Código en `scripts/consulta/`.
+<https://corpus-csjn.streamlit.app/> permite consultar los datos sin descargar nada. Tiene cuatro pestañas, una para analizar los votos de 2006 a 2026 (por juez, año e integración, regla de mayoría, acuerdo entre pares, conjueces) y tres para buscar en los históricos, en las acordadas y en las resoluciones. Lee la rama main de este repo y dice con qué versión del parser. Es una beta: los errores y las sugerencias se reciben como issues desde la misma app. Código en `scripts/consulta/`.
 
 ## Qué es
 
@@ -282,7 +282,7 @@ corpus-csjn/
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
-│   ├── consulta/                      ← consulta para terceros en Streamlit: herramienta de análisis por juez, año e integración, en beta (app.py v0.6, analisis.py)
+│   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.7, analisis.py, externos.py, vista_externos.py)
 │   ├── explorador/                    ← explorador Streamlit del corpus (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/

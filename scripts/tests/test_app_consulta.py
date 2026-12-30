@@ -1,4 +1,4 @@
-"""test_app_consulta.py — H268. La app de consulta corre entera con los datos del repo.
+"""test_app_consulta.py — H268, ampliado en H298. La app de consulta corre entera con los datos del repo.
 
 La app publicada lee la rama main en vivo, así que un cambio de columna en un CSV la rompe sin aviso. Este test la
 corre sin navegador, con los archivos de este clon (CORPUS_CSJN_LOCAL), y falla si alguna pestaña da error.
@@ -12,6 +12,7 @@ import pytest
 
 testing = pytest.importorskip("streamlit.testing.v1")
 RAIZ = Path(__file__).resolve().parents[2]
+EXTERNAS = {"Históricos": 85903, "Acordadas": 4694, "Resoluciones": 102722}
 
 
 @pytest.fixture
@@ -20,11 +21,19 @@ def app(monkeypatch):
     return testing.AppTest.from_file(str(RAIZ / "scripts" / "consulta" / "app.py"), default_timeout=180)
 
 
-def test_todas_las_pestanias_corren(app):
+def abrir(app, pestania):
+    app.query_params["ver"] = pestania
     app.run()
     assert not app.exception, [e.value for e in app.exception]
-    assert len(app.tabs) == 7
-    for t in app.tabs:
+    return app
+
+
+def test_todas_las_pestanias_de_votos_corren(app):
+    app.run()
+    assert not app.exception, [e.value for e in app.exception]
+    de_votos = [t for t in app.tabs if t.label not in ["Votos", *EXTERNAS]]
+    assert len(de_votos) == 7
+    for t in de_votos:
         assert len(t.dataframe), f"la pestaña {t.label} no muestra ninguna tabla"
 
 
@@ -33,3 +42,41 @@ def test_un_recorte_tambien_corre(app):
     app.sidebar.selectbox[0].select("2016")
     app.sidebar.radio[1].set_value("Solo mérito").run()
     assert not app.exception, [e.value for e in app.exception]
+
+
+@pytest.mark.parametrize("pestania", list(EXTERNAS))
+def test_cada_pestania_externa_corre_sola(app, pestania):
+    """Muestra una sola tabla, sin los filtros de los fallos, y no manda más de mil filas."""
+    abrir(app, pestania)
+    assert len(app.dataframe) == 1
+    assert len(app.dataframe[0].value) == 1000
+    assert not app.sidebar.selectbox
+    assert [t.label for t in app.tabs] == ["Votos", *EXTERNAS]
+
+
+def test_buscar_una_resolucion(app):
+    abrir(app, "Resoluciones")
+    app.selectbox(key="resoluciones_desde").select(2018)
+    app.selectbox(key="resoluciones_hasta").select(2018).run()
+    app.text_input(key="resoluciones_Número").input("207").run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert list(app.dataframe[0].value["Número"]) == [207]
+    app.text_input(key="resoluciones_Número").input("207/18").run()
+    assert not app.exception, [e.value for e in app.exception]
+
+
+def test_un_recorte_sin_filas_no_da_error(app):
+    abrir(app, "Históricos")
+    app.text_input(key="historicos_palabras").input("zzzzzz").run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert len(app.dataframe[0].value) == 0
+
+
+def test_el_recorte_de_votos_se_conserva(app):
+    app.run()
+    app.sidebar.selectbox[0].select("2016").run()
+    app.session_state["ver"] = "Acordadas"
+    app.run()
+    app.session_state["ver"] = "Votos"
+    app.run()
+    assert app.sidebar.selectbox[0].value == "2016"

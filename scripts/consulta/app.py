@@ -1,11 +1,13 @@
-"""Consulta del corpus para terceros, versión chica: disidencia por juez.
+"""Consulta del corpus para terceros, en cuatro pestañas.
 
-Lee csjn_casos.csv y _manifest.json de la rama main del repo en GitHub (o de un
-clon local con CORPUS_CSJN_LOCAL=<raíz del repo>) y muestra, para cada juez con
-un mínimo de fallos firmados, qué proporción votó en disidencia, con su
-intervalo de confianza del 95 % (Wilson).
+Votos analiza los fallos de los tomos 329 a 349. Históricos, Acordadas y Resoluciones
+buscan en las tablas de output/externos/ (externos.py y vista_externos.py). Son universos
+distintos y no se suman. Se ejecuta solo la pestaña abierta, así que cada archivo se lee
+recién cuando alguien abre la suya.
 
-Qué cuenta como firmado: un fallo (tipo_entrada = fallo) en cuya firma está el
+Lee la rama main del repo en GitHub, o un clon local con CORPUS_CSJN_LOCAL=<raíz del repo>.
+
+En Votos, qué cuenta como firmado: un fallo (tipo_entrada = fallo) en cuya firma está el
 juez, según la columna `posiciones`. Disidencia total = "en disidencia";
 parcial = "en disidencia parcial". Los sumarios, las acordadas y los editoriales
 no cuentan. Solo cubre los tomos 329 a 349 de Fallos (2006 a 2026).
@@ -14,8 +16,9 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.6"  # H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.7"  # H298: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
+import io
 import json
 import os
 import re
@@ -59,7 +62,6 @@ def commit_main():
 
 def cargar():
     """(casos, manifiesto). casos: solo fallos, con su año, materia, recursos y clase M67."""
-    import io
     casos = pd.read_csv(io.BytesIO(_leer("csjn_casos.csv")), dtype=str,
                         keep_default_na=False,
                         usecols=["caso_id_canonico", "date", "tipo_entrada", "posiciones",
@@ -244,44 +246,83 @@ AVISO_ANIOS = ("Faltan 2012 y 2013, porque los tomos 335 y 336 están fuera del 
                "de un precedente transcripto. Por eso el período arranca en 2006.")
 
 
+def abrir(ruta):
+    """Un archivo del repo, por su ruta desde la raíz, listo para que lo lea pandas."""
+    carpeta, nombre = ruta.rsplit("/", 1)
+    return io.BytesIO(_leer(nombre, carpeta))
+
+
+def cargar_externa(clave):
+    import externos as ex
+    return ex.leer(clave, abrir(ex.TABLAS[clave]["archivo"]))
+
+
+PESTANIAS = {"Votos": None, "Históricos": "historicos", "Acordadas": "acordadas",
+             "Resoluciones": "resoluciones"}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import analisis as an
     import streamlit as st
+    import vista_externos
 
-    st.set_page_config(page_title=f"Corpus CSJN · análisis de votos v{__version__} (beta)", layout="wide")
-    casos, man = st.cache_data(ttl=3600)(cargar)()
+    st.set_page_config(page_title=f"La Corte Suprema en datos v{__version__} (beta)", layout="wide")
     commit = st.cache_data(ttl=3600)(commit_main)()
+    st.title(f"La Corte Suprema en datos · v{__version__} (beta)")
+    st.markdown("Fallos, acordadas y resoluciones de la Corte Suprema argentina, de 1863 a 2026.")
+    st.caption(f"Fuente: [corpus-csjn en GitHub](https://github.com/{REPO}), rama main (commit {commit}). "
+               f"Beta. [Reportar un error]({REPORTAR}) · [Dejar una sugerencia]({SUGERIR}). "
+               "Para reportar hace falta una cuenta de GitHub.")
+    # bind="query-params" ejecuta solo la pestaña abierta y le da una dirección para compartir.
+    for pestania, clave in zip(st.tabs(list(PESTANIAS), key="ver", bind="query-params"),
+                               PESTANIAS.values()):
+        if not pestania.open:
+            continue
+        with pestania:
+            if clave is None:
+                pestania_votos(st)
+            else:
+                # cache_resource guarda una sola copia de la tabla para todas las visitas. Nadie la modifica.
+                tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la tabla…")(cargar_externa)(clave)
+                vista_externos.mostrar(st, clave, tabla, abrir)
+
+
+def pestania_votos(st):
+    import analisis as an
+
+    casos, man = st.cache_data(ttl=3600)(cargar)()
     casos = st.cache_data(ttl=3600)(an.preparar)(casos)
     parser = man.get("pipeline_scripts", {}).get("parser.py", "?")
-    st.caption(f"Fuente: [corpus-csjn en GitHub](https://github.com/{REPO}), rama main "
-               f"(commit {commit}, parser v{parser}, sello del {man.get('generated_at', '?')[:10]}) "
-               f"y el dataset [corpus-csjn en Harvard Dataverse]({DOI}) (Rubinetti, 2026). "
+    st.header("Cómo votan los jueces de la Corte, Fallos 329 a 349 (2006–2026)")
+    st.caption(f"Datos del parser v{parser} (sello del {man.get('generated_at', '?')[:10]}). "
+               f"Para citar, el dataset [corpus-csjn en Harvard Dataverse]({DOI}) (Rubinetti, 2026). "
                "La app lee el repo, que va por delante del dataset publicado. La V6 del dataset "
                "(parser 47.0) está en revisión en Dataverse, así que estas cifras pueden diferir "
                "de las de la versión que se cita.")
-    st.title(f"Cómo votan los jueces de la Corte, Fallos 329 a 349 (2006–2026) · v{__version__} (beta)")
-    st.warning("Beta. Las cifras salen de un parser que todavía se corrige y pueden cambiar. "
-               f"[Reportar un error]({REPORTAR}) · [Dejar una sugerencia]({SUGERIR}). "
-               "Para reportar hace falta una cuenta de GitHub.")
+    st.warning("Beta. Las cifras salen de un parser que todavía se corrige y pueden cambiar.")
 
     # ── filtros comunes ──────────────────────────────────────────────────────
     sb = st.sidebar
+    guardar = {"persist_state": "session"}   # el recorte se conserva al pasar por otra pestaña
     sb.header("Recorte")
     anios = sorted(a for a in casos["anio"].dropna().unique())
-    desde = sb.selectbox("Desde", anios, index=anios.index("2006") if "2006" in anios else 0)
-    hasta = sb.selectbox("Hasta", anios, index=len(anios) - 1)
+    desde = sb.selectbox("Desde", anios, index=anios.index("2006") if "2006" in anios else 0,
+                         key="votos_desde", **guardar)
+    hasta = sb.selectbox("Hasta", anios, index=len(anios) - 1, key="votos_hasta", **guardar)
     integ = ["Todas"] + sorted(i for i in casos["integracion_rotulo"].unique() if i != "sin dato")
-    integracion = sb.selectbox("Integración (titulares en funciones)", integ)
+    integracion = sb.selectbox("Integración (titulares en funciones)", integ,
+                               key="votos_integracion", **guardar)
     materias = sorted(casos["materia"].unique())
-    materia = sb.multiselect("Materia", materias, default=[])
+    materia = sb.multiselect("Materia", materias, default=[], key="votos_materia", **guardar)
     vias = sorted(casos["via"].unique())
-    via = sb.multiselect("Vía", vias, default=[])
-    queja = sb.radio("Queja", ["Todas", "Solo quejas", "Sin quejas"], horizontal=True)
-    merito = sb.radio("Decisión de mérito", ["Todas", "Solo mérito", "Sin mérito"], horizontal=True)
+    via = sb.multiselect("Vía", vias, default=[], key="votos_via", **guardar)
+    queja = sb.radio("Queja", ["Todas", "Solo quejas", "Sin quejas"], horizontal=True,
+                     key="votos_queja", **guardar)
+    merito = sb.radio("Decisión de mérito", ["Todas", "Solo mérito", "Sin mérito"], horizontal=True,
+                      key="votos_merito", **guardar)
     sb.caption(AVISO_ANIOS)
-    excluir = sb.checkbox("Excluir fallos con deuda abierta", value=True)
+    excluir = sb.checkbox("Excluir fallos con deuda abierta", value=True, key="votos_deuda", **guardar)
     con_deuda = an.fallos_con_deuda(**man["_deuda"])
 
     sel = casos[casos["anio"].notna() & (casos["anio"] >= desde) & (casos["anio"] <= hasta)]
