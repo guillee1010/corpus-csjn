@@ -56,5 +56,6 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
   cada archivo en `conversion.csv`.
   Las manuscritas tampoco las lee Kraken con los modelos públicos: la prueba está en
   `estadisticas/validacion/kraken_acordadas/` (H280).
+  Lo que se publica en `output/externos/acordadas/` lo arma `scripts/analisis/tabla_acordadas_csjn.py` (H295).
 - `auditar_sincro.ps1`: inventario de los scripts del disco y su sincronía con `_manifest.json`
   (PowerShell).

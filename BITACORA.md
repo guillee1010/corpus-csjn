@@ -23816,3 +23816,44 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - Sin cambios en los CSV publicados, el golden ni el sello.
 
 **Commits:** 1.
+
+## H295 — Las acordadas se publican (2026-12-29)
+
+**Objetivo:** que las 4.694 acordadas bajadas y los 3.099 `.md` de H277 estén en el repositorio y se puedan encontrar. H277 había dejado la publicación como una decisión aparte.
+
+### H295-01 — Qué traen, medido antes de publicar
+
+- El resumen está en las 4.694. Unas 414 nombran a alguien con tratamiento ("Dr.", "señora"), en designaciones, renuncias y homenajes.
+- 191 `.md` traen el documento o la clase (el año de nacimiento) de alguien, casi siempre en su designación. La clase está en 150, de 1965 a 1994. Buscado por patrones; es un piso, porque el OCR rompe números. No hay fechas de nacimiento completas.
+- 8 `.md` traen salud, una sanción o un juicio político de una persona con nombre (155515, 154673, 154362, 41214, 154825, 155001, 155524 y 155238). También por patrones, leídos los pasajes.
+- La sesión propuso tapar los documentos y dejar esas ocho sin texto. El operador lo rechazó: las acordadas son información pública y publicada, republicarlas es como republicar el Boletín Oficial y no se tratan datos, solo cambia el formato. No es el caso de D35, donde el tomo trae iniciales y la carátula del expediente dejaba ver el nombre.
+
+### H295-02 — Los repetidos, uno por uno
+
+- 13 números repetidos (31 filas). Diez son la acordada y sus anexos en archivos aparte, dos son la misma acordada en texto y en escaneo firmado (29/2005 y 30/2005) y una es un duplicado exacto (14/2006). Ninguno son dos acordadas distintas. Las 4.694 filas son 4.676 acordadas.
+- 10 archivos con igual contenido. Uno es el duplicado de 14/2006. En seis, manuscritos, las dos acordadas están en la misma hoja del libro. En tres el PDF no corresponde a ninguna de las dos (144 y 145/1899, 247 y 248/1909, 251 y 252/1910); es un error del sitio.
+- Tres fechas mal cargadas en el sitio: 4382 y 4383 (29 y 30/2005, con fecha 01/03/2006) y 156852 (147/1923, 30 de marzo por 30 de mayo). La tabla deja la del sitio y lo dice en `observacion`.
+- Desde 1966 la numeración es corrida salvo un número en 1985 y otro en 2004.
+
+### H295-03 — Lectura de 30 `.md` contra el PDF
+
+- Semilla 20261229, por década (4, 5, 5, 5, 4, 4 y 3, de los sesenta a los veinte). Comparados el comienzo de la primera página y el final de la última.
+- El texto a máquina se lee bien en casi todos. Fallan los cuadros y las listas de nombres. 155092, de calidad baja, tiene mal el documento y la clase.
+- El número de la acordada, casi siempre a mano, sale bien en 11 de 30. Algunos errores parecen válidos (43/2002 se lee 13 y 32/2007 se lee 42). La fecha del sitio coincide con el PDF en las 30.
+- Las firmas solo sirven con firma digital o texto propio. Hasta 1990 los ministros están en el encabezado; desde los noventa y hasta la firma digital, el `.md` no permite saber quién firmó.
+
+### H295-04 — Qué se publica
+
+- `output/externos/acordadas/`: `csjn_acordadas.csv`, `md/` con los 3.099 `.md` (13 MB) y `LEEME.md`. Los PDF no se suben (584 MB, están en el sitio).
+- La arma `tabla_acordadas_csjn.py` 0.1. El resumen sale sin las etiquetas HTML de los enlaces (354 filas) y sin saltos de línea; comparado sin contar los blancos, el texto es igual en las 4.694. Los `.md` son los del disco del operador byte por byte, salvo el fin de línea.
+- `parte` y `observacion` salen de `_meta/acordadas/observaciones.csv`.
+
+### H295 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_acordadas_csjn.py` 0.1 (nuevo).
+- **Deuda:** M88 (manuscritas sin texto) sigue diferida, sin cambios.
+- **Pendiente:** el README de la raíz y la descripción del repositorio en GitHub, en otro PR.
+- **Decisiones del operador:** D37.
+
+**Commits:** 1.
