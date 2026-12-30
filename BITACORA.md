@@ -23808,3 +23808,11 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - **Decisiones del operador:** D36.
 
 **Commits:** 1.
+
+### H294 — Adenda: limpieza de la bajada de mayo
+
+- Se borran `estadisticas/output_estadistica/` (57 archivos) y los dos `export_tableau_playwright` de H083. De las 56 tablas borradas, ninguna tiene un contenido que falte en `estadisticas/output_tableau/resueltos_2025/`; seis llevaban el nombre de otra pantalla. Los dos scripts dependían de TableauScraper, que ya no anda, y los reemplaza `descargar_oficina_estadisticas.py`.
+- Queda `estadisticas/output_tableau/`, la bajada buena de mayo, para comparar. Cierra el pendiente de limpieza de H083 y de esta sesión.
+- Sin cambios en los CSV publicados, el golden ni el sello.
+
+**Commits:** 1.
