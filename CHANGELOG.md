@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H305 (2026-12-30)
+
+- `scripts/consulta/estadisticas.py` y `vista_estadisticas.py` 0.1, nuevos, con `scripts/tests/test_estadisticas.py`: pestaña con las estadísticas oficiales de la Corte, en la consulta y en el explorador (M89).
+- `_meta/oficina_estadisticas/`, nueva: `graficos.csv` (de dónde sale cada gráfico y su total oficial, 32 filas) y `nombres.csv` (nombres claros de secretarías, vías, materias y admisibilidad).
+- `app.py` 0.10→0.11 y `exploradorv8.py` 0.9→0.10. `app.py` abre también archivos con tildes en el nombre.
+
 ## H304 (2026-12-30)
 
 - `output/externos/acordadas/csjn_acordadas_temas.csv`, nueva: un tema por acordada (4.676 filas), según las palabras del resumen. El `LEEME.md` de la carpeta trae la tabla y el error medido (D40). Fuera del sello; los trece CSV no cambian.

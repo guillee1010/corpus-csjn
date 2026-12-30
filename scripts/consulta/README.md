@@ -2,7 +2,7 @@
 
 En línea, en beta: <https://corpus-csjn.streamlit.app/>
 
-Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una tiene su dirección, por ejemplo <https://corpus-csjn.streamlit.app/?ver=Acordadas>, y se carga recién cuando se la abre.
+Tiene cinco pestañas. Son conjuntos distintos y no se suman. Cada una tiene su dirección, por ejemplo <https://corpus-csjn.streamlit.app/?ver=Acordadas>, y se carga recién cuando se la abre.
 
 | Pestaña | Qué hay | Cómo se busca |
 |---|---|---|
@@ -10,10 +10,20 @@ Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una t
 | Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos que carga la Secretaría | Por año, tomo, página y palabras de la carátula o de las voces |
 | Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer. En otra pestaña, cuántas hay por año y por tema | Por año, número y palabras del resumen |
 | Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF. En otra pestaña, cuántas hay por año y por tema | Por año, número, tema, subtema y palabras del resumen |
+| Estadísticas | Los informes oficiales de la Oficina de Estadísticas de la Corte, de 2014 a 2026, con cinco gráficos y todas las tablas | Por informe y palabras del gráfico |
 
-En las tres últimas la búsqueda no distingue mayúsculas ni tildes y encuentra las filas que tienen todas las palabras. Se ven hasta 1.000 filas, lo más reciente primero, y la descarga trae el recorte entero con las columnas que se ven. Las columnas que no se ven están en los CSV de `output/externos/`.
+En Históricos, Acordadas y Resoluciones la búsqueda no distingue mayúsculas ni tildes y encuentra las filas que tienen todas las palabras. Se ven hasta 1.000 filas, lo más reciente primero, y la descarga trae el recorte entero con las columnas que se ven. Las columnas que no se ven están en los CSV de `output/externos/`.
 
 En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene escrita la dirección del PDF del tomo. La app arma esa dirección. El CSV queda como lo entrega el sitio.
+
+## Estadísticas
+
+Los informes de la Oficina de Estadísticas de la Corte. Cuentan todo lo que la Corte resuelve y no los fallos publicados.
+
+- **Cinco gráficos:** ingresados y resueltos por año (2014 a 2025), por secretaría, por vía de acceso, recursos por materia y recursos admisibles e inadmisibles. Los cuatro últimos comparan 2024 con 2025 o el primer semestre de 2025 con el de 2026.
+- **Todas las tablas:** el índice de los 230 gráficos de los nueve informes, para abrir y descargar los 220 que traen datos, como los carga la Oficina.
+
+De qué archivo, columna y fila sale cada gráfico está en `_meta/oficina_estadisticas/graficos.csv`, con el total oficial con el que tiene que cerrar, que el test comprueba. Los nombres claros de secretarías, vías y materias están en `nombres.csv`, en la misma carpeta. Para sumar un año se agregan sus filas en esas dos tablas y el período en `vista_estadisticas.py`.
 
 ## Los votos en Históricos
 
@@ -48,10 +58,11 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 
 ## Los archivos
 
-- `app.py` arma la página y las cuatro pestañas. Lee la rama main en GitHub y muestra arriba el commit.
+- `app.py` arma la página y las cinco pestañas. Lee la rama main en GitHub y muestra arriba el commit.
 - `analisis.py` tiene los cálculos de Votos, sin Streamlit.
 - `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
 - `vista_temas.py` dibuja Por año y tema.
+- `estadisticas.py` lee los informes oficiales, sin Streamlit, y `vista_estadisticas.py` los dibuja.
 - `vista_externos.py` dibuja esas tres pestañas. Recibe la función que abre los archivos, así que sirve también para el explorador.
 
 Streamlit Cloud actualiza los archivos después de cada cambio en main y vuelve a correr `app.py`, pero deja en memoria los otros módulos. `recargar_modulos()` los vuelve a cargar cuando cambió su archivo. Un módulo nuevo de esta carpeta tiene que sumarse a la lista `MODULOS`.

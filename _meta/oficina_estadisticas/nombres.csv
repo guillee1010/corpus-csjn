@@ -1,0 +1,94 @@
+grafico,como_viene,nombre
+secretaria,Civil-Com (1),"N° 1, Civil y Comercial"
+secretaria,Contencioso Administrativo (4),"N° 4, Contencioso Administrativo"
+secretaria,Juicios Ambientales,Juicios Ambientales
+secretaria,Juicios Originarios,Juicios Originarios
+secretaria,Laboral (6),"N° 6, Laboral"
+secretaria,Penal (3),"N° 3, Penal"
+secretaria,Penal Especial,Penal Especial
+secretaria,Previsional (2),"N° 2, Previsional"
+secretaria,Relaciones de Consumo,Relaciones de Consumo
+secretaria,S.J. DE RELACIONES DE CONSUMO,Relaciones de Consumo
+secretaria,S.J. Nº 1 (Civil y Comercial),"N° 1, Civil y Comercial"
+secretaria,S.J. Nº 2 (Previsional),"N° 2, Previsional"
+secretaria,S.J. Nº 3 (Penal),"N° 3, Penal"
+secretaria,S.J. Nº 4 (Contencioso y Administrativo),"N° 4, Contencioso Administrativo"
+secretaria,S.J. Nº 6 (Laboral),"N° 6, Laboral"
+secretaria,"S.J. Nº 7 (Tributario, Aduanero, Bancario)","N° 7, Tributario, Aduanero y Bancario"
+secretaria,SEC. JUICIOS AMBIENTALES,Juicios Ambientales
+secretaria,SEC. PENAL ESPECIAL,Penal Especial
+secretaria,SECRETARÍA DE JUICIOS AMBIENTALES,Juicios Ambientales
+secretaria,SECRETARÍA DE JUICIOS ORIGINARIOS,Juicios Originarios
+secretaria,SECRETARÍA JUDICIAL DE RELACIONES DE CONSUMO,Relaciones de Consumo
+secretaria,SECRETARÍA JUDICIAL Nº 1 (Civil y Comercial),"N° 1, Civil y Comercial"
+secretaria,SECRETARÍA JUDICIAL Nº 2 (Previsional),"N° 2, Previsional"
+secretaria,SECRETARÍA JUDICIAL Nº 3 (Penal),"N° 3, Penal"
+secretaria,SECRETARÍA JUDICIAL Nº 4 (Contencioso),"N° 4, Contencioso Administrativo"
+secretaria,SECRETARÍA JUDICIAL Nº 6 (Laboral),"N° 6, Laboral"
+secretaria,"SECRETARÍA JUDICIAL Nº 7 (Tributario, Aduanero, Bancario)","N° 7, Tributario, Aduanero y Bancario"
+secretaria,SECRETARÍA PENAL ESPECIAL,Penal Especial
+secretaria,Sec. J. Nº 1 - Civil y Comercial,"N° 1, Civil y Comercial"
+secretaria,Sec. J. Nº 2 - Previsional,"N° 2, Previsional"
+secretaria,Sec. J. Nº 3 - Penal,"N° 3, Penal"
+secretaria,Sec. J. Nº 4 - Contencioso y Administrativo,"N° 4, Contencioso Administrativo"
+secretaria,Sec. J. Nº 6 - Laboral,"N° 6, Laboral"
+secretaria,"Sec. J. Nº 7 - Tributario, Aduanero y Bancario","N° 7, Tributario, Aduanero y Bancario"
+secretaria,Sec. Judicial Nº 1,"N° 1, Civil y Comercial"
+secretaria,Sec. Judicial Nº 2,"N° 2, Previsional"
+secretaria,Sec. Judicial Nº 3,"N° 3, Penal"
+secretaria,Sec. Judicial Nº 4,"N° 4, Contencioso Administrativo"
+secretaria,Sec. Judicial Nº 6,"N° 6, Laboral"
+secretaria,Sec. Judicial Nº 7,"N° 7, Tributario, Aduanero y Bancario"
+secretaria,Sec. Juicios Originarios,Juicios Originarios
+secretaria,Sec. Penal Especial,Penal Especial
+secretaria,Sec. de J. Ambientales,Juicios Ambientales
+secretaria,Sec. de Juicios Ambientales,Juicios Ambientales
+secretaria,Sec. de Relaciones de Consumo,Relaciones de Consumo
+secretaria,Secretaría de Relaciones de Consumo,Relaciones de Consumo
+secretaria,"Tributario,Aduanero,Bancario (7)","N° 7, Tributario, Aduanero y Bancario"
+via,QUEJA REC. EXTRAORD. DENEGADO,Queja por recurso extraordinario denegado
+via,QUEJA RECURSO EXTRAORDINARIO DENEGADO,Queja por recurso extraordinario denegado
+via,REC. EXTRAORD.,Recurso extraordinario concedido
+via,REC. EXTRAORD. CONCEDIDO,Recurso extraordinario concedido
+via,RECURSO EXTRAORDINARIO,Recurso extraordinario concedido
+via,RECURSO EXTRAORDINARIO CONCEDIDO,Recurso extraordinario concedido
+via,COMPETENCIA,Competencia
+via,COMPETENCIAS,Competencia
+via,CONFLICTOS DE COMPETENCIA,Competencia
+via,CUESTIONES DE COMPETENCIA,Competencia
+via,DECLINACIÓN DE COMPETENCIA,Competencia
+via,DEMANDAS ORIGINARIAS,Originario
+via,ORIGINARIO,Originario
+via,ORIGINARIOS,Originario
+via,QUEJA REC. ORD. DENEGADO,Queja por recurso ordinario denegado
+via,QUEJA RECURSO ORDINARIO DENEGADO,Queja por recurso ordinario denegado
+via,REC. ORDINARIO,Recurso ordinario
+via,REC. ORDINARIO (EXTRADICIÓN),Recurso ordinario
+via,RECURSO ORDINARIO,Recurso ordinario
+via,REC. DE SALTO DE INSTANCIA,Salto de instancia
+via,REC. EXT. SALTO DE INSTANCIA,Salto de instancia
+via,REC. EXTRAORD. DE SALTO DE INSTANCIA,Salto de instancia
+via,RECURSO DE SALTO DE INSTANCIA,Salto de instancia
+via,QUEJA POR RETARDO DE JUSTICIA,Queja por retardo de justicia
+via,RECURSO DE QUEJA POR RETARDO DE JUSTICIA,Queja por retardo de justicia
+via,PRESENTAC. VARIAS,Presentaciones varias
+via,PRESENTACIONES VARIAS,Presentaciones varias
+via,REVOCATORIA,Revocatoria
+via,RECURSO DE HECHO,Recurso de hecho
+via,SOLICITUD DE OPINIÓN CONSULTIVA,Opinión consultiva
+via,OTRO,Otro
+materia,Administrativo,Administrativo
+materia,C.Administrativo,Administrativo
+materia,Contencioso-Administrativo,Administrativo
+materia,Ambiental,Ambiental
+materia,Civil - Comercial,Civil y comercial
+materia,Consumo,Consumo
+materia,DDHH- Institucional,Derechos humanos e institucional
+materia,Laboral,Laboral
+materia,Penal,Penal
+materia,Previsional,Previsional
+materia,Salud,Salud
+materia,Tributario - Bancario,Tributario y bancario
+admisibilidad,ADMISIBLES,Admisibles
+admisibilidad,INADMISIBLE,Inadmisibles
+admisibilidad,INADMISIBLES,Inadmisibles

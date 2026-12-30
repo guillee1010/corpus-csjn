@@ -13,6 +13,7 @@ import pytest
 testing = pytest.importorskip("streamlit.testing.v1")
 RAIZ = Path(__file__).resolve().parents[2]
 EXTERNAS = {"Históricos": 85903, "Acordadas": 4694, "Resoluciones": 102722}
+ARRIBA = ["Votos", *EXTERNAS, "Estadísticas"]
 
 
 @pytest.fixture
@@ -32,7 +33,7 @@ def abrir(app, pestania, historicos="Buscar"):
 def test_todas_las_pestanias_de_votos_corren(app):
     app.run()
     assert not app.exception, [e.value for e in app.exception]
-    de_votos = [t for t in app.tabs if t.label not in ["Votos", *EXTERNAS]]
+    de_votos = [t for t in app.tabs if t.label not in ARRIBA]
     assert len(de_votos) == 8
     for t in de_votos:
         assert len(t.dataframe), f"la pestaña {t.label} no muestra ninguna tabla"
@@ -52,7 +53,7 @@ def test_cada_pestania_externa_corre_sola(app, pestania):
     assert len(app.dataframe) == 1
     assert len(app.dataframe[0].value) == 1000
     assert not app.sidebar.selectbox
-    assert [t.label for t in app.tabs if t.label in ["Votos", *EXTERNAS]] == ["Votos", *EXTERNAS]
+    assert [t.label for t in app.tabs if t.label in ARRIBA] == ARRIBA
     assert not any(t.label == "Resumen" for t in app.tabs)   # Votos no se ejecuta
 
 
@@ -79,6 +80,20 @@ def test_por_anio_y_tema_corre(app, pestania, total, tema):
     app.selectbox(key=f"{clave}_t_tema").select(tema).run()
     assert not app.exception, [e.value for e in app.exception]
     assert list(app.dataframe[0].value["Año"]) == [2004]
+
+
+@pytest.mark.parametrize("periodo, previsional", [("Años completos, 2024 y 2025", 14338),
+                                                  ("Primeros semestres, 2025 y 2026", 9098)])
+def test_las_estadisticas_corren(app, periodo, previsional):
+    abrir(app, "Estadísticas")
+    app.radio(key="estadisticas_periodo").set_value(periodo).run()
+    assert not app.exception, [e.value for e in app.exception]
+    secretarias = app.dataframe[1].value
+    assert secretarias.iloc[0]["Categoría"] == "N° 2, Previsional" and previsional in secretarias.iloc[0].tolist()
+    app.text_input(key="estadisticas_palabras").input("firmantes").run()
+    app.selectbox(key="estadisticas_abrir").select_index(0).run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert len(app.dataframe) == 7   # cinco gráficos, el índice y la tabla abierta
 
 
 def test_buscar_una_resolucion(app):
@@ -124,5 +139,5 @@ def test_historicos_abre_en_el_grafico_sin_cargar_la_tabla(app):
     app.run()
     assert not app.exception, [e.value for e in app.exception]
     assert app.slider(key="votos_h_anios").value == (1990, 2026)
-    assert [t.label for t in app.tabs][-5:-2] == ["Por juez y año", "Unanimidad y disidencias", "Buscar"]
+    assert [t.label for t in app.tabs][-6:-3] == ["Por juez y año", "Unanimidad y disidencias", "Buscar"]
     assert not [t for t in app.text_input if t.label.startswith("Palabras")]

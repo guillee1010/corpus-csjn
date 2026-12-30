@@ -17,6 +17,8 @@ Cambios v8 respecto de v7 (diseño H186, cierra pendiente M16):\n  - v8.1 (misma
   - v0.9 (H303): la version pasa a contarse como la de la consulta publica,
     por pedido del operador. Es posterior a la v8.3. Historicos abre en el
     grafico por juez y ano.
+  - v0.10 (H305): pestana Estadisticas, con los informes oficiales
+    (scripts/consulta/estadisticas.py y vista_estadisticas.py).
   - Capa de datos: left-join graceful de TODOS los sidecars del deriver
     (recursos, partes, epilogo, materia) sobre csjn_casos.csv. Schema
     verificado contra parser v26.1 (39 cols, sin causa_inadmisibilidad:
@@ -64,9 +66,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "consulta"))
 import externos  # noqa: E402
+import vista_estadisticas  # noqa: E402
 import vista_externos  # noqa: E402
 
-__version__ = "0.9"
+__version__ = "0.10"
 
 # -- Config ------------------------------------------------------------------
 
@@ -1337,7 +1340,8 @@ def _generar_reporte(filtered: pd.DataFrame, seleccion: list) -> str:
 # -- Main --------------------------------------------------------------------
 
 PESTANIAS = {"Fallos": None, "Históricos": "historicos",
-             "Acordadas": "acordadas", "Resoluciones": "resoluciones"}
+             "Acordadas": "acordadas", "Resoluciones": "resoluciones",
+             "Estadísticas": "estadisticas"}
 
 
 @st.cache_resource(show_spinner="Cargando la tabla…")
@@ -1352,6 +1356,9 @@ def render_externa(clave: str):
     for k in list(st.session_state.keys()):
         if k.startswith(FILTER_KEY_PREFIXES):
             st.session_state[k] = st.session_state[k]
+    if clave == "estadisticas":
+        vista_estadisticas.mostrar(st, lambda ruta: REPO_ROOT / ruta)
+        return
     archivo = REPO_ROOT / externos.TABLAS[clave]["archivo"]
     if not archivo.exists():
         st.error(f"No se encontro: {archivo}")

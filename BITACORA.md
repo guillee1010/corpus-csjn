@@ -24200,3 +24200,32 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`. Los CSV que ya estaban en `output/externos/` tampoco cambian.
 - **Deuda:** M89 sigue abierta.
 - **Pendiente:** la pestaña con las estadísticas oficiales.
+
+---
+
+## H305 — Las estadísticas oficiales de la Corte, en las aplicaciones (2026-12-30)
+
+**Objetivo:** pedido del operador. Una pestaña con los informes de la Oficina de Estadísticas, con pocos gráficos elegidos y el resto de las tablas en un índice.
+
+### H305-01 — Qué se compara
+
+- Leídos los nueve índices. Son 220 tablas con datos y diez gráficos que el tablero manda solo como dibujo. Se comparan los anuarios de 2024 y 2025 entre sí, y los primeros semestres de 2025 y 2026 entre sí.
+- Cinco gráficos, aprobados por el operador: ingresados y resueltos por año, por secretaría, por vía de acceso, recursos por materia y recursos admisibles e inadmisibles. La unanimidad y los votos por juez que traen los anuarios quedan solo en el índice, porque usan otras definiciones y al lado de los gráficos de votos confunden.
+- Las 32 lecturas cierran con el total oficial de cada informe, y las 12.521 y 19.056 de 2024 coinciden con el `LEEME.md`.
+
+### H305-02 — Lo que se encontró en las tablas
+
+- El anuario de ingresados de 2025 y el de resueltos de 2025 publican series distintas de ingresados para 2014 a 2020 (16.539 y 16.783 en 2014). Desde 2021 coinciden. Se usa la del anuario de resueltos, que es igual a la del de 2024, y la pantalla lo dice.
+- La materia de 2024 trae cada caso dos veces, por una fila de total por tipo de caso. Se toma solo esa fila.
+- Los resueltos por secretaría del primer semestre de 2025 y la materia desde 2025 vienen como proporción. Multiplicada por el total da siempre un número entero de casos, y el test lo comprueba.
+- La serie que la Oficina llama stock es la diferencia entre ingresados y resueltos de cada año, no los casos pendientes acumulados. En la pantalla va como diferencia.
+
+### H305-03 — La pestaña
+
+- Las columnas tienen 190 nombres distintos, los internos de Tableau. Se tradujeron solo las de los cinco gráficos, en `_meta/oficina_estadisticas/`. Las demás tablas se abren y se descargan como las carga la Oficina.
+- `app.py` no podía pedir a GitHub un archivo con tildes en el nombre. Corregido y probado contra GitHub.
+
+### H305 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello, `corpus/` ni `output/externos/`.
+- **Deuda:** M89 sigue abierta. Faltan el resto de los CSV del parser, la tabla de sjconsulta desde 2006 y los acuerdos.

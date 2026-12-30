@@ -1,7 +1,8 @@
-"""Consulta del corpus para terceros, en cuatro pestañas.
+"""Consulta del corpus para terceros, en cinco pestañas.
 
 Votos analiza los fallos de los tomos 329 a 349. Históricos, Acordadas y Resoluciones
-buscan en las tablas de output/externos/ (externos.py y vista_externos.py). Son universos
+buscan en las tablas de output/externos/ (externos.py y vista_externos.py). Estadísticas
+muestra los informes oficiales (estadisticas.py y vista_estadisticas.py). Son universos
 distintos y no se suman. Se ejecuta solo la pestaña abierta, así que cada archivo se lee
 recién cuando alguien abre la suya.
 
@@ -16,13 +17,14 @@ Uso local:
     streamlit run scripts/consulta/app.py
 Diseño: diseno_consulta_terceros_2026-12-21 (fuera del repo), H244-33.
 """
-__version__ = "0.10"  # H304: vista_temas.py entre los módulos que se vuelven a cargar. // 0.9 H303: los módulos propios se vuelven a cargar cuando cambia su archivo, porque el servidor público los dejaba viejos en memoria hasta reiniciarlo; Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período. // 0.8 H302: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos; en Históricos, el mismo gráfico y el de cada juez por año, de 1990 a 2005. // 0.7 H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
+__version__ = "0.11"  # H305: pestaña con las estadísticas oficiales. // 0.10 H304: vista_temas.py entre los módulos que se vuelven a cargar. // 0.9 H303: los módulos propios se vuelven a cargar cuando cambia su archivo, porque el servidor público los dejaba viejos en memoria hasta reiniciarlo; Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período. // 0.8 H302: gráfico por año de unanimidad, votos concurrentes y disidencias en Votos; en Históricos, el mismo gráfico y el de cada juez por año, de 1990 a 2005. // 0.7 H300: pestañas de históricos, acordadas y resoluciones (M89); lo que había pasa a la pestaña Votos sin cambios en las cuentas; se ejecuta solo la pestaña abierta y cada una tiene su dirección (?ver=). // 0.6 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.5 H244-38: fuente con links al repo de GitHub y al dataset de Harvard Dataverse (DOI); la V6 se aclara como en revisión. // 0.4 H244-37: el título muestra la versión de este script antes de (beta). // H244-36: beta; aviso arriba con dos links, sugerencias y reportar un error (plantillas de issue sugerencia_consulta.md y error_consulta.md). // 0.3 H244-35: casilla "Excluir fallos con deuda abierta", marcada por defecto; herramienta de análisis en pestañas (analisis.py): series por juez y año o por integración, comparación de integraciones, margen entre jueces en funciones y votos exigidos, acuerdo entre pares, tamaño de la mayoría y conjueces; filtros por año, integración, materia, vía, queja y mérito. // 0.2 H244-34: suma titulares que no firman por juez (titulares_ausentes), integración por año (firmantes, tribunal completo, conjueces) y regla de mayoría por año (clase de M67, estadisticas/resultados/m67_mayoria_absoluta.csv); suma disidencia parcial y voto propio con su IC por juez, y la unanimidad por año (voting_pattern). // 0.1 H244-33: primera versión, una sola tabla.
 
 import importlib
 import io
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -44,7 +46,7 @@ RE_ANIO = re.compile(r"((?:19|20)\d\d)\s*$")
 def _leer(nombre, carpeta="output/parser"):
     if LOCAL:
         return (Path(LOCAL) / carpeta / nombre).read_bytes()
-    with urllib.request.urlopen(f"{RAW}{carpeta}/{nombre}", timeout=60) as r:
+    with urllib.request.urlopen(RAW + urllib.parse.quote(f"{carpeta}/{nombre}"), timeout=60) as r:
         return r.read()
 
 
@@ -259,10 +261,11 @@ def cargar_externa(clave):
 
 
 PESTANIAS = {"Votos": None, "Históricos": "historicos", "Acordadas": "acordadas",
-             "Resoluciones": "resoluciones"}
+             "Resoluciones": "resoluciones", "Estadísticas": "estadisticas"}
 
 
-MODULOS = ["comunes", "analisis", "externos", "vista_temas", "vista_externos"]   # cada uno después de los que usa
+MODULOS = ["comunes", "analisis", "externos", "vista_temas", "vista_externos",
+           "estadisticas", "vista_estadisticas"]   # cada uno después de los que usa
 
 
 def recargar_modulos():
@@ -288,11 +291,12 @@ def main():
     if recargar_modulos():          # lo guardado puede tener la forma que le daba la versión anterior
         st.cache_data.clear()
         st.cache_resource.clear()
+    import vista_estadisticas
     import vista_externos
 
     commit = st.cache_data(ttl=3600)(commit_main)()
     st.title(f"La Corte Suprema en datos · v{__version__} (beta)")
-    st.markdown("Fallos, acordadas y resoluciones de la Corte Suprema argentina, de 1863 a 2026.")
+    st.markdown("Fallos, acordadas, resoluciones y estadísticas de la Corte Suprema argentina, de 1863 a 2026.")
     st.caption(f"Fuente: [corpus-csjn en GitHub](https://github.com/{REPO}), rama main (commit {commit}). "
                f"Beta. [Reportar un error]({REPORTAR}) · [Dejar una sugerencia]({SUGERIR}). "
                "Para reportar hace falta una cuenta de GitHub.")
@@ -304,6 +308,8 @@ def main():
         with pestania:
             if clave is None:
                 pestania_votos(st)
+            elif clave == "estadisticas":
+                vista_estadisticas.mostrar(st, abrir)
             else:
                 # cache_resource guarda una sola copia de la tabla para todas las visitas. Nadie la modifica.
                 tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la tabla…")(cargar_externa)
