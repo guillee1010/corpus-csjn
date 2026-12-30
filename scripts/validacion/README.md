@@ -202,12 +202,12 @@ el registro de cada resolución tal como lo manda el sitio. No toca los CSV can�
 - Frena si el sitio rechaza, si la página ya no trae el token o si no entrega 3 años seguidos.
 - `--chequeo` (sin conexión) cuenta lo que hay: resoluciones por año, campos con dato, tipo de documento y temas. Deja
   `chequeo_resoluciones.txt`.
-- Las resoluciones de personal nombran agentes y funcionarios: la carpeta no se publica.
+- La carpeta de la descarga no se versiona. Lo que se publica está en `output/externos/resoluciones/` (H296, D38).
 - Test con un sitio de mentira: `scripts/tests/test_descargar_resoluciones_csjn.py`.
-- Tabla en CSV: `scripts/analisis/tabla_resoluciones_csjn.py` v0.1 (H292) escribe en la misma carpeta
-  `resoluciones_csjn.csv` (una fila por resolución, sin sacar ningún campo), `resoluciones_csjn_publicable.csv` (sin
-  `detalle`, que nombra personas), `resoluciones_csjn_anios.csv` (por año, con los números de resolución que el sitio no
-  publica) y `tabla_resoluciones_informe.txt`. No publica nada. Test: `scripts/tests/test_tabla_resoluciones_csjn.py`.
+- Tabla en CSV: `scripts/analisis/tabla_resoluciones_csjn.py` v0.2 (H296) escribe en
+  `output/externos/resoluciones/` la tabla que se publica (`csjn_resoluciones.csv`) y la de años
+  (`csjn_resoluciones_anios.csv`, con los números de resolución que el sitio no tiene). En la carpeta de la descarga deja
+  `resoluciones_csjn.csv` (sin sacar ningún campo) y `tabla_resoluciones_informe.txt`. Test: `scripts/tests/test_tabla_resoluciones_csjn.py`.
 
 ```powershell
 python scripts\validacion\descargar_resoluciones_csjn.py

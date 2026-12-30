@@ -23874,3 +23874,40 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - Sin cambios en los CSV, el golden, el sello ni los scripts.
 
 **Commits:** 1.
+
+## H296 — Las resoluciones administrativas se publican (2026-12-29)
+
+**Objetivo:** la tabla de resoluciones en el repositorio. H292 había dejado sin decidir si se publicaba y con qué columnas.
+
+### H296-01 — Qué traen los resúmenes, medido antes de decidir
+
+- Las licencias (20.833, con resumen en 20.198) casi nunca dicen el motivo. Buscadas las palabras de salud y familia hay 13, casi todas de maternidad o adopción. Las gremiales son 1.707 y dicen "Licencia gremial" y el nombre.
+- Fuera de las licencias, las menciones de salud de una persona son pocas (reemplazos por enfermedad, una renuncia por invalidez). La mayoría de lo que aparece al buscar son títulos de psicología. Las sanciones son 65 como tema, más otras en Avocaciones y Otros. Hay 24 resúmenes con DNI, libreta o CUIT.
+- Para estudiar licencias, la duración casi no está desde 2005 (menos de 270 de 14.489 resúmenes dicen una fecha o un plazo). Las repeticiones por persona sí se pueden seguir desde 2011, con los nombres sin unificar.
+- En el número y el expediente no hay nombres. Dos celdas están mal cargadas en el sitio ("Prov de Bs As" y "1943/2013Conceder li") y quedan como están.
+
+### H296-02 — Los números con el año
+
+- `tabla_resoluciones_csjn.py` 0.1 solo leía como número el que era un número solo. Los 257 cargados como `1514/04` quedaban sin número y se contaban como faltantes. La 0.2 los lee si el año es el de la fecha (255). Los otros dos son 562/05, con fecha de 2006, y 8168/2024, con fecha de 2025.
+- Corrige lo que dice H292-03. Faltan 2.045 en 2004 (decía 2.070), 390 en 2005 (409), 181 en 2006 (202), 160 en 2007 (258), 32 en 2008 (106) y ninguno en 2009 (1). De 2009 a 2026 faltan 14.
+- Quedan 9 sin número. Los números repetidos dentro de un año son 148, en 306 filas, sin revisar uno por uno.
+
+### H296-03 — Qué se publica
+
+- `output/externos/resoluciones/`: `csjn_resoluciones.csv` (102.722 filas, 12 columnas, 29 MB), `csjn_resoluciones_anios.csv` y `LEEME.md`.
+- No se publican los campos que repiten a otro (`fechaCompleta`, `pathTemas` y el detalle con las etiquetas de los enlaces, que están en 6.067) ni los que valen lo mismo en todas (`tipoDocId`, `descripcionTipo` y su plural).
+- Comparada con la tabla de la 0.1 del disco del operador, trae los mismos ids y los mismos valores en las 102.722. El resumen es igual sin contar los blancos; en 1.462 desaparece el espacio de más que dejaba la etiqueta.
+
+### H296-04 — La guía para contribuir
+
+El operador marcó que `.github/CONTRIBUTING.md` era muy restrictivo, porque solo admitía datos personales publicados en los tomos. Ahora admite lo que la Corte publica en los tomos o en su sitio, con el enlace a la fuente. Siguen afuera los nombres de quienes cargan los registros en sjconsulta (PR 147, fusionado).
+
+### H296 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** `tabla_resoluciones_csjn.py` 0.2.
+- **Deuda:** sin cambios.
+- **Pendiente:** un identificador por persona para estudiar las licencias, si el operador quiere hacer ese estudio.
+- **Decisiones del operador:** D38. La carpeta, las doce columnas y la lectura de los números. La BITACORA es una sola para todo el proyecto, también para las fuentes que se suman.
+
+**Commits:** 2.

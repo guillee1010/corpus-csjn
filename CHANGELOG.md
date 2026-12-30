@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H296 (2026-12-29)
+
+- `output/externos/resoluciones/`, nueva: `csjn_resoluciones.csv` (102.722 filas, 12 columnas), `csjn_resoluciones_anios.csv` (31 años) y `LEEME.md` (D38). Fuera del sello; los trece CSV no cambian.
+- `scripts/analisis/tabla_resoluciones_csjn.py` 0.1→0.2: escribe lo que se publica en esa carpeta y lee los números cargados con el año (`1514/04`), que antes contaba como faltantes (255 filas).
+- README de la raíz con la parte 5 de "Los datos". `.github/CONTRIBUTING.md` y la plantilla de pull request admiten lo que la Corte publica, también con nombres.
+
 ## H295 (2026-12-29)
 
 - `output/externos/acordadas/`, nueva: `csjn_acordadas.csv` (4.694 filas, 12 columnas), los 3.099 `.md` de las acordadas que se pudieron leer y `LEEME.md` (D37). Fuera del sello; los trece CSV no cambian.
