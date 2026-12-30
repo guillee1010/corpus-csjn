@@ -140,7 +140,7 @@ D19,_meta/dataverse/README.md,The panel (the set of justices) is the same in ,fi
 D20,_meta/dataverse/README.md,298 rulings (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=parte_ganadora,,kappa,, and ,,
 D21,_meta/dataverse/README.md,298 rulings (κ ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,"_,kappa",,", the latter",,
 D22,_meta/dataverse/README.md,`materia` is incomplete (,porcentaje,materia,(vacio),,,casos,,,el texto nombra la base: “of entries”
-X01,CODEBOOK.md,,excepcion_tipo,csjn_casos.csv:dictamen_presente,,,,,,*,"M78 (b): el CODEBOOK declara boolean; el CSV trae True, False y 0 (el 0, en los 171 sumarios)"
+X01,CODEBOOK.md,,excepcion_tipo,csjn_casos.csv:dictamen_presente,,,,,,*,"M78 (b): el CODEBOOK declara boolean; el CSV trae True, False y 0 (el 0, en los 157 sumarios)"
 R54,README.md,"| Posición de cada juez, modo estricto | ",fila_archivo,output/validacion/kappa_sjconsulta.csv,anio=total,,"posiciones_estricto,acuerdo_estricto,kappa_estricto",,,,
 R55,README.md,De 2006 a 2014 se comparan ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2006-2014,,"comparado,fallos_corpus,prop_comparados",,;,,
 R56,README.md,"; de 2015 a 2021, ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=2015-2021,,"comparado,fallos_corpus,prop_comparados",,;,,
@@ -212,3 +212,10 @@ R65,README.md,1. Los fallos publicados en la colección Fallos >> De las ,univer
 R66,README.md,1. Los fallos publicados en la colección Fallos >> De las ,universo,fallos,,2,,,,,sección Los datos (H293)
 R67,README.md,está solo en ,no_verificable,,,1,,,,,csjn_sjconsulta_fallos_historico.csv (H293); archivo externo fuera del sello que el candado no lee
 R68,README.md,está solo en ,no_verificable,,,2,,,,,csjn_sjconsulta_fallos_historico.csv (H293); archivo externo fuera del sello que el candado no lee
+R69,README.md,fallos y sumarios. Los ,conteo,tipo_entrada,sumario_con_link|sumario_editorial,,,casos,,,H298
+R70,README.md,· `sin_firma` 0 (+ ,conteo,tipo_entrada,sumario_con_link|sumario_editorial,,,casos,,,H298
+R71,README.md,`sui_generis` ,conteo,materia_capa,sui_generis,,,,,,H298
+R72,README.md,`residual` ,conteo,materia_capa,residual,,,,,,H298
+R73,README.md,"(89,6 %). Los otros ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=sin_fecha_o_anterior,,fallos_corpus,, fallos tienen,,H298
+R74,README.md,y de ellos se comparan ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=sin_fecha_o_anterior,,comparado,,. Quedan,,H298
+C108,CODEBOOK.md,**Editorial entries.** ,conteo,tipo_entrada,sumario_con_link|sumario_editorial,,,casos,,,H298
