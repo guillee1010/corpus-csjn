@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H306 (2026-12-30)
+
+- `scripts/consulta/vista_externos.py` 0.4→0.5: en Históricos arrancan elegidos los jueces que firman en el último año del período, y cada juez tiene un color fijo, sin repetir. Acordadas y Resoluciones abren en Por año y tema.
+- `app.py` 0.11→0.12 y `exploradorv8.py` 0.10→0.12, que desde acá llevan el mismo número.
+
 ## H305 (2026-12-30)
 
 - `scripts/consulta/estadisticas.py` y `vista_estadisticas.py` 0.1, nuevos, con `scripts/tests/test_estadisticas.py`: pestaña con las estadísticas oficiales de la Corte, en la consulta y en el explorador (M89).

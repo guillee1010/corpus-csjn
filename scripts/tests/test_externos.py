@@ -60,6 +60,16 @@ def test_un_numero_vacio_no_es_ningun_numero(tablas):
     assert ex.buscar(t, Número=1)["Número"].notna().all()
 
 
+def test_cada_juez_que_se_grafica_tiene_su_color():
+    import vista_externos as v
+    _, firmas = ex.leer_votos(RAIZ / ex.VOTOS)
+    por_anio = firmas[~firmas["conjuez"] & (firmas["estado"] != "no firma")].groupby(["juez", "anio"]).size()
+    colores = v.colores_de_jueces(firmas)
+    graficados = {j for (j, _), n in por_anio.items() if n >= v.MINIMO}
+    assert len(graficados) > 15
+    assert len({colores[j] for j in graficados}) == len(graficados)
+
+
 def test_enlaces_de_los_historicos():
     assert ex.enlace_historico("/documentos/verDocumentoTomo.html?tomo=254&pagina=5", "254", "5") == (
         "https://sjservicios.csjn.gov.ar/sj/tomosFallos.do?method=verTomoPagina&tomo=254&pagina=5#page=5")

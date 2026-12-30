@@ -24229,3 +24229,14 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 
 - **Corpus:** sin cambios en los trece CSV, el golden, el sello, `corpus/` ni `output/externos/`.
 - **Deuda:** M89 sigue abierta. Faltan el resto de los CSV del parser, la tabla de sjconsulta desde 2006 y los acuerdos.
+
+---
+
+## H306 — Los jueces actuales en Históricos y el orden de las pestañas (2026-12-30)
+
+**Objetivo:** pedido del operador al mirar la app. Que Rosatti y Rosenkrantz arranquen elegidos en Históricos, que haya un color para cada juez y que Resoluciones muestre primero los gráficos.
+
+- La lista tomaba los nueve con más fallos firmados desde 1990. Rosatti y Rosenkrantz, que firman desde 2016, quedaban en los puestos 15 y 16. Ahora entran primero los que firman 20 fallos o más en el último año del período y se completa hasta diez con los que más firmaron. Nazareno, que era el noveno, deja de arrancar elegido y se puede sumar.
+- La paleta de Streamlit tiene diez colores y después repite, y a Rosenkrantz le tocaba un gris casi invisible. Hay veinte colores, uno fijo por juez en cualquier período. Alcanzan para todos los que se grafican, y el test lo comprueba.
+- Acordadas y Resoluciones abren en Por año y tema, con Buscar después, como Históricos.
+- **Corpus:** sin cambios en los datos. M89 sigue abierta.

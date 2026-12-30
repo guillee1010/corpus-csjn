@@ -24,6 +24,9 @@ def app(monkeypatch):
 
 def abrir(app, pestania, historicos="Buscar"):
     app.session_state["historicos_ver"] = historicos
+    for clave in ("acordadas_ver", "resoluciones_ver"):
+        if clave not in app.session_state:
+            app.session_state[clave] = "Buscar"
     app.query_params["ver"] = pestania
     app.run()
     assert not app.exception, [e.value for e in app.exception]
@@ -61,6 +64,9 @@ def test_cada_pestania_externa_corre_sola(app, pestania):
 def test_los_votos_de_los_historicos_corren(app, cual):
     abrir(app, "Históricos", cual)
     assert app.slider(key="votos_h_anios").value == (1990, 2026)
+    if cual == "Por juez y año":
+        elegidos = app.multiselect(key="votos_h_jueces_1990_2026").value
+        assert len(elegidos) == 10 and {"Rosatti", "Rosenkrantz", "Lorenzetti"} < set(elegidos)
     app.slider(key="votos_h_anios").set_range(1995, 2020).run()
     assert not app.exception, [e.value for e in app.exception]
     assert app.dataframe[0].value["Año"].min() == "1995"
@@ -94,6 +100,15 @@ def test_las_estadisticas_corren(app, periodo, previsional):
     app.selectbox(key="estadisticas_abrir").select_index(0).run()
     assert not app.exception, [e.value for e in app.exception]
     assert len(app.dataframe) == 7   # cinco gráficos, el índice y la tabla abierta
+
+
+@pytest.mark.parametrize("pestania", ["Acordadas", "Resoluciones"])
+def test_abren_en_el_grafico(app, pestania):
+    app.query_params["ver"] = pestania
+    app.run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert "Total" in app.dataframe[0].value
+    assert [t.label for t in app.tabs if t.label in ("Buscar", "Por año y tema")] == ["Por año y tema", "Buscar"]
 
 
 def test_buscar_una_resolucion(app):

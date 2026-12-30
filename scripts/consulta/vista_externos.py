@@ -4,7 +4,7 @@ Recibe Streamlit y una función que abre un archivo del repo, así que sirve igu
 consulta en línea (lee GitHub) y para el explorador (lee el disco). La lectura y la
 búsqueda están en externos.py.
 """
-__version__ = "0.4"  # H304: Acordadas y Resoluciones, con la pestaña Por año y tema (vista_temas.py). // 0.3 H303: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período, y la tabla se carga recién al abrir el buscador. // 0.2 H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.5"  # H306: en Históricos arrancan elegidos los jueces que firman en el último año del período; Acordadas y Resoluciones abren en el gráfico. // 0.4 H304: Acordadas y Resoluciones, con la pestaña Por año y tema (vista_temas.py). // 0.3 H303: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período, y la tabla se carga recién al abrir el buscador. // 0.2 H302: en Históricos, los votos que carga la Secretaría, por juez y año y por clase de fallo. // 0.1 H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import analisis as an
 import externos as ex
@@ -12,6 +12,7 @@ import vista_temas
 
 MINIMO = 20     # fallos en el año (o firmados por el juez) para que el porcentaje vaya al gráfico
 COMPLETO = 0.8  # con menos votos cargados que esto, el año se dibuja más apagado
+ELEGIDOS = 10   # jueces que arrancan elegidos en el gráfico; con más, las líneas no se siguen
 MAXIMO = 1000   # filas que se mandan al navegador; la descarga trae todas
 
 TEXTOS = {
@@ -92,6 +93,12 @@ COLORES = {"light": ["#257de0", "#f47230", "#00b894", "#f2a600"],
            "dark": ["#338ced", "#e76624", "#00a888", "#d28e05"]}
 
 
+# Un color por juez. Los diez primeros, los más distintos entre sí, van a los jueces que arrancan elegidos.
+COLORES_JUECES = ["#1f77b4", "#d62728", "#2ca02c", "#ff7f0e", "#9467bd", "#17becf", "#e377c2", "#8c564b", "#a8a91c",
+                  "#7f7f7f", "#5b5bff", "#c2185b", "#0a9b88", "#b35c00", "#6d8b00", "#c49c00", "#4fa3e0", "#b052d8",
+                  "#ff6f61", "#5f8f6f"]
+
+
 def _con_asterisco(incompletos):
     """Para el eje de los años, la expresión de Vega que les pone un asterisco a los incompletos."""
     return f"indexof({list(incompletos)}, datum.value) >= 0 ? datum.value + '*' : datum.value"
@@ -123,8 +130,8 @@ def grafico_division(st, t, incompletos=()):
         tooltip=["Año", "Clase", alt.Tooltip("Porcentaje:Q", format=".1f"), "Fallos"]), width="stretch")
 
 
-def grafico_jueces(st, t, medida, anios, incompletos):
-    """Una línea por juez. El año sin datos corta la línea."""
+def grafico_jueces(st, t, medida, anios, incompletos, colores):
+    """Una línea por juez, con su color de `colores`. El año sin datos corta la línea."""
     import altair as alt
     serie = t.pivot(index="Año", columns="Juez", values=medida).reindex(anios)
     largo = serie.reset_index().melt("Año", var_name="Juez", value_name="valor")
@@ -132,7 +139,8 @@ def grafico_jueces(st, t, medida, anios, incompletos):
         x=alt.X("Año:O", scale=alt.Scale(domain=anios), title=None,
                 axis=alt.Axis(labelOverlap=True, labelExpr=_con_asterisco(incompletos))),
         y=alt.Y("valor:Q", title=medida),
-        color=alt.Color("Juez:N", legend=alt.Legend(orient="bottom", title=None, columns=6)),
+        color=alt.Color("Juez:N", scale=alt.Scale(domain=list(serie.columns),
+                                                  range=[colores[j] for j in serie.columns]), legend=alt.Legend(orient="bottom", title=None, columns=6)),
         tooltip=["Juez", "Año", alt.Tooltip("valor:Q", title=medida, format=".1f")])
     # Con otra clave se dibuja de nuevo. Si se actualiza en el lugar, los nombres de la leyenda quedan encimados.
     st.altair_chart(grafico, width="stretch", height=440,
@@ -157,6 +165,23 @@ QUE_CUENTA_CADA_JUEZ = (
     "abstenciones). No dice el motivo. Desde 2012 no carga ese dato.")
 
 
+def jueces_elegidos(firmas):
+    """Los jueces que arrancan en el gráfico: los que firman en el último año del período y después los que más
+    firmaron, hasta ELEGIDOS. Si fuera solo por cantidad, quienes entraron hace poco no estarían nunca."""
+    firmas = firmas[~firmas["conjuez"] & (firmas["estado"] != "no firma")]
+    todos = firmas.groupby("juez").size().sort_values(ascending=False)
+    ultimo = firmas[firmas["anio"] == firmas["anio"].max()].groupby("juez").size()
+    actuales = [j for j in todos.index if ultimo.get(j, 0) >= MINIMO]
+    return list(todos.index), (actuales + [j for j in todos.index if j not in actuales])[:ELEGIDOS]
+
+
+def colores_de_jueces(firmas):
+    """{juez: color}, el mismo en cualquier período. Hay veinte y alcanzan para todos los que se grafican."""
+    todos, elegidos = jueces_elegidos(firmas)
+    orden = elegidos + [j for j in todos if j not in elegidos]
+    return {j: COLORES_JUECES[i % len(COLORES_JUECES)] for i, j in enumerate(orden)}
+
+
 def votos_historicos(st, abrir, que):
     """Los votos que carga la Secretaría, con el gráfico arriba. `que` es "juez" o "division"."""
     casos, firmas, cobertura = st.cache_resource(ttl=3600, show_spinner="Cargando los votos…")(cargar_votos)(abrir)
@@ -165,16 +190,16 @@ def votos_historicos(st, abrir, que):
     primero, ultimo = int(por_anio[por_anio >= MINIMO].index.min()), int(por_anio.index.max())
     st.header(f"Votos según la Secretaría de Jurisprudencia, {primero} a {ultimo}")
     desde, hasta = map(str, st.slider("Años", primero, ultimo, (primero, ultimo), key="votos_h_anios", **guardar))
+    colores = colores_de_jueces(firmas)
     casos, firmas = (x[(x["anio"] >= desde) & (x["anio"] <= hasta)] for x in (casos, firmas))
     incompletos = [a for a in sorted(casos["anio"].unique()) if cobertura.get(a, 0) < COMPLETO]
     if que == "division":
         t = an.division_anual(casos)
         grafico_division(st, t, incompletos)
     else:
-        titulares = firmas[~firmas["conjuez"] & (firmas["estado"] != "no firma")].groupby("juez").size()
-        titulares = titulares.sort_values(ascending=False)
+        titulares, elegidos = jueces_elegidos(firmas)
         c = st.columns([3, 1])
-        jueces = c[0].multiselect("Jueces", list(titulares.index), default=list(titulares.index[:9]),
+        jueces = c[0].multiselect("Jueces", titulares, default=elegidos,
                                   key=f"votos_h_jueces_{desde}_{hasta}", **guardar)
         t = an.serie_juez(firmas[~firmas["conjuez"]], jueces)
         t = t[[x for x in t.columns if not x.startswith("Disid. parcial")]].rename(
@@ -183,7 +208,7 @@ def votos_historicos(st, abrir, que):
             medida = c[1].selectbox("Gráfico", [x for x in t.columns if x.endswith("(%)")],
                                     key="votos_h_medida", **guardar)
             serie = t[(t["Firmados"] >= MINIMO) & ~t["Año"].isin(incompletos)]
-            grafico_jueces(st, serie, medida, [str(a) for a in range(int(desde), int(hasta) + 1)], incompletos)
+            grafico_jueces(st, serie, medida, [str(a) for a in range(int(desde), int(hasta) + 1)], incompletos, colores)
     if incompletos:
         st.markdown(
             "\\* Años incompletos. El listado del sitio de la Corte informa los votos de solo una parte de los "
@@ -206,7 +231,7 @@ def votos_historicos(st, abrir, que):
 
 def mostrar(st, clave, cargar, abrir):
     """Dibuja la pestaña. `cargar()` da la tabla de externos.leer y `abrir(ruta)`, un archivo del repo."""
-    nombres = {"Buscar": "buscar", "Por año y tema": "temas"}
+    nombres = {"Por año y tema": "temas", "Buscar": "buscar"}
     if clave == "historicos":
         nombres = {"Por juez y año": "juez", "Unanimidad y disidencias": "division", "Buscar": "buscar"}
     pestanias = st.tabs(list(nombres), key=f"{clave}_ver", on_change="rerun")
