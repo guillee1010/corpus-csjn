@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H300 (2026-12-30)
+
+- `output/externos/acordadas/csjn_acordadas_manos.csv`, nueva: qué mano escribió cada una de las 897 acordadas manuscritas de 1940 a 1965 (41 manos, 16 asignaciones dudosas). El `LEEME.md` de la carpeta suma la tabla de las 19 manos con 10 acordadas o más (D39). Fuera del sello; los trece CSV no cambian.
+- `_meta/acordadas/observaciones.csv` (43→48 filas) y `observacion` en `csjn_acordadas.csv`: cinco fechas del sitio que no coinciden con la escrita en la hoja. La columna `fecha` no cambia.
+- `scripts/tests/test_manos_acordadas.py`, nuevo: la tabla de manos contra la de acordadas y contra el `LEEME.md`.
+
 ## H299 (2026-12-30)
 
 - `output/externos/acordadas/`: `csjn_acordadas.csv` suma siete observaciones (36→43), cinco resúmenes del sitio que no corresponden, una fecha mal cargada y un sello con otro número. `LEEME.md` dice cuánto se lee mal y qué texto falta. Los `.md` no cambian. Fuera del sello; los trece CSV no cambian.

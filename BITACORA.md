@@ -24046,3 +24046,43 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - **Pendiente:** contar cuántas acordadas perdieron texto, comparando la tinta de la hoja con las palabras leídas, si el operador lo quiere.
 
 **Commits:** 1.
+
+## H300 — Censo de manos de las acordadas manuscritas, 1940 a 1965 (2026-12-30)
+
+**Objetivo:** saber cuántas letras distintas hay y cuántas acordadas escribió cada una, para decidir si vale la pena ajustar Kraken mano por mano (M88, plan de H280). El operador pidió empezar por 1940 a 1965.
+
+### H300-01 — Cómo se hizo
+
+- Miradas las 897 manuscritas de esos años, sin muestra, por la primera página de cada PDF. La letra se agrupó a ojo en el encabezado, donde todas repiten la misma fórmula.
+- Control con un programa que mide el trazo (dirección de los contornos y anchos de los blancos). En el 97,2 % de las páginas la más parecida es de la misma mano. Se confunden sobre todo la 16 y la 18.
+- 16 asignaciones quedan como dudosas.
+- La clasificación coincide con la de H280 para 1958. Las 14 acordadas de la mano principal son todas de la mano 1, la 155949 y la 155950 son de la mano 2 y la 155972 es de la 13.
+- El operador confirmó con la lámina que las manos 2, 7 y 11, las de período más largo, son cada una la misma letra. La 16 y la 18 quedan separadas, con el aviso de que pueden ser la misma.
+
+### H300-02 — Qué dio
+
+- 41 manos. La 1 escribió 166, la 2 111, la 3 110, la 4 71 y la 5 67.
+- La mitad la cubren cuatro manos (458) y el 80 % once (723). Con 10 páginas por mano para ajustar y 2 para medir son 48 y 132 páginas. La mano 1 ya tiene 13 de H280, así que faltan 36 y 120.
+- Las manos 1, 2, 3 y 5 suman 454 y cubren el 88 % de las 470 de 1955 a 1965. De 1940 a 1954 hay 33 manos para 427.
+- Sobre las 1.595 manuscritas, cuatro manos son el 28 % y once el 45 %.
+
+### H300-03 — Lo que no dice
+
+- La tabla dice entre qué fechas aparece cada letra. No dice quién escribía, con qué cargo ni cuándo entró o se fue. No sirve para medir la permanencia de los secretarios letrados (H4 de la tesis).
+- El operador descartó atribuir los cambios de mano a hechos políticos, porque es una suposición sin base. No se escribe en ningún documento.
+
+### H300-04 — Fechas y archivos del sitio
+
+- Cinco fechas del sitio no coinciden con la escrita en la hoja, 156429, 156437, 156444, 156447 y 156452. Van en `observacion`, sin cambiar `fecha`. Se controlaron las puntas de las 19 manos con 10 acordadas o más. El resto no se controló.
+- En la 156337 el día no se lee bien.
+- La 155752 tiene dos manos, la 2 en la primera página y la 21 en la segunda. Los PDF de la 155774 y la 155708 traen en la segunda página el comienzo de la acordada siguiente.
+
+### H300 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** ningún script de la cadena cambia. `test_manos_acordadas.py`, nuevo.
+- **Deuda:** M88 suma el censo y sigue diferida.
+- **Decisiones del operador:** D39.
+- **Pendiente:** decidir si se transcribe y se ajusta. El censo de 1863 a 1939 (698 acordadas).
+
+**Commits:** 1.
