@@ -23911,3 +23911,9 @@ El operador marcó que `.github/CONTRIBUTING.md` era muy restrictivo, porque sol
 - **Decisiones del operador:** D38. La carpeta, las doce columnas y la lectura de los números. La BITACORA es una sola para todo el proyecto, también para las fuentes que se suman.
 
 **Commits:** 2.
+
+### H296 — Adenda: deuda nueva M89
+
+El operador pidió dejar anotado que, cuando termine la incorporación de las fuentes nuevas, hay que actualizar la consulta en línea (`scripts/consulta/app.py`) y el explorador (`scripts/explorador/exploradorv8.py`). Queda como M89, abierta. De los 13 CSV de `output/parser/` la primera lee 3 y el segundo 8. Ninguno lee `output/externos/`. Falta decidir qué se agrega a cada uno. Sin cambios en los CSV ni en los scripts.
+
+**Commits:** 1.

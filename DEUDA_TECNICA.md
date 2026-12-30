@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 132 archivos en `deuda/` (72 abiertas, 8 diseñadas, 33 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 133 archivos en `deuda/` (73 abiertas, 8 diseñadas, 33 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -159,7 +159,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (82)
+### El resto, por componente (83)
 
 #### parser (43)
 
@@ -257,7 +257,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | parcial |  | sin medir |  |  |
 
-#### herramientas (8)
+#### herramientas (9)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -269,6 +269,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M08](deuda/M08.md) | `_ordenar_y_validar` no implementa la validación que su nombre y docstring prometen | abierta |  | sin medir |  |  |
 | [M45](deuda/M45.md) | Explorador v8: adjudicar poblaciones de gramática de zonas | parcial |  | sin medir |  |  |
 | [M88](deuda/M88.md) | Acordadas manuscritas de la CSJN sin texto (1863–1965) | diferida |  | 1.595 acordadas sin .md (H277) |  |  |
+| [M89](deuda/M89.md) | La consulta en línea y el explorador no leen los datos nuevos | abierta |  | de los 13 CSV de output/parser/, app.py lee 3 y exploradorv8.py lee 8; ninguno lee output/externos/ (H296) | sin número |  |
 
 #### documentacion (5)
 
