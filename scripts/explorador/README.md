@@ -1,4 +1,4 @@
-# Explorador del Corpus CSJN — v0.10 (beta)
+# Explorador del Corpus CSJN — v0.12 (beta)
 
 Visor Streamlit **read-only** sobre los outputs canónicos del pipeline.
 No recomputa lógica del parser (lección H045: los regex del visor
@@ -179,6 +179,7 @@ por_ello / firma completos desde textos.csv), y **Votos y zonas**
 
 ## Historial
 
+- v0.12 (H306): Acordadas y Resoluciones abren en el gráfico. Desde acá lleva el mismo número que la consulta.
 - v0.10 (H305): pestaña Estadísticas.
 - v0.9 (H303): Históricos abre en el gráfico por juez y año. La versión pasa a contarse como la de la consulta pública, así que la 0.9 es posterior a la 8.3. El archivo conserva su nombre.
 - v8.3 (H300): pestañas de históricos, acordadas y resoluciones (M89).

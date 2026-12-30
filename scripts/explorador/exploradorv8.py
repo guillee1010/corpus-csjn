@@ -19,6 +19,8 @@ Cambios v8 respecto de v7 (diseño H186, cierra pendiente M16):\n  - v8.1 (misma
     grafico por juez y ano.
   - v0.10 (H305): pestana Estadisticas, con los informes oficiales
     (scripts/consulta/estadisticas.py y vista_estadisticas.py).
+  - v0.12 (H306): Acordadas y Resoluciones abren en el grafico. Lleva el
+    mismo numero que la consulta publica.
   - Capa de datos: left-join graceful de TODOS los sidecars del deriver
     (recursos, partes, epilogo, materia) sobre csjn_casos.csv. Schema
     verificado contra parser v26.1 (39 cols, sin causa_inadmisibilidad:
@@ -69,7 +71,7 @@ import externos  # noqa: E402
 import vista_estadisticas  # noqa: E402
 import vista_externos  # noqa: E402
 
-__version__ = "0.10"
+__version__ = "0.12"
 
 # -- Config ------------------------------------------------------------------
 

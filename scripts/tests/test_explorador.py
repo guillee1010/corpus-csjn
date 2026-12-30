@@ -35,7 +35,8 @@ def test_los_fallos_corren(app):
 
 @pytest.mark.parametrize("pestania", ["Históricos", "Acordadas", "Resoluciones"])
 def test_cada_pestania_externa_corre_sola(app, pestania):
-    app.session_state["historicos_ver"] = "Buscar"
+    for clave in ("historicos_ver", "acordadas_ver", "resoluciones_ver"):
+        app.session_state[clave] = "Buscar"
     correr(app, pestania)
     assert len(app.dataframe) == 1
     assert len(app.dataframe[0].value) == 1000
