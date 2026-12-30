@@ -23857,3 +23857,12 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - **Decisiones del operador:** D37.
 
 **Commits:** 1.
+
+### H295 — Adenda: el README nombra las acordadas y las resoluciones
+
+- La primera línea dice que el proyecto reúne fallos, acordadas y resoluciones y que el pipeline y las variables son de los fallos. El operador eligió entre dos versiones. Parte 4 en "Los datos", de acordadas. De las resoluciones dice que están los programas y no la tabla.
+- El árbol de carpetas suma los scripts de acordadas, los de tablas y `output/externos/acordadas/`. La línea de la BITACORA deja de decir hasta qué sesión llega (decía H244).
+- La descripción del repositorio en GitHub cambia por fuera del PR.
+- Sin cambios en los CSV, el golden, el sello ni los scripts.
+
+**Commits:** 1.

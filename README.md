@@ -2,13 +2,13 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.7910%2FDVN%2FTJTVKW-blue)](https://doi.org/10.7910/DVN/TJTVKW)
 
-Pipeline de extracción y análisis de fallos de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, tomos 329–349 (período 2006–2026).
+Fallos, acordadas y resoluciones de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, en formato de datos. El pipeline y las variables son de los fallos (tomos 329 a 349, de 2006 a 2026). Las acordadas (1863 a 2026) están en una tabla y en texto. De las resoluciones administrativas (1996 a 2026) está por ahora el programa que las baja y las pasa a tabla.
 
 Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
 
 ## Los datos
 
-Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
 
 ### 1. Los fallos publicados en la colección Fallos
 
@@ -71,6 +71,16 @@ Cuentan todo lo que ingresa y todo lo que se resuelve, no solo los fallos public
 | Primer semestre de 2025 | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2025_casos_ingresados) | [carpeta](output/externos/oficina_estadisticas/informe_semestre_1_2025_casos_resueltos) |
 
 El informe temático sobre el IWECS, el sistema de presentación web de recursos, tiene [su propia carpeta](output/externos/oficina_estadisticas/informe_tematico_iwecs).
+
+### 4. Las acordadas de la Corte
+
+Carpeta [`output/externos/acordadas`](output/externos/acordadas).
+
+**Origen.** La página de [acordadas](https://www.csjn.gov.ar/decisiones/acordadas) del sitio de la Corte Suprema. Los datos de la tabla son los que declara el sitio y el texto sale de los PDF que publica.
+
+Son las 4.694 que el sitio tenía el 27 de diciembre de 2026, de 1863 a 2026. La [tabla](output/externos/acordadas/csjn_acordadas.csv) las trae todas, con fecha, número, resumen, expediente y enlace al PDF. El texto está en 3.099. Las otras 1.595 son manuscritas y no se pudieron leer. No son fallos y no se suman con ellos. **Para empezar, abrir el [`LEEME.md`](output/externos/acordadas/LEEME.md).** Las arma [`tabla_acordadas_csjn.py`](scripts/analisis/tabla_acordadas_csjn.py).
+
+Las resoluciones administrativas de la Corte todavía no están publicadas acá. Están los programas que las bajan ([`descargar_resoluciones_csjn.py`](scripts/validacion/descargar_resoluciones_csjn.py)) y las pasan a tabla ([`tabla_resoluciones_csjn.py`](scripts/analisis/tabla_resoluciones_csjn.py)).
 
 ### El resto de los CSV
 
@@ -205,7 +215,7 @@ corpus-csjn/
 ├── DEUDA_TECNICA.md                   ← tablero de la deuda abierta (generado desde deuda/, no se edita a mano)
 ├── deuda/                             ← un archivo por deuda abierta (deuda/B171.md), la convención y las decisiones pendientes
 ├── DEUDA_CERRADA.md                   ← deuda técnica cerrada, con su índice, y las secciones históricas de la DEUDA
-├── BITACORA.md                        ← log cronológico de sesiones (H001–H244)
+├── BITACORA.md                        ← log cronológico de sesiones
 ├── CHANGELOG.md                       ← cambios versionados al pipeline
 ├── MAPA.md                            ← mapa de arquitectura + orden de ejecución (spec del DAG)
 ├── CODEBOOK.md                        ← diccionario de variables, valores, validación y limitaciones
@@ -251,8 +261,11 @@ corpus-csjn/
 │   │   ├── check_m55_quorum.py · validar_m68.py ← candados de quórum (M55) y de encabezado × posición (M68)
 │   │   ├── medir_b206.py · medir_b207.py ← medición de B206 (firma del fallo anterior) y B207 (sumario con fallo impreso)
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
-│   ├── analisis/                      ← análisis para la tesis (M67, secretarías)
+│   ├── analisis/                      ← análisis para la tesis (M67, secretarías) y tablas de datos externos
+│   │   ├── tabla_acordadas_csjn.py    ← arma output/externos/acordadas/ (tabla y .md)
+│   │   └── tabla_resoluciones_csjn.py ← pasa a CSV las resoluciones bajadas, en la carpeta local
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
+│   │   ├── descargar_acordadas.py · medir_acordadas.py · convertir_acordadas.py ← bajan las acordadas (csjn.gov.ar), miden los PDF y los pasan a .md, en una carpeta local
 │   │   ├── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
@@ -282,7 +295,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_dictamen.csv    ← uso del dictamen de la Procuración (deriver)
 │   │   └── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas
+│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales
