@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H303 (2026-12-30)
+
+- `scripts/consulta/app.py` 0.8→0.9 y `vista_externos.py` 0.2→0.3: Históricos abre en el gráfico por juez y año, con un deslizador para elegir el período. La tabla de los históricos se carga recién al abrir el buscador.
+- `scripts/explorador/exploradorv8.py` 8.3→0.9 (beta): la versión pasa a contarse como la de la consulta pública. El archivo conserva su nombre.
+- `app.py` vuelve a cargar los módulos propios cuando cambia su archivo. El servidor público los dejaba viejos en memoria y al publicar la 0.8 hubo que reiniciarlo a mano.
+
 ## H302 (2026-12-30)
 
 - `output/externos/csjn_sjconsulta_votos.csv`, nueva: cómo votó cada juez en 16.374 fallos de 1983 a 2026, según la Secretaría de Jurisprudencia, con la cobertura por año en `csjn_sjconsulta_votos_anios.csv`. Fuera del sello; los trece CSV no cambian.

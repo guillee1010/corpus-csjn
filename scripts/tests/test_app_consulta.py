@@ -21,7 +21,8 @@ def app(monkeypatch):
     return testing.AppTest.from_file(str(RAIZ / "scripts" / "consulta" / "app.py"), default_timeout=180)
 
 
-def abrir(app, pestania):
+def abrir(app, pestania, historicos="Buscar"):
+    app.session_state["historicos_ver"] = historicos
     app.query_params["ver"] = pestania
     app.run()
     assert not app.exception, [e.value for e in app.exception]
@@ -57,12 +58,14 @@ def test_cada_pestania_externa_corre_sola(app, pestania):
 
 @pytest.mark.parametrize("cual", ["Por juez y año", "Unanimidad y disidencias"])
 def test_los_votos_de_los_historicos_corren(app, cual):
-    app.session_state["historicos_ver"] = cual
-    abrir(app, "Históricos")
-    app.selectbox(key=f"votos_h_{'juez' if cual[0] == 'P' else 'division'}_desde").select("1995").run()
+    abrir(app, "Históricos", cual)
+    assert app.slider(key="votos_h_anios").value == (1990, 2026)
+    app.slider(key="votos_h_anios").set_range(1995, 2020).run()
     assert not app.exception, [e.value for e in app.exception]
     assert app.dataframe[0].value["Año"].min() == "1995"
-    assert app.dataframe[0].value["Año"].max() == "2026"
+    assert app.dataframe[0].value["Año"].max() == "2020"
+    app.slider(key="votos_h_anios").set_range(2012, 2016).run()      # solo años incompletos
+    assert not app.exception, [e.value for e in app.exception]
 
 
 def test_buscar_una_resolucion(app):
@@ -91,3 +94,22 @@ def test_el_recorte_de_votos_se_conserva(app):
     app.session_state["ver"] = "Votos"
     app.run()
     assert app.sidebar.selectbox[0].value == "2016"
+
+
+def test_un_modulo_que_quedo_viejo_se_vuelve_a_cargar(app):
+    """Como en el servidor público, con el módulo de la versión anterior en memoria y el archivo nuevo en el disco."""
+    import vista_externos
+    del vista_externos.QUE_ES_CADA_CLASE, vista_externos.grafico_division
+    vista_externos._huella = 0
+    app.run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert hasattr(vista_externos, "grafico_division")
+
+
+def test_historicos_abre_en_el_grafico_sin_cargar_la_tabla(app):
+    app.query_params["ver"] = "Históricos"
+    app.run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert app.slider(key="votos_h_anios").value == (1990, 2026)
+    assert [t.label for t in app.tabs][-5:-2] == ["Por juez y año", "Unanimidad y disidencias", "Buscar"]
+    assert not [t for t in app.text_input if t.label.startswith("Palabras")]

@@ -24156,3 +24156,15 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`. Los CSV que ya estaban en `output/externos/` tampoco cambian.
 - **Deuda:** M89 sigue abierta.
 - **Pendiente:** D32, que decide si se publican los votos de los tomos 335 y 336 ya bajados (389 fallos de 2012 y 2013). Con el mismo pedido al sitio se podrían completar 2014 a 2016, unos 720 fallos. Los votos de los fallos de los acuerdos (99.129 tienen la marca) y los de 1983 a 1989, que solo están en los tomos.
+
+---
+
+## H303 — Históricos abre en el gráfico, y la app se actualiza sola (2026-12-30)
+
+**Objetivo:** pedido del operador. Que el gráfico por juez y año sea lo primero que se ve en Históricos, con un deslizador para elegir los años.
+
+- Las pestañas de Históricos quedan en este orden, Por juez y año, Unanimidad y disidencias, y Buscar. El gráfico va arriba y las aclaraciones abajo. El deslizador es el mismo para los dos gráficos y va de 1990, el primer año con 20 fallos o más con votos, a 2026.
+- El hueco de 2012 a 2016 queda a la vista, por decisión del operador, con un asterisco en cada año incompleto y una nota debajo del gráfico. No prueba que la Corte no tenga esos votos. El listado del sitio no los trae, y al pedir el análisis de cada fallo de 2012 y 2013 el sitio entregó 389 de 397 (H245).
+- Al publicar la 0.8 (PR #156) la app pública quedó con `app.py` nuevo y los otros módulos viejos en memoria. Votos daba error en Unanimidad y disidencias, y las pestañas siguientes no se dibujaban. Se arregló reiniciándola. `recargar_modulos()` compara la fecha de cada archivo y, si cambió, vuelve a cargar los cuatro módulos y vacía lo guardado.
+- Probado con un servidor corriendo, con `app.py` nuevo y los módulos de la 0.8 en memoria. Da el error y, al copiar los archivos nuevos, se arregla sin reiniciarlo.
+- **Corpus:** sin cambios en los datos. **Versiones:** `app.py` 0.9, `vista_externos.py` 0.3, `exploradorv8.py` 0.9 (antes 8.3; por pedido del operador se cuenta como la consulta y el archivo conserva su nombre). **Deuda:** M89 sigue abierta.
