@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.7910%2FDVN%2FTJTVKW-blue)](https://doi.org/10.7910/DVN/TJTVKW)
 
-Fallos, acordadas y resoluciones de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, en formato de datos. El pipeline y las variables son de los fallos (tomos 329 a 349, de 2006 a 2026). Las acordadas (1863 a 2026) están en una tabla y en texto. De las resoluciones administrativas (1996 a 2026) está por ahora el programa que las baja y las pasa a tabla.
+Fallos, acordadas y resoluciones de la Corte Suprema de Justicia de la Nación (CSJN), Argentina, en formato de datos. El pipeline y las variables son de los fallos de los tomos 329 a 349 (2006 a 2026). De los fallos de 1863 a 2005 está el índice de sumarios de la Secretaría de Jurisprudencia, con tomo, página, fecha y carátula. Las acordadas (1863 a 2026) están en una tabla y en texto. De las resoluciones administrativas (1996 a 2026) está por ahora el programa que las baja y las pasa a tabla.
 
 Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumentación Jurídica (UBA), director Dr. Eugenio Sarrabayrouse: *"Diseño institucional y coordinación judicial. Un análisis comparado de los mecanismos de formación de mayorías en la Corte Suprema argentina frente al modelo estadounidense"*.
 

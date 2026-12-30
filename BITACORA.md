@@ -23867,3 +23867,10 @@ La Corte numera las resoluciones de corrido en cada año. De 2009 a 2026 faltan 
 - Sin cambios en los CSV, el golden, el sello ni los scripts.
 
 **Commits:** 1.
+
+### H295 — Adenda: los fallos desde 1863 en la primera línea
+
+- El operador marcó que la primera línea del README no nombraba los fallos de 1863 a 2005, publicados en `output/externos/csjn_sjconsulta_fallos_historico.csv` (85.903 filas). Los nombra ahora como lo que son, el índice de sumarios de la Secretaría de Jurisprudencia, sin las variables del pipeline.
+- Sin cambios en los CSV, el golden, el sello ni los scripts.
+
+**Commits:** 1.
