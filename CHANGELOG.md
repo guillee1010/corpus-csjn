@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H295 (2026-12-29)
+
+- `output/externos/acordadas/`, nueva: `csjn_acordadas.csv` (4.694 filas, 12 columnas), los 3.099 `.md` de las acordadas que se pudieron leer y `LEEME.md` (D37). Fuera del sello; los trece CSV no cambian.
+- `scripts/analisis/tabla_acordadas_csjn.py` 0.1 y su test, nuevos. `_meta/acordadas/observaciones.csv`, nueva: qué son los números repetidos y qué PDF del sitio no corresponden (36 filas).
+
 ## H294 (2026-12-29)
 
 - `output/externos/oficina_estadisticas/`, nueva: 220 tablas de nueve informes de la Oficina de Estadísticas de la CSJN (anuarios 2024 y 2025, primeros semestres de 2025 y 2026, IWECS), con un índice por informe, `informes.csv` y `LEEME.md` (D36). Fuera del sello; los trece CSV no cambian.
