@@ -24047,11 +24047,39 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 
 **Commits:** 1.
 
-## H300 — Censo de manos de las acordadas manuscritas, 1940 a 1965 (2026-12-30)
+---
+
+## H300 — Históricos, acordadas y resoluciones en la consulta en línea (2026-12-30)
+
+**Objetivo:** primera parte de M89, que la consulta pública y el explorador tengan pestañas para los históricos, las acordadas y las resoluciones. Este bloque es el de la consulta pública.
+
+### H300-01 — Lo medido antes de programar
+
+- De las 77 columnas de `csjn_sjconsulta_fallos_historico.csv`, 10 están vacías, 12 traen un solo valor, 29 tienen dato en 2.739 filas o menos y 26 en más. Se muestran siete (fecha, tomo, página, carátula, voces, expediente y enlace). `caratula_web` es idéntica a `autos`.
+- Las 85.903 filas están en 46.329 páginas distintas de Fallos, así que una fila no es un fallo y la pestaña lo dice.
+- 46.028 enlaces de los históricos (`verDocumentoTomo.html`) abren una página que solo tiene escrita la dirección del PDF del tomo. Probado en el navegador. Con esa dirección se llega al PDF, y la app la arma con el tomo y la página de la fila. El CSV no se tocó.
+- Memoria en una copia local. La app 0.6 usaba 275 MB con una visita y 366 con cinco. La 0.7 usó 470 MB como máximo con las tres tablas abiertas por una persona. Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB (página con fecha de febrero de 2024).
+
+### H300-02 — La consulta pública (`app.py` 0.6→0.7)
+
+- Cuatro pestañas (Votos, Históricos, Acordadas y Resoluciones) con `st.tabs(bind="query-params")`, de Streamlit 1.65. Se ejecuta solo la pestaña abierta y cada una tiene su dirección (`?ver=Acordadas`). `requirements.txt` pide esa versión.
+- Módulos nuevos, `externos.py` 0.1 (leer y buscar, sin Streamlit) y `vista_externos.py` 0.1 (las tres pestañas).
+- No se ven, y siguen en los CSV, `id`, `anio`, `metodo` y `confianza_ocr` de las acordadas, e `id`, `anio`, `numero_sitio` y `tema_1` de las resoluciones.
+- Se mandan al navegador hasta 1.000 filas. La descarga trae el recorte entero.
+- El título pasa a ser “La Corte Suprema en datos”. El anterior queda como título de la pestaña Votos.
+- Votos no cambió. Las 15 tablas salen iguales a las de la versión 0.6, sin filtros y con un recorte de prueba.
+
+### H300 — Estado al cerrar este PR
+
+- **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
+- **Tests:** `scripts/tests/test_externos.py`, nuevo (12). `scripts/tests/test_app_consulta.py`, ampliado (8).
+- **Deuda:** M89 sigue abierta. Falta el explorador, con los mismos módulos, y los demás CSV.
+
+## H301 — Censo de manos de las acordadas manuscritas, 1940 a 1965 (2026-12-30)
 
 **Objetivo:** saber cuántas letras distintas hay y cuántas acordadas escribió cada una, para decidir si vale la pena ajustar Kraken mano por mano (M88, plan de H280). El operador pidió empezar por 1940 a 1965.
 
-### H300-01 — Cómo se hizo
+### H301-01 — Cómo se hizo
 
 - Miradas las 897 manuscritas de esos años, sin muestra, por la primera página de cada PDF. La letra se agrupó a ojo en el encabezado, donde todas repiten la misma fórmula.
 - Control con un programa que mide el trazo (dirección de los contornos y anchos de los blancos). En el 97,2 % de las páginas la más parecida es de la misma mano. Se confunden sobre todo la 16 y la 18.
@@ -24059,25 +24087,25 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - La clasificación coincide con la de H280 para 1958. Las 14 acordadas de la mano principal son todas de la mano 1, la 155949 y la 155950 son de la mano 2 y la 155972 es de la 13.
 - El operador confirmó con la lámina que las manos 2, 7 y 11, las de período más largo, son cada una la misma letra. La 16 y la 18 quedan separadas, con el aviso de que pueden ser la misma.
 
-### H300-02 — Qué dio
+### H301-02 — Qué dio
 
 - 41 manos. La 1 escribió 166, la 2 111, la 3 110, la 4 71 y la 5 67.
 - La mitad la cubren cuatro manos (458) y el 80 % once (723). Con 10 páginas por mano para ajustar y 2 para medir son 48 y 132 páginas. La mano 1 ya tiene 13 de H280, así que faltan 36 y 120.
 - Las manos 1, 2, 3 y 5 suman 454 y cubren el 88 % de las 470 de 1955 a 1965. De 1940 a 1954 hay 33 manos para 427.
 - Sobre las 1.595 manuscritas, cuatro manos son el 28 % y once el 45 %.
 
-### H300-03 — Lo que no dice
+### H301-03 — Lo que no dice
 
 - La tabla dice entre qué fechas aparece cada letra. No dice quién escribía, con qué cargo ni cuándo entró o se fue. No sirve para medir la permanencia de los secretarios letrados (H4 de la tesis).
 - El operador descartó atribuir los cambios de mano a hechos políticos, porque es una suposición sin base. No se escribe en ningún documento.
 
-### H300-04 — Fechas y archivos del sitio
+### H301-04 — Fechas y archivos del sitio
 
 - Cinco fechas del sitio no coinciden con la escrita en la hoja, 156429, 156437, 156444, 156447 y 156452. Van en `observacion`, sin cambiar `fecha`. Se controlaron las puntas de las 19 manos con 10 acordadas o más. El resto no se controló.
 - En la 156337 el día no se lee bien.
 - La 155752 tiene dos manos, la 2 en la primera página y la 21 en la segunda. Los PDF de la 155774 y la 155708 traen en la segunda página el comienzo de la acordada siguiente.
 
-### H300 — Estado final
+### H301 — Estado final
 
 - **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
 - **Versiones:** ningún script de la cadena cambia. `test_manos_acordadas.py`, nuevo.

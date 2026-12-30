@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_manos_acordadas.py — H300
+"""test_manos_acordadas.py — H301
 
 csjn_acordadas_manos.csv, que se hizo leyendo los PDF, contra la tabla de acordadas y contra lo que dice el LEEME.
 Están todas las manuscritas de 1940 a 1965 y ninguna más, con el mismo número y la misma fecha, las manos van de la
