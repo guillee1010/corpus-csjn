@@ -49,6 +49,11 @@ def test_por_anio_y_tema_corre(app, pestania):
     assert "Total" in app.dataframe[0].value
 
 
+def test_las_estadisticas_corren(app):
+    correr(app, "Estadísticas")
+    assert len(app.dataframe)
+
+
 def test_el_recorte_de_los_fallos_se_conserva(app):
     correr(app)
     app.sidebar.checkbox(key="f_solo_fallos").uncheck().run()

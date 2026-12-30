@@ -1,4 +1,4 @@
-# Explorador del Corpus CSJN — v0.9 (beta)
+# Explorador del Corpus CSJN — v0.10 (beta)
 
 Visor Streamlit **read-only** sobre los outputs canónicos del pipeline.
 No recomputa lógica del parser (lección H045: los regex del visor
@@ -20,6 +20,7 @@ El primer comando hace falta una sola vez. El explorador necesita Streamlit 1.65
 
 - **Fallos:** el explorador de siempre, con los filtros de la barra lateral. Es lo que describe el resto de este archivo.
 - **Históricos**, **Acordadas** y **Resoluciones:** buscan en las tablas de `output/externos/`. Son conjuntos distintos de los fallos y no se suman. Usan los mismos módulos que la consulta en línea (`scripts/consulta/externos.py` y `vista_externos.py`) y se explican en `scripts/consulta/README.md`.
+- **Estadísticas:** los informes oficiales de la Corte, también con los módulos de la consulta.
 
 Corre solo la pestaña abierta, así que cada tabla se carga recién cuando se la abre. El recorte de los fallos se conserva al pasar por otra pestaña.
 
@@ -178,6 +179,7 @@ por_ello / firma completos desde textos.csv), y **Votos y zonas**
 
 ## Historial
 
+- v0.10 (H305): pestaña Estadísticas.
 - v0.9 (H303): Históricos abre en el gráfico por juez y año. La versión pasa a contarse como la de la consulta pública, así que la 0.9 es posterior a la 8.3. El archivo conserva su nombre.
 - v8.3 (H300): pestañas de históricos, acordadas y resoluciones (M89).
 - v8/v8.1 (H186): sidecars del deriver, wcz_/nseg_ por zona, gramática de
