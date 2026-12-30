@@ -8,7 +8,7 @@ Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumen
 
 ## Los datos
 
-Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. La parte 5 son las resoluciones administrativas, en una tabla. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 21 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. La parte 5 son las resoluciones administrativas, en una tabla. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
 
 ### 1. Los fallos publicados en la colección Fallos
 
@@ -52,6 +52,7 @@ Una celda vacía quiere decir que la Secretaría no cargó el dato, no que la re
 | [`csjn_sjconsulta_acuerdos_fechas.csv`](output/externos/csjn_sjconsulta_acuerdos_fechas.csv) | Qué acuerdos hubo desde 2015 y cuántos fallos se firmaron en cada uno | Secretaría de Jurisprudencia, [Acuerdos](https://sjconsulta.csjn.gov.ar/sjconsulta/acuerdos/consulta.html) | [`tabla_acuerdos_sjconsulta.py`](scripts/analisis/tabla_acuerdos_sjconsulta.py) |
 | [`csjn_sjconsulta_fallos.csv`](output/externos/csjn_sjconsulta_fallos.csv) | Cómo clasificó la Secretaría cada fallo desde 2006 (materia, sentido de la decisión, tipo de recurso, normas y votos) | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
 | [`csjn_sjconsulta_fallos_historico.csv`](output/externos/csjn_sjconsulta_fallos_historico.csv) | Los sumarios y fallos de 1863 a 2005 (tomo, página, fecha y carátula). La clasificación de la Secretaría está solo en 2.735 de las 85.903 filas | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
+| [`csjn_sjconsulta_votos_historico.csv`](output/externos/csjn_sjconsulta_votos_historico.csv) | Cómo votó cada juez en los fallos de 1990 a 2005, según la Secretaría. Antes de 1990 no cargó los votos | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`votos_historicos_sjconsulta.py`](scripts/analisis/votos_historicos_sjconsulta.py) |
 | [`csjn_sjconsulta_cobertura.csv`](output/externos/csjn_sjconsulta_cobertura.csv) y [`csjn_sjconsulta_cobertura_historico.csv`](output/externos/csjn_sjconsulta_cobertura_historico.csv) | Cuántas filas de las dos tablas anteriores tienen cada dato, año por año | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html) | [`sjconsulta_sin_funcionarios.py`](scripts/validacion/sjconsulta_sin_funcionarios.py) |
 | [`csjn_casos_sjconsulta.csv`](output/externos/csjn_casos_sjconsulta.csv) | Qué secretaría de la Corte intervino en cada fallo de la parte 1 y cómo se lo clasificó (competencia, tipo de recurso, sentido y remisión) | Secretaría de Jurisprudencia, [Sumarios](https://sjconsulta.csjn.gov.ar/sjconsulta/consultaSumarios/consulta.html), unida con la parte 1 | [`datos_sjconsulta_por_fallo.py`](scripts/analisis/datos_sjconsulta_por_fallo.py) |
 
@@ -102,7 +103,7 @@ Licencia: CC-BY 4.0 para los datos y MIT para el código (ver [Licencias](#licen
 
 ## Consulta en línea (beta)
 
-<https://corpus-csjn.streamlit.app/> permite consultar los datos sin descargar nada. Tiene cuatro pestañas, una para analizar los votos de 2006 a 2026 (por juez, año e integración, regla de mayoría, acuerdo entre pares, conjueces) y tres para buscar en los históricos, en las acordadas y en las resoluciones. Lee la rama main de este repo y dice con qué versión del parser. Es una beta: los errores y las sugerencias se reciben como issues desde la misma app. Código en `scripts/consulta/`.
+<https://corpus-csjn.streamlit.app/> permite consultar los datos sin descargar nada. Tiene cuatro pestañas, una para analizar los votos de 2006 a 2026 (por juez, año e integración, unanimidad y disidencias, regla de mayoría, acuerdo entre pares, conjueces) y tres para buscar en los históricos, en las acordadas y en las resoluciones. La de los históricos tiene además los votos de 1990 a 2005. Lee la rama main de este repo y dice con qué versión del parser. Es una beta: los errores y las sugerencias se reciben como issues desde la misma app. Código en `scripts/consulta/`.
 
 ## Qué es
 
@@ -268,6 +269,7 @@ corpus-csjn/
 │   │   ├── medir_b206.py · medir_b207.py ← medición de B206 (firma del fallo anterior) y B207 (sumario con fallo impreso)
 │   │   └── descargar_sjconsulta.py · build_m20.py · validar_H120.py · analizar_validacion_M20.py · superficie_b177.py · superficie_b179.py
 │   ├── analisis/                      ← análisis para la tesis (M67, secretarías) y tablas de datos externos
+│   │   ├── votos_historicos_sjconsulta.py ← arma la tabla de votos de 1990 a 2005 desde los sumarios de sjconsulta
 │   │   ├── tabla_acordadas_csjn.py    ← arma output/externos/acordadas/ (tabla y .md)
 │   │   └── tabla_resoluciones_csjn.py ← arma output/externos/resoluciones/ (tabla y años)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
@@ -282,7 +284,7 @@ corpus-csjn/
 │   │   └── auditar_fallo.py
 │   ├── diagnostico/                   ← PoCs y diagnósticos por sesión (H0NN/, B0NN/)
 │   │   └── extraer_caso.py            ← extrae considerando+por_ello de un fallo
-│   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.7, analisis.py, externos.py, vista_externos.py)
+│   ├── consulta/                      ← consulta para terceros en Streamlit, en beta: análisis de los votos por juez, año e integración, y búsqueda en históricos, acordadas y resoluciones (app.py v0.8, analisis.py, externos.py, vista_externos.py)
 │   ├── explorador/                    ← explorador Streamlit del corpus, para auditar los fallos y buscar en históricos, acordadas y resoluciones (exploradorv8.py)
 │   └── visor/                         ← visor de auditoría
 ├── output/

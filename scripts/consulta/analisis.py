@@ -6,7 +6,7 @@ titular en funciones, no firma. Las demás funciones agregan esa tabla.
 
 H244-35 (pedido del operador): herramienta de análisis por juez y año.
 """
-__version__ = "0.4"  # H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.3 H244-35: fallos_con_deuda() junta los fallos con deuda abierta del parser (is_full_bench_vacio, líneas de base de M68 y M71, B204) para la casilla que los excluye; firmas() ya no los saltea por su cuenta. // 0.2: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
+__version__ = "0.5"  # H302: division_anual(), cuántos fallos por año son unánimes, tienen voto concurrente o disidencia. // 0.4 H273: wilson sale de scripts/pipeline/comunes.py (mejora 9 de la auditoría del 27/12); los extremos del intervalo quedan entre 0 y 1. // 0.3 H244-35: fallos_con_deuda() junta los fallos con deuda abierta del parser (is_full_bench_vacio, líneas de base de M68 y M71, B204) para la casilla que los excluye; firmas() ya no los saltea por su cuenta. // 0.2: firmas() deja fuera los fallos sin integración (is_full_bench vacío: firma que el parser lee mal, con deuda abierta); 0.1 primera versión.
 
 import json
 from itertools import combinations
@@ -136,6 +136,23 @@ def serie_juez(f, jueces=None, por="anio"):
         if col in t:
             t[col] = t[col].astype("Int64")
     return t
+
+
+DIVISION = {"unanime": "Unánime", "segun_su_voto": "Con voto concurrente",
+            "mixed": "Con voto concurrente y disidencia", "disidencia": "Con disidencia"}
+
+
+def division_anual(casos):
+    """Por año, cuántos fallos caen en cada clase de `voting_pattern`. Las cuatro suman 100 %."""
+    filas = []
+    for anio, g in casos.groupby("anio"):
+        vp = g["voting_pattern"]
+        fila = {"Año": anio, "Fallos": len(g)}
+        for clave, nombre in DIVISION.items():
+            k = int((vp == clave).sum())
+            fila[f"{nombre} (n)"], fila[f"{nombre} (%)"] = k, pct(k, len(g))
+        filas.append(fila)
+    return pd.DataFrame(filas)
 
 
 def margen_regla(casos, regla="absoluta", fijo=3):

@@ -7,7 +7,7 @@ Tiene cuatro pestañas. Son cuatro conjuntos distintos y no se suman. Cada una t
 | Pestaña | Qué hay | Cómo se busca |
 |---|---|---|
 | Votos | Los fallos de los tomos 329 a 349 (2006–2026), con el análisis de cómo vota cada juez | Con los filtros de la barra lateral |
-| Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo | Por año, tomo, página y palabras de la carátula o de las voces |
+| Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos de 1990 a 2005 | Por año, tomo, página y palabras de la carátula o de las voces |
 | Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer | Por año, número y palabras del resumen |
 | Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF | Por año, número, tema, subtema y palabras del resumen |
 
@@ -15,11 +15,21 @@ En las tres últimas la búsqueda no distingue mayúsculas ni tildes y encuentra
 
 En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene escrita la dirección del PDF del tomo. La app arma esa dirección. El CSV queda como lo entrega el sitio.
 
+## Los votos en Históricos
+
+De 1990 a 2005 la Secretaría dice en cada sumario quiénes forman la mayoría, quiénes votan por separado, quiénes disienten y quiénes no firman. Con eso hay dos pestañas, con el período a elección.
+
+- **Por juez y año:** el mismo gráfico que tiene Votos.
+- **Unanimidad y disidencias:** qué parte de los fallos de cada año es unánime, tiene voto concurrente, disidencia o las dos cosas.
+
+Salen de `output/externos/csjn_sjconsulta_votos_historico.csv`. Antes de 1990 la Secretaría no cargó los votos. La serie no se une con la de Votos, porque son fuentes distintas.
+
 ## La pestaña Votos
 
 Herramienta de análisis (H244-35), en pestañas, con filtros por año, integración, materia, vía, queja y decisión de mérito, y descarga de cada recorte:
 
 - **Por juez y año:** disidencia total y parcial, según su voto, firma de la cabeza en fallos divididos y no firma siendo titular, con conteos y porcentajes, por año o por integración, con gráfico.
+- **Unanimidad y disidencias:** qué parte de los fallos de cada año es unánime, tiene voto concurrente, disidencia o las dos cosas, con gráfico.
 - **Comparar integraciones:** unanimidad, disenso, voto propio, mayoría absoluta, tribunal completo y mérito por composición de la Corte.
 - **Regla de mayoría y margen:** jueces en funciones menos votos exigidos (la regla la elige quien consulta) y qué pasa con la unanimidad, el disenso y los votos separados en cada margen; clase del voto que encabeza por año (M67).
 - **Acuerdo entre pares:** en qué proporción de los fallos firmados por dos titulares quedan del mismo lado de la decisión (no mide fundamentos).

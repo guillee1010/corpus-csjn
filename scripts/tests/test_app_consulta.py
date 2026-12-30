@@ -32,7 +32,7 @@ def test_todas_las_pestanias_de_votos_corren(app):
     app.run()
     assert not app.exception, [e.value for e in app.exception]
     de_votos = [t for t in app.tabs if t.label not in ["Votos", *EXTERNAS]]
-    assert len(de_votos) == 7
+    assert len(de_votos) == 8
     for t in de_votos:
         assert len(t.dataframe), f"la pestaña {t.label} no muestra ninguna tabla"
 
@@ -51,7 +51,18 @@ def test_cada_pestania_externa_corre_sola(app, pestania):
     assert len(app.dataframe) == 1
     assert len(app.dataframe[0].value) == 1000
     assert not app.sidebar.selectbox
-    assert [t.label for t in app.tabs] == ["Votos", *EXTERNAS]
+    assert [t.label for t in app.tabs if t.label in ["Votos", *EXTERNAS]] == ["Votos", *EXTERNAS]
+    assert not any(t.label == "Resumen" for t in app.tabs)   # Votos no se ejecuta
+
+
+@pytest.mark.parametrize("cual", ["Por juez y año", "Unanimidad y disidencias"])
+def test_los_votos_de_los_historicos_corren(app, cual):
+    app.session_state["historicos_ver"] = cual
+    abrir(app, "Históricos")
+    app.selectbox(key=f"votos_h_{'juez' if cual[0] == 'P' else 'division'}_desde").select("1995").run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert app.dataframe[0].value["Año"].min() == "1995"
+    assert app.dataframe[0].value["Año"].max() == "2005"
 
 
 def test_buscar_una_resolucion(app):

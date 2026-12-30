@@ -24124,3 +24124,34 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - Memoria del explorador con las tres tablas abiertas, 851 MB como máximo, en una copia local. Corre en la computadora del operador, sin el límite de Streamlit.
 - Los tests de la consulta pasan también con Streamlit 1.65.0, el mínimo que pide `requirements.txt`.
 - **Pendiente de M89:** el resto de los CSV en las dos aplicaciones.
+
+---
+
+## H302 — Los votos de 1990 a 2005 en los históricos (2026-12-30)
+
+**Objetivo:** pedido del operador al ver la pestaña de los históricos. Sacar los votos, con el gráfico por juez y año que tiene el corpus, y un gráfico de unanimidad, votos concurrentes y disidencias.
+
+### H302-01 — Lo que había
+
+- La tabla de los históricos transcribe los votos de 651 filas. Cuenta además 9.848 filas con `n_sumarios_con_votos`, que son votos cargados en el sumario (campo `votos`, con mayoría, voto, disidencia y abstención) y que ninguna tabla transcribía.
+- Leídos los 232 archivos de 1983 a 2005 de la descarga original, en el disco del operador. Traen votos 45.725 sumarios. De 1983 a 1989, dos fallos. De 1990, algo más de un tercio. De 1991 a 2005, el 98 %.
+- El operador pidió desde 1983. Con esta fuente no se puede. Haría falta leer los tomos.
+
+### H302-02 — La tabla
+
+- `votos_historicos_sjconsulta.py` 0.1. `extraer` muestra el avance, graba por mes y retoma. `tabla` arma `csjn_sjconsulta_votos_historico.csv`, con 9.338 fallos y 139 marcados en `revisar`.
+- Los marcados son casi todos errores de carga del sitio. En 94 hay un juez en dos posiciones y en 39 los sumarios de un fallo no coinciden.
+- Los apellidos se leen con `_meta/jueces/jueces_sjconsulta.csv`, que admite las erratas vistas (Bosssert, Pretacchi, Lorezentti).
+- Comprobación con 2006, el único año que está en las dos fuentes (`comparar`). En 536 fallos coinciden 3.125 de 3.135 posiciones (99,7 %).
+
+### H302-03 — Los gráficos
+
+- En Históricos, pestañas Buscar, Por juez y año, y Unanimidad y disidencias, con el período a elección. El gráfico por juez deja afuera los años con menos de 20 fallos firmados.
+- En Votos, la pestaña Unanimidad y disidencias. Los años sin datos (2012 y 2013) quedan vacíos.
+- Las dos series no se unen, porque salen de fuentes distintas.
+
+### H302 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`. Los CSV que ya estaban en `output/externos/` tampoco cambian.
+- **Deuda:** M89 sigue abierta.
+- **Pendiente:** los votos de 1983 a 1989, que solo están en los tomos.
