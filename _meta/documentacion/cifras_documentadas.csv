@@ -208,7 +208,7 @@ C104,CODEBOOK.md,are rulings with SJ's analysis and ,no_verificable,,,1,,,,,fila
 C105,CODEBOOK.md,"in the table), `via_recurso` has κ ",fila_archivo,output/validacion/kappa_disposicion_via_sj.csv,eje=via_recurso,,kappa,,; 21 rulings,,
 C106,CODEBOOK.md,`output/externos/csjn_sjconsulta_acuerdos_fallos.csv` (,no_verificable,,,1,,,,,filas de csjn_sjconsulta_acuerdos_fallos.csv (H290); archivo externo fuera del sello que el candado no lee
 C107,CODEBOOK.md,`output/externos/csjn_sjconsulta_acuerdos_fechas.csv` (,no_verificable,,,1,,,,,filas de csjn_sjconsulta_acuerdos_fechas.csv (H290); archivo externo fuera del sello que el candado no lee
-R65,README.md,De las ,universo,casos,,1,,,,,sección Los datos (H293)
-R66,README.md,De las ,universo,fallos,,2,,,,,sección Los datos (H293)
+R65,README.md,1. Los fallos publicados en la colección Fallos >> De las ,universo,casos,,1,,,,,sección Los datos (H293)
+R66,README.md,1. Los fallos publicados en la colección Fallos >> De las ,universo,fallos,,2,,,,,sección Los datos (H293)
 R67,README.md,está solo en ,no_verificable,,,1,,,,,csjn_sjconsulta_fallos_historico.csv (H293); archivo externo fuera del sello que el candado no lee
 R68,README.md,está solo en ,no_verificable,,,2,,,,,csjn_sjconsulta_fallos_historico.csv (H293); archivo externo fuera del sello que el candado no lee
