@@ -8,7 +8,7 @@ los nombres que ve quien consulta, lo más reciente primero.
     filas = buscar(tabla, desde=1990, hasta=2006, palabras="feria judicial")
     filas[columnas("acordadas")]
 """
-__version__ = "0.1"  # H298: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.1"  # H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import re
 import unicodedata

@@ -1,4 +1,4 @@
-"""test_app_consulta.py — H268, ampliado en H298. La app de consulta corre entera con los datos del repo.
+"""test_app_consulta.py — H268, ampliado en H300. La app de consulta corre entera con los datos del repo.
 
 La app publicada lee la rama main en vivo, así que un cambio de columna en un CSV la rompe sin aviso. Este test la
 corre sin navegador, con los archivos de este clon (CORPUS_CSJN_LOCAL), y falla si alguna pestaña da error.

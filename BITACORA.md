@@ -23982,20 +23982,48 @@ Propuesta del operador. La radicación de sjconsulta (`secretaria_sj`), con las 
 
 **Commits:** 1 (la bitácora y la deuda M80).
 
+## H298 — Cifras viejas en el README (2026-12-30)
+
+**Objetivo:** corregir seis inconsistencias internas del README encontradas al leerlo entero. Sesión de documentación, sin cambios en los datos.
+
+### H298-01 — Qué se midió y qué se corrigió
+
+- Sumarios. `tipo_entrada` da 157 (136 `sumario_con_link` y 21 `sumario_editorial`). El README decía 171 en dos lugares y el CODEBOOK en §11 punto 13. Corresponde a los 5.723 fallos del parser v47.0 (H244). Los arreglos posteriores llevaron los fallos a 5.737 (CODEBOOK, notas de las versiones 5.2 a 5.10) y esas tres menciones quedaron atrás. El candado no la veía porque es un número sin separador de miles y no estaba declarado.
+- Materia. El vacío (570) y `sin_clasificar` (399) están bien. El desglose del README no nombraba los 14 restantes, que son `sui_generis` (8) y `residual` (6). Se agregaron.
+- Cobertura de las posiciones. Los tres períodos suman 5.720 fallos y 2.490 comparados. Faltaba el cuarto grupo de `kappa_sjconsulta_cobertura.csv`, `sin_fecha_o_anterior`, con 17 fallos y 2 comparados. Leídos los 17 en `csjn_casos.csv`, nueve tienen fecha anterior a 2006, tres no tienen fecha y cinco la tienen sin el “de” antes del año (“23 de mayo 2006”), que `kappa_sjconsulta.py` no lee. No cambia ningún κ, solo el período en que se cuentan esos cinco.
+- Orquestador. Corre los pasos 5 a 11 del README, no 5 a 10. Las etapas con comando propio son doce (el README decía diez y el MAPA nueve).
+- La introducción de “Los datos” no nombraba la parte 5 y el esquema de la cadena no decía que materia usa las voces.
+
+### H298-02 — Las cifras corregidas quedan bajo el candado
+
+Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y C108). Con el 171 repuesto a propósito en una copia, `check_documentacion.py` frena.
+
+### H298 — Estado final
+
+- **Corpus:** sin cambios en los trece CSV, el golden, el sello ni `corpus/`.
+- **Versiones:** CODEBOOK 22.8. Ningún script cambia.
+- **Deuda:** no se abrió ni se cerró ninguna.
+- **Decisiones del operador:** aprobó corregir los seis puntos en un solo PR.
+- **Pendiente:** que `kappa_sjconsulta.py` tome el año de `date_iso`, así los cinco fallos con la fecha sin “de” entran en su período.
+
+**Scripts creados:** ninguno en el repo.
+
+**Commits:** 1.
+
 ---
 
-## H298 — Históricos, acordadas y resoluciones en la consulta en línea (2026-12-30)
+## H300 — Históricos, acordadas y resoluciones en la consulta en línea (2026-12-30)
 
 **Objetivo:** primera parte de M89, que la consulta pública y el explorador tengan pestañas para los históricos, las acordadas y las resoluciones. Este bloque es el de la consulta pública.
 
-### H298-01 — Lo medido antes de programar
+### H300-01 — Lo medido antes de programar
 
 - De las 77 columnas de `csjn_sjconsulta_fallos_historico.csv`, 10 están vacías, 12 traen un solo valor, 29 tienen dato en 2.739 filas o menos y 26 en más. Se muestran siete (fecha, tomo, página, carátula, voces, expediente y enlace). `caratula_web` es idéntica a `autos`.
 - Las 85.903 filas están en 46.329 páginas distintas de Fallos, así que una fila no es un fallo y la pestaña lo dice.
 - 46.028 enlaces de los históricos (`verDocumentoTomo.html`) abren una página que solo tiene escrita la dirección del PDF del tomo. Probado en el navegador. Con esa dirección se llega al PDF, y la app la arma con el tomo y la página de la fila. El CSV no se tocó.
 - Memoria en una copia local. La app 0.6 usaba 275 MB con una visita y 366 con cinco. La 0.7 usó 470 MB como máximo con las tres tablas abiertas por una persona. Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB (página con fecha de febrero de 2024).
 
-### H298-02 — La consulta pública (`app.py` 0.6→0.7)
+### H300-02 — La consulta pública (`app.py` 0.6→0.7)
 
 - Cuatro pestañas (Votos, Históricos, Acordadas y Resoluciones) con `st.tabs(bind="query-params")`, de Streamlit 1.65. Se ejecuta solo la pestaña abierta y cada una tiene su dirección (`?ver=Acordadas`). `requirements.txt` pide esa versión.
 - Módulos nuevos, `externos.py` 0.1 (leer y buscar, sin Streamlit) y `vista_externos.py` 0.1 (las tres pestañas).
@@ -24004,7 +24032,7 @@ Propuesta del operador. La radicación de sjconsulta (`secretaria_sj`), con las 
 - El título pasa a ser “La Corte Suprema en datos”. El anterior queda como título de la pestaña Votos.
 - Votos no cambió. Las 15 tablas salen iguales a las de la versión 0.6, sin filtros y con un recorte de prueba.
 
-### H298 — Estado al cerrar este PR
+### H300 — Estado al cerrar este PR
 
 - **Corpus:** sin cambios en los CSV, el golden, el sello ni `corpus/`.
 - **Tests:** `scripts/tests/test_externos.py`, nuevo (12). `scripts/tests/test_app_consulta.py`, ampliado (8).

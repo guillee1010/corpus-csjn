@@ -1,4 +1,4 @@
-"""test_externos.py — H298. Leer y buscar en los históricos, las acordadas y las resoluciones.
+"""test_externos.py — H300. Leer y buscar en los históricos, las acordadas y las resoluciones.
 
 Usa las tablas publicadas del repo. No necesita Streamlit.
 

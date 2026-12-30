@@ -4,7 +4,7 @@ Recibe Streamlit y una función que abre un archivo del repo, así que sirve igu
 consulta en línea (lee GitHub) y para el explorador (lee el disco). La lectura y la
 búsqueda están en externos.py.
 """
-__version__ = "0.1"  # H298: primera versión (M89, las aplicaciones no leían los datos nuevos).
+__version__ = "0.1"  # H300: primera versión (M89, las aplicaciones no leían los datos nuevos).
 
 import externos as ex
 

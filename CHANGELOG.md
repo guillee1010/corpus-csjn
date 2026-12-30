@@ -2,7 +2,7 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
-## H298 (2026-12-30)
+## H300 (2026-12-30)
 
 - `scripts/consulta/app.py` 0.6→0.7: pestañas de históricos, acordadas y resoluciones, cada una con su dirección (M89). Lo anterior pasa a la pestaña Votos, con las mismas cifras.
 - `scripts/consulta/externos.py` 0.1 (leer y buscar en esas tres tablas, sin Streamlit) y `scripts/consulta/vista_externos.py` 0.1, nuevos, con `scripts/tests/test_externos.py`.

@@ -8,7 +8,7 @@ Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumen
 
 ## Los datos
 
-Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 20 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. La parte 5 son las resoluciones administrativas, en una tabla. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
 
 ### 1. Los fallos publicados en la colección Fallos
 
@@ -145,13 +145,13 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 | Competencia originaria | 5.086 | 99,4 % | **0,971** |
 | Norma declarada inconstitucional | 5.244 | 99,4 % | **0,898** |
 
-El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v57.0, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
+El primer renglón de posiciones compara los jueces que están en las dos fuentes, y el modo estricto cuenta como desacuerdo al juez que está en una sola. El panel (el conjunto de jueces) es el mismo en 2.484 fallos y distinto en 8 (M69). La cobertura depende del período, porque antes de 2015 SJ cargó los votos de pocos fallos. De 2006 a 2014 se comparan 234 de 3.123 fallos (7,5 %); de 2015 a 2021, 1.534 de 1.791 (85,7 %); de 2022 a 2026, 722 de 806 (89,6 %). Los otros 17 fallos tienen fecha anterior a 2006 o no tienen una que el script lea, y de ellos se comparan 2. Quedan afuera 59 fallos con conjueces y 15 cuya página SJ comparte con otra sentencia (CODEBOOK §9.1). Cifras sobre parser v57.0, calculadas desde la tabla publicada `csjn_sjconsulta_fallos.csv`, así que se repiten desde un clon (H269). La vía tiene una brecha de detección chica (21 fallos sin vía en el corpus que el análisis de SJ registra como extraordinario u ordinario; eran 187 antes de H250). Parte ganadora y reenvío no tienen contraparte en SJ; para esas dos variables vale la validación manual previa sobre una muestra de 300 entradas, contada sobre sus 298 fallos (κ 0,804 y 0,778, este último no reportable; CODEBOOK §9).
 
 ### Eje de mérito (SCDB-equivalente)
 
 Tras el cierre de M39 (paso 3, H178), `is_merit_decision` se deriva del gate del clasificador (`es_revision_fondo`) como fuente única para todo el corpus; la divergencia entre ambas capas es **0 por construcción**.
 
-Las cifras de esta sección y las de admisibilidad, vía y queja, materia y partes se cuentan sobre las 5.894 entradas, fallos y sumarios. Los 171 sumarios llevan `0`, `sin_marcador`, `no_aplica` o vacío en estas variables (M78), así que sobre los 5.737 fallos los porcentajes son otros.
+Las cifras de esta sección y las de admisibilidad, vía y queja, materia y partes se cuentan sobre las 5.894 entradas, fallos y sumarios. Los 157 sumarios llevan `0`, `sin_marcador`, `no_aplica` o vacío en estas variables (M78), así que sobre los 5.737 fallos los porcentajes son otros.
 
 `is_merit_decision = 1`: **3.078** (52,2 %) · `= 0`: 2.816 (47,8 %), idéntico a `es_revision_fondo = si`: 3.078.
 `is_originaria = 1`: **780** (13,2 %).
@@ -195,7 +195,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 `derivar_materia` (lectura del tribunal de origen, del texto, de las voces y del dictamen; las causas originarias incluidas desde H251). 16 valores, uno de ellos `procedimiento`, que no es un tema y marca los fallos que solo resuelven una cuestión del proceso (`materia_fuente` dice cuál, por ejemplo `procedimiento:caducidad`):
 
-`civil_comercial` 1.179 · `contencioso_administrativo` 999 · `penal` 1.077 · `laboral` 522 · `previsional` 396 · `tributario` 583 · `ambiental` 142 · `constitucional` 52 · `electoral` 58 · `consumo` 68 · `salud` 105 · `procedimiento` 126 · `cambiario` 8 · `lesa_humanidad` 4 · `penal_tributario` 2 · `penal_cambiario` 3 · vacío 570 (9,7 %; `sin_clasificar` 399, `no_aplica` 157).
+`civil_comercial` 1.179 · `contencioso_administrativo` 999 · `penal` 1.077 · `laboral` 522 · `previsional` 396 · `tributario` 583 · `ambiental` 142 · `constitucional` 52 · `electoral` 58 · `consumo` 68 · `salud` 105 · `procedimiento` 126 · `cambiario` 8 · `lesa_humanidad` 4 · `penal_tributario` 2 · `penal_cambiario` 3 · vacío 570 (9,7 %; `sin_clasificar` 399, `no_aplica` 157, `sui_generis` 8, `residual` 6).
 
 ### Partes (recurrente / recurrido)
 
@@ -209,7 +209,7 @@ Invariante (post-M26): `causa_inadmisibilidad != "" ⇔ admisibilidad = inadmite
 
 ### Voting pattern y posiciones
 
-`unanime` 3.508 (61,1 %) · `disidencia` 1.151 (20,1 %) · `segun_su_voto` 766 (13,4 %) · `mixed` 312 (5,4 %) · `sin_firma` 0 (+ 171 sumarios). `division_por_cuestiones` (desde v53.0) vale 1 en 5 fallos: la Corte divide la decisión en puntos y en cada uno votan todos, también el que perdió en el anterior.
+`unanime` 3.508 (61,1 %) · `disidencia` 1.151 (20,1 %) · `segun_su_voto` 766 (13,4 %) · `mixed` 312 (5,4 %) · `sin_firma` 0 (+ 157 sumarios). `division_por_cuestiones` (desde v53.0) vale 1 en 5 fallos: la Corte divide la decisión en puntos y en cada uno votan todos, también el que perdió en el anterior.
 
 `posicion` (votos): `mayoria` 24.224 · `según su voto` 1.600 · `en disidencia` 2.055 · `en disidencia parcial` 290. Fuente, la firma impresa completada por el encabezado del voto (desde v43.3). Cuando un juez se remite a su voto o disidencia solo dentro del voto común, la frase va en `remision_en_texto` (desde v48.0). Si se remite a una disidencia queda en disidencia (desde v55.0); si se remite a un voto, la posición no cambia. Las excepciones leídas en el tomo están en `_meta/jueces/correcciones_posiciones.csv` (B179, CODEBOOK §11).
 
@@ -322,7 +322,7 @@ corpus/*.md
 [4] parser.py                  → csjn_casos.csv (+ _textos, _votos, _zonas, _editorial)
 [5] extraer_epilogos.py        → csjn_casos_epilogo.csv
     extraer_normas.py          → csjn_casos_normas.csv
-[6] derivers (dependen de parser; materia, además, de normas):
+[6] derivers (dependen de parser; materia, además, de normas y voces):
       derivar_partes.py        → csjn_casos_partes.csv
       extraer_voces.py         → csjn_casos_voces.csv
       derivar_materia.py       → csjn_casos_materia.csv
@@ -334,7 +334,7 @@ corpus/*.md
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.10; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (trece desde H258, los cinco del parser y los ocho de los derivers), y `check_regresion.py` (v2.5) los compara celda por celda. Corrido suelto, corre la cadena entera en una carpeta temporal. Desde la v1.9 (H265) el orquestador corre la cadena una sola vez por corrida y le pide a ese control que compare lo que acaba de producir en `output/parser/` (`--carpeta`). Desde la v1.10 (H276) los derivers que no dependen entre sí corren a la vez, y `--derivers-de-a-uno` los corre uno detrás del otro, como antes. Solo en `--solo-derivers`, donde el parser no se corre, el control sigue corriendo la cadena entera aparte. `--regolden` congela lo producido sin volver a correr la cadena cuando nada de lo que ella lee cambió desde la última corrida completa (lo comprueba con una huella sha256 de los tomos, `_meta/`, la localización, el mapa y los scripts de la cadena). Si algo cambió, la corre y dice qué cambió, y `--forzar-cadena` la corre siempre. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las diez etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
+El orquestador **`correr_pipeline.py`** (v1.10; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (trece desde H258, los cinco del parser y los ocho de los derivers), y `check_regresion.py` (v2.5) los compara celda por celda. Corrido suelto, corre la cadena entera en una carpeta temporal. Desde la v1.9 (H265) el orquestador corre la cadena una sola vez por corrida y le pide a ese control que compare lo que acaba de producir en `output/parser/` (`--carpeta`). Desde la v1.10 (H276) los derivers que no dependen entre sí corren a la vez, y `--derivers-de-a-uno` los corre uno detrás del otro, como antes. Solo en `--solo-derivers`, donde el parser no se corre, el control sigue corriendo la cadena entera aparte. `--regolden` congela lo producido sin volver a correr la cadena cuando nada de lo que ella lee cambió desde la última corrida completa (lo comprueba con una huella sha256 de los tomos, `_meta/`, la localización, el mapa y los scripts de la cadena). Si algo cambió, la corre y dice qué cambió, y `--forzar-cadena` la corre siempre. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las doce etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
 
 ## Cómo reproducir el dataset
 
@@ -441,7 +441,7 @@ Tiene que imprimir `[CLEAN] 76 artefactos coinciden con el manifiesto.` La huell
 Dos aclaraciones.
 
 - Si un archivo quedó en el disco con fin de línea de Windows (por ejemplo, porque lo reescribió otra herramienta), `--verify` lo informa como distinto y avisa que trae fin de línea de Windows. `scripts/auxiliares/normalizar_fin_de_linea.py` lo deja igual al del repositorio. Sin `--convertir` solo lee.
-- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 10 y después el control de regresión, la verificación del sello y el candado de documentación. En un clon termina en `[CLEAN]` y no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, sin tocar el manifest.
+- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 11 y después el control de regresión, la verificación del sello y el candado de documentación. En un clon termina en `[CLEAN]` y no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, sin tocar el manifest.
 
 ## Decisiones metodológicas relevantes
 
