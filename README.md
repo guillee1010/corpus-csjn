@@ -271,6 +271,7 @@ corpus-csjn/
 │   │   ├── comparar_fuentes_sjconsulta.py ← los κ contra SJ con el cache y con la tabla publicada, lado a lado
 │   │   ├── kappa_inconstitucionalidad.py ← κ de la inconstitucionalidad contra SJ
 │   │   ├── kappa_arbitrariedad.py     ← κ de la arbitrariedad contra SJ
+│   │   ├── cruce_anuario_acuerdos.py  ← los totales de los acuerdos contra los de la Oficina de Estadísticas
 │   │   ├── kappa_via_sjconsulta.py    ← κ de vía, queja y originaria contra SJ, solo con archivos versionados
 │   │   ├── kappa_disposicion_via_sj.py ← κ de disposición, mérito, vía y queja contra SJ
 │   │   ├── kappa_confiabilidad.py     ← κ contra el gold n300

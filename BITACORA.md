@@ -24333,3 +24333,33 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** catorce CSV congelados con `--regolden`; `_manifest.json` re-sellado a mano con 77 artefactos (B229).
 
 **Commits:** 1 (el script nuevo con su CSV, golden y sello, la medición del κ, el test, CODEBOOK 24.0, README, MAPA, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H309 — Los acuerdos contra las estadísticas de la Corte (2026-12-31)
+
+**Objetivo:** pedido del operador, un script que repita el cruce de H308-01.
+
+### H309-01 — El cruce
+
+- `cruce_anuario_acuerdos.py` compara siete medidas en cuatro períodos. A 2024 y 2025 se sumaron los primeros semestres de 2025 y 2026, que no estaban en H308-01.
+- Las fechas de acuerdo (47, 46, 22 y 19) y la inconstitucionalidad (68, 24, 20 y 24) dan lo mismo en las dos fuentes. Los fallos difieren en 4, 3, 0 y 1.
+- Los casos se comparan con dos cuentas de la Oficina. Una cuenta el expediente una vez por cada fallo (`decisiones`) y la otra una sola vez (`casos`). La primera es la que corresponde a uno por fallo más `hijos`. La diferencia va de −1,4 % a +0,2 % con la primera y de −0,3 % a +1,4 % con la segunda.
+- La mayor diferencia es la de los inadmisibles del primer semestre de 2026, +2,3 %. La Oficina los cuenta solo entre las decisiones que cierran el caso.
+
+### H309-02 — Lo que la coincidencia no prueba
+
+- Se precisa H308-01. Los acuerdos no traen 347:614, 347:1673 ni 348:443, firmados fuera del calendario. Comparadas las semanas, la Oficina da el mismo número que los acuerdos en las tres (304, 270 y 274), así que tampoco parece contarlos. La coincidencia prueba que la descarga no perdió fallos y no que la lista tenga todo lo que se firmó.
+- La comparación semana por semana no entró al script. La suma semanal de la Oficina no da su propio total (12.505 contra 12.521 en 2024 y 15.661 contra 15.652 en 2025).
+- Competencia, honorarios, arbitrariedad y remisiones tampoco entraron, porque las dos fuentes las definen distinto o la Oficina no las da en todos los períodos.
+
+### H309-03 — Decisión del operador
+
+- Dio la orden de fusionar el PR de H308 (162) y el de H309 (163).
+
+### H309 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV del dataset cambia.
+- **Versiones:** `cruce_anuario_acuerdos.py` 0.1. `CODEBOOK.md` 24.1. `parser.py` sigue en 57.3.
+- **Deuda:** sin cambios.
+- **Golden y sello:** sin cambios.
+
+**Commits:** 1 (el script con su resultado y su test, CODEBOOK 24.1, README, CHANGELOG y BITACORA).
