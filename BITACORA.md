@@ -24240,3 +24240,51 @@ Siete filas nuevas en `_meta/documentacion/cifras_documentadas.csv` (R69 a R74 y
 - La paleta de Streamlit tiene diez colores y después repite, y a Rosenkrantz le tocaba un gris casi invisible. Hay veinte colores, uno fijo por juez en cualquier período. Alcanzan para todos los que se grafican, y el test lo comprueba.
 - Acordadas y Resoluciones abren en Por año y tema, con Buscar después, como Históricos.
 - **Corpus:** sin cambios en los datos. M89 sigue abierta.
+
+## H307 — Los rechazos por el art. 280 sin tipo de voto (2026-12-30)
+
+**Objetivo:** B227, el primero de la lista de pendientes que el operador ordenó por facilidad y ganancia. Dataverse está en solo lectura hasta nuevo aviso (operador), así que publicar pasa al final.
+
+### H307-01 — La prueba, antes de tocar el parser
+
+- El clasificador, aplicado al `texto_voto` publicado, da lo mismo que el dataset en las 3.866 filas con texto. La prueba se hizo sobre esos textos.
+- Uniendo la palabra cortada y con el "del" opcional, la regla del 280 lee 35 filas más en 27 fallos y no pierde ninguna. Leídas las 35, 31 son rechazos y 4 aplican el 280 a un solo agravio. La ficha de B227 daba las 35 por rechazos.
+- El mismo error estaba publicado en 16 de las 837 filas de tipo B. Son votos que declaran inadmisible una parte del recurso y admiten la otra (330_p1740, 347_p1313 y otros diez fallos).
+- Una fila más estaba mal como B, 329_p989 (Argibay). Admite un recurso ordinario y cita el 280 por el trámite. Apareció al contar en qué parte del voto está la cita.
+- Unir las palabras para todos los tipos, y no solo para el B, cambiaría además 81 filas (38 de indeterminado a E, 32 a A, 9 a C y 2 de E a A). No se aplicó. Es materia de B171.
+
+### H307-02 — Dónde está la cita y cuánto miden los rechazos
+
+- El operador preguntó si el 280 no está en la parte resolutiva. Casi nunca. En los rechazos está en el considerando y la parte resolutiva dice solo el efecto.
+- El operador observó que los rechazos suelen ser cortos y que Lorenzetti tiene una versión con un párrafo que aclara que el rechazo no juzga el fondo. Es un obiter y no parte la ratio. Medido, la mediana del tipo B es de 71 palabras y nueve de cada diez no pasan de 124. El párrafo está en 21 votos de Lorenzetti. Dos rechazos suyos quedaban afuera por el límite de 250 palabras, 347_p2334 (262) y 348_p92 (285).
+- Con el límite en 300 entran 347_p2334 y las tres filas de 330_p4399 (266), leídas enteras. A las 302 palabras hay un voto que decide otros agravios (329_p510). 348_p92 sigue afuera, porque admite una reposición antes de rechazar. Queda anotado en B227.
+
+### H307-03 — El arreglo (parser 57.3)
+
+`_es_rechazo_280` une las palabras cortadas, busca la cita y mira la parte resolutiva desde el primer "Por ello". Si admite algo (declara procedente o admisible, bien concedido, mal denegado, hace lugar, deja sin efecto, revoca, modifica), el voto no es B y sigue a los otros detectores. El límite de palabras pasa de 250 a 300. Versión MINOR, porque cambia un solo CSV sin tocar el schema ni los valores (criterio del operador en H226).
+
+### H307-04 — Resultado
+
+- `csjn_casos_votos.csv`: 52 filas de 38 fallos, solo en `tipo_voto_sep`. De indeterminado a B, 34. De A a B, 1 (341_p1998). De B a indeterminado, 16. De B a A, 1 (345_p102). B pasa de 837 a 855, indeterminado de 1.878 a 1.860 y A queda en 216.
+- `fragmenta_ratio` no cambia, porque vale False en los tres tipos.
+- Los otros doce CSV, sin cambio.
+
+### H307-05 — Los votos que aplican el 280 a un solo agravio (B228)
+
+Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se leyeron enteros y están en `output/validacion/votos_280_un_agravio.csv` (26 filas, 20 fallos). De los más largos se leyó el pasaje de la cita. Todo en el CSV publicado, no en el tomo. Faltan los que además rechazan todo, que esta búsqueda no ve. Se probó una regla para marcarlos y no se aplicó. El detalle está en B228.
+
+### H307-06 — Decisiones del operador
+
+- Aprobó el arreglo con la condición sobre la parte resolutiva, después de ver la prueba. Aprobó también el límite de 300 palabras y la corrección de 329_p989.
+- El obiter de Lorenzetti es parte de un rechazo por el 280 y no parte la ratio.
+- Pidió anotar los votos que aplican el 280 a un solo agravio. Cómo se publican es la D41, sin decidir.
+- Ordenó fusionar el PR 161 cuando los controles dieran PASS.
+
+### H307 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
+- **Versiones:** `parser.py` 57.3. `CODEBOOK.md` 23.0. Las demás, sin cambio.
+- **Deuda:** B227 parcial. Nueva B228. Nueva decisión D41.
+- **Golden y sello:** `csjn_casos_votos.csv` congelado con `--regolden`; `_manifest.json` re-sellado.
+
+**Commits:** 1 (parser 57.3, `csjn_casos_votos.csv` con su golden y el sello, la tabla de los votos con el 280 a un solo agravio, el test, CODEBOOK 23.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).

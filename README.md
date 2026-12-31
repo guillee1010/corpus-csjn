@@ -120,16 +120,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v57.2
+- **Versión del parser:** v57.3
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
 - **Zonas de texto:** 138.120
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.174
-- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H276 sobre el dataset de parser v57.2; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 76 artefactos `[CLEAN]` (sello H307 sobre el dataset de parser v57.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `57.2` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.2` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.2` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.18` · correr_pipeline `1.10`.
+Versiones de la cadena: parser `57.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.2` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.2` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.18` · correr_pipeline `1.10`.
 
 ### Validación
 
@@ -232,7 +232,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.10)
-│   │   ├── parser.py                  ← parser principal (v57.2)
+│   │   ├── parser.py                  ← parser principal (v57.3)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)

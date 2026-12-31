@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H307 (2026-12-30)
+
+- `parser.py` 57.2→57.3: el tipo de voto B (rechazo por el art. 280) lee la cita aunque el tomo corte la palabra y pide que la parte resolutiva no admita nada, y su límite pasa de 250 a 300 palabras (B227). En `csjn_casos_votos.csv` cambia `tipo_voto_sep` en 52 filas de 38 fallos. Entran a B 35, salen 17 y B pasa de 837 a 855. `fragmenta_ratio` y los otros doce CSV no cambian.
+- `output/validacion/votos_280_un_agravio.csv`, nueva: las 26 filas (20 fallos) de votos de hasta 300 palabras que aplican el 280 a un solo agravio y deciden los demás (B228).
+- `scripts/tests/test_votos_280.py`, nuevo. `CODEBOOK.md` 22.9→23.0, con la descripción del valor `B`.
+
 ## H306 (2026-12-30)
 
 - `scripts/consulta/vista_externos.py` 0.4→0.5: en Históricos arrancan elegidos los jueces que firman en el último año del período, y cada juez tiene un color fijo, sin repetir. Acordadas y Resoluciones abren en Por año y tema.

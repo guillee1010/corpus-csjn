@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 133 archivos en `deuda/` (73 abiertas, 8 diseñadas, 33 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 134 archivos en `deuda/` (73 abiertas, 8 diseñadas, 34 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (48)
+### Tocan la tesis (49)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -126,7 +126,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B219](deuda/B219.md) | Reposiciones y nulidades del auto de concesión marcadas como revisión de fondo | abierta | `es_revision_fondo`, `disposicion` | al menos 15 fallos en el corpus (5 en la muestra fresca) (55.1, H264) |  |  |
 | [B220](deuda/B220.md) | Deja sin efecto seguido solo de devuélvase no se cuenta como reenvío | abierta | `reenvia` | unos 59 fallos en el corpus (4 en la muestra fresca) (55.1, H264) |  |  |
 | [B222](deuda/B222.md) | La regla del verbo da gana al recurrente cuando la Corte revoca y rechaza su demanda | abierta | `parte_ganadora` | 3 fallos seguros en el corpus (1 en la muestra fresca) (55.1, H264) |  |  |
-| [B227](deuda/B227.md) | Votos que rechazan por el art. 280 quedan sin tipo cuando la cita viene cortada por un guion de fin de renglón | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 38 filas de voto en 28 fallos; 35 son rechazos por el 280 (37 hoy indeterminado y 1 A, en total) (v57.0, H272) |  |  |
+| [B227](deuda/B227.md) | Votos que rechazan por el art. 280 quedan sin tipo cuando la cita viene cortada por un guion de fin de renglón | parcial | `tipo_voto_sep` | parser 57.3: entran a B 35 filas de 25 fallos; quedan 5 filas sin leer por la regla (v57.3, H307) |  |  |
+| [B228](deuda/B228.md) | Votos que rechazan un agravio por el art. 280 y deciden los demás: el tipo de voto no tiene dónde decirlo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | al menos 122 filas de 96 votos en 80 fallos; no incluye los que además rechazan todo (v57.3, H307) | D41 |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | muestra fresca n380 (parser 55.1): gate 0,910, disposición 0,932, reenvía 0,915; gold n300: gate 0,813 fuera de muestra (55.1, H264) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | parcial | `disposicion`, `reenvia`, `parte_ganadora` | muestra fresca n380: gate 0,910, disposición 0,932, reenvía 0,915, parte ganadora 0,982 (55.1, H264) |  |  |
