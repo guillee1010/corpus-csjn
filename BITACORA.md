@@ -24288,3 +24288,48 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** `csjn_casos_votos.csv` congelado con `--regolden`; `_manifest.json` re-sellado.
 
 **Commits:** 1 (parser 57.3, `csjn_casos_votos.csv` con su golden y el sello, la tabla de los votos con el 280 a un solo agravio, el test, CODEBOOK 23.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H308 — La arbitrariedad que la Corte aplica (2026-12-31)
+
+**Objetivo:** pedido del operador. Empezó por comparar los acuerdos de sjconsulta con el Anuario de la Oficina de Estadísticas y terminó en un dato nuevo por fallo.
+
+### H308-01 — Los acuerdos contra el Anuario, 2024 y 2025
+
+- Los fallos cierran. En 2024 son 12.517 en los acuerdos y 12.521 en el Anuario; en 2025, 15.649 y 15.652. Con `hijos` sumado, que son los expedientes que resuelve el mismo fallo, los casos dan 20.177 y 20.237 en 2024, y 28.849 y 28.471 en 2025.
+- Entre las dos fuentes no se puede calcular un κ, porque el Anuario publica solo totales. Además parece salir de la misma base, así que la coincidencia prueba que la descarga está completa y no que la clasificación sea buena.
+- Los sumarios cubren 3.749 de los 115.290 fallos de los acuerdos de 2015 a 2026 (3,3 %).
+- En 2025 el Anuario da 49 % de casos unánimes. El operador señaló que los votos propios de Lorenzetti son los rechazos por el art. 280 con su aclaración, codificados así por la Secretaría. Son 12.935 y los rechazos por el 280, 12.546. Ya estaba anotado en M64.
+
+### H308-02 — Los desacuerdos sobre la arbitrariedad
+
+- El κ de `tipo_cuestion_federal` contra `sentencia_arbitraria` es 0,53 en 2024 y 2025 y 0,58 en todos los años.
+- Leídos 24 de los 96 desacuerdos de esos dos años, sorteados. El campo marca la palabra aunque la alegue la parte, y no ve la doctrina cuando la Corte usa la fórmula sin la palabra o remite al dictamen.
+- Una lectura se corrigió después. 347_p2115 se había dado por ajeno a la arbitrariedad y el sumario del tomo la trae, en parte por el voto de Rosenkrantz.
+
+### H308-03 — La regla
+
+- El operador pidió buscar las fórmulas en los fallos que marca la Secretaría. Se buscaron en la mitad de los fallos y se probaron en la otra (semilla 20261231). Cinco sirvieron.
+- El operador preguntó si no ayudaban la parte resolutiva, las voces y la vía. Ayudan más que las fórmulas. Fuera del recurso extraordinario hay 2 marcados de 1.670. Cuando la Corte confirma, 4 de 503. Cuando deja sin efecto y manda dictar un nuevo fallo, 70 %.
+- κ en la mitad de prueba: 0,60 el campo del parser, 0,73 las fórmulas, 0,80 la regla. Esa mitad se miró más de una vez.
+- Lo que se probó y no quedó está en M90. En total se leyeron cerca de 90 fallos en pasajes, sobre los CSV y no en el tomo, y los leyó un modelo.
+- `disposicion` alcanza como condición. La prueba pedía además que `outcome` fuera favorable; al sacarlo entran 12 fallos y el κ no baja.
+
+### H308-04 — El sello
+
+- `--regolden` terminó bien sin sellar el CSV nuevo, porque la verificación solo mira los archivos que ya están en el sello. Se selló con `generar_manifiesto.py` a mano y quedó anotado en B229.
+
+### H308-05 — Decisiones del operador
+
+- Aprobó hacer el dato nuevo con la regla de tres pasos y el margen de error en el CODEBOOK (D42).
+- La arbitrariedad tratada en conjunto con la cuestión federal por inescindible queda en 0, con nota de releer. La lista (74 fallos, y 9 más en 1 solo por la voz del tomo) está en M90.
+- Pidió el script que cruza los acuerdos con el Anuario (H309).
+- La orden de fusionar el PR queda pendiente.
+
+### H308 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Los trece CSV anteriores no cambian. Nuevo `csjn_casos_arbitrariedad.csv`.
+- **Versiones:** `derivar_arbitrariedad.py` 1.0, `correr_pipeline.py` 1.11, `generar_manifiesto.py` 1.19, `check_regresion.py` 2.6, `correr_candados.py` 0.15, `kappa_arbitrariedad.py` 0.1, `kappas_vigentes.py` 0.3. `CODEBOOK.md` 24.0. `parser.py` sigue en 57.3.
+- **Deuda:** nueva M90, parcial. B111 sigue abierta, con la medición. Nueva B229, abierta. Nueva decisión D42.
+- **Golden y sello:** catorce CSV congelados con `--regolden`; `_manifest.json` re-sellado a mano con 77 artefactos (B229).
+
+**Commits:** 1 (el script nuevo con su CSV, golden y sello, la medición del κ, el test, CODEBOOK 24.0, README, MAPA, tablas de documentación, deuda, CHANGELOG y BITACORA).

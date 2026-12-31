@@ -219,3 +219,13 @@ R72,README.md,`residual` ,conteo,materia_capa,residual,,,,,,H298
 R73,README.md,"(89,6 %). Los otros ",fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=sin_fecha_o_anterior,,fallos_corpus,, fallos tienen,,H298
 R74,README.md,y de ellos se comparan ,fila_archivo,output/validacion/kappa_sjconsulta_cobertura.csv,periodo=sin_fecha_o_anterior,,comparado,,. Quedan,,H298
 C108,CODEBOOK.md,**Editorial entries.** ,conteo,tipo_entrada,sumario_con_link|sumario_editorial,,,casos,,,H298
+R75,README.md,| Arbitrariedad de sentencia | ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=regla,,"n,acuerdo,kappa",,,,H308
+R76,README.md,`arbitrariedad`: ,distribucion,arbitrariedad,,,,casos,,,H308
+R77,README.md,`arb_fuente`: ,distribucion,arb_fuente,,,,casos,,,H308
+C109,CODEBOOK.md,| `arbitrariedad` | `sentencia_arbitraria` | ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=regla,,"n,acuerdo,kappa,ic95_inf,ic95_sup",,,,H308
+C110,CODEBOOK.md,"Of the rulings the rule marks, SJ marks ",fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=regla,,"precision,exhaustividad,ambos,solo_corpus,solo_sj",,only in SJ,,H308
+C111,CODEBOOK.md,"was not used for that, the κ is ",fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=mitad_de_prueba,,"kappa,n",,that half was,,H308
+C112,CODEBOOK.md,"whose heading is written by SJ too, it is ",fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=sin_voz,,kappa,,The parser field,,H308
+C113,CODEBOOK.md,(`arbitrariedad` or `mixto`) has ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=tipo_cuestion_federal,,kappa,,,,H308
+D38,_meta/dataverse/README.md,| Decision set aside as arbitrary | ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=regla,,"n,acuerdo,kappa",,,,H308
+D39,_meta/dataverse/README.md,| `csjn_casos_arbitrariedad.csv` | ,universo,casos,,,,,,,H308

@@ -1,9 +1,9 @@
 {
   "schema_version": 6,
-  "manifest_generator_version": "1.18",
-  "generated_at": "2026-12-31T02:49:47.421293+00:00",
+  "manifest_generator_version": "1.19",
+  "generated_at": "2026-12-31T04:47:47.494990+00:00",
   "git": {
-    "commit": "53a178388f5eabfb27977cd7bac5ec79e26ac4df",
+    "commit": "4217999507eedb7659cc9a9d9c00309151267bfa",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -16,6 +16,7 @@
     "derivar_recursos.py": "1.2",
     "derivar_dictamen.py": "1.3",
     "derivar_inconstitucionalidad.py": "2.2",
+    "derivar_arbitrariedad.py": "1.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
     "extraer_voces.py": "1.0",
@@ -495,6 +496,14 @@
       "sha256": "8ae390aa7dbe05b2d448488339531d5c30ae48697454ce27abbd08e7204087cc",
       "n_rows": 157,
       "n_bytes": 45046
+    },
+    "csjn_casos_arbitrariedad.csv": {
+      "path": "output/parser/csjn_casos_arbitrariedad.csv",
+      "generated_by": "derivar_arbitrariedad.py",
+      "generator_version": "1.0",
+      "sha256": "92cb528d7e6805ea5b1503d16d25607fd097e3aedcdd186d7b86fd9986865dc8",
+      "n_rows": 5894,
+      "n_bytes": 414145
     }
   }
 }

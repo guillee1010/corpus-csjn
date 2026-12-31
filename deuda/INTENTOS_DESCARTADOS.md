@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 110.
+Intentos registrados: 114.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -118,3 +118,7 @@ Intentos registrados: 110.
 | [M88](M88.md) | abierta | H277 | OCR con Tesseract (`spa` de tessdata_best) | Confianza media de 25 a 48 en las manuscritas; texto inservible | BITACORA H277-02 |
 | [M88](M88.md) | abierta | H280 | Kraken 7.3 con tres modelos públicos (Araucanía XIX NKFD, Manu McFrench, McCATMuS) | El mejor erra el 35,3 % de los caracteres y el 76,5 % de las palabras | BITACORA H280-02 |
 | [M88](M88.md) | abierta | H280 | Araucanía ajustado con 72 renglones de otras manos | 41,2 % contra 42,9 % sin ajustar; mejora una mano del XIX y empeora la de 1937 | BITACORA H280-03 |
+| [M90](M90.md) | abierta | H308 | Las fórmulas solas, pidiendo que el recurso prospere según `outcome` | κ 0,725 en la mitad de prueba. La parte resolutiva (`disposicion`) y la voz del tomo la mejoran | BITACORA H308-03 |
+| [M90](M90.md) | abierta | H308 | Sacar también del dictamen, y con más verbos, las oraciones en que habla la parte | Bajan las falsas alarmas de 129 a 105 y se pierden 24 aciertos. El κ no mejora (0,717) | BITACORA H308-03 |
+| [M90](M90.md) | abierta | H308 | Restar los fallos que traen la fórmula de apertura federal ("inteligencia de normas federales", "inciso 3") | κ 0,776 contra 0,794 sin ella, en la mitad de prueba | BITACORA H308-03 |
+| [M90](M90.md) | abierta | H308 | Sumar tres fórmulas más: fundamento aparente o dogmático, omisión de lo conducente y exceso ritual | No mejoran el κ y suman falsas alarmas | BITACORA H308-03 |

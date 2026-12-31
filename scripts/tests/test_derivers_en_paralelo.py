@@ -43,6 +43,7 @@ def test_dependencias_de_la_cadena(tmp_path):
         "derivar_recursos": {"extraer_epilogos"},
         "derivar_dictamen": {"derivar_recursos"},
         "derivar_inconstitucionalidad": {"derivar_recursos"},
+        "derivar_arbitrariedad": {"derivar_recursos", "derivar_dictamen", "extraer_voces"},
     }
 
 

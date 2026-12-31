@@ -120,14 +120,14 @@ def test_nombres_repetidos_no_empareja(tmp_path):
     assert "HEADER cambiado" in d and "repetidos" in d
 
 
-def test_el_control_cubre_los_trece_de_la_cadena():
+def test_el_control_cubre_los_catorce_de_la_cadena():
     assert cr.OUTPUTS == [p.name for p in cr.cadena.GOLDEN_CSVS]
-    assert len(cr.OUTPUTS) == 13 and len(set(cr.OUTPUTS)) == 13
+    assert len(cr.OUTPUTS) == 14 and len(set(cr.OUTPUTS)) == 14
     assert cr.OUTPUTS[:5] == [
         "csjn_casos.csv", "csjn_casos_textos.csv", "csjn_casos_votos.csv",
         "csjn_casos_zonas.csv", "csjn_casos_editorial.csv"]
     assert sorted(cr.OUTPUTS[5:]) == [
-        "csjn_casos_dictamen.csv", "csjn_casos_epilogo.csv", "csjn_casos_inconstitucionalidad.csv",
+        "csjn_casos_arbitrariedad.csv", "csjn_casos_dictamen.csv", "csjn_casos_epilogo.csv", "csjn_casos_inconstitucionalidad.csv",
         "csjn_casos_materia.csv", "csjn_casos_normas.csv",
         "csjn_casos_partes.csv", "csjn_casos_recursos.csv", "csjn_casos_voces.csv"]
     # los comandos del control son los del orquestador, con otra carpeta de salida
@@ -135,7 +135,8 @@ def test_el_control_cubre_los_trece_de_la_cadena():
     etapas = cr._etapas(tmp)
     assert [n for n, _, _ in etapas] == [
         "parser", "extraer_epilogos", "derivar_partes", "extraer_normas", "extraer_voces",
-        "derivar_materia", "derivar_recursos", "derivar_dictamen", "derivar_inconstitucionalidad"]
+        "derivar_materia", "derivar_recursos", "derivar_dictamen", "derivar_inconstitucionalidad",
+        "derivar_arbitrariedad"]
     salidas = [p for _, _, outs in etapas for p in outs]
     assert sorted(p.name for p in salidas) == sorted(cr.OUTPUTS)
     assert all(p.parent == tmp for p in salidas)

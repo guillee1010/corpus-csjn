@@ -22,11 +22,11 @@ Golden:             scripts/tests/golden/  (commitear al repo)
 Uso (desde cualquier carpeta del repo):
     python scripts/tests/check_regresion.py --make-golden   # congela el estado actual
     python scripts/tests/check_regresion.py                 # verifica contra el golden
-    python scripts/tests/check_regresion.py --carpeta DIR   # compara los trece CSV que ya estan en DIR, sin correr la cadena
-    python scripts/tests/check_regresion.py --make-golden --carpeta DIR   # congela los trece CSV de DIR, sin correr la cadena
+    python scripts/tests/check_regresion.py --carpeta DIR   # compara los catorce CSV que ya estan en DIR, sin correr la cadena
+    python scripts/tests/check_regresion.py --make-golden --carpeta DIR   # congela los catorce CSV de DIR, sin correr la cadena
 
 Carpeta ya producida (v2.4): con --carpeta no corre nada. Compara con el golden
-(o congela) los trece CSV que ya estan en DIR. Lo usa el orquestador, que acaba
+(o congela) los catorce CSV que ya estan en DIR. Lo usa el orquestador, que acaba
 de correr la cadena a output/parser/ y no necesita correrla otra vez para
 compararla. Quien llama responde de que DIR sea la salida de la cadena que esta
 en el disco: el orquestador lo asegura con la frescura de cada etapa y, en
@@ -58,7 +58,7 @@ import tempfile
 import argparse
 from pathlib import Path
 
-__version__ = "2.5"  # H276: los derivers corren con correr_derivers() de correr_pipeline 1.10, los que no dependen entre si a la vez; --derivers-de-a-uno los corre como antes. Misma comparacion, mismos codigos de salida. 2.4: H265: --carpeta DIR compara con el golden (o, con --make-golden, congela) los trece CSV que ya estan en DIR, sin correr la cadena; lo usa correr_pipeline 1.9 para no correrla dos veces. Sin --carpeta nada cambia: corre la cadena en una carpeta temporal. Misma comparacion, mismos codigos de salida. 2.3: H258: trece CSV, los que declara correr_pipeline 1.8. 2.2: H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
+__version__ = "2.6"  # H308 (M90): los CSV son catorce, con csjn_casos_arbitrariedad.csv. Misma lógica. // 2.5: H276: los derivers corren con correr_derivers() de correr_pipeline 1.10, los que no dependen entre si a la vez; --derivers-de-a-uno los corre como antes. Misma comparacion, mismos codigos de salida. 2.4: H265: --carpeta DIR compara con el golden (o, con --make-golden, congela) los trece CSV que ya estan en DIR, sin correr la cadena; lo usa correr_pipeline 1.9 para no correrla dos veces. Sin --carpeta nada cambia: corre la cadena en una carpeta temporal. Misma comparacion, mismos codigos de salida. 2.3: H258: trece CSV, los que declara correr_pipeline 1.8. 2.2: H250: doce CSV, los que declara correr_pipeline 1.6. 2.1: H250: once CSV, los que declara correr_pipeline 1.5. 2.0: H238 (M36, D19 opcion a; M62 punto a). (1) El golden cubre los diez CSV: corre el parser y los cinco derivers a una carpeta temporal y compara los diez (hasta aca, sin __version__, corria solo el parser y comparaba cinco). (2) Los comandos salen de correr_pipeline.etapas_cadena(); este script ya no repite ninguno. (3) Ante un encabezado distinto compara por nombre las columnas que ya existian, celda por celda, e informa aparte las nuevas y las quitadas (antes cortaba en "HEADER cambiado"). (4) Un CSV que falta en el golden es una falla (exit 1), antes se salteaba con [skip]. (5) --make-golden no copia nada si la corrida no genero los diez.
 
 # ── Rutas (relativas a la raiz del repo) ─────────────────────────────────────
 # scripts/tests/check_regresion.py -> parents[2] = raiz del repo
@@ -77,7 +77,7 @@ import correr_pipeline as cadena  # noqa: E402
 # Va DESPUES del import de correr_pipeline, que fija un limite mas bajo.
 csv.field_size_limit(2**31 - 1)
 
-# Los trece CSV del golden, en el orden de la cadena: 5 del parser + 8 de derivers.
+# Los catorce CSV del golden, en el orden de la cadena: 5 del parser + 9 de derivers.
 OUTPUTS_PARSER   = [p.name for p in cadena.PARSER_CSVS]
 OUTPUTS_DERIVERS = [p.name for p in cadena.DERIVER_CSVS]
 OUTPUTS = OUTPUTS_PARSER + OUTPUTS_DERIVERS
@@ -292,7 +292,7 @@ def _congelar(origen: Path):
 
 def make_golden(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
     """Congela el golden. Sin `carpeta` corre la cadena a una carpeta temporal y
-    congela esa salida. Con `carpeta` (v2.4) congela los trece CSV que ya estan
+    congela esa salida. Con `carpeta` (v2.4) congela los catorce CSV que ya estan
     ahi, sin correr nada."""
     _check_inputs()
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
@@ -312,7 +312,7 @@ def make_golden(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
 
 
 def comparar(carpeta: Path) -> tuple[list[str], list[str]]:
-    """Compara los trece CSV de `carpeta` con el golden e imprime el resultado de
+    """Compara los catorce CSV de `carpeta` con el golden e imprime el resultado de
     cada uno, con el diff de celdas de los que difieren. Devuelve (fallidos,
     sin_golden)."""
     print(f"\n── Comparacion contra golden ({len(OUTPUTS)} CSV: {len(OUTPUTS_PARSER)} del parser "
@@ -341,7 +341,7 @@ def comparar(carpeta: Path) -> tuple[list[str], list[str]]:
 
 def check(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
     """Verifica contra el golden. Sin `carpeta` corre la cadena a una carpeta
-    temporal y compara esa salida. Con `carpeta` (v2.4) compara los trece CSV
+    temporal y compara esa salida. Con `carpeta` (v2.4) compara los catorce CSV
     que ya estan ahi, sin correr nada."""
     _check_inputs()
     if not GOLDEN_DIR.exists() or not any((GOLDEN_DIR / n).exists() for n in OUTPUTS):
@@ -375,10 +375,10 @@ def check(carpeta: Path | None = None, derivers_de_a_uno: bool = False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Harness de regresion de la cadena corpus-csjn")
     ap.add_argument("--make-golden", action="store_true",
-                    help="Regenera y congela los 13 CSV como golden (commitear)")
+                    help="Regenera y congela los 14 CSV como golden (commitear)")
     ap.add_argument("--carpeta", metavar="DIR", type=Path,
                     help="No corre la cadena: compara (o, con --make-golden, congela) "
-                         "los 13 CSV que ya estan en DIR")
+                         "los 14 CSV que ya estan en DIR")
     ap.add_argument("--derivers-de-a-uno", action="store_true",
                     help="corre los derivers uno detras del otro, como antes de la 2.5, para comparar")
     args = ap.parse_args()

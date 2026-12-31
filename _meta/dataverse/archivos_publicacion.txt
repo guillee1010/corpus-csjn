@@ -19,6 +19,7 @@ output/parser/csjn_casos_partes.csv
 output/parser/csjn_casos_recursos.csv
 output/parser/csjn_casos_dictamen.csv
 output/parser/csjn_casos_inconstitucionalidad.csv
+output/parser/csjn_casos_arbitrariedad.csv
 output/parser/csjn_casos_textos.csv
 output/parser/csjn_casos_votos.csv
 output/parser/csjn_casos_zonas.csv
@@ -29,6 +30,7 @@ output/validacion/adjudicacion_sjconsulta_h221.csv
 output/validacion/kappa_disposicion_via_sj.csv
 output/validacion/kappa_disposicion_via_sj_matriz.csv
 output/validacion/kappa_inconstitucionalidad.csv
+output/validacion/kappa_arbitrariedad.csv
 output/validacion/kappa_via_sjconsulta.csv
 output/validacion/kappa_resultados_parte.csv
 output/validacion/kappa_sjconsulta.csv
@@ -119,6 +121,7 @@ scripts/pipeline/derivar_partes.py
 scripts/pipeline/derivar_recursos.py
 scripts/pipeline/derivar_dictamen.py
 scripts/pipeline/derivar_inconstitucionalidad.py
+scripts/pipeline/derivar_arbitrariedad.py
 scripts/pipeline/extraer_voces.py
 scripts/pipeline/detectar_paginas.py
 scripts/pipeline/extraer_epilogos.py
