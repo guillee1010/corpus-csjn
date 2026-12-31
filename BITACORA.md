@@ -24321,6 +24321,8 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 ### H308-05 — Decisiones del operador
 
 - Aprobó hacer el dato nuevo con la regla de tres pasos y el margen de error en el CODEBOOK (D42).
+- La arbitrariedad tratada en conjunto con la cuestión federal por inescindible queda en 0, con nota de releer. La lista (74 fallos, y 9 más en 1 solo por la voz del tomo) está en M90.
+- Pidió el script que cruza los acuerdos con el Anuario (H309).
 - La orden de fusionar el PR queda pendiente.
 
 ### H308 — Estado final
