@@ -367,6 +367,19 @@ versión del parser y la fuente en la primera línea.
 `casos_sjconsulta.csv` del cache. Con las dos fuentes da el mismo κ y las mismas cuentas, con un fallo menos en la tabla
 (5.244 contra 5.245), una página que en el cache tomaba la marca del grupo de sumarios sin análisis.
 
+### `cruce_anuario_acuerdos.py` *(H309)*
+Totales de la tabla de acuerdos contra los de la Oficina de Estadísticas, en 2024, 2025 y los primeros semestres de 2025 y
+2026. Siete medidas: fechas de acuerdo, fallos, decisiones, casos, inadmisibles, previsionales e inconstitucionalidad.
+
+- Escribe `output/validacion/cruce_anuario_acuerdos.csv`, con las dos cantidades, la diferencia y el archivo de la Oficina.
+- Frena si la fila que busca en un archivo de la Oficina no aparece justo una vez. Un informe nuevo se suma en `PERIODOS` y
+  `FUENTES`.
+- Lo que el cruce no dice está en el encabezado del script y en el CODEBOOK §9.4.
+
+```powershell
+python scripts\validacion\cruce_anuario_acuerdos.py
+```
+
 ### `sjconsulta_publicada.py` *(H269)*
 Lectura de `output/externos/csjn_sjconsulta_fallos.csv` para los κ: los fallos de SJ (filas `fallo`), los fallos de SJ
 por página (se cuentan solo esas filas, como en el cache; la columna `fallos_sj_misma_pagina` de la tabla cuenta también

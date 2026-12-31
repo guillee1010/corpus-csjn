@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H309 (2026-12-31)
+
+- `scripts/validacion/cruce_anuario_acuerdos.py` 0.1, nuevo, con su test, y `output/validacion/cruce_anuario_acuerdos.csv`: los totales de la tabla de acuerdos contra los de la Oficina de Estadísticas en 2024, 2025 y los primeros semestres de 2025 y 2026. Los fallos difieren en 4 como máximo.
+- `CODEBOOK.md` 24.0→24.1: §9.4 trae el cruce y precisa qué es `hijos`. Los CSV del dataset no cambian.
+
 ## H308 (2026-12-31)
 
 - `csjn_casos_arbitrariedad.csv`, nuevo, el CSV número catorce: si la Corte deja sin efecto o revoca la sentencia por arbitraria (`arbitrariedad`, 1 en 1.302 fallos), dónde está dicho, qué señal lo mostró y la frase (M90, D42). Los otros trece no cambian.
