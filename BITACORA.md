@@ -24402,3 +24402,27 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** nuevo `output/externos/_manifest.csv`, 244 CSV. `_manifest.json` queda como estaba.
 
 **Commits:** 1 más (el sello de los datos externos, con su test, el candado y la documentación).
+
+## H311 — El respaldo muestra el avance (2026-12-31)
+
+**Objetivo:** pedido del operador, que el respaldo tenga un indicador de avance con el tiempo y los MB copiados.
+
+### H311-01 — El avance
+
+- La tarea programada manda la salida al registro y la ventana quedaba en negro. `respaldar.py` 0.4 escribe el avance directo en la consola, así que se ve sin cambiar la tarea. Al registro van solo los resultados, con lo que tardó.
+- Son cuatro etapas, armar el zip, verificarlo, copiarlo a la carpeta de Drive y las descargas nuevas. La subida a la nube la hace después el programa de Drive y el script no la ve.
+- El zip se verifica leyéndolo entero por trozos, para poder mostrar cuánto va. Es el mismo control de CRC que hacía `testzip()`.
+- Probado en el clon con Python 3.14 y la salida redirigida, en Linux. En Windows todavía no se probó.
+
+### H311-02 — Idea descartada
+
+- Se empezó una opción `--instalar`, pedida por el operador, para armar el proyecto en otra computadora desde el respaldo. La descartó porque en una computadora nueva primero hay que bajar el script. No quedó en el código.
+
+### H311 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV del dataset cambia.
+- **Versiones:** `respaldar.py` 0.4. `parser.py` sigue en 57.3.
+- **Deuda:** sin cambios.
+- **Golden y sello:** sin cambios.
+
+**Commits:** 1 (el script con su test, README de `scripts/auxiliares`, CHANGELOG y BITACORA).

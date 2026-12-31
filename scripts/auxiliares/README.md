@@ -43,6 +43,7 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
 
 - `respaldar.py`: copia comprimida diaria del proyecto en otro disco (el trabajo en zip, las
   descargas crudas de sjconsulta en zstd). Pide Python 3.14. `--recuperar` descomprime un archivo.
+  Muestra en la ventana la etapa, el porcentaje, los MB y el tiempo, también en la tarea programada.
 - `descargar_acordadas.py`: baja todas las acordadas del sitio de la CSJN a
   `scripts/diagnostico/acordadas/`, que el `.gitignore` ignora. `--sondear` prueba una página.
 - `descargar_oficina_estadisticas.py`: baja los tableros de Tableau de la Oficina de Estadísticas de la CSJN y
