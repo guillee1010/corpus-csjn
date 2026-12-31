@@ -295,6 +295,11 @@ Una fila por fallo y cuestión: qué se vota, quiénes deciden, quiénes se apar
 cinco fallos con `division_por_cuestiones` = 1 y dos parecidos con 0 (332_p1671 y 331_p2745). La fórmula "escindir el conjunto decisorio"
 está en tres y cita como antecedentes Fallos 319:3085, 322:1100 y 324:1411, anteriores al corpus.
 
+### `output/validacion/votos_280_un_agravio.csv` *(dato curado, H307)*
+Los votos de hasta 300 palabras que rechazan un agravio por el art. 280 y deciden los demás, una fila por juez, 26 en 20 fallos (B228).
+`rechaza_por_280`, `decide`, `fundamento` y `resuelve`, leídos en `texto_voto`. No son del tipo B. `test_votos_280.py` avisa si aparece
+uno que no está en la tabla. Correrlo al sumar un tomo.
+
 ### `output/validacion/lectura_b198_h244.csv` *(dato curado, H244)*
 Las 24 filas de clase `parcial` del candado M68 por juez (header de disidencia parcial contra firma sin "parcial", o al revés),
 leídas en el tomo. Por fila: header y su línea, calificador de la firma y su línea (base 0), `posicion_publicada`, quién tiene
