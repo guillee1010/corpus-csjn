@@ -13,6 +13,12 @@ solo se dice qué hace y cuándo se usa. Se corren desde la raíz del repositori
 - `normalizar_fin_de_linea.py`: deja con fin de línea Unix los archivos del disco que el
   repositorio guarda así (H237, M70). Sin `--convertir` solo lee.
 
+## Datos externos
+
+- `sellar_externos.py`: sella los CSV de `output/externos/` en `output/externos/_manifest.csv` (H310, D43).
+  Se corre después de bajar o rehacer una de esas tablas, y muestra qué cambió. Con `--verify` es el candado
+  `externos` de `correr_candados.py`.
+
 ## Documentación y deuda
 
 - `actualizar_codebook.py`: recalcula las cifras tabulares del CODEBOOK desde los CSV canónicos

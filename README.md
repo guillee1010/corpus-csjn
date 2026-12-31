@@ -290,6 +290,7 @@ corpus-csjn/
 │   │   └── tabla_resoluciones_csjn.py ← arma output/externos/resoluciones/ (tabla y años)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
 │   │   ├── descargar_acordadas.py · medir_acordadas.py · convertir_acordadas.py ← bajan las acordadas (csjn.gov.ar), miden los PDF y los pasan a .md, en una carpeta local
+│   │   ├── sellar_externos.py         ← sello de los CSV de output/externos/, separado del sello del dataset; --verify compara
 │   │   ├── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
@@ -320,7 +321,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   │   └── csjn_casos_arbitrariedad.csv ← fallos que aplican la doctrina de la arbitrariedad (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863; en resoluciones/, las resoluciones administrativas desde 1996
+│   ├── externos/                      ← lo que codifica SJ, con sello propio (_manifest.csv): por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863; en resoluciones/, las resoluciones administrativas desde 1996
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales

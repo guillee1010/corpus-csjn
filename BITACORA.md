@@ -24388,3 +24388,17 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** golden sin cambios. `_manifest.json` re-sellado con `--regolden`, 78 artefactos, schema 7.
 
 **Commits:** 1 (el generador del sello, el sello, el armado del paquete de Dataverse, el test y la documentación).
+
+### H310-03 — Los datos externos (D43)
+
+- El operador preguntó por qué no se sellan los CSV de sjconsulta y de estadísticas. Se le contestó que no intervienen en el dataset y que un segundo sello no hacía falta. Objetó que se sacan con scripts del proyecto y se usan, y tenía razón. Los κ, el cruce con las estadísticas y las aplicaciones de consulta se apoyan en ellos, y nada avisaba si cambiaban, salvo las columnas que usan los κ y los números del cruce.
+- `sellar_externos.py` sella los 244 CSV de `output/externos/` en un archivo aparte. Los textos `.md` de las acordadas no entran.
+- El sello parte de los archivos como están hoy en el repositorio. No prueba que sean iguales a los del sitio de origen.
+
+### H310 — Estado final, con el sello de los datos externos
+
+- **Versiones:** se suman `sellar_externos.py` 0.1 y `correr_candados.py` 0.16, con 17 candados.
+- **Deuda:** nueva decisión D43.
+- **Golden y sello:** nuevo `output/externos/_manifest.csv`, 244 CSV. `_manifest.json` queda como estaba.
+
+**Commits:** 1 más (el sello de los datos externos, con su test, el candado y la documentación).
