@@ -86,9 +86,9 @@ def _rutas_por_seccion(arbol: Path) -> dict:
 def test_sin_marcas_sella_y_verifica(sellado):
     rutas = _rutas_por_seccion(sellado)
     assert {k: len(v) for k, v in rutas.items()} == {
-        "corpus": 46, "vocabularios": 8, "inputs": 4, "outputs": 13}
+        "corpus": 46, "vocabularios": 8, "inputs": 4, "outputs": 14}
     v = _generador(sellado, "--verify")
-    assert v.returncode == 0 and "[CLEAN] 76 artefactos" in v.stdout, v.stdout
+    assert v.returncode == 0 and "[CLEAN] 77 artefactos" in v.stdout, v.stdout
 
 
 @pytest.mark.parametrize("seccion", ["corpus", "vocabularios", "inputs", "outputs"])

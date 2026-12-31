@@ -14,7 +14,7 @@ Fuera de este control queda el κ contra la codificación manual (kappa_resultad
 Uso, desde la raíz del repo:  python scripts/validacion/kappas_vigentes.py
 Sale con 0 si todos corresponden y con 1 si alguno hay que recalcularlo.
 """
-__version__ = "0.2"  # H269: los κ que leen la tabla publicada de sjconsulta (kappa_sjconsulta, kappa_sjconsulta_posiciones, kappa_disposicion_via_sj, kappa_inconstitucionalidad) suman a su huella las columnas de esa tabla que usan, y los comandos para recalcularlos ya no piden el cache // 0.1 H274
+__version__ = "0.3"  # H308 (M90): kappa_arbitrariedad.csv // 0.2 H269: los κ que leen la tabla publicada de sjconsulta (kappa_sjconsulta, kappa_sjconsulta_posiciones, kappa_disposicion_via_sj, kappa_inconstitucionalidad) suman a su huella las columnas de esa tabla que usan, y los comandos para recalcularlos ya no piden el cache // 0.1 H274
 import csv, hashlib, json, sys
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -40,6 +40,10 @@ KAPPAS = {
                                         ("_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv", ["valor_regla"]),
                                         (SJ, ["tipo_registro", "inconstitucional"])],
                                        "kappa_inconstitucionalidad.py"),
+    "kappa_arbitrariedad.csv": ([(CASOS, ["tipo_entrada", "tipo_cuestion_federal"]),
+                                 ("output/parser/csjn_casos_arbitrariedad.csv", ["arbitrariedad", "arb_senal"]),
+                                 (SJ, ["tipo_registro", "sentencia_arbitraria"])],
+                                "kappa_arbitrariedad.py"),
     "kappa_via_sjconsulta.csv": ([(CASOS, ["tipo_entrada", "is_originaria"]), (RECURSOS, ["via_recurso", "es_queja", "via_fuente"]),
                                   ("output/externos/csjn_casos_sjconsulta.csv", ["competencia_sj", "recurso_tipo_sj"])],
                                  "kappa_via_sjconsulta.py"),

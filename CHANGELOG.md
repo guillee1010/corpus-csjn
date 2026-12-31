@@ -2,6 +2,13 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H308 (2026-12-31)
+
+- `csjn_casos_arbitrariedad.csv`, nuevo, el CSV número catorce: si la Corte deja sin efecto o revoca la sentencia por arbitraria (`arbitrariedad`, 1 en 1.302 fallos), dónde está dicho, qué señal lo mostró y la frase (M90, D42). Los otros trece no cambian.
+- `derivar_arbitrariedad.py` 1.0, nuevo, con su test. `correr_pipeline.py` 1.10→1.11, `generar_manifiesto.py` 1.18→1.19 (77 artefactos), `check_regresion.py` 2.5→2.6 y `correr_candados.py` 0.14→0.15 lo suman.
+- `scripts/validacion/kappa_arbitrariedad.py` 0.1 y `output/validacion/kappa_arbitrariedad.csv`, nuevos: κ 0,792 contra la marca de la Secretaría. `kappas_vigentes.py` 0.2→0.3.
+- `CODEBOOK.md` 23.0→24.0.
+
 ## H307 (2026-12-30)
 
 - `parser.py` 57.2→57.3: el tipo de voto B (rechazo por el art. 280) lee la cita aunque el tomo corte la palabra y pide que la parte resolutiva no admita nada, y su límite pasa de 250 a 300 palabras (B227). En `csjn_casos_votos.csv` cambia `tipo_voto_sep` en 52 filas de 38 fallos. Entran a B 35, salen 17 y B pasa de 837 a 855. `fragmenta_ratio` y los otros doce CSV no cambian.

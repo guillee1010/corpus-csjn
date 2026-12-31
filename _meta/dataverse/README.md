@@ -20,9 +20,9 @@ The full variable dictionary, coded values, validation and known limitations are
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
 | `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |
-| `scripts/pipeline/` | 18 | The pipeline code. |
+| `scripts/pipeline/` | 20 | The pipeline code. |
 
-### The thirteen CSV files
+### The fourteen CSV files
 
 | File | Rows | Unit |
 |---|---|---|
@@ -30,6 +30,7 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos_recursos.csv` | 5,894 | Case: disposition, merit review, admissibility and its cause, appeal type, party winning, remand. **Use this layer for outcomes.** |
 | `csjn_casos_dictamen.csv` | 5,894 | Case: how the ruling uses the opinion of the Procuración (*dictamen*). |
 | `csjn_casos_inconstitucionalidad.csv` | 157 | Ruling: only those in which the Court declares a norm unconstitutional or affirms the declaration. Where the ruling says so, whose norm it is, what kind of norm it is and the sentence. |
+| `csjn_casos_arbitrariedad.csv` | 5,894 | Case: whether the Court sets the decision aside as arbitrary (*doctrina de la arbitrariedad*), where the ruling says so and the sentence. |
 | `csjn_casos_votos.csv` | 28,169 | Justice × case: position and separate-opinion text. A vote signed by several justices repeats its text in each signer's row; `voto_firmantes` identifies the vote. |
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
@@ -56,6 +57,7 @@ The main validation is a census against the Court's own summaries database (sjco
 | Appeal type | 3,836 | 96.5% | **0.933** |
 | Original jurisdiction | 5,086 | 99.4% | **0.971** |
 | Norm declared unconstitutional | 5,244 | 99.4% | **0.898** |
+| Decision set aside as arbitrary | 5,075 | 92.4% | **0.792** |
 
 The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,484 rulings and differs in 8. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,534 of 1,791 (85.7%); from 2022 to 2026, 722 of 806 (89.6%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v57.0 from `csjn_sjconsulta_fallos.csv`, one of the companion files below, so anyone can repeat them (CODEBOOK §9.1). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.778, the latter not reportable). Details in CODEBOOK §9.
 
@@ -77,7 +79,7 @@ merito = fallos[fallos.es_revision_fondo == "si"]
 
 ## Reproducing the dataset
 
-These steps rebuild the thirteen CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
+These steps rebuild the fourteen CSV files of `output/parser/` from the `corpus/*.md` files and check that they come out byte-for-byte identical to the published ones. They were tested on Linux with Python 3.13.18 and pandas 3.1.2, on the package exactly as published. The whole chain takes about two minutes.
 
 Download the whole dataset keeping its folder structure, with the CSV files in **original format** (Harvard Dataverse converts CSV files to its tabular format on upload). Run every command from the root folder of the dataset, which is the folder that contains `corpus/`, `scripts/`, `output/` and `dataverse/`. Run them in the order given. Each command is a single line. If your interpreter is called `python3`, use that name instead of `python`.
 
@@ -145,7 +147,7 @@ python scripts/pipeline/derivar_materia.py --input output/parser/csjn_casos.csv 
 python scripts/pipeline/derivar_recursos.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --epilogo output/parser/csjn_casos_epilogo.csv --out output/parser/csjn_casos_recursos.csv
 ```
 
-**Step 11. Dictamen and unconstitutionality.** Both use the recourse file from step 10.
+**Step 11. Dictamen, unconstitutionality and arbitrariness.** They use the recourse file from step 10. The third also uses the *dictamen* file, so it goes last.
 
 ```
 python scripts/pipeline/derivar_dictamen.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --output output/parser/csjn_casos_dictamen.csv
@@ -155,15 +157,19 @@ python scripts/pipeline/derivar_dictamen.py --casos output/parser/csjn_casos.csv
 python scripts/pipeline/derivar_inconstitucionalidad.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --output output/parser/csjn_casos_inconstitucionalidad.csv
 ```
 
-**Step 12. Check.** Computes the SHA-256 of the thirteen rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
+```
+python scripts/pipeline/derivar_arbitrariedad.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --dictamen output/parser/csjn_casos_dictamen.csv --voces output/parser/csjn_casos_voces.csv --output output/parser/csjn_casos_arbitrariedad.csv
+```
+
+**Step 12. Check.** Computes the SHA-256 of the fourteen rebuilt CSV files and compares it with the one recorded in the published seal (`output/parser/_manifest.json`).
 
 ```
 python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('SAME     ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DIFFERENT',k) for k,v in sorted(m.items())]"
 ```
 
-It must print thirteen lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
+It must print fourteen lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 76 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the two tables of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the thirteen CSV files.
+**Step 13. Full verification.** It compares the 77 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the two tables of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the fourteen CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify

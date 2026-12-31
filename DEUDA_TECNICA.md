@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 134 archivos en `deuda/` (73 abiertas, 8 diseñadas, 34 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 136 archivos en `deuda/` (74 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -160,7 +160,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (83)
+### El resto, por componente (85)
 
 #### parser (43)
 
@@ -210,7 +210,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
 
-#### derivers (10)
+#### derivers (11)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -224,6 +224,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M59](deuda/M59.md) | `extraer_normas` como etapa canónica: sidecar caso × norma × ámbito (el hecho separado de su interpretación) | parcial |  | sin medir |  |  |
 | [M60](deuda/M60.md) | `csjn_analisis`: reescritura contra el schema vigente, post-madurez del pipeline | diferida |  | sin medir |  |  |
 | [M61](deuda/M61.md) | Digesto Jurídico Argentino (ley 26.939) como PRIOR externo del índice de normas + `priorizar_normas.py` | abierta |  | sin medir |  |  |
+| [M90](deuda/M90.md) | Arbitrariedad de sentencia aplicada por la Corte | parcial | `arbitrariedad`, `arb_fuente`, `arb_senal`, `arb_frase` | 1.302 fallos con la doctrina aplicada; κ 0,792 contra la marca de la Secretaría (5.075 fallos) (v57.3, H308) |  |  |
 
 #### catalogo (4)
 
@@ -249,10 +250,11 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | parcial |  | 3 scripts; la copia que se publica ya sale limpia (H262) |  |  |
 | [M85](deuda/M85.md) | El candado de documentación no ve un archivo de validación generado con un parser anterior | abierta |  | 4 archivos de output/validacion con 43 cifras citadas; 2 sin versión del parser en el archivo (v47.3, H244-22) |  |  |
 
-#### orquestador (4)
+#### orquestador (5)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
+| [B229](deuda/B229.md) | La verificación del sello no ve un archivo canónico nuevo | abierta |  | 1 caso visto, csjn_casos_arbitrariedad.csv en H308 (v57.3, H308) |  |  |
 | [M24](deuda/M24.md) | `check_regresion` general: runner que englobe el harness del parser + el resto de checks deterministas | diferida |  | sin medir |  |  |
 | [M30](deuda/M30.md) | Centralizar resolución de paths + orquestador de re-corrida downstream | abierta, sin verificar desde H153 |  | sin medir |  |  |
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
@@ -290,7 +292,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (25)
+### Códigos y nombres que ahora están dentro de otra deuda (26)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -311,6 +313,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | colector de firma sin breaks de epílogo | [B160](deuda/B160.md) |
 | csjn_analisis_v4 | [M60](deuda/M60.md) |
 | declarationUncon | [M87](deuda/M87.md) |
+| doctrina de la arbitrariedad | [M90](deuda/M90.md) |
 | extractor epílogo — sin_zona en cierre por firma | [M29](deuda/M29.md) |
 | Frente B | [M80](deuda/M80.md) |
 | Frente B — materia | [M80](deuda/M80.md) |

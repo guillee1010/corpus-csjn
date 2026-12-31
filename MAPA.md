@@ -47,6 +47,7 @@ derivar_materia.py   [casos, textos, normas, voces, vocabularios*] → csjn_caso
 derivar_recursos.py  [casos, textos] + clasif.(lib) → csjn_casos_recursos.csv
 derivar_dictamen.py  [casos, textos, recursos]     → csjn_casos_dictamen.csv (M81, H250)
 derivar_inconstitucionalidad.py [casos, textos, recursos, localización, corpus, lecturas*] → csjn_casos_inconstitucionalidad.csv (M87, H258)
+derivar_arbitrariedad.py [casos, textos, recursos, dictamen, voces] → csjn_casos_arbitrariedad.csv (M90, H308)
 
 ⚠ parser_editorial.py  [catalogo]                  → (sin salida propia; librería, ver nota abajo)
 
@@ -75,13 +76,14 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 4. `parser.py`                  — localizados + mapa + corpus → los 5 CSV del parser
 5. `extraer_epilogos.py`        — casos + zonas → `csjn_casos_epilogo.csv`
 6. derivers (todos dependen de `parser.py`; desde H209 **materia depende además
-   de extraer_normas** y, desde H250, **dictamen e inconstitucionalidad de recursos** — el resto son independientes entre sí):
+   de extraer_normas** y, desde H250, **dictamen e inconstitucionalidad de recursos**, y desde H308 **arbitrariedad de recursos, dictamen y voces** — el resto son independientes entre sí):
    - `derivar_partes.py`    — casos + epilogo → `csjn_casos_partes.csv`
    - `extraer_normas.py`    — casos + textos + votos → `csjn_casos_normas.csv` (M59)
    - `derivar_materia.py`   — casos + textos + **normas** + **voces** → `csjn_casos_materia.csv`
    - `derivar_recursos.py`  — casos + textos → `csjn_casos_recursos.csv`
    - `derivar_dictamen.py`  — casos + textos + **recursos** → `csjn_casos_dictamen.csv` (M81)
    - `derivar_inconstitucionalidad.py` — casos + textos + **recursos** + localizados + corpus → `csjn_casos_inconstitucionalidad.csv` (M87)
+   - `derivar_arbitrariedad.py` — casos + textos + **recursos** + **dictamen** + **voces** → `csjn_casos_arbitrariedad.csv` (M90)
 7. `generar_manifiesto.py`      — relee todo y sella `_manifest.json` (último paso)
 
 `parser_editorial.py` → ver nota ⚠.
@@ -91,32 +93,32 @@ generar_manifiesto.py  [lee toda la cadena]        → _manifest.json   (sella, 
 ## Cómo correr la cadena
 
 Desde H179 la cadena canónica se corre con el **orquestador**
-`scripts/pipeline/correr_pipeline.py` (M42; v1.10 desde H276), que implementa
+`scripts/pipeline/correr_pipeline.py` (M42; v1.11 desde H308), que implementa
 este grafo:
 
 ```powershell
 python scripts\pipeline\correr_pipeline.py --plan            # dry-run: secuencia exacta, nada se ejecuta
 python scripts\pipeline\correr_pipeline.py                   # cadena completa, una sola vez: parser → derivers → gate (compara lo producido con el golden) → verificación del manifest (no sella)
-python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → voces → materia → recursos → dictamen)
+python scripts\pipeline\correr_pipeline.py --solo-derivers   # sin parser (epilogos → partes → normas → voces → materia → recursos → dictamen → inconstitucionalidad → arbitrariedad)
 python scripts\pipeline\correr_pipeline.py --consciente      # post-fix: tolera [FAIL], muestra el diff y FRENA
-python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (trece CSV) + assert + re-sello; no vuelve a correr la cadena si nada cambió desde la última corrida completa
+python scripts\pipeline\correr_pipeline.py --regolden        # tras adjudicar: congela golden (catorce CSV) + assert + re-sello; no vuelve a correr la cadena si nada cambió desde la última corrida completa
 ```
 
 Gates automáticos: fail-fast por etapa · versiones en pre-flight (pin opcional
 `--esperar "parser=24.0,..."`) · frescura post-etapa · **gate de regresión**
-(`scripts/tests/check_regresion.py` v2.5: compara los trece CSV contra el golden. Corrido suelto,
-corre antes el parser y los ocho derivers en una carpeta temporal, con los mismos comandos del
+(`scripts/tests/check_regresion.py` v2.6: compara los catorce CSV contra el golden. Corrido suelto,
+corre antes el parser y los nueve derivers en una carpeta temporal, con los mismos comandos del
 orquestador. Desde H265 el orquestador, que acaba de correr la cadena, le pasa `output/parser/`
 con `--carpeta` y la cadena no corre dos veces; en `--solo-derivers` sí la corre aparte, porque
 el parser no se corrió; un cambio en un deriver, un clasificador o un vocabulario de materia frena igual
 que un cambio del parser; si cambia un encabezado, las columnas que ya existían se comparan
 celda por celda y las nuevas se informan aparte) · assert **golden == producción**
-(sha256, los trece CSV: 5 del parser y 8 de los derivers) en toda corrida · verificación del manifest en toda corrida
+(sha256, los catorce CSV: 5 del parser y 9 de los derivers) en toda corrida · verificación del manifest en toda corrida
 (desde v1.3, H237, la corrida normal y `--solo-derivers` no sellan: si el disco no coincide
 con el sello frenan con código 4 y el manifest queda intacto; sella `--regolden`) ·
 **huella de la última corrida completa** (H265): la corrida completa guarda en
 `output/_tmp_corrida_cadena/` (local, ignorada por git) la huella sha256 de lo que lee la cadena
-y el sha256 de los trece CSV que produjo; `--regolden` congela `output/parser/` sin correr la
+y el sha256 de los catorce CSV que produjo; `--regolden` congela `output/parser/` sin correr la
 cadena solo si las dos cosas siguen iguales, y si no la corre y dice qué cambió
 (`--forzar-cadena` la corre siempre) ·
 **candado de documentación** (`scripts/tests/check_documentacion.py`, H231), siempre
@@ -129,11 +131,11 @@ siempre, así los cinco CSV salen iguales byte por byte. `--procesos N` fija la 
 `--procesos 1` los procesa uno detrás del otro, como antes, para comparar. El orquestador y
 `check_regresion.py` lo corren con la cantidad por defecto.
 
-**Los derivers a la vez** (H276, `correr_pipeline.py` v1.10, `check_regresion.py` v2.5): cada
+**Los derivers a la vez** (desde H276; hoy `correr_pipeline.py` v1.11, `check_regresion.py` v2.6): cada
 deriver arranca apenas terminaron los que escriben lo que lee, así los que no dependen entre sí
 corren a la vez (epílogos, normas y voces; después partes, materia y recursos; dictamen e
-inconstitucionalidad al final). Las dependencias salen de los comandos de `etapas_cadena()`, no
-de una lista aparte. Cada deriver escribe solo su CSV, así los trece salen iguales. Lo que imprime
+inconstitucionalidad, y arbitrariedad al final). Las dependencias salen de los comandos de `etapas_cadena()`, no
+de una lista aparte. Cada deriver escribe solo su CSV, así los catorce salen iguales. Lo que imprime
 cada uno sale entero cuando termina. `--derivers-de-a-uno` los corre uno detrás del otro, como antes.
 
 **Los fallos repartidos dentro de cada deriver** (H278): `derivar_recursos`, `derivar_dictamen`,
@@ -146,8 +148,8 @@ los lee uno detrás del otro, como antes.
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.18) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 76 trae fin de línea de
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.19) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 77 trae fin de línea de
 Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
@@ -178,6 +180,7 @@ tomos nuevos reales (leyendo las CLIs de esas etapas, hoy no leídas).
 | `derivar_recursos.py` | `csjn_casos.csv`, `csjn_casos_textos.csv` + clasificadores | `csjn_casos_recursos.csv` | etapa |
 | `derivar_dictamen.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv` | `csjn_casos_dictamen.csv` | etapa (M81, H250) |
 | `derivar_inconstitucionalidad.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv`, `fallos_localizados.csv`, `corpus/*.md`, `_meta/inconstitucionalidad/` (2 tablas) | `csjn_casos_inconstitucionalidad.csv` | etapa (M87, H258) |
+| `derivar_arbitrariedad.py` | `csjn_casos.csv`, `csjn_casos_textos.csv`, `csjn_casos_recursos.csv`, `csjn_casos_dictamen.csv`, `csjn_casos_voces.csv` | `csjn_casos_arbitrariedad.csv` | etapa (M90, H308) |
 | `parser_editorial.py` | `catalogo.csv` | — (librería; el CSV `csjn_editorial_indice_partes.csv` fue eliminado, M35) | librería del parser |
 | `generar_manifiesto.py` | toda la cadena | `_manifest.json` | sello |
 
