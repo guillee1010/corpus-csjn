@@ -45,6 +45,8 @@ Modos:
               sale con código 3. El candado solo lee: no convierte nada.
   --verify    re-hashea corpus+vocabularios+inputs+outputs y los compara contra el
               manifiesto; sale con código != 0 si algo no coincide (red de integridad).
+              Desde la 1.20 falla también si el código declara un archivo que no está
+              en el sello, o si el sello tiene uno que el código ya no declara (B229).
               Si un archivo que no coincide trae fin de línea de Windows, lo dice.
 
 Por qué el candado: el sello es el sha256 de los bytes de cada archivo, y el
@@ -71,7 +73,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "1.19"  # H308: suma derivar_arbitrariedad.py y csjn_casos_arbitrariedad.csv (M90). 1.18: H259: suma lecturas_tipo_de_norma.csv. 1.17: H258: suma derivar_inconstitucionalidad.py, csjn_casos_inconstitucionalidad.csv y la sección tablas_lecturas (M87). 1.16: H251: suma vocab_originarias.csv (D33). 1.15: H250: suma vocab_terminos.csv (M80). 1.14: H250: suma extraer_voces.py, csjn_casos_voces.csv y vocab_voces.csv (M86). 1.13: H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
+__version__ = "1.20"  # H310 (B229): --verify falla también si la lista de archivos del sello no es la que declara el código; suma catalogo_suplemento_editorial.csv (sección tablas_catalogo) y la versión de comunes.py. 1.19: H308: suma derivar_arbitrariedad.py y csjn_casos_arbitrariedad.csv (M90). 1.18: H259: suma lecturas_tipo_de_norma.csv. 1.17: H258: suma derivar_inconstitucionalidad.py, csjn_casos_inconstitucionalidad.csv y la sección tablas_lecturas (M87). 1.16: H251: suma vocab_originarias.csv (D33). 1.15: H250: suma vocab_terminos.csv (M80). 1.14: H250: suma extraer_voces.py, csjn_casos_voces.csv y vocab_voces.csv (M86). 1.13: H250: suma derivar_dictamen.py y csjn_casos_dictamen.csv (M81). 1.12: H244-22: sección tablas_jueces con las tablas de _meta/jueces/ que lee el parser (jueces_csjn, is_full_bench_vacio y correcciones_posiciones, B198). Cambian lo que sale del parser y hasta ahora solo las cubría el golden. Formato del manifest 4→5. // 1.11 H244-13: _manifest.json se escribe con fin de línea Unix también en Windows (write_text sin newline lo escribía con CRLF). Mismo contenido. // 1.10 H237 (M70): candado de fin de línea. Antes de sellar revisa los archivos que se sellan (corpus, vocabularios, intermedios y los diez CSV); si alguno trae CRLF no sella, lo nombra y sale con código 3. --verify avisa cuando un archivo que no coincide trae CRLF. Solo lee. Formato del manifest sin cambios (4); la huella sigue siendo el sha256 del archivo. // 1.9 H209 (M59 paso 1): +extraer_normas.py a la capa B; +csjn_casos_normas.csv a OUTPUTS (9->10 canonicos). // 1.8 H167 (M35): -csjn_editorial_indice_partes.csv (fósil) de OUTPUTS, 10->9 canónicos
 
 # csjn_casos.csv tiene campos de texto grandes (considerando_text). Subimos el
 # límite de campo de csv a un valor amplio pero seguro en Windows (sys.maxsize
@@ -86,9 +88,10 @@ CORPUS_DIR = REPO_ROOT / "corpus"
 VOCAB_DIR  = REPO_ROOT / "_meta" / "vocab_materia"
 JUECES_DIR = REPO_ROOT / "_meta" / "jueces"
 LECTURAS_DIR = REPO_ROOT / "_meta" / "inconstitucionalidad"
+CATALOGO_META_DIR = REPO_ROOT / "_meta"
 MANIFEST_PATH = OUTPUT_DIR / "parser" / "_manifest.json"
 
-SCHEMA_VERSION = 6  # H258: + tablas_lecturas. 5: H244-22: + tablas_jueces
+SCHEMA_VERSION = 7  # H310: + tablas_catalogo. 6: H258: + tablas_lecturas. 5: H244-22: + tablas_jueces
 
 # ── Capa B: scripts del pipeline, en orden de la cadena ──────────────────────
 PIPELINE_SCRIPTS = [
@@ -113,6 +116,7 @@ PIPELINE_SCRIPTS = [
     "clasificador_via.py",
     "clasificador_admision.py",
     "clasificador_causa.py",
+    "comunes.py",            # H310: unir_cortes, que importan el parser, dos derivers y dos clasificadores
 ]
 
 # ── Capa C: artefactos del pipeline. (ruta relativa a output/, generador) ────
@@ -178,6 +182,20 @@ TABLAS_LECTURAS = [
     "lecturas_tipo_de_norma.csv",   # H259
 ]
 
+# ── Capa C'''': suplemento que lee construir_catalogo.py (H310) ─────────────
+# Sin generador: fallos que el índice del tomo omite, leídos en el tomo (H189).
+TABLAS_CATALOGO = [
+    "catalogo_suplemento_editorial.csv",
+]
+
+# sección del manifiesto -> (carpeta, archivos), en el orden del manifiesto
+AUTORADAS = {
+    "vocabularios":    (VOCAB_DIR, VOCABULARIOS),
+    "tablas_jueces":   (JUECES_DIR, TABLAS_JUECES),
+    "tablas_lecturas": (LECTURAS_DIR, TABLAS_LECTURAS),
+    "tablas_catalogo": (CATALOGO_META_DIR, TABLAS_CATALOGO),
+}
+
 # CSV del que se derivan los archivos crudos del corpus (columna source_file).
 CASOS_CSV = OUTPUT_DIR / "parser" / "csjn_casos.csv"
 
@@ -209,9 +227,7 @@ def archivos_que_se_sellan() -> list[tuple[str, Path]]:
     """(sección del manifiesto, ruta) de cada archivo que entra al sello, en el
     orden del manifiesto. Misma derivación que construir_manifiesto()."""
     return ([("corpus", CORPUS_DIR / n) for n in fuentes_corpus()]
-            + [("vocabularios", VOCAB_DIR / n) for n in VOCABULARIOS]
-            + [("tablas_jueces", JUECES_DIR / n) for n in TABLAS_JUECES]
-            + [("tablas_lecturas", LECTURAS_DIR / n) for n in TABLAS_LECTURAS]
+            + [(clave, carpeta / n) for clave, (carpeta, nombres) in AUTORADAS.items() for n in nombres]
             + [("inputs", OUTPUT_DIR / p) for p, _ in INPUTS]
             + [("outputs", OUTPUT_DIR / p) for p, _ in OUTPUTS])
 
@@ -355,30 +371,15 @@ def entradas_corpus() -> dict:
     return _seccion_autorada(files)
 
 
-def entradas_vocabularios() -> dict:
-    files = dict(entrada_artefacto(VOCAB_DIR / nombre, None)
-                 for nombre in VOCABULARIOS)
-    return _seccion_autorada(files)
-
-
-def entradas_tablas_jueces() -> dict:
-    files = dict(entrada_artefacto(JUECES_DIR / nombre, None)
-                 for nombre in TABLAS_JUECES)
-    return _seccion_autorada(files)
-
-
-def entradas_tablas_lecturas() -> dict:
-    files = dict(entrada_artefacto(LECTURAS_DIR / nombre, None)
-                 for nombre in TABLAS_LECTURAS)
-    return _seccion_autorada(files)
+def entradas_autoradas(clave: str) -> dict:
+    """Sección de una lista fija de archivos sin generador (ver AUTORADAS)."""
+    carpeta, nombres = AUTORADAS[clave]
+    return _seccion_autorada(dict(entrada_artefacto(carpeta / n, None) for n in nombres))
 
 
 # ── Construcción / escritura / verificación ──────────────────────────────────
 def construir_manifiesto() -> dict:
     corpus       = entradas_corpus()
-    vocabularios = entradas_vocabularios()
-    tablas_jueces = entradas_tablas_jueces()
-    tablas_lecturas = entradas_tablas_lecturas()
     inputs       = dict(entrada_artefacto(OUTPUT_DIR / p, g) for p, g in INPUTS)
     outputs      = dict(entrada_artefacto(OUTPUT_DIR / p, g) for p, g in OUTPUTS)
     return {
@@ -388,9 +389,7 @@ def construir_manifiesto() -> dict:
         "git": info_git(),
         "pipeline_scripts": versiones_pipeline(),
         "corpus": corpus,
-        "vocabularios": vocabularios,
-        "tablas_jueces": tablas_jueces,
-        "tablas_lecturas": tablas_lecturas,
+        **{clave: entradas_autoradas(clave) for clave in AUTORADAS},
         "inputs": inputs,
         "outputs": outputs,
     }
@@ -400,7 +399,7 @@ def escribir(m: dict) -> None:
     MANIFEST_PATH.write_text(
         json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"[OK] {MANIFEST_PATH}")
-    for clave in ("corpus", "vocabularios", "tablas_jueces", "tablas_lecturas"):
+    for clave in ("corpus", *AUTORADAS):
         s = m[clave]
         print(f"  -- {clave} --   {s['n_files']} archivos   digest {s['digest'][:12]}…")
     for seccion in ("inputs", "outputs"):
@@ -442,17 +441,27 @@ def _verificar_seccion_digest(seccion: dict, etiqueta: str) -> list[str]:
     return problemas
 
 
+def diferencias_de_lista(g: dict) -> list[str]:
+    """B229 (H310). Compara qué archivos están en el sello con los que declara el
+    código. Sin esto, un archivo nuevo sin sellar daba [CLEAN]."""
+    if not CASOS_CSV.exists():
+        return []   # sin csjn_casos.csv no se sabe qué tomos son; su falta ya se informa
+    declarados = {(s, p.relative_to(REPO_ROOT).as_posix()) for s, p in archivos_que_se_sellan()}
+    sellados = {(s, i["path"]) for s in ("corpus", *AUTORADAS) for i in g.get(s, {}).get("files", {}).values()}
+    sellados |= {(s, i["path"]) for s in ("inputs", "outputs") for i in g.get(s, {}).values()}
+    return ([f"{ruta}: el código lo declara ({s}) y no está en el sello" for s, ruta in sorted(declarados - sellados)]
+            + [f"{ruta}: está en el sello ({s}) y el código no lo declara" for s, ruta in sorted(sellados - declarados)])
+
+
 def verificar() -> int:
     if not MANIFEST_PATH.exists():
         print(f"[ERROR] no existe {MANIFEST_PATH}; corré sin --verify primero.")
         return 2
     g = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    problemas, n = [], 0
+    problemas, n = diferencias_de_lista(g), 0
 
     # secciones autoradas: corpus + vocabularios (hash por archivo + digest único)
-    for clave in ("corpus", "vocabularios", "tablas_jueces", "tablas_lecturas"):
-        if clave not in g:
-            problemas.append(f"el manifiesto no tiene la sección {clave} (anterior a 1.17): re-sellar"); continue
+    for clave in ("corpus", *AUTORADAS):
         seccion = g.get(clave, {})
         n += len(seccion.get("files", {}))
         problemas += _verificar_seccion_digest(seccion, clave)

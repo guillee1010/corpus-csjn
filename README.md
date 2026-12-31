@@ -128,9 +128,9 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 - **Zonas de texto:** 138.120
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.174
-- **Manifiesto:** `_manifest.json` sella 77 artefactos `[CLEAN]` (sello H308 sobre el dataset de parser v57.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 78 artefactos `[CLEAN]` (sello H310 sobre el dataset de parser v57.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `57.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.2` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.2` · derivar_arbitrariedad `1.0` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.19` · correr_pipeline `1.11`.
+Versiones de la cadena: parser `57.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.2` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.2` · derivar_arbitrariedad `1.0` · clasificador_disposicion `1.22` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.20` · correr_pipeline `1.11`.
 
 ### Validación
 
@@ -263,7 +263,7 @@ corpus-csjn/
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.10, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
 │   │   ├── comunes.py                 ← unión de palabras cortadas, κ de Cohen e intervalo de Wilson, una sola versión de cada uno (v1.0, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.19)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.20)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ, desde la tabla publicada
@@ -290,6 +290,7 @@ corpus-csjn/
 │   │   └── tabla_resoluciones_csjn.py ← arma output/externos/resoluciones/ (tabla y años)
 │   ├── auxiliares/                    ← herramientas de mantenimiento (tablero de la deuda, paquete de Dataverse)
 │   │   ├── descargar_acordadas.py · medir_acordadas.py · convertir_acordadas.py ← bajan las acordadas (csjn.gov.ar), miden los PDF y los pasan a .md, en una carpeta local
+│   │   ├── sellar_externos.py         ← sello de los CSV de output/externos/, separado del sello del dataset; --verify compara
 │   │   ├── normalizar_fin_de_linea.py ← pasa a fin de línea Unix los archivos del disco que quedaron con el de Windows
 │   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
@@ -320,7 +321,7 @@ corpus-csjn/
 │   │   ├── csjn_casos_inconstitucionalidad.csv ← normas declaradas inconstitucionales (deriver)
 │   │   └── csjn_casos_arbitrariedad.csv ← fallos que aplican la doctrina de la arbitrariedad (deriver)
 │   ├── validacion/                    ← resultados de κ, adjudicaciones y superficies
-│   ├── externos/                      ← lo que codifica SJ, fuera del sello: por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863; en resoluciones/, las resoluciones administrativas desde 1996
+│   ├── externos/                      ← lo que codifica SJ, con sello propio (_manifest.csv): por fallo del corpus, la tabla de SJ desde 2006 y todos los fallos de cada acuerdo desde 2015; en oficina_estadisticas/, los tableros de la Oficina de Estadísticas; en acordadas/, las acordadas de la Corte desde 1863; en resoluciones/, las resoluciones administrativas desde 1996
 │   ├── mapa/mapa_paginas.csv          ← mapa de páginas por tomo
 │   ├── localizacion/fallos_localizados.csv ← localización de fallos
 │   └── catalogo/                      ← catálogo + lookup de aparatos editoriales
@@ -454,7 +455,7 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 Tiene que imprimir catorce renglones y los catorce tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 13. Verificación completa.** Compara contra el sello los 77 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, las dos tablas de lecturas de `_meta/inconstitucionalidad/`, los cuatro archivos intermedios de los pasos 2 a 4 y los catorce CSV.
+**Paso 13. Verificación completa.** Compara contra el sello los 78 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, las dos tablas de lecturas de `_meta/inconstitucionalidad/`, el suplemento del catálogo, los cuatro archivos intermedios de los pasos 2 a 4 y los catorce CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify

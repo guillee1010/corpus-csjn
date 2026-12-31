@@ -19,9 +19,9 @@ el sello de hashes / filas / versión-de-generador de la última corrida vive en
 | `csjn_casos_dictamen.csv` | 5.894 | Uso del dictamen (deriver): `dictamen_dispositivo`, `uso_dictamen`, `resultado_vs_dictamen` |
 | `csjn_casos_inconstitucionalidad.csv` | 157 | Solo los fallos en que la Corte declara o confirma la inconstitucionalidad de una norma (deriver): `inconstitucionalidad`, `inconst_fuente`, `inconst_nivel`, `inconst_norma`, `inconst_frase` |
 | `csjn_casos_arbitrariedad.csv` | 5.894 | Si la Corte deja sin efecto la sentencia por arbitraria (deriver): `arbitrariedad`, `arb_fuente`, `arb_senal`, `arb_frase` |
-| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (77 artefactos) |
+| `_manifest.json` | — | Sello de provenance: hashes, filas y versión de cada generador (78 artefactos) |
 
-## Cómo se producen (`_manifest.json`, schema v6)
+## Cómo se producen (`_manifest.json`, schema v7)
 
 ```
 corpus/ (46 vols, 329–349 excl. 335–336)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_candado_fin_de_linea.py — H237 (M70)
+test_candado_fin_de_linea.py — H237 (M70), H310 (B229)
 
 El generador del sello (generar_manifiesto.py) se niega a sellar si alguno de
 los archivos que sella trae fin de línea de Windows (CRLF). Este test arma una
@@ -13,7 +13,8 @@ comprueba:
      código 3, nombra el archivo y deja el manifiesto como estaba;
   3. el candado no modifica ningún archivo;
   4. --verify avisa cuando el archivo que no coincide trae fin de línea de Windows;
-  5. el conteo de CRLF no se pierde el par partido entre dos bloques de lectura.
+  5. (H310) --verify falla si el código declara un archivo que no está en el sello, y al revés;
+  6. el conteo de CRLF no se pierde el par partido entre dos bloques de lectura.
 
 La copia se normaliza a fin de línea Unix al armarla, así el resultado no
 depende de cómo estén los archivos en el disco donde corre el test.
@@ -88,7 +89,7 @@ def test_sin_marcas_sella_y_verifica(sellado):
     assert {k: len(v) for k, v in rutas.items()} == {
         "corpus": 46, "vocabularios": 8, "inputs": 4, "outputs": 14}
     v = _generador(sellado, "--verify")
-    assert v.returncode == 0 and "[CLEAN] 77 artefactos" in v.stdout, v.stdout
+    assert v.returncode == 0 and "[CLEAN] 78 artefactos" in v.stdout, v.stdout
 
 
 @pytest.mark.parametrize("seccion", ["corpus", "vocabularios", "inputs", "outputs"])
@@ -142,6 +143,30 @@ def test_verify_avisa_el_fin_de_linea_de_windows(sellado):
         assert linea and "fin de línea de Windows" in linea[0], r.stdout
     finally:
         victima.write_bytes(original)
+
+
+@pytest.mark.parametrize("seccion", ["outputs", "inputs", "corpus", "vocabularios", "tablas_catalogo"])
+def test_verify_ve_un_archivo_sin_sellar_o_de_mas(sellado, seccion):
+    """B229: con un archivo menos, o uno de más, en el sello, --verify falla y lo nombra."""
+    ruta_m = sellado / "output/parser/_manifest.json"
+    original = ruta_m.read_bytes()
+    try:
+        m = json.loads(original)
+        archivos = m[seccion] if seccion in ("inputs", "outputs") else m[seccion]["files"]
+        nombre, info = archivos.popitem()
+        ruta_m.write_text(json.dumps(m), encoding="utf-8")
+        v = _generador(sellado, "--verify")
+        assert v.returncode == 1 and f"{info['path']}: el código lo declara ({seccion}) y no está en el sello" in v.stdout, v.stdout
+        otro = sellado / "corpus" / "de_mas.md"
+        otro.write_bytes(b"x\n")
+        archivos[nombre] = info
+        archivos["de_mas.md"] = {"path": "corpus/de_mas.md", "sha256": _sha(otro)}
+        ruta_m.write_text(json.dumps(m), encoding="utf-8")
+        v = _generador(sellado, "--verify")
+        assert v.returncode == 1 and f"corpus/de_mas.md: está en el sello ({seccion}) y el código no lo declara" in v.stdout, v.stdout
+    finally:
+        ruta_m.write_bytes(original)
+        (sellado / "corpus" / "de_mas.md").unlink(missing_ok=True)
 
 
 def test_la_huella_es_el_sha256_comun_del_archivo(sellado):

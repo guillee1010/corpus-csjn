@@ -24363,3 +24363,42 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** sin cambios.
 
 **Commits:** 1 (el script con su resultado y su test, CODEBOOK 24.1, README, CHANGELOG y BITACORA).
+
+## H310 — El sello avisa si le falta un archivo (2026-12-31)
+
+**Objetivo:** pedido del operador, arreglar lo de los sellos (B229) y ver si se sellan todos los CSV.
+
+### H310-01 — La verificación
+
+- `--verify` compara ahora la lista de archivos del sello con la que declara el código. Un archivo de menos o de más hace fallar la verificación, que lo nombra.
+- `--regolden` se corrió con un archivo declarado y sin sellar, el caso que en H308 había pasado sin aviso. Lo detectó, selló y verificó.
+
+### H310-02 — Qué se sella
+
+- De los 457 CSV del repositorio se sellaban 31, los catorce del dataset y los que la cadena lee para hacerlos. Los demás son datos externos, resultados de validación, documentación, copias del golden y trabajos viejos.
+- Se corrió la cadena entera y las tres etapas iniciales registrando cada archivo que abren. Entre los que cambian el resultado faltaba uno, `_meta/catalogo_suplemento_editorial.csv`, con dos fallos que el índice del tomo omite (333:1966 y 349:43). Entró al sello. Si cambiaba, se notaba igual en `catalogo.csv`, que ya estaba sellado.
+- Las tres etapas iniciales abren también los cuatro `.md` de los tomos 335 y 336. Siguen afuera, porque ningún caso del dataset sale de ellos (D9).
+- `comunes.py` lo importan el parser y varios derivers, y su versión no figuraba en el sello. Ahora figura.
+
+### H310 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV del dataset cambia.
+- **Versiones:** `generar_manifiesto.py` 1.20, `preparar_bundle_dataverse.py` 0.10. `CODEBOOK.md` 24.2. `parser.py` sigue en 57.3.
+- **Deuda:** B229 cerrada.
+- **Golden y sello:** golden sin cambios. `_manifest.json` re-sellado con `--regolden`, 78 artefactos, schema 7.
+
+**Commits:** 1 (el generador del sello, el sello, el armado del paquete de Dataverse, el test y la documentación).
+
+### H310-03 — Los datos externos (D43)
+
+- El operador preguntó por qué no se sellan los CSV de sjconsulta y de estadísticas. Se le contestó que no intervienen en el dataset y que un segundo sello no hacía falta. Objetó que se sacan con scripts del proyecto y se usan, y tenía razón. Los κ, el cruce con las estadísticas y las aplicaciones de consulta se apoyan en ellos, y nada avisaba si cambiaban, salvo las columnas que usan los κ y los números del cruce.
+- `sellar_externos.py` sella los 244 CSV de `output/externos/` en un archivo aparte. Los textos `.md` de las acordadas no entran.
+- El sello parte de los archivos como están hoy en el repositorio. No prueba que sean iguales a los del sitio de origen.
+
+### H310 — Estado final, con el sello de los datos externos
+
+- **Versiones:** se suman `sellar_externos.py` 0.1 y `correr_candados.py` 0.16, con 17 candados.
+- **Deuda:** nueva decisión D43.
+- **Golden y sello:** nuevo `output/externos/_manifest.csv`, 244 CSV. `_manifest.json` queda como estaba.
+
+**Commits:** 1 más (el sello de los datos externos, con su test, el candado y la documentación).

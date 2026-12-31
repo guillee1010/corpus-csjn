@@ -14,12 +14,12 @@ The full variable dictionary, coded values, validation and known limitations are
 | Folder | Files | What it is |
 |---|---|---|
 | `dataverse/` | 4 | This README, the CODEBOOK, `MAPA.md` (pipeline dependency graph and run order) and `requirements.txt` (Python dependencies). |
-| `output/parser/` | 13 | **The dataset.** Twelve CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
+| `output/parser/` | 15 | **The dataset.** Fourteen CSV files and `_manifest.json`, which seals each file's SHA-256, row count and generator version. |
 | `output/externos/` | 7 | What the Court's Secretaría de Jurisprudencia codes (sjconsulta), outside the seal: for each ruling of the corpus, its table of rulings from 2006 on and from 1863 to 2005, and every ruling of each agreement date from 2015 on (CODEBOOK §9.2 to §9.4). |
-| `output/validacion/` | 10 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
+| `output/validacion/` | 12 | Reliability results cited in CODEBOOK §9 and §11 (κ tables, confusion matrices, read adjudications of disagreements). |
 | `corpus/` | 46 | Source text of the volumes (OCR-digitized markdown), needed to reproduce the pipeline. |
 | `output/mapa/`, `output/catalogo/`, `output/localizacion/` | 4 | Pipeline inputs built from the volumes (page map, case catalog, localization table). |
-| `_meta/` | 8 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, subject-matter vocabularies). |
+| `_meta/` | 14 | Reference tables used by the pipeline (justices and their periods in office, rulings left out of `is_full_bench`, catalog errata, readings on unconstitutionality, subject-matter vocabularies). |
 | `scripts/pipeline/` | 20 | The pipeline code. |
 
 ### The fourteen CSV files
@@ -169,7 +169,7 @@ python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',e
 
 It must print fourteen lines, all of them starting with `SAME`. If any line says `DIFFERENT`, the run did not reproduce the dataset.
 
-**Step 13. Full verification.** It compares the 77 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the two tables of readings in `_meta/inconstitucionalidad/`, the four intermediate files of steps 2 to 4 and the fourteen CSV files.
+**Step 13. Full verification.** It compares the 78 sealed files with the seal. They are the 46 `corpus/*.md` files, the eight vocabularies, the three tables in `_meta/jueces/` that the parser reads, the two tables of readings in `_meta/inconstitucionalidad/`, the catalog errata (`_meta/catalogo_suplemento_editorial.csv`), the four intermediate files of steps 2 to 4 and the fourteen CSV files.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
