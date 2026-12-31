@@ -240,6 +240,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - VIS002 — Tipificación de epílogo como span propio en auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
 - VIS003 — Soporte de rango en --pagina de auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
 - M75 — Los cuatro `test_*.py` de `scripts/tests` no cargan — CERRADO H272 · cierre H272 · DEUDA_CERRADA.md
+- B229 — La verificación del sello no ve un archivo canónico nuevo — CERRADO H310 · cierre H310 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -5331,6 +5332,44 @@ Ninguno registrado.
 **H268.** Hoy hay otros doce archivos `test_*.py` que sí cargan y pasan, y GitHub los corre en cada PR (`.github/workflows/controles.yml`). Los cuatro de esta deuda quedan afuera de esa corrida por su nombre. Al arreglarlos o borrarlos (D20) hay que sacar sus renglones del flujo.
 
 **H272 (28/12/2026, D20 opción a).** Medido con la ruta corregida: `test_detectar_paginas.py` pasaba 31 de 31; `test_construir_catalogo.py` fallaba 2 de 19 porque esperaba `pagina_fin` = página del siguiente menos uno, como decía la docstring, cuando el código y el catálogo publicado dan la página donde empieza el siguiente (6.129 de 6.129); `test_cruzar_catalogo_y_mapa.py` fallaba 7 de 8 porque `cruzar()` sumó el argumento `mapa_por_archivo` y los estados `ok_cortado_en_indice` y `ok_pg_fin_redirigida`; `test_clasificador.py` importaba `csjnv11`, que ya no existe (la función está en `parser.py`). Arreglo: las cuatro rutas apuntan a `scripts/pipeline`; las dos pruebas del catálogo esperan la página del siguiente; las del cruce se reescribieron contra lo que hace hoy (10 pruebas, dos nuevas para los dos estados); el clasificador importa de `parser.py` y suma una prueba de pytest con sus ocho ejemplos. Ninguna etapa cambia. Toda la carpeta `scripts/tests` pasa junta con pytest.
+
+### B229 — La verificación del sello no ve un archivo canónico nuevo — CERRADO H310
+
+Cerrada en H310 con `generar_tablero_deuda.py cerrar`. Motivo: la verificación compara también la lista de archivos del sello
+
+Encabezado del archivo `deuda/B229.md` al cierre:
+
+- codigo: B229
+- titulo: "La verificación del sello no ve un archivo canónico nuevo"
+- estado: abierta
+- componente: orquestador
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "1 caso visto, csjn_casos_arbitrariedad.csv en H308"
+- magnitud_parser: v57.3
+- magnitud_sesion: H308
+- sesiones: [H308]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+Ninguno registrado.
+
+#### Entrada
+
+##### B229 — La verificación del sello no ve un archivo canónico nuevo
+
+**Componente:** `generar_manifiesto.py --verify` y `correr_pipeline.py --regolden`.
+**Origen:** H308, al sumar el CSV número catorce.
+
+**Qué pasa.** `--verify` compara los archivos que están en `_manifest.json`. Si el código declara uno más (`OUTPUTS`), no lo echa de menos y da CLEAN. `--regolden` vuelve a sellar solo cuando `--verify` encuentra diferencias, así que termina bien sin sellar el archivo nuevo. En H308 dio "76 artefactos coinciden" con 77 declarados. Se selló corriendo `generar_manifiesto.py` a mano.
+
+**Resuelto en H310.** `generar_manifiesto.py` 1.20 compara la lista de archivos del sello con la que declara el código y falla, con el nombre, si falta o sobra uno. `--regolden` se corrió con un archivo declarado y sin sellar. Lo detectó, selló y verificó 78. Se revisó además si algún otro archivo había quedado afuera, registrando todo lo que abre la cadena. Faltaba `_meta/catalogo_suplemento_editorial.csv`, que lee `construir_catalogo.py`, y entró al sello.
+
+**Arreglo que se había propuesto en H308.** Que `--verify` compare también la lista de `archivos_que_se_sellan()` con la del manifiesto y falle si falta o sobra alguno.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

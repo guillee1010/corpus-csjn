@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 136 archivos en `deuda/` (74 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 135 archivos en `deuda/` (73 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -160,7 +160,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (85)
+### El resto, por componente (84)
 
 #### parser (43)
 
@@ -250,11 +250,10 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M84](deuda/M84.md) | Los scripts públicos de sjconsulta guardan datos de funcionarios en el cache local | parcial |  | 3 scripts; la copia que se publica ya sale limpia (H262) |  |  |
 | [M85](deuda/M85.md) | El candado de documentación no ve un archivo de validación generado con un parser anterior | abierta |  | 4 archivos de output/validacion con 43 cifras citadas; 2 sin versión del parser en el archivo (v47.3, H244-22) |  |  |
 
-#### orquestador (5)
+#### orquestador (4)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
-| [B229](deuda/B229.md) | La verificación del sello no ve un archivo canónico nuevo | abierta |  | 1 caso visto, csjn_casos_arbitrariedad.csv en H308 (v57.3, H308) |  |  |
 | [M24](deuda/M24.md) | `check_regresion` general: runner que englobe el harness del parser + el resto de checks deterministas | diferida |  | sin medir |  |  |
 | [M30](deuda/M30.md) | Centralizar resolución de paths + orquestador de re-corrida downstream | abierta, sin verificar desde H153 |  | sin medir |  |  |
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |

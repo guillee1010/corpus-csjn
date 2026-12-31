@@ -148,9 +148,10 @@ los lee uno detrás del otro, como antes.
 el orquestador muestra una ALERTA con la lista al inicio y al final de la corrida y
 sigue. Ya no frena; `--ignorar-corpus-drift` quedó sin efecto.
 
-**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.19) guarda el sha256 de los
-bytes de cada archivo y se niega a sellar (código 3) si alguno de los 77 trae fin de línea de
-Windows; nombra el archivo y no convierte nada. Todas las etapas escriben con fin de línea Unix
+**Sello y fin de línea** (H237, M70): `generar_manifiesto.py` (v1.20) guarda el sha256 de los
+bytes de cada archivo y se niega a sellar (código 3) si alguno de los 78 trae fin de línea de
+Windows; nombra el archivo y no convierte nada. `--verify` falla también si
+la lista de archivos del sello no es la que declara el código (H310, B229). Todas las etapas escriben con fin de línea Unix
 en cualquier sistema. Para dejar un disco igual al repositorio está
 `scripts/auxiliares/normalizar_fin_de_linea.py` (sin `--convertir` solo lee).
 

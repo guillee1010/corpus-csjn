@@ -1,9 +1,9 @@
 {
-  "schema_version": 6,
-  "manifest_generator_version": "1.19",
-  "generated_at": "2026-12-31T04:47:47.494990+00:00",
+  "schema_version": 7,
+  "manifest_generator_version": "1.20",
+  "generated_at": "2026-12-31T05:44:01.088608+00:00",
   "git": {
-    "commit": "4217999507eedb7659cc9a9d9c00309151267bfa",
+    "commit": "687680c20cdf3125f5624bd8e8a8c60748b0df94",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -24,7 +24,8 @@
     "clasificador_disposicion.py": "1.22",
     "clasificador_via.py": "0.3",
     "clasificador_admision.py": "0.4",
-    "clasificador_causa.py": "0.10"
+    "clasificador_causa.py": "0.10",
+    "comunes.py": "1.1"
   },
   "corpus": {
     "n_files": 46,
@@ -355,6 +356,18 @@
         "sha256": "51d467e728805877dda1297593738ca127d7c6ef5837639d7d02034cb8ef53ce",
         "n_rows": 34,
         "n_bytes": 2413
+      }
+    }
+  },
+  "tablas_catalogo": {
+    "n_files": 1,
+    "digest": "2ef67d2d189385815dbf1955a7df72c8a5ddee1a2cb1b3e6b6b9369ab25ea3c6",
+    "files": {
+      "catalogo_suplemento_editorial.csv": {
+        "path": "_meta/catalogo_suplemento_editorial.csv",
+        "sha256": "0cdaa13106f72690609ee2c0b0c826e21d5886eefc401e426fc0364ce1a60d91",
+        "n_rows": 2,
+        "n_bytes": 746
       }
     }
   },

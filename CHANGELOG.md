@@ -2,6 +2,12 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H310 (2026-12-31)
+
+- `generar_manifiesto.py` 1.19→1.20 (B229, cerrada): `--verify` falla también si el código declara un archivo que no está en el sello, o al revés. El sello suma `_meta/catalogo_suplemento_editorial.csv` (sección `tablas_catalogo`, schema 7) y la versión de `comunes.py`. Pasa de 77 a 78 artefactos. Los catorce CSV no cambian.
+- `preparar_bundle_dataverse.py` 0.9→0.10 conoce la sección nueva. `_meta/dataverse/README.md`: corregida la cantidad de archivos de tres carpetas.
+- `CODEBOOK.md` 24.1→24.2: §12 dice qué archivos cubre el sello.
+
 ## H309 (2026-12-31)
 
 - `scripts/validacion/cruce_anuario_acuerdos.py` 0.1, nuevo, con su test, y `output/validacion/cruce_anuario_acuerdos.csv`: los totales de la tabla de acuerdos contra los de la Oficina de Estadísticas en 2024, 2025 y los primeros semestres de 2025 y 2026. Los fallos difieren en 4 como máximo.
