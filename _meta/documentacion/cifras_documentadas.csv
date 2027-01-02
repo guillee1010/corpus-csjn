@@ -83,7 +83,7 @@ C29,CODEBOOK.md,within a ruling**: ,universo,votos_distintos,,2,,,,,
 C30,CODEBOOK.md,within a ruling**: ,no_verificable,,,3,,,,,requiere contar firmantes por voto
 C31,CODEBOOK.md,Null for unclassified cases (,conteo,materia,(vacio),,,casos,,,"conteo sobre el archivo completo, como las tablas de §8"
 C32,CODEBOOK.md,*caseDisposition*). Distribution across ,universo,casos,,,,,,,
-C33,CODEBOOK.md,Retained for reproducibility only. Distribution across ,universo,casos,,,,,,,
+C33,CODEBOOK.md,`abstracto`). Distribution across ,universo,casos,,,,,,,
 C34,CODEBOOK.md,not yet reportable** for this axis (κ = ,fila_archivo,output/validacion/kappa_resultados_parte.csv,variable=reenvia,,kappa,, on a provisional gold,,H250: §8 y §9 con el κ del archivo de resultados
 C35,CODEBOOK.md,Counts as of parser v57.4 (,no_verificable,,,1,,,,,cifra histórica (filas de votos en parser v44.0)
 C36,CODEBOOK.md,every row with a separate-vote text (,universo,votos_con_texto,,1,,,,,
@@ -229,3 +229,10 @@ C112,CODEBOOK.md,"whose heading is written by SJ too, it is ",fila_archivo,outpu
 C113,CODEBOOK.md,(`arbitrariedad` or `mixto`) has ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=tipo_cuestion_federal,,kappa,,,,H308
 D38,_meta/dataverse/README.md,| Decision set aside as arbitrary | ,fila_archivo,output/validacion/kappa_arbitrariedad.csv,eje=regla,,"n,acuerdo,kappa",,,,H308
 D39,_meta/dataverse/README.md,| `csjn_casos_arbitrariedad.csv` | ,universo,casos,,,,,,,H308
+C114,CODEBOOK.md,"The classifiers read it. In ",conteo,outcome,procedente|desierto|improcedente|desestima|mal_concedido|inadmisible_280|caducidad|inadmisible|inadmisible_acordada_4|abstracto,1,,,,,H316
+C115,CODEBOOK.md,"The classifiers read it. In ",universo,fallos,,2,,,,,H316
+C116,CODEBOOK.md,"enters the admissibility rule (",conteo,outcome,procedente,1,,,,,H316
+C117,CODEBOOK.md,"enters the admissibility rule (",conteo,outcome,desierto|improcedente|desestima|mal_concedido|inadmisible_280|caducidad|inadmisible|inadmisible_acordada_4,2,,,,,H316
+C118,CODEBOOK.md,"enters the admissibility rule (",conteo,outcome,abstracto,3,,,,,H316
+R78,README.md,`_manifest.json` sella ,sello,output/parser/_manifest.json,,,,,,,H316
+R79,README.md,Tiene que imprimir `[CLEAN] ,sello,output/parser/_manifest.json,,,,,,,H316
