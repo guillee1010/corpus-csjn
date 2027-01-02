@@ -202,6 +202,12 @@ def test_el_orden_de_los_criterios_y_donde_van_las_notas(app, base, primeros):
     assert any("blob/main/CODEBOOK.md" in m.value for m in app.sidebar.markdown)
     assert not any("Faltan 2012" in c.value for c in app.sidebar.caption)
     assert sum("Faltan 2012" in c.value for c in app.caption) == 1
+    assert not any("arranca en 2006" in c.value for c in app.caption)   # eso vale solo en Votos
+
+
+def test_votos_sigue_diciendo_donde_arranca_el_periodo(app):
+    app.run()
+    assert any("Por eso el período arranca en 2006." in c.value for c in app.sidebar.caption)
 
 
 def test_un_filtro_sin_filas_no_da_error(app):

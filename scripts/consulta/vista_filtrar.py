@@ -54,7 +54,7 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
     sb.caption("Un criterio sin elegir no filtra. Al lado de cada valor está la cantidad de "
                f"{unidad.lower()} de la base entera.")
     sb.markdown(AVISO_VALORES)
-    sb.markdown(f"Qué significa cada columna y cada valor está en el [CODEBOOK]({ex.GITHUB}/CODEBOOK.md).")
+    sb.markdown(f"Qué significa cada columna y cada valor está en el [CODEBOOK]({ex.GITHUB}/CODEBOOK.md), en inglés.")
     # En la base por juez van primero el juez y su voto, en la barra y en la tabla.
     del_caso = fi.criterios("caso")
     propios = [x for x in fi.criterios(base) if x not in del_caso]

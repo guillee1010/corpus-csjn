@@ -24677,3 +24677,6 @@ Medida en copia local, con las otras pestañas abiertas antes. Streamlit garanti
 - Una línea enlaza el CODEBOOK para saber qué significa cada columna y cada valor. Antes se comprobó que todos los valores de los criterios figuran ahí.
 - La nota de los años anteriores a 2006 y de 2012 y 2013 pasa de la barra lateral a debajo del gráfico.
 - **Versiones:** `app.py` 0.14, `vista_filtrar.py` 0.2.
+- La oración “Por eso el período arranca en 2006.” se saca solo de Filtrar y descargar, porque ahí los años anteriores están en el recorte. En Votos queda.
+- La línea del CODEBOOK dice que está en inglés.
+- **Deuda:** nueva M95, repetir una búsqueda con una dirección. Sin implementar.

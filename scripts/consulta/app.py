@@ -265,9 +265,10 @@ def _que_cuenta(st, para, texto):
         st.markdown(texto)
 
 
-AVISO_ANIOS = ("Faltan 2012 y 2013, porque los tomos 335 y 336 están fuera del corpus (sus "
-               "firmas son imagen). Los años anteriores a 2006 son fallos cuya fecha leída es la "
-               "de un precedente transcripto. Por eso el período arranca en 2006.")
+AVISO_FALTAN = ("Faltan 2012 y 2013, porque los tomos 335 y 336 están fuera del corpus (sus "
+                "firmas son imagen). Los años anteriores a 2006 son fallos cuya fecha leída es la "
+                "de un precedente transcripto.")
+AVISO_ANIOS = AVISO_FALTAN + " Por eso el período arranca en 2006."   # solo Votos recorta el período
 
 
 def abrir(ruta):
@@ -340,7 +341,7 @@ def main():
                 pestania_votos(st)
             elif clave == "filtrar":
                 con_deuda = st.cache_data(ttl=3600)(lambda: set(analisis.fallos_con_deuda(**cargar_deuda())))
-                vista_filtrar.mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, AVISO_ANIOS)
+                vista_filtrar.mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, AVISO_FALTAN)
             elif clave == "estadisticas":
                 vista_estadisticas.mostrar(st, abrir)
             else:
