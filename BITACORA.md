@@ -24480,3 +24480,50 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Deuda, golden y sello:** sin cambios.
 
 **Commits:** 1 (el script, el test, CHANGELOG y BITACORA).
+
+## H313 — La parte resolutiva tomada de otro lado (B231, fundida en B105) (2027-01-01)
+
+**Objetivo:** medir B231 (`por_ello_text` tomado de una disidencia o de los considerandos) y, con el resultado a la vista, arreglar lo que se pueda. Esta sesión se registra después de H314 porque terminó después.
+
+### H313-01 — La medición
+
+- Se corrió el parser 57.3 sin modificarlo y se registró, para cada fallo, el renglón del que sale `por_ello_text`, las zonas y la firma que lo cierra. Los CSV salieron iguales a los publicados.
+- Se buscaron en los 5.737 fallos los textos que están después de un título de voto o de la firma del panel, los que los cierra otra firma, los que siguen con considerandos, los que empiezan en minúscula o a mitad de oración, los que no tienen un verbo que decida, los que tienen otra fórmula adentro y los que tienen una decisión justo antes. Se leyeron los que dieron alguna señal, no los 5.737.
+- Resultado: 16 fallos mal tomados, 7 de un voto ajeno y 9 de los considerandos. Además, 3 que pierden lo decidido, unos 23 con un fragmento de la oración anterior y 3 bien tomados pero cortados (B218).
+
+### H313-02 — B231 no era nueva
+
+- Los 7 de los votos son los de B166 (b1)-B, enumerados en H206. De los 9 de los considerandos, 4 estaban en B105 desde H271 (331_p1622, 338_p1216, 343_p1457, 344_p2307). La sesión lo advirtió recién al medir `outcome`, después de haber propuesto el arreglo.
+- B231 se fundió en B105. Lo de los votos quedó anotado en B166.
+
+### H313-03 — La causa y el arreglo
+
+- `_barrer` acepta una fórmula si encuentra una firma en los 40 renglones siguientes. En 22 fallos ninguna la tiene, porque la parte resolutiva es más larga o porque la fórmula no se reconoce, y se quedaba con la primera. En 7 de los 22 la primera era de los considerandos.
+- Descartado: buscar la firma más lejos para todas las fórmulas. Ya con 60 renglones empeora 340_p493.
+- Parser 57.4: si ninguna tiene firma cerca, se queda con la última que decide. Corrige 5 de los 7. En 344_p2307 y 347_p329 la fórmula de cierre no se reconoce.
+- Las tablas de lecturas de inconstitucionalidad guardan qué daba la regla y frenan la cadena si cambia. 343_p1457 sale de las dos. 338_p1216 sale de una y en la otra se actualiza, porque la regla sola no ve la ley 27.145.
+
+### H313-04 — Validación
+
+- El operador pidió chequear antes de arreglar. Corrida la cadena entera en una copia y comparados los catorce CSV por fallo, cambian solo los cinco.
+- Leídos los cinco en el tomo. 338_p1216 y 344_p3636 quedan bien. En 343_p1457 es discutible `recurrente_gana`. En 331_p1622 el texto queda bien y `disposicion` sigue mal. En 329_p4789 `outcome` empeora, de `hace_lugar` a `rechaza`, y `disposicion` sigue bien.
+- κ contra la Secretaría: `disposicion` sigue en 0,936, `es_revision_fondo` 0,946 → 0,947, la regla sola de inconstitucionalidad 0,762 → 0,771, arbitrariedad sin cambios. Ninguno de los cinco está en la muestra codificada por el operador.
+
+### H313-05 — `outcome` tomado de un punto accesorio (B142)
+
+- Medido en los fallos numerados por el caso de 329_p4789. Son 14 de 387, contado ese. En 13 `disposicion` está bien.
+- Al revés, 17 fallos tienen `disposicion = no_fondo` y una parte resolutiva que parece decidir el fondo. Seis ya estaban en B139 y once se anotaron ahí sin adjudicar.
+
+### H313-06 — Decisiones del operador
+
+- Ver la lista antes de tocar nada, y chequear antes de arreglar.
+- Medir `outcome` antes de decidir. Con la medida a la vista y la diferencia entre `outcome` y `disposicion` explicada, dio el OK al arreglo de los cinco y a fundir B231.
+
+### H313 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Normas:** 15.187. **Zonas:** 138.121.
+- **Versiones:** `parser.py` 57.4. `CODEBOOK.md` 25.1.
+- **Deuda:** B231 fundida en B105, que pasa a parcial. Actualizadas B139, B142, B166, B218 y B230.
+- **Golden y sello:** nueve CSV congelados con `--regolden` (`casos`, `textos`, `votos`, `zonas`, `normas`, `materia`, `recursos`, `dictamen`, `inconstitucionalidad`); `_manifest.json` re-sellado, 78 artefactos.
+
+**Commits:** 1 (el parser con sus CSV, golden y sello, las tablas de lecturas, los κ recalculados, el test, CODEBOOK 25.1, README, tablas de documentación, deuda, CHANGELOG y BITACORA).

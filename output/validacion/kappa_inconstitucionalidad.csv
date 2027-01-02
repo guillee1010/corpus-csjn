@@ -1,4 +1,4 @@
-# kappa_inconstitucionalidad v0.5 · parser v57.3 · fuente tabla publicada · boot 2000
+# kappa_inconstitucionalidad v0.5 · parser v57.4 · fuente tabla publicada · boot 2000
 eje,n,acuerdo,kappa,ic95_inf,ic95_sup,ambos,solo_corpus,solo_sj
 con_lecturas,5244,0.9945,0.8982,0.8595,0.9333,132,21,8
-solo_regla,5244,0.9876,0.7623,0.7038,0.8165,108,33,32
+solo_regla,5244,0.9880,0.7712,0.7160,0.8250,110,33,30

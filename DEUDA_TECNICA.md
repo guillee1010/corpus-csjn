@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 136 archivos en `deuda/` (74 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 135 archivos en `deuda/` (72 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,22 +99,22 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (51)
+### Tocan la tesis (50)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B020](deuda/B020.md) | `detectar_fin_real` extiende al fallo siguiente | abierta | `wc_mayoria`, `texto_voto`, `wc_voto`, `n_jueces`, `posiciones` | 116 pares solapados; en 44 el anterior cuenta renglones del siguiente, en 26 se cuentan en los dos (v56.0, H271) |  |  |
 | [B036](deuda/B036.md) | `extraer_textos_votos` incluye el header del voto | abierta | `wc_voto`, `texto_voto` | 3.802 de 3.808 votos con texto empiezan con su encabezado, unas 10 palabras de más por voto (v45.0, H233) | D23 |  |
 | [B104](deuda/B104.md) | Encabezados de página (running-heads) inyectados mid-considerando rompen regex cross-token | abierta | `considerando_text`, `texto_voto`, `wc_voto`, `wc_mayoria` | 620 considerando_text y 574 texto_voto con una palabra partida por un encabezado; encabezados = 1,71 % de wc_mayoria (v56.0, H271) |  |  |
-| [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | abierta | `por_ello_text`, `outcome` | unos 4 por_ello sin dispositivo; 28 que arrancan en mitad de oración (v56.0, H271) |  |  |
+| [B105](deuda/B105.md) | `por_ello` capturado del considerando / feria / oficio en vez del dispositivo | parcial | `por_ello_text`, `outcome`, `disposicion`, `es_revision_fondo`, `is_merit_decision` | 1 fallo sin la decisión y 3 con considerandos de más; 3 que pierden lo decidido y 23 con un fragmento de la oración anterior (57.4, H313) |  |  |
 | [B120](deuda/B120.md) | Merit-recall: precedencia/scope de la cascada pierde fondo en dispositivos mixtos | diseñada, sin verificar desde H123 | `is_merit_decision`, `outcome` | 3 de 3 testigos del n300; banco de 166 casos (H122) |  |  |
 | [B126](deuda/B126.md) | Extractor de firma: nombres partidos por salto de línea se dropean según la posición del `por_ello` | abierta | `posiciones`, `n_jueces`, `voting_pattern` | sin medir |  |  |
 | [B137](deuda/B137.md) | `clasificar_tipo_voto` marca D-por-fallback cuando los matchers A/B/C/E fallan el fraseo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | D asignado por descarte en 63 filas, 56 votos y 50 fallos; 89 votos sin clasificar de 1.500 palabras o más (v45.0, H230) | D12 |  |
 | [B139](deuda/B139.md) | FN de `disposicion()`: verbo de fondo con objeto MATERIAL, y «rechaza la demanda» en sede recursiva (art. 16 in fine ley 48) | diferida | `disposicion`, `es_revision_fondo` | 10 falsos negativos reales del gate, en 5 mecanismos, documentados sin guard (H176) |  |  |
 | [B140](deuda/B140.md) | FP del gate: revoca-FORMAL en abstracto (sin juicio de mérito) y nulidad-de-concesión fuera de la ventana del guard | diferida | `es_revision_fondo` | 1 caso (ADC) como falso positivo conocido (H175) |  |  |
-| [B142](deuda/B142.md) | Sesgo de mérito/outcome en dispositivos MIXTOS: la señal accesoria le gana al verbo dominante en AMBAS capas | abierta | `outcome`, `is_merit_decision`, `es_revision_fondo` | sin medir |  |  |
+| [B142](deuda/B142.md) | Sesgo de mérito/outcome en dispositivos MIXTOS: la señal accesoria le gana al verbo dominante en AMBAS capas | abierta | `outcome`, `is_merit_decision`, `es_revision_fondo` | 14 de los 387 fallos numerados con outcome tomado de un punto accesorio (57.4, H313) |  |  |
 | [B156](deuda/B156.md) | `is_full_bench` no es period-aware (semántica `==5` sobre bancos de 7/9) | en_validacion | `is_full_bench` | v46.1 contra v45.0: cambian 2.697 de 5.732 fallos (1.794 de 0 a 1, 876 de 1 a 0, 27 a vacío) (v46.1, H243) |  |  |
-| [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome` | (b1)-B: 7 casos, 4 con daño (v37.0, H207) |  |  |
+| [B166](deuda/B166.md) | Outcome leído del dispositivo de la DISIDENCIA (mayoría-vs-disidencia): el último performativo del bloque no es el del caso | parcial | `outcome`, `por_ello_text`, `disposicion` | (b1)-B: 7 casos; en 1 queda mal disposicion (57.4, H313) |  |  |
 | [B171](deuda/B171.md) | Tipología de votos Tipo A: `RE_TIPO_A_REMISION_DICTAMEN` subcuenta remisiones al dictamen | abierta | `tipo_voto_sep`, `fragmenta_ratio` | 92 filas en 61 votos candidatos a tipo A no contados; a nivel mayoría, 1.136 fallos por fórmula (v45.0, H230) |  |  |
 | [B179](deuda/B179.md) | Posición expresada dentro del voto común: la firma limpia oculta votos propios y disidencias | parcial | `posiciones` | 119 posiciones en 65 fallos; las disidencias ya cuentan como tales y quedan 41 votos concurrentes publicados como mayoría (v55.1, H257) |  |  |
 | [B186](deuda/B186.md) | Documento ajeno dentro del bloque del caso (acordada anexada, fallo anidado o transcripto) con dispositivo y firma propios | parcial | `n_jueces`, `posiciones` | parser 47.4 y 47.5: 7 fallos anfitriones cortados por la nota (ii) recuperan firma, dispositivo y pie (330_p222 incluido); quedan las acordadas (i), los fallos transcriptos (iii) y 330_p2794 (v47.5, H244-23) |  |  |
@@ -129,7 +129,6 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B227](deuda/B227.md) | Votos que rechazan por el art. 280 quedan sin tipo cuando la cita viene cortada por un guion de fin de renglón | parcial | `tipo_voto_sep` | parser 57.3: entran a B 35 filas de 25 fallos; quedan 5 filas sin leer por la regla (v57.3, H307) |  |  |
 | [B228](deuda/B228.md) | Votos que rechazan un agravio por el art. 280 y deciden los demás: el tipo de voto no tiene dónde decirlo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | al menos 122 filas de 96 votos en 80 fallos; no incluye los que además rechazan todo (v57.3, H307) | D41 |  |
 | [B230](deuda/B230.md) | La demanda decidida en un recurso, y una originaria rechazada por un defecto procesal | abierta | `disposicion`, `es_revision_fondo`, `parte_ganadora` | 6 de los 12 fallos no originarios con hace_lugar_demanda o rechaza_demanda, y 338_p927 (57.3, H312) |  |  |
-| [B231](deuda/B231.md) | Parte resolutiva tomada de una disidencia o de los considerandos | abierta | `por_ello_text`, `disposicion` | 2 fallos vistos por casualidad; sin medir en el corpus (57.3, H312) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | muestra fresca n380 (parser 55.1): gate 0,910, disposición 0,932, reenvía 0,915; gold n300: gate 0,813 fuera de muestra (55.1, H264) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | parcial | `disposicion`, `reenvia`, `parte_ganadora` | muestra fresca n380: gate 0,910, disposición 0,932, reenvía 0,915, parte ganadora 0,982 (55.1, H264) |  |  |
@@ -292,7 +291,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M18](deuda/M18.md) | Capa de anotación LLM para distinciones semánticas finas (futuro) | diferida |  | sin medir |  |  |
 | [M56](deuda/M56.md) | Overlay curado en `_meta` para casos patológicos (overrides de valor y de frontera) | diferida |  | sin medir |  |  |
 
-### Códigos y nombres que ahora están dentro de otra deuda (26)
+### Códigos y nombres que ahora están dentro de otra deuda (27)
 
 Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 
@@ -305,6 +304,7 @@ Una deuda que se fundió en otra, o un nombre viejo sin código, se busca acá.
 | B062 | [B189](deuda/B189.md) |
 | B157 | [B186](deuda/B186.md) |
 | B205 | [B189](deuda/B189.md) |
+| B231 | [B105](deuda/B105.md) |
 | M28 | [HM-01](deuda/HM-01.md) |
 | VIS004 | [B104](deuda/B104.md) |
 | calidad parse_parte — prefijo rol + inversión nombre | [M29](deuda/M29.md) |

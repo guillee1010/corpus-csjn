@@ -6,6 +6,15 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 
 - `correr_candados.py` 0.16→0.17: el renglón de avance se reescribe en su lugar aunque la ventana cambie de tamaño mientras corre. `scripts/tests/test_avance_candados.py`, nuevo. Ningún CSV cambia.
 
+## H313 (2027-01-01)
+
+- `parser.py` 57.3→57.4 (B105): cuando la parte resolutiva tiene más de 40 renglones, `por_ello_text` empieza en la última fórmula que decide y no en la primera. Cambia en 5 fallos: 329_p4789, 331_p1622, 338_p1216, 343_p1457 y 344_p3636. Ningún otro fallo cambia en ninguno de los catorce CSV.
+- `csjn_casos_recursos.csv`: 338_p1216 y 343_p1457 pasan de `no_fondo` a `revoca`, con fondo, `recurrente_gana` y `admite`. 331_p1622 pasa a `no_revision_procesal`, que sigue mal. `es_revision_fondo` e `is_merit_decision` van de 3.057 a 3.059.
+- `csjn_casos.csv`: `outcome` cambia en 3 fallos. En 329_p4789 empeora, de `hace_lugar` a `rechaza` (B142); su `disposicion` sigue bien. `csjn_casos_normas.csv` suma 13 filas (15.187) y `csjn_casos_zonas.csv`, una (138.121). Cambian también `textos`, `votos`, `materia`, `dictamen` e `inconstitucionalidad`.
+- `lecturas_inconstitucionalidad.csv`: salen las filas de 338_p1216 y 343_p1457, que la regla ya lee. `lecturas_tipo_de_norma.csv`: sale 343_p1457 y se actualiza 338_p1216.
+- κ contra la Secretaría: `es_revision_fondo` 0,946→0,947; la regla sola de inconstitucionalidad, 0,762→0,771.
+- `scripts/tests/test_parte_resolutiva_larga.py`, nuevo. `CODEBOOK.md` 25.0→25.1.
+
 ## H312 (2027-01-01)
 
 - `csjn_casos_recursos.csv`: **cambian los valores de dos columnas.** En `disposicion`, `hace_lugar_demanda` (116) y `rechaza_demanda` (80) reemplazan a `no_revision_demanda` (B221, cerrada; D45). En `parte_ganadora`, las originarias que deciden el fondo dicen `actor_gana` (114) o `actor_pierde` (55).

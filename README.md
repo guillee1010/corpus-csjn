@@ -121,16 +121,16 @@ El objetivo metodológico es producir el equivalente argentino del [Supreme Cour
 
 ## Estado actual
 
-- **Versión del parser:** v57.3
+- **Versión del parser:** v57.4
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
-- **Zonas de texto:** 138.120
+- **Zonas de texto:** 138.121
 - **Zonas editoriales:** 152
-- **Normas citadas:** 15.174
-- **Manifiesto:** `_manifest.json` sella 78 artefactos `[CLEAN]` (sello H310 sobre el dataset de parser v57.3; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Normas citadas:** 15.187
+- **Manifiesto:** `_manifest.json` sella 78 artefactos `[CLEAN]` (sello H313 sobre el dataset de parser v57.4; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `57.3` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.20` · correr_pipeline `1.11`.
+Versiones de la cadena: parser `57.4` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.20` · correr_pipeline `1.11`.
 
 ### Validación
 
@@ -140,7 +140,7 @@ La validación principal es un censo contra la base de sumarios de la Secretarí
 |---|---|---|---|
 | Posición de cada juez | 10.359 posiciones en 2.492 fallos | 99,7 % | **0,987** |
 | Posición de cada juez, modo estricto | 10.367 posiciones | 99,6 % | **0,985** |
-| Mérito (fondo / no fondo) | 2.999 | 97,6 % | **0,946** |
+| Mérito (fondo / no fondo) | 2.999 | 97,7 % | **0,947** |
 | Disposición | 3.140 | 95,3 % | **0,936** |
 | Queja | 4.914 | 94,6 % | **0,891** |
 | Vía del recurso | 3.836 | 96,5 % | **0,933** |
@@ -156,18 +156,18 @@ Tras el cierre de M39 (paso 3, H178), `is_merit_decision` se deriva del gate del
 
 Las cifras de esta sección y las de admisibilidad, vía y queja, materia y partes se cuentan sobre las 5.894 entradas, fallos y sumarios. Los 157 sumarios llevan `0`, `sin_marcador`, `no_aplica` o vacío en estas variables (M78), así que sobre los 5.737 fallos los porcentajes son otros.
 
-`is_merit_decision = 1`: **3.057** (51,9 %) · `= 0`: 2.837 (48,1 %), idéntico a `es_revision_fondo = si`: 3.057.
+`is_merit_decision = 1`: **3.059** (51,9 %) · `= 0`: 2.835 (48,1 %), idéntico a `es_revision_fondo = si`: 3.059.
 `is_originaria = 1`: **780** (13,2 %).
 
 ### Disposición (`disposicion`), eje de mérito canónico
 
 Derivado por `derivar_recursos` / `clasificador_disposicion`. Distribución sobre los 5.894 casos (12 valores). `hace_lugar_demanda` y `rechaza_demanda` son los fallos en que la Corte resuelve ella misma la demanda, casi siempre en competencia originaria:
 
-`no_fondo` 1.702 · `deja_sin_efecto` 1.390 · `revoca` 942 · `no_revision_competencia` 612 · `confirma` 554 · `no_revision_procesal` 392 · `hace_lugar_demanda` 116 · `rechaza_demanda` 80 · `nulidad` 49 · `nulidad_concesion` 43 · `grant_remand_implicito` 10 · `modifica` 4.
+`no_fondo` 1.699 · `deja_sin_efecto` 1.390 · `revoca` 944 · `no_revision_competencia` 612 · `confirma` 554 · `no_revision_procesal` 393 · `hace_lugar_demanda` 116 · `rechaza_demanda` 80 · `nulidad` 49 · `nulidad_concesion` 43 · `grant_remand_implicito` 10 · `modifica` 4.
 
 ### Admisibilidad y gatekeeping
 
-`admisibilidad`: `admite` 3.006 (51,0 %) · `sin_marcador` 1.282 (21,8 %) · `inadmite` 831 (14,1 %) · `no_aplica` 775 (13,1 %).
+`admisibilidad`: `admite` 3.008 (51,0 %) · `sin_marcador` 1.280 (21,7 %) · `inadmite` 831 (14,1 %) · `no_aplica` 775 (13,1 %).
 
 `causa_inadmisibilidad` separa el **gate** (por qué la Corte no entra al fondo) de la **acción** (`disposicion`). Vocabulario controlado, anclado al recurso efectivamente decidido. Distribución (28 valores):
 
@@ -218,7 +218,7 @@ Es una regla y se equivoca. Contra la marca de la Secretaría de Jurisprudencia 
 
 `outcome` es el campo plano heredado, **congelado como legacy** tras el refactor M26 (los ejes canónicos son `disposicion` + `admisibilidad` + `causa_inadmisibilidad`). Se conserva por continuidad. Distribución (22 valores):
 
-`hace_lugar` 1421 · `competencia` 958 · `desestima` 822 · `procedente` 772 · `confirma` 359 · `otro` 305 · `revoca` 369 · `rechaza` 285 · `abstracto` 119 · `deja_sin_efecto` 91 · `nulidad` 44 · `mal_concedido` 42 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 0 · `caducidad` 17 · `desierto` 12 · `desistimiento` 10 · `cautelar` 6 · `inadmisible_acordada_4` 4.
+`hace_lugar` 1420 · `competencia` 958 · `desestima` 822 · `procedente` 772 · `confirma` 359 · `otro` 303 · `revoca` 371 · `rechaza` 286 · `abstracto` 119 · `deja_sin_efecto` 91 · `nulidad` 44 · `mal_concedido` 42 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 0 · `caducidad` 17 · `desierto` 12 · `desistimiento` 10 · `cautelar` 6 · `inadmisible_acordada_4` 4.
 
 ### Voting pattern y posiciones
 
@@ -244,7 +244,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.11)
-│   │   ├── parser.py                  ← parser principal (v57.3)
+│   │   ├── parser.py                  ← parser principal (v57.4)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
@@ -309,10 +309,10 @@ corpus-csjn/
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 43 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
-│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.120)
+│   │   ├── csjn_casos_zonas.csv       ← zonas de texto por caso (138.121)
 │   │   ├── csjn_casos_editorial.csv   ← zonas editoriales por tomo (152)
 │   │   ├── csjn_casos_epilogo.csv     ← epílogos extraídos (deriver)
-│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.174, extractor)
+│   │   ├── csjn_casos_normas.csv      ← normas citadas (15.187, extractor)
 │   │   ├── csjn_casos_partes.csv      ← recurrente/recurrido (deriver)
 │   │   ├── csjn_casos_voces.csv       ← voces de los sumarios impresos en el tomo
 │   │   ├── csjn_casos_materia.csv     ← materia inferida (deriver)

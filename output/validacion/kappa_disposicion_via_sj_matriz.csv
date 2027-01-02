@@ -1,8 +1,8 @@
-# kappa_disposicion_via_sj v0.7 · parser v57.3 · fuente tabla publicada · boot 2000 seed 224
+# kappa_disposicion_via_sj v0.7 · parser v57.4 · fuente tabla publicada · boot 2000 seed 224
 eje,corpus,sj,n
 disposicion,deja_sin_efecto,deja_sin_efecto,1085
 disposicion,sin_revision,sin_revision,941
-disposicion,revoca,revoca,545
+disposicion,revoca,revoca,546
 disposicion,confirma,confirma,282
 disposicion,demanda,demanda,92
 disposicion,nulidad,nulidad,47
@@ -12,8 +12,8 @@ disposicion,confirma,sin_revision,12
 disposicion,deja_sin_efecto,sin_revision,12
 disposicion,sin_revision,deja_sin_efecto,12
 disposicion,sin_revision,nulidad,11
-disposicion,sin_revision,revoca,8
 disposicion,revoca,sin_revision,8
+disposicion,sin_revision,revoca,7
 disposicion,deja_sin_efecto,revoca,6
 disposicion,revoca,confirma,6
 disposicion,nulidad,deja_sin_efecto,6
@@ -33,10 +33,10 @@ es_queja,True,True,1486
 es_queja,False,False,921
 es_queja,True,False,126
 es_queja,False,True,29
-fondo_binario,True,True,1987
+fondo_binario,True,True,1988
 fondo_binario,False,False,941
-fondo_binario,False,True,36
 fondo_binario,True,False,35
+fondo_binario,False,True,35
 via_recurso,extraordinario,extraordinario,2300
 via_recurso,ordinario,ordinario,117
 via_recurso,otra_o_ninguna,otra_o_ninguna,77
