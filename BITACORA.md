@@ -24680,3 +24680,27 @@ Medida en copia local, con las otras pestañas abiertas antes. Streamlit garanti
 - La oración “Por eso el período arranca en 2006.” se saca solo de Filtrar y descargar, porque ahí los años anteriores están en el recorte. En Votos queda.
 - La línea del CODEBOOK dice que está en inglés.
 - **Deuda:** nueva M95, repetir una búsqueda con una dirección. Sin implementar.
+
+## H320 — El candado de documentación falla con un valor sin fila (2027-01-02)
+
+### H320-01 — La medición
+
+De las 33 tablas de valores del CODEBOOK §8, a tres les faltaban valores de los datos. `zona`, `intersticio` (6 zonas). `tipo_voto_sep`, las celdas vacías (24.303), que estaban dichas solo en el texto. `inconst_norma`, cinco combinaciones (20 fallos) juntas en la fila `several`, cuya cifra no se verificaba.
+
+### H320-02 — La decisión
+
+Ninguna tabla agrupa. El operador eligió reemplazar `several` por las cinco filas, agregar la fila vacía en `tipo_voto_sep` y escribir el control sin excepciones. No se creó la marca de “esta tabla no lista todo” porque ninguna la usaría.
+
+### H320-03 — `intersticio`
+
+Las 6 zonas son una sola nota al pie de 334_p419 (pp. 421–427) con el dictamen del Defensor Oficial. La aparta a propósito la regla de B161: la nota vuelve como `dictamen` solo si trae el título del dictamen de la Procuración o “Suprema Corte:”, y si no como `intersticio`.
+
+### H320-04 — La prueba
+
+En una copia se quitó una fila con casos de cada una de las 33 tablas. El candado de `main` pasaba en las 33 y el nuevo falla en las 33.
+
+### H320 — Estado final
+
+- **Versiones:** `check_documentacion.py` 0.4, `actualizar_codebook.py` 0.3, CODEBOOK 27.1.
+- **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.
+- **Deuda:** M78 actualizada. La brecha de H316 queda cerrada.
