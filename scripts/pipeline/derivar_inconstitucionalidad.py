@@ -38,7 +38,7 @@ Con --revisar TOMO no escribe nada: lista los fallos de ese tomo que hay que lee
 la regla marca y los que nombran una inconstitucionalidad en la parte resolutiva o en un sumario sin que la regla los
 tome. En un tomo nuevo la regla sola no alcanza.
 """
-__version__ = "2.2"  # H276: la lectura de cada fallo (sumarios, regla y nivel) se reparte por tomo entre los núcleos (repartir() de comunes.py); las tablas de lecturas se aplican después, en el orden de siempre. --procesos 1 lee los tomos uno detrás del otro, como antes. Misma salida. // 2.1 H273 (mejora 9 de la auditoría del 27/12): la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley ("decreto-ley 1285/58", nacional, 338_p724), que limpiar() ya no pega desde derivar_dictamen 1.2. // 2.0 H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
+__version__ = "2.3"  # H312: nombres nuevos de disposicion (hace_lugar_demanda, rechaza_demanda); misma salida. // 2.2 H276: la lectura de cada fallo (sumarios, regla y nivel) se reparte por tomo entre los núcleos (repartir() de comunes.py); las tablas de lecturas se aplican después, en el orden de siempre. --procesos 1 lee los tomos uno detrás del otro, como antes. Misma salida. // 2.1 H273 (mejora 9 de la auditoría del 27/12): la regla de leyes provinciales de hasta cuatro cifras no lee la ley de un decreto-ley ("decreto-ley 1285/58", nacional, 338_p724), que limpiar() ya no pega desde derivar_dictamen 1.2. // 2.0 H260: solo los fallos en que la Corte declara o confirma la inconstitucionalidad, una fila por fallo; salen revoca y rechaza. 1.1: H259: columna inconst_norma. 1.0: H258 (M87)
 import argparse, csv, re, sys
 from collections import Counter
 from pathlib import Path
@@ -276,7 +276,7 @@ def primera_senal(caso, textos, recursos, lista):
     valor, frase = leer_dispositivo(textos["por_ello_text"])
     if valor:
         return valor, "dispositivo", frase
-    if recursos["es_revision_fondo"] == "si" or disposicion in ANULAN + ("confirma", "hace_lugar", "no_revision_demanda"):
+    if recursos["es_revision_fondo"] == "si" or disposicion in ANULAN + ("confirma", "hace_lugar_demanda", "rechaza_demanda"):
         considerando = limpiar(textos["considerando_text"])
         hallados = list(leer_sumarios(lista, considerando))
         hallados += [(v, "considerandos", f) for v, f in reversed(leer_senales(considerando, "considerandos"))]

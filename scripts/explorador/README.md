@@ -69,13 +69,14 @@ en zonas.csv).
 
 **📨 Recurso / admisibilidad** (deriver M26/M39)
 - *Disposición*: qué hizo la Corte (no_fondo, deja_sin_efecto, revoca,
-  confirma, nulidad, no_revision_*...).
+  confirma, nulidad, hace_lugar_demanda, rechaza_demanda, no_revision_*...).
 - *Admisibilidad*: admite / inadmite / sin_marcador / no_aplica (gate).
 - *Causa de inadmisibilidad*: ART_280, ACORDADA_4_2007, CUESTION_ABSTRACTA,
   etc. El checkbox "solo con causal" filtra no-nulos.
 - *Revisión de fondo (gate)*: si/no — el eje unificado.
 - *Vía del recurso*: extraordinario / ordinario.
-- *Parte ganadora*: recurrente_gana / recurrente_pierde / no_aplica.
+- *Parte ganadora*: recurrente_gana / recurrente_pierde, actor_gana / actor_pierde
+  en las originarias, no_aplica.
 - *¿Reenvía? / ¿Multi-recurso?*: tri-state (—/Sí/No).
 
 **🏛️ Proceso / jurisdicción**

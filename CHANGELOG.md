@@ -2,6 +2,14 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H312 (2027-01-01)
+
+- `csjn_casos_recursos.csv`: **cambian los valores de dos columnas.** En `disposicion`, `hace_lugar_demanda` (116) y `rechaza_demanda` (80) reemplazan a `no_revision_demanda` (B221, cerrada; D45). En `parte_ganadora`, las originarias que deciden el fondo dicen `actor_gana` (114) o `actor_pierde` (55).
+- 21 ejecuciones originarias dejan de contar como fondo (D44): `es_revision_fondo` y `is_merit_decision` pasan de 3.078 a 3.057, también en `csjn_casos.csv` y `csjn_casos_votos.csv`. En `csjn_casos_dictamen.csv` cambia un valor de `resultado_vs_dictamen` (339_p1172). Los otros diez CSV no cambian.
+- `clasificador_disposicion.py` 1.22→1.23, `derivar_recursos.py` 1.2→1.3, `derivar_inconstitucionalidad.py` 2.2→2.3 (misma salida) y `kappa_disposicion_via_sj.py` 0.6→0.7. `lecturas_inconstitucionalidad.csv`: sale la fila de 340_p76.
+- κ recalculados: `es_revision_fondo` 0,859→0,866 contra el gold; `disposicion` 0,932→0,936 contra la Secretaría.
+- `scripts/tests/test_originarias_demanda.py`, nuevo. `CODEBOOK.md` 24.2→25.0, con la comparación con la SCDB en las originarias.
+
 ## H310 (2026-12-31)
 
 - `generar_manifiesto.py` 1.19→1.20 (B229, cerrada): `--verify` falla también si el código declara un archivo que no está en el sello, o al revés. El sello suma `_meta/catalogo_suplemento_editorial.csv` (sección `tablas_catalogo`, schema 7) y la versión de `comunes.py`. Pasa de 77 a 78 artefactos. Los catorce CSV no cambian.

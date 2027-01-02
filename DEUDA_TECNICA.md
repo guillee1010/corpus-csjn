@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 135 archivos en `deuda/` (73 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 136 archivos en `deuda/` (74 abiertas, 8 diseñadas, 35 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -99,7 +99,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 
 ## Tablero
 
-### Tocan la tesis (49)
+### Tocan la tesis (51)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -128,6 +128,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [B222](deuda/B222.md) | La regla del verbo da gana al recurrente cuando la Corte revoca y rechaza su demanda | abierta | `parte_ganadora` | 3 fallos seguros en el corpus (1 en la muestra fresca) (55.1, H264) |  |  |
 | [B227](deuda/B227.md) | Votos que rechazan por el art. 280 quedan sin tipo cuando la cita viene cortada por un guion de fin de renglón | parcial | `tipo_voto_sep` | parser 57.3: entran a B 35 filas de 25 fallos; quedan 5 filas sin leer por la regla (v57.3, H307) |  |  |
 | [B228](deuda/B228.md) | Votos que rechazan un agravio por el art. 280 y deciden los demás: el tipo de voto no tiene dónde decirlo | abierta | `tipo_voto_sep`, `fragmenta_ratio` | al menos 122 filas de 96 votos en 80 fallos; no incluye los que además rechazan todo (v57.3, H307) | D41 |  |
+| [B230](deuda/B230.md) | La demanda decidida en un recurso, y una originaria rechazada por un defecto procesal | abierta | `disposicion`, `es_revision_fondo`, `parte_ganadora` | 6 de los 12 fallos no originarios con hace_lugar_demanda o rechaza_demanda, y 338_p927 (57.3, H312) |  |  |
+| [B231](deuda/B231.md) | Parte resolutiva tomada de una disidencia o de los considerandos | abierta | `por_ello_text`, `disposicion` | 2 fallos vistos por casualidad; sin medir en el corpus (57.3, H312) |  |  |
 | [HM-01](deuda/HM-01.md) | El gate de admisibilidad como aporte del corpus frente al SCDB (metodológico) | abierta |  | sin medir |  |  |
 | [M19](deuda/M19.md) | Estudio de validación contra ground truth (error de medición del dataset) | parcial |  | muestra fresca n380 (parser 55.1): gate 0,910, disposición 0,932, reenvía 0,915; gold n300: gate 0,813 fuera de muestra (55.1, H264) |  |  |
 | [M20](deuda/M20.md) | Validación M20 (disposición/recursos): contaminación dev/validación del gold n300 | parcial | `disposicion`, `reenvia`, `parte_ganadora` | muestra fresca n380: gate 0,910, disposición 0,932, reenvía 0,915, parte ganadora 0,982 (55.1, H264) |  |  |
@@ -160,7 +162,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (84)
+### El resto, por componente (83)
 
 #### parser (43)
 
@@ -210,13 +212,12 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
 
-#### derivers (11)
+#### derivers (10)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
-| [B221](deuda/B221.md) | Originarias que deciden la demanda con disposicion no_fondo | abierta | `disposicion`, `es_revision_fondo` | 17 fallos en el corpus (3 en la muestra fresca) (55.1, H264) |  |  |
 | [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 942 filas sin_zona y 873 sin_marcador_recurso en partes_fuente (v56.0, H267) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |
 | [M33](deuda/M33.md) | Derivación de rol por carátula (epílogo con nombre, sin rol) | diseñada | `recurrente_rol` | 2.190 recurrentes con nombre y sin rol (v45.0, H233) |  |  |

@@ -24402,3 +24402,61 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** nuevo `output/externos/_manifest.csv`, 244 CSV. `_manifest.json` queda como estaba.
 
 **Commits:** 1 más (el sello de los datos externos, con su test, el candado y la documentación).
+
+## H312 — Las originarias dicen qué se hizo con la demanda (2027-01-01)
+
+**Objetivo:** B221, las originarias que deciden la demanda con `disposicion = no_fondo`. El número H311 lo usa otra sesión, con su PR abierto.
+
+### H312-01 — Lo medido
+
+- La ficha de B221 contaba 17 fallos con `es_revision_fondo = si` y `disposicion = no_fondo`. Hay otros 11 con la misma contradicción y `no_revision_procesal`. Los 28 son originarios.
+- 21 son ejecuciones. Los otros siete son tres impugnaciones de deuda contra la AFIP (330_p1927, 331_p1468, 346_p834), 334_p1162, 348_p1686, 338_p1356 y 338_p1389.
+
+### H312-02 — Las ejecuciones (D44)
+
+- La primera propuesta era pasar los 28 a `no_revision_demanda`. El operador observó que en las ejecuciones la Corte rechaza y manda llevar adelante la ejecución, que la Secretaría las anota bien, y no aceptó la propuesta.
+- Se leyeron los considerandos de las 21, en la mayoría la primera parte, sobre el CSV. 329_p2312 y 329_p2726 ejecutan honorarios ya regulados y 329_p5352 es un incidente de ejecución de sentencia. En los juicios ejecutivos la Corte dice que no puede revisar cómo se formó la deuda (329_p2757, 329_p4383, 339_p452, 342_p860), y en 345_p1125 habla del "limitado ámbito cognoscitivo de este tipo de procesos". El asistente cambió su recomendación con esa lectura.
+- De las nueve que la Secretaría codificó, siete dicen RECHAZA, una PROCEDIMIENTO (340_p518) y una HACE LUGAR A LA DEMANDA (339_p230).
+
+### H312-03 — Los nombres (D45)
+
+- El operador objetó el rótulo `no_revision_demanda`. Viene de H118 y su descripción en el CODEBOOK ("No merit review") era falsa en la mayoría, 161 de 184.
+- `hace_lugar_demanda` y `rechaza_demanda` son los nombres de la Secretaría. Donde ella anotó que se hace lugar a la demanda o que se rechaza, el valor nuevo coincide siempre.
+- El operador preguntó si tenían quién ganó. Se miró la SCDB, versión 2026 Release 01, un caso por fila. En sus 167 casos originarios `caseDisposition` está vacía en 135 y `partyWinning` está completa en todos. De ahí salen `actor_gana` y `actor_pierde`.
+
+### H312-04 — El arreglo
+
+- `leer_demanda` (`clasificador_disposicion` 1.23) dice si se hizo lugar a la demanda o se la rechazó. `es_de_fondo` se apoya en ella. Sale de la regla de fondo "mandar llevar adelante la ejecución".
+- `derivar_recursos` 1.3: toda originaria que decide el fondo lleva uno de los dos valores, aunque además anule un acto, y dice si ganó el actor. Si el recurso es inadmisible, la Corte no llegó a la demanda (347_p329 y 331_p530 pasan a `no_fondo`).
+- La fila de 340_p76 en `lecturas_inconstitucionalidad.csv` sale, porque la regla ya no lee ahí una inconstitucionalidad. Era la que declaró en Fallos 332:2043.
+
+### H312-05 — Validación
+
+- Leída la parte resolutiva de las 169 originarias de fondo, una por una. El valor es correcto en todas.
+- Probado sobre los cuatro `.md` de los tomos 335 y 336, que la cadena no usa. De 53 pasajes que nombran la demanda o una ejecución, algunos repetidos, 48 salen bien y dos son ejecuciones. En los otros tres, un mismo pasaje repetido, lee el rechazo que había dispuesto la sentencia recurrida. Ahí no cambia nada, porque esa lectura decide el fondo solo en las originarias.
+- κ contra el gold: `es_revision_fondo` 0,859 → 0,866, por un fallo (331_p846). κ contra la Secretaría: `disposicion` 0,932 → 0,936, `es_revision_fondo` sigue en 0,946. La regla sola de inconstitucionalidad, 0,759 → 0,762.
+- Clave ciega M20: con el cambio y sin él, `build_m20.py` difiere en 12 filas, once por el nombre nuevo y 331_p846. El archivo versionado no se regenera desde H181 y quedó como estaba.
+
+### H312-06 — Resultado
+
+- `csjn_casos_recursos.csv`: `disposicion` cambia en 198 filas, `parte_ganadora` en 173 y `es_revision_fondo` en 21, de `si` a `no`. `hace_lugar_demanda` 116, `rechaza_demanda` 80, `actor_gana` 114, `actor_pierde` 55. Cuatro originarias que no deciden el fondo dejan de decir `recurrente_gana`.
+- `csjn_casos.csv` y `csjn_casos_votos.csv`: `is_merit_decision` pasa de 1 a 0 en los 21 fallos y en sus 90 filas de votos.
+- `csjn_casos_dictamen.csv`: `resultado_vs_dictamen` queda vacío en 339_p1172, que decía `coincide`. Las demás originarias que deciden la demanda ya estaban vacías.
+- Los otros diez CSV no cambian.
+
+### H312-07 — Lo que apareció y no se arregló
+
+- El operador pidió ver los 14 fallos no originarios que tenían el valor viejo. Seis tienen errores (B230). En 332_p2237 la parte resolutiva publicada es la de la disidencia (B231).
+
+### H312-08 — Decisiones del operador
+
+- D44 y D45. Pidió revisar la propuesta con el REEL antes del PR y, con el resultado a la vista, aprobó abrirlo. La orden de fusionar queda pendiente.
+
+### H312 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
+- **Versiones:** `clasificador_disposicion.py` 1.23, `derivar_recursos.py` 1.3, `derivar_inconstitucionalidad.py` 2.3, `kappa_disposicion_via_sj.py` 0.7. `CODEBOOK.md` 25.0. `parser.py` sigue en 57.3.
+- **Deuda:** B221 cerrada. Nuevas B230 y B231. Nuevas decisiones D44 y D45.
+- **Golden y sello:** cuatro CSV congelados con `--regolden` (`casos`, `votos`, `recursos`, `dictamen`); `_manifest.json` re-sellado, 78 artefactos.
+
+**Commits:** 1 (los clasificadores y derivers con sus CSV, golden y sello, los κ recalculados, el test, CODEBOOK 25.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
