@@ -23,6 +23,10 @@ Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y docume
 - κ recalculados: `es_revision_fondo` 0,859→0,866 contra el gold; `disposicion` 0,932→0,936 contra la Secretaría.
 - `scripts/tests/test_originarias_demanda.py`, nuevo. `CODEBOOK.md` 24.2→25.0, con la comparación con la SCDB en las originarias.
 
+## H311 (2026-12-31)
+
+- `scripts/auxiliares/respaldar.py` 0.3→0.4: mientras corre muestra en la ventana la etapa, el porcentaje, los MB copiados, el tiempo que lleva y el que falta. El registro suma cuánto tardó. No toca el dataset. Nuevo `scripts/tests/test_respaldar.py`.
+
 ## H310 (2026-12-31)
 
 - `generar_manifiesto.py` 1.19→1.20 (B229, cerrada): `--verify` falla también si el código declara un archivo que no está en el sello, o al revés. El sello suma `_meta/catalogo_suplemento_editorial.csv` (sección `tablas_catalogo`, schema 7) y la versión de `comunes.py`. Pasa de 77 a 78 artefactos. Los catorce CSV no cambian.
