@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 114.
+Intentos registrados: 115.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -33,6 +33,7 @@ Intentos registrados: 114.
 | [B098](B098.md) | abierta | H080 | Perseguir con el parser la corrupción de Tesseract en los tomos 335 y 336 | Las firmas son imagen y no hay texto que recuperar. Se parqueó, main volvió al baseline limpio previo (056c31e) y la ruta 336 quedó en una rama sin mergear | BITACORA H080 (H080-03); DEUDA_CERRADA, resumen ejecutivo. Alcanza también al tomo 336 (B099) |
 | [B098](B098.md) | abierta | H242 | Re-escanear las páginas de cierre del tomo impreso (la vía decidida en H080, con la lista de 62 fallos de `335_firmas_a_escanear.csv`) | El operador verificó que los ejemplares impresos de los tomos 335 y 336 también traen las firmas como imagen, sin los nombres tipeados. Escanear el libro no recupera esos tomos | BITACORA H242 (H242-01). Alcanza también al tomo 336 (B099) |
 | [B104](B104.md) | abierta | H095 | Forzar el guard “sin perjuicio” para detectar 329_p5316 | Es igual de frágil al OCR (typo “prejuicio” en 329_p5138). El fix correcto es sacar los running-heads en la normalización, de forma transversal | BITACORA H095 (H095-03) |
+| [B105](B105.md) | abierta | H313 | Buscar la firma más lejos que 40 renglones (60, 70, 100 y 200) para todas las fórmulas | Corrige los cinco fallos desde 70, pero ya con 60 cambia 340_p493, que estaba bien, por un “En consecuencia” de los considerandos, y con 100 empeora otros | BITACORA H313-03 |
 | [B110](B110.md) | abierta | H107 | Sospecha de soft-hyphen como causa de los falsos negativos de classify_queja | _unhyphenate ya une las formas partidas. Los tres casos eran plurales (“quejas”) que el regex no cubría | BITACORA H107 (H107-01) |
 | [B111](B111.md) | abierta | H134 | Gate de discurso reportado para depurar los falsos positivos del seed de arbitrariedad | Descarta solo 10 casos y no cambia el recall. El falso positivo viene de marcadores anchos (“carece de fundamentación”, “contradicción”) en contexto legítimo, que es el techo de la regex | Entrada de este archivo; BITACORA H134 (H134-04) |
 | B114 | cerrada | H105 | Des-hifenar todo (unhyphenate global) como switch único | No es atómico. Rompe el golden masivo y puede meter regresiones en nombres. Criterio adoptado, normalizar al matchear y no al persistir | BITACORA H105; entrada B114 |

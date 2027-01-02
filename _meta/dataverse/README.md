@@ -35,7 +35,7 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 15,174 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 15,187 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
 | `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |
@@ -51,7 +51,7 @@ The main validation is a census against the Court's own summaries database (sjco
 |---|---|---|---|
 | Position of each justice | 10,359 positions in 2,492 rulings | 99.7% | **0.987** |
 | Position of each justice, strict | 10,367 positions | 99.6% | **0.985** |
-| Merit review (yes / no) | 2,999 | 97.6% | **0.946** |
+| Merit review (yes / no) | 2,999 | 97.7% | **0.947** |
 | Disposition | 3,140 | 95.3% | **0.936** |
 | *Queja* (yes / no) | 4,914 | 94.6% | **0.891** |
 | Appeal type | 3,836 | 96.5% | **0.933** |

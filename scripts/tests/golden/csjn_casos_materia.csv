@@ -2042,7 +2042,7 @@ caso_id_canonico,materia,materia_capa,materia_fuente
 331_p1605,penal,lectura_tribunal,regla:penal economico
 331_p1611,tributario,lectura_texto,originaria:texto(4)
 331_p1620,previsional,lectura_texto,norma:18037+norma:24463+objeto+parte(4)
-331_p1622,ambiental,lectura_texto,kw+norma:25675(2)
+331_p1622,ambiental,lectura_texto,kw(1)
 331_p1646,laboral,lectura_tribunal,regla:\bdel trabajo\b
 331_p1651,previsional,lectura_tribunal,regla:seguridad social
 331_p1654,procedimiento,lectura_texto,procedimiento:nulidad
