@@ -242,6 +242,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - M75 — Los cuatro `test_*.py` de `scripts/tests` no cargan — CERRADO H272 · cierre H272 · DEUDA_CERRADA.md
 - B229 — La verificación del sello no ve un archivo canónico nuevo — CERRADO H310 · cierre H310 · DEUDA_CERRADA.md
 - B221 — Originarias que deciden la demanda con disposicion no_fondo — CERRADO H312 · cierre H312 · DEUDA_CERRADA.md
+- M94 — La app de consulta carga las tablas enteras en memoria; pasar a consultas con DuckDB sobre los mismos CSV — DESCARTADO H322 · descarte H322 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -5412,6 +5413,72 @@ Encabezado del archivo `deuda/B221.md` al cierre:
 **Medición de H312 (parser 57.3).** Además de los 17 hay 11 con `no_revision_procesal`: nueve ejecuciones, porque la regla leía "excepción", y 338_p1356 y 338_p1389 (Santa Fe contra el Estado Nacional). De los 28, 21 son ejecuciones.
 **Estado del fix:** aplicado en H312 (`clasificador_disposicion` 1.23, `derivar_recursos` 1.3; D44 y D45). Las 21 ejecuciones dejan de ser fondo. Los otros siete dicen si se hizo lugar a la demanda o se la rechazó. `leer_demanda` es la única función que lo lee y `es_de_fondo` se apoya en ella. Lo controla `scripts/tests/test_originarias_demanda.py`.
 **Referencias cruzadas:** H264. B136. M19, M20. Sin ID histórico.
+
+### M94 — La app de consulta carga las tablas enteras en memoria; pasar a consultas con DuckDB sobre los mismos CSV — DESCARTADO H322
+
+Cerrada en H322 con `generar_tablero_deuda.py cerrar`. Motivo: DuckDB no gana sobre devolver la memoria que sobra al cargar, que es lo que hace la app 0.16. Volver a mirarlo si se suman tablas mucho más grandes, como los textos completos de los fallos
+
+Encabezado del archivo `deuda/M94.md` al cierre:
+
+- codigo: M94
+- titulo: "La app de consulta carga las tablas enteras en memoria; pasar a consultas con DuckDB sobre los mismos CSV"
+- estado: abierta
+- componente: herramientas
+- variables: []
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "pico de 658 a 707 MB con dos descargas a la vez (690 MB garantizados)"
+- magnitud_parser: 58.0
+- magnitud_sesion: H319
+- sesiones: [H319, H322]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+| Sesión | Qué se probó | Por qué se descartó | Relato |
+|---|---|---|---|
+| H322 | Consultar Históricos, Acordadas y Resoluciones con DuckDB 2.0.1, afuera de la app | No gana sobre devolver la memoria que sobra al cargar. Con las tres tablas suma 117 a 129 MB después de buscar contra 118 a 120, y pide una dependencia y un archivo temporal | BITACORA H322-02 |
+
+#### Entrada
+
+##### M94 — Consultar con DuckDB en vez de cargar las tablas enteras
+
+**Componente:** la app de consulta (`scripts/consulta`).
+**Origen:** H319. El operador pidió anotarlo sin implementar.
+
+**Problema.** Históricos, Acordadas, Resoluciones y Votos leen sus CSV con pandas y los dejan en memoria. Filtrar y descargar deja solo las columnas que se ven. Streamlit garantiza 690 MB y publica un límite de 2,7 GB.
+
+**Propuesta.** Consultas con DuckDB sobre los mismos CSV, sin cargarlos enteros en memoria y sin cambiar ni duplicar los datos. Empezar por las tablas más pesadas. Por peso en disco son los históricos (30 MB), la base por juez (30 MB) y las resoluciones (28 MB).
+
+**Memoria medida en H319.** Copia local, parser 58.0, app 0.13. Memoria residente del proceso.
+
+| Qué | Memoria |
+|---|---|
+| Navegando Votos, Históricos, Acordadas y Resoluciones, pico en tres corridas | 517 a 558 MB |
+| Lo mismo más dos personas en la base por juez | 540 a 587 MB |
+| Dos descargas a la vez de 26.569 filas de la base por juez, pico en tres corridas | 658 a 707 MB |
+| Lo mismo armando el CSV con pandas (descartado en la sesión) | 781 MB |
+
+En una corrida de la misma sesión, con cada pestaña abierta una detrás de otra, la memoria pasó de 259 MB con Votos a 405 con Históricos, 357 con Acordadas y 461 con Resoluciones.
+
+**Lo medido en H322.** Las tablas guardadas pesan unos 113 MB entre todas. El resto es memoria que se pide para cargarlas y que el proceso no devolvía. Cuánto suman las tres tablas de búsqueda juntas, afuera de la app, en dos corridas por variante.
+
+| Variante | Pico al cargar | Después de buscar |
+|---|---|---|
+| pandas, como en la app 0.15 | 285 a 287 MB | 229 a 232 MB |
+| pandas, devolviendo la memoria | 272 a 273 MB | 118 a 120 MB |
+| DuckDB sobre un archivo armado al momento | 243 a 246 MB | 125 a 129 MB |
+| DuckDB, devolviendo la memoria | 245 MB | 117 a 119 MB |
+
+- Las 26 búsquedas de la prueba dieron las mismas filas en el mismo orden. Una búsqueda con tilde en Resoluciones tarda de 50 a 75 ms con los dos.
+- DuckDB directo sobre el CSV de Resoluciones tarda de 1,2 a 1,3 segundos en esa misma búsqueda. El archivo temporal tarda unos 5 segundos en armarse por cada tabla grande.
+- DuckDB no se probó dentro de la app.
+
+**Estado del fix:** DuckDB descartado por el operador en H322. La app 0.16 devuelve al sistema la memoria que sobra (`soltar_memoria()` en `app.py`). En la app entera, con dos descargas a la vez, el pico pasó de 630 a 703 MB a 544 a 602 MB, en una copia en Linux. En el servidor público no está medido.
+**Cuándo volver a mirarlo:** si se suman a la app tablas mucho más grandes, como los textos completos de los fallos. DuckDB evita tener las tablas en memoria, y eso recién pesa cuando las tablas guardadas son la parte grande.
+**Referencias cruzadas:** BITACORA ya tenía la idea de una vista DuckDB o SQLite de solo lectura sobre los CSV, para buscar en los textos. Es otro fin.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

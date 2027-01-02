@@ -4,7 +4,7 @@
 
 Una línea por cada cosa que se probó y se descartó, se revirtió o terminó en rollback. Antes de proponer un arreglo, buscar acá la idea. La columna Relato dice dónde está contado completo. Este archivo se genera. Los intentos de una deuda abierta se anotan en la sección "Intentos descartados" de su archivo, y los de una deuda cerrada en `deuda/INTENTOS_DE_CERRADAS.md`.
 
-Intentos registrados: 115.
+Intentos registrados: 116.
 
 | Código | Deuda | Sesión | Qué se probó | Por qué se descartó | Relato |
 |---|---|---|---|---|---|
@@ -123,3 +123,4 @@ Intentos registrados: 115.
 | [M90](M90.md) | abierta | H308 | Sacar también del dictamen, y con más verbos, las oraciones en que habla la parte | Bajan las falsas alarmas de 129 a 105 y se pierden 24 aciertos. El κ no mejora (0,717) | BITACORA H308-03 |
 | [M90](M90.md) | abierta | H308 | Restar los fallos que traen la fórmula de apertura federal ("inteligencia de normas federales", "inciso 3") | κ 0,776 contra 0,794 sin ella, en la mitad de prueba | BITACORA H308-03 |
 | [M90](M90.md) | abierta | H308 | Sumar tres fórmulas más: fundamento aparente o dogmático, omisión de lo conducente y exceso ritual | No mejoran el κ y suman falsas alarmas | BITACORA H308-03 |
+| M94 | cerrada | H322 | Consultar las tablas de la app con DuckDB 2.0.1 en vez de cargarlas con pandas | No gana sobre devolver la memoria que sobra al cargar. Con tres tablas suma 117 a 129 MB después de buscar contra 118 a 120. Volver a mirarlo si se suman tablas mucho más grandes, como los textos completos de los fallos | Entrada de M94 en DEUDA_CERRADA.md; BITACORA H322-02 |
