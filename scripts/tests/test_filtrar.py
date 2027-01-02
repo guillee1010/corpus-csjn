@@ -1,4 +1,6 @@
-"""test_filtrar.py — H319. Los criterios de la app existen en sus bases y la descarga trae el recorte entero."""
+"""test_filtrar.py — H319. Los criterios de la app existen en sus bases y la descarga trae el recorte entero.
+
+H321. Cada valor de cada criterio tiene su nombre en _meta/consulta/nombres.csv."""
 import io
 import sys
 from pathlib import Path
@@ -12,6 +14,7 @@ import analisis as an  # noqa: E402
 import filtrar as fi  # noqa: E402
 
 CALCULADOS = {"anio", "integracion"}
+SIN_NOMBRES = CALCULADOS | {"juez"}   # sus valores ya se leen solos
 
 
 def leer(base):
@@ -56,3 +59,29 @@ def test_la_integracion_es_la_misma_que_en_votos(base):
     c = leer("caso")
     votos = set(an.preparar(c.assign(anio=c["date_iso"].str[:4]))["integracion_rotulo"])
     assert set(fi.leer(base, RAIZ / fi.BASES[base])["integracion"]) == votos
+
+
+@pytest.mark.parametrize("base", list(fi.BASES))
+def test_cada_valor_de_cada_criterio_tiene_nombre(base):
+    nombres = fi.nombres(RAIZ / fi.NOMBRES)
+    tabla = fi.leer(base, RAIZ / fi.BASES[base])
+    faltan = [(c, v) for c, _ in fi.criterios(base) if c not in SIN_NOMBRES
+              for v in fi.valores(tabla, c) if not nombres.get((c, v))]
+    assert not faltan, f"agregar a {fi.NOMBRES}: {faltan}"
+
+
+def test_la_tabla_de_nombres_no_repite_ni_sobra():
+    t = pd.read_csv(RAIZ / fi.NOMBRES, dtype=str, keep_default_na=False)
+    assert not t.duplicated(["columna", "como_viene"]).any()
+    assert set(t["columna"]) <= {c for c, _ in fi.criterios("juez")} - SIN_NOMBRES
+
+
+def test_un_valor_sin_fila_se_muestra_como_viene():
+    nombres = {("es_queja", "1"): "Sí"}
+    assert fi.rotulo(nombres, "es_queja", "1") == "Sí · 1"
+    assert fi.rotulo(nombres, "es_queja", "1", "3") == "Sí (3) · 1"
+    assert fi.rotulo(nombres, "es_queja", "7") == "7"
+    assert fi.rotulo(nombres, "materia", "") == "(vacío)"
+    filas = pd.DataFrame({"es_queja": ["1", "7"]})
+    assert list(fi.con_nombres(filas, nombres)["es_queja"]) == ["Sí · 1", "7"]
+    assert list(filas["es_queja"]) == ["1", "7"]   # no toca las filas con las que se arma la descarga

@@ -6,11 +6,14 @@ porque la base por juez trae todas las columnas del fallo, y "juez" solo en la b
 Para sumar un criterio se agrega una fila. Dos criterios no son columnas de la base y se
 calculan acá, `anio` (de date_iso) e `integracion` (con analisis.preparar, como en Votos).
 
+El nombre en castellano de cada valor está en _meta/consulta/nombres.csv (columna, como_viene, nombre). Solo cambia
+lo que se ve. Un valor sin fila se muestra como viene. `juez`, `anio` e `integracion` no llevan filas.
+
 En memoria queda solo lo que se ve en pantalla. El CSV de un recorte se arma leyendo el
 archivo fila por fila, con todas sus columnas y sin cambiar ningún valor, y de a uno por vez.
 Con pandas, dos descargas a la vez llevaban la app a 781 MB (H319).
 """
-__version__ = "0.1"  # H319: primera versión.
+__version__ = "0.2"  # H321: nombre en castellano al lado de cada valor, de _meta/consulta/nombres.csv. // 0.1 H319: primera versión.
 
 import csv
 import io
@@ -22,6 +25,7 @@ import pandas as pd
 import analisis as an
 
 CRITERIOS = Path(__file__).resolve().parent / "criterios.csv"
+NOMBRES = "_meta/consulta/nombres.csv"
 BASES = {"caso": "output/parser/csjn_base_por_caso.csv",
          "juez": "output/parser/csjn_base_por_juez.csv"}
 CLAVE = {"caso": ["caso_id_canonico"], "juez": ["caso_id_canonico", "juez"]}   # una fila cada una
@@ -35,6 +39,32 @@ def criterios(base):
     """[(columna, nombre)] de los criterios de esa base, en el orden de la tabla."""
     t = pd.read_csv(CRITERIOS, dtype=str)
     return [(c, n) for c, n, b in zip(t["columna"], t["nombre"], t["base"]) if b in ("caso", base)]
+
+
+def nombres(origen):
+    """{(columna, valor como viene): nombre que se muestra}."""
+    t = pd.read_csv(origen, dtype=str, keep_default_na=False)
+    return {(f.columna, f.como_viene): f.nombre for f in t.itertuples()}
+
+
+def rotulo(tabla_de_nombres, columna, valor, cantidad=""):
+    """El nombre con el valor como viene al lado, o solo el valor si la tabla no lo tiene.
+
+    El nombre y la cantidad van primero porque la lista de la barra lateral es angosta y corta el final.
+    """
+    nombre = tabla_de_nombres.get((columna, valor))
+    crudo = valor or "(vacío)"
+    n = f" ({cantidad})" if cantidad else ""
+    return f"{nombre}{n} · {crudo}" if nombre else crudo + n
+
+
+def con_nombres(filas, tabla_de_nombres):
+    """Copia de `filas` para la pantalla, con el nombre al lado de cada valor."""
+    filas = filas.copy()
+    for columna in {c for c, _ in tabla_de_nombres} & set(filas.columns):
+        filas[columna] = [v if (columna, v) not in tabla_de_nombres else rotulo(tabla_de_nombres, columna, v)
+                          for v in filas[columna]]
+    return filas
 
 
 def leer(base, origen):

@@ -22,7 +22,7 @@ En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene e
 Se elige la base, por caso o por juez, y los criterios. En la base por juez los del juez van primero. Dentro de un criterio los valores se suman y entre criterios se cruzan. Un criterio sin elegir no filtra. Los criterios elegidos son de cada base y no pasan de una a otra. La pantalla dice cuántas filas quedan (en la base por juez, cuántas filas de voto y en cuántos fallos), las grafica por año, muestra hasta 1.000 y deja bajar el recorte.
 
 - **Los criterios** están en `criterios.csv`, con tres columnas (`columna`, `nombre`, `base`). `caso` vale en las dos bases y `juez` solo en la base por juez. Para sumar uno se agrega una fila. `anio` e `integracion` no son columnas de la base y los calcula `filtrar.py`.
-- **Los valores** van como están en el CSV. Al lado de cada uno está la cantidad de filas de la base entera.
+- **Los valores** van como están en el CSV, con un nombre en castellano al lado, en los filtros y en la tabla. El nombre va primero. Al lado de cada uno está además la cantidad de filas de la base entera. Los nombres están en `_meta/consulta/nombres.csv` (`columna`, `como_viene`, `nombre`). Un valor sin fila se muestra como viene y el test falla. `juez`, `anio` e `integracion` no llevan filas, porque sus valores ya se leen solos.
 - **La descarga** trae todas las columnas de la base. Con la base entera la pantalla pone un enlace al archivo en GitHub. Con un recorte, el CSV se arma recién al apretar el botón, leyendo el archivo fila por fila y de a una descarga por vez.
 - **Los fallos con deuda abierta** del parser no se excluyen, y la pantalla dice cuántos hay en el recorte. Votos los excluye por defecto.
 
@@ -70,7 +70,7 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 
 - `app.py` arma la página y las seis pestañas. Lee la rama main en GitHub y muestra arriba el commit.
 - `analisis.py` tiene los cálculos de Votos, sin Streamlit.
-- `filtrar.py` recorta las bases y arma el CSV, sin Streamlit. `vista_filtrar.py` dibuja la pestaña y `criterios.csv` es la tabla de criterios.
+- `filtrar.py` recorta las bases y arma el CSV, sin Streamlit. `vista_filtrar.py` dibuja la pestaña `criterios.csv` es la tabla de criterios y `_meta/consulta/nombres.csv`, la de los nombres de los valores.
 - `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
 - `vista_temas.py` dibuja Por año y tema.
 - `estadisticas.py` lee los informes oficiales, sin Streamlit, y `vista_estadisticas.py` los dibuja.

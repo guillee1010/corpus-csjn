@@ -205,6 +205,14 @@ def test_el_orden_de_los_criterios_y_donde_van_las_notas(app, base, primeros):
     assert not any("arranca en 2006" in c.value for c in app.caption)   # eso vale solo en Votos
 
 
+def test_los_valores_van_con_su_nombre_en_los_filtros_y_en_la_tabla(app):
+    filtrar_(app, "caso", disposicion=["revoca"])
+    m = next(m for m in app.sidebar.multiselect if m.label == "Disposición")
+    assert any(o.startswith("Revoca (") and o.endswith(") · revoca") for o in m.options)
+    assert set(app.dataframe[0].value["Disposición"]) == {"Revoca · revoca"}
+    assert botones(app) == ["Descargar este recorte (CSV)"]
+
+
 def test_votos_sigue_diciendo_donde_arranca_el_periodo(app):
     app.run()
     assert any("Por eso el período arranca en 2006." in c.value for c in app.sidebar.caption)
