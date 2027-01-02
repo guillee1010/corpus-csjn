@@ -24551,3 +24551,25 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** sin cambios.
 
 **Commits:** 1 (el script con su test, README de `scripts/auxiliares`, CHANGELOG y BITACORA).
+
+## H316 — La documentación al día después de comparar con la SCDB (2027-01-02)
+
+**Objetivo:** primera de cuatro sesiones. No toca datos, scripts del pipeline ni el sello.
+
+### H316-01 — `multi_recurso` y `outcome`
+
+- `multi_recurso` es una marca de texto y no cuenta recursos. De los 366 marcados, 329 tienen un plural y 37 solo nombran los dos tipos. En 174 la marca aparece recién con los considerandos.
+- El CODEBOOK describe la regla y no cita las cifras de la lectura (decisión del operador). La lectura se publica en `output/validacion/`, con su nota.
+- La asistente había propuesto 338_p1156 como ejemplo de resultados distintos. El operador lo corrigió, porque ahí el recurrente pierde en los dos recursos. Quedó 342_p609.
+- `outcome` se describe como señal interna del parser que los clasificadores leen.
+
+### H316-02 — Por qué el candado no veía la tabla de `outcome`
+
+- La tabla tiene dos pares de columnas y `actualizar_codebook.py` solo lee el primero de cada renglón. Lo mismo pasa con `queja_resultado`, donde `suspendida` decía 16 y son 18. El candado no se cambió.
+
+### H316 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. Ningún CSV del dataset cambia.
+- **Versiones:** `CODEBOOK.md` 25.2. `parser.py` 57.4.
+- **Deuda:** nuevas M91 (columna para resultados distintos según el recurso) y M92 (otra vía para leer `outcome`). Constancia en M83 (README de Dataverse). Decisiones D46 a D54.
+- **Golden y sello:** sin cambios.

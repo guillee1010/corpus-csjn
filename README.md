@@ -119,6 +119,8 @@ Un pipeline en Python que toma los `.md` de los Tomos de Fallos de la CSJN (publ
 
 El objetivo metodológico es producir el equivalente argentino del [Supreme Court Database (SCDB)](http://scdb.wustl.edu/) para análisis cuantitativo de patrones de decisión de la CSJN.
 
+La SCDB tiene dos direcciones. En [scdb.la.psu.edu](https://scdb.la.psu.edu) están los datos y el codebook. [scdb.wustl.edu](http://scdb.wustl.edu/) es el sitio anterior y tiene el [análisis en línea](http://scdb.wustl.edu/analysis.php).
+
 ## Estado actual
 
 - **Versión del parser:** v57.4
@@ -461,7 +463,7 @@ Tiene que imprimir catorce renglones y los catorce tienen que empezar con `IGUAL
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 76 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 78 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 

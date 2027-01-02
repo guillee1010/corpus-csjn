@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 135 archivos en `deuda/` (72 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 137 archivos en `deuda/` (74 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -161,7 +161,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (83)
+### El resto, por componente (85)
 
 #### parser (43)
 
@@ -211,7 +211,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
 
-#### derivers (10)
+#### derivers (12)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -225,6 +225,8 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M60](deuda/M60.md) | `csjn_analisis`: reescritura contra el schema vigente, post-madurez del pipeline | diferida |  | sin medir |  |  |
 | [M61](deuda/M61.md) | Digesto Jurídico Argentino (ley 26.939) como PRIOR externo del índice de normas + `priorizar_normas.py` | abierta |  | sin medir |  |  |
 | [M90](deuda/M90.md) | Arbitrariedad de sentencia aplicada por la Corte | parcial | `arbitrariedad`, `arb_fuente`, `arb_senal`, `arb_frase` | 1.302 fallos con la doctrina aplicada; κ 0,792 contra la marca de la Secretaría (5.075 fallos) (v57.3, H308) |  |  |
+| [M91](deuda/M91.md) | Columna para los fallos con resultados distintos según el recurso | abierta | `multi_recurso` | al menos 70 de 5.737 fallos (lectura de un modelo sobre la parte dispositiva) (v57.4, H316) |  |  |
+| [M92](deuda/M92.md) | Sacar `outcome` de csjn_casos.csv pide otra vía para los scripts que lo leen | abierta | `outcome` | 1.858 de 5.737 fallos con un valor de outcome que entra en la regla de admisibilidad (v57.4, H316) |  |  |
 
 #### catalogo (4)
 

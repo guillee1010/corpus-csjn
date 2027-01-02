@@ -1,5 +1,7 @@
 # Diseño: mapeo SCDB → corpus-csjn
 
+> **Aviso (H316, 2/1/2027).** Este es un documento de trabajo escrito sobre el parser v18.20. Lo vigente está en el [CODEBOOK](CODEBOOK.md). Dos puntos de este texto ya no valen. El capítulo 1 describe `csjn_casos_recursos` como una fila por parte recurrente y hoy es una fila por caso. El capítulo 3 lista como candidatas las variables de quién asignó y quién escribió la opinión de la mayoría, que el capítulo 10 del CODEBOOK descarta.
+
 **Fuente:** *The Supreme Court Database Codebook*, v2025_01 (121 pp., 61 variables, Spaeth/Washington University–PSU). Documento de trabajo, NO de pipeline. Insumo del **Frente B (materia)** y del candidato de refactor **outcome → disposición + parte**.
 
 **Estado del corpus de referencia:** parser v18.20, 5669 fallos + 193 sumarios.
