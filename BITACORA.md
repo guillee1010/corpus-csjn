@@ -24612,3 +24612,34 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** el golden no cambia. `_manifest.json` re-sellado, 80 artefactos.
 
 **Commits:** 1 (la etapa con sus dos CSV y el sello, el candado, los tests, CODEBOOK 26.0, README, MAPA, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H318 — `outcome` sale de la base por juez (2027-01-02)
+
+**Objetivo:** tercera de cuatro sesiones. Sacar la columna `outcome` de `csjn_casos_votos.csv` (D47). En `csjn_casos.csv` queda (M92).
+
+### H318-01 — Quién lee el archivo
+
+- Se leyó cada script que abre `csjn_casos_votos.csv`. Ninguno usa su `outcome`. En la cadena son `extraer_normas.py` y `construir_bases.py`, que la deja afuera por nombre. También lo abren `check_bases.py`, cinco scripts de validación, dos tests, el explorador y dos scripts de `estadisticas/`. La app de consulta no lo abre.
+- El explorador, `csjn_analisis_v4.py` y `muestrear_validacion.py` usan `outcome`, pero de `csjn_casos.csv`.
+- La única lista que la nombraba en ese archivo era `_meta/documentacion/variables.csv`. Se sacó ese renglón.
+
+### H318-02 — La prueba antes del cambio
+
+- `outcome` era igual a la de `csjn_casos.csv` en las 28.169 filas.
+- Se armó el archivo sin la columna, con un script aparte. Comparadas las otras 20 columnas (563.380 celdas), ninguna cambia.
+- Ocho scripts que lo leen, corridos con el archivo viejo y con el nuevo, dan la misma salida.
+
+### H318-03 — El cambio
+
+- `parser.py` 58.0 deja de escribir la columna. La versión es mayor porque cambia el esquema, como cuando se agregaron columnas a este archivo (45.0 y 48.0).
+- Corrida la cadena entera, de los dieciséis CSV cambia solo `csjn_casos_votos.csv`, que sale igual byte por byte al de la prueba. Las dos bases no cambian.
+- Los κ contra la Secretaría siguen vigentes, porque no usan ese archivo.
+
+### H318 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas, 20 columnas.
+- **Versiones:** `parser.py` 58.0. `CODEBOOK.md` 27.0.
+- **Deuda:** constancias en M92 y en M83 (qué avisar en la próxima publicación de Dataverse, en pausa). D47 aplicada.
+- **Golden y sello:** `csjn_casos_votos.csv` congelado con `--regolden`; `_manifest.json` re-sellado, 80 artefactos.
+
+**Commits:** 1 (el parser con su CSV, golden y sello, CODEBOOK 27.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).

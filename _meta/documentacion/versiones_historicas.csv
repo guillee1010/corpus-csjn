@@ -99,3 +99,6 @@ CODEBOOK.md,parser,57.3,"(since parser v57.3, H307",desde cuándo el tipo B lee 
 CODEBOOK.md,parser,57.3,Recomputed in H312 (parser v57.3),recálculo del gold en H312; la v57.4 (H313) no toca ningún fallo de esa muestra
 _meta/dataverse/README.md,parser,57.0,Figures computed at parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
 CODEBOOK.md,generar_manifiesto,1.20,and since `generar_manifiesto.py` v1.20 also if,desde cuándo --verify controla la lista de archivos del sello (H310)
+CODEBOOK.md,parser,57.4,"Until parser v57.4 (H313, B105)",cuándo se corrigió la parte resolutiva de más de 40 renglones (H313)
+CODEBOOK.md,parser,57.4,the text is right since parser v57.4,desde cuándo 331_p1622 tiene bien por_ello_text (H313)
+CODEBOOK.md,parser,47.0,on Dataverse (parser v47.0) still has it,"versión del parser de la 6.0 de Dataverse, que todavía trae outcome en csjn_casos_votos.csv (H318)"

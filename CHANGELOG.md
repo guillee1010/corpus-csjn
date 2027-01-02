@@ -2,6 +2,11 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H318 (2027-01-02)
+
+- `parser.py` 57.4→58.0 (MAJOR, cambia el esquema). **`csjn_casos_votos.csv` ya no trae `outcome`** y pasa de 21 a 20 columnas (D47). Era una copia de la de `csjn_casos.csv`, donde sigue. Las otras 20 columnas y los otros quince CSV no cambian.
+- `CODEBOOK.md` 26.0→27.0. README, registro de variables y versiones históricas al día. La versión 6.0 de Dataverse todavía trae la columna.
+
 ## H317 (2027-01-02)
 
 - **Dos CSV nuevos, listos para usar.** `csjn_base_por_caso.csv` (5.737 filas, 75 columnas) y `csjn_base_por_juez.csv` (28.169 filas, 84 columnas) unen los otros. Los catorce CSV no cambian.

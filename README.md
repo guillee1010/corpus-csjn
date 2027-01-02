@@ -125,16 +125,16 @@ La SCDB tiene dos direcciones. En [scdb.la.psu.edu](https://scdb.la.psu.edu) est
 
 ## Estado actual
 
-- **Versión del parser:** v57.4
+- **Versión del parser:** v58.0
 - **Universo procesable:** 19 tomos (329–349, excluidos 335 y 336, cuyas firmas de votos son imagen: ver §11 del CODEBOOK)
 - **Casos:** 5.894 (5.737 fallos + 136 sumarios con link a fallo + 21 sumarios editoriales)
 - **Votos individuales:** 28.169
 - **Zonas de texto:** 138.121
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.187
-- **Manifiesto:** `_manifest.json` sella 80 artefactos `[CLEAN]` (sello H317 sobre el dataset de parser v57.4; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 80 artefactos `[CLEAN]` (sello H318 sobre el dataset de parser v58.0; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `57.4` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · construir_bases `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.21` · correr_pipeline `1.12`.
+Versiones de la cadena: parser `58.0` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · construir_bases `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.21` · correr_pipeline `1.12`.
 
 ### Validación
 
@@ -220,7 +220,7 @@ Es una regla y se equivoca. Contra la marca de la Secretaría de Jurisprudencia 
 
 ### Outcome (legacy)
 
-`outcome` es el campo plano heredado, **congelado como legacy** tras el refactor M26 (los ejes canónicos son `disposicion` + `admisibilidad` + `causa_inadmisibilidad`). Se conserva por continuidad. Distribución (22 valores):
+`outcome` es el campo plano heredado, **congelado como legacy** tras el refactor M26 (los ejes canónicos son `disposicion` + `admisibilidad` + `causa_inadmisibilidad`). Se conserva por continuidad. Está solo en `csjn_casos.csv`. Hasta H317 `csjn_casos_votos.csv` traía una copia, que sigue en la versión 6.0 de Dataverse. Distribución (22 valores):
 
 `hace_lugar` 1420 · `competencia` 958 · `desestima` 822 · `procedente` 772 · `confirma` 359 · `otro` 303 · `revoca` 371 · `rechaza` 286 · `abstracto` 119 · `deja_sin_efecto` 91 · `nulidad` 44 · `mal_concedido` 42 · `nulidad_concesion` 31 · `inadmisible_280` 24 · `inadmisible` 23 · `improcedente` 23 · `sin_dispositivo` 0 · `caducidad` 17 · `desierto` 12 · `desistimiento` 10 · `cautelar` 6 · `inadmisible_acordada_4` 4.
 
@@ -248,7 +248,7 @@ corpus-csjn/
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
 │   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.12)
-│   │   ├── parser.py                  ← parser principal (v57.4)
+│   │   ├── parser.py                  ← parser principal (v58.0)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
 │   │   ├── detectar_paginas.py        ← mapa de páginas (etapa de localización)
