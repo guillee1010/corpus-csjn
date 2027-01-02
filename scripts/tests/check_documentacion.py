@@ -48,6 +48,8 @@ documento dice hoy. Por eso no hay que tocar la tabla cuando cambian los datos y
                   fila; columnas = las del CSV, en el orden de los números que siguen al ancla (“_” saltea).
                   Verifica la documentación contra el archivo de resultados guardado; NO recalcula.
   excepcion_tipo  fuente = “archivo:variable”: el tipo declarado no se cumple y está registrado.
+  sello           fuente = manifest (ruta desde la raíz). Cantidad de archivos que verifica
+                  generar_manifiesto.py --verify.
   no_verificable  cifra que el candado no sabe verificar desde el repo; nota = motivo. Queda listada.
   “universo” (columna): solo cuando el TEXTO nombra otra base (“311 entries”); el candado lo informa aparte.
   “conocidas”: “*” = discrepancia registrada en DEUDA_TECNICA (M78), avisa y no bloquea. En distribucion,
@@ -59,11 +61,12 @@ Uso (desde la raíz del repo)
 
 Exit 0 = sin FALLOS (puede haber avisos)   |   Exit 1 = hay al menos un FALLO
 """
-__version__ = "0.2"  # H231 (revisión previa al merge): universo y archivo de origen por variable (variables.csv); distribuciones y filas contra archivos de resultados; versiones en los cuatro documentos (README, CODEBOOK, MAPA y README de Dataverse) con tabla de históricas; la tabla de cifras guarda la posición y no el número; detector de cifras con la convención de cada documento; cobertura y valores fuera de universo. // 0.1 H231: primera versión (no llegó a main).
+__version__ = "0.3"  # H316: tipo de fila “sello”, la cantidad de archivos del sello que dice el README. // 0.2: H231 (revisión previa al merge): universo y archivo de origen por variable (variables.csv); distribuciones y filas contra archivos de resultados; versiones en los cuatro documentos (README, CODEBOOK, MAPA y README de Dataverse) con tabla de históricas; la tabla de cifras guarda la posición y no el número; detector de cifras con la convención de cada documento; cobertura y valores fuera de universo. // 0.1 H231: primera versión (no llegó a main).
 
 import argparse
 import collections
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -77,6 +80,8 @@ csv.field_size_limit(2**31 - 1)
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "auxiliares"))
 import actualizar_codebook as AC  # noqa: E402  (reutiliza cargar() y actualizar(); no duplica la lógica)
+sys.path.insert(0, str(RAIZ / "scripts" / "pipeline"))
+from generar_manifiesto import AUTORADAS  # noqa: E402  (las secciones del sello que listan archivos)
 
 OUT = RAIZ / "output" / "parser"
 META = RAIZ / "_meta" / "documentacion"
@@ -407,6 +412,13 @@ def numero(row, l, tras, fin, conv, porcentaje=False):
     return m
 
 
+def archivos_del_sello(ruta):
+    """Cuántos archivos verifica generar_manifiesto.py --verify con ese manifest."""
+    g = json.loads(ruta.read_text(encoding="utf-8"))
+    return (sum(len(g.get(c, {}).get("files", {})) for c in ("corpus", *AUTORADAS))
+            + len(g.get("inputs", {})) + len(g.get("outputs", {})))
+
+
 def evaluar(row, D, lineas, conv):
     """[5] Evalúa una fila. Devuelve (problemas {ítem: mensaje}, tramos cubiertos [(i, ini, fin)], n_cifras)."""
     i, l, pos, tras, fin = ubicar(row, lineas)
@@ -442,6 +454,16 @@ def evaluar(row, D, lineas, conv):
             if not coincide(calc, doc, dec):
                 probs[col] = f"{col}: dice “{m.group(0).strip()}” y {arch.name} trae {filas[0][col]}"
         return probs, tramos, len(tramos)
+
+    if tipo == "sello":
+        ruta = RAIZ / row["fuente"]
+        if not ruta.exists():
+            raise Problema(f"no existe {row['fuente']}")
+        m = numero(row, l, tras, fin, conv)
+        doc, _ = valor_num(m.group(1), conv)
+        calc = archivos_del_sello(ruta)
+        return ({} if calc == doc else {"*": f"dice “{m.group(1)}” y {row['fuente']} verifica {calc} archivos"}), \
+            [(i, m.start(1), m.end())], 1
 
     if tipo in ("universo", "filas"):
         m = numero(row, l, tras, fin, conv)

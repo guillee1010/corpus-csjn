@@ -24573,3 +24573,9 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Versiones:** `CODEBOOK.md` 25.2. `parser.py` 57.4.
 - **Deuda:** nuevas M91 (columna para resultados distintos según el recurso) y M92 (otra vía para leer `outcome`). Constancia en M83 (README de Dataverse). Decisiones D46 a D54.
 - **Golden y sello:** sin cambios.
+
+### H316-03 — Dos cambios de candado, pedidos por el operador
+
+- Las dos tablas del CODEBOOK con dos pares de columnas, `outcome` y `queja_resultado`, pasan a una columna ordenada de mayor a menor. Así el candado lee todas sus filas. No hay otras en el CODEBOOK, el README ni el README de Dataverse.
+- `check_documentacion.py` 0.3 compara con el sello la cantidad de archivos que dice el README de la raíz. Con 76 en una copia del README, falla.
+- El README de Dataverse también dice 76. Sigue en pausa y quedó anotado en M83.
