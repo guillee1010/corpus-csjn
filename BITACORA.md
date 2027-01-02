@@ -24643,3 +24643,27 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** `csjn_casos_votos.csv` congelado con `--regolden`; `_manifest.json` re-sellado, 80 artefactos.
 
 **Commits:** 1 (el parser con su CSV, golden y sello, CODEBOOK 27.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H319 — Filtrar y descargar en la app de consulta (2027-01-02)
+
+**Objetivo:** cuarta de cuatro sesiones. Una pantalla para filtrar las bases por caso y por juez y bajar el recorte, al modo del análisis en línea de SCDB. No toca el pipeline ni los CSV.
+
+### H319-01 — Lo decidido
+
+- Pestaña nueva, con los criterios en `scripts/consulta/criterios.csv` y los valores tal como están en el CSV.
+- Los 26 fallos con deuda abierta del parser no se excluyen. Es la descarga de la base como está, y la pantalla dice cuántos hay.
+- En la base por juez el gráfico y las cantidades cuentan filas de voto, con el aviso de que para contar fallos hay que usar la base por caso.
+
+### H319-02 — La memoria
+
+Medida en copia local, con las otras pestañas abiertas antes. Streamlit garantiza 690 MB.
+
+- Con las bases enteras en memoria, una persona, pico de 587 a 642 MB al bajar. Se cargan solo las columnas que se ven.
+- Armando el CSV con pandas por partes, dos descargas a la vez, pico de 781 MB. **Invalidado.**
+- Fila por fila con `csv`, una por vez, pero con el archivo entero en memoria, 665 a 684 MB.
+- Además leyendo el archivo a medida que llega, 658 a 707 MB en tres corridas. Es lo que quedó.
+
+### H319 — Estado final
+
+- **Versiones:** `app.py` 0.13, `filtrar.py` 0.1, `vista_filtrar.py` 0.1. Tests nuevos en `test_filtrar.py` y `test_app_consulta.py`.
+- **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.

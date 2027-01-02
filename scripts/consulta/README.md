@@ -2,11 +2,12 @@
 
 En línea, en beta: <https://corpus-csjn.streamlit.app/>
 
-Tiene cinco pestañas. Son conjuntos distintos y no se suman. Cada una tiene su dirección, por ejemplo <https://corpus-csjn.streamlit.app/?ver=Acordadas>, y se carga recién cuando se la abre.
+Tiene seis pestañas. Votos y Filtrar y descargar muestran los mismos fallos. Las demás son conjuntos distintos y no se suman. Cada una tiene su dirección, por ejemplo <https://corpus-csjn.streamlit.app/?ver=Acordadas>, y se carga recién cuando se la abre.
 
 | Pestaña | Qué hay | Cómo se busca |
 |---|---|---|
 | Votos | Los fallos de los tomos 329 a 349 (2006–2026), con el análisis de cómo vota cada juez | Con los filtros de la barra lateral |
+| Filtrar y descargar | Las bases por caso (una fila por fallo) y por juez (una fila por voto) | Con los criterios de la barra lateral |
 | Históricos | Los sumarios y fallos de 1863 a 2005 que carga la Secretaría de Jurisprudencia. Una fila no es un fallo. En otras dos pestañas, los votos que carga la Secretaría | Por año, tomo, página y palabras de la carátula o de las voces |
 | Acordadas | Las acordadas de 1863 a 2026, con el PDF y el texto cuando se pudo leer. En otra pestaña, cuántas hay por año y por tema | Por año, número y palabras del resumen |
 | Resoluciones | Las resoluciones administrativas de 1996 a 2026, con el PDF. En otra pestaña, cuántas hay por año y por tema | Por año, número, tema, subtema y palabras del resumen |
@@ -15,6 +16,15 @@ Tiene cinco pestañas. Son conjuntos distintos y no se suman. Cada una tiene su 
 En Históricos, Acordadas y Resoluciones la búsqueda no distingue mayúsculas ni tildes y encuentra las filas que tienen todas las palabras. Se ven hasta 1.000 filas, lo más reciente primero, y la descarga trae el recorte entero con las columnas que se ven. Las columnas que no se ven están en los CSV de `output/externos/`.
 
 En los históricos, 46.028 enlaces del CSV llevan a una página que solo tiene escrita la dirección del PDF del tomo. La app arma esa dirección. El CSV queda como lo entrega el sitio.
+
+## Filtrar y descargar
+
+Se elige la base, por caso o por juez, y los criterios. Dentro de un criterio los valores se suman y entre criterios se cruzan. Un criterio sin elegir no filtra. La pantalla dice cuántas filas quedan (en la base por juez, cuántas filas de voto y en cuántos fallos), las grafica por año, muestra hasta 1.000 y deja bajar el recorte.
+
+- **Los criterios** están en `criterios.csv`, con tres columnas (`columna`, `nombre`, `base`). `caso` vale en las dos bases y `juez` solo en la base por juez. Para sumar uno se agrega una fila. `anio` e `integracion` no son columnas de la base y los calcula `filtrar.py`.
+- **Los valores** van como están en el CSV. Al lado de cada uno está la cantidad de filas de la base entera.
+- **La descarga** trae todas las columnas de la base. Con la base entera la pantalla pone un enlace al archivo en GitHub. Con un recorte, el CSV se arma recién al apretar el botón, leyendo el archivo fila por fila y de a una descarga por vez.
+- **Los fallos con deuda abierta** del parser no se excluyen, y la pantalla dice cuántos hay en el recorte. Votos los excluye por defecto.
 
 ## Estadísticas
 
@@ -58,8 +68,9 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 
 ## Los archivos
 
-- `app.py` arma la página y las cinco pestañas. Lee la rama main en GitHub y muestra arriba el commit.
+- `app.py` arma la página y las seis pestañas. Lee la rama main en GitHub y muestra arriba el commit.
 - `analisis.py` tiene los cálculos de Votos, sin Streamlit.
+- `filtrar.py` recorta las bases y arma el CSV, sin Streamlit. `vista_filtrar.py` dibuja la pestaña y `criterios.csv` es la tabla de criterios.
 - `externos.py` lee y busca en las tablas de históricos, acordadas y resoluciones, sin Streamlit.
 - `vista_temas.py` dibuja Por año y tema.
 - `estadisticas.py` lee los informes oficiales, sin Streamlit, y `vista_estadisticas.py` los dibuja.
@@ -67,7 +78,7 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 
 Streamlit Cloud actualiza los archivos después de cada cambio en main y vuelve a correr `app.py`, pero deja en memoria los otros módulos. `recargar_modulos()` los vuelve a cargar cuando cambió su archivo. Un módulo nuevo de esta carpeta tiene que sumarse a la lista `MODULOS`.
 
-La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección. Con las tres tablas abiertas usó 470 MB de memoria como máximo (medido el 30/12/2026 en una copia local, con una persona). Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB.
+La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección. Con las tres tablas abiertas usó 470 MB de memoria como máximo (medido el 30/12/2026 en una copia local, con una persona). Con Filtrar y descargar, y dos personas bajando a la vez casi toda la base por juez, el pico fue de 658 a 707 MB en tres corridas (2/1/2027, copia local). Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB.
 
 Es otra herramienta que `scripts/explorador`, que sirve para auditar el corte de fallos y firmas.
 
