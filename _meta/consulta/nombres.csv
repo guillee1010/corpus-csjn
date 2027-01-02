@@ -1,0 +1,108 @@
+columna,como_viene,nombre
+materia,civil_comercial,Civil y comercial
+materia,penal,Penal
+materia,contencioso_administrativo,Contencioso administrativo
+materia,tributario,Tributario
+materia,laboral,Laboral
+materia,,Sin materia asignada
+materia,previsional,Previsional
+materia,ambiental,Ambiental
+materia,procedimiento,Solo cuestiones de procedimiento
+materia,salud,Salud
+materia,consumo,Consumo
+materia,electoral,Electoral
+materia,constitucional,Constitucional
+materia,cambiario,Cambiario
+materia,lesa_humanidad,Lesa humanidad
+materia,penal_cambiario,Penal cambiario
+materia,penal_tributario,Penal tributario
+via_recurso,recurso_extraordinario,Recurso extraordinario
+via_recurso,,Sin vía identificada
+via_recurso,recurso_ordinario,Recurso ordinario
+via_recurso,salto_de_instancia,Salto de instancia
+es_queja,0,No
+es_queja,1,Sí
+is_merit_decision,1,Sí
+is_merit_decision,0,No
+admisibilidad,admite,Admitido
+admisibilidad,sin_marcador,Sin decisión sobre el acceso
+admisibilidad,inadmite,Inadmitido
+admisibilidad,no_aplica,No corresponde
+causa_inadmisibilidad,,No corresponde
+causa_inadmisibilidad,ART_280,Art. 280 CPCCN
+causa_inadmisibilidad,SIN_CUESTION_FEDERAL,Sin cuestión federal suficiente
+causa_inadmisibilidad,CUESTION_ABSTRACTA,Cuestión abstracta
+causa_inadmisibilidad,FALTA_SENTENCIA_DEFINITIVA,Falta sentencia definitiva
+causa_inadmisibilidad,FALTA_FUNDAMENTACION_AUTONOMA,Falta fundamentación autónoma
+causa_inadmisibilidad,FUERA_DE_TERMINO,Fuera de término
+causa_inadmisibilidad,QUEJA_IMPROCEDENTE,Queja improcedente
+causa_inadmisibilidad,ACORDADA_4_2007,Incumple la acordada 4/2007
+causa_inadmisibilidad,RECURSO_ORDINARIO_SIN_REQUISITOS,Recurso ordinario sin los requisitos
+causa_inadmisibilidad,RECURSO_ORDINARIO_DESIERTO,Recurso ordinario desierto
+causa_inadmisibilidad,CADUCIDAD_INSTANCIA,Caducidad de instancia
+causa_inadmisibilidad,DEPOSITO_PREVIO,Depósito previo
+causa_inadmisibilidad,CUESTION_FEDERAL_NO_INTRODUCIDA,Cuestión federal no introducida o no mantenida
+causa_inadmisibilidad,DESISTIMIENTO,Desistimiento
+causa_inadmisibilidad,INTERPOSICION_INCORRECTA,Interpuesto ante quien no corresponde
+causa_inadmisibilidad,FALTA_FIRMA_O_PERSONERIA,Falta de firma o de personería
+causa_inadmisibilidad,PAGO_SIN_RESERVA,Pago o cumplimiento sin reserva
+causa_inadmisibilidad,SUPERIOR_TRIBUNAL_DE_LA_CAUSA,No es del superior tribunal de la causa
+causa_inadmisibilidad,INADMISIBLE_SIN_CAUSAL_EXPLICITA,Causal no identificada por el programa
+causa_inadmisibilidad,FALTA_GRAVAMEN,Falta de gravamen
+causa_inadmisibilidad,SALTO_DE_INSTANCIA_SIN_REQUISITOS,Salto de instancia sin los requisitos
+causa_inadmisibilidad,CASO_NO_JUSTICIABLE,Sin caso o cuestión no justiciable
+causa_inadmisibilidad,RECURRENTE_PROFUGO,Recurrente prófugo
+causa_inadmisibilidad,RECURSO_CONDICIONADO,"Recurso condicionado, subsidiario o adhesivo"
+causa_inadmisibilidad,REMITE_PRECEDENTE,Remite a un precedente
+causa_inadmisibilidad,SUPERINTENDENCIA,Decisión de superintendencia
+causa_inadmisibilidad,INADMISIBLE_REMITE_DICTAMEN,"Remite al dictamen, sin causal identificada"
+causa_inadmisibilidad,LAUDO_IRRECURRIBLE,Laudo irrecurrible
+disposicion,no_fondo,No decide el fondo
+disposicion,deja_sin_efecto,Deja sin efecto
+disposicion,revoca,Revoca
+disposicion,no_revision_competencia,Resuelve una competencia
+disposicion,confirma,Confirma
+disposicion,no_revision_procesal,Resuelve una cuestión procesal
+disposicion,hace_lugar_demanda,Hace lugar a la demanda
+disposicion,rechaza_demanda,Rechaza la demanda
+disposicion,nulidad,Anula la sentencia
+disposicion,nulidad_concesion,Anula la concesión del recurso
+disposicion,grant_remand_implicito,"Admite y devuelve, sin decirlo expresamente"
+disposicion,modifica,Modifica
+parte_ganadora,no_aplica,No corresponde
+parte_ganadora,recurrente_gana,Gana quien recurre
+parte_ganadora,recurrente_pierde,Pierde quien recurre
+parte_ganadora,actor_gana,Gana la parte actora (originaria)
+parte_ganadora,actor_pierde,Pierde la parte actora (originaria)
+reenvia,no,No
+reenvia,si,Sí
+is_originaria,0,No
+is_originaria,1,Sí
+voting_pattern,unanime,Unánime
+voting_pattern,disidencia,Con disidencia
+voting_pattern,segun_su_voto,Con votos concurrentes
+voting_pattern,mixed,Con disidencias y votos concurrentes
+inconstitucionalidad,,Sin declaración de inconstitucionalidad
+inconstitucionalidad,declara,La Corte la declara
+inconstitucionalidad,confirma,La Corte confirma la declarada antes
+arbitrariedad,0,No
+arbitrariedad,1,Sí
+uso_dictamen,,Sin uso registrado
+uso_dictamen,remite,Remite al dictamen
+uso_dictamen,oido,Solo dice que se oyó a la Procuración
+uso_dictamen,conformidad,"De conformidad, con fundamentos propios"
+uso_dictamen,remite_dispositivo,"De conformidad, sin fundamentos propios"
+uso_dictamen,remite_parcial,Remite en parte al dictamen
+uso_dictamen,inoficioso,Dictamen innecesario
+uso_dictamen,menciona,Solo lo menciona
+posicion,mayoria,Mayoría
+posicion,en disidencia,En disidencia
+posicion,según su voto,Según su voto
+posicion,en disidencia parcial,En disidencia parcial
+tipo_voto_sep,,Sin voto separado
+tipo_voto_sep,indeterminado,Sin clasificar
+tipo_voto_sep,B,Rechazo por el art. 280
+tipo_voto_sep,D,Fundamentos propios extensos
+tipo_voto_sep,A,Remite al dictamen
+tipo_voto_sep,C,Adhiere en parte al voto de la mayoría
+tipo_voto_sep,E,Remite a un precedente

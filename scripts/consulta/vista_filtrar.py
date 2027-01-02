@@ -2,15 +2,15 @@
 
 El recorte y el CSV están en filtrar.py. Los criterios van en la barra lateral.
 """
-__version__ = "0.2"  # H319-03: en la base por juez sus criterios van primero; enlace al CODEBOOK; la nota de los años pasa debajo del gráfico. // 0.1 H319: primera versión.
+__version__ = "0.3"  # H321: nombre en castellano al lado de cada valor, en los filtros y en la tabla. // 0.2: H319-03: en la base por juez sus criterios van primero; enlace al CODEBOOK; la nota de los años pasa debajo del gráfico. // 0.1 H319: primera versión.
 
 import externos as ex
 import filtrar as fi
 
 MAXIMO = 1000   # filas que se mandan al navegador; la descarga trae todas
 NOMBRE_BASE = {"caso": "Por caso, una fila por fallo", "juez": "Por juez, una fila por voto"}
-AVISO_VALORES = ("Los valores van como están en el CSV. `1` es sí y `0` es no. Los valores `si`, `no`, "
-                 "`True` y `False` son de otras columnas.")
+AVISO_VALORES = ("Cada valor va como está en el CSV y, al lado, su nombre en castellano. La descarga trae "
+                 "solo el valor.")
 
 
 def miles(n):
@@ -19,6 +19,10 @@ def miles(n):
 
 def _cargar(base, _abrir):
     return fi.leer(base, _abrir(fi.BASES[base]))
+
+
+def _nombres(_abrir):
+    return fi.nombres(_abrir(fi.NOMBRES))
 
 
 def _grafico(st, filas, tabla, unidad):
@@ -48,6 +52,7 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
     unidad = "Filas de voto" if base == "juez" else "Fallos"
     # cache_resource guarda una sola copia para todas las visitas. Nadie la modifica.
     tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la base…")(_cargar)(base, abrir)
+    rotulos = st.cache_data(ttl=3600)(_nombres)(abrir)
 
     sb = st.sidebar
     sb.header("Criterios")
@@ -62,7 +67,8 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
     for columna, nombre in propios + del_caso:
         n = fi.valores(tabla, columna)
         elegido[columna] = sb.multiselect(
-            nombre, list(n), format_func=lambda v, n=n: f"{v or '(vacío)'} ({miles(n[v])})",
+            nombre, list(n),
+            format_func=lambda v, n=n, c=columna: fi.rotulo(rotulos, c, v, miles(n[v])),
             key=f"filtrar_{base}_{columna}", persist_state="session", placeholder="Todos")
 
     filas = fi.filtrar(tabla, elegido)
@@ -86,7 +92,8 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
         columnas = fi.VISIBLES[:1] + [c for c, _ in propios] + fi.VISIBLES[1:] + [c for c, _ in del_caso]
         nombres = {"caso_id_canonico": "Fallo", "date_iso": "Fecha", "case_name_indice": "Carátula",
                    **dict(fi.criterios(base))}
-        st.dataframe(filas[columnas].head(MAXIMO).rename(columns=nombres), hide_index=True, width="stretch")
+        st.dataframe(fi.con_nombres(filas[columnas].head(MAXIMO), rotulos).rename(columns=nombres),
+                     hide_index=True, width="stretch")
 
     ruta = fi.BASES[base]
     if len(filas) == len(tabla):

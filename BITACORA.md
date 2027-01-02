@@ -24704,3 +24704,14 @@ En una copia se quitó una fila con casos de cada una de las 33 tablas. El canda
 - **Versiones:** `check_documentacion.py` 0.4, `actualizar_codebook.py` 0.3, CODEBOOK 27.1.
 - **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.
 - **Deuda:** M78 actualizada. La brecha de H316 queda cerrada.
+
+## H321 — Nombres en castellano en Filtrar y descargar (2027-01-02)
+
+### H321-01 — Lo decidido
+
+El operador pidió un nombre al lado de cada valor, en los filtros y en la tabla, y aprobó los nombres antes del código. Van en `_meta/consulta/nombres.csv`. `juez`, `anio` e `integracion` no llevan filas, porque sus valores ya se leen solos y cada conjuez o año nuevo habría hecho fallar el test. Los de `tipo_voto_sep` siguen lo que hace `clasificar_tipo_voto` en `parser.py`.
+
+### H321 — Estado final
+
+- **Versiones:** `app.py` 0.15, `filtrar.py` 0.2, `vista_filtrar.py` 0.3. Tests nuevos en `test_filtrar.py` y `test_app_consulta.py`.
+- **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello. La descarga trae los valores como están en el archivo.
