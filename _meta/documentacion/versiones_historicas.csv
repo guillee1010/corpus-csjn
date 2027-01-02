@@ -98,3 +98,4 @@ CODEBOOK.md,parser,57.0,"Figures as of parser v57.0, except",versión del parser
 CODEBOOK.md,parser,57.3,"(since parser v57.3, H307",desde cuándo el tipo B lee la cita cortada y existe la tabla de votos por un agravio (H307)
 CODEBOOK.md,parser,57.3,Recomputed in H312 (parser v57.3),recálculo del gold en H312; la v57.4 (H313) no toca ningún fallo de esa muestra
 _meta/dataverse/README.md,parser,57.0,Figures computed at parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
+CODEBOOK.md,generar_manifiesto,1.20,and since `generar_manifiesto.py` v1.20 also if,desde cuándo --verify controla la lista de archivos del sello (H310)

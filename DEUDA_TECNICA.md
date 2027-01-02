@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 137 archivos en `deuda/` (74 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 139 archivos en `deuda/` (76 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -161,7 +161,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (85)
+### El resto, por componente (87)
 
 #### parser (43)
 
@@ -211,12 +211,13 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M53](deuda/M53.md) | Consistencia y legibilidad menores: `RUIDO_FIRMA` hardcodeado vs. jueces-como-dato + docstring de cabecera stale | parcial |  | sin medir |  |  |
 | [M57](deuda/M57.md) | Zonas como fuente única de alcance para los extractores (consumidores pendientes de `_zonas_linea`) | abierta |  | sin medir |  |  |
 
-#### derivers (12)
+#### derivers (14)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
 | [B146](deuda/B146.md) | Pie con parte pre-«por»: «Recurso interpuesto a favor de X por su defensor» pierde la parte (y el «por libre» de gram_v2 diferido) | abierta | `recurrente` | 5 casos leídos (H187) |  |  |
 | [B175](deuda/B175.md) | `_RE_SOBRE`: `\b` roto por token pegado del índice («Federals/» sin espacio) — testigo 343_p1237 (Hug) | abierta |  | 1 testigo (343_p1237) (H219) |  |  |
+| [B232](deuda/B232.md) | `parte_ganadora` tiene valor en fallos que no revisan el fondo | abierta | `parte_ganadora`, `es_revision_fondo` | 63 de 5.737 fallos (51 recurrente_gana y 12 recurrente_pierde) (57.4, H317) |  |  |
 | [M29](deuda/M29.md) | Capa de partes (petitioner/respondent): derivar actor/demandado + tipificación | parcial | `recurrente`, `recurrente_rol`, `recurrido` | 942 filas sin_zona y 873 sin_marcador_recurso en partes_fuente (v56.0, H267) |  |  |
 | [M32](deuda/M32.md) | Clasificador de TIPO SCDB (petitioner/respondent): del nombre a la categoría de Spaeth | abierta |  | sin medir |  |  |
 | [M33](deuda/M33.md) | Derivación de rol por carátula (epílogo con nombre, sin rol) | diseñada | `recurrente_rol` | 2.190 recurrentes con nombre y sin rol (v45.0, H233) |  |  |
@@ -227,6 +228,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M90](deuda/M90.md) | Arbitrariedad de sentencia aplicada por la Corte | parcial | `arbitrariedad`, `arb_fuente`, `arb_senal`, `arb_frase` | 1.302 fallos con la doctrina aplicada; κ 0,792 contra la marca de la Secretaría (5.075 fallos) (v57.3, H308) |  |  |
 | [M91](deuda/M91.md) | Columna para los fallos con resultados distintos según el recurso | abierta | `multi_recurso` | al menos 70 de 5.737 fallos (lectura de un modelo sobre la parte dispositiva) (v57.4, H316) |  |  |
 | [M92](deuda/M92.md) | Sacar `outcome` de csjn_casos.csv pide otra vía para los scripts que lo leen | abierta | `outcome` | 1.858 de 5.737 fallos con un valor de outcome que entra en la regla de admisibilidad (v57.4, H316) |  |  |
+| [M93](deuda/M93.md) | El sí y el no están escritos de tres formas en los CSV | abierta | `es_queja`, `is_originaria`, `is_merit_decision`, `is_full_bench`, `division_por_cuestiones`, `arbitrariedad`, `es_conocido`, `reenvia`, `multi_recurso`, `es_revision_fondo`, `acceso_mixto`, `multi_recurrente`, `dictamen_presente`, `fragmenta_ratio` | 14 columnas: 7 con 1 y 0, 5 con si y no, 2 con True y False (57.4, H317) |  |  |
 
 #### catalogo (4)
 

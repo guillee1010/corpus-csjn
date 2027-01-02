@@ -17,6 +17,7 @@ La tubería viva que produce el dataset (`output/parser/`). Cada script lleva su
 | `derivar_partes.py` | 0.17 | `csjn_casos` + `_epilogo` | `csjn_casos_partes.csv` — recurrente/recurrido + rol (M29) |
 | `derivar_materia.py` | 3.2 | `csjn_casos` + `_textos` + `_meta/vocab_materia/` | `csjn_casos_materia.csv` |
 | `derivar_recursos.py` | 1.1 | `csjn_casos` + `_textos` | `csjn_casos_recursos.csv` — ejes M26; orquesta los `clasificador_*` |
+| `construir_bases.py` | 1.0 | `csjn_casos` + `_recursos` + `_materia` + `_partes` + `_dictamen` + `_arbitrariedad` + `_inconstitucionalidad` + `_votos` | `csjn_base_por_caso.csv`, `csjn_base_por_juez.csv` — las dos bases listas para usar (H317) |
 
 ## Clasificadores (submódulos de `derivar_recursos`)
 

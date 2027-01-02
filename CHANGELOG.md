@@ -2,6 +2,14 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H317 (2027-01-02)
+
+- **Dos CSV nuevos, listos para usar.** `csjn_base_por_caso.csv` (5.737 filas, 75 columnas) y `csjn_base_por_juez.csv` (28.169 filas, 84 columnas) unen los otros. Los catorce CSV no cambian.
+- `construir_bases.py` 1.0, etapa nueva. Corre después de los derivers y antes del sello. Une y elige, no calcula nada.
+- `scripts/tests/check_bases.py` 0.1, candado nuevo (`bases`): las dos bases iguales, celda por celda, a los archivos de donde salen. `correr_candados.py` 0.17→0.18, con 18 candados.
+- `correr_pipeline.py` 1.11→1.12 y `generar_manifiesto.py` 1.20→1.21. El sello pasa de 78 a 80 artefactos. El golden sigue en catorce.
+- `scripts/tests/test_construir_bases.py`, nuevo. `CODEBOOK.md` 25.2→26.0. El capítulo 3 decía 41 columnas de `csjn_casos.csv` y son 43.
+
 ## H314 (2027-01-01)
 
 - `correr_candados.py` 0.16→0.17: el renglón de avance se reescribe en su lugar aunque la ventana cambie de tamaño mientras corre. `scripts/tests/test_avance_candados.py`, nuevo. Ningún CSV cambia.

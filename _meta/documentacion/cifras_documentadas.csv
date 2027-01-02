@@ -236,3 +236,5 @@ C117,CODEBOOK.md,"enters the admissibility rule (",conteo,outcome,desierto|impro
 C118,CODEBOOK.md,"enters the admissibility rule (",conteo,outcome,abstracto,3,,,,,H316
 R78,README.md,`_manifest.json` sella ,sello,output/parser/_manifest.json,,,,,,,H316
 R79,README.md,Tiene que imprimir `[CLEAN] ,sello,output/parser/_manifest.json,,,,,,,H316
+C119,CODEBOOK.md,| `csjn_base_por_caso.csv` | ,universo,fallos,,,,,,,H317
+C120,CODEBOOK.md,| `csjn_base_por_juez.csv` | ,universo,votos,,,,,,,H317
