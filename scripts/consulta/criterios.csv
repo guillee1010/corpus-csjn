@@ -1,0 +1,20 @@
+columna,nombre,base
+anio,Año,caso
+integracion,Integración (titulares en funciones),caso
+materia,Materia,caso
+via_recurso,Vía del recurso,caso
+es_queja,Es queja,caso
+is_merit_decision,Decisión de mérito,caso
+admisibilidad,Admisibilidad,caso
+causa_inadmisibilidad,Causa de inadmisibilidad,caso
+disposicion,Disposición,caso
+parte_ganadora,Parte ganadora,caso
+reenvia,Reenvía,caso
+is_originaria,Competencia originaria,caso
+voting_pattern,Patrón de votación,caso
+inconstitucionalidad,Inconstitucionalidad,caso
+arbitrariedad,Arbitrariedad,caso
+uso_dictamen,Uso del dictamen,caso
+juez,Juez,juez
+posicion,Posición del juez,juez
+tipo_voto_sep,Tipo de voto separado,juez

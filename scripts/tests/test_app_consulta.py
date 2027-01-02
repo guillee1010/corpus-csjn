@@ -8,12 +8,13 @@ Uso, desde la raíz del repo:  python -m pytest scripts/tests/test_app_consulta.
 """
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 testing = pytest.importorskip("streamlit.testing.v1")
 RAIZ = Path(__file__).resolve().parents[2]
 EXTERNAS = {"Históricos": 85903, "Acordadas": 4694, "Resoluciones": 102722}
-ARRIBA = ["Votos", *EXTERNAS, "Estadísticas"]
+ARRIBA = ["Votos", "Filtrar y descargar", *EXTERNAS, "Estadísticas"]
 
 
 @pytest.fixture
@@ -156,3 +157,43 @@ def test_historicos_abre_en_el_grafico_sin_cargar_la_tabla(app):
     assert app.slider(key="votos_h_anios").value == (1990, 2026)
     assert [t.label for t in app.tabs][-6:-3] == ["Por juez y año", "Unanimidad y disidencias", "Buscar"]
     assert not [t for t in app.text_input if t.label.startswith("Palabras")]
+
+
+def filtrar_(app, base="caso", **elegido):
+    """Abre Filtrar y descargar en esa base y elige los valores dados."""
+    app.session_state["filtrar_base"] = base
+    for columna, valores in elegido.items():
+        app.session_state[f"filtrar_{base}_{columna}"] = valores
+    return abrir(app, "Filtrar y descargar")
+
+
+def botones(app):
+    return [b.proto.label for b in app.get("download_button")]
+
+
+@pytest.mark.parametrize("base, elegido, esperado", [
+    ("caso", {"disposicion": ["revoca"], "es_queja": ["1"]},
+     lambda d: (d.disposicion == "revoca") & (d.es_queja == "1")),
+    ("juez", {"juez": ["Fayt"], "posicion": ["en disidencia"]},
+     lambda d: (d.juez == "Fayt") & (d.posicion == "en disidencia"))])
+def test_un_filtro_da_las_filas_de_pandas(app, base, elegido, esperado):
+    d = pd.read_csv(RAIZ / f"output/parser/csjn_base_por_{base}.csv", dtype=str, keep_default_na=False)
+    d = d[esperado(d)]
+    filtrar_(app, base, **elegido)
+    assert len(d) and len(app.dataframe[0].value) == min(len(d), 1000)
+    n = f"{len(d):,}".replace(",", ".")
+    assert any(m.value.startswith(f"**{n} ") for m in app.markdown)
+    assert botones(app) == ["Descargar este recorte (CSV)"]
+
+
+@pytest.mark.parametrize("base", ["caso", "juez"])
+def test_la_base_entera_no_arma_csv(app, base):
+    filtrar_(app, base)
+    assert not botones(app)
+    assert any("no pasan de una a otra" in c.value for c in app.caption)
+    assert any(f"blob/main/output/parser/csjn_base_por_{base}.csv" in m.value for m in app.markdown)
+
+
+def test_un_filtro_sin_filas_no_da_error(app):
+    filtrar_(app, "juez", juez=["Fayt"], anio=["2026"])
+    assert not botones(app)

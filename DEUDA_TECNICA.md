@@ -4,7 +4,7 @@
 
 Tablero de la deuda abierta del proyecto corpus-csjn. Este archivo se genera. Cada deuda abierta vive en `deuda/CODIGO.md` y su estado está en un solo lugar, el encabezado de ese archivo. Para cambiar algo se edita el archivo de la deuda y se corre `python scripts/auxiliares/generar_tablero_deuda.py`.
 
-- Deuda abierta: 139 archivos en `deuda/` (76 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
+- Deuda abierta: 140 archivos en `deuda/` (77 abiertas, 8 diseñadas, 36 parciales, 7 en validación, 12 diferidas).
 - Sin verificar: 14 de esas llevan la nota de que nadie las re-midió desde la sesión indicada.
 - Deuda cerrada: `DEUDA_CERRADA.md`, con su índice al comienzo. Se busca por el código.
 - Decisiones pendientes del operador: `deuda/DECISIONES.md`.
@@ -161,7 +161,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M35](deuda/M35.md) | `csjn_editorial_indice_partes.csv`: output FÓSIL — demover | parcial |  | sin medir |  | sí |
 | [M83](deuda/M83.md) | El README de Dataverse se publica con el número de versión anterior | abierta |  | 2 de 2 publicaciones (4.0 y 5.0) (v45.0, H239) |  | sí |
 
-### El resto, por componente (87)
+### El resto, por componente (88)
 
 #### parser (43)
 
@@ -263,7 +263,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M38](deuda/M38.md) | Disparo de los gates de cierre: pre-commit vs paso del cierre | abierta |  | sin medir | D26 |  |
 | [M62](deuda/M62.md) | Candados de ciclo como GATE del orquestador (el freno no puede depender de un script aparte) | parcial |  | sin medir |  |  |
 
-#### herramientas (9)
+#### herramientas (10)
 
 | Código | Título | Estado | Variables | Magnitud | Decisión | Bloquea republicar |
 |---|---|---|---|---|---|---|
@@ -276,6 +276,7 @@ Tres deudas no tenían código y lo recibieron en H233. M80 es la que el tablero
 | [M45](deuda/M45.md) | Explorador v8: adjudicar poblaciones de gramática de zonas | parcial |  | sin medir |  |  |
 | [M88](deuda/M88.md) | Acordadas manuscritas de la CSJN sin texto (1863–1965) | diferida |  | 1.595 acordadas sin .md (H277) |  |  |
 | [M89](deuda/M89.md) | La consulta en línea y el explorador no leen los datos nuevos | abierta |  | de los 13 CSV de output/parser/, app.py lee 3 y exploradorv8.py lee 8; de output/externos/, las dos leen los históricos, las acordadas, las resoluciones y los informes de la Oficina de Estadísticas (H305) |  |  |
+| [M94](deuda/M94.md) | La app de consulta carga las tablas enteras en memoria; pasar a consultas con DuckDB sobre los mismos CSV | abierta |  | pico de 658 a 707 MB con dos descargas a la vez (690 MB garantizados) (58.0, H319) |  |  |
 
 #### documentacion (5)
 
