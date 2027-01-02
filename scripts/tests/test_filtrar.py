@@ -43,6 +43,7 @@ def test_el_csv_trae_el_recorte_entero_sin_cambiar_valores(base, elegido):
     bajado = pd.read_csv(io.BytesIO(fi.csv_del_recorte(base, lambda: open(RAIZ / fi.BASES[base], "rb"), recorte)),
                          dtype=str, keep_default_na=False)
     d = leer(base)
+    assert list(bajado.columns) == list(d.columns)   # todas y en el orden del archivo, no el de la pantalla
     d = d.assign(anio=d["date_iso"].str[:4])
     for columna, valores in elegido.items():
         d = d[d[columna].isin(valores)]

@@ -43,6 +43,7 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
     aviso_version(st)
     base = st.radio("Base", list(fi.BASES), format_func=NOMBRE_BASE.get, horizontal=True,
                     key="filtrar_base", persist_state="session")
+    st.caption("Los criterios elegidos son de cada base y no pasan de una a otra.")
     unidad = "Filas de voto" if base == "juez" else "Fallos"
     # cache_resource guarda una sola copia para todas las visitas. Nadie la modifica.
     tabla = st.cache_resource(ttl=3600, show_spinner="Cargando la base…")(_cargar)(base, abrir)

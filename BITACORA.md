@@ -24653,6 +24653,8 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - Pestaña nueva, con los criterios en `scripts/consulta/criterios.csv` y los valores tal como están en el CSV.
 - Los 26 fallos con deuda abierta del parser no se excluyen. Es la descarga de la base como está, y la pantalla dice cuántos hay.
 - En la base por juez el gráfico y las cantidades cuentan filas de voto, con el aviso de que para contar fallos hay que usar la base por caso.
+- Los criterios elegidos son de cada base y no pasan de una a otra. La pantalla lo dice.
+- La descarga trae todas las columnas de la base en el orden del archivo, aunque la tabla de la pantalla las ordene distinto.
 
 ### H319-02 — La memoria
 
@@ -24667,3 +24669,4 @@ Medida en copia local, con las otras pestañas abiertas antes. Streamlit garanti
 
 - **Versiones:** `app.py` 0.13, `filtrar.py` 0.1, `vista_filtrar.py` 0.1. Tests nuevos en `test_filtrar.py` y `test_app_consulta.py`.
 - **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.
+- **Deuda:** nueva M94, pasar la app a consultas con DuckDB sobre los mismos CSV. Sin implementar.

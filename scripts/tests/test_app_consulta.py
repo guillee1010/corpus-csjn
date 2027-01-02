@@ -190,6 +190,7 @@ def test_un_filtro_da_las_filas_de_pandas(app, base, elegido, esperado):
 def test_la_base_entera_no_arma_csv(app, base):
     filtrar_(app, base)
     assert not botones(app)
+    assert any("no pasan de una a otra" in c.value for c in app.caption)
     assert any(f"blob/main/output/parser/csjn_base_por_{base}.csv" in m.value for m in app.markdown)
 
 
