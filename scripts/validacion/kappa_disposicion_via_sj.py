@@ -16,7 +16,7 @@ Escribe kappa_disposicion_via_sj.csv (κ, IC 95% bootstrap, n) y kappa_disposici
 confusión por eje) en output/validacion/ o en --salida. La primera línea de cada uno dice la versión del parser y la
 fuente.
 """
-__version__ = "0.6"  # H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.5 H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea de los dos archivos // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
+__version__ = "0.7"  # H312: nombres nuevos de disposicion (hace_lugar_demanda, rechaza_demanda) // 0.6 H269: kappa sale de scripts/pipeline/comunes.py (mejora 9); mismo cálculo // 0.5 H269: lee la tabla publicada por defecto (--sj para el cache); --salida; versión del parser y fuente en la primera línea de los dos archivos // 0.4 H274: anota la huella de los datos que usó (kappas_vigentes.py); mismo cálculo // 0.3 H250: valor salto_de_instancia de via_recurso // 0.2: H224: competencia = sin_revision (criterio del operador: la competencia no es fondo) + eje binario fondo / no fondo // 0.1 H224
 import argparse, csv, json, random, sys
 from collections import Counter
 from pathlib import Path
@@ -35,7 +35,7 @@ DISP_CORPUS = {
     "no_revision_competencia": "sin_revision",  # v0.2, criterio del operador
     "nulidad": "nulidad", "nulidad_concesion": "nulidad",
     "no_fondo": "sin_revision", "no_revision_procesal": "sin_revision",
-    "no_revision_demanda": "demanda",
+    "hace_lugar_demanda": "demanda", "rechaza_demanda": "demanda",
 }
 DISP_SJ = {
     "DEJA SIN EFECTO": "deja_sin_efecto",

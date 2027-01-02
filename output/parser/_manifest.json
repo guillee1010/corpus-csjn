@@ -1,9 +1,9 @@
 {
   "schema_version": 7,
   "manifest_generator_version": "1.20",
-  "generated_at": "2026-12-31T05:44:01.088608+00:00",
+  "generated_at": "2027-01-02T02:22:02.081970+00:00",
   "git": {
-    "commit": "687680c20cdf3125f5624bd8e8a8c60748b0df94",
+    "commit": "8ddf9c2f15e15b2b22912b1b3ccb69325039b6af",
     "dirty": true
   },
   "pipeline_scripts": {
@@ -13,15 +13,15 @@
     "parser.py": "57.3",
     "parser_editorial.py": "1.0",
     "derivar_materia.py": "6.3",
-    "derivar_recursos.py": "1.2",
+    "derivar_recursos.py": "1.3",
     "derivar_dictamen.py": "1.3",
-    "derivar_inconstitucionalidad.py": "2.2",
+    "derivar_inconstitucionalidad.py": "2.3",
     "derivar_arbitrariedad.py": "1.0",
     "extraer_epilogos.py": "0.5",
     "derivar_partes.py": "0.18",
     "extraer_voces.py": "1.0",
     "extraer_normas.py": "1.2",
-    "clasificador_disposicion.py": "1.22",
+    "clasificador_disposicion.py": "1.23",
     "clasificador_via.py": "0.3",
     "clasificador_admision.py": "0.4",
     "clasificador_causa.py": "0.10",
@@ -343,13 +343,13 @@
   },
   "tablas_lecturas": {
     "n_files": 2,
-    "digest": "610248c819aa6a604c9da5a4c427a5ae05b711302c211af38ef59e6bd082805e",
+    "digest": "c59e859bc9b4e405980f5aa74bc2090cca323825d684aff4017f787a24045be1",
     "files": {
       "lecturas_inconstitucionalidad.csv": {
         "path": "_meta/inconstitucionalidad/lecturas_inconstitucionalidad.csv",
-        "sha256": "deabbab56f76d0499bdaceba4c44a23fd4406342eda319fbae5ddb0a36be3082",
-        "n_rows": 59,
-        "n_bytes": 14779
+        "sha256": "d7bc865603d03a76a04981db23c415b0835c96370cc3686115edb556d32b7ac6",
+        "n_rows": 58,
+        "n_bytes": 14732
       },
       "lecturas_tipo_de_norma.csv": {
         "path": "_meta/inconstitucionalidad/lecturas_tipo_de_norma.csv",
@@ -410,7 +410,7 @@
       "path": "output/parser/csjn_casos.csv",
       "generated_by": "parser.py",
       "generator_version": "57.3",
-      "sha256": "c9ca4ef13a9bb7a68a8192a4a6fabe902928bbbd5ad43dab909ecd9bbe4b4cb5",
+      "sha256": "9f931799f0dd6b165eb6b37f75cf3a6ac2bf89a49ce1c8835271cb3c4f8b8d88",
       "n_rows": 5894,
       "n_bytes": 4444190
     },
@@ -426,7 +426,7 @@
       "path": "output/parser/csjn_casos_votos.csv",
       "generated_by": "parser.py",
       "generator_version": "57.3",
-      "sha256": "733363ddab93008af6cb313c92549e0cfd18028196e0605dfb79903dec5b0f43",
+      "sha256": "fecaca6cf3f76ba8a28ff9d1f11b61ef331c95c7228cbb7ae63b1dab43d54769",
       "n_rows": 28169,
       "n_bytes": 27465487
     },
@@ -465,10 +465,10 @@
     "csjn_casos_recursos.csv": {
       "path": "output/parser/csjn_casos_recursos.csv",
       "generated_by": "derivar_recursos.py",
-      "generator_version": "1.2",
-      "sha256": "6f729c067ac8d320dc48fe90e45f613b68fe33b8a2ac42a53e61bef19fbaa49a",
+      "generator_version": "1.3",
+      "sha256": "0bea71ba9f198869f10b461063b6229505dbe758852d4ea403a841023c08f1b2",
       "n_rows": 5894,
-      "n_bytes": 491376
+      "n_bytes": 491261
     },
     "csjn_casos_epilogo.csv": {
       "path": "output/parser/csjn_casos_epilogo.csv",
@@ -498,14 +498,14 @@
       "path": "output/parser/csjn_casos_dictamen.csv",
       "generated_by": "derivar_dictamen.py",
       "generator_version": "1.3",
-      "sha256": "170b8814af10c122e9059abb2890fa086fbe504c435e7f63c891f81a215ae273",
+      "sha256": "78186c75829e9491b36da6c4a3a74b9fbde6ced5eb8edae480eba8864f7a5dee",
       "n_rows": 5894,
-      "n_bytes": 149837
+      "n_bytes": 149829
     },
     "csjn_casos_inconstitucionalidad.csv": {
       "path": "output/parser/csjn_casos_inconstitucionalidad.csv",
       "generated_by": "derivar_inconstitucionalidad.py",
-      "generator_version": "2.2",
+      "generator_version": "2.3",
       "sha256": "8ae390aa7dbe05b2d448488339531d5c30ae48697454ce27abbd08e7204087cc",
       "n_rows": 157,
       "n_bytes": 45046

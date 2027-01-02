@@ -60,18 +60,19 @@ csv.field_size_limit(10**7)
 HERE = Path(__file__).resolve().parent       # scripts/pipeline/
 ROOT = HERE.parents[1]                        # raiz del repo
 sys.path.insert(0, str(HERE))
-from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revision_fondo, __version__ as CLF_VER
+from clasificador_disposicion import disposicion, parte_ganadora_regla, es_revision_fondo, leer_demanda, DEMANDA, __version__ as CLF_VER
 from clasificador_via import via_recurso, completar_via, acceso_mixto, __version__ as VIA_VER
 from clasificador_admision import admisibilidad, __version__ as ADM_VER
 from clasificador_causa import causa_y_fuente, rechazo_que_contesta, __version__ as CAUSA_VER
 from comunes import repartir
 
-__version__ = "1.2"  # H276: los casos se reparten entre los núcleos en trozos seguidos (repartir() de comunes.py) y se juntan en el mismo orden; --procesos 1 los lee uno detrás del otro, como antes. Misma salida. 1.1: H250 (M27): los rechazos que contestan la cuestión salen de inadmite. 1.0: H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
+__version__ = "1.3"  # H312 (B221, D45): en la originaria que decide el fondo, disposicion dice si se hizo lugar a la demanda o se la rechazó, y parte_ganadora, si ganó el actor (actor_gana, actor_pierde). 1.2: H276: los casos se reparten entre los núcleos en trozos seguidos (repartir() de comunes.py) y se juntan en el mismo orden; --procesos 1 los lee uno detrás del otro, como antes. Misma salida. 1.1: H250 (M27): los rechazos que contestan la cuestión salen de inadmite. 1.0: H250 (M27): lee el dictamen para la causa del rechazo que remite a él; columna causa_fuente. 0.9: H250 (M27): pasa el considerando a admisibilidad. 0.8: H250 (M23): columna via_fuente. 0.7: H250 (M23, D24): lee el epílogo; via_recurso completada, con salto_de_instancia, y columna acceso_mixto
 
 CASOS  = ROOT / "output" / "parser" / "csjn_casos.csv"
 TEXTOS = ROOT / "output" / "parser" / "csjn_casos_textos.csv"
 EPILOGO = ROOT / "output" / "parser" / "csjn_casos_epilogo.csv"
 OUT    = ROOT / "output" / "parser" / "csjn_casos_recursos.csv"
+GANA_ACTOR = {"hace_lugar_demanda": "actor_gana", "rechaza_demanda": "actor_pierde"}
 
 def derivar(casos_path=CASOS, textos_path=TEXTOS, epilogo_path=EPILOGO, procesos=0):
     casos = pd.read_csv(casos_path, dtype=str, keep_default_na=False)
@@ -144,6 +145,15 @@ def _derivar_df(df):
             out.loc[i, "disposicion"] = "confirma" if que == "fondo" else "no_revision_competencia"
             out.loc[i, "es_revision_fondo"] = "si" if que == "fondo" else "no"
             out.loc[i, "parte_ganadora"] = parte_ganadora_regla(out.loc[i, "disposicion"])
+
+    # La originaria no revisa la sentencia de otro tribunal. Si decide el fondo, lo que se dispuso es hacer
+    # lugar a la demanda o rechazarla, aunque además anule un acto, y quien gana o pierde es el actor.
+    originaria, fondo = df["is_originaria"] == "1", out["es_revision_fondo"] == "si"
+    out.loc[originaria & fondo, "disposicion"] = df.loc[originaria & fondo, "por_ello_text"].map(leer_demanda)
+    out.loc[originaria, "parte_ganadora"] = "no_aplica"
+    out.loc[originaria & fondo, "parte_ganadora"] = out["disposicion"].map(GANA_ACTOR)
+    # Si el recurso es inadmisible, la Corte no llegó a la demanda (347_p329, 331_p530).
+    out.loc[(out["admisibilidad"] == "inadmite") & out["disposicion"].isin(DEMANDA), "disposicion"] = "no_fondo"
 
     # causa_inadmisibilidad (M26 paso 3 v0.5): RE-CABLEADA del parser al deriver.
     # GATE = admisibilidad=="inadmite" (eje puro), ya NO `outcome`. Detectores textuales

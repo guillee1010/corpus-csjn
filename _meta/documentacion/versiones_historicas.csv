@@ -70,7 +70,6 @@ CODEBOOK.md,parser,49.2,"no change in the schema; parser v49.2 leaves",historia 
 CODEBOOK.md,parser,50.0,up to parser v50.0 there were 601,is_originaria antes de M82 (H251)
 CODEBOOK.md,parser,50.0,"Since parser v50.0 (H250, B218)",por_ello_text hasta la firma (H250)
 CODEBOOK.md,parser,50.0,In H250 (parser v50.0),recálculo del gold en H250
-CODEBOOK.md,parser,51.0,Recomputed in H251 (parser v51.0),recálculo del gold en H251
 CODEBOOK.md,parser,51.0,Before parser v51.0 the κ was 0.810,κ de is_originaria antes de M82 (H251)
 CODEBOOK.md,parser,53.0,Until parser v53.0 that footnote,hasta cuándo el dictamen al pie se tragaba el fallo (H254)
 CODEBOOK.md,parser,53.0,"New in parser v53.0 (H253, B179)",desde cuándo existe division_por_cuestiones (H253)
@@ -95,5 +94,5 @@ CODEBOOK.md,parser,57.0,"`is_full_bench` uses (since parser v57.0, H270)",desde 
 CODEBOOK.md,parser,57.0,"`YYYY-MM-DD` (since parser v57.0, H270)",desde cuándo existe date_iso, límite conocido 6 (H270)
 CODEBOOK.md,detectar_paginas,1.03,"`detectar_paginas.py` v1.03",desde qué versión escribe con fin de línea Unix (H237); la 1.04 (H272) no cambia la salida
 README.md,parser,57.0,Cifras sobre parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos que leen
-CODEBOOK.md,parser,57.0,Figures as of parser v57.0 (H269;,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
+CODEBOOK.md,parser,57.0,"Figures as of parser v57.0, except",versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
 _meta/dataverse/README.md,parser,57.0,Figures computed at parser v57.0,versión del parser con que H269 calculó los κ contra sjconsulta; la v57.1 (H272) no cambia los datos
