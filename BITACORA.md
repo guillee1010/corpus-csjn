@@ -24462,3 +24462,21 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - **Golden y sello:** cuatro CSV congelados con `--regolden` (`casos`, `votos`, `recursos`, `dictamen`); `_manifest.json` re-sellado, 78 artefactos.
 
 **Commits:** 1 (los clasificadores y derivers con sus CSV, golden y sello, los κ recalculados, el test, CODEBOOK 25.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H314 — El avance de los candados no se apila (2027-01-01)
+
+**Objetivo:** el operador corrió los candados en otra PC y el renglón de avance de la regresión salió repetido, uno por segundo. El número H313 queda para B231, en otra sesión.
+
+### H314-01 — Causa y arreglo
+
+- El renglón de avance se cortaba al ancho de la ventana, pero se completaba con espacios hasta el largo del texto más largo que hubiera escrito. El primero de la regresión ("calculando la huella de lo que lee la cadena") mide 133. Si entra entero y después la ventana queda más angosta, cada actualización ocupa más de un renglón y se apila. En la salida que pegó el operador cada renglón mide 120, el ancho que tenía la ventana.
+- `correr_candados.py` 0.17: lo que se escribe no pasa nunca del ancho que la ventana tiene en ese momento. Mismos comandos y mismo criterio de PASS.
+- `test_avance_candados.py`, nuevo, prueba seis secuencias de anchos. Con la versión anterior fallan las dos en que la ventana se achica. No se probó en una consola de Windows.
+
+### H314 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV cambia.
+- **Versiones:** `correr_candados.py` 0.17.
+- **Deuda, golden y sello:** sin cambios.
+
+**Commits:** 1 (el script, el test, CHANGELOG y BITACORA).
