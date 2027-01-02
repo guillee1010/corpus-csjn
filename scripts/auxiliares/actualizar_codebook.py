@@ -11,6 +11,10 @@ Recalcula, desde output/parser/*.csv, las cifras que el CODEBOOK publica en form
 No toca texto: definiciones, límites conocidos (§11), cifras de validación (§9) ni prosa con números. Lo que
 no sabe recalcular lo deja como está; la revisión del texto es del operador.
 
+Desde v0.3 avisa además si los datos traen un valor que su tabla de §8 no lista (las celdas vacías van en la fila
+*(null)*). No agrega filas: la descripción la escribe el operador. Cada valor lleva su fila, no hay filas que
+agrupen. Una “|” dentro de un valor se escribe “\\|” en la tabla.
+
 Dónde se mide cada cifra en línea (3), desde v0.2: en el archivo de la sección del diccionario donde está
 documentada la variable ("## N. Variable Dictionary — `archivo`" o "### `archivo`"). Si
 `_meta/documentacion/variables.csv` declara que esa columna es una copia denormalizada (origen distinto del
@@ -23,7 +27,7 @@ Uso, desde la raíz del repo:
   python scripts/auxiliares/actualizar_codebook.py --subir     # además sube la versión menor del CODEBOOK (3.1 -> 3.2)
 Va en el cierre de todo ciclo que cambie outputs canónicos, DESPUÉS del regolden.
 """
-__version__ = "0.2"  # H231: las cifras en línea se miden en el archivo de la sección (o en el de origen si la columna es copia, según _meta/documentacion/variables.csv); actualizar() informa qué números cubre (cubiertas). // 0.1 H227: generaliza actualizar_codebook_v44.py (diagnóstico H227) con --check y --subir
+__version__ = "0.3"  # H320: valores de los datos sin fila en su tabla de §8; “\\|” en la tabla es “|” en los datos. // 0.2: H231: las cifras en línea se miden en el archivo de la sección (o en el de origen si la columna es copia, según _meta/documentacion/variables.csv); actualizar() informa qué números cubre (cubiertas). // 0.1 H227: generaliza actualizar_codebook_v44.py (diagnóstico H227) con --check y --subir
 import argparse, collections, csv, re, sys
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding="utf-8")
@@ -70,9 +74,11 @@ def cargar_origenes(path=VARIABLES):
         return {(r["archivo"], r["variable"]): r["origen"] for r in csv.DictReader(f)}
 
 
-def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None):
+def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None, faltantes=None):
     """Recalcula las cifras tabulares. origenes: {(archivo, variable): archivo de origen}.
-    cubiertas: lista opcional donde se anota (índice de línea, inicio, fin) de cada número que se verifica."""
+    cubiertas: lista opcional donde se anota (índice de línea, inicio, fin) de cada número que se verifica.
+    faltantes: lista opcional donde se anota (n° de línea del título, columna, {valor: filas}) de cada tabla de §8 que
+    no lista todos los valores de los datos."""
     cambios = []
     origenes = origenes or {}
 
@@ -95,6 +101,7 @@ def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None):
             poner(i, m.group(1) + fmt(len(filas)) + m.group(4) + str(len(h)) + m.group(6))
     # (2) tablas de §8
     col = archivo = None
+    listados = {}   # línea del título -> (columna, archivo, valores que la tabla lista)
     for i in range(inicio_8, len(lineas)):
         l = lineas[i]
         if l.startswith("## ") and i > inicio_8:
@@ -102,6 +109,8 @@ def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None):
         m = RE_SECCION.match(l)
         if m:
             col, archivo = COLUMNA_DE_SECCION.get(m.group(1), m.group(1)), m.group(2)
+            titulo = i
+            listados[titulo] = (col, archivo, set())
             continue
         if not col:
             continue
@@ -109,14 +118,24 @@ def actualizar(lineas, tablas, version_parser, origenes=None, cubiertas=None):
         if c is None:
             continue
         m = RE_FILA_VALOR.match(l)
-        if m and (m.group(2) in c or re.fullmatch(r"[a-z_]+", m.group(2))):
+        valor = m.group(2).replace("\\|", "|") if m else None
+        if m:
+            listados[titulo][2].add(valor)
+        if m and (valor in c or re.fullmatch(r"[a-z_]+", valor)):
             cubre(i, m, 3)
-            poner(i, m.group(1) + fmt(c.get(m.group(2), 0)) + m.group(4))
+            poner(i, m.group(1) + fmt(c.get(valor, 0)) + m.group(4))
             continue
         m = RE_FILA_NULO.match(l)
         if m:
+            listados[titulo][2].add("")
             cubre(i, m, 2)
             poner(i, m.group(1) + fmt(c.get("", 0)) + m.group(3))
+    if faltantes is not None:
+        for i, (col, archivo, vistos) in listados.items():
+            c = conteo(tablas, col, archivo) or {}
+            sin_fila = {k: n for k, n in sorted(c.items()) if k not in vistos}
+            if sin_fila:
+                faltantes.append((i + 1, col, sin_fila))
     # (3) cifras en línea del diccionario
     seccion = None   # archivo de la sección del diccionario en curso
     for i in range(0, inicio_8):
@@ -171,14 +190,18 @@ def main():
     texto = cb.read_text(encoding="utf-8")
     lineas = texto.split("\n")
     version_parser = RE_VERSION_PARSER.search(Path(a.parser).read_text(encoding="utf-8")).group(1)
-    cambios = actualizar(lineas, cargar(Path(a.outputs)), version_parser, cargar_origenes())
+    faltantes = []
+    cambios = actualizar(lineas, cargar(Path(a.outputs)), version_parser, cargar_origenes(), faltantes=faltantes)
 
     print(f"actualizar_codebook v{__version__} · parser v{version_parser} · {len(cambios)} línea(s) con cifras distintas")
     for n, viejo, nuevo in cambios:
         print(f"  L{n}\n    antes:  {viejo[:150]}\n    ahora:  {nuevo[:150]}")
+    for n, col, sin_fila in faltantes:
+        print(f"  L{n} `{col}`: valores sin fila en la tabla (agregarlos a mano): {sin_fila}")
     if a.check:
-        print("[CHECK] " + ("CLEAN" if not cambios else "FAIL: el CODEBOOK no coincide con los outputs"))
-        return 1 if cambios else 0
+        mal = cambios or faltantes
+        print("[CHECK] " + ("FAIL: el CODEBOOK no coincide con los outputs" if mal else "CLEAN"))
+        return 1 if mal else 0
     if cambios:
         if a.subir:
             print("  versión del CODEBOOK:", subir_version(lineas) or "no encontrada")

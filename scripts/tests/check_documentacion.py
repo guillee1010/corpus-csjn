@@ -16,8 +16,8 @@ Tres tablas declarativas, en _meta/documentacion/:
   versiones_historicas.csv menciones de versiones viejas que son históricas a propósito (“since parser v42.0”).
 
 Qué chequea
-  [1] CODEBOOK: tablas de archivos (§2), cifras en línea del diccionario (§3 a §7), tablas de valores (§8)
-      y versión del parser. Reutiliza actualizar_codebook.actualizar() en memoria.
+  [1] CODEBOOK: tablas de archivos (§2), cifras en línea del diccionario (§3 a §7), tablas de valores (§8),
+      valores de los datos sin fila en su tabla de §8 y versión del parser. Reutiliza actualizar_codebook.actualizar() en memoria.
   [2] Variables: cada columna de cada CSV está declarada y documentada; cada tipo que declara el CODEBOOK
       (integer, integer (0/1), string, string (si/no), boolean) contra los valores de ESE archivo.
   [3] Versiones: toda mención “script vX.Y” en los cuatro documentos, más la cadena de versiones del
@@ -61,7 +61,7 @@ Uso (desde la raíz del repo)
 
 Exit 0 = sin FALLOS (puede haber avisos)   |   Exit 1 = hay al menos un FALLO
 """
-__version__ = "0.3"  # H316: tipo de fila “sello”, la cantidad de archivos del sello que dice el README. // 0.2: H231 (revisión previa al merge): universo y archivo de origen por variable (variables.csv); distribuciones y filas contra archivos de resultados; versiones en los cuatro documentos (README, CODEBOOK, MAPA y README de Dataverse) con tabla de históricas; la tabla de cifras guarda la posición y no el número; detector de cifras con la convención de cada documento; cobertura y valores fuera de universo. // 0.1 H231: primera versión (no llegó a main).
+__version__ = "0.4"  # H320: [1] falla si los datos traen un valor que su tabla del CODEBOOK §8 no lista. // 0.3: H316: tipo de fila “sello”, la cantidad de archivos del sello que dice el README. // 0.2: H231 (revisión previa al merge): universo y archivo de origen por variable (variables.csv); distribuciones y filas contra archivos de resultados; versiones en los cuatro documentos (README, CODEBOOK, MAPA y README de Dataverse) con tabla de históricas; la tabla de cifras guarda la posición y no el número; detector de cifras con la convención de cada documento; cobertura y valores fuera de universo. // 0.1 H231: primera versión (no llegó a main).
 
 import argparse
 import collections
@@ -656,10 +656,11 @@ def main():
         F.extend((n, m) for m in fallos)
         A.extend((n, m) for m in avisos)
 
-    cub_ac = []
-    cambios = AC.actualizar(list(docs["CODEBOOK.md"]), T, version_parser, AC.cargar_origenes(), cub_ac)
+    cub_ac, sin_fila = [], []
+    cambios = AC.actualizar(list(docs["CODEBOOK.md"]), T, version_parser, AC.cargar_origenes(), cub_ac, sin_fila)
     cierra(1, f"CODEBOOK, tablas y cifras en línea ({len(cub_ac)} números)",
-           [f"CODEBOOK L{n}: dice “{v[:80]}” · los datos dan “{nv[:80]}”" for n, v, nv in cambios])
+           [f"CODEBOOK L{n}: dice “{v[:80]}” · los datos dan “{nv[:80]}”" for n, v, nv in cambios]
+           + [f"CODEBOOK L{n}: a la tabla de `{col}` le faltan valores de los datos: {s}" for n, col, s in sin_fila])
 
     f2, a2, n2 = check_variables(D, dicc, excepciones)
     cierra(2, f"Variables: {len(variables)} declaradas, {n2} tipos contra los valores", f2, a2)
