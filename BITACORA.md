@@ -24450,7 +24450,9 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 
 ### H312-08 — Decisiones del operador
 
-- D44 y D45. Pidió revisar la propuesta con el REEL antes del PR y, con el resultado a la vista, aprobó abrirlo. La orden de fusionar queda pendiente.
+- D44 y D45. Pidió revisar la propuesta con el REEL antes del PR y, con el resultado a la vista, aprobó abrirlo.
+- En 338_p927 la Corte rechazó la demanda y el actor perdió, así que los dos valores están bien. Queda en B230 solo por `es_revision_fondo`.
+- Dio la orden de fusionar el PR 166.
 
 ### H312 — Estado final
 
