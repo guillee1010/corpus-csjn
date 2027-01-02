@@ -63,3 +63,5 @@ Las decisiones D1 a D21 de la auditoría H230 (informe `Auditoria H230 corpus-cs
 - D52. TOMADA el 2/1/2027 (H316). Se llaman `csjn_base_por_caso.csv` y `csjn_base_por_juez.csv` y van en `output/parser`.
 - D53. TOMADA el 2/1/2027 (H316). No se arma una organización por recurso. La medida de los fallos con resultados distintos según el recurso está en `output/validacion/lectura_fallos_varios_recursos.md` (M91).
 - D54. TOMADA el 2/1/2027 (H316). La app suma una pantalla de filtrar y descargar, con los criterios en una tabla.
+- D55. TOMADA el 2/1/2027 (H317). La etapa se llama `construir_bases.py` y el candado `check_bases.py`. En las dos bases van primero dieciséis columnas de consulta frecuente, con `is_merit_decision` y sin `reenvia`, y las demás en el orden de sus archivos.
+- D56. TOMADA el 2/1/2027 (H317). Las columnas de las bases no se declaran una por una en `_meta/documentacion/variables.csv`. El CODEBOOK da la regla y remite a los archivos de origen, y `check_bases.py` toma las columnas esperadas de los encabezados de esos archivos. Costo evitado, 159 filas nuevas y cambios en dos scripts.

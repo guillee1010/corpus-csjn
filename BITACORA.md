@@ -24580,3 +24580,35 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - `check_documentacion.py` 0.3 compara con el sello la cantidad de archivos que dice el README de la raíz. Con 76 en una copia del README, falla.
 - El README de Dataverse también dice 76. Sigue en pausa y quedó anotado en M83.
 - M78 (discrepancias del candado de documentación): anotado que no avisa cuando los datos traen un valor que no figura en una tabla del CODEBOOK §8. Vale para las 33. Hoy falta `intersticio` en la de `zona`.
+
+## H317 — Las dos bases listas para usar, por caso y por juez (2027-01-02)
+
+**Objetivo:** segunda de cuatro sesiones. Sumar a la cadena una etapa que arme un archivo por caso y otro por juez a partir de los catorce CSV (D46 a D52).
+
+### H317-01 — La etapa
+
+- `construir_bases.py` une siete archivos por `caso_id_canonico`, se queda con los fallos y deja afuera `outcome` y `texto_voto`. Las columnas del juez son las de `csjn_casos_votos.csv` que `csjn_casos.csv` no tiene.
+- Salen 5.737 filas y 75 columnas (5,9 MB) por caso, y 28.169 filas y 84 columnas (30,6 MB) por juez. Antes de escribirla se probó la unión en una carpeta aparte, con otro código, y da lo mismo celda por celda.
+- Las columnas van con dieciséis de consulta frecuente adelante. En el orden de los archivos, `disposicion` quedaba en la 43 y `materia` en la 54. El operador sacó `reenvia` de ese grupo y puso `is_merit_decision` (D55).
+- No está en `etapas_cadena()`, porque de esa lista sale el golden. En `--regolden` vuelve a correr antes de sellar.
+
+### H317-02 — El candado
+
+- `check_bases.py` no usa el código de la etapa y toma las columnas esperadas de los encabezados de los archivos de origen, por pedido del operador. Con una celda cambiada en una copia de la base por juez, falla y nombra el fallo, el juez y la columna. Con una columna agregada a una copia de `csjn_casos_materia.csv`, también.
+- Se midió si convenía que `check_documentacion.py` leyera las bases. Leídas antes que los otros archivos, 26 renglones del CODEBOOK pasaban a contarse sobre los 5.737 fallos y no sobre las 5.894 entradas. Con las columnas heredadas alcanza con el candado nuevo (D56).
+
+### H317-03 — Lo que apareció de paso
+
+- B232, nueva, sin corregir por decisión del operador: 63 fallos con `parte_ganadora` y `es_revision_fondo = no`. B138 y B143, cerradas, ya lo decían para 26 de ellos.
+- M93, nueva, sin corregir por decisión del operador: el sí y el no están escritos de tres formas. El CODEBOOK, capítulo 2, lista qué columnas usan cada una en las bases.
+- El CODEBOOK decía 41 columnas de `csjn_casos.csv` y son 43. El README decía 22 archivos CSV en las partes 1 y 2, y eran 23. Con los dos nuevos son 25. El README y el MAPA decían doce etapas y eran trece. Ahora son catorce.
+- El texto que se había propuesto para empezar decía que la base por caso trae todo lo que el dataset dice del fallo. No trae los textos, las normas citadas ni las voces, así que se cambió.
+
+### H317 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. Los catorce CSV no cambian.
+- **Versiones:** `construir_bases.py` 1.0, `check_bases.py` 0.1, `correr_pipeline.py` 1.12, `generar_manifiesto.py` 1.21, `correr_candados.py` 0.18 (18 candados), `CODEBOOK.md` 26.0. `parser.py` sigue en 57.4.
+- **Deuda:** nuevas B232 y M93. Constancia en M83 (qué sumar al paquete de Dataverse, en pausa). Decisiones D55 y D56.
+- **Golden y sello:** el golden no cambia. `_manifest.json` re-sellado, 80 artefactos.
+
+**Commits:** 1 (la etapa con sus dos CSV y el sello, el candado, los tests, CODEBOOK 26.0, README, MAPA, tablas de documentación, deuda, CHANGELOG y BITACORA).

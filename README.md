@@ -8,7 +8,7 @@ Producto base de la tesis de Maestría en Teoría del Derecho Aplicada y Argumen
 
 ## Los datos
 
-Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 22 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. La parte 5 son las resoluciones administrativas, en una tabla. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
+Para usar los datos no hace falta leer los scripts. Las partes 1 y 2 son 25 archivos CSV en dos carpetas. La parte 3 son las estadísticas oficiales de la Corte, en una carpeta por informe. La parte 4 son las acordadas, en una tabla y en texto. La parte 5 son las resoluciones administrativas, en una tabla. Cada tabla dice qué trae el archivo y qué script lo produce. El significado de cada columna está en el [CODEBOOK](CODEBOOK.md).
 
 ### 1. Los fallos publicados en la colección Fallos
 
@@ -16,14 +16,16 @@ Carpeta [`output/parser`](output/parser).
 
 **Origen.** Los [tomos de la colección Fallos](https://sjservicios.csjn.gov.ar/sj/tomosFallos.do?method=iniciar) en PDF que publica la Secretaría de Jurisprudencia de la Corte. Son los tomos 329 a 349 (2006 a 2026), sin el 335 y el 336. Los datos son elaboración propia a partir de ese texto.
 
-Los archivos se unen por la columna `caso_id_canonico`, salvo `csjn_casos_editorial.csv`, que va por tomo. **Para empezar, abrir `csjn_casos.csv`.**
+**Para empezar, abrir uno de estos dos archivos.** `csjn_base_por_caso.csv` tiene una fila por fallo, con los datos generales, lo que decidió la Corte, la materia, las partes, el uso del dictamen, la arbitrariedad y la inconstitucionalidad. `csjn_base_por_juez.csv` tiene una fila por juez y por fallo, con lo mismo más lo que votó cada juez. Los textos, las normas citadas y las voces están en sus propios archivos. Los dos se generan a partir de los otros catorce, que siguen siendo la fuente y se unen por la columna `caso_id_canonico`, salvo `csjn_casos_editorial.csv`, que va por tomo.
 
 La tercera columna es para quien conoce la [Supreme Court Database (SCDB)](https://scdb.la.psu.edu/online-codebook), la base de la Corte Suprema de los Estados Unidos. La equivalencia es conceptual, no idéntica (CODEBOOK, capítulo 10).
 
 | Archivo | Qué trae | Equivalente aproximado en la SCDB | Lo produce |
 |---|---|---|---|
-| [`csjn_casos.csv`](output/parser/csjn_casos.csv) | Los datos generales de cada fallo (carátula, fecha, tomo, jueces, tribunal de origen) | La base por caso (*case-centered*) | [`parser.py`](scripts/pipeline/parser.py) |
-| [`csjn_casos_votos.csv`](output/parser/csjn_casos_votos.csv) | Qué votó cada juez en cada fallo | La base por juez (*justice-centered*), variable *vote* | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_base_por_caso.csv`](output/parser/csjn_base_por_caso.csv) | Una fila por fallo, lista para usar. Une los datos de siete de los archivos que siguen | La base por caso (*case-centered*) | [`construir_bases.py`](scripts/pipeline/construir_bases.py) |
+| [`csjn_base_por_juez.csv`](output/parser/csjn_base_por_juez.csv) | Una fila por juez y por fallo, lista para usar. Trae lo que votó cada juez y todos los datos de la base por caso | La base por juez (*justice-centered*) | [`construir_bases.py`](scripts/pipeline/construir_bases.py) |
+| [`csjn_casos.csv`](output/parser/csjn_casos.csv) | Los datos generales de cada fallo (carátula, fecha, tomo, jueces, tribunal de origen) | — | [`parser.py`](scripts/pipeline/parser.py) |
+| [`csjn_casos_votos.csv`](output/parser/csjn_casos_votos.csv) | Qué votó cada juez en cada fallo, con el texto de su voto | *vote* | [`parser.py`](scripts/pipeline/parser.py) |
 | [`csjn_casos_recursos.csv`](output/parser/csjn_casos_recursos.csv) | Qué decidió la Corte en cada fallo y por qué vía llegó el caso | *caseDisposition*, *partyWinning* y, para la vía, *jurisdiction* | [`derivar_recursos.py`](scripts/pipeline/derivar_recursos.py) |
 | [`csjn_casos_materia.csv`](output/parser/csjn_casos_materia.csv) | De qué materia es cada fallo | *issueArea* | [`derivar_materia.py`](scripts/pipeline/derivar_materia.py) |
 | [`csjn_casos_partes.csv`](output/parser/csjn_casos_partes.csv) | Quién recurrió y contra quién en cada fallo, cuando el tomo lo dice | *petitioner* y *respondent* | [`derivar_partes.py`](scripts/pipeline/derivar_partes.py) |
@@ -37,7 +39,7 @@ La tercera columna es para quien conoce la [Supreme Court Database (SCDB)](https
 | [`csjn_casos_zonas.csv`](output/parser/csjn_casos_zonas.csv) | En qué líneas del tomo está cada parte de cada fallo | — | [`parser.py`](scripts/pipeline/parser.py) |
 | [`csjn_casos_editorial.csv`](output/parser/csjn_casos_editorial.csv) | Qué partes del tomo no son fallos | — | [`parser.py`](scripts/pipeline/parser.py) |
 
-De las 5.894 filas de `csjn_casos.csv`, 5.737 son fallos. Las otras 157 son entradas en las que el tomo publica solo el sumario. Se distinguen por la columna `tipo_entrada`.
+De las 5.894 filas de `csjn_casos.csv`, 5.737 son fallos. Las otras 157 son entradas en las que el tomo publica solo el sumario. Se distinguen por la columna `tipo_entrada`. Las dos bases listas para usar traen solo los fallos. En la base por juez los datos del fallo se repiten en la fila de cada juez, así que para contar fallos hay que usar la base por caso.
 
 ### 2. Lo que carga la Secretaría de Jurisprudencia de la Corte (sjconsulta)
 
@@ -130,9 +132,9 @@ La SCDB tiene dos direcciones. En [scdb.la.psu.edu](https://scdb.la.psu.edu) est
 - **Zonas de texto:** 138.121
 - **Zonas editoriales:** 152
 - **Normas citadas:** 15.187
-- **Manifiesto:** `_manifest.json` sella 78 artefactos `[CLEAN]` (sello H313 sobre el dataset de parser v57.4; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
+- **Manifiesto:** `_manifest.json` sella 80 artefactos `[CLEAN]` (sello H317 sobre el dataset de parser v57.4; el sello H237, sobre la v45.0, verificaba igual en su disco, en un clon limpio de Linux y en el paquete de Dataverse)
 
-Versiones de la cadena: parser `57.4` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.20` · correr_pipeline `1.11`.
+Versiones de la cadena: parser `57.4` · extraer_epilogos `0.5` · extraer_normas `1.2` · derivar_partes `0.18` · extraer_voces `1.0` · derivar_materia `6.3` · derivar_recursos `1.3` · derivar_dictamen `1.3` · derivar_inconstitucionalidad `2.3` · derivar_arbitrariedad `1.0` · construir_bases `1.0` · clasificador_disposicion `1.23` · clasificador_via `0.3` · clasificador_admision `0.4` · clasificador_causa `0.10` · generar_manifiesto `1.21` · correr_pipeline `1.12`.
 
 ### Validación
 
@@ -245,7 +247,7 @@ corpus-csjn/
 ├── requirements.txt                   ← dependencias de Python (pandas para la cadena; numpy y openpyxl para la validación)
 ├── scripts/
 │   ├── pipeline/                      ← pipeline productivo + orquestador + sello
-│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.11)
+│   │   ├── correr_pipeline.py         ← orquestador de la cadena (v1.12)
 │   │   ├── parser.py                  ← parser principal (v57.4)
 │   │   ├── parser_editorial.py        ← zonas editoriales (librería)
 │   │   ├── construir_catalogo.py      ← catálogo (etapa de localización)
@@ -260,12 +262,13 @@ corpus-csjn/
 │   │   ├── derivar_dictamen.py        ← uso del dictamen de la Procuración (v1.3)
 │   │   ├── derivar_inconstitucionalidad.py ← normas declaradas inconstitucionales (v2.3)
 │   │   ├── derivar_arbitrariedad.py   ← fallos que aplican la doctrina de la arbitrariedad (v1.0)
+│   │   ├── construir_bases.py         ← une los CSV en las dos bases listas para usar, por caso y por juez (v1.0)
 │   │   ├── clasificador_disposicion.py ← lógica de disposición/mérito (v1.23, librería)
 │   │   ├── clasificador_admision.py   ← lógica de admisibilidad (v0.4, librería)
 │   │   ├── clasificador_causa.py      ← lógica de causa de inadmisibilidad (v0.10, librería)
 │   │   ├── clasificador_via.py        ← lógica de vía del recurso (v0.3, librería)
 │   │   ├── comunes.py                 ← unión de palabras cortadas, κ de Cohen e intervalo de Wilson, una sola versión de cada uno (v1.0, librería)
-│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.20)
+│   │   └── generar_manifiesto.py      ← sella output/parser/_manifest.json (v1.21)
 │   ├── validacion/                    ← confiabilidad: censo contra sjconsulta + gold n300 (ver su README)
 │   │   ├── cruce_sjconsulta.py        ← baja sjconsulta y cruza posiciones
 │   │   ├── kappa_sjconsulta.py        ← κ de posiciones contra SJ, desde la tabla publicada
@@ -297,7 +300,7 @@ corpus-csjn/
 │   │   └── pdf_to_md_v2.py            ← convierte los PDF de los tomos en los .md de corpus/ (con PyMuPDF 1.27.2.3)
 │   ├── tests/                         ← harness de regresión + gates
 │   │   ├── check_regresion.py         ← regresión contra el golden, los catorce CSV (v2.6)
-│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; saltea la regresión si no cambió nada de lo que lee la cadena (--forzar-regresion la corre igual); muestra el porcentaje y lo que falta de cada candado y del total con los tiempos de la última corrida (output/_tmp_tiempos_candados/); salidas en output/_tmp_candados/ (v0.14)
+│   │   ├── correr_candados.py         ← corre todos los candados de una vez, con --solo y --sin; saltea la regresión si no cambió nada de lo que lee la cadena (--forzar-regresion la corre igual); muestra el porcentaje y lo que falta de cada candado y del total con los tiempos de la última corrida (output/_tmp_tiempos_candados/); salidas en output/_tmp_candados/ (v0.18)
 │   │   └── test_*.py · gate_manifiesto.py · check_*.py   (en cada PR los corre GitHub, .github/workflows/controles.yml)
 │   ├── auditoria/                     ← auditor canónico (+ PoCs por sesión)
 │   │   └── auditar_fallo.py
@@ -308,6 +311,8 @@ corpus-csjn/
 │   └── visor/                         ← visor de auditoría
 ├── output/
 │   ├── parser/                        ← outputs canónicos del parser + derivers
+│   │   ├── csjn_base_por_caso.csv     ← una fila por fallo, lista para usar
+│   │   ├── csjn_base_por_juez.csv     ← una fila por juez y por fallo, lista para usar
 │   │   ├── csjn_casos.csv             ← dataset de casos (5.894 · 43 columnas)
 │   │   ├── csjn_casos_textos.csv      ← blobs de texto crudos (considerando/por_ello/firma)
 │   │   ├── csjn_casos_votos.csv       ← votos individuales (28.169)
@@ -352,16 +357,17 @@ corpus/*.md
       derivar_dictamen.py      → csjn_casos_dictamen.csv   (usa recursos)
       derivar_inconstitucionalidad.py → csjn_casos_inconstitucionalidad.csv   (usa recursos)
       derivar_arbitrariedad.py → csjn_casos_arbitrariedad.csv   (usa recursos, dictamen y voces)
-[7] generar_manifiesto.py      → _manifest.json (sella, último paso)
+[7] construir_bases.py         → csjn_base_por_caso.csv, csjn_base_por_juez.csv   (une los CSV anteriores)
+[8] generar_manifiesto.py      → _manifest.json (sella, último paso)
 ```
 
 Los **clasificadores** (`disposicion`, `admision`, `causa`, `via`) son librerías sin `__main__`: no producen CSV propio, los importa `derivar_recursos`. La etapa con I/O es el deriver; los clasificadores son su lógica.
 
-El orquestador **`correr_pipeline.py`** (v1.11; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (catorce desde H308, los cinco del parser y los nueve de los derivers), y `check_regresion.py` (v2.6) los compara celda por celda. Corrido suelto, corre la cadena entera en una carpeta temporal. Desde la v1.9 (H265) el orquestador corre la cadena una sola vez por corrida y le pide a ese control que compare lo que acaba de producir en `output/parser/` (`--carpeta`). Desde la v1.10 (H276) los derivers que no dependen entre sí corren a la vez, y `--derivers-de-a-uno` los corre uno detrás del otro, como antes. Solo en `--solo-derivers`, donde el parser no se corre, el control sigue corriendo la cadena entera aparte. `--regolden` congela lo producido sin volver a correr la cadena cuando nada de lo que ella lee cambió desde la última corrida completa (lo comprueba con una huella sha256 de los tomos, `_meta/`, la localización, el mapa y los scripts de la cadena). Si algo cambió, la corre y dice qué cambió, y `--forzar-cadena` la corre siempre. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las doce etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
+El orquestador **`correr_pipeline.py`** (v1.12; v1.0 en H179) corre la cadena canónica en orden (`parser → epilogos → derivers → construir_bases → check_regresion → manifest → check_documentacion`) con `MAPA.md` como especificación, verificación de versiones en pre-flight, alerta de corpus-drift, assert de golden, verificación del sello y candado de documentación (`scripts/tests/check_documentacion.py`, que compara las cifras de README, CODEBOOK y MAPA con los datos). Desde la v1.3 (H237) la corrida normal no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, con el manifest intacto. Sellan `--regolden` y `generar_manifiesto.py`, que desde la v1.10 se niega a sellar un archivo con fin de línea de Windows. Desde H238 el golden guarda todos los CSV (catorce desde H308, los cinco del parser y los nueve de los derivers; las dos bases no van al golden y las controla `check_bases.py`), y `check_regresion.py` (v2.6) los compara celda por celda. Corrido suelto, corre la cadena entera en una carpeta temporal. Desde la v1.9 (H265) el orquestador corre la cadena una sola vez por corrida y le pide a ese control que compare lo que acaba de producir en `output/parser/` (`--carpeta`). Desde la v1.10 (H276) los derivers que no dependen entre sí corren a la vez, y `--derivers-de-a-uno` los corre uno detrás del otro, como antes. Solo en `--solo-derivers`, donde el parser no se corre, el control sigue corriendo la cadena entera aparte. `--regolden` congela lo producido sin volver a correr la cadena cuando nada de lo que ella lee cambió desde la última corrida completa (lo comprueba con una huella sha256 de los tomos, `_meta/`, la localización, el mapa y los scripts de la cadena). Si algo cambió, la corre y dice qué cambió, y `--forzar-cadena` la corre siempre. Un cambio en un deriver, en un clasificador o en un vocabulario de materia frena la cadena con el diff a la vista, igual que un cambio del parser, y se congela con `--regolden` después de adjudicarlo. La etapa upstream (catálogo / páginas / cruce) queda fuera de la v1 del orquestador y se corre a mano cuando hay tomos nuevos. Los comandos exactos de las catorce etapas, en orden y desde la raíz, están en “Cómo reproducir el dataset”.
 
 ## Cómo reproducir el dataset
 
-Estos pasos regeneran los catorce CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.1.2 (H236). La cadena completa tarda cerca de dos minutos.
+Estos pasos regeneran los dieciséis CSV de `output/parser/` a partir de los `.md` de `corpus/` y comprueban que salen iguales, byte a byte, a los publicados. Están probados sobre un clon limpio en Linux, con Python 3.13.18 y pandas 3.1.2 (H236). La cadena completa tarda cerca de dos minutos.
 
 Todos los comandos se corren parados en la raíz del repositorio, que es la carpeta que contiene `corpus/`, `scripts/` y `output/`. Se corren en el orden en que están. Cada comando va en un solo renglón. Si en tu sistema el intérprete se llama `python3`, usá ese nombre en lugar de `python`.
 
@@ -449,26 +455,32 @@ python scripts/pipeline/derivar_inconstitucionalidad.py --casos output/parser/cs
 python scripts/pipeline/derivar_arbitrariedad.py --casos output/parser/csjn_casos.csv --textos output/parser/csjn_casos_textos.csv --recursos output/parser/csjn_casos_recursos.csv --dictamen output/parser/csjn_casos_dictamen.csv --voces output/parser/csjn_casos_voces.csv --output output/parser/csjn_casos_arbitrariedad.csv
 ```
 
-**Paso 12. Comprobación.** Calcula el sha256 de los catorce CSV recién generados y lo compara con el que guarda el sello publicado (`output/parser/_manifest.json`).
+**Paso 12. Las dos bases listas para usar.** Une los archivos de los pasos anteriores en `csjn_base_por_caso.csv` y `csjn_base_por_juez.csv`.
+
+```
+python scripts/pipeline/construir_bases.py --carpeta output/parser
+```
+
+**Paso 13. Comprobación.** Calcula el sha256 de los dieciséis CSV recién generados y lo compara con el que guarda el sello publicado (`output/parser/_manifest.json`).
 
 ```
 python -c "import hashlib,json;m=json.load(open('output/parser/_manifest.json',encoding='utf-8'))['outputs'];[print('IGUAL   ' if hashlib.sha256(open(v['path'],'rb').read()).hexdigest()==v['sha256'] else 'DISTINTO',k) for k,v in sorted(m.items())]"
 ```
 
-Tiene que imprimir catorce renglones y los catorce tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
+Tiene que imprimir dieciséis renglones y los dieciséis tienen que empezar con `IGUAL`. Si alguno dice `DISTINTO`, la corrida no reprodujo el dataset.
 
-**Paso 13. Verificación completa.** Compara contra el sello los 78 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, las dos tablas de lecturas de `_meta/inconstitucionalidad/`, el suplemento del catálogo, los cuatro archivos intermedios de los pasos 2 a 4 y los catorce CSV.
+**Paso 14. Verificación completa.** Compara contra el sello los 80 archivos que guarda. Son los 46 `.md` del corpus, los ocho vocabularios, las tres tablas de `_meta/jueces/` que lee el parser, las dos tablas de lecturas de `_meta/inconstitucionalidad/`, el suplemento del catálogo, los cuatro archivos intermedios de los pasos 2 a 4 y los dieciséis CSV.
 
 ```
 python scripts/pipeline/generar_manifiesto.py --verify
 ```
 
-Tiene que imprimir `[CLEAN] 78 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
+Tiene que imprimir `[CLEAN] 80 artefactos coinciden con el manifiesto.` La huella de cada archivo es su sha256 y todas las etapas escriben con fin de línea Unix en cualquier sistema, así que el resultado no depende del disco. Está comprobado en un clon limpio de Linux, en el disco de Windows donde se hizo el sello y en el paquete de Dataverse (H237). Después de la corrida, `git status` no muestra archivos modificados.
 
 Dos aclaraciones.
 
 - Si un archivo quedó en el disco con fin de línea de Windows (por ejemplo, porque lo reescribió otra herramienta), `--verify` lo informa como distinto y avisa que trae fin de línea de Windows. `scripts/auxiliares/normalizar_fin_de_linea.py` lo deja igual al del repositorio. Sin `--convertir` solo lee.
-- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 11 y después el control de regresión, la verificación del sello y el candado de documentación. En un clon termina en `[CLEAN]` y no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, sin tocar el manifest.
+- El orquestador `correr_pipeline.py` es la herramienta de mantenimiento del proyecto. Corre los pasos 5 a 12 y después el control de regresión, la verificación del sello y el candado de documentación. En un clon termina en `[CLEAN]` y no sella. Si el disco no coincide con el sello, muestra las diferencias y termina con código 4, sin tocar el manifest.
 
 ## Decisiones metodológicas relevantes
 
