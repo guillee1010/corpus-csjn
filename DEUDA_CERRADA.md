@@ -241,6 +241,7 @@ Las primeras 25 salen del triage de H233. Las que siguen las agrega `generar_tab
 - VIS003 — Soporte de rango en --pagina de auditar_fallo — DESCARTADO H271 · descarte H271 · DEUDA_CERRADA.md
 - M75 — Los cuatro `test_*.py` de `scripts/tests` no cargan — CERRADO H272 · cierre H272 · DEUDA_CERRADA.md
 - B229 — La verificación del sello no ve un archivo canónico nuevo — CERRADO H310 · cierre H310 · DEUDA_CERRADA.md
+- B221 — Originarias que deciden la demanda con disposicion no_fondo — CERRADO H312 · cierre H312 · DEUDA_CERRADA.md
 <!-- deuda:cierres-desde-H233:fin -->
 
 ### B001 — Bug `pg_fin + 1` del cruzador
@@ -5370,6 +5371,47 @@ Ninguno registrado.
 **Resuelto en H310.** `generar_manifiesto.py` 1.20 compara la lista de archivos del sello con la que declara el código y falla, con el nombre, si falta o sobra uno. `--regolden` se corrió con un archivo declarado y sin sellar. Lo detectó, selló y verificó 78. Se revisó además si algún otro archivo había quedado afuera, registrando todo lo que abre la cadena. Faltaba `_meta/catalogo_suplemento_editorial.csv`, que lee `construir_catalogo.py`, y entró al sello.
 
 **Arreglo que se había propuesto en H308.** Que `--verify` compare también la lista de `archivos_que_se_sellan()` con la del manifiesto y falle si falta o sobra alguno.
+
+### B221 — Originarias que deciden la demanda con disposicion no_fondo — CERRADO H312
+
+Cerrada en H312 con `generar_tablero_deuda.py cerrar`. Motivo: las 21 ejecuciones dejan de ser fondo y las otras 7 dicen si se hizo lugar a la demanda o se la rechazó (D44, D45)
+
+Encabezado del archivo `deuda/B221.md` al cierre:
+
+- codigo: B221
+- titulo: "Originarias que deciden la demanda con disposicion no_fondo"
+- estado: abierta
+- componente: derivers
+- variables: [disposicion, es_revision_fondo, parte_ganadora]
+- toca_tesis: "no"
+- bloquea_republicar: "no"
+- magnitud: "28 fallos (17 con no_fondo y 11 con no_revision_procesal); 0 después del arreglo"
+- magnitud_parser: 57.3
+- magnitud_sesion: H312
+- sesiones: [H264, H312]
+- decision_pendiente:
+- sin_verificar_desde:
+- alias: []
+
+#### Intentos descartados
+
+| Sesión | Qué se probó | Por qué se descartó | Relato |
+|---|---|---|---|
+| H312 | Pasar los 28 a `no_revision_demanda`, con las 21 ejecuciones contadas como fondo | El operador no aceptó las ejecuciones. Leídos los considerandos, tres ejecutan honorarios o una sentencia ya dictada, y en los juicios ejecutivos la Corte dice que no puede revisar cómo se formó la deuda | BITACORA H312-02 |
+
+#### Entrada
+
+##### B221 — Originarias que deciden la demanda con disposicion no_fondo
+
+**Componente:** `derivar_recursos`.
+**Origen / fuente del diagnóstico:** H264 (validación ciega con muestra fresca n380, M19/M20).
+**Causa raíz:** `disposicion` buscaba las palabras "demanda", "acción" o "pretensión", y `es_de_fondo` reconocía además otras fórmulas (declarar la inconstitucionalidad, condenar, la impugnación de un acto, mandar llevar adelante la ejecución). El programa marca estos fallos `es_revision_fondo = si`, pero les deja `disposicion = no_fondo`, que contradice el gate. Según el CODEBOOK, la originaria que decide la demanda lleva `no_revision_demanda`.
+**Diagnóstico / evidencia:** 331_p1468 y 330_p1927 (impugnaciones de deuda de la Provincia de San Juan contra la AFIP) y 339_p1581 (ejecución fiscal contra Formosa). Detalle en `estadisticas/validacion/fresca_n380/adjudicacion_n380.csv`. Medido en el corpus en H264 (parser 55.1). Son 17 fallos con `es_revision_fondo = si` y `disposicion = no_fondo`, todos originarios que deciden la demanda. Hay 12 ejecuciones fiscales, 3 impugnaciones de deuda, una declaración de inconstitucionalidad (334_p1162) y una condena (348_p1686). Casos en `estadisticas/validacion/fresca_n380/medicion_corpus_B219_B222.csv`.
+**Estado de verificación:** `confirmado_cuantificado`.
+**Validador propuesto:** contar en `csjn_casos_recursos.csv` las filas con `es_revision_fondo = si` y `disposicion = no_fondo`.
+**Medición de H312 (parser 57.3).** Además de los 17 hay 11 con `no_revision_procesal`: nueve ejecuciones, porque la regla leía "excepción", y 338_p1356 y 338_p1389 (Santa Fe contra el Estado Nacional). De los 28, 21 son ejecuciones.
+**Estado del fix:** aplicado en H312 (`clasificador_disposicion` 1.23, `derivar_recursos` 1.3; D44 y D45). Las 21 ejecuciones dejan de ser fondo. Los otros siete dicen si se hizo lugar a la demanda o se la rechazó. `leer_demanda` es la única función que lo lee y `es_de_fondo` se apoya en ella. Lo controla `scripts/tests/test_originarias_demanda.py`.
+**Referencias cruzadas:** H264. B136. M19, M20. Sin ID histórico.
 
 <!-- H232:agregado:inicio -->
 ## Resúmenes de sesión del encabezado de DEUDA_TECNICA.md y Constancia H184

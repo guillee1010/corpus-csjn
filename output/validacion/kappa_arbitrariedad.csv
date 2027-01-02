@@ -1,4 +1,4 @@
-# kappa_arbitrariedad v0.1 · parser v57.3 · fuente tabla publicada · boot 2000
+# kappa_arbitrariedad v0.1 · parser v57.4 · fuente tabla publicada · boot 2000
 eje,n,acuerdo,kappa,ic95_inf,ic95_sup,ambos,solo_corpus,solo_sj,precision,exhaustividad
 regla,5075,0.9241,0.7920,0.7714,0.8115,1024,241,144,0.8095,0.8767
 mitad_de_prueba,2543,0.9261,0.7959,0.7672,0.8226,510,108,80,0.8252,0.8644

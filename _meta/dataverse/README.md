@@ -35,7 +35,7 @@ The full variable dictionary, coded values, validation and known limitations are
 | `csjn_casos_voces.csv` | 12,293 | Heading (*voz*) of each editorial summary printed before the ruling. |
 | `csjn_casos_materia.csv` | 5,894 | Case: inferred subject matter (under development). |
 | `csjn_casos_partes.csv` | 5,894 | Case: appellant and respondent with procedural role. |
-| `csjn_casos_normas.csv` | 15,174 | Case × statute × scope: statutes cited ("ley N"). |
+| `csjn_casos_normas.csv` | 15,187 | Case × statute × scope: statutes cited ("ley N"). |
 | `csjn_casos_textos.csv` | 5,894 | Case: full text of the reasoning, operative clause, signature block and the Procuración's opinion. |
 | `csjn_casos_zonas.csv` | 138,546 | Text zone × case, with line ranges. |
 | `csjn_casos_epilogo.csv` | 5,737 | Ruling: editorial epilogue text. |
@@ -51,15 +51,15 @@ The main validation is a census against the Court's own summaries database (sjco
 |---|---|---|---|
 | Position of each justice | 10,359 positions in 2,492 rulings | 99.7% | **0.987** |
 | Position of each justice, strict | 10,367 positions | 99.6% | **0.985** |
-| Merit review (yes / no) | 2,998 | 97.6% | **0.946** |
-| Disposition | 3,140 | 95.0% | **0.932** |
+| Merit review (yes / no) | 2,999 | 97.7% | **0.947** |
+| Disposition | 3,140 | 95.3% | **0.936** |
 | *Queja* (yes / no) | 4,914 | 94.6% | **0.891** |
 | Appeal type | 3,836 | 96.5% | **0.933** |
 | Original jurisdiction | 5,086 | 99.4% | **0.971** |
 | Norm declared unconstitutional | 5,244 | 99.4% | **0.898** |
 | Decision set aside as arbitrary | 5,075 | 92.4% | **0.792** |
 
-The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,484 rulings and differs in 8. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,534 of 1,791 (85.7%); from 2022 to 2026, 722 of 806 (89.6%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v57.0 from `csjn_sjconsulta_fallos.csv`, one of the companion files below, so anyone can repeat them (CODEBOOK §9.1). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.778, the latter not reportable). Details in CODEBOOK §9.
+The first position row compares the justices present in both sources, and the strict row counts a justice found in only one of them as a disagreement. The panel (the set of justices) is the same in 2,484 rulings and differs in 8. Coverage depends on the period, because before 2015 SJ coded the votes of few rulings. From 2006 to 2014, 234 of 3,123 rulings are compared (7.5%); from 2015 to 2021, 1,534 of 1,791 (85.7%); from 2022 to 2026, 722 of 806 (89.6%). Left out are 59 rulings with *conjueces* and 15 rulings whose page SJ shares with another ruling (CODEBOOK §9.1). Figures computed at parser v57.0 (those of merit review and disposition, recomputed in H312) from `csjn_sjconsulta_fallos.csv`, one of the companion files below, so anyone can repeat them (CODEBOOK §9.1). The lower value for appeal type comes from rulings where the pipeline finds no appeal type and SJ records one, not from confusion between types. Party winning and remand have no SJ counterpart; for them, the earlier hand-coded sample of 300 entries applies, counted over its 298 rulings (κ 0.804 and 0.778, the latter not reportable). Details in CODEBOOK §9.
 
 ### What SJ codes, as companion files
 

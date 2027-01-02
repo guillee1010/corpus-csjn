@@ -2,6 +2,27 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H314 (2027-01-01)
+
+- `correr_candados.py` 0.16→0.17: el renglón de avance se reescribe en su lugar aunque la ventana cambie de tamaño mientras corre. `scripts/tests/test_avance_candados.py`, nuevo. Ningún CSV cambia.
+
+## H313 (2027-01-01)
+
+- `parser.py` 57.3→57.4 (B105): cuando la parte resolutiva tiene más de 40 renglones, `por_ello_text` empieza en la última fórmula que decide y no en la primera. Cambia en 5 fallos: 329_p4789, 331_p1622, 338_p1216, 343_p1457 y 344_p3636. Ningún otro fallo cambia en ninguno de los catorce CSV.
+- `csjn_casos_recursos.csv`: 338_p1216 y 343_p1457 pasan de `no_fondo` a `revoca`, con fondo, `recurrente_gana` y `admite`. 331_p1622 pasa a `no_revision_procesal`, que sigue mal. `es_revision_fondo` e `is_merit_decision` van de 3.057 a 3.059.
+- `csjn_casos.csv`: `outcome` cambia en 3 fallos. En 329_p4789 empeora, de `hace_lugar` a `rechaza` (B142); su `disposicion` sigue bien. `csjn_casos_normas.csv` suma 13 filas (15.187) y `csjn_casos_zonas.csv`, una (138.121). Cambian también `textos`, `votos`, `materia`, `dictamen` e `inconstitucionalidad`.
+- `lecturas_inconstitucionalidad.csv`: salen las filas de 338_p1216 y 343_p1457, que la regla ya lee. `lecturas_tipo_de_norma.csv`: sale 343_p1457 y se actualiza 338_p1216.
+- κ contra la Secretaría: `es_revision_fondo` 0,946→0,947; la regla sola de inconstitucionalidad, 0,762→0,771.
+- `scripts/tests/test_parte_resolutiva_larga.py`, nuevo. `CODEBOOK.md` 25.0→25.1.
+
+## H312 (2027-01-01)
+
+- `csjn_casos_recursos.csv`: **cambian los valores de dos columnas.** En `disposicion`, `hace_lugar_demanda` (116) y `rechaza_demanda` (80) reemplazan a `no_revision_demanda` (B221, cerrada; D45). En `parte_ganadora`, las originarias que deciden el fondo dicen `actor_gana` (114) o `actor_pierde` (55).
+- 21 ejecuciones originarias dejan de contar como fondo (D44): `es_revision_fondo` y `is_merit_decision` pasan de 3.078 a 3.057, también en `csjn_casos.csv` y `csjn_casos_votos.csv`. En `csjn_casos_dictamen.csv` cambia un valor de `resultado_vs_dictamen` (339_p1172). Los otros diez CSV no cambian.
+- `clasificador_disposicion.py` 1.22→1.23, `derivar_recursos.py` 1.2→1.3, `derivar_inconstitucionalidad.py` 2.2→2.3 (misma salida) y `kappa_disposicion_via_sj.py` 0.6→0.7. `lecturas_inconstitucionalidad.csv`: sale la fila de 340_p76.
+- κ recalculados: `es_revision_fondo` 0,859→0,866 contra el gold; `disposicion` 0,932→0,936 contra la Secretaría.
+- `scripts/tests/test_originarias_demanda.py`, nuevo. `CODEBOOK.md` 24.2→25.0, con la comparación con la SCDB en las originarias.
+
 ## H311 (2026-12-31)
 
 - `scripts/auxiliares/respaldar.py` 0.3→0.4: mientras corre muestra en la ventana la etapa, el porcentaje, los MB copiados, el tiempo que lleva y el que falta. El registro suma cuánto tardó. No toca el dataset. Nuevo `scripts/tests/test_respaldar.py`.

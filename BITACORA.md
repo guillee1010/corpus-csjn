@@ -24403,9 +24403,134 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 
 **Commits:** 1 más (el sello de los datos externos, con su test, el candado y la documentación).
 
+## H312 — Las originarias dicen qué se hizo con la demanda (2027-01-01)
+
+**Objetivo:** B221, las originarias que deciden la demanda con `disposicion = no_fondo`. El número H311 lo usa otra sesión, con su PR abierto.
+
+### H312-01 — Lo medido
+
+- La ficha de B221 contaba 17 fallos con `es_revision_fondo = si` y `disposicion = no_fondo`. Hay otros 11 con la misma contradicción y `no_revision_procesal`. Los 28 son originarios.
+- 21 son ejecuciones. Los otros siete son tres impugnaciones de deuda contra la AFIP (330_p1927, 331_p1468, 346_p834), 334_p1162, 348_p1686, 338_p1356 y 338_p1389.
+
+### H312-02 — Las ejecuciones (D44)
+
+- La primera propuesta era pasar los 28 a `no_revision_demanda`. El operador observó que en las ejecuciones la Corte rechaza y manda llevar adelante la ejecución, que la Secretaría las anota bien, y no aceptó la propuesta.
+- Se leyeron los considerandos de las 21, en la mayoría la primera parte, sobre el CSV. 329_p2312 y 329_p2726 ejecutan honorarios ya regulados y 329_p5352 es un incidente de ejecución de sentencia. En los juicios ejecutivos la Corte dice que no puede revisar cómo se formó la deuda (329_p2757, 329_p4383, 339_p452, 342_p860), y en 345_p1125 habla del "limitado ámbito cognoscitivo de este tipo de procesos". El asistente cambió su recomendación con esa lectura.
+- De las nueve que la Secretaría codificó, siete dicen RECHAZA, una PROCEDIMIENTO (340_p518) y una HACE LUGAR A LA DEMANDA (339_p230).
+
+### H312-03 — Los nombres (D45)
+
+- El operador objetó el rótulo `no_revision_demanda`. Viene de H118 y su descripción en el CODEBOOK ("No merit review") era falsa en la mayoría, 161 de 184.
+- `hace_lugar_demanda` y `rechaza_demanda` son los nombres de la Secretaría. Donde ella anotó que se hace lugar a la demanda o que se rechaza, el valor nuevo coincide siempre.
+- El operador preguntó si tenían quién ganó. Se miró la SCDB, versión 2026 Release 01, un caso por fila. En sus 167 casos originarios `caseDisposition` está vacía en 135 y `partyWinning` está completa en todos. De ahí salen `actor_gana` y `actor_pierde`.
+
+### H312-04 — El arreglo
+
+- `leer_demanda` (`clasificador_disposicion` 1.23) dice si se hizo lugar a la demanda o se la rechazó. `es_de_fondo` se apoya en ella. Sale de la regla de fondo "mandar llevar adelante la ejecución".
+- `derivar_recursos` 1.3: toda originaria que decide el fondo lleva uno de los dos valores, aunque además anule un acto, y dice si ganó el actor. Si el recurso es inadmisible, la Corte no llegó a la demanda (347_p329 y 331_p530 pasan a `no_fondo`).
+- La fila de 340_p76 en `lecturas_inconstitucionalidad.csv` sale, porque la regla ya no lee ahí una inconstitucionalidad. Era la que declaró en Fallos 332:2043.
+
+### H312-05 — Validación
+
+- Leída la parte resolutiva de las 169 originarias de fondo, una por una. El valor es correcto en todas.
+- Probado sobre los cuatro `.md` de los tomos 335 y 336, que la cadena no usa. De 53 pasajes que nombran la demanda o una ejecución, algunos repetidos, 48 salen bien y dos son ejecuciones. En los otros tres, un mismo pasaje repetido, lee el rechazo que había dispuesto la sentencia recurrida. Ahí no cambia nada, porque esa lectura decide el fondo solo en las originarias.
+- κ contra el gold: `es_revision_fondo` 0,859 → 0,866, por un fallo (331_p846). κ contra la Secretaría: `disposicion` 0,932 → 0,936, `es_revision_fondo` sigue en 0,946. La regla sola de inconstitucionalidad, 0,759 → 0,762.
+- Clave ciega M20: con el cambio y sin él, `build_m20.py` difiere en 12 filas, once por el nombre nuevo y 331_p846. El archivo versionado no se regenera desde H181 y quedó como estaba.
+
+### H312-06 — Resultado
+
+- `csjn_casos_recursos.csv`: `disposicion` cambia en 198 filas, `parte_ganadora` en 173 y `es_revision_fondo` en 21, de `si` a `no`. `hace_lugar_demanda` 116, `rechaza_demanda` 80, `actor_gana` 114, `actor_pierde` 55. Cuatro originarias que no deciden el fondo dejan de decir `recurrente_gana`.
+- `csjn_casos.csv` y `csjn_casos_votos.csv`: `is_merit_decision` pasa de 1 a 0 en los 21 fallos y en sus 90 filas de votos.
+- `csjn_casos_dictamen.csv`: `resultado_vs_dictamen` queda vacío en 339_p1172, que decía `coincide`. Las demás originarias que deciden la demanda ya estaban vacías.
+- Los otros diez CSV no cambian.
+
+### H312-07 — Lo que apareció y no se arregló
+
+- El operador pidió ver los 14 fallos no originarios que tenían el valor viejo. Seis tienen errores (B230). En 332_p2237 la parte resolutiva publicada es la de la disidencia (B231).
+
+### H312-08 — Decisiones del operador
+
+- D44 y D45. Pidió revisar la propuesta con el REEL antes del PR y, con el resultado a la vista, aprobó abrirlo.
+- En 338_p927 la Corte rechazó la demanda y el actor perdió, así que los dos valores están bien. Queda en B230 solo por `es_revision_fondo`.
+- Dio la orden de fusionar el PR 166.
+
+### H312 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas.
+- **Versiones:** `clasificador_disposicion.py` 1.23, `derivar_recursos.py` 1.3, `derivar_inconstitucionalidad.py` 2.3, `kappa_disposicion_via_sj.py` 0.7. `CODEBOOK.md` 25.0. `parser.py` sigue en 57.3.
+- **Deuda:** B221 cerrada. Nuevas B230 y B231. Nuevas decisiones D44 y D45.
+- **Golden y sello:** cuatro CSV congelados con `--regolden` (`casos`, `votos`, `recursos`, `dictamen`); `_manifest.json` re-sellado, 78 artefactos.
+
+**Commits:** 1 (los clasificadores y derivers con sus CSV, golden y sello, los κ recalculados, el test, CODEBOOK 25.0, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
+## H314 — El avance de los candados no se apila (2027-01-01)
+
+**Objetivo:** el operador corrió los candados en otra PC y el renglón de avance de la regresión salió repetido, uno por segundo. El número H313 queda para B231, en otra sesión.
+
+### H314-01 — Causa y arreglo
+
+- El renglón de avance se cortaba al ancho de la ventana, pero se completaba con espacios hasta el largo del texto más largo que hubiera escrito. El primero de la regresión ("calculando la huella de lo que lee la cadena") mide 133. Si entra entero y después la ventana queda más angosta, cada actualización ocupa más de un renglón y se apila. En la salida que pegó el operador cada renglón mide 120, el ancho que tenía la ventana.
+- `correr_candados.py` 0.17: lo que se escribe no pasa nunca del ancho que la ventana tiene en ese momento. Mismos comandos y mismo criterio de PASS.
+- `test_avance_candados.py`, nuevo, prueba seis secuencias de anchos. Con la versión anterior fallan las dos en que la ventana se achica. No se probó en una consola de Windows.
+
+### H314 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV cambia.
+- **Versiones:** `correr_candados.py` 0.17.
+- **Deuda, golden y sello:** sin cambios.
+
+**Commits:** 1 (el script, el test, CHANGELOG y BITACORA).
+
+## H313 — La parte resolutiva tomada de otro lado (B231, fundida en B105) (2027-01-01)
+
+**Objetivo:** medir B231 (`por_ello_text` tomado de una disidencia o de los considerandos) y, con el resultado a la vista, arreglar lo que se pueda. Esta sesión se registra después de H314 porque terminó después.
+
+### H313-01 — La medición
+
+- Se corrió el parser 57.3 sin modificarlo y se registró, para cada fallo, el renglón del que sale `por_ello_text`, las zonas y la firma que lo cierra. Los CSV salieron iguales a los publicados.
+- Se buscaron en los 5.737 fallos los textos que están después de un título de voto o de la firma del panel, los que los cierra otra firma, los que siguen con considerandos, los que empiezan en minúscula o a mitad de oración, los que no tienen un verbo que decida, los que tienen otra fórmula adentro y los que tienen una decisión justo antes. Se leyeron los que dieron alguna señal, no los 5.737.
+- Resultado: 16 fallos mal tomados, 7 de un voto ajeno y 9 de los considerandos. Además, 3 que pierden lo decidido, unos 23 con un fragmento de la oración anterior y 3 bien tomados pero cortados (B218).
+
+### H313-02 — B231 no era nueva
+
+- Los 7 de los votos son los de B166 (b1)-B, enumerados en H206. De los 9 de los considerandos, 4 estaban en B105 desde H271 (331_p1622, 338_p1216, 343_p1457, 344_p2307). La sesión lo advirtió recién al medir `outcome`, después de haber propuesto el arreglo.
+- B231 se fundió en B105. Lo de los votos quedó anotado en B166.
+
+### H313-03 — La causa y el arreglo
+
+- `_barrer` acepta una fórmula si encuentra una firma en los 40 renglones siguientes. En 22 fallos ninguna la tiene, porque la parte resolutiva es más larga o porque la fórmula no se reconoce, y se quedaba con la primera. En 7 de los 22 la primera era de los considerandos.
+- Descartado: buscar la firma más lejos para todas las fórmulas. Ya con 60 renglones empeora 340_p493.
+- Parser 57.4: si ninguna tiene firma cerca, se queda con la última que decide. Corrige 5 de los 7. En 344_p2307 y 347_p329 la fórmula de cierre no se reconoce.
+- Las tablas de lecturas de inconstitucionalidad guardan qué daba la regla y frenan la cadena si cambia. 343_p1457 sale de las dos. 338_p1216 sale de una y en la otra se actualiza, porque la regla sola no ve la ley 27.145.
+
+### H313-04 — Validación
+
+- El operador pidió chequear antes de arreglar. Corrida la cadena entera en una copia y comparados los catorce CSV por fallo, cambian solo los cinco.
+- Leídos los cinco en el tomo. 338_p1216 y 344_p3636 quedan bien. En 343_p1457 es discutible `recurrente_gana`. En 331_p1622 el texto queda bien y `disposicion` sigue mal. En 329_p4789 `outcome` empeora, de `hace_lugar` a `rechaza`, y `disposicion` sigue bien.
+- κ contra la Secretaría: `disposicion` sigue en 0,936, `es_revision_fondo` 0,946 → 0,947, la regla sola de inconstitucionalidad 0,762 → 0,771, arbitrariedad sin cambios. Ninguno de los cinco está en la muestra codificada por el operador.
+
+### H313-05 — `outcome` tomado de un punto accesorio (B142)
+
+- Medido en los fallos numerados por el caso de 329_p4789. Son 14 de 387, contado ese. En 13 `disposicion` está bien.
+- Al revés, 17 fallos tienen `disposicion = no_fondo` y una parte resolutiva que parece decidir el fondo. Seis ya estaban en B139 y once se anotaron ahí sin adjudicar.
+
+### H313-06 — Decisiones del operador
+
+- Ver la lista antes de tocar nada, y chequear antes de arreglar.
+- Medir `outcome` antes de decidir. Con la medida a la vista y la diferencia entre `outcome` y `disposicion` explicada, dio el OK al arreglo de los cinco y a fundir B231.
+
+### H313 — Estado final
+
+- **Corpus:** 5.894 casos, 5.737 fallos. **Votos:** 28.169 filas. **Normas:** 15.187. **Zonas:** 138.121.
+- **Versiones:** `parser.py` 57.4. `CODEBOOK.md` 25.1.
+- **Deuda:** B231 fundida en B105, que pasa a parcial. Actualizadas B139, B142, B166, B218 y B230.
+- **Golden y sello:** nueve CSV congelados con `--regolden` (`casos`, `textos`, `votos`, `zonas`, `normas`, `materia`, `recursos`, `dictamen`, `inconstitucionalidad`); `_manifest.json` re-sellado, 78 artefactos.
+
+**Commits:** 1 (el parser con sus CSV, golden y sello, las tablas de lecturas, los κ recalculados, el test, CODEBOOK 25.1, README, tablas de documentación, deuda, CHANGELOG y BITACORA).
+
 ## H311 — El respaldo muestra el avance (2026-12-31)
 
-**Objetivo:** pedido del operador, que el respaldo tenga un indicador de avance con el tiempo y los MB copiados.
+**Objetivo:** pedido del operador, que el respaldo tenga un indicador de avance con el tiempo y los MB copiados. Se registra después de H313 porque su PR se fusionó después.
 
 ### H311-01 — El avance
 
@@ -24421,7 +24546,7 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 ### H311 — Estado final
 
 - **Corpus:** 5.894 casos, 5.737 fallos. Ningún CSV del dataset cambia.
-- **Versiones:** `respaldar.py` 0.4. `parser.py` sigue en 57.3.
+- **Versiones:** `respaldar.py` 0.4. `parser.py` no cambia.
 - **Deuda:** sin cambios.
 - **Golden y sello:** sin cambios.
 

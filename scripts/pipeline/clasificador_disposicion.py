@@ -18,7 +18,7 @@ v1.01 — norm() ahora des-hifena el soft-hyphen (\u00ad) de fin de línea del O
 """
 import re
 from comunes import unir_cortes
-__version__ = "1.22"  # H273 (mejora 9 de la auditoría del 27/12): norm() une las palabras cortadas con unir_cortes() de comunes.py; misma salida.
+__version__ = "1.23"  # H312 (B221, D44 y D45): hace_lugar_demanda y rechaza_demanda reemplazan a no_revision_demanda; los lee leer_demanda(), en la que se apoya es_de_fondo(). Mandar llevar adelante una ejecución ya no es fondo. // 1.22 H273 (mejora 9 de la auditoría del 27/12): norm() une las palabras cortadas con unir_cortes() de comunes.py; misma salida.
 
 # v1.18 (B143-extensión — H181, unidad C). El pe completo de Pereyra 348_p1352
 # (destapado por M21 Fase 3, parser v25.0) muestra «se deja sin efecto todo lo
@@ -381,7 +381,7 @@ def _disposicion(pe):
     if enc: return enc[0], remand
     if RE_RECHAZA_REC.search(pe): return "confirma", remand
     if RE_COMPET.search(pe):  return "no_revision_competencia", remand
-    if RE_DEMANDA.search(pe): return "no_revision_demanda", remand
+    if RE_DEMANDA.search(pe) and leer_demanda(pe): return leer_demanda(pe), remand
     if RE_PROCESAL.search(pe): return "no_revision_procesal", remand
     if RE_HEADER.search(pe):  return "por_ello_cortado", remand
     if RE_GRANT.search(pe) and remand: return "grant_remand_implicito", remand
@@ -409,11 +409,9 @@ RE_FONDO_REJECT_DEM = re.compile(rf"\b(?:rechaz\w+|desestim\w+)\b[^.;]{{0,30}}\b
 RE_FONDO_EXTRA_GRANT = re.compile(
     r"declarar\s+la\s+inconstitucionalidad"
     r"|declarar\s+la\s+nulidad\s+de(?:l|\s+la)\s+(?!auto|concesi|resoluci[oó]n\s+de\s+fs)"  # NO nulidad_concesion
-    r"|\bse\s+condena\b|\bcondenar\s+al?\b"  # v1.16 (H181): «al» contraído (Equística 348_p1686)
-    r"|(?:mandar|ordenar\s+que\s+se)\s+llev\w+\s+adelante\s+la\s+ejecuci[oó]n", re.I)
+    r"|\bse\s+condena\b|\bcondenar\s+al?\b", re.I)  # v1.16 (H181): «al» contraído (Equística 348_p1686)
 # Guard de negación: VERBATIM del parser B107 (RE_B107_NEG_HACER_LUGAR). 'no hacer lugar'
-# no es grant. (El ruteo pleno de la negación a la rama reject se difiere a la 2ª pasada
-# de apelados de resolución directa; 0 casos en las 546 originarias.)
+# no es grant. Desde la v1.23 leer_demanda() lo lee como rechazo (0 casos en el corpus).
 RE_FONDO_NEG = re.compile(r"\bno\s+(?:se\s+)?(?:corresponde\s+)?(?:hacer?|ha|hace|hacen)\s+lugar\b", re.I)
 # Guard de objeto: el verbo cae sobre una excepción/defensa procesal, no sobre la demanda.
 RE_FONDO_EXCEP = re.compile(
@@ -457,33 +455,44 @@ def _impugna_liquidacion(m, pe):
     return m.group(0).lower().endswith(("impugnación", "impugnacion")) and not RE_IMPUGNA_ACTO.search(pe[m.end():])
 
 
+DEMANDA = ("hace_lugar_demanda", "rechaza_demanda")
+
+
+def leer_demanda(por_ello):
+    """Qué hizo la Corte con la demanda según la parte resolutiva: 'hace_lugar_demanda', 'rechaza_demanda' o ''.
+
+    Si hace lugar en parte, o contra un demandado y no contra otro, hace lugar. Los verbos que no nombran la
+    demanda (declarar la inconstitucionalidad, condenar) cuentan solo si no la rechaza: en 337_p712 rechaza la
+    demanda y declara la inconstitucionalidad que pedía la reconvención. "No hacer lugar" es rechazar. Un verbo
+    sobre una excepción o sobre una liquidación no dice nada de la demanda."""
+    pe = norm(por_ello)
+    concede = [m for m in RE_FONDO_GRANT_DEM.finditer(pe) if not _otro_objeto(m, pe)]
+    niega = [m for m in concede if RE_FONDO_NEG.search(pe[max(0, m.start() - 25):m.end()])]
+    if len(concede) > len(niega):
+        return "hace_lugar_demanda"
+    if niega or any(not _otro_objeto(m, pe) for m in RE_FONDO_REJECT_DEM.finditer(pe)):
+        return "rechaza_demanda"
+    return "hace_lugar_demanda" if RE_FONDO_EXTRA_GRANT.search(pe) else ""
+
+
+def _otro_objeto(m, pe):
+    return bool(RE_FONDO_EXCEP.search(m.group(0))) or _impugna_liquidacion(m, pe)
+
+
 def es_de_fondo(considerando, por_ello):
     """¿La originaria resolvió el FONDO de la demanda? (isMerit de la originaria).
 
-    Opera sobre texto norm()'d. grant = fondo siempre; reject = fondo salvo que el
-    considerando funde inadmisibilidad (asimetría B136). Verbo sobre excepción/defensa
-    o 'no hacer lugar' NO cuenta. Medido en disco: 133/546 originarias, precisión limpia.
-    """
-    pe = norm(por_ello); co = norm(considerando)
+    Hacer lugar es siempre fondo. El rechazo también, salvo que sea in limine (v1.11, 330_p3777) o que el
+    considerando lo funde en la inadmisibilidad (asimetría B136)."""
+    pe = norm(por_ello)
     if RE_FONDO_EXTRA_GRANT.search(pe):
         return True
-    for m in RE_FONDO_GRANT_DEM.finditer(pe):
-        if RE_FONDO_NEG.search(pe[max(0, m.start() - 25):m.end()]):
-            continue                      # 'no hacer lugar' = no grant
-        if RE_FONDO_EXCEP.search(m.group(0)):
-            continue                      # 'hacer lugar a la excepción...' = procesal
-        if _impugna_liquidacion(m, pe):
-            continue
-        return True
-    for m in RE_FONDO_REJECT_DEM.finditer(pe):
-        if RE_FONDO_EXCEP.search(m.group(0)):
-            continue                      # 'desestimar la excepción de falta de acción' = procesal
-        if _impugna_liquidacion(m, pe):
-            continue
-        if RE_FONDO_IN_LIMINE.search(m.group(0)):
-            continue                      # v1.11: rechazo in limine = umbral (B141/330_p3777), no fondo
-        return not bool(RE_FONDO_INADM.search(co))   # asimetría
-    return False
+    leido = leer_demanda(por_ello)
+    if leido != "rechaza_demanda":
+        return bool(leido)
+    rechazos = [m for m in RE_FONDO_REJECT_DEM.finditer(pe) if not _otro_objeto(m, pe)]
+    return (not (rechazos and all(RE_FONDO_IN_LIMINE.search(m.group(0)) for m in rechazos))
+            and not RE_FONDO_INADM.search(norm(considerando)))
 
 # ── v1.19 (B215, H248): dispositivo numerado ────────────────────────────────
 # Desde el parser 49.0 por_ello_text trae todos los puntos de la parte resolutiva.
@@ -551,7 +560,7 @@ def _es_revision_fondo(disp, por_ello, is_originaria, considerando=""):
             and RE_DSE_ACTUADO.search(pe)
             and not RE_ABSOLUCION.search(pe)):
         return "no"                       # v1.18 B143-ext: deja sin efecto TODO LO ACTUADO = nulidad de actuaciones aunque venga con grant+remand (testigo 348_p1352, disp REAL=grant_remand_implicito verificado en disco; deja_sin_efecto = verbo hermano, misma semántica; superficie corpus-wide de RE_DSE_ACTUADO = 1, acota ambas anclas)
-    if (disp == "no_revision_demanda"
+    if (disp in DEMANDA
             and ((RE_B139B_ART16.search(pe) and RE_B139B_LEY48.search(pe))
                  or (RE_B139B_GRANT.search(pe)
                      and RE_B139B_RECHAZA_DEM.search(pe)))):
