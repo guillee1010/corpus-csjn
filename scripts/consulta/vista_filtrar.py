@@ -2,8 +2,9 @@
 
 El recorte y el CSV están en filtrar.py. Los criterios van en la barra lateral.
 """
-__version__ = "0.1"  # H319: primera versión.
+__version__ = "0.2"  # H319-03: en la base por juez sus criterios van primero; enlace al CODEBOOK; la nota de los años pasa debajo del gráfico. // 0.1 H319: primera versión.
 
+import externos as ex
 import filtrar as fi
 
 MAXIMO = 1000   # filas que se mandan al navegador; la descarga trae todas
@@ -53,13 +54,16 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
     sb.caption("Un criterio sin elegir no filtra. Al lado de cada valor está la cantidad de "
                f"{unidad.lower()} de la base entera.")
     sb.markdown(AVISO_VALORES)
+    sb.markdown(f"Qué significa cada columna y cada valor está en el [CODEBOOK]({ex.GITHUB}/CODEBOOK.md).")
+    # En la base por juez van primero el juez y su voto, en la barra y en la tabla.
+    del_caso = fi.criterios("caso")
+    propios = [x for x in fi.criterios(base) if x not in del_caso]
     elegido = {}
-    for columna, nombre in fi.criterios(base):
+    for columna, nombre in propios + del_caso:
         n = fi.valores(tabla, columna)
         elegido[columna] = sb.multiselect(
             nombre, list(n), format_func=lambda v, n=n: f"{v or '(vacío)'} ({miles(n[v])})",
             key=f"filtrar_{base}_{columna}", persist_state="session", placeholder="Todos")
-    sb.caption(aviso_anios)
 
     filas = fi.filtrar(tabla, elegido)
     fallos = filas["caso_id_canonico"].nunique()
@@ -76,11 +80,10 @@ def mostrar(st, abrir, abrir_por_partes, url_archivo, con_deuda, aviso_version, 
                    "excluye por defecto.")
     if len(filas):
         _grafico(st, filas, tabla, unidad)
+        st.caption(aviso_anios)
         if len(filas) > MAXIMO:
             st.caption(f"En la tabla se ven las {miles(MAXIMO)} filas más recientes. La descarga las trae todas.")
-        # En la base por juez van primero el juez y su voto, que son lo que distingue una fila de otra.
-        propias = [c for c, _ in fi.criterios("juez") if base == "juez" and c not in dict(fi.criterios("caso"))]
-        columnas = fi.VISIBLES[:1] + propias + fi.VISIBLES[1:] + [c for c, _ in fi.criterios("caso")]
+        columnas = fi.VISIBLES[:1] + [c for c, _ in propios] + fi.VISIBLES[1:] + [c for c, _ in del_caso]
         nombres = {"caso_id_canonico": "Fallo", "date_iso": "Fecha", "case_name_indice": "Carátula",
                    **dict(fi.criterios(base))}
         st.dataframe(filas[columnas].head(MAXIMO).rename(columns=nombres), hide_index=True, width="stretch")

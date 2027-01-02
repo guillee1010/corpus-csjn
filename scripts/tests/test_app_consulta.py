@@ -194,6 +194,16 @@ def test_la_base_entera_no_arma_csv(app, base):
     assert any(f"blob/main/output/parser/csjn_base_por_{base}.csv" in m.value for m in app.markdown)
 
 
+@pytest.mark.parametrize("base, primeros", [("caso", ["Año", "Integración (titulares en funciones)"]),
+                                            ("juez", ["Juez", "Posición del juez", "Tipo de voto separado", "Año"])])
+def test_el_orden_de_los_criterios_y_donde_van_las_notas(app, base, primeros):
+    filtrar_(app, base)
+    assert [m.label for m in app.sidebar.multiselect][:len(primeros)] == primeros
+    assert any("blob/main/CODEBOOK.md" in m.value for m in app.sidebar.markdown)
+    assert not any("Faltan 2012" in c.value for c in app.sidebar.caption)
+    assert sum("Faltan 2012" in c.value for c in app.caption) == 1
+
+
 def test_un_filtro_sin_filas_no_da_error(app):
     filtrar_(app, "juez", juez=["Fayt"], anio=["2026"])
     assert not botones(app)

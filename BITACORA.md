@@ -24670,3 +24670,10 @@ Medida en copia local, con las otras pestañas abiertas antes. Streamlit garanti
 - **Versiones:** `app.py` 0.13, `filtrar.py` 0.1, `vista_filtrar.py` 0.1. Tests nuevos en `test_filtrar.py` y `test_app_consulta.py`.
 - **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.
 - **Deuda:** nueva M94, pasar la app a consultas con DuckDB sobre los mismos CSV. Sin implementar.
+
+### H319-03 — Tres retoques, pedidos por el operador después de fusionar
+
+- En la base por juez, “Juez”, “Posición del juez” y “Tipo de voto separado” van primero en la barra lateral.
+- Una línea enlaza el CODEBOOK para saber qué significa cada columna y cada valor. Antes se comprobó que todos los valores de los criterios figuran ahí.
+- La nota de los años anteriores a 2006 y de 2012 y 2013 pasa de la barra lateral a debajo del gráfico.
+- **Versiones:** `app.py` 0.14, `vista_filtrar.py` 0.2.
