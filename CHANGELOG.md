@@ -2,6 +2,10 @@
 
 Registro de cambios del proyecto corpus-csjn: parser, auditor, cruzador y documentación.
 
+## H314 (2027-01-01)
+
+- `correr_candados.py` 0.16→0.17: el renglón de avance se reescribe en su lugar aunque la ventana cambie de tamaño mientras corre. `scripts/tests/test_avance_candados.py`, nuevo. Ningún CSV cambia.
+
 ## H312 (2027-01-01)
 
 - `csjn_casos_recursos.csv`: **cambian los valores de dos columnas.** En `disposicion`, `hace_lugar_demanda` (116) y `rechaza_demanda` (80) reemplazan a `no_revision_demanda` (B221, cerrada; D45). En `parte_ganadora`, las originarias que deciden el fondo dicen `actor_gana` (114) o `actor_pierde` (55).

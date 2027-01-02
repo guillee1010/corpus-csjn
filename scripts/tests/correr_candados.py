@@ -44,7 +44,7 @@ output/_tmp_huella_regresion/huella.json, local e ignorada por git; si falta o n
 la regresión corre. Solo se guarda si la regresión dio PASS y la huella no cambió mientras corría.
   python scripts/tests/correr_candados.py --forzar-regresion  # la corre aunque nada haya cambiado
 """
-__version__ = "0.16"  # H310 (D43): candado externos, el sello de los CSV de output/externos/. // 0.15: H308 (M90): los CSV son catorce, con csjn_casos_arbitrariedad.csv. Misma lógica. // 0.14: H278: cada candado muestra su porcentaje y cuánto le falta, y el renglón el total de la corrida, con los tiempos de la última corrida en PASS de este disco (output/_tmp_tiempos_candados/); en la regresión la estimación se corrige con el segundo en que llegó a cada paso. Mismos comandos, mismo orden y mismo criterio de PASS. // 0.13 H276: los derivers corren a la vez y el renglón de cada uno sale cuando termina; el avance cuenta los terminados. // 0.12 H276: el avance de la regresión vuelve a contar los tomos del parser, que en paralelo (parser 57.2) escribe cada tomo con otro formato y dejaba el porcentaje en 0 %; el renglón de avance se corta al ancho de la ventana. // 0.11 H274: suma el candado kappas (16 en total) // 0.10 H265: calcular_huella y diferencias usan huella() y diferencias_huella() de correr_pipeline 1.9, que también las usa en --regolden (una sola versión de cada una); la huella cubre lo mismo que antes. Mismos comandos y mismo criterio de PASS en los 15 // 0.9 pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
+__version__ = "0.17"  # H314: el renglón de avance se reescribe en su lugar aunque la ventana cambie de tamaño mientras corre. Mismos comandos y mismo criterio de PASS. // 0.16: H310 (D43): candado externos, el sello de los CSV de output/externos/. // 0.15: H308 (M90): los CSV son catorce, con csjn_casos_arbitrariedad.csv. Misma lógica. // 0.14: H278: cada candado muestra su porcentaje y cuánto le falta, y el renglón el total de la corrida, con los tiempos de la última corrida en PASS de este disco (output/_tmp_tiempos_candados/); en la regresión la estimación se corrige con el segundo en que llegó a cada paso. Mismos comandos, mismo orden y mismo criterio de PASS. // 0.13 H276: los derivers corren a la vez y el renglón de cada uno sale cuando termina; el avance cuenta los terminados. // 0.12 H276: el avance de la regresión vuelve a contar los tomos del parser, que en paralelo (parser 57.2) escribe cada tomo con otro formato y dejaba el porcentaje en 0 %; el renglón de avance se corta al ancho de la ventana. // 0.11 H274: suma el candado kappas (16 en total) // 0.10 H265: calcular_huella y diferencias usan huella() y diferencias_huella() de correr_pipeline 1.9, que también las usa en --regolden (una sola versión de cada una); la huella cubre lo mismo que antes. Mismos comandos y mismo criterio de PASS en los 15 // 0.9 pedido del operador (28/12/2026): la regresión se saltea, como SALTEADA y no como PASS, si la huella sha256 de todo lo que lee la cadena (corpus, _meta, localización, mapa, scripts de pipeline, golden, check_regresion, este script) y las versiones de Python, pandas y numpy son iguales a las de la última regresión limpia en este disco (output/_tmp_huella_regresion/, ignorada por git); si cambió algo corre entera y dice qué cambió; --forzar-regresion la corre igual. Mismos comandos y mismo criterio de PASS en los 15 // 0.8 H264: el avance de la regresión toma las etapas de derivación y los CSV de etapas_cadena() de correr_pipeline (antes 5 derivers y "diez CSV" fijos; con 8 etapas pasaba de 100 %); el porcentaje no pasa de 99 hasta el final. Mismos comandos, mismo criterio de PASS // 0.7 H244-24: suma el candado b164 (lo que la regla C del parser 47.6 pasa a editorial tiene que estar leído en el tomo; pedido del operador) // 0.6 H244-23: la descripción de m71 ya no dice cuántos fallos tiene la línea de base (B186 sacó uno; queda en el archivo) // 0.5 H244-22: suma el candado b198 (header del voto contra firma, cada desacuerdo con su lectura en la tabla de correcciones o en b198_conocidas.csv) // 0.4 H244-21: suma el candado m71 (control de palabras de los votos), con su línea de base de 14 fallos // 0.3 H244-12: vacía output/_tmp_candados/ en vez de borrar la carpeta (en Windows, borrar la carpeta falla si algo la tiene abierta), con reintentos y un mensaje que nombra el archivo trabado // 0.2 H244-11: muestra el avance mientras corre ([k/N] y, en regresión, tomos y derivers). Mismos comandos, mismo criterio de PASS // 0.1 H244-09: primera versión, pedido del operador (un solo comando, partes opcionales, salidas en carpeta ignorada)
 
 import argparse
 import json
@@ -330,26 +330,32 @@ class Pantalla:
         if pct is not None:
             partes.append(f"total {pct} %, faltan {_segundos(falta)}")
         texto = "  " + "  ·  ".join(partes)
-        texto = texto[:max(20, shutil.get_terminal_size((120, 24)).columns - 1)]
         with self._lock:
-            if self._fin.is_set():
-                return
-            print("\r" + texto.ljust(self.ancho), end="", flush=True)
-            self.ancho = max(self.ancho, len(texto))
+            if not self._fin.is_set():
+                self._reescribir(texto)
+
+    def _reescribir(self, texto):
+        """Escribe sobre el renglón de avance y tapa lo que sobre del anterior, sin pasar nunca del ancho que
+        la ventana tiene en ese momento: un renglón más largo sigue en el de abajo, y el avance se apila."""
+        tope = max(20, shutil.get_terminal_size((120, 24)).columns - 1)
+        texto = texto[:tope]
+        print("\r" + texto.ljust(min(self.ancho, tope)), end="", flush=True)
+        self.ancho = len(texto)
 
     def renglon(self, texto):
         """Imprime el renglón final de un candado, arriba del renglón de avance."""
         with self._lock:
             if self.consola:
-                print("\r" + " " * self.ancho + "\r", end="")
-                self.ancho = 0
+                self._reescribir("")
+                print("\r", end="")
             print(texto, flush=True)
 
     def terminar(self):
         self._fin.set()
         if self.consola:
             with self._lock:
-                print("\r" + " " * self.ancho + "\r", end="", flush=True)
+                self._reescribir("")
+                print("\r", end="", flush=True)
 
 
 def _vaciar(carpeta, intentos=5, espera=0.5):
