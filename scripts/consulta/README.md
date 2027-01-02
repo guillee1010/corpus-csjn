@@ -78,7 +78,21 @@ Lee `csjn_casos.csv`, `csjn_casos_materia.csv`, `csjn_casos_recursos.csv`, `_man
 
 Streamlit Cloud actualiza los archivos después de cada cambio en main y vuelve a correr `app.py`, pero deja en memoria los otros módulos. `recargar_modulos()` los vuelve a cargar cuando cambió su archivo. Un módulo nuevo de esta carpeta tiene que sumarse a la lista `MODULOS`.
 
-La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección. Con las tres tablas abiertas usó 470 MB de memoria como máximo (medido el 30/12/2026 en una copia local, con una persona). Con Filtrar y descargar, y dos personas bajando a la vez casi toda la base por juez, el pico fue de 658 a 707 MB en tres corridas (2/1/2027, copia local). Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB.
+La app necesita Streamlit 1.65 o posterior, la primera versión en que una pestaña puede tener su dirección.
+
+### La memoria
+
+Streamlit publica un límite de 2,7 GB por app y garantiza 690 MB. Cargar una tabla pide varias veces lo que pesa y lo que sobra quedaba retenido en el proceso. Desde la versión 0.16, `soltar_memoria()` lo devuelve al sistema al final de cada pantalla.
+
+| Caso | Versión 0.15 | Versión 0.16 |
+|---|---|---|
+| Una persona, al terminar de recorrer las seis pestañas | 486 a 591 MB | 429 a 501 MB |
+| Una persona, pico | 522 a 626 MB | 511 a 588 MB |
+| Dos personas bajando a la vez 24.425 filas de la base por juez, pico | 630 a 703 MB | 544 a 602 MB |
+
+Las cifras se midieron el 2/1/2027 en una copia en Linux y no en el servidor público, donde el efecto no está medido. Son la memoria residente del proceso en seis corridas por caso, en dos tandas, leyendo los archivos de GitHub.
+
+Devolver la memoria depende de `malloc_trim`, una función de Linux con glibc. En Windows y en Mac no existe, y ahí la app sigue sin error y devuelve solo la parte de pyarrow, la librería con que pandas guarda los textos. Se probó DuckDB y se descartó. Las cifras están en la entrada M94 de `DEUDA_CERRADA.md`.
 
 Es otra herramienta que `scripts/explorador`, que sirve para auditar el corte de fallos y firmas.
 

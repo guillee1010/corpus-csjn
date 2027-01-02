@@ -24715,3 +24715,41 @@ El operador pidió un nombre al lado de cada valor, en los filtros y en la tabla
 
 - **Versiones:** `app.py` 0.15, `filtrar.py` 0.2, `vista_filtrar.py` 0.3. Tests nuevos en `test_filtrar.py` y `test_app_consulta.py`.
 - **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello. La descarga trae los valores como están en el archivo.
+
+## H322 — La app de consulta devuelve la memoria que sobra, DuckDB descartado (2027-01-02)
+
+**Objetivo:** bajar la memoria de la app de consulta. El encargo era pasar las tablas grandes a DuckDB (M94) si la prueba mostraba una ganancia clara.
+
+### H322-01 — Dónde está la memoria
+
+Lo que sube el proceso al cargar cada tabla y lo que pesa la tabla guardada, en MB. Resoluciones 222 y 44, históricos 184 y 36, base por juez 153 y 13, votos de la Secretaría 86 y 10, base por caso 56 y 2, fallos de la pestaña Votos 56 y 6, acordadas 29 y 2, estadísticas 12 y 0,1. Guardadas pesan unos 113 MB. Lo demás es memoria que la carga pide y el proceso no devolvía.
+
+### H322-02 — La prueba de DuckDB, descartada
+
+- Afuera de la app, con las tablas del repo. Python 3.13, pandas 3.1.2, pyarrow 26.0.1, Streamlit 1.69.0, DuckDB 2.0.1.
+- Con las tres tablas de búsqueda, después de buscar, pandas suma 229 a 232 MB, DuckDB 125 a 129 y pandas devolviendo la memoria 118 a 120. Las cifras completas están en la entrada M94 de `DEUDA_CERRADA.md`.
+- 26 búsquedas dieron las mismas filas en el mismo orden con pandas y con DuckDB.
+- `strip_accents(lower())` de DuckDB no da lo mismo que `externos.normalizar()` en 4.387 filas de resoluciones, 1.537 de históricos y 326 de acordadas. La columna de búsqueda de la prueba se armó con `normalizar()`.
+- **Decisión del operador:** DuckDB descartado. Se vuelve a mirar si se suman a la app tablas mucho más grandes, como los textos completos de los fallos.
+
+### H322-03 — Lo aplicado
+
+- `soltar_memoria()` en `app.py`, al final de cada pantalla. Junta los objetos sin uso, le pide a pyarrow lo que le sobra y llama a `malloc_trim`. Tarda unos 50 ms. Sin dependencias nuevas.
+- Donde `malloc_trim` no existe (Windows, Mac) o falta pyarrow, ese paso se saltea. Tres tests lo prueban y fallan si se saca la protección.
+- Memoria residente de la app entera en una copia en Linux, leyendo de GitHub, seis corridas por caso en dos tandas. La primera tanda de la 0.16 se hizo con un prototipo de la misma función.
+
+| Caso | 0.15, tanda 1 | 0.15, tanda 2 | 0.16, tanda 1 | 0.16, tanda 2 |
+|---|---|---|---|---|
+| Una persona, al final | 590 a 591 | 486 a 570 | 469 a 501 | 429 a 453 |
+| Una persona, pico | 625 a 626 | 522 a 602 | 557 a 588 | 511 a 544 |
+| Dos descargas a la vez, pico | 685 a 703 | 630 a 669 | 578 a 602 | 544 a 585 |
+
+- Las cifras varían bastante de una tanda a otra con el mismo código. Con una persona los rangos del pico se superponen. En las dos tandas la 0.16 quedó por debajo en los tres casos.
+- El efecto en el servidor público no está medido.
+- Diez pantallas comparadas contra `main`, con el mismo texto salvo el número de versión.
+
+### H322 — Estado final
+
+- **Versiones:** `app.py` 0.16. Tests nuevos en `test_app_consulta.py`.
+- **Datos:** sin cambios en `scripts/pipeline`, `output/parser` ni el sello.
+- **Deuda:** M94 cerrada como descarte.

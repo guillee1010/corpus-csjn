@@ -6,6 +6,7 @@ Necesita streamlit (scripts/consulta/requirements.txt); si no está instalado, s
 
 Uso, desde la raíz del repo:  python -m pytest scripts/tests/test_app_consulta.py
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -13,6 +14,7 @@ import pytest
 
 testing = pytest.importorskip("streamlit.testing.v1")
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "scripts" / "consulta"))
 EXTERNAS = {"Históricos": 85903, "Acordadas": 4694, "Resoluciones": 102722}
 ARRIBA = ["Votos", "Filtrar y descargar", *EXTERNAS, "Estadísticas"]
 
@@ -221,3 +223,27 @@ def test_votos_sigue_diciendo_donde_arranca_el_periodo(app):
 def test_un_filtro_sin_filas_no_da_error(app):
     filtrar_(app, "juez", juez=["Fayt"], anio=["2026"])
     assert not botones(app)
+
+
+class SinFuncion:
+    """Una librería del sistema que se abre pero no tiene malloc_trim."""
+
+
+def no_esta(nombre):
+    raise OSError(f"no existe {nombre}")
+
+
+@pytest.mark.parametrize("cdll", [no_esta, lambda nombre: SinFuncion()], ids=["sin_libreria", "sin_funcion"])
+def test_sin_malloc_trim_la_app_sigue_igual(app, monkeypatch, cdll):
+    """Como en Windows o en Mac. Se prueba la app entera, y el contador dice que la llamada se intentó."""
+    intentos = []
+    monkeypatch.setattr("ctypes.CDLL", lambda nombre, *a, **k: intentos.append(nombre) or cdll(nombre))
+    abrir(app, "Acordadas")
+    assert intentos == ["libc.so.6"]
+    assert len(app.dataframe[0].value) == 1000
+
+
+def test_sin_pyarrow_tampoco_falla(monkeypatch):
+    import app as consulta
+    monkeypatch.setitem(sys.modules, "pyarrow", None)   # importarla da ImportError
+    consulta.soltar_memoria()
