@@ -24579,3 +24579,4 @@ Son al menos 122 filas de 96 votos en 80 fallos. Los de hasta 300 palabras se le
 - Las dos tablas del CODEBOOK con dos pares de columnas, `outcome` y `queja_resultado`, pasan a una columna ordenada de mayor a menor. Así el candado lee todas sus filas. No hay otras en el CODEBOOK, el README ni el README de Dataverse.
 - `check_documentacion.py` 0.3 compara con el sello la cantidad de archivos que dice el README de la raíz. Con 76 en una copia del README, falla.
 - El README de Dataverse también dice 76. Sigue en pausa y quedó anotado en M83.
+- M78 (discrepancias del candado de documentación): anotado que no avisa cuando los datos traen un valor que no figura en una tabla del CODEBOOK §8. Vale para las 33. Hoy falta `intersticio` en la de `zona`.
